@@ -6799,5 +6799,42 @@
     "fix": "yüzeye oturtuldu"
    }
   ]
+ },
+ {
+  "at": "2026-11-28T17:30",
+  "change": "Yemek bölümü Medya kalitesine çıktı: 10 üzerinden puan + “yine yaparım/almam” + favori, öne çıkanlar vitrini ve raflar, kapakta puan rozeti, kartta hızlı puan, kaç kez yaptığın, zorluk, sıralama; kapaksız tariflere/ürünlere kapak kendiliğinden bulunuyor, istersen elle seçiyorsun.",
+  "scores": {
+   "Notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda malzeme kutucukları küçüktü",
+    "fix": "40 px dokunma alanı"
+   },
+   {
+    "app": "notlar",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Puan penceresi açıkken karttaki ★ hapı da görünüyordu",
+    "fix": "pencere açıkken gizli"
+   },
+   {
+    "app": "notlar",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kapaksız kartta başlık süre rozetinin altında kalıyordu",
+    "fix": "başlık yukarı alındı"
+   }
+  ]
  }
 ]

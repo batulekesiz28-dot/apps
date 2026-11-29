@@ -132,6 +132,24 @@ html.mini .orb{width:104px;height:104px}html.mini .reply{font-size:16px;-webkit-
 html.mini .log{left:10px;right:10px;width:auto;top:52px;bottom:76px;z-index:6;background:rgba(10,12,18,.94)}html.mini .act{left:10px;right:10px;width:auto;top:52px;max-height:50dvh;padding:6px 12px}
 html.mini .act:not(.open) section{display:none}html.mini .act:not(.open){border-radius:999px}html.mini .act-h{min-height:34px;margin:0;cursor:pointer}html.mini body.logon .act{display:none}
 html.mini .empty h1{font-size:21px}html.mini .empty p{font-size:14px}html.mini .chips button{font-size:13px}
+/* gizli özellikler: liste (“gizli özellikler” de ya da ? tuşu), alarm kartı, sürpriz efektler */
+.tips .card{width:min(680px,100%);max-height:min(86vh,760px);overflow:auto}
+.tips h2{font-size:20px;font-weight:650;letter-spacing:-.01em}.tips .sub{margin:4px 0 14px;color:var(--j-ink2);font-size:13.5px}
+.tips h3{margin:16px 0 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--j-ink3)}
+.tips ul{list-style:none;display:grid;gap:2px}
+.tips li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;text-align:left;padding:9px 10px;border-radius:10px;min-height:40px}
+.tips li button:hover{background:var(--j-card)}.tips li b{font-weight:550;font-size:14px}.tips li small{color:var(--j-ink3);font-size:12px;text-align:right}
+.tips kbd{font-family:var(--mono);font-size:12px;padding:1px 6px;border-radius:6px;background:var(--j-card);box-shadow:inset 0 0 0 1px var(--j-line)}
+.tips .x{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:10px;font-size:20px;color:var(--j-ink2)}.tips .x:hover{background:var(--j-card)}
+.alarm{display:grid;gap:10px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--j-acc) 10%,var(--j-bg2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--j-acc) 34%,transparent),0 20px 50px -20px rgba(0,0,0,.8)}
+.alarm h3{font-size:15px;font-weight:600}.alarm .row{display:flex;gap:8px}.alarm .row button{min-height:40px;padding:0 14px;border-radius:11px;background:var(--j-card);font-weight:600;font-size:13.5px}.alarm .row button.pri{background:var(--j-acc);color:#06101C}
+body.fx-party .orb .c,body.fx-party .orb .au{animation:party 1.6s linear infinite!important}
+@keyframes party{to{filter:hue-rotate(360deg) saturate(1.6)}}
+body.fx-boom .orb{animation:boom .12s linear 10}body.fx-boom .orb .c{filter:hue-rotate(150deg) saturate(2.2) brightness(1.1)}
+@keyframes boom{0%,100%{translate:0 0}25%{translate:-5px 2px}75%{translate:5px -2px}}
+body.fx-ring .orb .c{animation:pl .5s ease-in-out 6!important}
+@media (prefers-reduced-motion:reduce){body.fx-party .orb .c,body.fx-party .orb .au,body.fx-boom .orb,body.fx-ring .orb .c{animation:none!important}}
+html[data-motion=off] :is(body.fx-party .orb .c,body.fx-party .orb .au,body.fx-boom .orb,body.fx-ring .orb .c){animation:none!important}
 </style>
 <script src="../../shared/skin.js?v=20261127c"></script>
 </head>
@@ -159,6 +177,7 @@ html.mini .empty h1{font-size:21px}html.mini .empty p{font-size:14px}html.mini .
 
 <div class="sheet" id="conn" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="cT"></div></div>
 <div class="sheet" id="sets" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="sT"></div></div>
+<div class="sheet tips" id="tips" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="tT"></div></div>
 
 <script>
 /* JARVIS ekranı — çekirdeğe (bilgisayarda çalışan jarvis/jarvis.py) yerel WebSocket ile bağlanır.
@@ -182,7 +201,7 @@ function connect(){clearTimeout(retryT);try{ws=new WebSocket(URL_WS)}catch{retur
   ws.onerror=()=>{}}
 function later(){clearTimeout(retryT);retryT=setTimeout(connect,Math.min(8000,1500+retry++*1000))}
 const send=m=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true}return false};
-const NEED='2026.11.29a',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
+const NEED='2026.11.29b',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
 function setSt(s,t){const e=$('#st');e.dataset.s=s;e.querySelector('span').textContent=t}
 
 let lastMsg=Date.now();
@@ -191,7 +210,8 @@ function on(m){lastMsg=Date.now();
   else if(m.t==='need_pair'){pairBad=!!m.bad;lss('jarvis:token','');showConn('pair')}
   else if(m.t==='paired'){lss('jarvis:token',m.token)}
   else if(m.t==='ready'){ok=true;cfg=m;cfg.old=!('provider' in m);setSt('on',m.mock?'Bağlı · sahte mod':cfg.old?'Bağlı · güncelleme gerekli':'Bağlı · '+(PV[m.provider]?.n||''));if(!cfg.old&&m.v&&m.v<NEED&&!updAsked){updAsked=1;send({t:'update'})}if(cfg.old)showSets();if(pendKey){const kc=(m.kcheck||{})[m.provider];if(!kc||kc[0]!=='wait'){pendKey=0;if(!kc||kc[0]==='ok')$('#sets').hidden=true}}$('#conn').hidden=true;orb(busy?'think':'idle');if(!SR&&canAI())sttMode='ai';if(!m.has_key)showSets(true);paintSets()}
-  else if(m.t==='quick'){const r=run(m.id);addStep(r,'qk',m.text+(m.ms!=null?` · ${m.ms} ms`:''),'ok');actStep({sid:'q'+m.id,label:m.text,state:'ok',tool:'open_target'});showReply(m.text);say(m.text);endRun(m.id)}
+  else if(m.t==='quick'){const r=run(m.id);addStep(r,'qk',m.text+(m.ms!=null?` · ${m.ms} ms`:''),'ok');actStep({sid:'q'+m.id,label:m.text,state:'ok',tool:'open_target'});showReply(m.text);say(m.text);endRun(m.id);if(m.fx)fxRun(m.fx)}
+  else if(m.t==='alarm'){alarm(m)}
   else if(m.t==='note'){const r=run(m.id);let n=r.notes[m.nid??'n'];if(!n){n=r.notes[m.nid??'n']=addStep(r,'note','','')}n.querySelector('span').textContent=m.text}
   else if(m.t==='step'){const r=run(m.id);let s=r.steps[m.sid];if(!s){s=r.steps[m.sid]=addStep(r,'',m.label,m.state)}else{s.dataset.s=m.state;s.querySelector('span').textContent=m.label}actStep(m)}
   else if(m.t==='stt'){sttBack(m)}
@@ -234,20 +254,20 @@ function keepLog(k,t){const L=lsg('jarvis:log',[]);L.push([k,t.slice(0,600),Date
 function restoreLog(){const L=lsg('jarvis:log',[]).filter(x=>Date.now()-x[2]<12*36e5);empty();if(!L.length)return;
   for(const[k,t]of L){if(k==='u'){const d=document.createElement('div');d.className='u';d.textContent=t;lw.appendChild(d)}else{const el=document.createElement('div');el.className='j';el.innerHTML='<div class="tx"></div>';el.firstChild.textContent=t;lw.appendChild(el)}}scroll()}
 function empty(){$('#hello').innerHTML=`<div class="empty"><h1>${greet()}</h1><p>Bilgisayarında senin yerine iş yaparım. Küreye dokun, konuş ya da yaz.</p>
-  <div class="chips">${['Bugün hava nasıl?','Açık pencereleri listele','Yarın 9\'da spor hatırlat','Masaüstündeki dosyaları göster','Bu haftanın teknoloji haberlerini özetle'].map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;$('#reply').textContent=''}
+  <div class="chips">${['Bugün hava nasıl?','Açık pencereleri listele','Yarın 9\'da spor hatırlat','Masaüstündeki dosyaları göster','Gizli özellikler'].map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;$('#reply').textContent=''}
 const greet=()=>{const h=new Date().getHours();return h<6?'İyi geceler.':h<12?'Günaydın.':h<18?'Merhaba.':'İyi akşamlar.'};
 $('#hello').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)ask(c.dataset.c)});
 /* son yanıt kürenin altında (Zoey gibi: konuşmayı okumak zorunda değilsin, ortada görürsün) */
 function showReply(t,err){const r=$('#reply');r.textContent=t;r.style.color=err?'var(--j-err)':''}
 
 /* ── komut gönder ── */
-function ask(text){text=text.trim();if(!text)return;if(!ok){showConn();return}
+function ask(text){text=text.trim();if(!text)return;if(local(text))return;if(!ok){showConn();return}
   hush();userMsg(text);const id=Math.random().toString(36).slice(2,9);busy=id;run(id);setBusy(true);orb('think');showReply('');$('#live').textContent='“'+text+'”';send({t:'say',id,text})}
 function stop(){if(busy){send({t:'stop'})}hush()}
 setInterval(()=>{if(!busy||!RUN[busy]||RUN[busy].slow||Date.now()-lastMsg<40000)return;RUN[busy].slow=1;addStep(RUN[busy],'note','Hâlâ çalışıyor… Çok uzarsa Durdur’a bas ya da “dur” de.','')},5000);
 function setBusy(b){const s=$('#sendB');s.classList.toggle('stop',b);s.setAttribute('aria-label',b?'Durdur':'Gönder');s.type=b?'button':'submit';
   s.innerHTML=b?'<svg viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1.5" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 20 20"><path d="M10 15.5V4.5M5 9l5-4.5L15 9"/></svg>'}
-$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';ask(v)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';histAdd(v);ask(v)});
 $('#sendB').addEventListener('click',e=>{if(busy){e.preventDefault();stop()}});
 
 /* ── ses: konuşma (TTS) — cümle cümle ── */
@@ -378,7 +398,7 @@ paintAct();
 /* ── klavye ── */
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.code==='Space'&&$('#conn').hidden&&$('#sets').hidden&&!e.target.closest('button')){e.preventDefault();listen()}
   else if(e.key==='Escape'){stop()}});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';stop()}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';stop()}else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&!e.altKey){const v=histStep(e.key==='ArrowUp'?1:-1);if(v!=null){e.preventDefault();e.target.value=v;requestAnimationFrame(()=>e.target.setSelectionRange(v.length,v.length))}}});
 
 /* ── bağlantı ekranı: kurulum + eşleştirme ── */
 const KUR=`py -c "import urllib.request as u;exec(u.urlopen('https://batulekesiz28-dot.github.io/apps/jarvis/kur.py').read())"`;
@@ -422,8 +442,61 @@ function paintSets(firstKey){const c=$('#sets .card');if($('#sets').hidden)retur
   $('#fS')?.addEventListener('click',()=>send({t:'set',fast:!cfg.fast}));
   $('#nw').onclick=()=>{send({t:'new'});lss('jarvis:log',[]);empty();$('#sets').hidden=true};
   $('#sOk').onclick=()=>{const k=$('#kIn').value.trim();if(/^(AIza|AQ\.)/.test(k))lss('ai:gemini',k);/* Galeri'nin otomatik etiketi de aynı ücretsiz anahtarı kullansın (sadece bu tarayıcıda) */if(k&&!cfg.old&&cfg.kcheck){pendKey=1;$('#sOk').textContent='Deneniyor…';send({t:'set',kp:p,key:k})}else{if(k)send({t:'set',kp:p,key:k});$('#sets').hidden=true}}}
-for(const id of['#conn','#sets'])$(id).addEventListener('click',e=>{if(e.target.id===id.slice(1)&&ok)$(id).hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sets').hidden){$('#sets').hidden=true;e.stopImmediatePropagation()}else if(!$('#conn').hidden&&ok){$('#conn').hidden=true}}},true);
+for(const id of['#conn','#sets','#tips'])$(id).addEventListener('click',e=>{if(e.target.id===id.slice(1)&&ok)$(id).hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#tips').hidden){$('#tips').hidden=true;e.stopImmediatePropagation()}else if(!$('#sets').hidden){$('#sets').hidden=true;e.stopImmediatePropagation()}else if(!$('#conn').hidden&&ok){$('#conn').hidden=true}}},true);
+
+/* ── GİZLİ ÖZELLİKLER (ekran tarafı) ── “gizli özellikler” de ya da ? tuşuna bas → liste */
+const TIPS=[
+ ['Zaman',[['5 dakika sonra çayı hatırlat','zamanlayıcı · Siri'],['Akşam 7’de spor hatırlat','saatli hatırlatma'],['Pomodoro başlat','25 dk odak'],['Zamanlayıcıları göster','kalan süre'],['Zamanlayıcıyı iptal et',''],['Yarın sabah 9’da beni uyandır','alarm']]],
+ ['Hesap & çevirme',[['250’nin yüzde 18’i kaç','hesap · Raycast'],['15 çarpı 23',''],['100 dolar kaç TL','güncel kur'],['5 mil kaç km','birim'],['100 fahrenheit kaç derece',''],['800 liraya yüzde 10 bahşiş ve 4 kişiye böl','hesap bölme']]],
+ ['Dünya',[['Hava nasıl','Open-Meteo'],['Yarın yağmur yağacak mı',''],['Ankara’da yaşıyorum','şehrini öğret'],['Merhaba İngilizcesi ne','çeviri'],['Mütevazı ne demek','TDK sözlük'],['Günaydın','sabah özeti · Alexa']]],
+ ['Bilgisayar',[['Sistem durumu','bellek, disk, açık kalma'],['Şarjım kaç','pil'],['İnternet çalışıyor mu','gecikme'],['IP adresim ne',''],['Ekranı kapat',''],['30 dakika sonra bilgisayarı kapat','“kapatmayı iptal et”'],['Son indirileni aç','Raycast'],['Pencereyi sola yasla','sağa / büyüt / masaüstünü göster'],['Gece ışığı aç','ayar kısayolları']]],
+ ['Pano & yazı',[['Panoyu büyük harf yap','küçük harf / düz metin / say · PowerToys'],['20 haneli şifre üret','panoya'],['Şunu yaz: merhaba','odaktaki yere yazar']]],
+ ['Akıl',[['Bunu hatırla: annemin doğum günü 3 mart','hafıza'],['Ne hatırlıyorsun',''],['“çalışma modu” dediğimde vs code aç ve spotify aç','kendi kısayolun'],['Kısayolları göster',''],['Tekrarla','son komutu yeniden yap']]],
+ ['Şans',[['Yazı tura at',''],['İki zar at',''],['1 ile 100 arasında sayı seç',''],['Karar ver: pizza mı burger mi','']]],
+ ['Ekran',[['Sus','sesli yanıtı kapatır · “sesli konuş” açar'],['Ne dedin','son yanıtı tekrar okur'],['Yeni sohbet','geçmişi temizler']]],
+ ['Sürpriz',[['Fıkra anlat',''],['Parti modu',''],['Kendini imha et','']]]];
+const KEYS=[['Boşluk','bas-konuş'],['↑ ↓','önceki komutlar'],['?','bu liste'],['Ctrl+L','yeni sohbet'],['Küreye basılı tut','sustur ve durdur'],['Yanıta çift tıkla','tekrar oku'],['↑↑↓↓←→←→BA','…']];
+function tips(){const c=$('#tips .card');c.innerHTML=`<button class="x" data-tx aria-label="Kapat">×</button><h2 id="tT">Gizli özellikler</h2><p class="sub">Hepsi anında çalışır, çoğu yapay zekâya bile gitmez. Birine dokun, dene.</p>`
+  +TIPS.map(([h,L])=>`<h3>${esc(h)}</h3><ul>${L.map(([t,n])=>`<li><button data-tc="${esc(t.replace(/[“”]/g,''))}"><b>${esc(t)}</b><small>${esc(n)}</small></button></li>`).join('')}</ul>`).join('')
+  +`<h3>Kısayollar</h3><ul>${KEYS.map(([k,n])=>`<li><button tabindex="-1" style="cursor:default"><b><kbd>${esc(k)}</kbd></b><small>${esc(n)}</small></button></li>`).join('')}</ul>`;
+  $('#tips').hidden=false;c.querySelector('[data-tx]').focus()}
+$('#tips').addEventListener('click',e=>{if(e.target.closest('[data-tx]')){$('#tips').hidden=true;return}const b=e.target.closest('[data-tc]');if(b){$('#tips').hidden=true;ask(b.dataset.tc)}});
+/* yerel komutlar: bilgisayara gitmeden (bağlı olmasan da) */
+let lastReply='';
+function local(t){const s=t.toLocaleLowerCase('tr').replace(/^(hey |hay )?jarvis[, ]*/,'').replace(/[.!?]+$/,'').trim();
+  const done=(msg)=>{userMsg(t);const d=document.createElement('div');d.className='j';d.innerHTML='<div class="tx"></div>';d.querySelector('.tx').textContent=msg;lw.appendChild(d);scroll();showReply(msg);return true};
+  if(/^(gizli özellikler(in)?|gizli komutlar(ın)?|neler yapabilirsin|ne yapabiliyorsun|yardım|komutlar)( neler| ne)?$/.test(s)){tips();return true}
+  if(/^(sus|sessiz ol|sessiz mod(u aç)?|sesini kapat|konuşma)$/.test(s)){voiceOn=false;lss('jarvis:voice',false);$('#voiceB').setAttribute('aria-pressed',false);hush();return done('Tamam, artık sadece yazarak yanıt veriyorum. “Sesli konuş” dersen geri gelirim.')}
+  if(/^(sesli konuş|konuş benimle|sesini aç|sesli mod(u aç)?)$/.test(s)){voiceOn=true;lss('jarvis:voice',true);$('#voiceB').setAttribute('aria-pressed',true);const m='Sesim geri geldi.';done(m);say(m);return true}
+  if(/^(ne dedin|tekrar söyle|bir daha söyle|duymadım)$/.test(s)){const m=lastReply||'Henüz bir şey söylemedim.';showReply(m);say(m);return true}
+  if(/^(yeni sohbet|sohbeti temizle|konuşmayı temizle|her şeyi unut ve baştan başla)$/.test(s)){newChat();return true}
+  return false}
+function newChat(){send({t:'new'});lss('jarvis:log',[]);empty();showReply('Yeni sohbet.')}
+const _sr=showReply;showReply=function(t,err){if(t&&!err)lastReply=t;_sr(t,err)};
+/* komut geçmişi (terminal gibi ↑ ↓) */
+let hI=-1;const histAdd=v=>{v=v.trim();if(!v)return;const H=lsg('jarvis:hist',[]).filter(x=>x!==v);H.push(v);lss('jarvis:hist',H.slice(-50));hI=-1};
+function histStep(d){const H=lsg('jarvis:hist',[]);if(!H.length)return null;hI=Math.max(-1,Math.min(H.length-1,hI+d));return hI<0?'':H[H.length-1-hI]}
+/* sürpriz efektleri */
+const fxT={};function fxRun(k){if(k==='tips'){tips();return}const c='fx-'+k;document.body.classList.add(c);clearTimeout(fxT[k]);fxT[k]=setTimeout(()=>document.body.classList.remove(c),k==='party'?9000:k==='ring'?3200:1800);
+  if(k==='party'){try{SCENE.kick()}catch{}}}
+/* zamanlayıcı doldu: zil + kart (Tamam / 5 dk ertele) + hub bildirimi */
+let actx=null;function chime(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[784,988,1319,988,1319].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.16);g.gain.linearRampToValueAtTime(.18,t+i*.16+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.16+.5);o.connect(g).connect(actx.destination);o.start(t+i*.16);o.stop(t+i*.16+.55)})}catch{}}
+function alarm(m){chime();fxRun('ring');try{SCENE.hit('time','ok','Hatırlatma')}catch{}const msg='⏰ '+m.text;showReply(msg);say('Hatırlatma: '+m.text);keepLog('j',msg);
+  const c=document.createElement('div');c.className='alarm';c.innerHTML=`<h3></h3><div class="row"><button class="pri" data-ok>Tamam</button><button data-snz>5 dk ertele</button></div>`;c.querySelector('h3').textContent=msg;
+  c.querySelector('[data-ok]').onclick=()=>c.remove();c.querySelector('[data-snz]').onclick=()=>{c.remove();ask(`5 dakika sonra ${m.text} hatırlat`)};$('#asks').appendChild(c);c.querySelector('[data-ok]').focus({preventScroll:true});
+  try{if(parent!==window&&parent.HUB?.alert){parent.HUB.alert({ic:'⏰',t:m.text,sub:'Jarvis hatırlatması',acts:[['Ertele 5 dk',()=>ask(`5 dakika sonra ${m.text} hatırlat`)]]});return}}catch{}
+  try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('Jarvis',{body:m.text})}catch{}}
+/* küreye basılı tut → sustur + durdur; yanıta çift tıkla → tekrar oku */
+{let lp=0,fired=false;const ob=$('#orbB');ob.addEventListener('pointerdown',()=>{fired=false;lp=setTimeout(()=>{fired=true;stop();hush();if(listening)stopListen();showReply('Sustum.')},650)});
+  for(const ev of['pointerup','pointerleave','pointercancel'])ob.addEventListener(ev,()=>clearTimeout(lp));ob.addEventListener('click',e=>{if(fired){e.stopImmediatePropagation();e.preventDefault();fired=false}},true)}
+$('#reply').addEventListener('dblclick',()=>{if(lastReply)say(lastReply)});
+/* ? → liste, Ctrl+L → yeni sohbet, Konami → parti */
+{const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let ki=0;
+  addEventListener('keydown',e=>{const inp=e.target.closest?.('input,textarea');
+    if(e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='l'){e.preventDefault();newChat();return}
+    if(inp)return;if(e.key==='?'&&$('#tips').hidden){e.preventDefault();tips();return}
+    ki=(e.key===K[ki]||e.key.toLowerCase()===K[ki])?ki+1:(e.key===K[0]?1:0);if(ki===K.length){ki=0;fxRun('party');const m='Gizli kodu buldun. Parti modu açık!';showReply(m);say(m)}})}
 
 restoreLog();connect();setTimeout(()=>{if(!ok&&!(ws&&ws.readyState===1))showConn()},2500); /* bağlıysa (eşleştirme bekliyorsa) kod kutusunun yerine kurulum ekranı gelmesin */if(wake)wakeStart();
 /* hub paneli (küçük mod): kapat düğmesi, Esc, hub'dan gelen “odaklan / dinle” */

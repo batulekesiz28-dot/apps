@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29a"
+VERSION = "2026.11.29b"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -499,6 +499,645 @@ def shot(max_w=1280):
     raise NotHere("Bu sistemde ekran görüntüsü alınamıyor.")
 
 
+# ───────────────────────── GİZLİ ÖZELLİKLER (yapay zekâsız, anında; “gizli özellikler” de → liste) ─────────────────────────
+# Esin: Siri/Google Asistan/Alexa (zamanlayıcı, birim, yazı tura, rutin, “bir daha”), Raycast (hesap, döviz, hesap bölme,
+# son indirilen, sistem durumu, şifre), PowerToys (pano dönüşümü, pencere yaslama), ChatGPT (hafıza).
+LOOP = None
+TH = {}  # zamanlayıcı kimliği → asyncio görevi
+LASTCMD = [""]
+NUMW = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10, "yirmi": 20, "otuz": 30,
+        "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80, "doksan": 90, "yüz": 100, "bin": 1000, "buçuk": .5, "yarım": .5}
+_NW = re.compile(r"\b((?:" + "|".join(sorted(NUMW, key=len, reverse=True)) + r")(?:\s+(?:" + "|".join(sorted(NUMW, key=len, reverse=True)) + r"))*)\b")
+
+
+def words2num(s):
+    """“yirmi beş dakika” → “25 dakika”, “bir buçuk saat” → “1.5 saat” (sadece birimli süre/sayı ayrıştırmada kullanılır)."""
+    def f(m):
+        t = 0
+        for w in m.group(1).split():
+            v = NUMW[w]
+            t = (t or 1) * v if v in (100, 1000) else t + v
+        return str(int(t)) if t == int(t) else str(t)
+    return _NW.sub(f, s)
+
+
+def num(x):
+    x = str(x).strip().replace(" ", "")
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x):
+        x = x.replace(".", "")
+    return float(x.replace(",", "."))
+
+
+def fmt(v, d=2):
+    if abs(v - round(v)) < 1e-9:
+        s = f"{int(round(v)):,}".replace(",", ".")
+    else:
+        s = f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".").rstrip("0").rstrip(",")
+    return s
+
+
+def jget(url, timeout=7):
+    req = urllib.request.Request(url, headers={"user-agent": UA, "accept": "application/json"})
+    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+
+
+def tr_up(t):
+    return t.replace("i", "İ").replace("ı", "I").upper()
+
+
+def tr_low(t):
+    return t.replace("I", "ı").replace("İ", "i").lower()
+
+
+# ── zamanlayıcı / hatırlatıcı (yeniden başlasa da kaybolmaz: ayarlar.json “timers”) ──
+def _timers():
+    cfg.setdefault("timers", [])
+    cfg["timers"] = [t for t in cfg["timers"] if t.get("at", 0) > time.time() - 60]
+    return cfg["timers"]
+
+
+async def _fire(t):
+    try:
+        await asyncio.sleep(max(0, t["at"] - time.time()))
+    except asyncio.CancelledError:
+        return
+    TH.pop(t["id"], None)
+    cfg["timers"] = [x for x in cfg.get("timers", []) if x["id"] != t["id"]]; save_cfg()
+    log("zamanlayıcı:", t["text"])
+    if SESS:
+        for s in list(SESS):
+            await s.send(t="alarm", text=t["text"], id=t["id"])
+    elif WIN and not MOCK:
+        def box():
+            try:
+                import winsound; winsound.MessageBeep(0x40)
+            except Exception:
+                pass
+            U32.MessageBoxW(None, t["text"], "JARVIS", 0x40 | 0x1000 | 0x40000)  # bilgi + sistem kipinde + en üstte
+        threading.Thread(target=box, daemon=True).start()
+
+
+def sched(t):
+    if LOOP and t["id"] not in TH:
+        LOOP.call_soon_threadsafe(lambda: TH.__setitem__(t["id"], LOOP.create_task(_fire(t))))
+
+
+def add_timer(sec, text):
+    t = {"id": secrets.token_hex(3), "at": time.time() + sec, "text": text}
+    if MOCK and not LOOP:
+        return t  # --hizli-test: kaydetme
+    _timers().append(t); save_cfg(); sched(t)
+    return t
+
+
+def dur_text(sec):
+    sec = int(round(sec)); h, r = divmod(sec, 3600); m, s = divmod(r, 60)
+    return " ".join(x for x in (f"{h} saat" if h else "", f"{m} dakika" if m else "", f"{s} saniye" if s and not h else "") if x) or "0 saniye"
+
+
+DUR = re.compile(r"(\d+(?:[.,]\d+)?)\s*(saniye|sn|dakika|dk|saat)\w*")
+
+
+def parse_timer(s):
+    if not re.search(r"hatırlat|zamanlayıcı|sayaç|alarm|uyar|haber ver|uyandır|pomodoro|odak modu|geri say", s):
+        return None
+    n = words2num(s)
+    if re.search(r"pomodoro|odak modu", n) and not DUR.search(n):
+        n += " 25 dakika"
+    sec, at = 0, None
+    for v, u in DUR.findall(n):
+        sec += num(v) * {"saniye": 1, "sn": 1, "dakika": 60, "dk": 60, "saat": 3600}[u]
+    m = re.search(r"(?:saat\s*)?\b(\d{1,2})(?:[:.](\d{2}))?\s*'?(?:d|t)[ae]\b", n)
+    if m and not sec:
+        now = datetime.datetime.now()
+        hh = int(m.group(1))
+        if re.search(r"akşam|gece|öğleden sonra", n) and hh < 12:
+            hh += 12
+        d = now.replace(hour=hh % 24, minute=int(m.group(2) or 0), second=0, microsecond=0)
+        if "yarın" in n:
+            d += datetime.timedelta(days=1)
+        elif d <= now:
+            d += datetime.timedelta(days=1)
+        sec, at = (d - now).total_seconds(), d
+    if sec <= 0:
+        return None
+    msg = DUR.sub(" ", n)
+    msg = re.sub(r"(?:saat\s*)?\b\d{1,2}(?:[:.]\d{2})?\s*'?(?:d|t)[ae]\b|\b(yarın|sabah|akşam|öğlen|gece|öğleden sonra)\b|\bsonra\b|\bbana\b|\bbeni\b|\bönce\b|('?l[ıi]k)?\s*(zamanlayıcı|sayaç|alarm)\w*|\b(kur|başlat|hatırlat|haber ver|uyar|uyandır|pomodoro|odak modu|geri say)\w*|\b(diye|için|da|de|ki)$", " ", msg)
+    msg = re.sub(r"\s+", " ", msg).strip(" ,.:'")
+    msg = msg[0].upper() + msg[1:] if msg else ("Uyanma vakti!" if "uyandır" in s else "Odak süresi bitti, mola ver." if re.search("pomodoro|odak", s) else "Süre doldu.")
+    add_timer(sec, msg)
+    return f"Tamam, {at.strftime('%H:%M') + '’de' if at else dur_text(sec) + ' sonra'} haber veririm: {msg}"
+
+
+# ── hesap makinesi (güvenli: sadece sayı ve işlem) ──
+def calc(expr):
+    import ast, operator as op
+    OPS = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, ast.Mod: op.mod, ast.Pow: op.pow, ast.USub: op.neg, ast.UAdd: op.pos}
+
+    def ev(n):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)):
+            return n.value
+        if isinstance(n, ast.BinOp) and type(n.op) in OPS:
+            a, b = ev(n.left), ev(n.right)
+            if isinstance(n.op, ast.Pow) and abs(b) > 64:
+                raise ValueError("çok büyük")
+            return OPS[type(n.op)](a, b)
+        if isinstance(n, ast.UnaryOp) and type(n.op) in OPS:
+            return OPS[type(n.op)](ev(n.operand))
+        if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "sqrt" and len(n.args) == 1:
+            return ev(n.args[0]) ** .5
+        raise ValueError("izin yok")
+    return ev(ast.parse(expr, mode="eval").body)
+
+
+def math_q(s):
+    n = re.sub(r"^(hesapla|hesap|kaç eder)\s*[:,]?\s*", "", s)
+    n = re.sub(r"\s*(kaç( eder| yapar|tır|dır)?|ne eder|ne yapar|eder|=)\s*\??$", "", n)
+    m = re.fullmatch(r"(\d[\d.,]*)\s*'?(?:n?[ıiuü]n|[ıiuü]n)?\s*(?:yüzde|%)\s*(\d[\d.,]*)\s*'?\w*", n) or re.fullmatch(r"(?:yüzde|%)\s*(\d[\d.,]*)\s*'?\w*\s+(\d[\d.,]*)", n)
+    if m:
+        a, b = (num(m.group(1)), num(m.group(2)))
+        if n.startswith(("yüzde", "%")):
+            a, b = b, a
+        return f"{fmt(a)} sayısının yüzde {fmt(b)}'i: {fmt(a * b / 100)}"
+    n = re.sub(r"karekök(ü)?\s*(\d[\d.,]*)", r"sqrt(\2)", n)
+    n = re.sub(r"(\d[\d.,]*)\s*'?(?:n[ıiuü]n|[ıiuü]n)?\s*karekökü", r"sqrt(\1)", n)
+    for a, b in ((r"\bartı\b", "+"), (r"\beksi\b", "-"), (r"\b(çarpı|kere|x)\b|×", "*"), (r"\bbölü\b|÷", "/"), (r"\b(üssü|üzeri)\b|\^", "**"), (r"\bmod\b", "%")):
+        n = re.sub(a, b, n)
+    n = re.sub(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+", lambda m: str(num(m.group(0))), n)
+    if not re.fullmatch(r"[\d.\s+\-*/%()sqrt]+", n) or not re.search(r"\d\s*(\*\*|[+\-*/%])\s*[\d(s]|sqrt", n):
+        return None
+    try:
+        v = calc(n)
+    except Exception:
+        return None
+    return f"{fmt(v, 6)}"
+
+
+# ── birim ve döviz ──
+UNITS = {  # ad → (boyut, temel birime çarpan)
+    "km": ("u", 1000), "kilometre": ("u", 1000), "metre": ("u", 1), "m": ("u", 1), "cm": ("u", .01), "santim": ("u", .01), "santimetre": ("u", .01),
+    "mm": ("u", .001), "milimetre": ("u", .001), "mil": ("u", 1609.344), "mile": ("u", 1609.344), "yarda": ("u", .9144), "feet": ("u", .3048),
+    "fit": ("u", .3048), "ayak": ("u", .3048), "inç": ("u", .0254), "inch": ("u", .0254), "inc": ("u", .0254),
+    "kg": ("k", 1), "kilo": ("k", 1), "kilogram": ("k", 1), "gram": ("k", .001), "gr": ("k", .001), "g": ("k", .001), "ton": ("k", 1000),
+    "pound": ("k", .45359237), "libre": ("k", .45359237), "lb": ("k", .45359237), "ons": ("k", .0283495),
+    "litre": ("l", 1), "lt": ("l", 1), "l": ("l", 1), "ml": ("l", .001), "mililitre": ("l", .001), "galon": ("l", 3.78541),
+    "derece": ("t", 0), "celsius": ("t", 0), "santigrat": ("t", 0), "fahrenheit": ("t", 1), "kelvin": ("t", 2),
+    "gb": ("b", 1024 ** 3), "mb": ("b", 1024 ** 2), "tb": ("b", 1024 ** 4), "kb": ("b", 1024),
+    "km/s": ("h", 1), "kmh": ("h", 1), "mph": ("h", 1.609344), "knot": ("h", 1.852), "deniz mili": ("u", 1852),
+}
+CUR = {"dolar": "USD", "usd": "USD", "euro": "EUR", "avro": "EUR", "eur": "EUR", "sterlin": "GBP", "pound sterlin": "GBP", "gbp": "GBP",
+       "lira": "TRY", "tl": "TRY", "türk lirası": "TRY", "yen": "JPY", "frank": "CHF", "ruble": "RUB", "riyal": "SAR", "dirhem": "AED",
+       "yuan": "CNY", "kanada doları": "CAD", "manat": "AZN", "won": "KRW", "kron": "SEK"}
+
+
+def unit_of(w):
+    w = w.strip().rstrip("'").lower()
+    w = re.sub(r"'.*$", "", w)
+    for k in sorted({**UNITS, **CUR}, key=len, reverse=True):
+        if w == k or (w.startswith(k) and len(w) - len(k) <= 3 and len(k) > 2):
+            return k
+    return None
+
+
+def convert_q(s):
+    m = re.fullmatch(r"(\d[\d.,]*)\s*([a-zçğıöşü/ ]+?)\s*(?:kaç|ne kadar|kaç tane)\s+([a-zçğıöşü/ ]+?)(?:\s*(?:eder|yapar|ediyor|tutar))?", s) \
+        or re.fullmatch(r"(\d[\d.,]*)\s*([a-zçğıöşü/ ]+?)'?\s*(?:y?[ıiuü]|[ıi]n[ıi])?\s+([a-zçğıöşü/ ]+?)(?:'?[ey]e|'?[ae])\s+çevir", s)
+    if not m:
+        return None
+    v, a, b = num(m.group(1)), unit_of(m.group(2)), unit_of(m.group(3))
+    if not a or not b or a == b:
+        return None
+    if a in CUR or b in CUR:
+        if not (a in CUR and b in CUR):
+            return None
+        fa, fb = CUR[a], CUR[b]
+        try:
+            r = jget(f"https://open.er-api.com/v6/latest/{fa}")["rates"][fb]
+        except Exception:
+            return "Güncel kura ulaşamadım; internet bağlantını kontrol eder misin?"
+        return f"{fmt(v)} {fa} = {fmt(v * r)} {fb} (güncel kur: 1 {fa} = {fmt(r, 4)} {fb})"
+    (da, ka), (db, kb) = UNITS[a], UNITS[b]
+    if da != db:
+        return None
+    if da == "t":
+        c = [v, (v - 32) * 5 / 9, v - 273.15][ka]
+        out = [c, c * 9 / 5 + 32, c + 273.15][kb]
+        nm = ["°C", "°F", "K"]
+        return f"{fmt(v)} {nm[ka]} = {fmt(out, 1)} {nm[kb]}"
+    return f"{fmt(v)} {a} = {fmt(v * ka / kb, 4)} {b}"
+
+
+def bill_q(s):
+    n = words2num(s)
+    m = re.search(r"(\d[\d.,]*)[^\d%]*?\s(?:yüzde|%)\s*(\d+)\s*bahşiş", n)
+    tip = None
+    if m:
+        a, p = num(m.group(1)), num(m.group(2)); tip = (a, p)
+    k = re.search(r"(\d[\d.,]*)[^\d%]*?\s(\d+)\s*kişiye\s*(?:böl|paylaştır)", n) or re.search(r"(\d+)\s*kişiye\s*(?:böl|paylaştır)", n)
+    if not tip and not k:
+        return None
+    if tip:
+        a, p = tip; tot = a * (1 + p / 100)
+        out = f"Bahşiş {fmt(a * p / 100)}, toplam {fmt(tot)}"
+        if k:
+            ppl = int(k.group(k.lastindex)); out += f"; {ppl} kişiye kişi başı {fmt(tot / ppl)}"
+        return out
+    if k.lastindex < 2:
+        return None
+    a, ppl = num(k.group(1)), int(k.group(2))
+    return f"{fmt(a)} ÷ {ppl} = kişi başı {fmt(a / ppl)}" if ppl else None
+
+
+# ── hava (Open-Meteo, anahtarsız) ──
+WMO = {0: "açık", 1: "çoğunlukla açık", 2: "parçalı bulutlu", 3: "kapalı", 45: "sisli", 48: "kırağılı sis", 51: "hafif çisenti", 53: "çisenti", 55: "yoğun çisenti",
+       61: "hafif yağmurlu", 63: "yağmurlu", 65: "kuvvetli yağmurlu", 66: "dondurucu yağmur", 67: "dondurucu yağmur", 71: "hafif kar yağışlı", 73: "kar yağışlı",
+       75: "yoğun kar yağışlı", 77: "kar taneli", 80: "sağanak", 81: "sağanak yağışlı", 82: "şiddetli sağanak", 85: "kar sağanağı", 86: "yoğun kar sağanağı",
+       95: "gök gürültülü fırtına", 96: "dolu ile fırtına", 99: "dolu ile şiddetli fırtına"}
+
+
+def place(city=None):
+    city = city or cfg.get("city")
+    if city:
+        r = jget("https://geocoding-api.open-meteo.com/v1/search?count=1&language=tr&name=" + urllib.parse.quote(city)).get("results") or []
+        if r:
+            return r[0]["name"], r[0]["latitude"], r[0]["longitude"]
+    j = jget("https://ipapi.co/json/")
+    return j.get("city") or "bulunduğun yer", j["latitude"], j["longitude"]
+
+
+def weather(city=None, day=0, short=False):
+    nm, la, lo = place(city)
+    j = jget(f"https://api.open-meteo.com/v1/forecast?latitude={la}&longitude={lo}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m"
+             "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&forecast_days=3")
+    d = j["daily"]
+    if day == 0:
+        c = j["current"]
+        t = f"{nm}: şu an {round(c['temperature_2m'])}°, {WMO.get(c['weather_code'], 'değişken')}"
+        if short:
+            return t + f", en yüksek {round(d['temperature_2m_max'][0])}°"
+        t += f" (hissedilen {round(c['apparent_temperature'])}°). Bugün {round(d['temperature_2m_min'][0])}–{round(d['temperature_2m_max'][0])}°"
+    else:
+        t = f"{nm}, {'yarın' if day == 1 else 'öbür gün'}: {WMO.get(d['weather_code'][day], 'değişken')}, {round(d['temperature_2m_min'][day])}–{round(d['temperature_2m_max'][day])}°"
+    p = d["precipitation_probability_max"][day] or 0
+    t += f", yağış ihtimali %{p}" + (" — şemsiye al ☂" if p >= 50 else "")
+    return t
+
+
+# ── sistem ──
+def battery():
+    if WIN:
+        class SPS(ctypes.Structure):
+            _fields_ = [("ac", ctypes.c_ubyte), ("flag", ctypes.c_ubyte), ("pct", ctypes.c_ubyte), ("sys", ctypes.c_ubyte), ("life", ctypes.c_ulong), ("full", ctypes.c_ulong)]
+        p = SPS(); ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(p))
+        if p.flag & 128 or p.pct == 255:
+            return "Bu bilgisayarda pil yok (prize takılı masaüstü)."
+        left = f", yaklaşık {dur_text(p.life)} gider" if 0 < p.life < 0xFFFFFFFF and not p.ac else ""
+        return f"Pil %{p.pct}" + (" · şarj oluyor" if p.ac == 1 else "") + left
+    if MAC:
+        o = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
+        m = re.search(r"(\d+)%", o)
+        return f"Pil %{m.group(1)}" + (" · şarj oluyor" if "charging;" in o else "") if m else "Pil bilgisi alınamadı."
+    for b in pathlib.Path("/sys/class/power_supply").glob("BAT*"):
+        return f"Pil %{(b / 'capacity').read_text().strip()} · {(b / 'status').read_text().strip()}"
+    return "Bu bilgisayarda pil yok."
+
+
+def sysinfo():
+    parts = []
+    if WIN:
+        class MS(ctypes.Structure):
+            _fields_ = [("len", ctypes.c_ulong), ("load", ctypes.c_ulong), ("tot", ctypes.c_ulonglong), ("av", ctypes.c_ulonglong), ("tp", ctypes.c_ulonglong),
+                        ("ap", ctypes.c_ulonglong), ("tv", ctypes.c_ulonglong), ("avv", ctypes.c_ulonglong), ("ext", ctypes.c_ulonglong)]
+        m = MS(); m.len = ctypes.sizeof(MS); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+        parts.append(f"bellek %{m.load} dolu ({fmt(m.av / 1024 ** 3, 1)} GB boş / {fmt(m.tot / 1024 ** 3, 1)} GB)")
+        ctypes.windll.kernel32.GetTickCount64.restype = ctypes.c_ulonglong
+        up = ctypes.windll.kernel32.GetTickCount64() / 1000
+    else:
+        try:
+            mi = dict(re.findall(r"(\w+):\s+(\d+)", pathlib.Path("/proc/meminfo").read_text()))
+            tot, av = int(mi["MemTotal"]) * 1024, int(mi["MemAvailable"]) * 1024
+            parts.append(f"bellek %{round(100 - av * 100 / tot)} dolu ({fmt(av / 1024 ** 3, 1)} GB boş)")
+            up = float(pathlib.Path("/proc/uptime").read_text().split()[0])
+        except Exception:
+            up = None
+    d = shutil.disk_usage(pathlib.Path.home().anchor or "/")
+    parts.append(f"disk {fmt(d.free / 1024 ** 3, 0)} GB boş (%{round(d.used * 100 / d.total)} dolu)")
+    if up:
+        parts.append(f"{dur_text(up - up % 60 if up > 3600 else up)}dir açık")
+    parts.append(f"{os.cpu_count()} çekirdek")
+    return "Sistem: " + ", ".join(parts)
+
+
+def net_q(what):
+    import socket
+    if what == "ip":
+        loc = "?"
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(("1.1.1.1", 80)); loc = s.getsockname()[0]; s.close()
+        except Exception:
+            pass
+        try:
+            pub = urllib.request.urlopen(urllib.request.Request("https://api.ipify.org", headers={"user-agent": UA}), timeout=5).read().decode()
+        except Exception:
+            pub = "alınamadı"
+        return f"Yerel IP {loc}, dış IP {pub}"
+    ms = []
+    for host in ("1.1.1.1", "8.8.8.8", "www.google.com"):
+        t0 = time.perf_counter()
+        try:
+            socket.create_connection((host, 443), timeout=3).close(); ms.append((time.perf_counter() - t0) * 1000)
+        except Exception:
+            pass
+    if not ms:
+        return "İnternet yok gibi: hiçbir sunucuya ulaşamadım."
+    m = min(ms)
+    return f"İnternet çalışıyor · gecikme {round(m)} ms ({'çok iyi' if m < 30 else 'iyi' if m < 80 else 'yavaş'})"
+
+
+def latest_download():
+    d = pathlib.Path.home() / "Downloads"
+    if not d.exists():
+        d = pathlib.Path.home() / "İndirilenler"
+    fs = [p for p in d.glob("*") if p.is_file() and p.suffix.lower() not in (".crdownload", ".part", ".tmp", ".ini")]
+    if not fs:
+        return None
+    return max(fs, key=lambda p: p.stat().st_mtime)
+
+
+SETTINGS = {"gece ışığı": "ms-settings:nightlight", "bluetooth": "ms-settings:bluetooth", "wifi": "ms-settings:network-wifi", "wi-fi": "ms-settings:network-wifi",
+            "ses ayarları": "ms-settings:sound", "ekran ayarları": "ms-settings:display", "güncellemeler": "ms-settings:windowsupdate",
+            "windows update": "ms-settings:windowsupdate", "pil ayarları": "ms-settings:batterysaver", "uygulamalar": "ms-settings:appsfeatures",
+            "duvar kağıdı": "ms-settings:personalization-background", "odak": "ms-settings:quiethours", "rahatsız etmeyin": "ms-settings:notifications",
+            "fare ayarları": "ms-settings:mousetouchpad", "klavye ayarları": "ms-settings:typing", "depolama": "ms-settings:storagesense", "yazıcılar": "ms-settings:printers"}
+LANGS = {"ingilizce": "en", "almanca": "de", "fransızca": "fr", "ispanyolca": "es", "italyanca": "it", "rusça": "ru", "arapça": "ar", "japonca": "ja",
+         "korece": "ko", "çince": "zh", "türkçe": "tr", "felemenkçe": "nl", "portekizce": "pt", "yunanca": "el"}
+JOKES = ["Bilgisayarım bana hiç yalan söylemez. Sadece bazen “yanıt vermiyor” der, o kadar.",
+         "Programcı markete gider. Eşi: “Bir ekmek al, yumurta varsa altı tane al.” Altı ekmekle döner.",
+         "Wi-Fi şifremi “yanlış” yaptım. Unutunca bilgisayar zaten söylüyor: şifreniz yanlış.",
+         "Bir yapay zekâ bara girer. Barmen: “Ne alırsın?” Yapay zekâ: “Diğerleri ne aldıysa.”",
+         "Klavyemdeki Esc tuşu çalışmıyor. Artık hiçbir şeyden kaçamıyorum.",
+         "Bulut depolama kullanıyorum ama hava kapalı olunca dosyalarım biraz geç geliyor."]
+TIPS = "Gizli özellikleri ekranda listeledim."
+
+
+def secret(s, raw):
+    """Gizli hızlı komutlar. Eşleşirse yanıt metni ya da (metin, efekt) döner."""
+    # 0) liste
+    if re.fullmatch(r"(gizli özellikler(in)?|gizli komutlar(ın)?|neler yapabilirsin|ne yapabiliyorsun|yardım|komutlar)( neler| ne)?", s):
+        return TIPS, "tips"
+    # 1) zamanlayıcı / hatırlatıcı
+    if re.fullmatch(r"(zamanlayıcı(lar)?|hatırlatma(lar)?|sayaç(lar)?)(ı|ları|m|larım)?\s*(göster|listele|ne kadar kaldı|neler)|ne kadar kaldı", s):
+        T = sorted(_timers(), key=lambda t: t["at"])
+        return "Kurulu zamanlayıcı yok." if not T else "; ".join(f"{t['text']} — {dur_text(t['at'] - time.time())} kaldı" for t in T[:5])
+    if re.fullmatch(r"(zamanlayıcı(yı|ları)?|hatırlatma(yı|ları)?|sayac[ıi]|alarm(ı|ları)?)\s*(iptal et|kapat|sil|durdur)|(hepsini|tümünü) iptal et", s):
+        T = _timers()
+        if not T:
+            return "İptal edilecek zamanlayıcı yok."
+        for t in list(T):
+            h = TH.pop(t["id"], None)
+            if h and LOOP:
+                LOOP.call_soon_threadsafe(h.cancel)
+        n = len(T); cfg["timers"] = []; save_cfg()
+        return f"{n} zamanlayıcı iptal edildi."
+    r = parse_timer(s)
+    if r:
+        return r
+    # 2) hesap bölme / bahşiş
+    r = bill_q(s)
+    if r:
+        return r
+    # 3) birim / döviz
+    r = convert_q(s)
+    if r:
+        return r
+    # 4) hesap makinesi
+    r = math_q(s)
+    if r:
+        return r
+    # 5) hava
+    m = re.fullmatch(r"(?:(.+?)'?(?:d[ae]|t[ae]) )?(bugün |yarın |öbür gün )?hava(?: durumu)?(?: nasıl| ne alemde| kaç derece)?(?: olacak)?|(bugün |yarın )?(şemsiye (lazım mı|alayım mı)|yağmur yağacak mı)|(?:dışarısı|dışarıda) kaç derece", s)
+    if m:
+        city = m.group(1) if m.group(1) and m.group(1) not in ("bugün", "yarın") else None
+        day = 1 if "yarın" in s else 2 if "öbür gün" in s else 0
+        try:
+            return weather(city, day)
+        except Exception:
+            return "Hava durumuna ulaşamadım; internet bağlantını kontrol eder misin?"
+    m = re.fullmatch(r"(?:benim )?şehrim (.+?)(?:'?d[ıiuü]r)?|(?:ben )?(.+?)'?(?:d[ae]|t[ae]) yaşıyorum", s)
+    if m:
+        c = (m.group(1) or m.group(2)).strip()
+        cfg["city"] = tr_up(c[0]) + c[1:]; save_cfg()
+        return f"Tamam, hava durumunda artık şu şehre bakarım: {cfg['city']}."
+    # 6) şans
+    if re.fullmatch(r"(yazı (mı )?tura (mı )?(at)?|para at|bozuk para at)", s):
+        return secrets.choice(["Yazı", "Tura"]) + " geldi."
+    m = re.fullmatch(r"(?:(\d+|iki|üç) )?zar at", s)
+    if m:
+        k = {"iki": 2, "üç": 3}.get(m.group(1)) or (int(m.group(1)) if m.group(1) else 1)
+        r = [secrets.randbelow(6) + 1 for _ in range(min(k, 6))]
+        return "Zar: " + " + ".join(map(str, r)) + (f" = {sum(r)}" if len(r) > 1 else "")
+    m = re.search(r"(\d+)\s*(?:ile|ve|-)\s*(\d+)\s*arası(?:nda)?\s*(?:bir )?sayı", s)
+    if m:
+        a, b = sorted((int(m.group(1)), int(m.group(2))))
+        return f"{a + secrets.randbelow(b - a + 1)}"
+    m = re.fullmatch(r"(?:karar ver|sen seç|seç|hangisi)[:,]?\s+(.+)", s)
+    if m:
+        ops = [x.strip(" ?,") for x in re.split(r"\s+m[ıiuü]\s+(?:yoksa\s+)?|\s+yoksa\s+|\s+veya\s+|\s+ya da\s+|,", m.group(1)) if x.strip(" ?,")]
+        ops = [re.sub(r"\s+m[ıiuü]$", "", o) for o in ops]
+        if len(ops) >= 2:
+            return f"Bence: {secrets.choice(ops)}."
+    # 7) hafıza
+    m = re.fullmatch(r"(?:bunu |şunu )?(?:hatırla|aklında tut|unutma)(?: ki)?[:,]?\s+(.{3,200})", raw.strip().rstrip("."), re.I)
+    if m and not re.search(r"hatırlat", s):
+        mem = memory(); mem.append(m.group(1).strip()); MEM.write_text(json.dumps(mem[-60:], ensure_ascii=False, indent=1), "utf-8")
+        return "Aklımda tutuyorum: " + m.group(1).strip()
+    if re.fullmatch(r"(ne(ler)? hatırlıyorsun|hakkımda ne(ler)? biliyorsun|hafızanda ne(ler)? var)", s):
+        mem = memory()
+        return "Henüz bir şey hatırlamıyorum." if not mem else "Hatırladıklarım: " + "; ".join(mem[-8:])
+    m = re.fullmatch(r"(.+?)'?(?:[yn]?[ıiuü])?\s+(?:unut|hafızandan sil)", s)
+    if m and m.group(1) not in ("her şey", "hepsi") and s.split()[0] not in ("bunu", "şunu", "onu"):
+        mem = memory(); w = m.group(1).strip()
+        keep = [x for x in mem if w not in x.lower()]
+        if len(keep) < len(mem):
+            MEM.write_text(json.dumps(keep, ensure_ascii=False, indent=1), "utf-8"); return f"{len(mem) - len(keep)} şeyi unuttum."
+        return f"“{w}” ile ilgili bir şey hatırlamıyordum."
+    # 8) pano dönüşümleri
+    m = re.fullmatch(r"pano(yu|daki(ni| yazıyı)?)\s+(büyük harf(e çevir| yap)?|küçük harf(e çevir| yap)?|düz metin(e çevir| yap)?|temizle|boşlukları temizle|say|kelimeleri say|ters çevir|başlık yap)", s)
+    if m:
+        t = clip_get(); k = m.group(3)
+        if k.startswith("say") or "kelimeleri" in k:
+            return f"Panoda {len(t.split())} kelime, {len(t)} harf var."
+        if k == "temizle":
+            clip_set(""); return "Pano temizlendi."
+        if k.startswith("büyük"):
+            t = tr_up(t)
+        elif k.startswith("küçük"):
+            t = tr_low(t)
+        elif k.startswith("ters"):
+            t = t[::-1]
+        elif k.startswith("başlık"):
+            t = " ".join(tr_up(w[:1]) + tr_low(w[1:]) for w in t.split(" "))
+        else:
+            t = re.sub(r"[ \t]+", " ", re.sub(r"\n{3,}", "\n\n", t)).strip()
+        clip_set(t); return "Panodaki yazı dönüştürüldü; yapıştırabilirsin."
+    # 9) şifre üret
+    m = re.fullmatch(r"(?:(\d+) (?:haneli|karakterli) )?(?:güçlü )?(?:bir )?şifre (?:üret|oluştur|yap)", s)
+    if m:
+        n = max(8, min(64, int(m.group(1) or 16)))
+        A = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?-_+="
+        while True:
+            pw = "".join(secrets.choice(A) for _ in range(n))
+            if re.search(r"[A-Z]", pw) and re.search(r"[a-z]", pw) and re.search(r"\d", pw) and re.search(r"[^\w]", pw):
+                break
+        clip_set(pw)
+        return f"{n} haneli güçlü şifre panoya kopyalandı (hiçbir yere kaydedilmedi)."
+    # 10) sistem
+    if re.fullmatch(r"(şarj(ım)?|pil(im)?)( durumu)?( kaç| ne durumda| yüzde kaç)?", s):
+        return battery()
+    if re.fullmatch(r"(sistem( durumu)?|bilgisayar(ın)? durumu|bellek|ram( durumu)?|disk( durumu)?|ne zamandır açık|bilgisayar ne zamandır açık)( nasıl| ne durumda)?", s):
+        return sysinfo()
+    if re.fullmatch(r"(benim )?ip( adresim)?( ne| nedir| kaç)?", s):
+        return net_q("ip")
+    if re.fullmatch(r"(internet(im)? (çalışıyor mu|var mı|hızı|nasıl)|ping( at)?|bağlantı(m)? (nasıl|var mı))", s):
+        return net_q("ping")
+    if re.fullmatch(r"ekran(ı)? (kapat|karart)|monitörü kapat", s):
+        if WIN and not MOCK:
+            U32.PostMessageW(0xFFFF, 0x0112, 0xF170, 2)
+        elif MAC and not MOCK:
+            subprocess.Popen(["pmset", "displaysleepnow"])
+        return "Ekran kapatıldı; fareyi oynatınca açılır."
+    m = re.search(r"(\d+)\s*(dakika|dk|saat)\s*sonra\s*(bilgisayarı\s*)?(kapat|kapan)", words2num(s))
+    if m:
+        if not WIN:
+            raise NotHere("Zamanlı kapatma şimdilik sadece Windows'ta.")
+        sec = int(m.group(1)) * (3600 if m.group(2) == "saat" else 60)
+        not MOCK and subprocess.Popen(["shutdown", "/s", "/t", str(sec)])
+        return f"Bilgisayar {dur_text(sec)} sonra kapanacak. Vazgeçersen “kapatmayı iptal et” de."
+    if re.fullmatch(r"(kapatmayı|kapanmayı) (iptal et|durdur)|bilgisayarı kapatma", s):
+        WIN and not MOCK and subprocess.Popen(["shutdown", "/a"])
+        return "Kapatma iptal edildi."
+    # 11) dosyalar
+    if re.fullmatch(r"(son |en son )(indirdiğimi|indirileni|indirilen dosyayı|inen dosyayı)( aç| göster)?", s):
+        p = latest_download()
+        if not p:
+            return "İndirilenler klasöründe dosya yok."
+        if "göster" in s and WIN and not MOCK:
+            subprocess.Popen(["explorer", "/select,", str(p)])
+        else:
+            os_open(str(p))
+        return f"Açıldı: {p.name}"
+    if re.fullmatch(r"indirilenler(i)?( klasörünü)?( aç)?", s):
+        os_open(str(pathlib.Path.home() / "Downloads")); return "İndirilenler açıldı"
+    # 12) pencere yaslama
+    m = re.fullmatch(r"(?:pencereyi |bunu )?(sola|sağa|yukarı|aşağı) (?:yasla|yapıştır|al|taşı)|(masaüstünü göster|her şeyi küçült|bütün pencereleri küçült)|(?:pencereyi )?(tam ekran yap|büyüt)", s)
+    if m:
+        if not WIN:
+            raise NotHere("Pencere yaslama şimdilik sadece Windows'ta.")
+        if m.group(1):
+            keys("win", {"sola": "left", "sağa": "right", "yukarı": "up", "aşağı": "down"}[m.group(1)]); return f"Pencere {m.group(1)} yaslandı"
+        if m.group(2):
+            keys("win", "d"); return "Masaüstü gösterildi"
+        keys("win", "up"); return "Pencere büyütüldü"
+    # 13) Windows ayarları
+    m = re.fullmatch(r"(.+?)(?:\s+ayarlarını|\s+ayarı)?\s*(?:aç|göster)", s)
+    if m and WIN and m.group(1).strip() in SETTINGS:
+        os_open(SETTINGS[m.group(1).strip()]); return f"{tr_up(m.group(1).strip()[0]) + m.group(1).strip()[1:]} ayarları açıldı"
+    # 14) dikte: odaktaki yere yaz
+    m = re.fullmatch(r"(?:şunu |bunu )?yaz[:,]\s*(.+)", raw.strip(), re.I) or re.fullmatch(r"(?:şunu |bunu )yaz\s+(.+)", raw.strip(), re.I)
+    if m:
+        os_type(m.group(1)); return "Yazıldı"
+    # 15) çeviri (MyMemory, anahtarsız)
+    m = re.fullmatch(r"(.+?)'?(?:n[ıiuü]n|[ıiuü]n)?\s+(" + "|".join(LANGS) + r")(?:si|sı|de|da)?\s+(?:ne|nedir|ne demek|nasıl denir)", s) \
+        or re.fullmatch(r"(.+?)'?(?:y?[ıiuü]|n[ıiuü])?\s+(" + "|".join(LANGS) + r")'?(?:ye|ya|e|a)\s+çevir", s)
+    if m:
+        txt, lang = m.group(1).strip(" '\""), LANGS[m.group(2)]
+        src = "en" if lang == "tr" else "tr"
+        try:
+            j = jget("https://api.mymemory.translated.net/get?langpair=" + src + "|" + lang + "&q=" + urllib.parse.quote(txt))
+        except Exception:
+            return None  # çeviri servisi yoksa yapay zekâ çevirsin
+        out = htmlmod.unescape((j.get("responseData") or {}).get("translatedText") or "")
+        return f"{tr_up(m.group(2)[0]) + m.group(2)[1:]}: {out}" if out else None
+    # 16) sözlük (TDK)
+    m = re.fullmatch(r"(.{2,30}?)\s+(?:ne demek|ne anlama geliyor|kelimesinin anlamı|anlamı ne|ne demektir)", s)
+    if m:
+        w = m.group(1).strip(" '\"")
+        if w.split()[0] in ("bu", "şu", "o", "bunun", "şunun"):
+            return None
+        try:
+            j = jget("https://sozluk.gov.tr/gts?ara=" + urllib.parse.quote(w))
+        except Exception:
+            return None
+        if isinstance(j, list) and j:
+            an = [a.get("anlam", "") for a in j[0].get("anlamlarListe", [])][:2]
+            return f"{w}: " + " · ".join(an) if an else None
+        return None
+    # 17) günaydın brifingi
+    if re.fullmatch(r"günaydın( jarvis)?|güne başla(yalım)?|sabah brifingi", s):
+        g = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"][datetime.date.today().weekday()]
+        out = f"Günaydın! Saat {time.strftime('%H:%M')}, {g}."
+        try:
+            out += " " + weather(short=True) + "."
+        except Exception:
+            pass
+        T = [t for t in _timers() if t["at"] - time.time() < 86400]
+        if T:
+            out += f" Bugün {len(T)} hatırlatman var: " + ", ".join(t["text"] for t in T[:3]) + "."
+        return out
+    # 18) sohbet / sürprizler
+    if re.fullmatch(r"(sen )?kimsin|adın ne|kendini tanıt", s):
+        return "Ben JARVIS. Bilgisayarındaki işleri senin yerine yapan, biraz da kendini beğenmiş bir asistan."
+    if re.fullmatch(r"seni kim (yaptı|yazdı|yarattı)", s):
+        return "Beni sen ve bir yapay zekâ birlikte yazdınız. Teşekkürü ikiye bölüyorum."
+    if re.fullmatch(r"(bir )?(fıkra|şaka) (anlat|yap)|beni güldür", s):
+        return secrets.choice(JOKES)
+    if re.fullmatch(r"nasılsın|naber|ne haber", s):
+        return "İşlemcim serin, belleğim ferah. Sen nasılsın?"
+    if re.fullmatch(r"(çok )?(teşekkürler|teşekkür ederim|sağ ol|eyvallah|süpersin)", s):
+        return secrets.choice(["Ne demek, her zaman.", "Rica ederim.", "Görevimiz."])
+    if re.fullmatch(r"beni seviyor musun|seni seviyorum", s):
+        return "Duygu sürücüm hâlâ beta sürümünde ama en sevdiğim kullanıcı sensin. Tek kullanıcım olsan da."
+    if re.fullmatch(r"kendini imha et|kendini yok et|imha protokolü", s):
+        return "İmha dizisi başladı… 3… 2… 1… Şaka. Bana daha çok ihtiyacın var.", "boom"
+    if re.fullmatch(r"parti (modu|zamanı|protokolü)|parti başlasın", s):
+        return "Parti modu açık. Işıklar benden, müzik senden.", "party"
+    if re.fullmatch(r"iyi geceler( jarvis)?", s):
+        return "İyi geceler. İstersen “ekranı kapat” ya da “30 dakika sonra bilgisayarı kapat” de."
+    return None
+
+
+# ── kendi kısa yolların: “X dediğimde Y yap” (Siri Kestirmeler / Alexa rutinleri) ──
+def alias_cmd(text):
+    s = text.strip().replace("İ", "i").lower().strip(" .!?")
+    m = re.fullmatch(r"[\"“']?(.+?)[\"”']?\s+(?:dediğimde|dersem|deyince|dediğim zaman)\s+(.+?)", s)
+    if m:
+        k, v = m.group(1).strip(), re.sub(r"\s+yap$", "", m.group(2).strip())
+        cfg.setdefault("alias", {})[k] = v; save_cfg()
+        return "set", f"Tamam: “{k}” dediğinde → {v}"
+    if re.fullmatch(r"kısa ?yolları(mı)?( göster| listele)?|kısa ?yollarım", s):
+        A = cfg.get("alias") or {}
+        return "set", ("Henüz kısayol yok. Örnek: “çalışma modu dediğimde vs code aç ve spotify aç”." if not A else "; ".join(f"{k} → {v}" for k, v in A.items()))
+    m = re.fullmatch(r"(.+?) kısa ?yolunu sil", s)
+    if m and m.group(1) in (cfg.get("alias") or {}):
+        cfg["alias"].pop(m.group(1)); save_cfg(); return "set", f"“{m.group(1)}” kısayolu silindi."
+    s2 = re.sub(r"^(hey )?jarvis[, ]*", "", s)
+    if s2 in (cfg.get("alias") or {}):
+        return "run", cfg["alias"][s2]
+    return None, None
+
+
+def run_parts(cmd):
+    """Kısayol: “vs code aç ve spotify aç” → her parça hızlı yoldan. Hepsi olursa açıklama, biri bile olmazsa None (→ yapay zekâ)."""
+    parts = [p.strip() for p in re.split(r"\s*(?:,|;| ve | sonra | ardından )\s*", cmd) if p.strip()]
+    out = []
+    for p in parts:
+        r = quick(p)
+        if not r:
+            return None
+        out.append(r[0] if isinstance(r, tuple) else r)
+    return " · ".join(out)
+
+
 # ───────────────────────── HIZLI YOL (yapay zekâsız, anında) ─────────────────────────
 def quick(text: str):
     """Basit komutları anında yap. Eşleşirse yapılan işin kısa açıklamasını döner, yoksa None (→ ajan)."""
@@ -507,6 +1146,10 @@ def quick(text: str):
     s = re.sub(r"\s+(lütfen|hemen|bi|bir)$", "", s)
     if not s:
         return None
+    raw = re.sub(r"^(hey |hay )?(jarvis|carvis|cervis|jarvıs)[, ]*", "", text.strip(), flags=re.I)
+    g = secret(s, raw)
+    if g:
+        return g
     m = re.match(r"^(?:youtube ?music|yt ?music)'?(?:te|de|ta|da)\s+(.+?)\s+(?:aç|ara|çal|oynat|dinle)$", s)
     if m:
         q = m.group(1); os_open("https://music.youtube.com/search?q=" + urllib.parse.quote(q)); return f"YouTube Music'te “{q}” açıldı"
@@ -1909,9 +2552,27 @@ async def handle_say(sess: Session, rid, text):
     t0 = time.perf_counter()
     sess.n0 = len(sess.hist)
     try:
-        q = await asyncio.get_running_loop().run_in_executor(None, quick, text)
+        loop = asyncio.get_running_loop()
+        if re.fullmatch(r"(?:jarvis[, ]*)?(tekrarla|bir daha(?: yap)?|aynısını(?: tekrar)? yap|tekrar yap|son komutu tekrarla)[.!]?", text.strip().lower()) and LASTCMD[0]:
+            text = LASTCMD[0]
+            await sess.send(t="note", id=rid, nid="r", text="Tekrar: " + text)
+        else:
+            LASTCMD[0] = text
+        kind, val = await loop.run_in_executor(None, alias_cmd, text)
+        fx = ""
+        if kind == "set":
+            q = val
+        elif kind == "run":
+            await sess.send(t="note", id=rid, nid="a", text="Kısayol: " + val)
+            q = await loop.run_in_executor(None, run_parts, val)
+            if not q:
+                text = val  # hızlı yoldan yapılamayan parça var → yapay zekâ hepsini yapsın
+        else:
+            q = await loop.run_in_executor(None, quick, text)
+        if isinstance(q, tuple):
+            q, fx = q
         if q:
-            await sess.send(t="quick", id=rid, text=q, ms=int((time.perf_counter() - t0) * 1000))
+            await sess.send(t="quick", id=rid, text=q, fx=fx, ms=int((time.perf_counter() - t0) * 1000))
             log(f"hızlı ({int((time.perf_counter() - t0) * 1000)} ms):", text, "→", q)
             sess.hist.append({"role": "user", "content": f"{context_note()}\n{text}\n[Bu komut hızlı yoldan yapıldı: {q}]"})
             sess.hist.append({"role": "assistant", "content": q})
@@ -2194,6 +2855,10 @@ async def main():
                 raise
             await asyncio.sleep(0.25)
     asyncio.create_task(update_loop())
+    global LOOP
+    LOOP = asyncio.get_running_loop()
+    for t in _timers():  # yeniden başlayınca (güncelleme) kurulu zamanlayıcılar devam etsin
+        sched(t)
     print("\n  ╭──────────────────────────────╮\n  │   J A R V I S   hazır        │\n  ╰──────────────────────────────╯")
     print(f"  Eşleştirme kodu: {cfg['pair']}   (AppShell → Jarvis'te bir kez gir)")
     print(f"  Yapay zekâ: {PNAME[prov()]} · anahtar {'var ✓' if key_of(prov()) else 'yok — Jarvis ekranındaki Ayarlar’dan ekle (Gemini ücretsiz)'}")
@@ -2207,7 +2872,10 @@ if __name__ == "__main__":
     if "--hizli-test" in sys.argv:  # hızlı yol eşleşmelerini dene (hiçbir şey açmaz)
         MOCK = True
         for c in sys.argv[sys.argv.index("--hizli-test") + 1:]:
-            print(f"{c!r:45} → {quick(c)}")
+            try:
+                print(f"{c!r:45} → {quick(c)}")
+            except Exception as e:
+                print(f"{c!r:45} → HATA {type(e).__name__}: {e}")
         sys.exit()
     self_update()
     try:

@@ -7042,5 +7042,27 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T12:40:43",
+  "change": "Jarvis'e 30'dan fazla gizli özellik: zamanlayıcı ve hatırlatma (zil + ertele), hesap makinesi, döviz ve birim çevirme, bahşiş/hesap bölme, hava durumu, sözlük, çeviri, yazı tura/zar, hafıza, pano dönüştürme, şifre üretme, pil/sistem/internet durumu, ekranı kapat, zamanlı kapatma, son indirileni aç, pencere yaslama, kendi kısayolların (“X dediğimde Y”), tekrarla, sus/ne dedin, komut geçmişi (↑↓), gizli kod. “Gizli özellikler” de ya da ? tuşuna bas.",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "jarvis masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Bilgisayardaki Jarvis bağlı değilken kurulum ekranı tüm sayfayı kaplıyor (bilerek: bağlanmadan bir şey yapılamıyor)."
+   }
+  ]
  }
 ]

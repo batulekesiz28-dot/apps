@@ -95,3 +95,13 @@ Zoey OS: sesle konuşulan, kalıcı hafızalı, yaptığı işi görsel olarak g
 - **Duymama sebepleri:** tarayıcının konuşma servisi hata verince (ağ engeli, Brave/Opera gibi tarayıcılar, mikrofon yok) ekranda hiçbir şey yazmıyordu; kesinleşmemiş cümle gönderilmiyordu.
 - **Çözüm:** hatalar Türkçe açıklanıyor; kesinleşmemiş cümle de gönderiliyor; yeni “Yapay zekâyla dinleme”: ses kaydı (16 kHz WAV) → çekirdek → Groq Whisper (ücretsiz) ya da Gemini → yazı. Tarayıcı servisi çalışmazsa kendiliğinden buna geçer.
 - Kaynaklar: https://www.stork.ai/en/zoey-os · https://agent-finder.co/reviews/zoey-os · https://zoeyos.com/features/ · https://console.groq.com/docs/speech-to-text
+
+## Gizli özellikler (2026-11-29)
+Benzer asistanlarda en çok sevilen ama az bilinen özellikler incelendi; kopyalanmadı, Jarvis'e uyarlandı. Hepsi yapay zekâya gitmeden, anında çalışır (`secret()` + arayüz `local()`). “Gizli özellikler” de ya da `?` tuşuna bas → liste.
+- **Siri / Google Asistan / Alexa:** zamanlayıcı ve saatli hatırlatma (yeniden başlasa da kaybolmaz, 5 dk ertele), uyandırma, birim çevirme, yazı tura/zar/sayı, “karar ver”, “bir daha / tekrarla”, “ne dedin”, “sus” (fısıltı/sessiz yanıt), günaydın özeti (rutin), kendi kısayolların (“X dediğimde Y yap” — Siri Kestirmeler / Alexa rutinleri), hava ve şemsiye, sözlük, çeviri, sürpriz yanıtlar.
+- **Raycast:** hesap makinesi (yüzde, karekök), güncel döviz, bahşiş + hesap bölme, son indirilen dosya, sistem durumu, şifre üretici.
+- **PowerToys / Windows:** pano dönüştürme (büyük/küçük harf, düz metin, kelime say), pencere yaslama, ayar kısayolları, ekranı kapat, zamanlı kapatma.
+- **ChatGPT:** “bunu hatırla”, “ne hatırlıyorsun”, “X'i unut”.
+- **Terminal / oyun kültürü:** ↑↓ komut geçmişi, Ctrl+L yeni sohbet, Konami kodu.
+Kaynaklar: Tom's Guide (gizli Siri komutları), Which? (akıllı hoparlör komutları), Raycast kılavuzu ve sürüm notları (hesap makinesi 2.12), Open Interpreter belgeleri.
+

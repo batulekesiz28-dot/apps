@@ -34,7 +34,7 @@
   form.q button{flex-shrink:0;height:40px;padding:0 18px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:650}
   form.q button:focus-visible,.chip:focus-visible,.pv:focus-visible,.alt:focus-visible,.lnk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .recent{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--hover);font-size:13.5px;font-weight:550;color:var(--ink2)}
+  .chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:999px;background:var(--hover);font-size:13.5px;font-weight:550;color:var(--ink2)}
   .chip:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
   /* anahtar satırı */
   .key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--hover);font-size:14px;line-height:1.45;color:var(--ink2)}
@@ -79,7 +79,7 @@
   @keyframes sk{to{background-position:-200% 0}}
   .err{margin-top:30px;padding:18px;border-radius:14px;background:var(--hover);font-size:14.5px;line-height:1.55;color:var(--ink2)}
   .empty{margin-top:40px;text-align:center;color:var(--ink3);font-size:14.5px;line-height:1.6}
-  .empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+  .empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px;overflow-wrap:anywhere}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (max-width:640px){
     .wrap{padding:24px 16px 80px}h1{font-size:30px}

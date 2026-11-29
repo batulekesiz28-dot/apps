@@ -7479,5 +7479,53 @@
     "fix": "40px"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T19:40:00+03:00",
+  "change": "Denetçi çok daha sıkı: her uygulamada kod enjeksiyonu, çok uzun/boş yazı, art arda tıklama, internet kesilmesi, pencere boyutlandırma, klavyeyle gezinme, 320 px ekran ve bozuk kayıtla açılış deneniyor; Jarvis'e yazım hatası, İngilizce, sözle hesap, kandırma, anlamsız, belirsiz, çok uzun ve art arda soru testleri eklendi. Kayıtların her denemeden önce yedekleniyor. Bulduğu sorunlar düzeltildi.",
+  "scores": {
+   "Denetçi telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Nerede İzlenir telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Galeri telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "izle",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Çok uzun arama yazınca sayfa yana taşıyordu (son aramalar çipi ve “bulunamadı” başlığı)",
+    "fix": "Çip kırpılıyor, başlık satıra sığacak şekilde kırılıyor"
+   },
+   {
+    "app": "galeri",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Çok uzun aramada sonuç başlığı sayfayı yana taşıyordu",
+    "fix": "Başlık satır kırıyor"
+   },
+   {
+    "app": "hub",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "320 px ekranda üst çubuktaki “Yeni taslak” ekrandan taşıyordu",
+    "fix": "Çok dar ekranda arama sadece simge"
+   },
+   {
+    "app": "denetci",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Klavye odağı testi, halkası iç öğede çizilen galaksi simgelerini yanlışlıkla görünmüyor sayıyordu",
+    "fix": "Öğe + ilk iç öğeleri birlikte karşılaştırılıyor"
+   }
+  ]
  }
 ]

@@ -85,6 +85,8 @@
     .sc{gap:8px 12px}.mb{min-height:44px}.hi{min-height:56px}}
   @media (prefers-reduced-motion:reduce){.sp,.vd{animation:none}.dots i{animation:none;opacity:.7}}
   html[data-motion=off] .sp,html[data-motion=off] .vd{animation:none}
+.hmore{margin-top:6px;min-height:40px;padding:0 14px;border-radius:11px;background:none;border:0;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}.hmore:hover{color:var(--ink);background:var(--hover,rgba(127,127,127,.1))}
+.eng{line-height:1.55}
 </style>
 <script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
 <script src="../../shared/skin.js?v=20261129b"></script>
@@ -157,8 +159,9 @@ function setup(){const h=ls.get('munazara:hist',[]);const winTag=x=>{const w=x.v
       <div><p class="k">Rakip</p><div class="seg" role="group" aria-label="Rakip zorluğu">${segBtn('lvl','easy','Kolay')}${segBtn('lvl','mid','Orta')}${segBtn('lvl','hard','Zor')}</div></div>`:''}
       <div><p class="k">Dil</p><div class="seg" role="group" aria-label="Dil">${segBtn('lang','tr','Türkçe')}${segBtn('lang','en','English')}</div></div></div>
     <button class="go" data-start>Münazarayı başlat</button>
-    <p class="eng">Yapay zekâ: ${key()?'Claude (Netleştir’deki anahtarın)':'ücretsiz model'} · <a href="../netlestir/">${key()?'değiştir':'Claude anahtarı ekle'}</a></p>
-    ${h.length?`<section class="hist"><p class="k">Geçmiş münazaralar</p><ul>${h.map(x=>`<li><button class="hi" data-open="${esc(x.id)}"><b>${esc(x.motion)}</b>${winTag(x)}<small>${new Date(x.at).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</small></button></li>`).join('')}</ul></section>`:''}`}
+    <p class="eng">${key()?'Yapay zekâ: Claude (Netleştir’deki anahtarın) · <a href="../netlestir/">değiştir</a>':'Hemen başlayabilirsin — anahtar gerekmez, ücretsiz yapay zekâ kullanılır. <a href="../netlestir/">İstersen Claude ekle</a>'}</p>
+    ${h.length?`<section class="hist"><p class="k">Geçmiş münazaralar</p><ul>${(histAll?h:[...h.filter(x=>x.verdict),...h.filter(x=>!x.verdict)].slice(0,4)).map(x=>`<li><button class="hi" data-open="${esc(x.id)}"><b>${esc(x.motion)}</b>${winTag(x)}<small>${new Date(x.at).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</small></button></li>`).join('')}</ul>${!histAll&&h.length>4?`<button class="hmore" data-hall>Tümünü göster (${h.length})</button>`:''}</section>`:''}`}
+let histAll=false;
 function debate(){const done=D.sp.length,cur=ORDER[done],ph=PH[L()];const stepOn=cur?cur[0]:'verdict';
   const sp=D.sp.map(x=>`<article class="sp ${x.side}"><h3>${SIDE[L()][x.side]} · ${ph.find(p=>p[0]===x.ph)[1]}${x.you?`<em>${T('sen','you')}</em>`:''}</h3><p>${esc(x.text)}</p></article>`).join('');
   const waitingYou=!D.verdict&&cur&&D.mode==='you'&&cur[1]===D.side&&!busy;
@@ -197,6 +200,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.matches('[data-again]'))return start(D.motion);
   if(b.matches('[data-swap]')){cfg.side=D.side==='pro'?'con':'pro';save();return start(D.motion)}
   if(b.matches('[data-new]')){D=null;paint();scrollTo(0,0);return}
+  if('hall' in b.dataset){histAll=true;paint();return}
   if(b.dataset.open){const x=ls.get('munazara:hist',[]).find(y=>y.id===b.dataset.open);if(x){D={...x};paint();scrollTo(0,0);if(!D.verdict)next()}}});
 document.addEventListener('input',e=>{if(e.target.id==='yt'){wc();D.draft=e.target.value}if(e.target.id==='mt'){cfg.motion=e.target.value;save()}});
 document.addEventListener('keydown',e=>{if(e.target.id==='yt'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sendYou()}if(e.target.id==='mt'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('[data-start]')?.click()}});

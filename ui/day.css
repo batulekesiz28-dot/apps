@@ -54,7 +54,7 @@
   .dc-w{top:calc(64px + env(safe-area-inset-top));padding:0 10px}
   .dc{max-height:calc(100vh - 130px);border-radius:20px}
   .dc-h{flex-wrap:wrap;padding:16px 10px 8px 16px}.dc-seg{order:3;width:100%}.dc-seg button{flex:1;height:36px}
-  .dc-x{width:40px;height:40px}.dc-c{width:28px;height:28px}.dc-c::after{inset:7px}
+  .dc-x{width:40px;height:40px}.dc-c{width:40px;height:40px;border:6px solid transparent;margin:-6px;background-clip:padding-box}.dc-c::after{inset:7px}
   .dc-m{opacity:1;width:40px;height:40px}.dc-e{height:36px}.dc-t{min-height:48px}.dc-add input{height:44px}
   .dc-all,.dc-dn,.dc-off{min-height:40px}.dc-f select{min-height:40px}
 }

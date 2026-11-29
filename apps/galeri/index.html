@@ -397,7 +397,7 @@ async function aiAll(){if(aiBusy||!aiOn())return;const todo=live().filter(x=>(x.
   catch(e){aiErr=e.message;console.warn('etiket',e)}
   aiBusy=false;paintAi();render();if(gemKey())embEnsure(live()).catch(()=>{})}
 function paintAi(){const s=$('#sub');if(!s)return;let a=s.querySelector('.aist');if(!a){a=document.createElement('span');a.className='aist';s.appendChild(a)}
-  a.textContent=aiBusy?` · Etiketleniyor ${aiDone}/${aiTot}`:aiErr?' · Etiketleme durdu (ayrıntı)':'';a.title=aiErr||'';a.style.cursor=aiErr?'pointer':'';a.onclick=aiErr?aiSheet:null}
+  a.textContent=aiBusy?` · Arka planda etiketleniyor ${aiDone}/${aiTot} — kullanmaya devam edebilirsin`:aiErr?' · Etiketleme durdu (ayrıntı)':'';a.title=aiErr||(aiBusy?'Fotoğraflara otomatik isim ve etiket veriliyor; bitince “deniz”, “doğum günü” gibi kelimelerle arayabilirsin':'');a.style.cursor=aiErr?'pointer':'';a.onclick=aiErr?aiSheet:null}
 function aiSheet(){$('.aik-bg')?.remove();$('.toast:not(#upT)')?.remove();const w=document.createElement('div');w.className='aik-bg';w.innerHTML=`<div class="aik" role="dialog" aria-modal="true" aria-labelledby="aikT">
   <h2 id="aikT">Otomatik isim ve etiket</h2><p>Her fotoğrafa içine bakıp kısa bir isim ve etiketler verilir; aramada “çiçek”, “deniz”, “kedi” yazınca bulunur. <b>Ücretsiz</b> Gemini anahtarı yeter (Google hesabınla, kart istemez).</p>
   <label><span>Gemini anahtarı ${gemKey()?'· kayıtlı ✓':''}<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz anahtar al ↗</a></span><input id="aikIn" type="password" autocomplete="off" placeholder="${gemKey()?'değiştirmek için yeni anahtarı yapıştır':'AIza… ya da AQ.…'}"></label>

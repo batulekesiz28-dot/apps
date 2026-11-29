@@ -71,6 +71,7 @@
   @media (max-width:600px){.wrap{padding:36px 16px 40px}h1{font-size:32px}.opts{grid-template-columns:1fr}.pane{padding:18px}.code-in{font-size:26px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   html[data-motion=off] *{transition:none!important;animation:none!important}
+.gds{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.gds::-webkit-details-marker{display:none}.gds span{margin-left:auto;font-weight:500;font-size:13px;color:var(--ink3,#71717a)}.gd[open] .gds span{visibility:hidden}@media (max-width:600px){.gds span{display:none}}
 </style>
 <script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
 <script src="../../shared/skin.js?v=20261129b"></script>
@@ -116,14 +117,14 @@ const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>ALPH[x
 
 /* ── ana ekran ── */
 function home(){stopTx();$('#rx').hidden=true;
-  $('#app').innerHTML=`<h1>Yansıt</h1><p class="sub">Bir ekranı başka bir cihazda göster: bilgisayarını televizyona, telefon kameranı bilgisayara. Görüntü cihazlar arasında doğrudan gider.</p>
+  $('#app').innerHTML=`<h1>Yansıt</h1><p class="sub">Bir ekranı başka bir cihazda göster.</p>
   <div class="opts"><button class="opt" data-go="tx">${ic('scr')}<b>Bu ekranı göster</b><small>${canScreen?'Ekranını, bir pencereyi ya da sekmeyi':AND?'Bu cihazın ekranını ya da kamerasını':'Bu cihazın kamerasını'} başka bir cihaza yansıt.</small></button>
     <button class="opt" data-go="rx">${ic('tv')}<b>Burada izle</b><small>Bu cihaz alıcı olsun: TV'de ya da bilgisayarda aç, çıkan kodu öbür cihaza gir.</small></button></div>
-  <section class="gd" id="gd"><h2>Telefon ya da tabletin ekranını yansıtmak</h2><p>Telefon ve tablet tarayıcıları (Android, iPad) ekranı paylaşamıyor — bu, tarayıcının sınırı. Cihazın kendi yansıtma özelliği hem çalışır hem en akıcısı:</p>
+  <details class="gd" id="gd"><summary class="gds">Telefon ya da tabletin ekranını mı yansıtacaksın? <span>Nasıl yapılır</span></summary><p>Telefon ve tablet tarayıcıları (Android, iPad) ekranı paylaşamıyor — bu, tarayıcının sınırı. Cihazın kendi yansıtma özelliği hem çalışır hem en akıcısı:</p>
     <details><summary>Android telefon / tablet → televizyon</summary><ol><li>Ekranın üstünden iki kez aşağı kaydırıp hızlı ayarları aç.</li><li><b>Smart View</b>, <b>Ekran yansıtma</b> ya da <b>Yayınla</b>'ya dokun.</li><li>Listeden televizyonu seç (TV'nin Chromecast ya da Miracast desteklemesi gerekir; ikisi aynı Wi-Fi'de olmalı).</li></ol></details>
     <details><summary>Android telefon / tablet → Windows bilgisayar</summary><ol><li>Bilgisayarda <b>Ayarlar → Sistem → Bu bilgisayara yansıtma</b>'yı aç (ilk seferde “Kablosuz Ekran” isteğe bağlı özelliğini ekle).</li><li>Telefonda <b>Smart View / Ekran yansıtma</b>'dan bilgisayarı seç.</li><li>Kabloyla ve en akıcısı: ücretsiz <a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener">scrcpy</a> (telefonu USB ile bağla, telefondan da kontrol edersin).</li></ol></details>
     <details><summary>iPhone / iPad → televizyon / Mac</summary><ol><li>Denetim Merkezi'ni aç (sağ üst köşeden aşağı kaydır).</li><li><b>Ekran Yansıtma</b>'ya dokun.</li><li>Apple TV'yi, AirPlay destekli TV'yi ya da Mac'i seç.</li></ol></details>
-    <details><summary>Bilgisayar → televizyon (bu uygulamasız)</summary><ol><li>Chrome'da sağ üst menü → <b>Yayınla…</b> → Chromecast'li TV'yi seç.</li><li>Windows'ta <b>Windows + K</b> → Miracast destekli TV'yi seç.</li></ol></details></section>
+    <details><summary>Bilgisayar → televizyon (bu uygulamasız)</summary><ol><li>Chrome'da sağ üst menü → <b>Yayınla…</b> → Chromecast'li TV'yi seç.</li><li>Windows'ta <b>Windows + K</b> → Miracast destekli TV'yi seç.</li></ol></details></details>
   <p class="note">Eşleşme için kısa bağlantı bilgisi ntfy.sh üzerinden geçer; görüntü hiçbir sunucuya gitmez. İki cihaz aynı Wi-Fi'deyse en iyi sonuç.</p>`}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(g.dataset.go==='tx')txUI();else if(g.dataset.go==='rx')rxStart();else if(g.dataset.go==='home'){location.hash='';home()}});
 

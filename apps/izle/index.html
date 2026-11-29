@@ -131,7 +131,7 @@ function paintKey(){const k=tmdbKey();$('#key').innerHTML=k?'':`<div class="key"
 
 /* ── arama ── */
 let RUN=0;
-async function search(q,pick){q=q.trim();if(!q)return;$('#q').value=q;remember(q);const my=++RUN;
+async function search(q,pick){q=q.trim();if(!q){const i=$('#q');i.focus();i.placeholder='Önce bir film ya da dizi adı yaz';i.animate?.([{translate:'0 0'},{translate:'-6px 0'},{translate:'6px 0'},{translate:'0 0'}],{duration:260});return}$('#q').value=q;remember(q);const my=++RUN;
   $('#out').innerHTML=`<div class="res"><div class="hero"><div class="po sk"></div><div><div class="sk" style="height:30px;width:60%"></div><div class="sk" style="height:14px;width:30%;margin-top:12px"></div><div class="sk" style="height:60px;margin-top:16px"></div></div></div></div>`;
   let cands=[],err=null;
   if(tmdbKey()){try{const j=await tm('search/multi',`&include_adult=false&query=${encodeURIComponent(q)}`);cands=(j.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv')}catch(e){err=e}}

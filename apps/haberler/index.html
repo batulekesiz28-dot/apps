@@ -52,7 +52,7 @@
 </style>
 <script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
 <script src="../../shared/skin.js?v=20261129b"></script>
-<link rel="stylesheet" href="feed.css?v=20261126c">
+<link rel="stylesheet" href="feed.css?v=20261129a">
 <link rel="stylesheet" href="reader.css?v=20261126c">
 <script src="../../shared/cors.js?v=20261126a"></script>
 <script src="../../shared/newswatch.js?v=20261126c"></script>
@@ -60,7 +60,7 @@
 </head>
 <body>
 <header class="hb" id="hb"><div class="hb-seg" role="group" aria-label="Görünüm"><button data-mode="feed" aria-pressed="true">Akış</button><button data-mode="list" aria-pressed="false">Liste</button></div>
-  <form class="hb-sr" id="hbF" role="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input id="hbIn" type="search" placeholder="Haber ara" aria-label="Haber ara" enterkeyhint="search" autocomplete="off"></form>
+  <form class="hb-sr" id="hbF" role="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input id="hbIn" type="search" placeholder="Haberlerde ara (ör. deprem, Galatasaray)" aria-label="Haberlerde ara" enterkeyhint="search" autocomplete="off"></form>
   <button class="hb-w" id="hbW" title="Haber takibi: şu olunca haber ver"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1H3z"/><path d="M6.5 14h3"/></svg><span>Takip</span><b id="hbN" hidden></b></button></header>
 <section class="rl" id="feed" aria-label="Haber akışı" data-surface></section>
 <div class="ws-bg" id="ws" hidden><div class="ws" role="dialog" aria-modal="true" aria-labelledby="wsT"></div></div>
@@ -121,7 +121,7 @@ const PEND=new Set();let pT=0;
 function want(i){if(PEND.has(i.link)||i._np)return;PEND.add(i.link);Pic.need(i,im=>{PEND.delete(i.link);if(im)i.img=im;else i._np=1;
   clearTimeout(pT);pT=setTimeout(()=>{lss('haberler:cache',C);paint()},im?250:PEND.size?600:50)})}
 function paint(){const cats=allCats();if(!cats.some(c=>c.id===cur))cur='hepsi';
-  $('#cats').innerHTML=cats.map(c=>`<button class="cat" role="tab" data-c="${esc(c.id)}" aria-selected="${c.id===cur}">${esc(c.n)}${c.user?`<span class="x" data-del="${esc(c.n)}" title="Konuyu kaldır" aria-label="${esc(c.n)} konusunu kaldır">×</span>`:''}</button>`).join('')+`<button class="cat" data-c="+" aria-label="Konu ekle">+ Konu</button>`;
+  $('#cats').innerHTML=cats.map(c=>`<button class="cat" role="tab" data-c="${esc(c.id)}" aria-selected="${c.id===cur}">${esc(c.n)}${c.user?`<span class="x" data-del="${esc(c.n)}" title="Konuyu kaldır" aria-label="${esc(c.n)} konusunu kaldır">×</span>`:''}</button>`).join('')+`<button class="cat" data-c="+" aria-label="İlgi alanı ekle">+ İlgi alanı ekle</button>`;
   const L0=list(cur),L=L0.filter(i=>i.img),cn=id=>(CATS.find(c=>c.id===id)||{n:''}).n,m=$('#main');
   $('#ref').classList.toggle('spin',busy);const at=cur==='hepsi'?Math.max(0,...CATS.map(c=>C[c.id]?.at||0)):C[cur]?.at;$('#st').textContent=busy?'Yükleniyor…':at?'Güncellendi '+ago(at):'';
   L0.forEach(i=>{if(!i.img)want(i)});

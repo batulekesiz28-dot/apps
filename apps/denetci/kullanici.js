@@ -30,7 +30,7 @@
       f.src = url + (url.includes('?') ? '&' : '?') + 'local&audit=' + Date.now(); setTimeout(() => fin(15000), 16000)
     })
   }
-  const label = el => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || el.getAttribute('data-tip') || '').replace(/\s+/g, ' ').trim().slice(0, 50);
+  const label = el => (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || el.getAttribute('data-tip') || '').replace(/\s+/g, ' ').trim().slice(0, 50); /* innerText: “Kaçış” + “bütün şehir…” satırları birleşik okunmasın */
   function visible(el, w) {
     const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8 || r.bottom < 0 || r.top > w.innerHeight || r.right < 0 || r.left > w.innerWidth) return false;
     const cs = w.getComputedStyle(el); if (cs.visibility === 'hidden' || cs.pointerEvents === 'none' || +cs.opacity < .1) return false;
@@ -67,11 +67,15 @@
   /* ekranın metin özeti (yapay zekâ eleştirisi için): başlıklar, düğmeler, alanlar, görünen yazı */
   function outline(d, w) {
     const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < w.innerHeight * 1.5 };
-    const T = sel => [...d.querySelectorAll(sel)].filter(vis).map(e => (e.getAttribute('aria-label') || e.placeholder || e.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const T = sel => [...d.querySelectorAll(sel)].filter(vis).map(e => (e.getAttribute('aria-label') || e.placeholder || e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
     const uniq = a => [...new Set(a)];
+    /* ekrandaki BÜTÜN yazılar (saat rakamları, kart içerikleri dahil): görünür metin düğümleri */
+    const leaf = () => { const out = [], tw = d.createTreeWalker(d.body, 4); let n;
+      while ((n = tw.nextNode()) && out.length < 160) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); const p = n.parentElement;
+        if (t.length > 1 && p && !p.closest('script,style,noscript,[hidden],[aria-hidden=true]') && vis(p)) out.push(t.slice(0, 120)) } return out };
     return [`Sayfa başlığı: ${d.title}`, `Başlıklar: ${uniq(T('h1,h2,h3')).slice(0, 15).join(' | ')}`,
       `Düğmeler: ${uniq(T('button,[role=button]')).slice(0, 45).join(' | ')}`, `Giriş alanları: ${uniq(T('input,textarea,select')).slice(0, 12).join(' | ')}`,
-      `Görünen yazı: ${uniq(T('p,li,small,span:not(:has(*)),label')).filter(x => x.length > 3).slice(0, 60).join(' · ').slice(0, 2200)}`].join('\n')
+      `Görünen yazı: ${uniq(leaf()).slice(0, 80).join(' · ').slice(0, 2600)}`].join('\n')
   }
 
   /* ── yapay zekâ: kullanıcı gözüyle eleştiri (ücretsiz Gemini) ── */

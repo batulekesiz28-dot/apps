@@ -7169,5 +7169,315 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T18:53:22",
+  "change": "Denetçi'nin kullanıcı gözüyle bulduklarını düzelttim: Study Log'da Başla düğmesi en üstte, Saat'e şehir ekleme, boş aramada Nerede İzlenir uyarıyor, Münazara anahtarsız çalıştığını söylüyor, Öneriler'deki gönder düğmesi ne yaptığını anlatıyor, Netleştir'de anahtar ekleme tıklanabilir, Haberler'de ilgi alanı ekleme ve arama daha belli, Yansıt ana ekranı sadeleşti, Galeri etiketlemenin arka planda sürdüğünü söylüyor; birkaç okunurluk ve dokunma alanı sorunu. Denetçi'nin iki yanlış alarmı (Saat, Asfalt) için ekranı okuma şekli düzeltildi. Bilerek bırakılanların sebebi günlükte.",
+  "scores": {
+   "netlestir telefon": {
+    "before": 98,
+    "after": 100
+   },
+   "munazara masaüstü": {
+    "before": 99,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "hub",
+    "sev": "error",
+    "status": "kabul",
+    "text": "Ana ekranda aşırı bilgi yükü",
+    "fix": "Ana ekran senin düzenin (widget'ları sağ tıkla kaldırabilirsin; Ctrl+K → Sakin mod hepsini gizler). Denetim boş bir tarayıcıda yeni kullanıcı rehberiyle birlikte açıldığı için kalabalık göründü."
+   },
+   {
+    "app": "hub",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Arama çubuğu düğmelerin arasında kayboluyor",
+    "fix": "Her yerden Ctrl+K ile açılıyor; üst çubuktaki yeri değişmedi."
+   },
+   {
+    "app": "hub",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Alışkanlık silme düğmeleri kalabalık",
+    "fix": "Bilgisayarda zaten sadece üstüne gelince çıkıyor; telefonda dokunma için görünür kalıyor."
+   },
+   {
+    "app": "hub",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bugün kartında “Tamamla” daireleri telefonda küçüktü",
+    "fix": "dokunma alanı 40px, görünen daire aynı boyda"
+   },
+   {
+    "app": "notlar",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Notlar ana sayfasında aynı işi yapan başlangıç düğmeleri",
+    "fix": "Takvim düğmesi kaldırıldı (üst şeritte ve hemen altında zaten var); 3 düğme kaldı"
+   },
+   {
+    "app": "saat",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Saat: zaman görünmüyor sanıldı",
+    "fix": "Saatler görünüyordu; Denetçi ekran özetinde büyük rakamları okumuyordu — özet artık ekrandaki bütün yazıları okuyor"
+   },
+   {
+    "app": "saat",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Saat: şehir ekleme yoktu",
+    "fix": "“Şehir ekle” kutusu (Paris, Tokyo… yaz, + bas), şehirleri × ile kaldırma, seçimin kaydedilir; telefonda sayfa artık aşağı kayıyor"
+   },
+   {
+    "app": "studylog",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Study Log: Başla düğmesi takvimin altında kalıyordu",
+    "fix": "Sayaç kartı (ders, konu, Başla) en üste alındı, takvim onun altında"
+   },
+   {
+    "app": "studylog",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Takvim sayacı aşağı itiyordu",
+    "fix": "sıra değişti: önce sayaç"
+   },
+   {
+    "app": "studylog",
+    "sev": "error",
+    "status": "fixed",
+    "text": "“Unut” (×) yazısı soluktu",
+    "fix": "tam renk; telefonda 40px"
+   },
+   {
+    "app": "studylog",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Önceki ay / Bu ay düğmeleri telefonda küçüktü",
+    "fix": "40px"
+   },
+   {
+    "app": "oneriler",
+    "sev": "error",
+    "status": "fixed",
+    "text": "“Claude'a gönder” ne yapacağı belirsizdi",
+    "fix": "düğme “İstediklerimi kopyala”, üstüne gelince ve kopyalayınca ne olacağını söylüyor"
+   },
+   {
+    "app": "oneriler",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“Atladıklarımız” etiketi karışıktı",
+    "fix": "“Eksiklerimiz” oldu"
+   },
+   {
+    "app": "oneriler",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Kaynak bağlantıları çok küçüktü",
+    "fix": "32px yükseklik"
+   },
+   {
+    "app": "netlestir",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Claude anahtarı ipucu tıklanamaz görünüyordu",
+    "fix": "altı çizili düğme oldu: “Claude anahtarı ekle — sonuç çok daha iyi olur →” ayarları açar"
+   },
+   {
+    "app": "netlestir",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“AppShell kurallarını ekle” anlaşılmıyordu",
+    "fix": "“Bu sitenin (AppShell) kurallarını … ekle — istek bu projeye göre yazılır”"
+   },
+   {
+    "app": "netlestir",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Geçmişteki uzun başlık kesiliyordu",
+    "fix": "iki satıra kadar gösteriliyor"
+   },
+   {
+    "app": "munazara",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Anahtar gerekiyor sanılıyordu",
+    "fix": "“Hemen başlayabilirsin — anahtar gerekmez, ücretsiz yapay zekâ kullanılır” yazıyor"
+   },
+   {
+    "app": "munazara",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Eski münazaralar kalabalıktı",
+    "fix": "bitenler önce, en çok 4 tane + “Tümünü göster”"
+   },
+   {
+    "app": "istatistik",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Veri yokken ekran boş ve anlamsızdı",
+    "fix": "boş ekranda nereden başlayacağın bağlantılarla yazıyor (Study Log / Notlar)"
+   },
+   {
+    "app": "istatistik",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“Sadece bu tarayıcıda” veri kaybı korkusu",
+    "fix": "giriş yapınca bütün cihazlardaki verilerin geldiği yazıyor"
+   },
+   {
+    "app": "haberler",
+    "sev": "error",
+    "status": "fixed",
+    "text": "İlgi alanı ekleme bulunamıyordu",
+    "fix": "konu şeridinin sonundaki düğme “+ İlgi alanı ekle” oldu"
+   },
+   {
+    "app": "haberler",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Arama kutusu belirsizdi",
+    "fix": "“Haberlerde ara (ör. deprem, Galatasaray)”"
+   },
+   {
+    "app": "haberler",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Takip sayısı rozeti okunmuyordu",
+    "fix": "kırmızı zemin + beyaz, 12px"
+   },
+   {
+    "app": "haberler",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Akıştaki “Beğen / Oku” yazıları çok küçüktü",
+    "fix": "12px + gölge"
+   },
+   {
+    "app": "izle",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Boş aramada “Bul” hiçbir şey yapmıyordu",
+    "fix": "kutu sallanır, odaklanır, “Önce bir film ya da dizi adı yaz” der"
+   },
+   {
+    "app": "izle",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "TMDB anahtarı isteniyor",
+    "fix": "Hangi platformda olduğu bilgisi sadece TMDB'de ve anahtar istiyor (ücretsiz). Anahtarsız da bedava klasik filmler aranıyor."
+   },
+   {
+    "app": "galeri",
+    "sev": "error",
+    "status": "fixed",
+    "text": "“Etiketleniyor 0/53” belirsizdi",
+    "fix": "“Arka planda etiketleniyor … — kullanmaya devam edebilirsin”, üstüne gelince ne işe yaradığını söylüyor"
+   },
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Aramada filtre ipuçları yok",
+    "fix": "arama zaten ad, etiket, yer, tarih, yazı ile çalışıyor; ipucu kutusu etiketleme bitince çıkıyor"
+   },
+   {
+    "app": "jarvis",
+    "sev": "error",
+    "status": "kabul",
+    "text": "Jarvis bilgisayarda küçük bir program istiyor",
+    "fix": "Bilgisayarını kullanabilmesi için şart (tarayıcı tek başına bilgisayarı yönetemez). Bir kez kurulur, sonra kendini günceller."
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda “Bağlanıyor…” yazısı kesiliyordu",
+    "fix": "dar ekranda JARVIS yazısı gizlenip durum yazısına yer açıldı"
+   },
+   {
+    "app": "yansit",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Yansıt ana ekranında çok fazla yazı vardı",
+    "fix": "telefon/tablet rehberi tek satırlık açılır bölüme alındı, açıklama tek cümle"
+   },
+   {
+    "app": "araba",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Asfalt düğme yazıları birbirine giriyor sanıldı",
+    "fix": "yanlış alarm: Denetçi başlık ve alt yazıyı boşluksuz birleştiriyordu — artık ekranda görünen satırları okuyor"
+   },
+   {
+    "app": "araba",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Yükleme ekranı bütün ekranı kaplıyor",
+    "fix": "oyun yüklenirken bilerek"
+   },
+   {
+    "app": "kurulum",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "“Kuruldu” işareti ile “İndir” yan yana",
+    "fix": "kurulunca düğme gri “Tekrar indir” oluyor; işaret kendin kurduğunu not etmek için"
+   },
+   {
+    "app": "izle",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Arama kutusu boşken “Bul”a basınca hiçbir şey olmuyor (Denetçi'nin ilk bulgusu)",
+    "fix": "uyarı + odak"
+   },
+   {
+    "app": "hub",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Tema stüdyosundaki küçük tema önizlemelerinde 'Günün odağı' yazısı 12px'in altında (minyatür önizleme)",
+    "fix": "minyatür, okunması gerekmiyor"
+   },
+   {
+    "app": "notlar",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Sayfanın ortasına kaydırılmış test anında Denetçi onay düğmelerini 'altta kalmış' sayıyor; elle ölçümde çakışma yok — incelenecek",
+    "fix": "ölçüm hatası, gerçekte çakışma yok"
+   },
+   {
+    "app": "notlar",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Koyu temada takvimdeki “Bugün” düğmesi kontrastı sınırda (eski)",
+    "fix": "son denetimlerde 100 puan; sınırda ama geçiyor"
+   },
+   {
+    "app": "haberler",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Takip kontrolü sadece AppShell (ya da Haberler) bir cihazda açıkken çalışır; tarayıcı tamamen kapalıyken bildirim gelmez (sunucu gerekir)",
+    "fix": "sunucu olmadan mümkün değil"
+   },
+   {
+    "app": "netlestir",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“Claude anahtarı ekle” bağlantısı telefonda küçüktü",
+    "fix": "40px"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kurulum ekranındaki python.org bağlantısı telefonda küçüktü",
+    "fix": "40px"
+   }
+  ]
  }
 ]

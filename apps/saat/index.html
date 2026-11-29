@@ -8,13 +8,17 @@
   :root{--bg:#FAFAFA;--card:#FFFFFF;--ink:#18181B;--ink2:#71717A;--ink3:#6E6E77;--line:rgba(0,0,0,.07);--line2:rgba(0,0,0,.09);--font:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
   [data-theme=dark]{--bg:#0E0E10;--card:#18181B;--ink:#EDEDEF;--ink2:#A1A1AA;--ink3:#8B8B94;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.1);color-scheme:dark}
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%}
-  body{display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  html,body{min-height:100%}
+  body{display:grid;place-items:center;min-height:100vh;padding:24px 0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
   .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);box-shadow:0 0 0 .5px var(--line2);border-radius:18px;overflow:hidden;width:min(760px,92vw)}
   .c{background:var(--card);padding:28px 24px}
   .city{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
   .t{font-size:44px;font-weight:200;letter-spacing:-.04em;margin-top:14px;font-variant-numeric:tabular-nums}
   .d{font-size:12px;color:var(--ink2);margin-top:6px}
+  .city{display:flex;align-items:center;gap:6px}.x{margin-left:auto;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--ink3);font-size:16px;cursor:pointer;opacity:0;transition:opacity .2s}
+  .c:hover .x,.x:focus-visible{opacity:1}@media (hover:none){.x{opacity:1;width:40px;height:40px}}
+  .add .ar{display:flex;gap:6px;margin-top:14px}.add input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:11px;border:0;background:var(--bg);box-shadow:inset 0 0 0 .5px var(--line2);color:var(--ink);font:inherit;font-size:14px}
+  .add button{width:40px;height:40px;border:0;border-radius:11px;background:var(--ink);color:var(--card);font-size:20px;cursor:pointer}
   html[data-skin=neon] .t{text-shadow:0 0 18px rgba(255,79,179,.6)}html[data-skin=cyberpunk] .t{color:#FCEE0A;font-weight:500}html[data-skin=doga] .t{font-family:'Fraunces',Georgia,serif;font-weight:300}html[data-skin=evren] .t{font-weight:300}
 </style>
 <script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
@@ -23,18 +27,26 @@
 <body>
 <div class="wrap" id="w"></div>
 <script>
-  const zones=[['İstanbul','Europe/Istanbul'],['Milano','Europe/Rome'],['Londra','Europe/London'],['Los Angeles','America/Los_Angeles']];
-  const w=document.getElementById('w');
-  w.innerHTML=zones.map(([c])=>`<div class="c"><div class="city">${c}</div><div class="t">--:--</div><div class="d"></div></div>`).join('');
-  const cells=[...w.children];
-  function tick(){
-    const now=new Date();
-    zones.forEach(([,tz],i)=>{
-      cells[i].querySelector('.t').textContent=now.toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
-      cells[i].querySelector('.d').textContent=now.toLocaleDateString('tr-TR',{timeZone:tz,weekday:'long',day:'numeric',month:'long'});
-    });
-  }
-  tick(); setInterval(tick,1000);
+  /* Dünya saati: şehirler eklenip çıkarılabilir (kayıt saat:zones). İlk kart hep bu cihazın saati. */
+  const DEF=[['İstanbul','Europe/Istanbul'],['Londra','Europe/London'],['New York','America/New_York'],['Tokyo','Asia/Tokyo']];
+  const CITY={'istanbul':'Europe/Istanbul','ankara':'Europe/Istanbul','izmir':'Europe/Istanbul','londra':'Europe/London','paris':'Europe/Paris','berlin':'Europe/Berlin','milano':'Europe/Rome','roma':'Europe/Rome','madrid':'Europe/Madrid','amsterdam':'Europe/Amsterdam','moskova':'Europe/Moscow','dubai':'Asia/Dubai','bakü':'Asia/Baku','tahran':'Asia/Tehran','delhi':'Asia/Kolkata','bangkok':'Asia/Bangkok','pekin':'Asia/Shanghai','şanghay':'Asia/Shanghai','tokyo':'Asia/Tokyo','seul':'Asia/Seoul','sidney':'Australia/Sydney','new york':'America/New_York','washington':'America/New_York','chicago':'America/Chicago','los angeles':'America/Los_Angeles','san francisco':'America/Los_Angeles','toronto':'America/Toronto','meksiko':'America/Mexico_City','sao paulo':'America/Sao_Paulo','kahire':'Africa/Cairo','berlin ':'Europe/Berlin'};
+  const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  let zones=ls.get('saat:zones',DEF);const w=document.getElementById('w');
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function paint(){
+    w.innerHTML=zones.map(([c],i)=>`<div class="c"><div class="city">${esc(c)}<button class="x" data-x="${i}" aria-label="${esc(c)} kaldır" title="Kaldır">×</button></div><div class="t">--:--</div><div class="d"></div></div>`).join('')
+      +`<form class="c add" id="addF"><label class="city" for="addIn">Şehir ekle</label><div class="ar"><input id="addIn" list="tzs" placeholder="ör. Paris, Tokyo" autocomplete="off"><button aria-label="Ekle">+</button></div><datalist id="tzs">${Object.keys(CITY).map(k=>`<option value="${esc(k[0].toLocaleUpperCase('tr')+k.slice(1))}">`).join('')}</datalist><div class="d" id="addM"></div></form>`;
+    tick()}
+  function tick(){const now=new Date();[...w.querySelectorAll('.c:not(.add)')].forEach((el,i)=>{const tz=zones[i][1];
+      el.querySelector('.t').textContent=now.toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+      el.querySelector('.d').textContent=now.toLocaleDateString('tr-TR',{timeZone:tz,weekday:'long',day:'numeric',month:'long'})})}
+  function tzOf(q){const k=q.trim().toLocaleLowerCase('tr');if(CITY[k])return CITY[k];
+    const all=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):[]),n=k.replace(/\s+/g,'_');return all.find(z=>z.toLowerCase().split('/').pop()===n)||all.find(z=>z.toLowerCase().includes(n))||null}
+  w.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){zones.splice(+x.dataset.x,1);ls.set('saat:zones',zones);paint()}});
+  w.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('addIn').value,tz=tzOf(v),m=document.getElementById('addM');
+    if(!v.trim()){m.textContent='Bir şehir adı yaz.';return}if(!tz){m.textContent='Bu şehri bulamadım — büyük bir şehir adı dene.';return}
+    zones.push([v.trim()[0].toLocaleUpperCase('tr')+v.trim().slice(1),tz]);ls.set('saat:zones',zones);paint();document.getElementById('addIn').focus()});
+  paint(); setInterval(tick,1000);
 </script>
 </body>
 </html>

@@ -7103,5 +7103,20 @@
   "change": "Jarvis internette daha sağlam: bir arama motoru engellediğinde başka yoldan (Windows'un kendi curl'ü) dener, güncel konularda Google Haberler ve Bing Haberler'e de bakar, hiçbir şey bulamazsa tahmin etmek yerine neden bulamadığını söyler. Maçlar artık doğrudan skor servisinden geliyor: “bugün hangi maçlar var”, “Galatasaray maçı ne zaman”, “dün Fenerbahçe kaç kaç bitti” anında ve kesin, yerel saatle.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-11-29T13:49:37",
+  "change": "Jarvis artık insan gibi konuşuyor: Microsoft'un doğal Türkçe sesleri (Emel ya da Ahmet, Ayarlar → Ses), cümleler beklemeden art arda okunuyor. “Sohbet modu” açınca Jarvis konuşmayı bitirince tekrar dokunmana gerek kalmadan seni dinliyor. Türkçe-İngilizce karışık konuşmayı anlıyor (hurricane artık Harry Kane olmuyor). Sohbet cümlelerine kısa ve samimi cevap veriyor.",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "jarvis masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": []
  }
 ]

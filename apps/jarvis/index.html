@@ -206,7 +206,7 @@ function connect(){clearTimeout(retryT);try{ws=new WebSocket(URL_WS)}catch{retur
   ws.onerror=()=>{}}
 function later(){clearTimeout(retryT);retryT=setTimeout(connect,Math.min(8000,1500+retry++*1000))}
 const send=m=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true}return false};
-const NEED='2026.11.29g',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
+const NEED='2026.11.29h',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
 function setSt(s,t){const e=$('#st');e.dataset.s=s;e.querySelector('span').textContent=t}
 
 let lastMsg=Date.now();
@@ -214,13 +214,14 @@ function on(m){lastMsg=Date.now();
   if(m.t==='hello'){const tk=lsg('jarvis:token','');if(tk)send({t:'auth',token:tk});else send({t:'auth',token:''})}
   else if(m.t==='need_pair'){pairBad=!!m.bad;lss('jarvis:token','');showConn('pair')}
   else if(m.t==='paired'){lss('jarvis:token',m.token)}
-  else if(m.t==='ready'){ok=true;cfg=m;cfg.old=!('provider' in m);setSt('on',m.mock?'Bağlı · sahte mod':cfg.old?'Bağlı · güncelleme gerekli':'Bağlı · '+(PV[m.provider]?.n||''));if(!cfg.old&&m.v&&m.v<NEED&&!updAsked){updAsked=1;send({t:'update'})}if(cfg.old)showSets();if(pendKey){const kc=(m.kcheck||{})[m.provider];if(!kc||kc[0]!=='wait'){pendKey=0;if(!kc||kc[0]==='ok')$('#sets').hidden=true}}$('#conn').hidden=true;orb(busy?'think':'idle');if(!SR&&canAI())sttMode='ai';if(!m.has_key)showSets(true);paintSets()}
+  else if(m.t==='ready'){ok=true;cfg=m;if(lsg('jarvis:stt',null)==null&&m.stt?.length&&m.stt[0]!=='sahte')sttMode='ai';cfg.old=!('provider' in m);setSt('on',m.mock?'Bağlı · sahte mod':cfg.old?'Bağlı · güncelleme gerekli':'Bağlı · '+(PV[m.provider]?.n||''));if(!cfg.old&&m.v&&m.v<NEED&&!updAsked){updAsked=1;send({t:'update'})}if(cfg.old)showSets();if(pendKey){const kc=(m.kcheck||{})[m.provider];if(!kc||kc[0]!=='wait'){pendKey=0;if(!kc||kc[0]==='ok')$('#sets').hidden=true}}$('#conn').hidden=true;orb(busy?'think':'idle');if(!SR&&canAI())sttMode='ai';if(!m.has_key)showSets(true);paintSets()}
   else if(m.t==='quick'){const r=run(m.id);addStep(r,'qk',m.text+(m.ms!=null?` · ${m.ms} ms`:''),'ok');actStep({sid:'q'+m.id,label:m.text,state:'ok',tool:'open_target'});showReply(m.text);say(m.text);endRun(m.id);if(m.fx)fxRun(m.fx)}
   else if(m.t==='alarm'){alarm(m)}
   else if(m.t==='src'){srcList(run(m.id),m.items)}
   else if(m.t==='note'){const r=run(m.id);let n=r.notes[m.nid??'n'];if(!n){n=r.notes[m.nid??'n']=addStep(r,'note','','')}n.querySelector('span').textContent=m.text}
   else if(m.t==='step'){const r=run(m.id);let s=r.steps[m.sid];if(!s){s=r.steps[m.sid]=addStep(r,'',m.label,m.state)}else{s.dataset.s=m.state;s.querySelector('span').textContent=m.label}actStep(m)}
   else if(m.t==='stt'){sttBack(m)}
+  else if(m.t==='tts'){ttsBack(m)}
   else if(m.t==='delta'){const r=run(m.id);r.text+=m.text;r.tx.textContent=r.text;showReply(r.text);speakStream(m.id,r.text);scroll()}
   else if(m.t==='ask'){askCard(run(m.id),m)}
   else if(m.t==='plan'){planCard(run(m.id),m)}
@@ -267,7 +268,7 @@ $('#hello').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if
 function showReply(t,err){const r=$('#reply');r.textContent=t;r.style.color=err?'var(--j-err)':''}
 
 /* ── komut gönder ── */
-function ask(text){text=text.trim();if(!text)return;if(local(text))return;if(!ok){showConn();return}
+function ask(text){text=text.trim();if(!text)return;convoHold=/^(jarvis[, ]*)?(görüşürüz|hoşça ?kal|bay bay|bye|yeter|tamam bu kadar|sohbeti bitir|sus artık|iyi geceler)\b/i.test(text);if(local(text))return;if(!ok){showConn();return}
   hush();$('#srcs').hidden=true;userMsg(text);const id=Math.random().toString(36).slice(2,9);busy=id;run(id);setBusy(true);orb('think');showReply('');$('#live').textContent='“'+text+'”';send({t:'say',id,text})}
 function stop(){if(busy){send({t:'stop'})}hush()}
 setInterval(()=>{if(!busy||!RUN[busy]||RUN[busy].slow||Date.now()-lastMsg<40000)return;RUN[busy].slow=1;addStep(RUN[busy],'note','Hâlâ çalışıyor… Çok uzarsa Durdur’a bas ya da “dur” de.','')},5000);
@@ -280,19 +281,35 @@ $('#sendB').addEventListener('click',e=>{if(busy){e.preventDefault();stop()}});
 let voiceOn=lsg('jarvis:voice',true),spoken={},trVoice=null;
 const pickVoice=()=>{const V=speechSynthesis?.getVoices?.()||[];trVoice=V.find(v=>/tr(-|_)TR/i.test(v.lang)&&/Google|Natural|Online/i.test(v.name))||V.find(v=>/^tr/i.test(v.lang))||null};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-const speaking=()=>'speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending);
-function say(t){if(!voiceOn||!('speechSynthesis' in window)||!t)return;const u=new SpeechSynthesisUtterance(t.replace(/[*_#`>]/g,''));u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=1.08;
-  u.onstart=()=>orb('speak');u.onend=()=>{if(!speaking())orb(busy?'think':ok?'idle':'off')};speechSynthesis.speak(u)}
+/* doğal ses (Microsoft Emel/Ahmet, bilgisayardaki Jarvis üzerinden): cümleler paralel istenir, SIRAYLA çalınır; olmazsa tarayıcı sesi.
+   Ayar jarvis:tts {eng:'edge'|'web', voice, rate} · sohbet modu jarvis:convo (konuşma bitince kendiliğinden dinler) */
+let TTS=Object.assign({eng:'edge',voice:'tr-TR-EmelNeural',rate:'+4%'},lsg('jarvis:tts',{})),edgeBad=0,convo=lsg('jarvis:convo',false),convoMiss=0;
+const NQ={gen:0,seq:0,want:0,buf:{},wait:0,cur:null};
+const brSpeaking=()=>'speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending);
+const speaking=()=>brSpeaking()||!!(NQ.cur&&!NQ.cur.paused)||NQ.wait>0;
+function spoke(){if(speaking())return;orb(busy?'think':ok?'idle':'off');if(convo&&!convoHold&&!busy&&!listening&&ok)setTimeout(()=>{if(convo&&!convoHold&&!busy&&!listening&&!speaking())listen()},380)}
+let convoHold=false;
+function browserSay(t){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=1.05;
+  u.onstart=()=>orb('speak');u.onend=spoke;speechSynthesis.speak(u)}
+function say(t){if(!voiceOn||!t)return;t=t.replace(/[*_#`>]/g,'').trim();if(!t)return;
+  if(TTS.eng==='edge'&&ok&&!cfg.old&&edgeBad<2&&ws?.readyState===1){const n=NQ.seq++;NQ.wait++;send({t:'tts',id:`${NQ.gen}_${n}`,text:t,voice:TTS.voice,rate:TTS.rate});NQ.buf[n]={t,pending:1};return}
+  browserSay(t)}
+function ttsBack(m){const [g,n]=String(m.id).split('_').map(Number);if(g!==NQ.gen)return;NQ.wait=Math.max(0,NQ.wait-1);const it=NQ.buf[n];if(!it)return;
+  if(m.b64){it.src='data:audio/mpeg;base64,'+m.b64;edgeBad=0}else{it.fail=1;edgeBad++;if(edgeBad>=2)TTS.note='Doğal sese ulaşılamadı ('+(m.err||'')+'), tarayıcı sesi kullanılıyor.'}
+  it.pending=0;nqPlay()}
+function nqPlay(){if(NQ.cur&&!NQ.cur.paused&&!NQ.cur.ended)return;const it=NQ.buf[NQ.want];if(!it){NQ.cur=null;spoke();return}if(it.pending)return;
+  delete NQ.buf[NQ.want];NQ.want++;if(it.fail){browserSay(it.t);return}
+  const a=new Audio(it.src);NQ.cur=a;a.onplay=()=>orb('speak');a.onended=a.onerror=()=>{NQ.cur=null;nqPlay()};a.play().catch(()=>{NQ.cur=null;browserSay(it.t)})}
 function speakStream(id,text,final){const done=spoken[id]||0,rest=text.slice(done);const m=final?rest:(rest.match(/^[\s\S]*?[.!?…](\s|$)/)||[''])[0];
   if(m.trim()){spoken[id]=done+m.length;say(m.trim());if(!final)speakStream(id,text,false)}}
-function hush(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function hush(){if('speechSynthesis' in window)speechSynthesis.cancel();NQ.gen++;NQ.seq=NQ.want=NQ.wait=0;NQ.buf={};try{NQ.cur?.pause()}catch{}NQ.cur=null}
 $('#voiceB').setAttribute('aria-pressed',voiceOn);$('#voiceB').addEventListener('click',()=>{voiceOn=!voiceOn;lss('jarvis:voice',voiceOn);$('#voiceB').setAttribute('aria-pressed',voiceOn);if(!voiceOn)hush()});
 
 /* ── ses: dinleme (STT) + uyandırma kelimesi ──
    İki yol: (1) tarayıcının konuşma tanıması (hızlı, canlı yazı) — Chrome/Edge; (2) yapay zekâyla dinleme: ses 16 kHz WAV kaydedilir,
    çekirdek Groq Whisper ya da Gemini ile yazıya çevirir (tarayıcı servisi çalışmıyorsa — Brave/Opera/Firefox, ağ engeli — kendiliğinden buna geçer).
    Ayar jarvis:stt web|ai. Eskiden: hata olunca ekrana hiçbir şey yazılmıyor, kesinleşmemiş cümle çöpe gidiyordu → “beni duymuyor”. */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false,wake=lsg('jarvis:wake',false),wakeRec=null,sttMode=lsg('jarvis:stt',SR?'web':'ai'),recStop=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false,wake=lsg('jarvis:wake',false),wakeRec=null,sttMode=lsg('jarvis:stt',null)||(SR?'web':'ai'),recStop=null;
 const canAI=()=>!!(cfg.stt&&cfg.stt.length);
 function live(t,err){const l=$('#live');l.textContent=t;l.style.color=err?'var(--j-err)':''}
 function micUI(on){$('#micB').setAttribute('aria-pressed',on)}
@@ -317,7 +334,7 @@ async function recListen(){hush();try{wakeRec?.abort()}catch{}let stream;
   const chunks=[],t0=performance.now();let spoke=false,quiet=0,peak=0,done=false;listening=true;micUI(true);orb('listen');live('Dinliyorum… (yapay zekâyla)');
   const finish=manual=>{if(done)return;done=true;recStop=null;proc.onaudioprocess=null;try{src.disconnect();proc.disconnect()}catch{}stream.getTracks().forEach(t=>t.stop());const sr=ctx.sampleRate;ctx.close().catch(()=>{});
     listening=false;micUI(false);$('#orb').style.setProperty('--lv',0);
-    if(!spoke&&!manual){live('Ses gelmedi — mikrofonun açık ve doğru seçili mi?');orb(busy?'think':ok?'idle':'off');if(wake)wakeStart();return}
+    if(!spoke&&!manual){live(convo?'Dinlemeyi bıraktım — konuşmak için küreye dokun ya da Boşluk.':'Ses gelmedi — mikrofonun açık ve doğru seçili mi?');orb(busy?'think':ok?'idle':'off');if(wake)wakeStart();return}
     const b64=wavB64(chunks,sr),id='s'+Math.random().toString(36).slice(2,8);live('Anlamaya çalışıyorum…');orb('think');
     if(!send({t:'stt',id,b64})){live('Jarvis programına bağlı değil.',1);orb('off')}};
   recStop=finish;
@@ -330,7 +347,7 @@ function wavB64(chunks,sr){const n=chunks.reduce((a,c)=>a+c.length,0),k=sr/16000
   const buf=new ArrayBuffer(44+pcm.length*2),v=new DataView(buf),w=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
   new Int16Array(buf,44).set(pcm);const by=new Uint8Array(buf);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)}
-function sttBack(m){orb(busy?'think':ok?'idle':'off');if(m.text&&m.text.trim().length>1){live('');ask(m.text.trim())}else live(m.err||'Anlayamadım — biraz daha yüksek sesle tekrar dener misin?',!!m.err);if(wake)setTimeout(wakeStart,600)}
+function sttBack(m){orb(busy?'think':ok?'idle':'off');if(m.text&&m.text.trim().length>1){convoMiss=0;live('');ask(m.text.trim())}else live(m.err||'Anlayamadım — biraz daha yüksek sesle tekrar dener misin?',!!m.err);if(wake)setTimeout(wakeStart,600)}
 function wakeStart(){if(!SR||!wake||listening||sttMode==='ai')return;try{wakeRec?.abort()}catch{}wakeRec=new SR();wakeRec.lang='tr-TR';wakeRec.continuous=true;wakeRec.interimResults=true;
   wakeRec.onresult=e=>{const r=e.results[e.results.length-1],t=r[0].transcript.toLocaleLowerCase('tr');const i=t.search(/\b(jarvis|carvis|cervis|jarvıs|jarviz|carviz)\b/);if(i<0)return;
     const after=t.slice(i).replace(/^\S+\s*/,'');toHub({open:1});if(r.isFinal&&after.trim().length>2){try{wakeRec.abort()}catch{}ask(after)}else if(r.isFinal){try{wakeRec.abort()}catch{}setTimeout(listen,300)}};
@@ -437,13 +454,20 @@ function paintSets(firstKey){const c=$('#sets .card');if($('#sets').hidden)retur
     ${p==='claude'&&nk&&!has?'<button class="b" id="kN" style="margin-top:8px">Netleştir’deki anahtarı kullan</button>':''}
     <div class="fld"><span>Düşünme</span><div class="seg" role="group" aria-label="Düşünme derinliği">${[['low','Hızlı'],['medium','Dengeli'],['high','Derin']].map(([k,l])=>`<button data-ef="${k}" aria-pressed="${cfg.effort===k}">${l}</button>`).join('')}</div></div>
     <div class="fld"><span>Dinleme</span><div class="seg" role="group" aria-label="Konuşma tanıma">${[['web','Tarayıcı'],['ai','Yapay zekâ']].map(([k,l])=>`<button data-stt="${k}" aria-pressed="${sttMode===k}">${l}</button>`).join('')}</div>
-      <small class="pvi">${sttMode==='ai'?(canAI()?'Sesini kaydedip '+cfg.stt.map(x=>PV[x]?.n||x).join(' ya da ')+' ile yazıya çeviririm — tarayıcı duymuyorsa en sağlamı.':'Bunun için ücretsiz Gemini ya da Groq anahtarı gerekir.'):'Chrome/Edge’in kendi konuşma tanıması: yazarken canlı görürsün. Duymuyorsa “Yapay zekâ”yı seç.'}</small></div>
+      <small class="pvi">${sttMode==='ai'?(canAI()?'Sesini kaydedip '+cfg.stt.map(x=>PV[x]?.n||x).join(' ya da ')+' ile yazıya çeviririm: Türkçe ve İngilizce karışık konuşabilirsin, en sağlamı bu.':'Bunun için ücretsiz Gemini ya da Groq anahtarı gerekir.'):'Chrome/Edge’in kendi tanıması: hızlı ama sadece Türkçe — İngilizce kelimeleri (ör. hurricane) karıştırır. “Yapay zekâ” ikisini de anlar.'}</small></div>
+    <div class="fld"><span>Ses</span><div class="seg" role="group" aria-label="Jarvis'in sesi">${[['tr-TR-EmelNeural','Doğal · Emel'],['tr-TR-AhmetNeural','Doğal · Ahmet'],['web','Tarayıcı']].map(([k,l])=>`<button data-vo="${k}" aria-pressed="${k==='web'?TTS.eng==='web':TTS.eng==='edge'&&TTS.voice===k}">${l}</button>`).join('')}</div>
+      <small class="pvi">${TTS.eng==='web'?'Tarayıcının kendi sesi (daha robotik).':TTS.note?esc(TTS.note):'İnsan gibi doğal ses (Microsoft). İngilizce kelimeleri de düzgün okur.'}</small>
+      <div class="seg" role="group" aria-label="Konuşma hızı" style="margin-top:8px">${[['-6%','Yavaş'],['+4%','Normal'],['+16%','Hızlı']].map(([k,l])=>`<button data-vr="${k}" aria-pressed="${TTS.rate===k}">${l}</button>`).join('')}</div></div>
+    <div class="tg"><span>Sohbet modu<small>Jarvis konuşmayı bitirince tekrar dokunmana gerek kalmadan seni dinler; insanla konuşur gibi. Sessiz kalırsan durur.</small></span><button class="sw" id="cvS" role="switch" aria-checked="${convo}" aria-label="Sohbet modu"></button></div>
     ${p==='claude'?`<div class="tg"><span>Hızlı mod<small>Claude yaklaşık 2 kat hızlı yazar, ücreti 2 katı.</small></span><button class="sw" id="fS" role="switch" aria-checked="${!!cfg.fast}" aria-label="Hızlı mod"></button></div>`:''}
     <div class="tg"><span>Yeni konuşma<small>Jarvis'in bu konuşmadaki hafızasını temizler.</small></span><button class="b" id="nw">Temizle</button></div>
     <div class="end"><button class="b pri" id="sOk">Tamam</button></div>`;
   $('#kN')?.addEventListener('click',()=>{send({t:'set',kp:'claude',key:nk})});
   c.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const v=$('#kIn').value.trim();if(v)send({t:'set',kp:p,key:v});send({t:'set',provider:b.dataset.pv})});
   c.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>send({t:'set',effort:b.dataset.ef}));
+  c.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{const k=b.dataset.vo;if(k==='web')TTS.eng='web';else{TTS.eng='edge';TTS.voice=k;edgeBad=0;TTS.note=''}lss('jarvis:tts',{eng:TTS.eng,voice:TTS.voice,rate:TTS.rate});paintSets();hush();voiceOn=true;say(k==='tr-TR-AhmetNeural'?'Merhaba, ben Jarvis. Sesim böyle.':'Merhaba, ben Jarvis. Bu sesi beğendin mi?')});
+  c.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{TTS.rate=b.dataset.vr;lss('jarvis:tts',{eng:TTS.eng,voice:TTS.voice,rate:TTS.rate});paintSets()});
+  $('#cvS')?.addEventListener('click',()=>{convo=!convo;lss('jarvis:convo',convo);convoMiss=0;paintSets()});
   c.querySelectorAll('[data-stt]').forEach(b=>b.onclick=()=>{sttMode=b.dataset.stt;lss('jarvis:stt',sttMode);if(sttMode==='ai'){wake=false;lss('jarvis:wake',false);$('#wakeB').setAttribute('aria-pressed',false);try{wakeRec?.abort()}catch{}}paintSets()});
   $('#fS')?.addEventListener('click',()=>send({t:'set',fast:!cfg.fast}));
   $('#nw').onclick=()=>{send({t:'new'});lss('jarvis:log',[]);empty();$('#sets').hidden=true};

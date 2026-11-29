@@ -125,3 +125,9 @@ Kaynaklar: Tom's Guide (gizli Siri komutları), Which? (akıllı hoparlör komut
 - Maçlar sayfa okunarak bulunamıyordu (sonradan yükleniyorlar). Artık ESPN'in herkese açık skor servisinden doğrudan: bugünkü/yarınki/dünkü maçlar, takımın sıradaki maçı, canlı ve biten skorlar; yapay zekâya gitmeden, saniyeler içinde, yerel saatle.
 Kaynaklar: ESPN gizli API rehberi (zuplo.com), DuckDuckGo 202 engeli (DuckDuckGo ayrıştırıcı kaynakları).
 
+## Ses, sohbet, iki dil (2026-11-29h)
+- Doğal ses: Microsoft Edge'in “Sesli oku” sinir ağı sesleri (Emel/Ahmet), bilgisayardaki Jarvis üzerinden, ücretsiz. Cümleler aynı anda hazırlanır, sırayla çalınır (beklemesiz akış). Çalışmazsa tarayıcı sesine döner. Yöntem: açık kaynak edge-tts projesi.
+- Sohbet modu (ChatGPT sesli modu gibi): Jarvis konuşmayı bitirince tekrar dokunmadan dinler; sessiz kalınca ya da vedalaşınca durur.
+- Sohbet yolu: selamlaşma/duygu/fikir cümleleri araç kullanmadan, kısa ve samimi cevaplanır.
+- İki dil: yapay zekâ dinlemesi dil kilitsiz (Whisper otomatik dil + kelime ipucu); tarayıcı tanıması sadece Türkçe olduğu için anahtar varsa varsayılan yapay zekâ dinlemesi.
+

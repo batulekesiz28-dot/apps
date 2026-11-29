@@ -83,39 +83,12 @@
    "desc": "Notlar, Study Log çalışma süreleri ve Kütüphane'den gerçek verilerle istatistik merkezi: aktivite grafikleri, ısı haritası, dağılımlar"
   },
   {
-   "slug": "youtube",
-   "name": "YouTube",
-   "icon": "play",
-   "color": "rose",
-   "desc": "Kendi YouTube hesabın · videolar, abonelikler · hub içinde (eklentiyle)",
-   "url": "https://www.youtube.com/",
-   "win": true
-  },
-  {
-   "slug": "ytmusic",
-   "name": "YouTube Music",
-   "icon": "music",
-   "color": "rose",
-   "desc": "Kendi YouTube Music hesabın · müzik, çalma listeleri · ayrı pencerede açılır",
-   "url": "https://music.youtube.com/",
-   "win": true
-  },
-  {
    "slug": "whatsapp",
    "name": "WhatsApp",
    "icon": "chat",
    "color": "green",
    "desc": "WhatsApp Web · mesajlar, sohbetler · telefonundaki WhatsApp ile bir kez QR kodla bağlanır",
    "url": "https://web.whatsapp.com/",
-   "win": true
-  },
-  {
-   "slug": "bambulab",
-   "name": "Bambu Lab",
-   "icon": "cube",
-   "color": "teal",
-   "desc": "Bambu Lab 3D yazıcı · MakerWorld modelleri, baskıya gönder, baskı geçmişi · kendi hesabınla",
-   "url": "https://makerworld.com/",
    "win": true
   },
   {

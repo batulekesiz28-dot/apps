@@ -6940,5 +6940,18 @@
     "fix": "pencerede açıklandı; “Uygulama olarak yükle” aynı işi engelsiz yapar"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T13:30",
+  "change": "YouTube, YouTube Music ve Bambu Lab hub'dan kaldırıldı. Yeni “Bağlantılar” widget'ında hazır Google/YouTube bağlantıları artık gelmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "hub",
+    "sev": "info",
+    "status": "kabul",
+    "text": "“Google” hub'ın kendi listesinde değil — senin eklediğin bir taslak; sağ tık → Sil ile kaldırılır"
+   }
+  ]
  }
 ]

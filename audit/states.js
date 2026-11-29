@@ -18,8 +18,8 @@ const BAD=new Set(['chromeclash','textoverlap','textcover','buried','offscreen',
    await p.evaluate(()=>{document.documentElement.dataset.appshellGom='1.2';document.documentElement.dataset.appshellGomHosts='music.youtube.com'});
    try{
     if(st!=='bos'){await p.evaluate(()=>HUB.open('p:saat'));await p.waitForTimeout(900)}
-    if(st==='canli'||st==='ada'||st==='uygulama'||st==='serit'){await p.evaluate(()=>HUB.open('p:ytmusic'));await p.waitForTimeout(900);
-      await p.evaluate(()=>{NP={key:'p:ytmusic',t:'Uzun bir şarkı adı denemesi',a:'Sanatçı',img:'',on:true,cur:40,dur:200,at:Date.now()};const t=tmOf('st1');t.end=Date.now()+600e3;t.dur=1500;t.on=true})}
+    if(st==='canli'||st==='ada'||st==='uygulama'||st==='serit'){await p.evaluate(()=>HUB.open('p:haberler'));await p.waitForTimeout(900);
+      await p.evaluate(()=>{NP={key:'p:haberler',t:'Uzun bir şarkı adı denemesi',a:'Sanatçı',img:'',on:true,cur:40,dur:200,at:Date.now()};const t=tmOf('st1');t.end=Date.now()+600e3;t.dur=1500;t.on=true})}
     if(st!=='bos'&&st!=='uygulama'&&st!=='serit'){await p.evaluate(()=>goHome());await p.waitForTimeout(1300)}
     if(st==='uygulama'||st==='serit'){await p.evaluate(()=>HUB.open('p:saat'));await p.waitForTimeout(1300)}
     await p.evaluate(()=>{islKey='';paintFocusBar()});
@@ -28,7 +28,7 @@ const BAD=new Set(['chromeclash','textoverlap','textcover','buried','offscreen',
     if(st==='serit'){await p.evaluate(()=>{islOpen=true;islKey='';paintFocusBar();showPill(0)});await p.waitForTimeout(900);
       const ov=await p.evaluate(()=>{const a=$('#focusBar').getBoundingClientRect(),b=$('#pill').getBoundingClientRect();return a.bottom>b.top+1&&a.top<b.bottom&&a.left<b.right&&a.right>b.left});
       if(ov){errs++;console.log(w,sz,'serit','[error] açık ada uygulama şeridinin üstüne biniyor')}
-      if(await p.evaluate(()=>[...document.querySelectorAll('#tabs [data-t]')].some(e=>e.dataset.t==='p:ytmusic')))console.log(w,sz,'serit','[uyarı] çalan uygulama hem adada hem şeritte')}
+      if(await p.evaluate(()=>[...document.querySelectorAll('#tabs [data-t]')].some(e=>e.dataset.t==='p:haberler')))console.log(w,sz,'serit','[uyarı] çalan uygulama hem adada hem şeritte')}
     // açılır paneller de birer durum: kontrol merkezi, sistem paneli (ekran süresi verili), kenar paneli
     if(st==='merkez'){await p.evaluate(()=>window.OS?.open());await p.waitForTimeout(700)}
     if(st==='sistem'){await p.evaluate(()=>{const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');localStorage.setItem('appshell:usage',JSON.stringify({[k]:{notlar:3200,studylog:1500,_home:900,haberler:420}}));OSX.open('ekran')});await p.waitForTimeout(700)}

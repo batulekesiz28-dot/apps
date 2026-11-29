@@ -2820,7 +2820,7 @@ const WT={
     tick:r=>{const x=STUDY.run,k=Math.round(studyToday())+'|'+!!x+'|'+x?.on;if(r.sk!==k){r.sk=k;if(r.sk0)renderW(r);r.sk0=1}else if(x){const t=r.el.querySelector('[data-slt]');if(t)t.textContent=slClock(slRunSec(x))}}},
   links:{n:'Yer imleri',d:'Favori siteler · yıldızla öne al, sık açtıkların ısınır',w:256,
     ic:'<path d="M4.5 2.5h7v11l-3.5-2.5-3.5 2.5z"/>',
-    def:()=>({links:[{u:'https://www.google.com',t:'Google',fav:1,n:0},{u:'https://www.youtube.com',t:'YouTube',n:0},{u:'https://satsuite.collegeboard.org',t:'SAT Suite',fav:1,n:0}]}),
+    def:()=>({links:[{u:'https://satsuite.collegeboard.org',t:'SAT Suite',fav:1,n:0}]}),
     render:r=>{const L=(r.w.links||[]).map((l,i)=>({...l,i})).sort((a,b)=>(b.fav|0)-(a.fav|0)||(b.n|0)-(a.n|0));
       const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
       return`<div class="wg-h"><span class="t">Yer imleri</span><button data-act="add">+ ekle</button></div>

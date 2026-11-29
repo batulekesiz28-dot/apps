@@ -124,6 +124,7 @@ const anim=(el,kf,o)=>(!el||off())?null:el.animate(kf,o);
 /* ── katalog: resmi bağlantılar. u = doğrudan kurulum dosyası (her zaman en yeni sürüm), p = resmi indirme sayfası, w = winget kimliği, s = 'msstore' ── */
 const CATS=[['web','Tarayıcı'],['chat','İletişim'],['game','Oyun'],['media','Müzik ve video'],['dev','Geliştirme'],['tool','Araçlar'],['work','Ofis ve notlar'],['sys','Sistem ve sürücü']];
 const CAT=[
+ {n:'AppShell',c:'tool',u:'https://batulekesiz28-dot.github.io/apps/download/AppShell.exe',p:'https://batulekesiz28-dot.github.io/apps/',note:'Senin hub’ın — siteyi canlı açar, hep güncel'},
  {n:'Google Chrome',c:'web',w:'Google.Chrome',u:'https://dl.google.com/chrome/install/latest/chrome_installer.exe',p:'https://www.google.com/chrome/'},
  {n:'Mozilla Firefox',c:'web',w:'Mozilla.Firefox',u:'https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=tr',p:'https://www.mozilla.org/firefox/'},
  {n:'Brave',c:'web',w:'Brave.Brave',u:'https://laptop-updates.brave.com/latest/winx64',p:'https://brave.com/download/'},
@@ -166,7 +167,7 @@ const CAT=[
  {n:'MSI Afterburner',c:'sys',w:'Guru3D.Afterburner',p:'https://www.msi.com/Landing/afterburner/graphics-cards'},
  {n:'HWiNFO',c:'sys',w:'REALiX.HWiNFO',p:'https://www.hwinfo.com/download/'},
  {n:'Logi Options+',c:'sys',w:'Logitech.OptionsPlus',p:'https://www.logitech.com/software/logi-options-plus.html'}];
-const STARTER=['Google Chrome','Discord','WhatsApp','Steam','Spotify','7-Zip','VLC','Visual C++ Yeniden Dağıtılabilir'];
+const STARTER=['AppShell','Google Chrome','Discord','WhatsApp','Steam','Spotify','7-Zip','VLC','Visual C++ Yeniden Dağıtılabilir'];
 
 /* ── depo: yerel + bulut (hub/kurulum) ── */
 let S=Object.assign({apps:[],round:0},lg('kurulum:v1',{})),doc=null,ready=false;

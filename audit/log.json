@@ -6910,5 +6910,35 @@
     "fix": "40 px"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T12:30",
+  "change": "AppShell'i bilgisayara indir: üst çubuktaki indir düğmesi → “Uygulama olarak yükle” (Başlat menüsü, masaüstü, kendi penceresi) ya da AppShell.exe. İkisi de siteyi canlı açar; yaptığım her güncelleme kendiliğinden gelir. Kurulum kataloğuna da AppShell eklendi.",
+  "scores": {
+   "kurulum telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "hub",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Metindeki kesme işareti hub'ın kodunu bozuyordu (test sırasında yakalandı)",
+    "fix": "düzeltildi"
+   },
+   {
+    "app": "hub",
+    "sev": "info",
+    "status": "kabul",
+    "text": "AppShell.exe imzasız: Windows Akıllı Uygulama Denetimi açıksa açılmayabilir",
+    "fix": "pencerede açıklandı; “Uygulama olarak yükle” aynı işi engelsiz yapar"
+   }
+  ]
  }
 ]

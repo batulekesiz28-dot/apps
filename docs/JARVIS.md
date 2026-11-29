@@ -118,3 +118,10 @@ Kaynaklar: Tom's Guide (gizli Siri komutları), Which? (akıllı hoparlör komut
 - Sayfadan sadece soruyla ilgili paragraflar alınır (yan haberler, ilgisiz listeler gitmez).
 - Cevap kuralları: sadece kaynaklarda açıkça yazanı kesin söyler; tek kaynak ya da çelişki varsa belirtir; kaynaklar cevaplamıyorsa bunu söyler; sorulmamış ayrıntı vermez; genel soruya 1–3 cümle.
 
+## İnternet ve maçlar (2026-11-29g)
+- DuckDuckGo, Python'dan gelen aramaları bot sanıp engelliyor (boş 202 yanıtı). Engellenince Jarvis aynı aramayı Windows'un kendi curl programıyla yapar. Bing onay sayfası dönerse de aynısı.
+- Yedek motorlar: Mojeek; güncel konularda (bugün, maç, fiyat, haber…) Google Haberler ve Bing Haberler RSS'i (en güvenilir, engel yok).
+- Hiç sonuç çıkmazsa Jarvis tahmin etmez; hangi motorun neden çalışmadığını adımda gösterir.
+- Maçlar sayfa okunarak bulunamıyordu (sonradan yükleniyorlar). Artık ESPN'in herkese açık skor servisinden doğrudan: bugünkü/yarınki/dünkü maçlar, takımın sıradaki maçı, canlı ve biten skorlar; yapay zekâya gitmeden, saniyeler içinde, yerel saatle.
+Kaynaklar: ESPN gizli API rehberi (zuplo.com), DuckDuckGo 202 engeli (DuckDuckGo ayrıştırıcı kaynakları).
+

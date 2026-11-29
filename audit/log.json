@@ -7097,5 +7097,11 @@
   "change": "Jarvis araştırmaları daha doğru ve sade: aramadan önce sorunu düzgün arama cümlelerine çeviriyor (ses hatalarını ve “onun / peki ya” gibi önceki konuşmaya bağlı soruları da anlıyor), güvenilir kaynakları öne alıp düşük kaliteli ve alakasız sonuçları eliyor, sayfalardan sadece soruyla ilgili kısmı okuyor. Cevapta sadece kaynakların açıkça söylediğini kesin söylüyor, emin değilse bunu belirtiyor, sorulmayan ayrıntıyı vermiyor.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-11-29T13:38:59",
+  "change": "Jarvis internette daha sağlam: bir arama motoru engellediğinde başka yoldan (Windows'un kendi curl'ü) dener, güncel konularda Google Haberler ve Bing Haberler'e de bakar, hiçbir şey bulamazsa tahmin etmek yerine neden bulamadığını söyler. Maçlar artık doğrudan skor servisinden geliyor: “bugün hangi maçlar var”, “Galatasaray maçı ne zaman”, “dün Fenerbahçe kaç kaç bitti” anında ve kesin, yerel saatle.",
+  "scores": {},
+  "items": []
  }
 ]

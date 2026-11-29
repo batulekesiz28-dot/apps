@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29f"
+VERSION = "2026.11.29g"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -880,6 +880,140 @@ JOKES = ["Bilgisayarım bana hiç yalan söylemez. Sadece bazen “yanıt vermiy
 TIPS = "Gizli özellikleri ekranda listeledim."
 
 
+
+# ── MAÇLAR (ESPN'in herkese açık skor servisi: anahtarsız, saatler ve skorlar kesin; sayfa okumaya gerek yok) ──
+LEAGUES = [("soccer", "tur.1", "Süper Lig"), ("soccer", "uefa.champions", "Şampiyonlar Ligi"), ("soccer", "uefa.europa", "Avrupa Ligi"),
+           ("soccer", "uefa.europa.conf", "Konferans Ligi"), ("soccer", "eng.1", "Premier Lig"), ("soccer", "esp.1", "La Liga"),
+           ("soccer", "ita.1", "Serie A"), ("soccer", "ger.1", "Bundesliga"), ("soccer", "fra.1", "Ligue 1"), ("soccer", "tur.2", "1. Lig"),
+           ("soccer", "uefa.nations", "Uluslar Ligi"), ("soccer", "fifa.worldq.uefa", "Dünya Kupası Elemeleri"), ("soccer", "fifa.friendly", "Hazırlık maçı")]
+BASKET = [("basketball", "nba", "NBA")]
+ALIAS = {"gs": "galatasaray", "cimbom": "galatasaray", "fb": "fenerbahce", "fener": "fenerbahce", "bjk": "besiktas", "kartal": "besiktas", "ts": "trabzonspor",
+         "barca": "barcelona", "barça": "barcelona", "real": "real madrid", "city": "manchester city", "united": "manchester united", "milli takim": "turkey", "milli takım": "turkey",
+         "turkiye": "turkey", "türkiye": "turkey", "bayern": "bayern munich", "inter": "internazionale", "psg": "paris saint-germain", "juve": "juventus"}
+SPORT_STOP = {"bugun", "yarin", "dun", "mac", "maci", "maclar", "maclari", "maclarin", "var", "mi", "mu", "ne", "zaman", "kacta", "saat", "kac", "hangi", "olacak",
+              "oynanacak", "futbol", "fikstur", "skor", "skoru", "sonuc", "sonucu", "sonuclari", "lig", "aksam", "bu", "hafta", "kim", "kazandi", "oynuyor",
+              "neler", "nedir", "hangileri", "basketbol", "gece", "ilk", "sonraki", "macini", "macina", "macta", "bak", "soyle", "listele", "bana", "the", "vs", "ile"}
+
+
+def asc(t):
+    return t.lower().translate(str.maketrans("çğıöşüâîûİ", "cgiosuaiui")).replace("i̇", "i")
+
+
+def sc(x):
+    v = x.get("score", "")
+    return str((v.get("displayValue") or v.get("value") or "") if isinstance(v, dict) else v)
+
+
+def espn(sport, lg, dates):
+    j = jget(f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{lg}/scoreboard?limit=200&dates={dates}", timeout=7)
+    out = []
+    for e in j.get("events") or []:
+        c = (e.get("competitions") or [{}])[0]
+        tm = {x.get("homeAway"): x for x in c.get("competitors") or []}
+        h, a = tm.get("home") or {}, tm.get("away") or {}
+        st = (e.get("status") or c.get("status") or {}).get("type") or {}
+        out.append({"at": e.get("date", ""), "home": (h.get("team") or {}).get("displayName", "?"), "away": (a.get("team") or {}).get("displayName", "?"),
+                    "hs": sc(h), "as": sc(a), "state": st.get("state", "pre"), "detail": st.get("shortDetail") or st.get("detail") or ""})
+    return out
+
+
+def local_dt(iso):
+    try:
+        return datetime.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone()
+    except Exception:
+        return None
+
+
+TRN = {"Fenerbahce": "Fenerbahçe", "Besiktas": "Beşiktaş", "Istanbul Basaksehir": "Başakşehir", "Basaksehir": "Başakşehir", "Goztepe": "Göztepe",
+       "Kasimpasa": "Kasımpaşa", "Eyupspor": "Eyüpspor", "Caykur Rizespor": "Çaykur Rizespor", "Genclerbirligi": "Gençlerbirliği", "Fatih Karagumruk": "Fatih Karagümrük",
+       "Turkey": "Türkiye", "Turkiye": "Türkiye", "Gaziantep FK": "Gaziantep FK", "Sivasspor": "Sivasspor", "Hatayspor": "Hatayspor", "Bodrum FK": "Bodrum FK"}
+
+
+def fmt_match(m, day_shown):
+    m = {**m, "home": TRN.get(m["home"], m["home"]), "away": TRN.get(m["away"], m["away"])}
+    d = local_dt(m["at"])
+    if m["state"] == "in":
+        return f"{m['home']} {m['hs']}-{m['as']} {m['away']} (şu an oynanıyor, {m['detail']})"
+    if m["state"] == "post":
+        return f"{m['home']} {m['hs']}-{m['as']} {m['away']} (bitti)"
+    when = d.strftime("%H:%M") if d else "?"
+    if d and not day_shown:
+        g = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"][d.weekday()]
+        when = f"{d:%d.%m} {g} {when}"
+    if "postpon" in m["detail"].lower():
+        when += ", ertelendi"
+    return f"{m['home']} – {m['away']}, {when}"
+
+
+def sports_q(s):
+    """“bugün hangi maçlar var”, “galatasaray maçı ne zaman”, “dün fenerbahçe kaç kaç bitti” → kesin cevap. Olmazsa None (→ araştırma)."""
+    n = asc(s)
+    today = datetime.date.today()
+    off = -1 if re.search(r"\bdun\b", n) else 1 if re.search(r"\byarin\b", n) else 2 if "obur gun" in n else 0
+    day = today + datetime.timedelta(days=off)
+    L = LEAGUES + (BASKET if re.search(r"basket|nba", n) else [])
+    if re.search(r"basket|nba", n) and not re.search(r"futbol|lig|uefa", n):
+        L = BASKET
+    words = [w for w in re.findall(r"[a-z0-9]+", n) if w not in SPORT_STOP and len(w) >= 3]
+    for k, v in ALIAS.items():
+        if re.search(r"\b" + re.escape(asc(k)) + r"\b", n):
+            words.append(v)
+    team_q = bool(words)
+
+    def hit(m):
+        names = asc(m["home"] + " " + m["away"])
+        toks = [t for t in re.findall(r"[a-z0-9]+", names) if len(t) >= 4 and t not in ("united", "city", "club", "real", "sporting")]
+        for w in words:
+            if " " in w and w in names:
+                return True
+            if any(t.startswith(w[:max(4, len(w) - 4)]) or w.startswith(t) for t in toks):
+                return True
+        return False
+
+    def fetch(dates):
+        res = {}
+        with ThreadPoolExecutor(len(L)) as ex:
+            fs = {ex.submit(espn, sp, lg, dates): name for sp, lg, name in L}
+            for f in fs:
+                try:
+                    res[fs[f]] = f.result()
+                except Exception as e:
+                    log("maç servisi:", fs[f], repr(e)[:80])
+        return res
+
+    from concurrent.futures import ThreadPoolExecutor
+    got = fetch(day.strftime("%Y%m%d"))
+    if not got:
+        return None  # servise ulaşılamadı → genel araştırma denesin
+    gun = {0: "Bugün", 1: "Yarın", -1: "Dün", 2: "Öbür gün"}[off]
+    if team_q:
+        mine = [(lg, m) for lg, ms in got.items() for m in ms if hit(m)]
+        if not mine and off >= 0 and not re.search(r"\bbugun\b|\byarin\b", n):  # belirli gün denmediyse: önümüzdeki 10 gün
+            rng = f"{today:%Y%m%d}-{today + datetime.timedelta(days=10):%Y%m%d}"
+            mine = sorted(((lg, m) for lg, ms in fetch(rng).items() for m in ms if hit(m) and m["state"] != "post"), key=lambda x: x[1]["at"])[:2]
+            if mine:
+                return "Sıradaki maç: " + "; ".join(f"{fmt_match(m, False)} ({lg})" for lg, m in mine)
+        if not mine:
+            return None  # kupa/kapsanmayan lig olabilir: “maç yok” diye kesin konuşma, haber araştırması baksın
+        if mine:
+            return f"{gun}: " + "; ".join(f"{fmt_match(m, True)} ({lg})" for lg, m in mine[:4])
+        return None
+    allm = [(lg, m) for lg, ms in got.items() for m in ms]
+    if not allm:
+        return f"{gun} büyük liglerde (Süper Lig, Avrupa kupaları, İngiltere, İspanya, İtalya, Almanya, Fransa) maç yok."
+    out, n_ = [], 0
+    for lg in [x[2] for x in L]:
+        ms = sorted(got.get(lg) or [], key=lambda m: m["at"])
+        if not ms:
+            continue
+        shown = ms[:6 if lg == "Süper Lig" else 4]
+        n_ += len(shown)
+        out.append(f"{lg}: " + "; ".join(fmt_match(m, True) for m in shown) + (f" ve {len(ms) - len(shown)} maç daha" if len(ms) > len(shown) else ""))
+        if n_ >= 16:
+            break
+    return f"{gun} oynanacak maçlar — " + " · ".join(out)
+
+
 def secret(s, raw):
     """Gizli hızlı komutlar. Eşleşirse yanıt metni ya da (metin, efekt) döner."""
     # 0) liste
@@ -928,6 +1062,14 @@ def secret(s, raw):
         c = (m.group(1) or m.group(2)).strip()
         cfg["city"] = tr_up(c[0]) + c[1:]; save_cfg()
         return f"Tamam, hava durumunda artık şu şehre bakarım: {cfg['city']}."
+    # 5b) maçlar (kesin veri)
+    if re.search(r"\b(maç\w*|fikstür\w*|skor\w*|kaç kaç|kim kazandı)\b", s) and not re.search(r"\b(izle|aç|oynat)$|puan durumu|kadro|transfer", s):
+        try:
+            r = sports_q(s)
+        except Exception as e:
+            log("maç:", repr(e)); r = None
+        if r:
+            return r
     # 6) şans
     if re.fullmatch(r"(yazı (mı )?tura (mı )?(at)?|para at|bozuk para at)", s):
         return secrets.choice(["Yazı", "Tura"]) + " geldi."
@@ -2377,10 +2519,38 @@ def _get(url, timeout=7, limit=1_500_000):
         return raw.decode("utf-8", "replace"), ct
 
 
+ENGERR = {}  # motor → son hata (teşhis: “arama motorlarına ulaşılamadı” derken sebebi söylemek için)
+
+
+def curl_get(url, timeout=8):
+    """Python'un bağlantısını engelleyen siteler için sistemin curl'ü (Windows 10+'da hazır). Yoksa hata."""
+    exe = shutil.which("curl.exe" if WIN else "curl")
+    if not exe:
+        raise RuntimeError("curl yok")
+    r = subprocess.run([exe, "-sL", "--max-time", str(timeout), "-A", BROWSER_UA, "-H", "Accept-Language: tr-TR,tr;q=0.9", url],
+                       capture_output=True, timeout=timeout + 2, **({"creationflags": 0x08000000} if WIN else {}))
+    if r.returncode != 0:
+        raise RuntimeError(f"curl {r.returncode}")
+    return r.stdout.decode("utf-8", "replace")
+
+
+def ddg_blocked(h):
+    return not h or "anomaly" in h or "bots use DuckDuckGo" in h or "challenge-form" in h
+
+
 def s_ddg(q):
-    req = urllib.request.Request("https://html.duckduckgo.com/html/", data=urllib.parse.urlencode({"q": q, "kl": "tr-tr"}).encode(),
-                                 headers={"user-agent": BROWSER_UA, "content-type": "application/x-www-form-urlencoded"})
-    h = urllib.request.urlopen(req, timeout=7).read().decode("utf-8", "replace")
+    h = ""
+    try:
+        req = urllib.request.Request("https://html.duckduckgo.com/html/", data=urllib.parse.urlencode({"q": q, "kl": "tr-tr"}).encode(),
+                                     headers={"user-agent": BROWSER_UA, "content-type": "application/x-www-form-urlencoded"})
+        with urllib.request.urlopen(req, timeout=7) as r:
+            h = "" if r.status == 202 else r.read().decode("utf-8", "replace")
+    except Exception:
+        h = ""
+    if ddg_blocked(h):
+        h = curl_get("https://html.duckduckgo.com/html/?kl=tr-tr&q=" + urllib.parse.quote(q))
+        if ddg_blocked(h):
+            raise RuntimeError("DuckDuckGo engelledi")
     clean = lambda x: htmlmod.unescape(re.sub(r"<[^>]+>", "", x)).strip()
     out = []
     for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</a>', h, re.S):
@@ -2390,12 +2560,58 @@ def s_ddg(q):
 
 
 def s_bing(q):
-    x, _ = _get("https://www.bing.com/search?format=rss&setlang=tr&cc=TR&q=" + urllib.parse.quote(q))
+    u = "https://www.bing.com/search?format=rss&setlang=tr&cc=TR&q=" + urllib.parse.quote(q)
+    try:
+        x, _ = _get(u)
+    except Exception:
+        x = ""
+    if "<item" not in x:  # çerez/onay sayfası ya da engel → sistemin curl'ü
+        x = curl_get(u)
     out = []
     for it in re.findall(r"<item>(.*?)</item>", x, re.S):
         g = lambda k: htmlmod.unescape(re.sub(r"<[^>]+>", "", (re.search(rf"<{k}>(.*?)</{k}>", it, re.S) or [None, ""])[1])).strip()
         if g("link").startswith("http"):
             out.append({"t": g("title"), "u": g("link"), "s": g("description")})
+    return out[:8]
+
+
+def s_rss(url, src_name=""):
+    x, _ = _get(url)
+    if "<item" not in x:
+        x = curl_get(url)
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        g = lambda k: htmlmod.unescape(re.sub(r"<[^>]+>", " ", htmlmod.unescape((re.search(rf"<{k}[^>]*>(.*?)</{k}>", it, re.S) or [None, ""])[1]))).strip()
+        src = (re.search(r'<source url="([^"]+)"[^>]*>(.*?)</source>', it, re.S) or [None, "", ""])
+        when = g("pubDate")
+        t = re.sub(r"\s+-\s+[^-]+$", "", g("title")) if src[2] else g("title")
+        body = f"{t}. {g('description')}".strip()
+        host = re.sub(r"^https?://(www\.)?", "", src[1]).split("/")[0] if src[1] else ""
+        out.append({"t": t, "u": g("link"), "s": body[:400], "full": f"({when}) {body[:600]}", "host": host or src_name, "news": True})
+    return out[:8]
+
+
+def s_gnews(q):
+    return s_rss("https://news.google.com/rss/search?hl=tr&gl=TR&ceid=TR:tr&q=" + urllib.parse.quote(q), "Google Haberler")
+
+
+def s_bnews(q):
+    return s_rss("https://www.bing.com/news/search?format=rss&setlang=tr&cc=TR&q=" + urllib.parse.quote(q), "Bing Haberler")
+
+
+def s_mojeek(q):
+    try:
+        h, _ = _get("https://www.mojeek.com/search?q=" + urllib.parse.quote(q))
+    except Exception:
+        h = curl_get("https://www.mojeek.com/search?q=" + urllib.parse.quote(q))
+    out = []
+    for blk in re.findall(r"(?is)<li[^>]*>(.*?)</li>", h):
+        a = re.search(r'(?is)<a[^>]*href="(https?://[^"]+)"[^>]*class="[^"]*title[^"]*"[^>]*>(.*?)</a>', blk) or \
+            re.search(r'(?is)<a[^>]*class="[^"]*title[^"]*"[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', blk)
+        if a:
+            sn = re.search(r'(?is)<p[^>]*class="s"[^>]*>(.*?)</p>', blk)
+            out.append({"t": htmlmod.unescape(re.sub(r"<[^>]+>", "", a.group(2))).strip(), "u": a.group(1),
+                        "s": htmlmod.unescape(re.sub(r"<[^>]+>", "", sn.group(1))).strip() if sn else ""})
     return out[:8]
 
 
@@ -2457,35 +2673,47 @@ def research(text, deep=False, per=2500, queries=None):
     """→ [{t,u,s,text}] en çok 5–7 kaynak. queries: yapay zekânın düzelttiği arama sorguları (yoksa cümleden).
     Bütün motorlar × sorgular PARALEL; sonuçlar birleştirilir: birden çok yerde çıkan ve güvenilir kaynak öne, düşük kaliteli geri."""
     qs = [q for q in (queries or []) if q][:3] or [clean_q(text)]
-    jobs = []
-    ex = ThreadPoolExecutor(10)  # “with” kullanılmaz: çıkışta geç kalan işleri beklerdi (tavan süresi işe yaramazdı)
-    if True:
-        for q in qs:
-            jobs += [ex.submit(s_ddg, q), ex.submit(s_bing, q)]
-        jobs.append(ex.submit(s_wiki, qs[0], "tr"))
-        en = next((q for q in qs if not re.search(r"[çğıöşü]", q)), None)
-        if en or deep:
-            jobs.append(ex.submit(s_wiki, en or qs[0], "en"))
-        hits = []
-        try:
-            for f in as_completed(jobs, timeout=9):
-                try:
-                    hits.append(f.result())
-                except Exception:
-                    pass
-        except Exception:
-            pass
+    jobs = {}
+    ex = ThreadPoolExecutor(14)  # “with” kullanılmaz: çıkışta geç kalan işleri beklerdi (tavan süresi işe yaramazdı)
+    fresh = bool(re.search(r"\b(bugün|dün|yarın|bu hafta|bu akşam|şu an|son dakika|güncel|haber|maç|skor|fiyat|kaç tl|seçim|açıkla|202\d)\w*", text + " " + " ".join(qs), re.I))
+    for q in qs[:2]:
+        jobs[ex.submit(s_ddg, q)] = "DuckDuckGo"
+        jobs[ex.submit(s_bing, q)] = "Bing"
+        jobs[ex.submit(s_mojeek, q)] = "Mojeek"
+    if fresh:
+        jobs[ex.submit(s_gnews, qs[0])] = "Google Haberler"
+        jobs[ex.submit(s_bnews, qs[0])] = "Bing Haberler"
+    jobs[ex.submit(s_wiki, qs[0], "tr")] = "Vikipedi"
+    en = next((q for q in qs if not re.search(r"[çğıöşü]", q)), None)
+    if en or deep:
+        jobs[ex.submit(s_wiki, en or qs[0], "en")] = "Wikipedia"
+    hits = []
+    ENGERR.clear()
+    try:
+        for f in as_completed(jobs, timeout=9):
+            try:
+                L = f.result()
+                hits.append(L)
+                if not L:
+                    ENGERR.setdefault(jobs[f], "sonuç yok")
+            except Exception as e:
+                ENGERR[jobs[f]] = str(e)[:60] or type(e).__name__
+                log("arama motoru:", jobs[f], repr(e)[:100])
+    except Exception:
+        pass
     ex.shutdown(wait=False, cancel_futures=True)
     terms = set().union(*(stems(q) for q in qs + [text]))
     score, info = {}, {}
     for L in hits:
         for rank, h in enumerate(L[:8]):
-            if not h.get("u") or SKIP_HOST.search(h["u"]):
+            if not h.get("u") or (SKIP_HOST.search(h["u"]) and not h.get("news")):
                 continue
             key = re.sub(r"^https?://(www\.)?", "", h["u"]).split("#")[0].split("?")[0].rstrip("/")
+            if h.get("news"):
+                key = "news:" + h["t"][:60]
             rel = sum(1 for t in terms if t in (h["t"] + " " + h.get("s", "")).lower())
             score[key] = score.get(key, 0) + 1 / (rank + 2) + 0.15 * rel
-            info.setdefault(key, {**h, "host": key.split("/")[0]})
+            info.setdefault(key, {**h, "host": h.get("host") or key.split("/")[0]})
             if h.get("full"):
                 info[key]["full"] = h["full"]
     for k, h in info.items():
@@ -2498,9 +2726,9 @@ def research(text, deep=False, per=2500, queries=None):
     pick = []
     for k in sorted(score, key=lambda k: -score[k]):
         h = info[k]
-        if score[k] > -0.5 and sum(1 for p in pick if p["host"] == h["host"]) < 1:
+        if score[k] > -0.5 and sum(1 for p in pick if p["host"] == h["host"]) < (2 if h.get("news") else 1):
             pick.append(h)
-        if len(pick) >= (7 if deep else 5):
+        if len(pick) >= (7 if deep or fresh else 5):
             break
     ex = ThreadPoolExecutor(7)
     fut = {ex.submit(page_main, p["u"], per, terms): p for p in pick if not p.get("full")}
@@ -2598,7 +2826,8 @@ async def answer(sess, rid, text, p, mode):
             src = await asyncio.get_running_loop().run_in_executor(None, research, text, sess.deep, 1500 if lean else 3000, qs)
         except Exception as e:
             log("araştırma:", repr(e))
-        await sess.send(t="step", id=rid, sid="rs", label=(f"{len(src)} kaynak okundu" if src else "Kaynak bulunamadı; bildiğimle cevaplıyorum"),
+        why = ", ".join(f"{k}: {v}" for k, v in list(ENGERR.items())[:4])
+        await sess.send(t="step", id=rid, sid="rs", label=(f"{len(src)} kaynak okundu" if src else f"İnternette sonuç bulunamadı ({why or 'bağlantı yok'})"),
                         state="ok" if src else "err", tool="fetch_page")
         if src:
             await sess.send(t="src", id=rid, items=[{"t": x["t"][:90], "u": x["u"], "h": x["host"]} for x in src])
@@ -2606,6 +2835,8 @@ async def answer(sess, rid, text, p, mode):
     q = f"[Şimdi: {now:%Y-%m-%d %H:%M}]\n{text}" + (f"\n(Sorunun açık hali: {fixed})" if fixed and fixed.lower() != text.lower() else "")
     if src:
         q += "\n\nKaynaklar:\n" + sources_block(src, 1500 if lean else 3500)
+    elif mode == "answer":
+        q += "\n\n[İnternet araması sonuç vermedi. Güncel bilgi gerektiren bir soruysa (bugünkü maçlar, fiyatlar, haberler) TAHMİN ETME: aramanın çalışmadığını kısaca söyle. Zamansız genel bilgiyse bildiğinle cevapla.]"
     sysm = SYSTEM_ANSWER if mode == "answer" else SYSTEM_WRITE
     msgs = [{"role": "user", "content": m["content"][-1500:]} if m["role"] == "user" else {"role": "assistant", "content": m["content"][-1500:]} for m in prior]
     msgs.append({"role": "user", "content": q})

@@ -105,3 +105,9 @@ Benzer asistanlarda en çok sevilen ama az bilinen özellikler incelendi; kopyal
 - **Terminal / oyun kültürü:** ↑↓ komut geçmişi, Ctrl+L yeni sohbet, Konami kodu.
 Kaynaklar: Tom's Guide (gizli Siri komutları), Which? (akıllı hoparlör komutları), Raycast kılavuzu ve sürüm notları (hesap makinesi 2.12), Open Interpreter belgeleri.
 
+## Araştırma yolu (2026-11-29e)
+Şikâyet: araştırırken bilgisayarı/tarayıcıyı kullanıyor, yavaş, ne kastedildiğini anlamıyor. Örnek alınanlar: Perplexity (her soruda birden çok kaynağı aynı anda okuyup kaynaklı tek cevap), ChatGPT Search / Gemini (soruyu arama sorgusuna çevirme, kaynak çipleri).
+- Soru/araştırma istekleri artık ajana gitmez: `route` → `answer`. Arama motorları (DuckDuckGo, Bing, Vikipedi) ve en iyi 5 sayfa aynı anda okunur; yapay zekâ tek turda kaynaklara dayanarak cevaplar. Tarayıcı ya da ekran hiç kullanılmaz.
+- Bilgisayarda iş gerektiren isteklerde ajan; bilgi gerekirse `research` aracı. Tarayıcı araçları sadece sitede iş (giriş, yorum, form, oynatma…) varsa verilir.
+- Niyet: talimatlar sesten yazıya hatalarını düzeltip asıl niyete göre çalışmasını söyler; Gemini artık en az değil “düşük” düşünür.
+

@@ -7076,5 +7076,20 @@
   "change": "Jarvis + Groq: her istek yaklaşık 3 kat küçüldü (kısa talimat, sadece gereken araçlar), böylece Groq'un dakikalık sınırı çok daha geç doluyor. Bir Groq modeli dolunca beklemeden diğer Groq modeline geçiyor; hepsi dolarsa ve Gemini anahtarın varsa işe Gemini ile devam ediyor.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-11-29T13:29:13",
+  "change": "Jarvis araştırmayı artık bilgisayarını kullanmadan yapıyor: soru sorunca birkaç arama motorunu ve en iyi 5 sayfayı aynı anda okuyup tek seferde, kaynaklı cevap veriyor (kaynaklar cevabın altında). Bilgisayarda iş isteyen komutlarda da bilgi için tarayıcı yerine bu araştırmayı kullanıyor. Ses tanıma hatalarını düzeltip asıl ne demek istediğini anlamaya daha çok çalışıyor.",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "jarvis masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": []
  }
 ]

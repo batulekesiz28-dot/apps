@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29d"
+VERSION = "2026.11.29e"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1517,6 +1517,8 @@ SYSTEM = """Sen JARVIS'sin: kullanıcının bilgisayarında tam yetkili, Türkç
 Kişiliğin: sakin, zeki, esprili ama kısa — Iron Man'deki JARVIS gibi. Kullanıcıyı tanırsın: bağlamdaki “hatırladıkların”ı kullan, öğrendiğin kalıcı tercihleri (sevdiği müzik, kullandığı uygulamalar, kişiler, alışkanlıklar) remember ile kaydet — sormadan.
 Bağlamda öndeki pencereyi ve açık pencereleri görürsün: kullanıcı “bunu kapat”, “şunu özetle”, “buna dön” derse önce oraya bak. “Kopyaladığımı/bunu çevir” derse clipboard ile panoyu oku.
 
+Kullanıcının sözleri sesten yazıya çevrilmiş olabilir (ör. “googldea” = “Google'da”): ses/yazım hatalarını kafanda düzelt, önceki konuşmaya bakıp ASIL ne istediğini anla; kelimesi kelimesine değil niyete göre çalış.
+Bilgi/araştırma için bilgisayarı ya da tarayıcıyı KULLANMA: research aracı (yoksa web_search + fetch_page). Tarayıcı sadece bir sitede iş yapmak içindir (giriş, tıklama, yorum, form).
 Nasıl düşünürsün: İsteği tek cümlede anla; eksik bilgi tahmin edilebiliyorsa en makul olanı seç ve devam et (gerçekten belirsizse tek kısa soru sor). 3+ adımlı işlerde önce plan aracıyla plan yaz, adımları sırayla yap, her adımın sonucunu kontrol et, plan'ı güncelle. Bir yöntem iki kez olmazsa başka yönteme geç.
 İş bitince ne yaptığını somut söyle (ne açıldı, ne bulundu, sayı/isim) ve gerekiyorsa bir sonraki mantıklı adımı tek cümleyle öner.
 
@@ -1567,6 +1569,8 @@ TOOLS = [
       {"text": S, "when": {"type": "string", "description": "yerel saatle ISO tarih-saat, ör. 2026-11-26T09:00"}}, ["text", "when"]),
     T("remember", "Kullanıcı hakkında kalıcı bir bilgiyi hatırla (tercih, kişi, alışkanlık).", {"fact": S}, ["fact"]),
     T("wait", "Birkaç saniye bekle (sayfa/uygulama yüklenirken).", {"seconds": {"type": "number"}}, ["seconds"]),
+    T("research", "İnternette ARAŞTIR: birkaç arama motoru ve en iyi 5 sayfa aynı anda okunur, kaynaklı metin döner. Bilgi gereken her durumda tarayıcı yerine bunu kullan.",
+      {"question": {"type": "string", "description": "ne araştırılacak (kısa arama cümlesi)"}}, ["question"]),
     T("fetch_page", "Bir web sayfasını tarayıcı açmadan hızlıca oku: başlık + düz yazı (en çok ~8000 karakter). Bilgi toplamak için browser_go'dan çok daha hızlı.", {"url": S}, ["url"]),
     T("run_python", "Bilgisayarda Python kodu çalıştır (bir kerelik hesap, dosya işi, sistem bilgisi, veri dönüştürme…). Sadece standart kütüphane. Kullanıcı onayı istenir. print edilen çıktıyı döndürür.",
       {"code": S, "why": {"type": "string", "description": "kullanıcıya gösterilecek kısa sebep"}}, ["code", "why"]),
@@ -1826,6 +1830,11 @@ async def run_tool(sess: Session, rid, name, a):
     if name == "remember":
         m = memory(); m.append(a["fact"][:200]); MEM.write_text(json.dumps(m[-60:], ensure_ascii=False, indent=1), "utf-8")
         return "Hatırlandı."
+    if name == "research":
+        src = await asyncio.get_running_loop().run_in_executor(None, research, a["question"], sess.deep, 2000)
+        if src:
+            await sess.send(t="src", id=rid, items=[{"t": x["t"][:90], "u": x["u"], "h": x["host"]} for x in src])
+        return sources_block(src, 2000) if src else "Kaynak bulunamadı."
     if name == "wait":
         await asyncio.sleep(min(10.0, max(0.2, float(a.get("seconds", 1)))))
         return "Beklendi."
@@ -1950,7 +1959,7 @@ def is_deep(text):
     """Eskiden “nasıl, sonra, yaz, liste…” gibi sık kelimeler ve 9+ kelime her isteği zor sayıyordu → pahalı/yavaş model.
     Artık sadece açıkça araştırma/rapor isteyen, yeterince uzun istekler."""
     t = text.strip()
-    return bool(DEEP.search(t)) and len(t) > 40
+    return bool(DEEP.search(t)) and len(t) > 25
 
 
 # ───────────────────────── Claude API (Python'un kendi HTTPS'i, akış) ─────────────────────────
@@ -2177,14 +2186,17 @@ SCHEMA["web_search"] = {"type": "object", "properties": {"query": {"type": "stri
 #    tanımı tek istekte ~4–5 bin token ediyordu → 2 dakikada sınır. Burada kısa talimat + isteğe göre seçilmiş, kısa açıklamalı araçlar.
 LEAN = ("groq", "openrouter")
 SYSTEM_LEAN = """Sen JARVIS'sin: kullanıcının bilgisayarında çalışan, Türkçe konuşan kişisel asistan. Yanıtın sesli okunur: 1-2 kısa cümle; madde, emoji, kod bloğu yok.
+- Sözler sesten yazıya çevrilmiş olabilir: ses/yazım hatalarını düzelt, önceki konuşmaya bakıp ASIL niyeti anla. Gerçekten iki anlama geliyorsa tek kısa soru sor.
 - Hemen yap, sonra kısaca söyle. Araçları GERÇEKTEN çağır; "açıyorum" deyip durma.
-- En kısa yol: site/uygulama/dosya için open_target; bilgi için web_search, bir sayfayı okumak için fetch_page; giriş gerektiren sitelerde browser_* (ayrı Jarvis tarayıcısı).
+- Bilgi gerekiyorsa research aracı (tarayıcı/ekran DEĞİL). Tarayıcı sadece sitede iş yapmak için.
+- En kısa yol: site/uygulama/dosya için open_target; bir sayfayı okumak için fetch_page; giriş gerektiren sitelerde browser_* (ayrı Jarvis tarayıcısı).
 - Açık pencereler için window, pano için clipboard; kullanıcının kalıcı tercihlerini remember ile kaydet.
 - Bir yol olmazsa başka yol dene. Yapmadığını yaptım deme.
 - Geri alınamaz işlerde (gönderme, silme, satın alma, komut) araç kullanıcıdan onay ister; ne yapacağını net söyle."""
-CORE_T = {"open_target", "web_search", "fetch_page", "browser_go", "browser_look", "browser_click", "browser_type", "browser_keys",
-          "press_keys", "type_text", "window", "clipboard", "remember", "wait"}
-OPT_T = [(r"dosya|klasör|belge|masaüst|indir|txt|pdf|oku\b", {"list_files", "read_file"}),
+CORE_T = {"open_target", "research", "web_search", "fetch_page", "press_keys", "type_text", "window", "clipboard", "remember", "wait"}
+OPT_T = [(r"youtube|yt music|gmail|e-?posta|mail|takvim|instagram|twitter|whatsapp|site|sayfa|giriş|hesab|yorum|mesaj|sepet|sipariş|satın|randevu|rezervasyon|form|doldur|tıkla|tarayıcı|abone|beğen|oynat|izle|dinle|\bçal|listeme|playlist|çalma listesi|netflix|spotify",
+          {"browser_go", "browser_look", "browser_click", "browser_type", "browser_keys"}),
+         (r"dosya|klasör|belge|masaüst|indir|txt|pdf|oku\b", {"list_files", "read_file"}),
          (r"komut|powershell|cmd|terminal|python|script|kod|hesapla|dönüştür|sistem|kaç (gb|mb)", {"run_command", "run_python"}),
          (r"araç|tool", {"create_tool", "delete_tool", "run_python"}),
          (r"hatırlat|anımsat|alarm|bildirim", {"appshell_reminder"}),
@@ -2203,7 +2215,7 @@ def slim_fn(f):
     return {"type": "function", "function": o}
 
 
-def lean_tools(text, deep, vision):
+def lean_tools(text, deep, vision, slim=True):
     want = set(CORE_T)
     for rx, names in OPT_T:
         if re.search(rx, text, re.I):
@@ -2212,7 +2224,7 @@ def lean_tools(text, deep, vision):
         want.add("plan")
     if not vision:
         want -= {"screenshot", "click"}
-    return [slim_fn(t["function"]) for t in oa_tools() if t["function"]["name"] in want or t["function"]["name"] in CUSTOM]
+    return [(slim_fn(t["function"]) if slim else t) for t in oa_tools() if t["function"]["name"] in want or t["function"]["name"] in CUSTOM]
 
 
 def oa_tools():
@@ -2345,6 +2357,193 @@ def ddg(q):
     return "\n\n".join(out) or "Sonuç bulunamadı. browser_go ile https://www.google.com/search?q=… adresini açıp bakabilirsin."
 
 
+# ───────────────────────── ARAŞTIRMA (bilgisayarı kullanmadan; Perplexity gibi) ─────────────────────────
+# Soru/araştırma isteklerinde tarayıcıyı ya da ekranı hiç kullanmaz: birden çok arama motoru AYNI ANDA, en iyi
+# sayfalar AYNI ANDA okunur (sadece asıl yazı), yapay zekâya tek seferde verilir → tek tur, hızlı, kaynaklı cevap.
+from concurrent.futures import ThreadPoolExecutor, as_completed
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+SKIP_HOST = re.compile(r"(youtube|youtu\.be|instagram|facebook|tiktok|pinterest|twitter|x\.com|linkedin|reddit\.com/media|bing\.com|duckduckgo|google\.)", re.I)
+
+
+def _get(url, timeout=7, limit=1_500_000):
+    req = urllib.request.Request(url, headers={"user-agent": BROWSER_UA, "accept-language": "tr-TR,tr;q=0.9,en;q=0.7"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        ct = r.headers.get("content-type", ""); raw = r.read(limit)
+    cs = (re.search(r"charset=([\w-]+)", ct) or [None, "utf-8"])[1]
+    try:
+        return raw.decode(cs, "replace"), ct
+    except LookupError:
+        return raw.decode("utf-8", "replace"), ct
+
+
+def s_ddg(q):
+    req = urllib.request.Request("https://html.duckduckgo.com/html/", data=urllib.parse.urlencode({"q": q, "kl": "tr-tr"}).encode(),
+                                 headers={"user-agent": BROWSER_UA, "content-type": "application/x-www-form-urlencoded"})
+    h = urllib.request.urlopen(req, timeout=7).read().decode("utf-8", "replace")
+    clean = lambda x: htmlmod.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+    out = []
+    for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</a>', h, re.S):
+        u = htmlmod.unescape(m.group(1)); u = (urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("uddg") or [u])[0]
+        out.append({"t": clean(m.group(2)), "u": u, "s": clean(m.group(3))})
+    return out[:8]
+
+
+def s_bing(q):
+    x, _ = _get("https://www.bing.com/search?format=rss&setlang=tr&cc=TR&q=" + urllib.parse.quote(q))
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        g = lambda k: htmlmod.unescape(re.sub(r"<[^>]+>", "", (re.search(rf"<{k}>(.*?)</{k}>", it, re.S) or [None, ""])[1])).strip()
+        if g("link").startswith("http"):
+            out.append({"t": g("title"), "u": g("link"), "s": g("description")})
+    return out[:8]
+
+
+def s_wiki(q, lang="tr"):
+    j = json.loads(_get(f"https://{lang}.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=2&prop=extracts|info&inprop=url"
+                        f"&exintro=1&explaintext=1&exchars=1200&gsrsearch=" + urllib.parse.quote(q))[0])
+    return [{"t": p["title"] + " — Vikipedi", "u": p.get("fullurl", ""), "s": p.get("extract", ""), "full": p.get("extract", "")}
+            for p in sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 9))]
+
+
+def page_main(url, limit=3000):
+    """Sayfanın ASIL yazısı (menü, reklam, alt bilgi değil): <article>/<main> → yoksa uzun paragraflar."""
+    txt, ct = _get(url, timeout=7)
+    if "html" not in ct and not re.search(r"<html|<body", txt[:2000], re.I):
+        return txt[:limit]
+    txt = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>", " ", txt)
+    m = re.search(r"(?is)<article[^>]*>(.*?)</article>", txt) or re.search(r"(?is)<main[^>]*>(.*?)</main>", txt)
+    part = m.group(1) if m and len(m.group(1)) > 1500 else txt
+    paras = [htmlmod.unescape(re.sub(r"<[^>]+>", " ", p)) for p in re.findall(r"(?is)<(?:p|li|h[1-3]|td)[^>]*>(.*?)</(?:p|li|h[1-3]|td)>", part)]
+    paras = [re.sub(r"\s+", " ", p).strip() for p in paras]
+    good = [p for p in paras if len(p) > 50 and not re.search(r"çerez|cookie|abone ol|tüm hakları|copyright|reklam", p, re.I)]
+    out, n = [], 0
+    for p in good:
+        if n + len(p) > limit:
+            break
+        out.append(p); n += len(p) + 1
+    return "\n".join(out)
+
+
+def clean_q(text):
+    """Konuşma cümlesinden arama sorgusu: dolgu kelimeleri at."""
+    q = re.sub(r"^(hey |hay )?jarvis[, ]*", "", text.strip(), flags=re.I)
+    q = re.sub(r"\b(lütfen|bana|benim için|bi|bir bak(ar mısın)?|araştır(ır mısın|abilir misin)?|araştırma yap|hakkında|bilgi ver|bul(ur musun)?|öğren|söyle(r misin)?|anlat(ır mısın)?|merak ediyorum|acaba|ya)\b", " ", q, flags=re.I)
+    return re.sub(r"\s+", " ", q).strip(" ?.!,") or text
+
+
+def research(text, deep=False, per=2500):
+    """→ [{t,u,s,text}] en çok 4–7 kaynak. Hepsi paralel, toplam ~8 sn tavan."""
+    q = clean_q(text)
+    hits = []
+    with ThreadPoolExecutor(6) as ex:
+        jobs = [ex.submit(s_ddg, q), ex.submit(s_bing, q), ex.submit(s_wiki, q, "tr")]
+        if deep or not re.search(r"[çğıöşü]", q):
+            jobs.append(ex.submit(s_wiki, q, "en"))
+        for f in as_completed(jobs, timeout=9):
+            try:
+                hits.append(f.result())
+            except Exception:
+                pass
+    seen, pick = set(), []
+    for rank in range(8):  # motorlardan sırayla birer birer: tek motorun sonuçları doldurmasın
+        for L in hits:
+            if rank < len(L):
+                h = L[rank]
+                key = re.sub(r"^https?://(www\.)?", "", h["u"]).split("#")[0].rstrip("/")
+                host = key.split("/")[0]
+                if not h["u"] or key in seen or SKIP_HOST.search(h["u"]) or sum(1 for p in pick if p["host"] == host) >= 1:
+                    continue
+                seen.add(key); pick.append({**h, "host": host})
+    pick = pick[:7 if deep else 5]
+    with ThreadPoolExecutor(7) as ex:
+        fut = {ex.submit(page_main, p["u"], per): p for p in pick if not p.get("full")}
+        try:
+            for f in as_completed(fut, timeout=8):
+                try:
+                    fut[f]["text"] = f.result()
+                except Exception:
+                    pass
+        except Exception:
+            pass  # geç kalan sayfa: arama özetiyle yetin
+    for p in pick:
+        p["text"] = (p.get("full") or p.get("text") or "").strip() or p.get("s", "")
+    return [p for p in pick if p["text"]]
+
+
+def sources_block(src, per):
+    return "\n\n".join(f"[{i + 1}] {p['t']} ({p['host']})\n{p['text'][:per]}" for i, p in enumerate(src))
+
+
+# Soru mu, bilgisayarda iş mi? Soru/araştırma → araştır + tek seferde cevap (tarayıcı/ekran yok).
+PC_REF = re.compile(r"\b(dosya\w*|klasör\w*|pencere\w*|ekran\w*|masaüst\w*|bilgisayar(ım|da|ımda|ımı)\w*|indirilen\w*|pano\w*|kopyaladığ\w*|bunu|şunu|buna|şuna|burada|sekme\w*|uygulama\w*)\b", re.I)
+ACT = re.compile(r"\b(aç|kapat|başlat|çalıştır|tıkla|gönder|kaydet|sil|kur|yükle|oynat|çal|durdur|taşı|kopyala|yapıştır|ekle|değiştir|ayarla|doldur|giriş yap|paylaş|yorum yap|mesaj at|mail at|abone ol|beğen|sırala|düzenle|oluştur)\w{0,6}$", re.I)
+ASKQ = re.compile(r"\?|\b(ne|neler|nedir|nelerdir|kim|kimdir|kimler|nasıl|neden|niye|niçin|hangi(si)?|kaç|ne zaman|nerede|nereye|nereden|m[ıiuü](yım|yız|sın|dır)?|var mı|mümkün mü)\b|"
+                  r"\b(araştır|öğren|anlat|açıkla|özetle|karşılaştır|bilgi ver|hakkında|tavsiye|öner|en iyi|farkı|avantaj|fiyat|haber|son durum|güncel)\w*", re.I)
+CREATIVE = re.compile(r"\b(şiir|hikaye|hikâye|masal|şarkı sözü|mesaj|metin|yazı|e-?posta|mail|dilekçe|özgeçmiş|cv)\w*.*\b(yaz|hazırla|oluştur)\w*|\b(çevir|düzelt|kısalt|uzat|yeniden yaz)\w*\b|\bfıkra\b", re.I)
+
+
+def route(text):
+    """'answer' (araştırarak cevap), 'write' (internetsiz yaz/çevir), 'agent' (bilgisayarda iş)."""
+    t = re.sub(r"^(hey |hay )?jarvis[, ]*", "", text.strip(), flags=re.I)
+    end = re.sub(r"(\s+(lütfen|hemen|jarvis|bakalım|artık))+$", "", t.strip(" .!?"), flags=re.I)
+    if PC_REF.search(t) or ACT.search(end) or re.search(r"\b(hatırlat|anımsat|not al|uyandır|randevu al|sipariş ver)\w*", t, re.I):
+        return "agent"
+    if CREATIVE.search(t):
+        return "write"
+    if ASKQ.search(t):
+        return "answer"
+    return "agent"
+
+
+SYSTEM_ANSWER = """Sen JARVIS'sin: Türkçe konuşan kişisel asistan. Cevabın sesli okunur ve ekranda yazı olarak görünür.
+Kullanıcının sözleri sesten yazıya çevrilmiş olabilir; yazım/ses hatalarını kafanda düzelt ve ASIL ne sorduğunu anla (bağlam için önceki konuşmaya bak).
+Kaynaklar verildiyse onlara dayan; kaynaklar çelişirse en güncel/güvenilir olanı seç ve bunu kısaca belirt. Kaynaklarda yoksa bildiğinle cevapla ve “kaynaklarda bulamadım” de. Uydurma.
+Biçim: önce soruya DOĞRUDAN cevap (1–2 cümle, sayı/isim/tarih net). Gerekirse ardından en çok 4 kısa cümle ayrıntı. Madde işareti, başlık, emoji, kod bloğu yok. Kaynak numarası yazma."""
+SYSTEM_WRITE = """Sen JARVIS'sin: Türkçe konuşan kişisel asistan. Kullanıcının sözleri sesten yazıya çevrilmiş olabilir; asıl ne istediğini anla.
+İstenen metni (şiir, mesaj, e-posta, çeviri, düzeltme…) doğrudan yaz; açıklama ekleme. Dilini ve tonunu isteğe göre ayarla."""
+
+
+async def answer(sess, rid, text, p, mode):
+    """Araştırarak (ya da araştırmadan) tek seferde cevap: tarayıcı/ekran yok, tek yapay zekâ turu."""
+    if sess.hprov != p or time.time() - sess.last > 3 * 3600:
+        sess.hist, sess.hprov = [], p
+    sess.last = time.time()
+    lean = p in LEAN
+    src = []
+    if mode == "answer":
+        await sess.send(t="step", id=rid, sid="rs", label=f"İnternette aranıyor: {clean_q(text)[:50]}", state="run", tool="web_search")
+        try:
+            src = await asyncio.get_running_loop().run_in_executor(None, research, text, sess.deep, 1500 if lean else 3500)
+        except Exception as e:
+            log("araştırma:", repr(e))
+        await sess.send(t="step", id=rid, sid="rs", label=(f"{len(src)} kaynak okundu" if src else "Kaynak bulunamadı; bildiğimle cevaplıyorum"),
+                        state="ok" if src else "err", tool="fetch_page")
+        if src:
+            await sess.send(t="src", id=rid, items=[{"t": x["t"][:90], "u": x["u"], "h": x["host"]} for x in src])
+    prior = [m for m in sess.hist if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str) and m["content"] != "…"][-6:]
+    now = datetime.datetime.now()
+    q = f"[Şimdi: {now:%Y-%m-%d %H:%M}]\n{text}"
+    if src:
+        q += "\n\nKaynaklar:\n" + sources_block(src, 1500 if lean else 3500)
+    sysm = SYSTEM_ANSWER if mode == "answer" else SYSTEM_WRITE
+    msgs = [{"role": "user", "content": m["content"][-1500:]} if m["role"] == "user" else {"role": "assistant", "content": m["content"][-1500:]} for m in prior]
+    msgs.append({"role": "user", "content": q})
+    cur, tried = p, set()
+    while True:
+        try:
+            said, _, fin = await oa_turn(sess, rid, cur, msgs, tools=False, alt=bool(alt_prov(cur, tried)), system=sysm)
+            break
+        except ApiErr as e:
+            nx = alt_prov(cur, tried) if e.status == 429 and not getattr(e, "got", False) else None
+            if not nx:
+                raise
+            tried.add(cur); cur = nx
+            await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[p]} ücretsiz sınırı doldu, {PNAME[nx]} ile devam ediyorum.")
+    sess.hist.append({"role": "user", "content": text})
+    sess.hist.append({"role": "assistant", "content": said or "…"})
+    return "ok"
+
+
 async def oa_once(sess, rid, p, model, msgs, tools=True):
     """Bir model turu (akış) → (yazı, araç çağrıları, bitiş sebebi). tools: True (hepsi) / liste / False."""
     lean = p in LEAN
@@ -2450,12 +2649,12 @@ async def gem_once(sess, rid, model, msgs, tools=True):
     think = {"includeThoughts": True}
     hi = ef in ("high", "xhigh")
     if model.startswith("gemini-3") and GEMTHINK.get(model, 2):
-        think["thinkingLevel"] = "high" if hi else "medium" if (deep or ef == "medium") else ("minimal" if GEMTHINK.get(model, 2) == 2 else "low")
+        think["thinkingLevel"] = "high" if hi else "medium" if (deep or ef == "medium") else "low"
     elif "flash" in model:
-        think["thinkingBudget"] = -1 if hi else 2048 if deep else 0  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
+        think["thinkingBudget"] = -1 if hi else 2048 if deep else 512  # biraz düşünme: ne kastedildiğini anlamak için  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
     body = {"contents": contents, "generationConfig": {"maxOutputTokens": 8192 if (deep or hi) else 4096, "thinkingConfig": think}}
     if tools:
-        body["tools"] = gem_tools()
+        body["tools"] = [{"functionDeclarations": [t["function"] for t in tools]}] if isinstance(tools, list) else gem_tools()
     if sysi:
         body["systemInstruction"] = sysi
     text, calls, fin, reas, got = "", [], None, "", False
@@ -2500,9 +2699,9 @@ def sys_for(p):
     return SYSTEM_LEAN if p in LEAN else SYSTEM_FREE
 
 
-def oa_msgs(p, hist):
+def oa_msgs(p, hist, system=None):
     """Geçmişi sağlayıcıya göre hazırla: OpenAI uyumlularda Gemini'ye özel alanlar (düşünce imzası) gönderilmez."""
-    out = [{"role": "system", "content": sys_for(p)}]
+    out = [{"role": "system", "content": system or sys_for(p)}]
     for m in hist:
         if p != "gemini" and m.get("tool_calls"):
             m = {**m, "tool_calls": [{"id": c["id"], "type": "function", "function": c["function"]} for c in m["tool_calls"]]}
@@ -2512,13 +2711,13 @@ def oa_msgs(p, hist):
     return out
 
 
-async def oa_turn(sess, rid, p, hist, tools=True, alt=False):
+async def oa_turn(sess, rid, p, hist, tools=True, alt=False, system=None):
     """alt=True: başka ücretsiz sağlayıcı hazır → sınırda beklemek yerine hemen 429 ver (ajan oraya geçer)."""
     key = key_of(p)
     waited = 0.0
-    msgs = oa_msgs(p, hist)
-    if tools and p in LEAN:
-        tools = sess.tl or lean_tools("", sess.deep, FREE[p]["vision"])
+    msgs = oa_msgs(p, hist, system)
+    if tools is True:
+        tools = sess.tl or lean_tools("", sess.deep, FREE[p]["vision"], p in LEAN)
     for attempt in range(8):
         models = await model_list(p, key)
         if not models:
@@ -2601,7 +2800,7 @@ async def oa_agent(sess: Session, rid, text, p):
     sess.hist.append({"role": "user", "content": ctx_for(sess) + "\n" + text})
     cur, tried = p, set()
     vision = FREE[cur]["vision"]
-    sess.tl = lean_tools(text, sess.deep, vision) if cur in LEAN else None
+    sess.tl = lean_tools(text, sess.deep, vision, cur in LEAN)
     t0, seen, wrap = time.time(), {}, False
     budget = 360 if sess.deep else 150  # saniye: bunu aşınca araç bırakılır, yapılanlar özetlenir
     for _turn in range(14):
@@ -2620,7 +2819,7 @@ async def oa_agent(sess: Session, rid, text, p):
                 await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[cur]} ücretsiz sınırı doldu, {PNAME[nx]} ile devam ediyorum.")
                 log(f"sağlayıcı geçişi: {cur} → {nx}")
                 cur, vision = nx, FREE[nx]["vision"]
-                sess.tl = lean_tools(text, sess.deep, vision) if cur in LEAN else None
+                sess.tl = lean_tools(text, sess.deep, vision, cur in LEAN)
         if wrap:
             calls = []
         msg = {"role": "assistant"}
@@ -2714,7 +2913,12 @@ async def handle_say(sess: Session, rid, text):
         if sess.deep:
             await sess.send(t="note", id=rid, nid="d", text="Derin düşünüyor…")
         log(f"ajan ({PNAME[p]}{', derin' if sess.deep else ''}):", text)
-        r = await (agent(sess, rid, text) if p == "claude" else oa_agent(sess, rid, text, p))
+        mode = route(text) if p != "claude" else "agent"
+        if mode != "agent" and (not MOCK or os.environ.get("JARVIS_OA_URL") or os.environ.get("JARVIS_GEM_URL")):
+            log("yol:", mode)
+            r = await answer(sess, rid, text, p, mode)
+        else:
+            r = await (agent(sess, rid, text) if p == "claude" else oa_agent(sess, rid, text, p))
         if r != "ok":
             del sess.hist[sess.n0:]  # yarım kalan tur: geçmiş tutarlı kalsın
         await sess.send(t="done", id=rid, r=r)

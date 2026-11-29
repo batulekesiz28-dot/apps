@@ -111,3 +111,10 @@ Kaynaklar: Tom's Guide (gizli Siri komutları), Which? (akıllı hoparlör komut
 - Bilgisayarda iş gerektiren isteklerde ajan; bilgi gerekirse `research` aracı. Tarayıcı araçları sadece sitede iş (giriş, yorum, form, oynatma…) varsa verilir.
 - Niyet: talimatlar sesten yazıya hatalarını düzeltip asıl niyete göre çalışmasını söyler; Gemini artık en az değil “düşük” düşünür.
 
+## Doğruluk (2026-11-29f)
+Şikâyet: yanlış araştırıyor, gereksiz spesifik bilgi veriyor. Değişenler:
+- Aramadan önce yapay zekâ soruyu düzgün arama sorgularına çevirir (ses hatalarını düzeltir, “onun / peki ya” gibi atıfları önceki konuşmadan açar, güncel konuya yıl ekler).
+- Sonuçlar birleştirilip puanlanır: birden çok motorda çıkan ve güvenilir kaynaklar (Vikipedi, resmi siteler, büyük haber ajansları) öne, düşük kaliteli (soru-cevap siteleri, belge yığınları) geri; başlığında/özetinde sorunun hiçbir kelimesi geçmeyen sonuç elenir.
+- Sayfadan sadece soruyla ilgili paragraflar alınır (yan haberler, ilgisiz listeler gitmez).
+- Cevap kuralları: sadece kaynaklarda açıkça yazanı kesin söyler; tek kaynak ya da çelişki varsa belirtir; kaynaklar cevaplamıyorsa bunu söyler; sorulmamış ayrıntı vermez; genel soruya 1–3 cümle.
+

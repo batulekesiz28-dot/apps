@@ -7091,5 +7091,11 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T13:33:18",
+  "change": "Jarvis araştırmaları daha doğru ve sade: aramadan önce sorunu düzgün arama cümlelerine çeviriyor (ses hatalarını ve “onun / peki ya” gibi önceki konuşmaya bağlı soruları da anlıyor), güvenilir kaynakları öne alıp düşük kaliteli ve alakasız sonuçları eliyor, sayfalardan sadece soruyla ilgili kısmı okuyor. Cevapta sadece kaynakların açıkça söylediğini kesin söylüyor, emin değilse bunu belirtiyor, sorulmayan ayrıntıyı vermiyor.",
+  "scores": {},
+  "items": []
  }
 ]

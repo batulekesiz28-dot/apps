@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29e"
+VERSION = "2026.11.29f"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1700,6 +1700,7 @@ class Session:
         self.model = ""
         self.last = time.time()
         self.tl = None  # yalın modda bu iş için seçilen araçlar
+        self.quiet = False  # arka plan çağrısı (sorgu planı): ekrana yazılmaz
         self.deep = False  # bu istek zor mu (is_deep) → derin düşünme + güçlü model
 
     async def send(self, **m):
@@ -2405,8 +2406,17 @@ def s_wiki(q, lang="tr"):
             for p in sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 9))]
 
 
-def page_main(url, limit=3000):
-    """Sayfanın ASIL yazısı (menü, reklam, alt bilgi değil): <article>/<main> → yoksa uzun paragraflar."""
+def stems(q):
+    """Sorgu kelimelerinin kökleri (Türkçe ekler için ilk 5 harf), etkisiz kelimeler hariç."""
+    stop = {"nedir", "nasıl", "neden", "hangi", "hangisi", "kimdir", "ne", "kim", "kaç", "için", "ile", "ve", "veya", "bir", "bu", "şu", "mı", "mi", "mu", "mü",
+            "the", "and", "what", "how", "who", "which", "is", "are", "of", "in", "to", "en", "da", "de"}
+    w = re.findall(r"[\wçğıöşüâîû]+", q.lower())
+    return {x[:5] for x in w if len(x) > 2 and x not in stop}
+
+
+def page_main(url, limit=3000, terms=None):
+    """Sayfanın ASIL yazısı (menü, reklam, alt bilgi değil): <article>/<main> → paragraflar; terms verilirse SORUYLA İLGİLİ
+    paragraflar seçilir (sayfanın alakasız kısımları — ilgili haberler, yan konular — cevaba karışmasın), sıra korunur."""
     txt, ct = _get(url, timeout=7)
     if "html" not in ct and not re.search(r"<html|<body", txt[:2000], re.I):
         return txt[:limit]
@@ -2416,6 +2426,14 @@ def page_main(url, limit=3000):
     paras = [htmlmod.unescape(re.sub(r"<[^>]+>", " ", p)) for p in re.findall(r"(?is)<(?:p|li|h[1-3]|td)[^>]*>(.*?)</(?:p|li|h[1-3]|td)>", part)]
     paras = [re.sub(r"\s+", " ", p).strip() for p in paras]
     good = [p for p in paras if len(p) > 50 and not re.search(r"çerez|cookie|abone ol|tüm hakları|copyright|reklam", p, re.I)]
+    if terms:
+        need = 2 if len(terms) >= 3 else 1  # tek ortak kelime yetmez (“yükseldi” ≠ “yüksek dağ”)
+        sc = [(sum(1 for t in terms if re.search(r"\b" + re.escape(t), p.lower())), i) for i, p in enumerate(good)]
+        top = sorted((x for x in sc if x[0] >= need), key=lambda x: -x[0])[:8]
+        if not top:  # hiçbir paragraf yeterince ilgili değil: en çok eşleşen 3
+            top = sorted((x for x in sc if x[0] > 0), key=lambda x: -x[0])[:3]
+        keep = {i for _, i in top}
+        good = [p for i, p in enumerate(good) if i in keep]
     out, n = [], 0
     for p in good:
         if n + len(p) > limit:
@@ -2431,43 +2449,74 @@ def clean_q(text):
     return re.sub(r"\s+", " ", q).strip(" ?.!,") or text
 
 
-def research(text, deep=False, per=2500):
-    """→ [{t,u,s,text}] en çok 4–7 kaynak. Hepsi paralel, toplam ~8 sn tavan."""
-    q = clean_q(text)
-    hits = []
-    with ThreadPoolExecutor(6) as ex:
-        jobs = [ex.submit(s_ddg, q), ex.submit(s_bing, q), ex.submit(s_wiki, q, "tr")]
-        if deep or not re.search(r"[çğıöşü]", q):
-            jobs.append(ex.submit(s_wiki, q, "en"))
-        for f in as_completed(jobs, timeout=9):
-            try:
-                hits.append(f.result())
-            except Exception:
-                pass
-    seen, pick = set(), []
-    for rank in range(8):  # motorlardan sırayla birer birer: tek motorun sonuçları doldurmasın
-        for L in hits:
-            if rank < len(L):
-                h = L[rank]
-                key = re.sub(r"^https?://(www\.)?", "", h["u"]).split("#")[0].rstrip("/")
-                host = key.split("/")[0]
-                if not h["u"] or key in seen or SKIP_HOST.search(h["u"]) or sum(1 for p in pick if p["host"] == host) >= 1:
-                    continue
-                seen.add(key); pick.append({**h, "host": host})
-    pick = pick[:7 if deep else 5]
-    with ThreadPoolExecutor(7) as ex:
-        fut = {ex.submit(page_main, p["u"], per): p for p in pick if not p.get("full")}
+TRUST = re.compile(r"(wikipedia\.org|\.gov(\.tr)?|\.edu(\.tr)?|britannica|who\.int|tdk\.gov|bbc\.|reuters|apnews|aa\.com\.tr|trthaber|ntv\.com\.tr|nature\.com|nasa\.gov|mayoclinic|nih\.gov|investopedia|imdb\.com|mdn|docs\.)", re.I)
+LOW = re.compile(r"(quora|brainly|answers\.|eksisozluk|uludagsozluk|wattpad|scribd|slideshare|pdfcoffee|dokumen|studocu|yandex|msn\.com/[a-z-]+/news)", re.I)
+
+
+def research(text, deep=False, per=2500, queries=None):
+    """→ [{t,u,s,text}] en çok 5–7 kaynak. queries: yapay zekânın düzelttiği arama sorguları (yoksa cümleden).
+    Bütün motorlar × sorgular PARALEL; sonuçlar birleştirilir: birden çok yerde çıkan ve güvenilir kaynak öne, düşük kaliteli geri."""
+    qs = [q for q in (queries or []) if q][:3] or [clean_q(text)]
+    jobs = []
+    ex = ThreadPoolExecutor(10)  # “with” kullanılmaz: çıkışta geç kalan işleri beklerdi (tavan süresi işe yaramazdı)
+    if True:
+        for q in qs:
+            jobs += [ex.submit(s_ddg, q), ex.submit(s_bing, q)]
+        jobs.append(ex.submit(s_wiki, qs[0], "tr"))
+        en = next((q for q in qs if not re.search(r"[çğıöşü]", q)), None)
+        if en or deep:
+            jobs.append(ex.submit(s_wiki, en or qs[0], "en"))
+        hits = []
         try:
-            for f in as_completed(fut, timeout=8):
+            for f in as_completed(jobs, timeout=9):
                 try:
-                    fut[f]["text"] = f.result()
+                    hits.append(f.result())
                 except Exception:
                     pass
         except Exception:
-            pass  # geç kalan sayfa: arama özetiyle yetin
+            pass
+    ex.shutdown(wait=False, cancel_futures=True)
+    terms = set().union(*(stems(q) for q in qs + [text]))
+    score, info = {}, {}
+    for L in hits:
+        for rank, h in enumerate(L[:8]):
+            if not h.get("u") or SKIP_HOST.search(h["u"]):
+                continue
+            key = re.sub(r"^https?://(www\.)?", "", h["u"]).split("#")[0].split("?")[0].rstrip("/")
+            rel = sum(1 for t in terms if t in (h["t"] + " " + h.get("s", "")).lower())
+            score[key] = score.get(key, 0) + 1 / (rank + 2) + 0.15 * rel
+            info.setdefault(key, {**h, "host": key.split("/")[0]})
+            if h.get("full"):
+                info[key]["full"] = h["full"]
+    for k, h in info.items():
+        if TRUST.search(h["u"]):
+            score[k] += 0.6
+        if LOW.search(h["u"]):
+            score[k] -= 0.8
+        if not any(t in (h["t"] + " " + h.get("s", "") + " " + h.get("full", "")).lower() for t in terms):
+            score[k] -= 1.5  # başlıkta da özette de sorunun hiçbir kelimesi yok → büyük ihtimalle alakasız
+    pick = []
+    for k in sorted(score, key=lambda k: -score[k]):
+        h = info[k]
+        if score[k] > -0.5 and sum(1 for p in pick if p["host"] == h["host"]) < 1:
+            pick.append(h)
+        if len(pick) >= (7 if deep else 5):
+            break
+    ex = ThreadPoolExecutor(7)
+    fut = {ex.submit(page_main, p["u"], per, terms): p for p in pick if not p.get("full")}
+    try:
+        for f in as_completed(fut, timeout=8):
+            try:
+                fut[f]["text"] = f.result()
+            except Exception:
+                pass
+    except Exception:
+        pass  # geç kalan sayfa: arama özetiyle yetin
+    ex.shutdown(wait=False, cancel_futures=True)
     for p in pick:
-        p["text"] = (p.get("full") or p.get("text") or "").strip() or p.get("s", "")
-    return [p for p in pick if p["text"]]
+        body = (p.get("full") or p.get("text") or "").strip()
+        p["text"] = ((p.get("s", "") + "\n") if p.get("s") and p.get("s") not in body else "") + body  # arama özeti en alakalı cümle olur
+    return [p for p in pick if p["text"].strip()]
 
 
 def sources_block(src, per):
@@ -2495,10 +2544,40 @@ def route(text):
     return "agent"
 
 
+SYSTEM_QUERY = """Kullanıcının sorusunu arama motoru sorgularına çevir. Sözler sesten yazıya çevrilmiş olabilir: yazım/ses hatalarını düzelt.
+Önceki konuşmaya bak: “onun”, “peki ya”, “orası” gibi atıfları açık hale getir (ör. önceki konu İstanbul ise “onun nüfusu” → “İstanbul nüfusu 2025”).
+Güncel bilgi gerekiyorsa sorguya yılı ekle. SADECE şu JSON'u yaz: {"q": ["türkçe sorgu", "ikinci farklı türkçe sorgu"], "en": "english query", "soru": "sorunun düzeltilmiş, açık hali"}"""
+
+
+async def plan_queries(sess, rid, text, prior, p):
+    """Yapay zekâ ile sorgu planı (tek kısa çağrı, ekrana yazılmaz). Olmazsa cümleden sorgu."""
+    ctx = "\n".join(f"{'Kullanıcı' if m['role'] == 'user' else 'Jarvis'}: {m['content'][:300]}" for m in prior[-4:])
+    msg = (f"Önceki konuşma:\n{ctx}\n\n" if ctx else "") + f"Şimdi: {datetime.date.today():%Y-%m-%d}\nSoru: {text}"
+    sess.quiet = True
+    try:
+        said, _, _ = await asyncio.wait_for(oa_turn(sess, rid, p, [{"role": "user", "content": msg}], tools=False, alt=True, system=SYSTEM_QUERY), 8)
+        j = json.loads(re.search(r"\{.*\}", said, re.S).group(0))
+        qs = [str(x).strip() for x in (j.get("q") or []) if str(x).strip()][:2]
+        if j.get("en"):
+            qs.append(str(j["en"]).strip())
+        return qs, str(j.get("soru") or "").strip()
+    except Exception as e:
+        log("sorgu planı olmadı:", repr(e)[:120])
+        return [], ""
+    finally:
+        sess.quiet = False
+
+
 SYSTEM_ANSWER = """Sen JARVIS'sin: Türkçe konuşan kişisel asistan. Cevabın sesli okunur ve ekranda yazı olarak görünür.
-Kullanıcının sözleri sesten yazıya çevrilmiş olabilir; yazım/ses hatalarını kafanda düzelt ve ASIL ne sorduğunu anla (bağlam için önceki konuşmaya bak).
-Kaynaklar verildiyse onlara dayan; kaynaklar çelişirse en güncel/güvenilir olanı seç ve bunu kısaca belirt. Kaynaklarda yoksa bildiğinle cevapla ve “kaynaklarda bulamadım” de. Uydurma.
-Biçim: önce soruya DOĞRUDAN cevap (1–2 cümle, sayı/isim/tarih net). Gerekirse ardından en çok 4 kısa cümle ayrıntı. Madde işareti, başlık, emoji, kod bloğu yok. Kaynak numarası yazma."""
+Kullanıcının sözleri sesten yazıya çevrilmiş olabilir; ASIL ne sorduğunu anla (önceki konuşmaya bak).
+DOĞRULUK kuralları (en önemlisi):
+- Sadece kaynaklarda AÇIKÇA yazan bilgiyi kesin söyle. Kaynakların söylemediğini ekleme, tahmin etme, uydurma.
+- Bir bilgiyi birden çok kaynak doğruluyorsa kesin söyle; tek kaynak söylüyorsa ya da kaynaklar çelişiyorsa bunu açıkça belirt.
+- Kaynaklar soruyu cevaplamıyorsa “Bulduğum kaynaklarda net bir cevap yok” de; genel bilginle cevap veriyorsan bunu belirt.
+- Kaynaklardaki sorulmamış ayrıntıları (yan konular, ilgisiz sayılar, tarihçe, isim listeleri) KULLANMA.
+- Güncel konularda en yeni tarihli bilgiyi tercih et.
+Biçim: soruya DOĞRUDAN, sorunun istediği kadar cevap ver — genel soruya genel, kısa cevap (1–3 cümle). Kullanıcı ayrıntı/araştırma isterse en çok 6 kısa cümle.
+Madde işareti, başlık, emoji, kod bloğu yok. Kaynak numarası yazma."""
 SYSTEM_WRITE = """Sen JARVIS'sin: Türkçe konuşan kişisel asistan. Kullanıcının sözleri sesten yazıya çevrilmiş olabilir; asıl ne istediğini anla.
 İstenen metni (şiir, mesaj, e-posta, çeviri, düzeltme…) doğrudan yaz; açıklama ekleme. Dilini ve tonunu isteğe göre ayarla."""
 
@@ -2509,20 +2588,22 @@ async def answer(sess, rid, text, p, mode):
         sess.hist, sess.hprov = [], p
     sess.last = time.time()
     lean = p in LEAN
-    src = []
+    src, fixed = [], ""
+    prior = [m for m in sess.hist if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str) and m["content"] != "…"][-6:]
     if mode == "answer":
-        await sess.send(t="step", id=rid, sid="rs", label=f"İnternette aranıyor: {clean_q(text)[:50]}", state="run", tool="web_search")
+        await sess.send(t="step", id=rid, sid="rs", label="Soru anlaşılıyor…", state="run", tool="web_search")
+        qs, fixed = await plan_queries(sess, rid, text, prior, p)
+        await sess.send(t="step", id=rid, sid="rs", label=f"İnternette aranıyor: {(qs[0] if qs else clean_q(text))[:50]}", state="run", tool="web_search")
         try:
-            src = await asyncio.get_running_loop().run_in_executor(None, research, text, sess.deep, 1500 if lean else 3500)
+            src = await asyncio.get_running_loop().run_in_executor(None, research, text, sess.deep, 1500 if lean else 3000, qs)
         except Exception as e:
             log("araştırma:", repr(e))
         await sess.send(t="step", id=rid, sid="rs", label=(f"{len(src)} kaynak okundu" if src else "Kaynak bulunamadı; bildiğimle cevaplıyorum"),
                         state="ok" if src else "err", tool="fetch_page")
         if src:
             await sess.send(t="src", id=rid, items=[{"t": x["t"][:90], "u": x["u"], "h": x["host"]} for x in src])
-    prior = [m for m in sess.hist if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str) and m["content"] != "…"][-6:]
     now = datetime.datetime.now()
-    q = f"[Şimdi: {now:%Y-%m-%d %H:%M}]\n{text}"
+    q = f"[Şimdi: {now:%Y-%m-%d %H:%M}]\n{text}" + (f"\n(Sorunun açık hali: {fixed})" if fixed and fixed.lower() != text.lower() else "")
     if src:
         q += "\n\nKaynaklar:\n" + sources_block(src, 1500 if lean else 3500)
     sysm = SYSTEM_ANSWER if mode == "answer" else SYSTEM_WRITE
@@ -2547,7 +2628,7 @@ async def answer(sess, rid, text, p, mode):
 async def oa_once(sess, rid, p, model, msgs, tools=True):
     """Bir model turu (akış) → (yazı, araç çağrıları, bitiş sebebi). tools: True (hepsi) / liste / False."""
     lean = p in LEAN
-    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": (3000 if getattr(sess, "deep", False) else 1500) if lean else 4096}
+    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": 400 if sess.quiet else (3000 if getattr(sess, "deep", False) else 1500) if lean else 4096}
     if tools:
         body["tools"] = tools if isinstance(tools, list) else oa_tools()
     if "qwen3" in model:
@@ -2565,10 +2646,12 @@ async def oa_once(sess, rid, p, model, msgs, tools=True):
                 r = d.get("reasoning") or d.get("reasoning_content")
                 if r:
                     reas += r; got = True
-                    await sess.send(t="note", id=rid, nid="r", text=reas[-700:])
+                    if not sess.quiet:
+                        await sess.send(t="note", id=rid, nid="r", text=reas[-700:])
                 if d.get("content"):
                     text += d["content"]; got = True
-                    await sess.send(t="delta", id=rid, text=d["content"])
+                    if not sess.quiet:
+                        await sess.send(t="delta", id=rid, text=d["content"])
                 for tc in d.get("tool_calls") or []:
                     got = True
                     c = calls.setdefault(tc.get("index", len(calls)), {"id": "", "type": "function", "function": {"name": "", "arguments": ""}})
@@ -2649,9 +2732,9 @@ async def gem_once(sess, rid, model, msgs, tools=True):
     think = {"includeThoughts": True}
     hi = ef in ("high", "xhigh")
     if model.startswith("gemini-3") and GEMTHINK.get(model, 2):
-        think["thinkingLevel"] = "high" if hi else "medium" if (deep or ef == "medium") else "low"
+        think["thinkingLevel"] = "minimal" if sess.quiet else "high" if hi else "medium" if (deep or ef == "medium") else "low"
     elif "flash" in model:
-        think["thinkingBudget"] = -1 if hi else 2048 if deep else 512  # biraz düşünme: ne kastedildiğini anlamak için  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
+        think["thinkingBudget"] = 0 if sess.quiet else -1 if hi else 2048 if deep else 512  # biraz düşünme: ne kastedildiğini anlamak için  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
     body = {"contents": contents, "generationConfig": {"maxOutputTokens": 8192 if (deep or hi) else 4096, "thinkingConfig": think}}
     if tools:
         body["tools"] = [{"functionDeclarations": [t["function"] for t in tools]}] if isinstance(tools, list) else gem_tools()
@@ -2670,7 +2753,8 @@ async def gem_once(sess, rid, model, msgs, tools=True):
                     if part.get("thought"):
                         if part.get("text"):
                             reas += part["text"]; got = True
-                            await sess.send(t="note", id=rid, nid="r", text=reas[-700:])
+                            if not sess.quiet:
+                                await sess.send(t="note", id=rid, nid="r", text=reas[-700:])
                     elif "functionCall" in part:
                         got = True
                         fc = part["functionCall"]
@@ -2681,7 +2765,8 @@ async def gem_once(sess, rid, model, msgs, tools=True):
                         calls.append(c)
                     elif part.get("text"):
                         text += part["text"]; got = True
-                        await sess.send(t="delta", id=rid, text=part["text"])
+                        if not sess.quiet:
+                            await sess.send(t="delta", id=rid, text=part["text"])
                 fr = cand.get("finishReason")
                 if fr:
                     fin = "length" if fr == "MAX_TOKENS" else "stop" if fr == "STOP" else fr.lower()

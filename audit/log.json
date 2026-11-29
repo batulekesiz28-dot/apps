@@ -6873,5 +6873,42 @@
     "fix": "satır aralığı açıldı"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T11:30",
+  "change": "Kurulum: Liste / Kart görünüm seçici eklendi. Kartta ortada büyük logo, altında farklı yazı tipiyle ad, en altta İndir düğmesi; seçimin hatırlanıyor.",
+  "scores": {
+   "kurulum telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "kurulum",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda kartlar ekrandan taşıyordu",
+    "fix": "iki eşit sütun"
+   },
+   {
+    "app": "kurulum",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Uzun uygulama adları kesiliyordu",
+    "fix": "iki satıra yayılıyor"
+   },
+   {
+    "app": "kurulum",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Görünüm düğmeleri telefonda küçüktü",
+    "fix": "40 px"
+   }
+  ]
  }
 ]

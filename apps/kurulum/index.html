@@ -24,7 +24,7 @@
   :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .wrap{max-width:880px;margin:0 auto;padding:40px 24px 90px}
   header.top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
-  header.top>div{margin-right:auto}
+  header.top>div:first-child{margin-right:auto}.hd-a{display:flex;gap:8px;align-items:center}
   h1{font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
   .sub{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink2);max-width:60ch}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:12px;background:var(--hover);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}
@@ -78,6 +78,22 @@
   .gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg)}.gate-c{display:grid;justify-items:center;gap:12px;text-align:center;width:min(320px,100%)}
   .spin{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--line2);border-top-color:var(--ink);animation:sp 1s linear infinite}@keyframes sp{to{rotate:360deg}}
   .sync{font-size:12.5px;color:var(--ink3)}
+  /* görünüm seçici */
+  .vw{display:inline-flex;padding:3px;border-radius:12px;background:var(--hover)}.vw button{width:40px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--ink3)}.vw button svg{width:16px;height:16px}
+  .vw button:hover{color:var(--ink)}.vw button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  [data-theme=dark] .vw button[aria-checked=true]{background:rgba(255,255,255,.16)}
+  /* kartlar */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+  .cd{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 14px 16px;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:translate .3s var(--out),box-shadow .3s}
+  @media (hover:hover){.cd:hover{translate:0 -3px;box-shadow:0 0 0 1px var(--line),0 18px 36px -22px rgba(0,0,0,.35)}}
+  .cd .lg{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:var(--hover);overflow:hidden;font:700 30px/1 var(--serif);color:var(--ink2);margin-bottom:14px;transition:opacity .3s,filter .3s}.cd .lg img{width:48px;height:48px;object-fit:contain}
+  .cd b{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .cd small{font-size:12.5px;line-height:1.35;color:var(--ink3);margin:4px 0 14px;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cd .dl{margin-top:auto;width:100%;justify-content:center;height:40px}
+  .cd .ck{position:absolute;left:6px;top:6px}.cd .more{position:absolute;right:8px;top:8px}
+  .cd.done .ck i{background:var(--ok);box-shadow:none}.cd.done .ck svg{opacity:1}.cd.done .dl{background:var(--hover2);color:var(--ink)}
+  .cd.done .lg{opacity:.55;filter:grayscale(.6)}.cd.done b{color:var(--ink2)}
+  @media (max-width:640px){.vw button{width:44px;height:40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cd .dl{padding:0 8px;font-size:13px}.cd{padding:22px 10px 12px}.cd .lg{width:60px;height:60px}.cd .lg img{width:40px;height:40px}.cd b{font-size:17px}.cd .dl span{display:inline}.cd .more{display:grid;width:40px;height:40px;right:2px;top:2px}}
   @media (max-width:640px){.wrap{padding:24px 16px 80px}h1{font-size:32px}
     .it{grid-template-columns:auto 40px 1fr auto;gap:8px;padding-right:8px}.ico{width:40px;height:40px}.more{display:none}
     .dl{height:40px;padding:0 12px}.dl span{display:none}.bg{place-items:end center;padding:0}.sh{border-radius:24px 24px 0 0;max-height:92vh}
@@ -91,7 +107,8 @@
 <body>
 <main class="wrap">
   <header class="top"><div><h1>Kurulum</h1><p class="sub">Format attıktan sonra uygulamalarını buradan geri yükle: tek tek <b>İndir</b>'e bas ya da hepsini tek komutla kur.</p></div>
-    <button class="btn pri" data-add><svg class="li" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Uygulama ekle</button></header>
+    <div class="hd-a"><div class="vw" role="radiogroup" aria-label="Görünüm"><button role="radio" data-view="list" aria-label="Liste görünümü" title="Liste"><svg class="li" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.5M2.5 8h.5M2.5 12h.5"/></svg></button><button role="radio" data-view="card" aria-label="Kart görünümü" title="Kartlar"><svg class="li" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></button></div>
+    <button class="btn pri" data-add><svg class="li" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Uygulama ekle</button></div></header>
   <div id="note"></div>
   <div id="main"></div>
   <p class="sync" id="sync"></p>
@@ -161,7 +178,8 @@ const has=n=>S.apps.some(a=>a.n.toLocaleLowerCase('tr')===n.toLocaleLowerCase('t
 
 /* ── yardımcılar ── */
 const host=u=>{try{const h=new URL(u).hostname;return h}catch{return''}};
-const icoUrl=a=>{const h=host(a.p)||host(a.u);return h?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64`:''};
+const icoUrl=(a,sz=64)=>{const h=host(a.p)||host(a.u);return h?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`:''};
+let VIEW=lg('kurulum:view','list')==='card'?'card':'list';
 const ico=a=>`<span class="ico" aria-hidden="true">${icoUrl(a)?`<img src="${E(icoUrl(a))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${E(a.n[0]||'?')}'))">`:E(a.n[0]||'?')}</span>`;
 const direct=a=>!!a.u;
 const how=a=>a.s==='msstore'?'Microsoft Store açılır':direct(a)?'Doğrudan indirilir':'Resmi indirme sayfası açılır';
@@ -185,13 +203,21 @@ function render(){const L=S.apps,dn=L.filter(a=>a.done).length,W=L.filter(a=>a.w
       <div class="bulk-h"><div><b>${dn===L.length?'Hepsi kuruldu 🎉':`${dn} / ${L.length} kuruldu`}</b><p>${W.length?`${W.length} uygulama tek komutla kurulabilir (Windows'un winget aracıyla, sessizce).`:dn===L.length?'Yeni bir format sonrası “Yeni kurulum” ile işaretleri sıfırla.':'Kalanları tek tek İndir ile kur.'}</p></div>
         ${W.length?`<button class="btn pri" data-bulk aria-expanded="${!!$('.bulk.open')}">Hepsini tek komutla kur</button>`:''}${L.filter(a=>!a.done&&(a.u||a.p)).length>1?`<button class="btn" data-all>Hepsini indir</button>`:''}${dn?`<button class="btn" data-reset>Yeni kurulum</button>`:''}</div>
       <div class="bar" role="progressbar" aria-label="Kurulum ilerlemesi" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><i style="--p:${L.length?dn/L.length*100:0}%"></i></div>
-      ${W.length?`<div class="cmd"><ol><li><b>Başlat</b>'a sağ tıkla → <b>Terminal (Yönetici)</b>.</li><li>Aşağıdaki komutu kopyala, Terminal'e yapıştır, <b>Enter</b>.</li><li>Bitince bu sayfada kurulanları işaretle (ya da “Hepsini kuruldu say”).</li></ol>
+      ${W.length?`<div class="cmd" data-anim><ol><li><b>Başlat</b>'a sağ tıkla → <b>Terminal (Yönetici)</b>.</li><li>Aşağıdaki komutu kopyala, Terminal'e yapıştır, <b>Enter</b>.</li><li>Bitince bu sayfada kurulanları işaretle (ya da “Hepsini kuruldu say”).</li></ol>
         <pre id="wcmd">${E(W.map(wcmd).join('; '))}</pre><div class="row"><button class="btn pri" data-copy>Komutu kopyala</button><button class="btn" data-alldone>Hepsini kuruldu say</button><small>winget Windows 10/11'de hazır gelir. Winget'te olmayanlar (${L.filter(a=>!a.w&&!a.done).length}) için İndir'i kullan.</small></div></div>`:''}</section>
-    ${groups.map(([t,G])=>`<section class="sec"><h2>${E(t)}</h2><div class="list">${G.map(a=>`<div class="it${a.done?' done':''}" data-id="${a.id}">
+    ${VIEW==='card'?`<section class="sec"><h2>Uygulamaların</h2><div class="cards">${groups.flatMap(g=>g[1]).map(cardHTML).join('')}</div></section>`:groups.map(([t,G])=>`<section class="sec"><h2>${E(t)}</h2>${`<div class="list">${G.map(a=>`<div class="it${a.done?' done':''}" data-id="${a.id}">
       <button class="ck" data-done="${a.id}" role="checkbox" aria-checked="${a.done}" aria-label="${E(a.n)} kuruldu"><i>${SV.chk}</i></button>${ico(a)}
       <div class="nm"><b>${E(a.n)}</b><small>${E(a.note||how(a))}${a.w?' · winget':''}</small></div>
       <button class="dl" data-dl="${a.id}" aria-label="${E(a.n)} — indir" title="${E(how(a))}">${SV.dl}<span>${a.done?'Tekrar indir':'İndir'}</span></button>
-      <button class="more" data-more="${a.id}" aria-label="${E(a.n)} — diğer işlemler" aria-haspopup="menu">${SV.more}</button></div>`).join('')}</div></section>`).join('')}`}
+      <button class="more" data-more="${a.id}" aria-label="${E(a.n)} — diğer işlemler" aria-haspopup="menu">${SV.more}</button></div>`).join('')}</div>`}</section>`).join('')}`}
+/* kart görünümü: ortada büyük logo, altında farklı yazı tipiyle ad, en altta İndir */
+function cardHTML(a){const u=icoUrl(a,128);return`<div class="cd${a.done?' done':''}" data-id="${a.id}">
+  <button class="ck" data-done="${a.id}" role="checkbox" aria-checked="${a.done}" aria-label="${E(a.n)} kuruldu"><i>${SV.chk}</i></button>
+  <button class="more" data-more="${a.id}" aria-label="${E(a.n)} — diğer işlemler" aria-haspopup="menu">${SV.more}</button>
+  <span class="lg" aria-hidden="true">${u?`<img src="${E(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${E(a.n[0]||'?')}'))">`:E(a.n[0]||'?')}</span>
+  <b>${E(a.n)}</b><small>${E(a.note||how(a))}</small>
+  <button class="dl" data-dl="${a.id}" aria-label="${E(a.n)} — indir" title="${E(how(a))}">${SV.dl}<span>${a.done?'Tekrar indir':'İndir'}</span></button></div>`}
+function paintView(){$$('[data-view]').forEach(b=>b.setAttribute('aria-checked',b.dataset.view===VIEW))}
 function paintNote(){const win=/Windows/i.test(navigator.userAgent),mob=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
   $('#note').innerHTML=mob?`<p class="warn">Telefondasın: listeni buradan düzenleyebilirsin; indirmeler için bu sayfayı formatladığın <b>bilgisayarda</b> aç.</p>`:!win?`<p class="warn">Bu bağlantılar Windows kurulum dosyaları. Windows bilgisayarda aç.</p>`:''}
 
@@ -236,6 +262,7 @@ function sheet(tab='cat',edit=null){$('.bg')?.remove();const bg=document.createE
 /* ── olaylar ── */
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-add]'))return sheet('cat');
+  const vw=t.closest('[data-view]');if(vw){VIEW=vw.dataset.view;ls('kurulum:view',VIEW);paintView();render();anim($('#main'),[{opacity:.4},{opacity:1}],{duration:220});return}
   if(t.closest('[data-starter]')){STARTER.forEach(n=>{const c=CAT.find(x=>x.n===n);if(c&&!has(n))S.apps.push(norm(c))});save();render();return toast(`${STARTER.length} uygulama eklendi`)}
   const d=t.closest('[data-dl]');if(d){const a=S.apps.find(x=>x.id===d.dataset.dl);if(a)download(a);return}
   const ck=t.closest('[data-done]');if(ck){const a=S.apps.find(x=>x.id===ck.dataset.done);a.done=!a.done;save();render();$(`[data-done="${a.id}"]`)?.focus();
@@ -256,7 +283,7 @@ function gate(st,msg){const g=$('#gate');g.hidden=false;$('#gSpin').hidden=st!==
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 $('#gBtn').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await firebase.auth().signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))return firebase.auth().signInWithRedirect(p);if(e.code!=='auth/popup-closed-by-user')gate('error','Giriş başarısız: '+(e.code||e.message))}};
 $('#gOut').onclick=()=>firebase.auth().signOut();
-paintNote();render();
+paintNote();paintView();render();
 (async()=>{if(!CLOUD){$('#sync').textContent='Bu cihazda kayıtlı.';return}
   gate('loading');try{const b='https://www.gstatic.com/firebasejs/10.12.2/';if(!window.firebase?.firestore){await loadScript(b+'firebase-app-compat.js');await Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')])}}
   catch{$('#gate').hidden=true;$('#sync').textContent='Buluta bağlanılamadı — liste bu cihazda kayıtlı.';return}

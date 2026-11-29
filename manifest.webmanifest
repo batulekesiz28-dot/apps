@@ -36,11 +36,13 @@
           "name": "photos",
           "accept": [
             "image/*",
+            "video/*",
             ".heic",
             ".heif"
           ]
         }
-      ]
+      ],
+      "url": "url"
     }
   }
 }

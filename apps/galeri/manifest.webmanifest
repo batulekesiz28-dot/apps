@@ -1,7 +1,7 @@
 {
   "name": "Galeri",
   "short_name": "Galeri",
-  "description": "Fotoğraf galerisi: telefondan ve bilgisayardan fotoğraf yükle, çekim tarihine, yere ve türe göre (kamera, ekran görüntüsü, belge, kopyalar) kendiliğinden düzenlenir · albümler, favoriler, geçmişte bugün",
+  "description": "Fotoğraf galerisi: telefondan ve bilgisayardan fotoğraf yükle, çekim tarihine, yere ve türe göre (kamera, ekran görüntüsü, belge, kopyalar) kendiliğinden düzenlenir · albümler, favoriler, geçmişte bugün · Meme: komik videolar, YouTube kesitleri, GIF ve bağlantılar karta dönüşür",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -33,11 +33,13 @@
     "params": {
       "title": "title",
       "text": "text",
+      "url": "url",
       "files": [
         {
           "name": "photos",
           "accept": [
             "image/*",
+            "video/*",
             ".heic",
             ".heif"
           ]

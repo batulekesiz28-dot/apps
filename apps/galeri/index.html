@@ -130,7 +130,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 
 @media (max-width:700px){
   .top{padding:10px 14px;flex-wrap:wrap;gap:8px}.top h1{font-size:20px}.wrap{padding:0 0 120px}.mh{top:var(--th,104px);margin:0;padding-left:14px}.dh{padding:0 14px}
-  .ttl{flex:1}.tabs{order:6;width:100%;display:grid;grid-template-columns:1fr 1fr}.srch{order:5;width:100%;display:none}.top.sopen .srch{display:flex;animation:fd .3s var(--out)}#sBtn{display:inline-grid}.tabs button{height:40px}
+  .ttl{flex:1}.tabs{order:6;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.srch{order:5;width:100%;display:none}.top.sopen .srch{display:flex;animation:fd .3s var(--out)}#sBtn{display:inline-grid}.tabs button{height:40px}
   .btn#upBtn{padding:0 12px}.ib{width:40px;height:40px}.btn{height:40px}
   .cards{grid-template-columns:1fr;padding:0 14px}.cards.mon{grid-template-columns:1fr 1fr}.cards.mon b{font-size:16px}
   .sec,.row,.lst,.ch,.back,.tgs,.dupw{margin-left:14px;margin-right:14px}.row{margin-right:0;padding-right:14px}.lst{grid-template-columns:1fr}
@@ -141,16 +141,18 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 [data-motion=off] *{animation:none!important;transition:none!important}
 </style>
 <script src="../../shared/skin.js?v=20261129b"></script>
+<link rel="stylesheet" href="meme.css?v=20261129a">
 </head>
 <body>
 <header class="top" id="top">
   <div class="ttl"><h1>Galeri</h1><div class="sub" id="sub">&nbsp;</div></div>
   <label class="srch" id="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="q" type="search" placeholder="Ara: deniz, @kullanıcı, yazı, İstanbul, kasım…" aria-label="Fotoğraflarda ara" autocomplete="off"></label>
-  <div class="tabs" role="tablist" aria-label="Bölüm"><button role="tab" data-tab="ph">Fotoğraflar</button><button role="tab" data-tab="co">Koleksiyonlar</button></div>
+  <div class="tabs" role="tablist" aria-label="Bölüm"><button role="tab" data-tab="ph">Fotoğraflar</button><button role="tab" data-tab="co">Koleksiyonlar</button><button role="tab" data-tab="me">Meme</button></div>
   <button class="ib" id="sBtn" title="Ara (/)" aria-label="Ara" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
   <button class="ib" id="selBtn" title="Seç (S)" aria-label="Seç"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg></button>
   <button class="btn" id="upBtn" title="Fotoğraf yükle (U)"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4.5M7.5 9L12 4.5 16.5 9M5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>Yükle</button>
   <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
+  <input type="file" id="mfile" accept="video/*,image/*,.gif,.mov,.mp4,.webm" multiple hidden>
 </header>
 <main class="wrap" id="main"></main>
 <nav class="dock" id="dock" aria-label="Görünüm"></nav>
@@ -470,8 +472,8 @@ function colByKey(k){const c=cols();if(k==='memo')return{k,n:'Geçmişte bugün'
 /* ── durum + yönlendirme ── */
 const V={tab:'ph',zoom:lsg('galeri:zoom','all'),cols:lsg('galeri:cols',0),col:null,q:'',sel:null,last:null};
 const defCols=()=>PHONE()?4:innerWidth>1500?9:7;
-function go(tab,col=null,push=true){V.tab=tab;V.col=col;const h=tab==='co'?(col?'#c/'+encodeURIComponent(col):'#c'):'';if(push&&location.hash!==h)history.pushState(null,'',h||location.pathname+location.search);render();scrollTo({top:0})}
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('c/')){V.tab='co';V.col=h.slice(2)}else if(h==='c'){V.tab='co';V.col=null}else{V.tab='ph';V.col=null}}
+function go(tab,col=null,push=true){V.tab=tab;V.col=col;const h=tab==='co'?(col?'#c/'+encodeURIComponent(col):'#c'):tab==='me'?'#meme':'';if(push&&location.hash!==h)history.pushState(null,'',h||location.pathname+location.search);render();scrollTo({top:0})}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('c/')){V.tab='co';V.col=h.slice(2)}else if(h==='c'){V.tab='co';V.col=null}else if(h==='meme'){V.tab='me';V.col=null}else{V.tab='ph';V.col=null}}
 addEventListener('popstate',()=>{if(VW.el){closeV(true);return}fromHash();render()});
 
 /* ── çizim ── */
@@ -481,6 +483,8 @@ const aiHint=L=>{const n=L.filter(x=>(x.ai||0)<AIV).length;if(!n)return'';return
 function emptyHTML(t,p,btn){return`<div class="empty fade"><div class="art">${ic('al')}</div><h2>${t}</h2><p>${p}</p>${btn||''}</div>`}
 function render(neu=[]){if(!S.ready)return;const L=live(),N=new Set(neu);document.body.classList.toggle('sel',!!V.sel);
   $$('[data-tab]').forEach(b=>{const on=b.dataset.tab===V.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  const me=V.tab==='me';$('#selBtn').hidden=me;$('#upBtn').lastChild.textContent=me?'Ekle':'Yükle';$('#upBtn').title=me?'Video, GIF ya da görsel ekle (U)':'Fotoğraf yükle (U)';$('#q').placeholder=me?'Memelerde ara: kedi, okul, tepki…':'Ara: deniz, @kullanıcı, yazı, İstanbul, kasım…';
+  if(me){const MM=typeof Meme!=='undefined';$('#main').innerHTML=MM?Meme.html(neu):'';MM&&Meme.sub();paintDock();const th=$('#top').offsetHeight;document.documentElement.style.setProperty('--th',th+'px');return}
   const places=new Set(L.map(placeOf).filter(Boolean)).size;$('#sub').textContent=L.length?`${L.length} fotoğraf${places?` · ${places} yer`:''}`:'Henüz fotoğraf yok';paintAi();
   document.documentElement.style.setProperty('--cols',V.cols||defCols());
   const m=$('#main');let html='';
@@ -638,7 +642,7 @@ document.addEventListener('contextmenu',e=>{const tl=e.target.closest('#main .tl
 // dokunmatikte basılı tut → seçim
 {let lt=0,lx=0,ly=0;document.addEventListener('pointerdown',e=>{const tl=e.target.closest('#main .tl');if(!tl||e.pointerType==='mouse')return;lx=e.clientX;ly=e.clientY;clearTimeout(lt);lt=setTimeout(()=>{if(!V.sel)selMode(true);selToggle(tl.dataset.id);navigator.vibrate?.(10);const k=ev=>{ev.preventDefault();ev.stopPropagation()};document.addEventListener('click',k,{capture:true,once:true})},480)});
   document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>8)clearTimeout(lt)});document.addEventListener('pointerup',()=>clearTimeout(lt));document.addEventListener('pointercancel',()=>clearTimeout(lt))}
-$('#upBtn').onclick=()=>$('#file').click();$('#file').onchange=e=>{upload(e.target.files);e.target.value=''};
+$('#upBtn').onclick=()=>$(V.tab==='me'?'#mfile':'#file').click();$('#mfile').onchange=e=>{Meme.addFiles(e.target.files);e.target.value=''};$('#file').onchange=e=>{upload(e.target.files);e.target.value=''};
 $('#selBtn').onclick=()=>selMode(!V.sel);
 $('#sBtn').onclick=()=>{const o=$('#top').classList.toggle('sopen');$('#sBtn').setAttribute('aria-expanded',o);if(o)$('#q').focus();else if(V.q){V.q='';$('#q').value='';render()}render()};
 let qT=0;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{V.q=e.target.value.trim();render()},140)});
@@ -646,22 +650,25 @@ addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA/.test(document.activ
   if(VW.el){if(e.key==='Escape'){VW.info?(VW.info=false,paintInfo()):closeV()}else if(e.key==='ArrowLeft')navV(-1);else if(e.key==='ArrowRight')navV(1);else if(e.key==='f'||e.key==='F')VW.el.querySelector('[data-v=fav]').click();else if(e.key==='i'||e.key==='I')VW.el.querySelector('[data-v=info]').click();else if(e.key==='Delete'||e.key==='Backspace')VW.el.querySelector('[data-v=more]').click();return}
   if(e.key==='Escape'){if($('.cm')){$('.cm').remove();return}if(V.sel)return selMode(false);if(V.q){V.q='';$('#q').value='';render();return}}
   if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.key==='/'){e.preventDefault();$('#top').classList.add('sopen');$('#q').focus()}else if(e.key==='u'||e.key==='U')$('#file').click();else if(e.key==='s'||e.key==='S')selMode(!V.sel);
+  if(e.key==='/'){e.preventDefault();$('#top').classList.add('sopen');$('#q').focus()}else if(e.key==='u'||e.key==='U')$(V.tab==='me'?'#mfile':'#file').click();else if(V.tab==='me'){if(e.key==='r'||e.key==='R')Meme.rand();return}else if(e.key==='s'||e.key==='S')selMode(!V.sel);
   else if(e.key==='-')setCols(1);else if(e.key==='+'||e.key==='=')setCols(-1);else if(e.key==='1')setZoom('y');else if(e.key==='2')setZoom('m');else if(e.key==='3')setZoom('all')});
 // Ctrl + tekerlek / iki parmak sıkıştır → sütun sayısı (Apple Fotoğraflar)
 addEventListener('wheel',e=>{if(!e.ctrlKey||VW.el)return;e.preventDefault();setCols(e.deltaY>0?1:-1)},{passive:false});
 {let pd=0;addEventListener('touchmove',e=>{if(VW.el||e.touches.length!==2||V.tab!=='ph'||V.zoom!=='all')return;const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(!pd){pd=d;return}if(Math.abs(d-pd)>60){setCols(d<pd?1:-1);pd=d}},{passive:true});addEventListener('touchend',()=>pd=0)}
 // sürükle-bırak, yapıştır
 {let dc=0;addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dc++;$('#drop').classList.add('on')}});addEventListener('dragleave',()=>{if(--dc<=0){dc=0;$('#drop').classList.remove('on')}});
-  addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();dc=0;$('#drop').classList.remove('on');if(e.dataTransfer.files.length)upload(e.dataTransfer.files)})}
-addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length&&!/INPUT/.test(document.activeElement?.tagName))upload(f)});
+  addEventListener('dragover',e=>{const ty=[...e.dataTransfer.types];if(ty.includes('Files')||(V.tab==='me'&&ty.includes('text/uri-list')))e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();dc=0;$('#drop').classList.remove('on');if(V.tab==='me'){if(e.dataTransfer.files.length)Meme.addFiles(e.dataTransfer.files);else{const u=e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text/plain');if(u)Meme.addText(u)}return}if(e.dataTransfer.files.length)upload(e.dataTransfer.files)})}
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])],inp=/INPUT|TEXTAREA/.test(document.activeElement?.tagName);if(V.tab==='me'){if(inp)return;if(f.length){e.preventDefault();Meme.addFiles(f);return}const t=e.clipboardData?.getData('text');if(t&&/https?:\/\//.test(t)){e.preventDefault();Meme.addText(t)}return}if(f.length&&!inp)upload(f)});
 addEventListener('storage',e=>{if(e.key==='notlar:theme'){try{document.documentElement.dataset.theme=JSON.parse(e.newValue)}catch{}}});
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>render(),200)});
 
 /* ── telefondan “Paylaş → AppShell” (yüklü uygulamada; sw.js dosyaları 'galeri-share'e koyar) ── */
 async function takeShared(){if(!new URLSearchParams(location.search).has('share'))return;history.replaceState(null,'',location.pathname+(CLOUD?'':'?local'));
   try{const d=await new Promise((ok,no)=>{const r=indexedDB.open('galeri-share',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-    const files=await new Promise(ok=>{const t=d.transaction('f','readwrite'),s=t.objectStore('f'),q=s.getAll();q.onsuccess=()=>{s.clear();ok(q.result)}});if(files.length)upload(files)}catch(e){console.warn('paylaş',e)}}
+    const all=await new Promise(ok=>{const t=d.transaction('f','readwrite'),s=t.objectStore('f'),q=s.getAll();q.onsuccess=()=>{s.clear();ok(q.result)}});
+    /* fotoğraf → Fotoğraflar; video, GIF ve paylaşılan bağlantı (YouTube/TikTok “Paylaş”) → Meme */
+    const isF=x=>x instanceof Blob,ph=all.filter(x=>isF(x)&&/^image\//.test(x.type)&&!/gif/i.test(x.type)),mf=all.filter(x=>isF(x)&&!ph.includes(x)),tx=all.filter(x=>!isF(x)&&x&&(x.url||x.text));
+    if(ph.length)upload(ph);if(mf.length||tx.length){go('me');if(mf.length)Meme.addFiles(mf);for(const x of tx)Meme.addText([x.url,x.text].filter(Boolean).join(' '),x.title&&!/https?:/.test(x.title)?{title:x.title}:{})}}catch(e){console.warn('paylaş',e)}}
 try{if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register(new URL('../../sw.js',location.href).href,{scope:new URL('../../',location.href).pathname}).catch(()=>{})}catch{}
 
 /* ── giriş ── */
@@ -670,11 +677,13 @@ const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('scri
 $('#gBtn').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await firebase.auth().signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))return firebase.auth().signInWithRedirect(p);if(e.code!=='auth/popup-closed-by-user')gate('error','Giriş başarısız: '+(e.code||e.message))}};
 $('#gOut').onclick=()=>firebase.auth().signOut();
 fromHash();$('#main').innerHTML=`<div class="gr" style="margin-top:20px">${'<div class="skel"></div>'.repeat(14)}</div>`;
-(async()=>{if(!CLOUD){await Store.start(null);takeShared();geoAll();aiAll();return}
+(async()=>{if(!CLOUD){await Store.start(null);Meme.start(null);takeShared();geoAll();aiAll();return}
   gate('loading');try{const b='https://www.gstatic.com/firebasejs/10.12.2/';if(!window.firebase?.firestore){await loadScript(b+'firebase-app-compat.js');await Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')])}}catch{return gate('error','Firebase yüklenemedi. İnternet bağlantını kontrol et.')}
   if(!firebase.apps.length)firebase.initializeApp(FB);const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch{}
   firebase.auth().onAuthStateChanged(async u=>{if(!u)return gate('signin');if((u.email||'').toLowerCase()!==OWNER)return gate('denied',`<b>${E(u.email)}</b> bu alana erişemez.`);
-    $('#gate').hidden=true;await Store.start(fs);takeShared();setTimeout(()=>{geoAll();aiAll()},1500)})})();
+    $('#gate').hidden=true;await Store.start(fs);Meme.start(fs);takeShared();setTimeout(()=>{geoAll();aiAll()},1500)})})();
 </script>
+<script src="../../shared/cors.js?v=20261129a"></script>
+<script src="meme.js?v=20261129a"></script>
 </body>
 </html>

@@ -7527,5 +7527,33 @@
     "fix": "Öğe + ilk iç öğeleri birlikte karşılaştırılıyor"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T20:10:00+03:00",
+  "change": "Galeri’ye Meme sekmesi: YouTube/Shorts kesiti, TikTok, Instagram, X, Reddit bağlantısı ya da video/GIF/görsel ekle → kapaklı karta dönüşür; kesit başı-sonu, etiket, favori, arama, rastgele meme, büyük oynatıcı; telefonda Paylaş → Galeri.",
+  "scores": {
+   "Galeri telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Galeri masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "40 MB’tan büyük videolar sadece yüklendiği cihazda durur (bulut belge sınırı)"
+   },
+   {
+    "app": "galeri",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Instagram/TikTok kapakları bir süre sonra açılmayabilir; o zaman kart renkli başlık kapağıyla görünür"
+   }
+  ]
  }
 ]

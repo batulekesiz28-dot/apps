@@ -161,13 +161,14 @@ const CAT=[
  {n:'AnyDesk',c:'tool',w:'AnyDesk.AnyDesk',u:'https://download.anydesk.com/AnyDesk.exe',p:'https://anydesk.com/download'},
  {n:'qBittorrent',c:'tool',w:'qBittorrent.qBittorrent',p:'https://www.qbittorrent.org/download'},
  {n:'Visual C++ Yeniden Dağıtılabilir',c:'sys',w:'Microsoft.VCRedist.2015+.x64',u:'https://aka.ms/vs/17/release/vc_redist.x64.exe',p:'https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist'},
+ {n:'Visual C++ Yeniden Dağıtılabilir (32 bit)',c:'sys',w:'Microsoft.VCRedist.2015+.x86',u:'https://aka.ms/vs/17/release/vc_redist.x86.exe',p:'https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist',note:'msvcp140.dll / vcruntime140.dll hatası için — 32 bit programlar'},
  {n:'.NET Masaüstü Çalışma Zamanı 8',c:'sys',w:'Microsoft.DotNet.DesktopRuntime.8',p:'https://dotnet.microsoft.com/download/dotnet/8.0'},
  {n:'NVIDIA App (sürücü)',c:'sys',p:'https://www.nvidia.com/software/nvidia-app/'},
  {n:'AMD Adrenalin (sürücü)',c:'sys',p:'https://www.amd.com/support/download/drivers.html'},
  {n:'MSI Afterburner',c:'sys',w:'Guru3D.Afterburner',p:'https://www.msi.com/Landing/afterburner/graphics-cards'},
  {n:'HWiNFO',c:'sys',w:'REALiX.HWiNFO',p:'https://www.hwinfo.com/download/'},
  {n:'Logi Options+',c:'sys',w:'Logitech.OptionsPlus',p:'https://www.logitech.com/software/logi-options-plus.html'}];
-const STARTER=['AppShell','Google Chrome','Discord','WhatsApp','Steam','Spotify','7-Zip','VLC','Visual C++ Yeniden Dağıtılabilir'];
+const STARTER=['AppShell','Google Chrome','Discord','WhatsApp','Steam','Spotify','7-Zip','VLC','Visual C++ Yeniden Dağıtılabilir','Visual C++ Yeniden Dağıtılabilir (32 bit)'];
 
 /* ── depo: yerel + bulut (hub/kurulum) ── */
 let S=Object.assign({apps:[],round:0},lg('kurulum:v1',{})),doc=null,ready=false;

@@ -6953,5 +6953,20 @@
     "text": "“Google” hub'ın kendi listesinde değil — senin eklediğin bir taslak; sağ tık → Sil ile kaldırılır"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T15:00",
+  "change": "Kurulum: Visual C++ 32 bit paketi kataloğa ve önerilen pakete eklendi (format sonrası “msvcp140.dll / vcruntime140.dll yok” hatası için 64 + 32 bit ikisi birden gerekiyor).",
+  "scores": {
+   "kurulum telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
  }
 ]

@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29b"
+VERSION = "2026.11.29c"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1918,21 +1918,38 @@ def step_label(name, a):
     return LABEL.get(name, name) + (f": {d[:70]}" if d else "")
 
 
-def context_note():
+def ctx_for(sess):
+    """Bağlamın tamamı (hafıza, pencereler) sohbette zaten varsa kısa olanı ver."""
+    has = any("[Bağlam —" in (m["content"] if isinstance(m.get("content"), str) else str(m.get("content"))[:400]) for m in sess.hist if m.get("role") == "user")
+    return context_note(full=not has)
+
+
+def context_note(full=True):
+    """full: sohbetin ilk mesajı (hafıza + açık pencereler). Sonrakilerde kısa bağlam — her mesajda tekrar gönderilip token yemesin."""
     now = datetime.datetime.now()
     g = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"][now.weekday()]
+    if not full:
+        w = ""
+        try:
+            W = _wins()
+            w = f"; öndeki pencere: {W[0][1][:60]}" if W else ""
+        except Exception:
+            pass
+        return f"[Şimdi: {now:%Y-%m-%d %H:%M}, {g}{w}]"
     mem = memory()
     return (f"[Bağlam — şimdi: {now:%Y-%m-%d %H:%M}, {g}; işletim sistemi: {OS}; kullanıcı klasörü: {pathlib.Path.home()}{win_ctx()}"
-            + (f"; hatırladıkların: {' | '.join(mem[-40:])}" if mem else "") + "]")
+            + (f"; hatırladıkların: {' | '.join(mem[-15:])}" if mem else "") + "]")
 
 
 # Zor iş mi? (çok adımlı, araştırma, yazma, karşılaştırma…) → daha derin düşün + varsa daha güçlü model. Kısa komutlar hızlı kalır.
-DEEP = re.compile(r"\b(ve sonra|sonra|ardından|araştır|karşılaştır|analiz|özetle|plan|neden|nasıl|açıkla|yaz(ar mısın)?|hazırla|düzenle|bul ve|hepsini|her\s|liste(le)?|hesapla|öner|fikir|kod|program|script|dosya(ları)?|rapor|e-?posta|mail|mesaj)\b", re.I)
+DEEP = re.compile(r"\b(araştır\w*|karşılaştır\w*|analiz\w*|rapor\w*|detaylı|ayrıntılı|adım adım|derinlemesine|kapsamlı)\b", re.I)
 
 
 def is_deep(text):
+    """Eskiden “nasıl, sonra, yaz, liste…” gibi sık kelimeler ve 9+ kelime her isteği zor sayıyordu → pahalı/yavaş model.
+    Artık sadece açıkça araştırma/rapor isteyen, yeterince uzun istekler."""
     t = text.strip()
-    return len(t) > 90 or len(t.split()) >= 9 or bool(DEEP.search(t))
+    return bool(DEEP.search(t)) and len(t) > 40
 
 
 # ───────────────────────── Claude API (Python'un kendi HTTPS'i, akış) ─────────────────────────
@@ -2090,7 +2107,7 @@ async def agent(sess: Session, rid, text):
         sess.hist = []  # uzun ara ya da çok uzun sohbet: temiz başla
     sess.last = time.time()
     sess.n0 = len(sess.hist)
-    sess.hist.append({"role": "user", "content": [{"type": "text", "text": context_note() + "\n" + text}]})
+    sess.hist.append({"role": "user", "content": [{"type": "text", "text": ctx_for(sess) + "\n" + text}]})
     for _turn in range(40):
         body = {"model": MODEL, "max_tokens": 16000, "system": SYSTEM, "tools": TOOLS + custom_tools(), "messages": sess.hist, "stream": True,
                 "thinking": {"type": "adaptive", "display": "updates"}, "output_config": {"effort": "medium" if getattr(sess, "deep", False) and cfg.get("effort", "low") == "low" else cfg.get("effort", "low")},
@@ -2283,12 +2300,12 @@ def ddg(q):
     return "\n\n".join(out) or "Sonuç bulunamadı. browser_go ile https://www.google.com/search?q=… adresini açıp bakabilirsin."
 
 
-async def oa_once(sess, rid, p, model, msgs):
+async def oa_once(sess, rid, p, model, msgs, tools=True):
     """Bir model turu (akış) → (yazı, araç çağrıları, bitiş sebebi)."""
-    body = {"model": model, "messages": msgs, "tools": oa_tools(), "stream": True, "max_tokens": 4096}
+    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": 4096}
+    if tools:
+        body["tools"] = oa_tools()
     ef = {"xhigh": "high"}.get(cfg.get("effort", "low"), cfg.get("effort", "low"))
-    if getattr(sess, "deep", False) and ef == "low":
-        ef = "medium"
     if p == "gemini" or "gpt-oss" in model:
         body["reasoning_effort"] = ef
     text, calls, fin, reas, got = "", {}, None, "", False
@@ -2378,17 +2395,20 @@ def gem_tools():
     return [{"functionDeclarations": [t["function"] for t in oa_tools()]}]
 
 
-async def gem_once(sess, rid, model, msgs):
+async def gem_once(sess, rid, model, msgs, tools=True):
     """Gemini'nin kendi akış yolu (x-goog-api-key başlığı; AQ. anahtarlar burada çalışır)."""
     sysi, contents = gem_contents(msgs)
     ef = cfg.get("effort", "low")
     deep = getattr(sess, "deep", False)
     think = {"includeThoughts": True}
+    hi = ef in ("high", "xhigh")
     if model.startswith("gemini-3") and GEMTHINK.get(model, 2):
-        think["thinkingLevel"] = "high" if (deep or ef != "low") else ("minimal" if GEMTHINK.get(model, 2) == 2 else "low")
-    elif deep:
-        think["thinkingBudget"] = -1  # 2.x: model kendisi ne kadar düşüneceğine karar verir
-    body = {"contents": contents, "tools": gem_tools(), "generationConfig": {"maxOutputTokens": 8192 if deep else 4096, "thinkingConfig": think}}
+        think["thinkingLevel"] = "high" if hi else "medium" if (deep or ef == "medium") else ("minimal" if GEMTHINK.get(model, 2) == 2 else "low")
+    elif "flash" in model:
+        think["thinkingBudget"] = -1 if hi else 2048 if deep else 0  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
+    body = {"contents": contents, "generationConfig": {"maxOutputTokens": 8192 if (deep or hi) else 4096, "thinkingConfig": think}}
+    if tools:
+        body["tools"] = gem_tools()
     if sysi:
         body["systemInstruction"] = sysi
     text, calls, fin, reas, got = "", [], None, "", False
@@ -2426,17 +2446,23 @@ async def gem_once(sess, rid, model, msgs):
 
 
 
-async def oa_turn(sess, rid, p, msgs):
+SLOW = {}  # model → dakikalık sınıra takıldığı an (kısa süre o modeli atla, beklemeden diğerine geç)
+
+
+async def oa_turn(sess, rid, p, msgs, tools=True):
     key = key_of(p)
+    waited = 0.0
     for attempt in range(8):
         models = await model_list(p, key)
         if not models:
             raise ApiErr(429, "quota", "ücretsiz günlük kota bitti")
-        strong = [m for m in PRO.get(p, []) if time.time() - BADM.get(m, 0) > 3 * 3600] if getattr(sess, "deep", False) else []
-        model = (strong or models)[0]
+        # güçlü (Pro) model sadece Ayarlar'da “yüksek” seçiliyse: ücretsiz sınırı çok düşük, sürekli bekletiyordu
+        strong = [m for m in PRO.get(p, []) if time.time() - BADM.get(m, 0) > 3 * 3600] if cfg.get("effort") in ("high", "xhigh") else []
+        free = [m for m in strong + models if time.time() - SLOW.get(m, 0) > 65]
+        model = (free or strong or models)[0]
         sess.model = model
         try:
-            return await (gem_once(sess, rid, model, msgs) if p == "gemini" else oa_once(sess, rid, p, model, msgs))
+            return await (gem_once(sess, rid, model, msgs, tools) if p == "gemini" else oa_once(sess, rid, p, model, msgs, tools))
         except ApiErr as e:
             msg = str(e)
             if getattr(e, "got", False) or e.status == 401:
@@ -2447,9 +2473,15 @@ async def oa_turn(sess, rid, p, msgs):
                 BADM[model] = time.time(); continue  # bu model yok/ücretsiz değil → sıradaki
             if e.status == 429:
                 w = e.retry or float((re.search(r"(?:retry in|try again in)\s*([\d.]+)\s*s", msg, re.I) or [0, 0])[1] or 0)
-                if re.search(r"limit:\s*0\b|per ?day|PerDay|daily|TPD|RPD", msg) or w > 40:
+                if re.search(r"limit:\s*0\b|per ?day|PerDay|daily|TPD|RPD", msg) or w > 40 or model in PRO.get(p, []):
                     BADM[model] = time.time(); continue  # bu modelin ücretsiz kotası bitti → başka model
-                w = min(max(w, 3.0), 40.0)
+                SLOW[model] = time.time()
+                if any(time.time() - SLOW.get(m, 0) > 65 for m in models if m != model):
+                    continue  # dakikalık sınır: beklemeden sıradaki modelle devam
+                w = min(max(w, 3.0), 20.0)
+                if waited + w > 45:
+                    raise ApiErr(429, "rate", "ücretsiz dakikalık sınır doldu")
+                waited += w
                 await sess.send(t="step", id=rid, sid=f"q{attempt}", label=f"Ücretsiz sınır doldu, {int(w)} sn bekleniyor", state="run")
                 await asyncio.sleep(w)
                 await sess.send(t="step", id=rid, sid=f"q{attempt}", label="Devam ediliyor", state="ok")
@@ -2464,14 +2496,14 @@ async def oa_turn(sess, rid, p, msgs):
     raise ApiErr(429, "quota", "ücretsiz kullanım sınırı doldu")
 
 
-def oa_trim_tools(hist, keep=8, size=700):
+def oa_trim_tools(hist, keep=4, size=500):
     """Son birkaç mesaj dışındaki uzun araç çıktılarını kısalt (sayfa dökümleri her istekte yeniden gönderilip yavaşlatmasın)."""
     for m in hist[:-keep]:
         if m.get("role") == "tool" and isinstance(m.get("content"), str) and len(m["content"]) > size:
             m["content"] = m["content"][:size] + " …(kısaltıldı)"
 
 
-def oa_trim_images(hist, keep=2):
+def oa_trim_images(hist, keep=1):
     """Eski ekran görüntülerini geçmişten çıkar (her istekte yeniden gönderilmesin)."""
     idx = [i for i, m in enumerate(hist) if isinstance(m.get("content"), list) and any(c.get("type") == "image_url" for c in m["content"])]
     for i in idx[:-keep]:
@@ -2491,11 +2523,17 @@ async def oa_agent(sess: Session, rid, text, p):
         cut = next((i for i in range(len(sess.hist) - 40, len(sess.hist)) if sess.hist[i].get("role") == "user" and isinstance(sess.hist[i].get("content"), str)), 0)
         sess.hist = sess.hist[cut:]; sess.n0 = 0
     sess.last = time.time()
-    sess.hist.append({"role": "user", "content": context_note() + "\n" + text})
+    sess.hist.append({"role": "user", "content": ctx_for(sess) + "\n" + text})
     vision = FREE[p]["vision"]
-    for _turn in range(40):
+    t0, seen, wrap = time.time(), {}, False
+    budget = 360 if sess.deep else 150  # saniye: bunu aşınca araç bırakılır, yapılanlar özetlenir
+    for _turn in range(14):
         oa_trim_images(sess.hist); oa_trim_tools(sess.hist)
-        said, calls, fin = await oa_turn(sess, rid, p, [{"role": "system", "content": SYSTEM_FREE}] + sess.hist)
+        if wrap:
+            sess.hist.append({"role": "user", "content": "[Sistem: bu iş çok uzadı. Araç kullanma; şu ana kadar ne yaptığını ve ne kaldığını 2-3 cümleyle söyle.]"})
+        said, calls, fin = await oa_turn(sess, rid, p, [{"role": "system", "content": SYSTEM_FREE}] + sess.hist, tools=not wrap)
+        if wrap:
+            calls = []
         msg = {"role": "assistant"}
         if said:
             msg["content"] = said
@@ -2510,6 +2548,13 @@ async def oa_agent(sess: Session, rid, text, p):
             await sess.send(t="error", id=rid, msg="Yanıt yarıda kesildi.")
             return "err"
         imgs = []
+        for c in calls:
+            sig = c["function"]["name"] + c["function"]["arguments"]
+            seen[sig] = seen.get(sig, 0) + 1
+            if seen[sig] >= 3:
+                wrap = True  # aynı adımı üçüncü kez deniyor: döngüye girdi
+        if time.time() - t0 > budget or _turn >= 12:
+            wrap = True
         for c in calls:
             name = c["function"]["name"]
             res = {"role": "tool", "tool_call_id": c["id"]}
@@ -2534,7 +2579,7 @@ async def oa_agent(sess: Session, rid, text, p):
                         imgs.append(out[0]["source"]); out = "Ekran görüntüsü alındı, aşağıda."
                     else:
                         out = f"{PNAME[p]} ekranı göremiyor. Masaüstü yerine tarayıcı araçlarını (browser_*) ya da open_target/press_keys kullan."
-                sess.hist.append({**res, "content": str(out)[:12000]})
+                sess.hist.append({**res, "content": str(out)[:8000]})
                 await sess.send(t="step", id=rid, sid=c["id"], label=lbl, state="ok", tool=name)
             except asyncio.CancelledError:
                 raise
@@ -2574,7 +2619,7 @@ async def handle_say(sess: Session, rid, text):
         if q:
             await sess.send(t="quick", id=rid, text=q, fx=fx, ms=int((time.perf_counter() - t0) * 1000))
             log(f"hızlı ({int((time.perf_counter() - t0) * 1000)} ms):", text, "→", q)
-            sess.hist.append({"role": "user", "content": f"{context_note()}\n{text}\n[Bu komut hızlı yoldan yapıldı: {q}]"})
+            sess.hist.append({"role": "user", "content": f"{text}\n[Bu komut hızlı yoldan yapıldı: {q}]"})
             sess.hist.append({"role": "assistant", "content": q})
             return
         p = prov()

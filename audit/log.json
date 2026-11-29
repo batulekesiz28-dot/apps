@@ -7064,5 +7064,11 @@
     "text": "Bilgisayardaki Jarvis bağlı değilken kurulum ekranı tüm sayfayı kaplıyor (bilerek: bağlanmadan bir şey yapılamıyor)."
    }
   ]
+ },
+ {
+  "at": "2026-11-29T13:11:50",
+  "change": "Jarvis çok daha hızlı ve tutumlu: sıradan istekler artık “zor iş” sayılıp en pahalı/yavaş modele (Gemini Pro) gitmiyor; sınıra takılınca beklemek yerine başka modele geçiyor; bir iş en çok ~2,5 dakika sürüyor, aynı adımı tekrar edip döngüye girerse durup ne yaptığını söylüyor; hafıza ve pencere listesi her mesajda tekrar gönderilmiyor (çok daha az token).",
+  "scores": {},
+  "items": []
  }
 ]

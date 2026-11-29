@@ -38,6 +38,7 @@
   .cmd ol{padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink2)}.cmd ol b{color:var(--ink)}
   .cmd pre{position:relative;max-height:150px;overflow:auto;padding:12px 14px;border-radius:12px;background:#111214;color:#E6E6E9;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
   .cmd .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cmd small{font-size:12.5px;color:var(--ink3)}
+  .wfix{font-size:12.5px;line-height:1.55;color:var(--ink3)}.wfix b{color:var(--ink2)}.wfix a{color:var(--acc);font-weight:600;text-underline-offset:3px;text-decoration:underline}
   .warn{margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--acc2);font-size:13.5px;line-height:1.5;color:var(--ink)}
   /* liste */
   .sec{margin-top:30px}.sec>h2{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px 4px}
@@ -206,7 +207,8 @@ function render(){const L=S.apps,dn=L.filter(a=>a.done).length,W=L.filter(a=>a.w
         ${W.length?`<button class="btn pri" data-bulk aria-expanded="${!!$('.bulk.open')}">Hepsini tek komutla kur</button>`:''}${L.filter(a=>!a.done&&(a.u||a.p)).length>1?`<button class="btn" data-all>Hepsini indir</button>`:''}${dn?`<button class="btn" data-reset>Yeni kurulum</button>`:''}</div>
       <div class="bar" role="progressbar" aria-label="Kurulum ilerlemesi" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><i style="--p:${L.length?dn/L.length*100:0}%"></i></div>
       ${W.length?`<div class="cmd" data-anim><ol><li><b>Başlat</b>'a sağ tıkla → <b>Terminal (Yönetici)</b>.</li><li>Aşağıdaki komutu kopyala, Terminal'e yapıştır, <b>Enter</b>.</li><li>Bitince bu sayfada kurulanları işaretle (ya da “Hepsini kuruldu say”).</li></ol>
-        <pre id="wcmd">${E(W.map(wcmd).join('; '))}</pre><div class="row"><button class="btn pri" data-copy>Komutu kopyala</button><button class="btn" data-alldone>Hepsini kuruldu say</button><small>winget Windows 10/11'de hazır gelir. Winget'te olmayanlar (${L.filter(a=>!a.w&&!a.done).length}) için İndir'i kullan.</small></div></div>`:''}</section>
+        <pre id="wcmd">${E(W.map(wcmd).join('; '))}</pre><div class="row"><button class="btn pri" data-copy>Komutu kopyala</button><button class="btn" data-alldone>Hepsini kuruldu say</button><small>winget Windows 10/11'de hazır gelir. Winget'te olmayanlar (${L.filter(a=>!a.w&&!a.done).length}) için İndir'i kullan.</small></div>
+        <p class="wfix">Terminal <b>“winget … tanınmıyor”</b> derse (formattan hemen sonra olur): <a href="ms-windows-store://pdp/?productid=9NBLGGH4NNS1">Microsoft Store'da Uygulama Yükleyicisi'ni güncelle</a>, Terminal'i kapatıp aç, komutu tekrar yapıştır. Olmazsa İndir düğmeleri her zaman çalışır.</p></div>`:''}</section>
     ${VIEW==='card'?`<section class="sec"><h2>Uygulamaların</h2><div class="cards">${groups.flatMap(g=>g[1]).map(cardHTML).join('')}</div></section>`:groups.map(([t,G])=>`<section class="sec"><h2>${E(t)}</h2>${`<div class="list">${G.map(a=>`<div class="it${a.done?' done':''}" data-id="${a.id}">
       <button class="ck" data-done="${a.id}" role="checkbox" aria-checked="${a.done}" aria-label="${E(a.n)} kuruldu"><i>${SV.chk}</i></button>${ico(a)}
       <div class="nm"><b>${E(a.n)}</b><small>${E(a.note||how(a))}${a.w?' · winget':''}</small></div>

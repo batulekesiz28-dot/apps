@@ -6968,5 +6968,20 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T15:30",
+  "change": "Kurulum: tek komut kutusuna “winget tanınmıyor” hatası için çözüm eklendi (Microsoft Store'dan Uygulama Yükleyicisi'ni güncelle).",
+  "scores": {
+   "kurulum telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
  }
 ]

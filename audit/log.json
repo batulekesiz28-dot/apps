@@ -7118,5 +7118,56 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T15:31:47",
+  "change": "Denetçi artık bir kullanıcı gibi deniyor: her uygulamayı açıp düğmelere gerçekten basıyor, basınca hiçbir şey olmayan düğmeleri, hataları ve yavaşlığı buluyor; yapay zekâ her uygulamaya “ilk kez kullansam neden sevmezdim” gözüyle bakıp somut düzeltme öneriyor. Jarvis'i de gerçek sorularla deniyor (doğru mu, kaç saniye, doğal ses çalışıyor mu). Görünüm denetimi en alta, ikinci plana alındı.",
+  "scores": {
+   "denetci telefon": {
+    "before": 98,
+    "after": 100
+   },
+   "denetci masaüstü": {
+    "before": 99,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "denetci",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Jarvis'i dene / Görünümü denetle düğmeleri telefonda küçüktü",
+    "fix": "40px"
+   },
+   {
+    "app": "izle",
+    "sev": "warn",
+    "status": "open",
+    "text": "Arama kutusu boşken “Bul”a basınca hiçbir şey olmuyor (Denetçi'nin ilk bulgusu)"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-29T15:31:47",
+  "change": "Study Log'a “Plan” sekmesi: bugün ne kadar vaktin olduğunu seç (1–6 saat ya da dakika yaz), Python, İngilizce, Blender ve FL Studio arasında bölüştürür; her blokta sıradaki somut ders ve ücretsiz kaynak var, “Başlat” o derste sayacı başlatır, “Bu bölümü bitirdim” sıradakine geçer, “Hepsini görevlere ekle” görev listesine yazar.",
+  "scores": {
+   "studylog telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
+ },
+ {
+  "at": "2026-11-29T15:31:47",
+  "change": "Bütün uygulamalar ayrı ayrı indirilebilir: her birinin kendi simgesi var; hub'da uygulamaya sağ tık → “Ayrı uygulama olarak indir” ya da indirme penceresindeki listeden Yükle / .exe. Hepsi canlı açılır, güncellemeler kendiliğinden gelir.",
+  "scores": {
+   "hub telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
  }
 ]

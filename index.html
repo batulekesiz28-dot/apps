@@ -933,6 +933,10 @@ body,.btn,.mi,.pal-in,input,textarea,button{font-family:var(--font)}
 #nodes .node.bhole .nlabel{top:82px}
 [data-family=dark] #nodes .node .tile{box-shadow:inset -6px -8px 14px rgba(0,0,0,.45),inset 3px 3px 6px rgba(255,255,255,.18),0 0 0 1px color-mix(in srgb,var(--fg-t) 35%,transparent),0 0 26px -4px color-mix(in srgb,var(--fg-t) 70%,transparent)}
 [data-family=dark] #nodes .node .tile.dark{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.35),rgba(255,255,255,0) 38%),radial-gradient(circle at 50% 45%,#3A3A40 50%,#18181B 100%)!important}
+.inst-l{display:grid;gap:4px;max-height:260px;overflow:auto;margin-top:8px}
+.inst-r{display:flex;align-items:center;gap:10px;min-height:44px}.inst-r b{flex:1;font-weight:500;font-size:13.5px}.inst-r .btn{height:34px;padding:0 12px;font-size:12.5px}
+.inst-i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}.inst-i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (pointer:coarse){.inst-r .btn{height:40px}}
 </style>
 </head>
 <body>
@@ -3125,14 +3129,19 @@ let instEvt=null;const instStandalone=()=>matchMedia('(display-mode: standalone)
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instPaint()});
 addEventListener('appinstalled',()=>{instEvt=null;instPaint();closeSheet?.();toast('AppShell yüklendi — Başlat menüsünden ve masaüstünden açabilirsin')});
 function instPaint(){const b=$('#instBtn');if(b)b.hidden=instStandalone()||location.protocol==='file:'}
+/* tek bir uygulamayı ayrı yükle: kendi sekmesinde ?install ile açılır (yükleme sadece üst pencerede olur) → shared/install.js çubuğu */
+function instApp(slug){if(!slug)return;window.open(new URL(`apps/${slug}/?install`,location.href).href,'_blank');toast('Açılan sekmede “Yükle”ye bas')}
+function exeApp(slug){const a=document.createElement('a');a.href='download/AppShell.exe';a.download=(slug||'AppShell')+'.exe';document.body.appendChild(a);a.click();a.remove();toast(`${slug}.exe iniyor — çift tıklayınca doğrudan o uygulama açılır`)}
 function installSheet(){const win=/Windows/i.test(navigator.userAgent),mob=matchMedia('(pointer:coarse)').matches&&!win,edge=/Edg\//.test(navigator.userAgent),ios=/iPhone|iPad/.test(navigator.userAgent);
   sheet('AppShell\'i bilgisayarına indir',`<div class="gom inst">
     <p>İki yol var; ikisi de AppShell'i <b>kendi penceresinde</b> açar ve <b>siteyi canlı</b> yükler — yaptığım her güncelleme kendiliğinden gelir, bir daha indirmen gerekmez.</p>
     <section><h3>1 · Uygulama olarak yükle <small>önerilen</small></h3><p>${instEvt?'Tek tık: Başlat menüsüne, masaüstüne ve görev çubuğuna AppShell simgesi gelir.':ios?`Safari'de <b>Paylaş</b> → <b>Ana Ekrana Ekle</b>.`:`Adres çubuğunun sağındaki <b>yükle</b> simgesine bas${edge?` (ya da ⋯ → Uygulamalar → <b>AppShell'i yükle</b>)`:` (ya da ⋮ → Yayınla, kaydet ve paylaş → <b>AppShell'i yükle</b>)`}.`}</p></section>
     ${mob?'':`<section><h3>2 · AppShell.exe</h3><p>Küçük bir başlatıcı (1,6 MB, kurulum yok): çift tıkla, AppShell Chrome ya da Edge ile kendi penceresinde açılsın. İstersen masaüstüne ya da görev çubuğuna sabitle.</p>
-      <p class="gom-n">Windows “bilgisayarınızı korudu” derse <b>Ek bilgi → Yine de çalıştır</b>. <b>Akıllı Uygulama Denetimi</b> açıksa imzasız programları hiç açtırmaz — o zaman 1. yolu kullan, aynı şey.</p></section>`}</div>`,
+      <p class="gom-n">Windows “bilgisayarınızı korudu” derse <b>Ek bilgi → Yine de çalıştır</b>. <b>Akıllı Uygulama Denetimi</b> açıksa imzasız programları hiç açtırmaz — o zaman 1. yolu kullan, aynı şey.</p></section>`}
+    <section><h3>Tek tek uygulamalar</h3><p>Her uygulama kendi simgesi ve penceresiyle ayrı da yüklenebilir (Notlar, Study Log, Galeri…). <b>Yükle</b> yeni sekmede açar, oradaki “Yükle”ye basarsın${mob||!win?'':'; <b>.exe</b> doğrudan o uygulamayı açan başlatıcıyı indirir'}.</p>
+      <div class="inst-l">${pub.filter(ownSlug).map(a=>{const sl=ownSlug(a),ic=miniIcon(a);return`<div class="inst-r"><span class="inst-i" style="${ic.style}">${ic.html}</span><b>${esc(a.name)}</b><button class="btn ghost" data-iapp="${sl}">Yükle</button>${mob||!win?'':`<button class="btn ghost" data-iexa="${sl}">.exe</button>`}</div>`}).join('')}</div></section></div>`,
     `${mob||!win?'':'<button class="btn ghost" data-iexe>AppShell.exe indir</button>'}<span class="grow"></span>${instEvt?'<button class="btn solid" data-ipwa>Uygulama olarak yükle</button>':'<button class="btn solid" data-iok>Tamam</button>'}`,
-    s=>s.addEventListener('click',async e=>{if(e.target.closest('[data-iok]'))return closeSheet();if(e.target.closest('[data-iexe]')){const a=document.createElement('a');a.href='download/AppShell.exe';a.download='AppShell.exe';document.body.appendChild(a);a.click();a.remove();toast('AppShell.exe iniyor — indirilenlerden çift tıkla');return}
+    s=>s.addEventListener('click',async e=>{if(e.target.closest('[data-iok]'))return closeSheet();const ia=e.target.closest('[data-iapp]');if(ia)return instApp(ia.dataset.iapp);const ix=e.target.closest('[data-iexa]');if(ix)return exeApp(ix.dataset.iexa);if(e.target.closest('[data-iexe]')){const a=document.createElement('a');a.href='download/AppShell.exe';a.download='AppShell.exe';document.body.appendChild(a);a.click();a.remove();toast('AppShell.exe iniyor — indirilenlerden çift tıkla');return}
       if(e.target.closest('[data-ipwa]')&&instEvt){const ev=instEvt;instEvt=null;ev.prompt();try{const r=await ev.userChoice;if(r.outcome!=='accepted')toast('Yükleme iptal edildi')}catch{}closeSheet();instPaint()}}))}
 const GOMV=()=>parseFloat(document.documentElement.dataset.appshellGom||'0')||0;
 function openApp(a,el){
@@ -3507,12 +3516,14 @@ const SVI={open:'<path d="M3 8h10M9 4l4 4-4 4"/>',split:'<rect x="2.5" y="3.5" w
 SVI.jarvis='<circle cx="8" cy="8" r="5.5"/><path d="M5.3 8.6a2.8 2.8 0 0 0 5.4 0M6 6.2h.01M10 6.2h.01"/>';
 const mItem=(k,l,kb,ic,cls='')=>`<button class="mi${cls}" data-mk="${k}" role="menuitem"><svg viewBox="0 0 16 16" class="si">${SVI[ic||k]||''}</svg>${l}${kb?`<span class="k">${kb}</span>`:''}</button>`;
 // uygulama işlemleri: menüde gösterilecek liste (galaksi showMenu ve arayüzler WG.menu kullanır)
+const ownSlug=a=>{const m=String(a?.url||'').match(/^(?:\.\/)?apps\/([a-z0-9-]+)\/?(?:[?#].*)?$/);return m?m[1]:null}; /* bu repodaki uygulama → ayrı yüklenebilir (kendi manifesti var) */
 function appActs(a){const t=tabOf(a.key),f=curTab()&&!W.min?curTab():mru().find(x=>x.key!==a.key),url=a.url&&a.kind!=='draft';
   return[['open',t?'Öne getir':'Aç','↵'],...(f&&f.key!==a.key&&!a.win?[['split',`${f.app.name} ile yan yana`,'Alt+S']]:[]),...(a.win?[]:[['mini','Mini pencerede aç','Alt+M']]),
-    ...(url?[['tab','Tarayıcıda yeni sekmede aç',''],['link','Adresi kopyala','']]:[]),...(t?[['reload','Yeniden yükle',''],['close','Kapat','⇧Esc']]:[])]}
+    ...(url?[['tab','Tarayıcıda yeni sekmede aç',''],['link','Adresi kopyala','']]:[]),...(ownSlug(a)?[['inst','Ayrı uygulama olarak indir','']]:[]),...(t?[['reload','Yeniden yükle',''],['close','Kapat','⇧Esc']]:[])]}
 function appAct(a,k){const n=nodes.get(a.key),t=tabOf(a.key);
   if(k==='open')return t?switchTo(a.key):openApp(a,n?.el);
   if(k==='tab')return window.open(a.url,'_blank','noopener');
+  if(k==='inst')return instApp(ownSlug(a));
   if(k==='link')return copy(new URL(a.url,location.href).href,'Adres kopyalandı');
   if(k==='close'&&t)return closeTab(a.key);
   if(k==='reload'&&t){dropFrame(t);return switchTo(a.key)}

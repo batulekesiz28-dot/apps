@@ -1,0 +1,29 @@
+{
+  "name": "Kurulum",
+  "short_name": "Kurulum",
+  "description": "Format sonrası uygulamalarını geri yükle: listene eklediğin programların altında İndir düğmesi (resmi kurulum dosyası), tek komutla hepsini kur (winget), kuruldu işaretleri · bulutta saklanır",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#EAF1FF",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

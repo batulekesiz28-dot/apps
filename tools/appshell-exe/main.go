@@ -8,11 +8,15 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"strings"
 	"syscall"
 	"unsafe"
 )
 
 const appURL = "https://batulekesiz28-dot.github.io/apps/"
+
+var slugRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{1,30}$`)
 
 func candidates() []string {
 	pf, pf86, local := os.Getenv("ProgramFiles"), os.Getenv("ProgramFiles(x86)"), os.Getenv("LOCALAPPDATA")
@@ -39,6 +43,17 @@ func msg(text string) {
 
 func main() {
 	url := appURL
+	// Dosya adı bir uygulamanın kısa adıysa (ör. notlar.exe, studylog.exe) doğrudan o uygulama açılır;
+	// AppShell.exe (ya da başka ad) → ana ekran. Hub'daki “.exe” düğmesi aynı dosyayı bu adla indirir.
+	if exe, err := os.Executable(); err == nil {
+		n := strings.ToLower(strings.TrimSuffix(filepath.Base(exe), filepath.Ext(exe)))
+		if i := strings.Index(n, " ("); i > 0 { // tarayıcının eklediği “ (1)” gibi ekler
+			n = n[:i]
+		}
+		if n != "appshell" && slugRe.MatchString(n) {
+			url = appURL + "apps/" + n + "/"
+		}
+	}
 	if len(os.Args) > 1 && len(os.Args[1]) > 8 && os.Args[1][:8] == "https://" {
 		url = os.Args[1]
 	}

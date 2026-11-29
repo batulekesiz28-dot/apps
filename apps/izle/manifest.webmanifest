@@ -1,0 +1,29 @@
+{
+  "name": "Nerede İzlenir",
+  "short_name": "Nerede",
+  "description": "Film ya da dizi adını yaz; Türkiye'de yasal olarak nerede izlenir — önce bedava seçenekler (reklamlı platformlar, Internet Archive klasikleri), sonra abonelik ve kiralama. Medya, sinema, dizi",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E4F5F3",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -87,20 +87,44 @@ summary .c{font:500 12px var(--mono);color:var(--ink3)}
 #lab{position:fixed;left:-20000px;top:0;border:0;background:#fff}
 @media (max-width:600px){main{padding:calc(16px + env(safe-area-inset-top)) 14px 60px}.cat{grid-template-columns:96px minmax(0,1fr) 34px}.h,.sev,.entry-h time{font-size:12px}.seg button{height:38px}#copy{height:40px!important}}
 .more-log{display:block;margin:6px auto 0;min-height:36px;padding:0 16px;border-radius:999px;font:inherit;font-size:13px;color:var(--ink2);background:var(--hover,rgba(127,127,127,.12));border:0;cursor:pointer}.more-log:hover{color:var(--ink)}
+.ust{font-size:12.5px;color:var(--ink3);margin-top:8px;min-height:18px}
+.ukey{display:grid;gap:8px;padding:14px 16px;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 .5px var(--line2);font-size:13px;color:var(--ink2);margin-bottom:12px}
+.ukr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ukr input{flex:1;min-width:180px;height:40px;padding:0 12px;border-radius:11px;border:0;background:var(--card);box-shadow:inset 0 0 0 .5px var(--line2);color:var(--ink);font:inherit}
+.ukr a{font-size:13px;color:var(--ink2);min-height:40px;display:inline-flex;align-items:center}.ukr .btn{height:40px}
+.ua{padding:18px;display:grid;gap:10px;align-content:start;animation:in .5s var(--out) both}
+.uam{font-size:13.5px;color:var(--ink2)}.ucs{display:flex;flex-wrap:wrap;gap:6px}
+.uc{font:500 12px var(--font);padding:5px 9px;border-radius:8px;background:var(--bg2);box-shadow:inset 0 0 0 .5px var(--line2);color:var(--ink2)}
+.uc.warn{color:var(--warn)}.uc.bad{color:var(--err)}
+.ud{font-size:13px;color:var(--ink2)}.ud b{font-weight:500;color:var(--ink)}.ud code{font:12px var(--mono);word-break:break-word}
+.uh{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:4px 0 2px}
+.ugood{font-size:12.5px;color:var(--ok)}
+.jres{display:grid;gap:6px}.jsum{font-size:13px;color:var(--ink2);margin-bottom:4px}
+.jr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 .5px var(--line2);font-size:13px}
+.jr .t{flex:1;min-width:0;display:grid;gap:2px}.jr .ja{color:var(--ink2);overflow-wrap:anywhere}.jr .jw{color:var(--err);font-size:12.5px}.jr .c{font:500 12px var(--mono);color:var(--ink3);text-align:right;flex:none}
+.jr .sev{margin-top:2px}
+.jres .empty,.ukey span{max-width:72ch}
+@media (max-width:600px){#jrun,#run{height:40px!important}}
 </style>
-<script src="../../shared/skin.js?v=20261127c"></script>
+<script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main>
   <header>
     <div class="ttl"><h1><i><svg viewBox="0 0 16 16"><path d="M8 1.5l5.5 2v4c0 3.4-2.3 6-5.5 7-3.2-1-5.5-3.6-5.5-7v-4z"/><path d="M5.5 8l1.8 1.8L10.8 6"/></svg></i>Denetçi</h1>
-      <p>Katı bir eleştirmen: her uygulamayı telefon ve bilgisayar boyutunda açar, gerçek bir kullanıcının takılacağı yerleri arar — görünmeyen ya da üst üste binen düğmeler, kesilen yazılar, ipucusuz simgeler, okunurluk, dokunma alanları, hız. Puan sert: erişimde ya da kullanıcı deneyiminde tek bir hata bile toplamı en fazla 85 yapar. Claude her değişiklikten önce aynı denetimi çalıştırır.</p></div>
+      <p>Bir kullanıcı gibi dener: her uygulamayı açar, düğmelere gerçekten basar; basınca bir şey olmuyorsa, hata veriyorsa ya da yavaşsa yakalar. Sonra yapay zekâ her uygulamaya “ilk kez kullansam neden sevmezdim” gözüyle bakar. Jarvis’i de gerçek sorularla dener. Görünüm (hiza, yazı boyu) denetimi en altta, ikinci planda.</p></div>
     <div class="big"><div class="ring" id="tot"></div><div><small>genel puan</small><span id="totT" class="num" style="font-size:13px;color:var(--ink2)">—</span></div></div>
-    <button class="btn pri" id="run"><svg viewBox="0 0 16 16"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>Şimdi denetle</button>
+    <button class="btn pri" id="urun"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></svg>Kullanıcı gibi dene</button>
   </header>
+  <div class="prog" id="uprog" hidden><i></i></div><p class="ust" id="ust" aria-live="polite"></p>
+  <div class="h">Kullanıcı gözüyle<span class="sp"></span><span id="utime" class="num" style="letter-spacing:0;text-transform:none"></span></div>
+  <div class="ukey" id="ukey" hidden><span>“Neden sevmezdim” eleştirisi için ücretsiz Gemini anahtarı gerekir (Jarvis ya da Galeri’de girdiysen kendiliğinden gelir).</span>
+    <span class="ukr"><input id="ukeyIn" placeholder="AIza… ya da AQ.…" aria-label="Gemini anahtarı" autocomplete="off"><button class="btn sec" id="ukeyB">Kaydet</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz anahtar al ↗</a></span></div>
+  <div class="grid" id="uapps"></div>
+  <div class="h">Jarvis testi<span class="sp"></span><button class="btn sec" id="jrun" style="height:34px;font-size:12.5px;letter-spacing:0;text-transform:none;font-family:var(--font)">Jarvis’i dene</button></div>
+  <div id="jres" class="jres"><div class="empty">Bilgisayarındaki Jarvis’e hesap, saat, döviz, maç, bilgi, İngilizce kelime ve sohbet soruları sorar; doğru mu, ne kadar sürdü, doğal ses çalışıyor mu gösterir. Hiçbir şeyi açmaz ya da değiştirmez.</div></div>
   <div class="prog" id="prog" hidden><i></i></div>
-  <div class="h">Uygulamalar<span class="sp"></span><span class="seg" id="dev"><button data-d="mobile" class="on">Telefon</button><button data-d="desktop">Bilgisayar</button></span></div>
-  <div class="grid" id="apps"><div class="empty">Henüz canlı denetim yapılmadı. “Şimdi denetle”ye bas.</div></div>
+  <div class="h">Görünüm denetimi (ikincil)<span class="sp"></span><button class="btn sec" id="run" style="height:34px;font-size:12.5px;letter-spacing:0;text-transform:none;font-family:var(--font)">Görünümü denetle</button><span class="seg" id="dev"><button data-d="mobile" class="on">Telefon</button><button data-d="desktop">Bilgisayar</button></span></div>
+  <div class="grid" id="apps"><div class="empty">Yazı boyu, kontrast, dokunma alanı, üst üste binme gibi görünüm sorunları. “Görünümü denetle”ye bas.</div></div>
   <div class="h">Açık konular<span class="sp"></span><button class="btn sec" id="copy" style="height:34px;font-size:12.5px;letter-spacing:0;text-transform:none;font-family:var(--font)">Claude’a gönder (kopyala)</button></div>
   <div id="open" class="fl"></div>
   <div class="h">Günlük — Claude ne yaptı, Denetçi ne buldu</div>
@@ -135,7 +159,7 @@ async function runAll(){const b=$('#run');b.disabled=true;b.lastChild.textConten
     try{const r=window.Audit.run(f.contentDocument,{mobile:d==='mobile'});(out[t.slug]||={name:t.name})[d]=r}catch(e){(out[t.slug]||={name:t.name})[d]={error:String(e),score:{total:null},findings:[]}}
     P.firstChild.style.width=(++k/steps*100)+'%'}
   $('#lab').src='about:blank';res={at:Date.now(),apps:out};ls.set('denetci:last',res);paint();
-  b.disabled=false;b.lastChild.textContent='Şimdi denetle';setTimeout(()=>P.hidden=true,600);toast('Denetim bitti')}
+  b.disabled=false;b.lastChild.textContent='Görünümü denetle';setTimeout(()=>P.hidden=true,600);toast('Denetim bitti')}
 
 function paint(){
   const A=$('#apps');if(!res){ring($('#tot'),null);return}
@@ -150,12 +174,13 @@ function paint(){
   paintOpen()}
 const SEVN=s=>({hata:'error',error:'error',uyari:'warn',uyarı:'warn',warn:'warn',bilgi:'info',not:'info',info:'info'})[s]||'info';
 const STL={fixed:['fixed','düzeltildi'],kabul:['info','bilerek'],open:[null,'açık']};
-function openItems(){const items=[];
+function openItems(){const items=[...(window.DenetciUser?.items()||[]),...(window.DenetciJarvis?.items()||[])];
   if(res)for(const[slug,a]of Object.entries(res.apps))for(const d of['mobile','desktop'])for(const f of(a[d]?.findings||[]))if(f.sev!=='info')items.push({app:a.name,dev:d,...f});
   // günlükte aynı konu sonradan “düzeltildi” ya da “bilerek” (kabul) diye kapatıldıysa artık açık değil: her konunun SON durumu geçerli
   const last=new Map();for(const e of LOG)for(const it of e.items||[])last.set((it.app||'')+'|'+it.text,it);
   for(const it of last.values())if(it.status==='open'&&!items.some(x=>x.title===it.text))items.push({app:it.app,dev:'',sev:SEVN(it.sev),title:it.text,fix:it.fix||'',samples:[]});
   return items}
+window.DenetciOpen=()=>{paintOpen();const u=window.DenetciUser?.score();if(u!=null){ring($('#tot'),u);$('#totT').textContent='kullanıcı gözüyle'}};
 function paintOpen(){const it=openItems(),el=$('#open');
   el.innerHTML=it.length?it.map(x=>`<details><summary><span class="sev ${x.sev}">${x.lvl?LVL_N[x.lvl]:SEV[x.sev]}</span><span class="t">${esc(x.app)} · ${esc(x.title)}</span><span class="c">${x.dev==='mobile'?'telefon':x.dev==='desktop'?'bilgisayar':''}</span></summary><div class="fd">${x.detail?`<div>${esc(x.detail)}</div>`:''}${x.fix?`<div class="fix">${esc(x.fix)}</div>`:''}${x.samples?.length?`<code>${x.samples.map(esc).join(' · ')}</code>`:''}</div></details>`).join('')
     :'<div class="clean">✓ Açık konu yok</div>'}
@@ -177,5 +202,7 @@ $('#run').onclick=runAll;
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
 paint();loadLog();
 </script>
+<script src="kullanici.js?v=20261129a"></script>
+<script>window.DenetciOpen?.()</script>
 </body>
 </html>

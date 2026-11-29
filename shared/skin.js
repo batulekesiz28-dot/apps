@@ -7,6 +7,8 @@
   if(base&&!document.querySelector('link[data-skin-css]')){var c=document.createElement('link');c.rel='stylesheet';c.href=base.replace(/skin\.js.*$/,'skin.css');c.setAttribute('data-skin-css','');document.head.appendChild(c)}
   // ortak hareket katmanı (motion.js): içerik değişimi, basma tepkisi, renk geçişleri — bütün uygulamalar
   if(base&&!window.Motion&&!document.querySelector('script[data-motion-js]')){var mj=document.createElement('script');mj.src=base.replace(/skin\.js.*$/,'motion.js')+'?v=20261123a';mj.setAttribute('data-motion-js','');document.head.appendChild(mj)}
+  // her uygulama ayrı yüklenebilir (install.js): kendi simgesi/penceresi, ?install ile yükleme çubuğu
+  if(base&&!document.querySelector('script[data-inst-js]')){var ij=document.createElement('script');ij.src=base.replace(/skin\.js.*$/,'install.js')+'?v=20261129a';ij.setAttribute('data-inst-js','');document.head.appendChild(ij)}
   function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
   function font(t){if(!F[t]||done[t])return;done[t]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+F[t]+'&display=swap';document.head.appendChild(l)}
   function apply(){var t=rd('appshell:theme'),m=rd('appshell:motion')||'full';

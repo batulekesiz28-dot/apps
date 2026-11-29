@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.27a"
+VERSION = "2026.11.29a"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1384,7 +1384,7 @@ async def claude_turn(sess, rid, body):
                     if b.get("type") in ("tool_use", "server_tool_use"):
                         partial[i] = ""
                     if b.get("type") == "server_tool_use":
-                        await sess.send(t="step", id=rid, sid=f"w{i}", label="İnternette aranıyor", state="run")
+                        await sess.send(t="step", id=rid, sid=f"w{i}", label="İnternette aranıyor", state="run", tool="web_search")
                 elif t == "content_block_delta":
                     d, b = ev.get("delta", {}), blocks.get(i)
                     if b is None:
@@ -1464,7 +1464,7 @@ async def agent(sess: Session, rid, text):
         bad = {b["id"]: b.pop("_bad") for b in content if "_bad" in b}
         for b in content:
             if b.get("type") == "web_search_tool_result":
-                await sess.send(t="step", id=rid, sid="w", label="İnternette arandı", state="ok")
+                await sess.send(t="step", id=rid, sid="w", label="İnternette arandı", state="ok", tool="web_search")
         if stop == "refusal":
             await sess.send(t="error", id=rid, msg="Bu isteği yapamam.")
             return "refusal"
@@ -1485,17 +1485,17 @@ async def agent(sess: Session, rid, text):
             if u["id"] in bad:
                 results.append({"type": "tool_result", "tool_use_id": u["id"], "is_error": True, "content": json.dumps({"INVALID_JSON": bad[u["id"]]}, ensure_ascii=False)})
                 continue
-            await sess.send(t="step", id=rid, sid=u["id"], label=lbl, state="run")
+            await sess.send(t="step", id=rid, sid=u["id"], label=lbl, state="run", tool=u["name"])
             try:
                 check_input(u["name"], a)
                 out = await run_tool(sess, rid, u["name"], a)
                 results.append({"type": "tool_result", "tool_use_id": u["id"], "content": out})
-                await sess.send(t="step", id=rid, sid=u["id"], label=lbl, state="ok")
+                await sess.send(t="step", id=rid, sid=u["id"], label=lbl, state="ok", tool=u["name"])
             except asyncio.CancelledError:
                 raise
             except Exception as e:
                 results.append({"type": "tool_result", "tool_use_id": u["id"], "is_error": True, "content": f"Hata: {e}"[:1500]})
-                await sess.send(t="step", id=rid, sid=u["id"], label=lbl + f" — olmadı: {str(e)[:80]}", state="err")
+                await sess.send(t="step", id=rid, sid=u["id"], label=lbl + f" — olmadı: {str(e)[:80]}", state="err", tool=u["name"])
         sess.hist.append({"role": "user", "content": results})
     return "ok"
 
@@ -1879,7 +1879,7 @@ async def oa_agent(sess: Session, rid, text, p):
                 continue
             a = a if isinstance(a, dict) else {}
             lbl = step_label(name, a) if name != "web_search" else f"İnternette aranıyor: {str(a.get('query', ''))[:60]}"
-            await sess.send(t="step", id=rid, sid=c["id"], label=lbl, state="run")
+            await sess.send(t="step", id=rid, sid=c["id"], label=lbl, state="run", tool=name)
             try:
                 check_input(name, a)
                 if name == "web_search":
@@ -1892,12 +1892,12 @@ async def oa_agent(sess: Session, rid, text, p):
                     else:
                         out = f"{PNAME[p]} ekranı göremiyor. Masaüstü yerine tarayıcı araçlarını (browser_*) ya da open_target/press_keys kullan."
                 sess.hist.append({**res, "content": str(out)[:12000]})
-                await sess.send(t="step", id=rid, sid=c["id"], label=lbl, state="ok")
+                await sess.send(t="step", id=rid, sid=c["id"], label=lbl, state="ok", tool=name)
             except asyncio.CancelledError:
                 raise
             except Exception as e:
                 sess.hist.append({**res, "content": f"Hata: {e}"[:1500]})
-                await sess.send(t="step", id=rid, sid=c["id"], label=lbl + f" — olmadı: {str(e)[:80]}", state="err")
+                await sess.send(t="step", id=rid, sid=c["id"], label=lbl + f" — olmadı: {str(e)[:80]}", state="err", tool=name)
         for src in imgs:
             sess.hist.append({"role": "user", "content": [{"type": "text", "text": "Ekran görüntüsü (click koordinatları bu görüntüye göre):"},
                                                           {"type": "image_url", "image_url": {"url": f"data:{src['media_type']};base64,{src['data']}"}}]})
@@ -1951,6 +1951,61 @@ async def handle_say(sess: Session, rid, text):
         await sess.send(t="done", id=rid, r="err")
 
 
+# ───────────────────────── sesten yazıya (tarayıcının konuşma tanıması çalışmazsa) ─────────────────────────
+# Arayüz sesi 16 kHz WAV olarak gönderir → Groq Whisper (ücretsiz, hızlı) ya da Gemini (ücretsiz) yazıya çevirir.
+GROQ_STT = os.environ.get("JARVIS_STT_URL", "https://api.groq.com/openai/v1/audio/transcriptions")
+
+
+def stt_provs():
+    return [p for p in ("groq", "gemini") if key_of(p)]
+
+
+def stt_groq(wav):
+    b = "----jarvis" + secrets.token_hex(8)
+    head = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in
+                   (("model", "whisper-large-v3-turbo"), ("language", "tr"), ("response_format", "json"), ("temperature", "0")))
+    body = head.encode() + f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="ses.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode() + wav + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(GROQ_STT, data=body, headers={"authorization": f"Bearer {key_of('groq')}", "content-type": f"multipart/form-data; boundary={b}", "user-agent": UA})
+    return (json.loads(urllib.request.urlopen(req, timeout=40).read()).get("text") or "").strip()
+
+
+def stt_gemini(b64, model):
+    body = {"contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/wav", "data": b64}},
+            {"text": "Bu ses kaydında konuşulanı (çoğunlukla Türkçe) kelimesi kelimesine yaz. Sadece söylenen metni ver; açıklama, tırnak, etiket ekleme. Anlaşılır konuşma yoksa hiçbir şey yazma."}]}],
+            "generationConfig": {"temperature": 0, "maxOutputTokens": 2048}}
+    req = urllib.request.Request(f"{oa_base('gemini')}models/{model}:generateContent", data=json.dumps(body).encode(),
+                                 headers={"x-goog-api-key": key_of("gemini"), "content-type": "application/json", "user-agent": UA})
+    j = json.loads(urllib.request.urlopen(req, timeout=40).read())
+    return "".join(p.get("text", "") for c in j.get("candidates") or [] for p in (c.get("content") or {}).get("parts") or [] if not p.get("thought")).strip()
+
+
+async def handle_stt(sess, m):
+    sid = m.get("id") or ""
+    try:
+        raw = base64.b64decode(m.get("b64") or "", validate=False)
+    except Exception:
+        raw = b""
+    if MOCK and not os.environ.get("JARVIS_STT_URL"):
+        await sess.send(t="stt", id=sid, text="saat kaç", via="sahte"); return
+    if len(raw) < 2000:
+        await sess.send(t="stt", id=sid, err="Ses gelmedi."); return
+    loop, last = asyncio.get_running_loop(), ""
+    for p in stt_provs():
+        try:
+            if p == "groq":
+                txt = await loop.run_in_executor(None, stt_groq, raw)
+            else:
+                ms = [x for x in await model_list("gemini", key_of("gemini")) if "pro" not in x] or ["gemini-2.5-flash"]
+                txt = await loop.run_in_executor(None, stt_gemini, m.get("b64"), ms[0])
+            await sess.send(t="stt", id=sid, text=txt, via=PNAME[p]); return
+        except urllib.error.HTTPError as e:
+            last = f"{PNAME[p]} {e.code}"
+        except Exception as e:
+            last = f"{PNAME[p]}: {str(e)[:60]}"
+    await sess.send(t="stt", id=sid, err=("Sesini yazıya çeviremedim (" + last + ")." if last else
+                                          "Sesini yazıya çevirmek için Ayarlar'dan ücretsiz Gemini ya da Groq anahtarı ekle."))
+
+
 # ───────────────────────── sunucu ─────────────────────────
 async def check_then_ready(sess, p):
     await check_key(p)
@@ -1960,7 +2015,7 @@ async def check_then_ready(sess, p):
 async def send_ready(sess):
     p = prov()
     await sess.send(t="ready", provider=p, has_key=bool(key_of(p)), keys={k: bool(key_of(k)) for k in PROVS}, model=sess.model, kcheck=KCHK,
-                    effort=cfg["effort"], fast=cfg["fast"], os=OS, mock=MOCK, v=VERSION)
+                    effort=cfg["effort"], fast=cfg["fast"], os=OS, mock=MOCK, v=VERSION, stt=stt_provs() or (["sahte"] if MOCK else []))
 
 
 async def handler(ws):
@@ -2026,6 +2081,8 @@ async def handler(ws):
             await send_ready(sess)
         elif k == "new":
             sess.hist = []
+        elif k == "stt":
+            asyncio.create_task(handle_stt(sess, m))
         elif k == "update":
             v = await try_update(force=bool(m.get("now")))
             await sess.send(t="upd", v=v or "", cur=VERSION)

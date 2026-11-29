@@ -6983,5 +6983,49 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T17:00",
+  "change": "Jarvis: Zoey OS gibi yeni ekran — ortada konuşan küre, çevresinde iş yaptıkça parlayan yardımcılar (Tarayıcı, Arama, Bilgisayar, Kod, Hafıza, Zaman), sağda Çalışıyor/Sırada/Bitti kutusu, solda konuşma. “Beni duymuyor” düzeltildi: hatalar artık yazıyor, yarım cümle de gidiyor, tarayıcı duyamazsa sesin Gemini ya da Groq ile yazıya çevriliyor (Ayarlar → Dinleme).",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "jarvis masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Konuşma tanıma hata verince ekranda hiçbir şey yazmıyordu, kesinleşmemiş cümle çöpe gidiyordu",
+    "fix": "hata açıklaması + yarım cümle de gönderiliyor + yapay zekâyla dinleme yedeği"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kapat (×) düğmesi panel dışında da görünüyordu",
+    "fix": "gizli öğeler gerçekten gizli"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İşler başlığının dokunma alanı küçüktü",
+    "fix": "32 px"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Jarvis programı kapalıyken ekranı kaplayan kurulum penceresi",
+    "fix": "bilerek: program açılmadan Jarvis çalışamaz"
+   }
+  ]
  }
 ]

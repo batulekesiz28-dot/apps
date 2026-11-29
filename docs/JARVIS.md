@@ -89,3 +89,9 @@ Zoey OS: sesle konuşulan, kalıcı hafızalı, yaptığı işi görsel olarak g
 - **Zor işte derin düşünme:** `is_deep` → yüksek düşünme seviyesi + varsa Gemini Pro (ücretsiz kotası bitince Flash'a düşer). Kısa komutlar hızlı kalır.
 - **Bilgisayarı tanıma:** her istekte öndeki pencere + açık pencereler bağlama eklenir; `window` aracıyla öne getir/küçült/büyüt/kapat; `clipboard` ile pano.
 - **Hafıza:** tercihleri sormadan `remember` ile kaydeder; sohbet 3 saate kadar sürer.
+
+## 2026-11-29 — Zoey OS görünümü + “beni duymuyor” düzeltmesi
+- **Görünüm:** Zoey OS'un ana ekranı gibi ortada Jarvis küresi, çevresinde yardımcılar (Tarayıcı, Arama, Bilgisayar, Kod, Hafıza, Zaman) — iş yapılırken ilgili yardımcı parlar ve Jarvis'ten ona ışık akar; sağda etkinlik kutusu (Çalışıyor · Sırada · Bitti), solda konuşma, son yanıt ortada.
+- **Duymama sebepleri:** tarayıcının konuşma servisi hata verince (ağ engeli, Brave/Opera gibi tarayıcılar, mikrofon yok) ekranda hiçbir şey yazmıyordu; kesinleşmemiş cümle gönderilmiyordu.
+- **Çözüm:** hatalar Türkçe açıklanıyor; kesinleşmemiş cümle de gönderiliyor; yeni “Yapay zekâyla dinleme”: ses kaydı (16 kHz WAV) → çekirdek → Groq Whisper (ücretsiz) ya da Gemini → yazı. Tarayıcı servisi çalışmazsa kendiliğinden buna geçer.
+- Kaynaklar: https://www.stork.ai/en/zoey-os · https://agent-finder.co/reviews/zoey-os · https://zoeyos.com/features/ · https://console.groq.com/docs/speech-to-text

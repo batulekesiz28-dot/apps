@@ -27,6 +27,9 @@ const Food=(()=>{
   /* eski “lezzet” kayıtlarının kategorisi (pcat) → tarif kategorisi */
   const PMAP={cips:'atistirmalik',cikolata:'tatli',biskuvi:'tatli',dondurma:'tatli',icecek:'icecek',kahvalti:'kahvalti',fastfood:'disari',diger:'atistirmalik'};
   const isP=x=>x.kind==='urun';
+  /* evde yapılan yemekler (tarif sorulur) · diğerleri (atıştırmalık, içecek, dışarıda) hazır alınır: marka/nereden/fiyat sorulur */
+  const COOK=['ana','corba','kahvalti','salata','hamur','tatli'];
+  const bought=x=>isP(x)||(!COOK.includes(x.cat)&&!x.ingredients.length&&!x.steps.length);
   const items=new Map();let mode='local',col=null,unsub=null,st={cat:'',q:'',filter:''};
   const nid=()=>'Y_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const norm=o=>({id:o.id||nid(),title:String(o.title||'').slice(0,140),cat:(o.kind==='urun'&&o.pcat&&!o.catSet?PMAP[o.pcat]:o.cat)||'tatli',catSet:!!(o.catSet||o.kind==='urun'),img:o.img||'',time:+o.time||0,serves:+o.serves||0,
@@ -55,7 +58,7 @@ const Food=(()=>{
     down:'<svg class="li" viewBox="0 0 16 16"><path d="M11 9l-3 5c-1 0-1.6-.8-1.4-1.8L7 10H3.4c-.9 0-1.5-.8-1.3-1.7l1-4.6c.2-.8.8-1.2 1.6-1.2H11zM14 9h-3V2.5h3z"/></svg>',
     heart:'<svg class="li" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 5.8C2 4 3.4 2.6 5.1 2.6c1.2 0 2.2.6 2.9 1.6.7-1 1.7-1.6 2.9-1.6 1.7 0 3.1 1.4 3.1 3.2C14 10 8 13.5 8 13.5z"/></svg>',
     star:'<svg class="li" viewBox="0 0 16 16"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>'};
-  const likeW=it=>isP(it)?[[1,'Yine alırım',SV.up],[-1,'Bir daha almam',SV.down],[0,'Kararsızım','']]:[[1,'Yine yaparım',SV.up],[-1,'Bir daha yapmam',SV.down],[0,'Kararsızım','']];
+  const likeW=it=>bought(it)?[[1,'Yine alırım',SV.up],[-1,'Bir daha almam',SV.down],[0,'Kararsızım','']]:[[1,'Yine yaparım',SV.up],[-1,'Bir daha yapmam',SV.down],[0,'Kararsızım','']];
   function rateHTML(it){const v=it.rating;
     return`<div class="rt yk-rt" data-yrid="${it.id}"><div class="rt-l" role="radiogroup" aria-label="Bir daha?">${likeW(it).map(([k,n,ic])=>`<button type="button" role="radio" data-ylike="${k}" aria-checked="${it.like===k}" class="${it.like===k?'on':''}">${ic}${n}</button>`).join('')}</div>
       <div class="rt-n" role="radiogroup" aria-label="Puanım (10 üzerinden)">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" role="radio" data-ynum="${n}" aria-checked="${v===n}" class="${n<=v?'in':''}${v===n?' on':''}" aria-label="${n} puan — ${RW[n]}">${n}</button>`).join('')}<b>${v?`${v}<small>/10 · ${RW[v]}</small>`:'<small>Puan vermedin</small>'}</b></div>
@@ -143,7 +146,7 @@ const Food=(()=>{
   function scaleLine(s,k){if(k===1)return esc(s);return esc(s).replace(/^(\s*)(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?|[½¼¾⅓⅔])/,(m,sp,n)=>{let v=FR[n]??(n.includes('/')?n.split('/').map(x=>+x.replace(',','.')).reduce((a,b)=>a/b):+n.replace(',','.'));v*=k;
     const r=Math.round(v*100)/100;return sp+'<b>'+String(r).replace('.',',')+'</b>'})}
   let scale=1;
-  function renderDetail(id,keep){const it=items.get(id);scale=1;if(!keep){const sc=$('#scroll');if(sc)sc.scrollTop=0}try{setCrumb(IC.page||'','Yemek')}catch{}const P=isP(it);
+  function renderDetail(id,keep){const it=items.get(id);scale=1;if(!keep){const sc=$('#scroll');if(sc)sc.scrollTop=0}try{setCrumb(IC.page||'','Yemek')}catch{}const P=bought(it);
     $('#view').innerHTML=`<div class="fd yk-d"><a class="yk-back" href="#food${st.cat?'/c/'+st.cat:st.grp?'/g/'+st.grp:''}"><svg class="li" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>Yemek</a>
       <div class="yk-hero${P&&!it.own?' pk':''}">${ph(it)}${imgTag(it.img,false)}${it.rating?`<div class="yk-hsc"><b>${it.rating}</b><small>/10<br>${RW[it.rating]}</small></div>`:''}
         <button class="yk-cvb" data-fcover="${it.id}">${it.img?(it.imgAuto?'Kapak otomatik bulundu · değiştir':'Kapağı değiştir'):'Kapak bul'}</button></div>
@@ -153,7 +156,7 @@ const Food=(()=>{
         <div class="yk-acts">${it.steps.length?`<button class="yk-b pri" data-fcook="${it.id}">Pişirme modu</button>`:''}<button class="yk-b${it.made?' on':''}" data-fmade="1">${it.made?(P?'Yine denedim':'Yine yaptım')+' +1':(P?'✓ Denedim':'✓ Yaptım')}</button>${it.made?`<button class="yk-b ic" data-fmade="-1" aria-label="Bir azalt" title="Bir azalt">−</button>`:''}
           <button class="yk-b" data-fedit="${it.id}">Düzenle</button>${it.src?`<a class="yk-b" href="${esc(it.src)}" target="_blank" rel="noopener">Kaynak ↗</a>`:''}</div></header>
       <section class="yk-rv"><h2>Değerlendirmen</h2>${rateHTML(it)}${P?'':`<div class="yk-df" role="radiogroup" aria-label="Zorluk"><span>Zorluk</span>${[['kolay','Kolay'],['orta','Orta'],['zor','Zor']].map(([k,t])=>`<button type="button" role="radio" data-fdiff="${k}" aria-checked="${it.diff===k}" class="${it.diff===k?'on':''}">${t}</button>`).join('')}</div>`}</section>
-      ${P&&!it.ingredients.length&&!it.steps.length?`<div class="yk-pi">${[it.brand&&`<span><b>Marka</b>${esc(it.brand)}</span>`,it.kcal&&`<span><b>Kalori</b>${it.kcal} kcal / 100 g</span>`,it.nutri&&`<span><b>Nutri-Score</b><i class="yk-ns n-${it.nutri}">${it.nutri.toUpperCase()}</i></span>`,it.where&&`<span><b>Nereden</b>${esc(it.where)}</span>`,it.price&&`<span><b>Fiyat</b>${esc(it.price)}</span>`].filter(Boolean).join('')}</div>
+      ${bought(it)?`<div class="yk-pi">${[it.brand&&`<span><b>Marka</b>${esc(it.brand)}</span>`,it.kcal&&`<span><b>Kalori</b>${it.kcal} kcal / 100 g</span>`,it.nutri&&`<span><b>Nutri-Score</b><i class="yk-ns n-${it.nutri}">${it.nutri.toUpperCase()}</i></span>`,it.where&&`<span><b>Nereden</b>${esc(it.where)}</span>`,it.price&&`<span><b>Fiyat</b>${esc(it.price)}</span>`].filter(Boolean).join('')||'<span class="yk-none">Marka, nereden aldığın, fiyatı… Düzenle’den ekleyebilirsin.</span>'}</div>
         <section><h2 class="yk-h2">Notum</h2><div class="yk-note" contenteditable="true" data-fnote="${it.id}" data-ph="Tadı nasıldı? Bir daha alır mısın?">${esc(it.note)}</div></section></div>`:`
       <div class="yk-cols"><section><h2>Malzemeler</h2>${it.ingredients.length?`<ul class="yk-ing">${it.ingredients.map((x,i)=>`<li><label><input type="checkbox" data-fing="${i}"><span data-fil="${i}">${scaleLine(x,1)}</span></label></li>`).join('')}</ul>`:'<p class="yk-none">Malzeme yazılmamış.</p>'}</section>
         <section><h2>Yapılışı</h2>${it.steps.length?`<ol class="yk-steps">${it.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="yk-none">Adım yazılmamış.</p>'}
@@ -215,43 +218,61 @@ const Food=(()=>{
     c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}catch{return''}}
   function sheet(id){const it=id?items.get(id):norm({});const bg=document.createElement('div');bg.className='yk-bg';
     bg.innerHTML=`<form class="yk-sh" role="dialog" aria-modal="true" aria-label="${id?'Düzenle':'Ekle'}"><header><h2>${id?'Düzenle':'Yeni ekle'}</h2><button type="button" class="yk-x" data-fx aria-label="Kapat">×</button></header>
-      <div class="yk-imp"><input name="url" type="text" autocomplete="off" placeholder="Tarif bağlantısı ya da hazır ürün adı (ör. Ülker gofret)" aria-label="Tarif bağlantısı ya da ürün adı" value="${esc(it.src)}"><button type="button" data-fimp>Bul</button></div><p class="yk-is" aria-live="polite"></p><div class="yk-or"></div>
+      <div class="yk-imp"><input name="url" type="text" autocomplete="off" placeholder="Ne ekliyorsun? Adını ya da tarif bağlantısını yaz" aria-label="Ad ya da tarif bağlantısı" value="${esc(it.src||'')}"><button type="button" data-fimp>İnternette bul</button></div><p class="yk-is" aria-live="polite"></p><div class="yk-or"></div>
       <div class="yk-row"><label class="yk-pic"><input type="file" accept="image/*" hidden name="pic"><span class="yk-pv">${it.img?`<img src="${esc(it.img)}" alt="">`:'<i>📷</i><small>Fotoğraf</small>'}</span></label>
-        <div class="yk-fl"><input name="title" required placeholder="Tarifin adı (ör. Fırın sütlaç)" value="${esc(it.title)}" aria-label="Tarifin adı">
+        <div class="yk-fl"><input name="title" required placeholder="Adı (ör. Fırın sütlaç, Çokokrem)" value="${esc(it.title)}" aria-label="Adı">
           <div class="yk-cs">${CATS.map(c=>`<label><input type="radio" name="cat" value="${c[0]}"${it.cat===c[0]?' checked':''}><span>${c[2]} ${c[1]}</span></label>`).join('')}</div>
-          <input name="brand" placeholder="Marka / mekân (hazır ürünse)" aria-label="Marka" value="${esc(it.brand)}">
-          <div class="yk-two"><label>Süre (dk)<input name="time" type="number" min="0" max="2000" value="${it.time||''}"></label><label>Kaç kişilik<input name="serves" type="number" min="0" max="100" value="${it.serves||''}"></label></div></div></div>
-      <label class="yk-ta">Malzemeler <small>her satıra bir tane — “200 g un” gibi yazarsan porsiyona göre çarpılır</small><textarea name="ing" rows="6">${esc(it.ingredients.join('\n'))}</textarea></label>
-      <label class="yk-ta">Yapılışı <small>her satıra bir adım</small><textarea name="steps" rows="6">${esc(it.steps.join('\n'))}</textarea></label>
+          <div class="yk-buy"><input name="brand" placeholder="Marka ya da mekân (ör. Ülker)" aria-label="Marka ya da mekân" value="${esc(it.brand)}">
+            <div class="yk-two"><label>Nereden<input name="where" placeholder="ör. Migros" value="${esc(it.where)}"></label><label>Fiyat<input name="price" placeholder="ör. 45 ₺" value="${esc(it.price)}"></label></div></div>
+          <div class="yk-two yk-rec"><label>Süre (dk)<input name="time" type="number" min="0" max="2000" value="${it.time||''}"></label><label>Kaç kişilik<input name="serves" type="number" min="0" max="100" value="${it.serves||''}"></label></div></div></div>
+      <button type="button" class="yk-recx" data-recx>+ Tarifini de yaz</button>
+      <label class="yk-ta yk-rec">Malzemeler <small>her satıra bir tane — “200 g un” gibi yazarsan porsiyona göre çarpılır</small><textarea name="ing" rows="6">${esc(it.ingredients.join('\n'))}</textarea></label>
+      <label class="yk-ta yk-rec">Yapılışı <small>her satıra bir adım</small><textarea name="steps" rows="6">${esc(it.steps.join('\n'))}</textarea></label>
       <footer>${id?'<button type="button" class="yk-del" data-fdel>Sil</button>':''}<button type="button" class="yk-b" data-fx>Vazgeç</button><button class="yk-b pri" type="submit">${id?'Kaydet':'Ekle'}</button></footer></form>`;
-    document.body.appendChild(bg);const f=$('form',bg);let img=it.img,prod=isP(it)?{code:it.code,kcal:it.kcal,nutri:it.nutri}:null,R=[];
+    document.body.appendChild(bg);const f=$('form',bg);let img=it.img,prod=isP(it)?{code:it.code,kcal:it.kcal,nutri:it.nutri}:null,R=[],W=[],WK=null;
     const setPv=(u,pk)=>{$('.yk-pic',bg).classList.toggle('pk',!!pk);$('.yk-pv',bg).innerHTML=u?`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<i>📷</i><small>Fotoğraf</small>'">`:'<i>📷</i><small>Fotoğraf</small>'};if(prod&&img&&!it.own)setPv(img,1);
     const isUrl=v=>/^https?:\/\//i.test(v)||/^[\w-]+(\.[\w-]+)+\/./.test(v);
+    /* tarif alanları sadece evde yapılan yemekte; hazır ürün / atıştırmalık / içecek / dışarıda → marka, nereden, fiyat */
+    let recOpen=!!(it.ingredients.length||it.steps.length);
+    const vis=()=>{const c=f.cat.value,cook=COOK.includes(c)&&!prod,show=cook||recOpen;f.classList.toggle('rec-off',!show);f.classList.toggle('buy-off',cook&&!isP(it)&&!(it.brand||it.where||it.price));$('[data-recx]',bg).hidden=show};
     A(bg,[{opacity:0},{opacity:1}],{duration:200});A(f,[{opacity:0,scale:'.96',translate:'0 14px'},{opacity:1,scale:'1',translate:'0 0'}],{duration:380,easing:'cubic-bezier(.3,1.2,.5,1)'});
     const close=()=>{removeEventListener('keydown',esc1,true);A(bg,[{opacity:1},{opacity:0}],{duration:160}).finished.then(()=>bg.remove())};
     const esc1=e=>{if(e.key==='Escape'&&bg.isConnected){e.stopPropagation();close()}};addEventListener('keydown',esc1,true);
+    vis();f.addEventListener('change',e=>{if(e.target.name==='cat')vis()});
     f.pic.addEventListener('change',async()=>{const fl=f.pic.files[0];if(!fl)return;img=await shrink(fl);if(prod)prod.own=true;setPv(img)});
     f.url.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-fimp]',bg).click()}});
     f.addEventListener('paste',async e=>{const fl=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type));if(fl){e.preventDefault();img=await shrink(fl);$('.yk-pv',bg).innerHTML=`<img src="${img}" alt="">`}});
     bg.addEventListener('click',async e=>{if(e.target===bg||e.target.closest('[data-fx]'))return close();
       if(e.target.closest('[data-fdel]')){const x=del(id);close();go('#food');try{toast(`“${x.title}” silindi`)}catch{}return}
+      if(e.target.closest('[data-recx]')){recOpen=true;vis();f.ing.focus();return}
+      const wr=e.target.closest('[data-web]');if(wr){const w=W[+wr.dataset.web];$$('[data-web]',bg).forEach(b=>b.classList.toggle('on',b===wr));const s=$('.yk-is',bg);s.textContent='Tarif okunuyor…';const r=await importUrl(w.link);
+        if(!r){s.textContent='Bu sayfadan tarif okunamadı — başka bir sonuca dokun ya da kendin yaz.';return}fillR(r,w.link);return}
+      const wk=e.target.closest('[data-wk]');if(wk&&WK){if(!f.title.value)f.title.value=WK.title;if(WK.img&&!img){img=WK.img;setPv(img)}$('.yk-is',bg).textContent='✓ Vikipedi’den fotoğraf geldi';return}
       const pr=e.target.closest('[data-pr]');if(pr){const d=R[+pr.dataset.pr];$$('[data-pr]',bg).forEach(b=>b.classList.toggle('on',b===pr));f.title.value=d.title;f.brand.value=d.brand;prod={code:d.code,kcal:d.kcal,nutri:d.nutri};
-        if(d.img&&!(prod.own)){img=d.img;setPv(img,1)}const c=f.querySelector(`[name=cat][value="${d.cat}"]`);if(c)c.checked=true;return}
+        if(d.img&&!(prod.own)){img=d.img;setPv(img,1)}const c=f.querySelector(`[name=cat][value="${d.cat}"]`);if(c)c.checked=true;vis();return}
       if(e.target.closest('[data-fimp]')){const u=f.url.value.trim();if(!u)return f.url.focus();const s=$('.yk-is',bg),or=$('.yk-or',bg);
-        if(!isUrl(u)){s.textContent='Ürün aranıyor…';or.innerHTML='';try{R=await offSearch(u)}catch{R=null}
-          if(!R){s.textContent='Ürün veritabanına ulaşılamadı — adını ve fotoğrafını elle yazabilirsin.';return}
-          s.textContent=R.length?'Hangisi? Seçince fotoğrafı ve markası gelir.':'Bulunamadı — adını elle yaz, istersen fotoğraf ekle.';if(!f.title.value)f.title.value=u;
-          or.innerHTML=R.map((d,i)=>`<button type="button" data-pr="${i}"><span class="mini">${d.img?`<img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><b>${esc(d.title)}</b><small>${esc(d.brand)}</small></button>`).join('');return}
+        if(!isUrl(u)){if(!f.title.value)f.title.value=u;const cook=COOK.includes(f.cat.value),gq=encodeURIComponent(u+(cook?' tarifi':''));
+          s.textContent='İnternette aranıyor…';or.innerHTML='<i class="yk-sk2"></i>'.repeat(3);R=[];W=[];WK=null;
+          const paint=()=>{or.innerHTML=(W.length?`<h4>İnternette${cook?' — tarifler':''}</h4>`+W.map((w,i)=>`<button type="button" class="yk-wr" data-web="${i}"><span class="mini"><img src="https://www.google.com/s2/favicons?domain=${esc(w.host)}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(w.title)}</b><small>${esc(w.host)}</small></button>`).join(''):'')
+              +(WK?`<h4>Vikipedi</h4><button type="button" class="yk-wk" data-wk><span class="mini">${WK.img?`<img src="${esc(WK.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><b>${esc(WK.title)}</b><small>${esc(WK.ext)}</small></button>`:'')
+              +(R.length?'<h4>Hazır ürünler</h4>'+R.map((d,i)=>`<button type="button" data-pr="${i}"><span class="mini">${d.img?`<img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><b>${esc(d.title)}</b><small>${esc(d.brand)}</small></button>`).join(''):'')
+              +`<a class="yk-gg" href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">Google’da ara ↗</a>`};
+          const jobs=[webSearch(u+(cook?' tarifi':'')).then(x=>{W=x;paint()}).catch(()=>{}),wikiFind(u).then(x=>{WK=x;paint()}).catch(()=>{})];
+          if(!cook)jobs.push(offSearch(u).then(x=>{R=x||[];paint()}).catch(()=>{}));
+          await Promise.all(jobs);paint();
+          s.textContent=W.length||R.length||WK?(cook?'Bir tarife dokun: malzemeler ve adımlar kendiliğinden gelsin.':'Hangisi? Seçince fotoğrafı ve markası gelir.'):navigator.onLine?'Bir şey bulamadım — Google’da arayabilir ya da kendin yazabilirsin.':'İnternet yok — kendin yazabilirsin.';return}
         s.textContent='Tarif okunuyor…';const r=await importUrl(u);
-        if(!r){s.textContent='Bu sayfadan tarif okunamadı — başlığı ve malzemeleri elle yazabilirsin.';return}
+        if(!r){s.textContent='Bu sayfadan tarif okunamadı — başlığı ve malzemeleri elle yazabilirsin.';return}fillR(r,u)}});
+    /* bulunan tarifi forma doldur (bağlantıdan ya da internet sonucundan) */
+    function fillR(r,u){const s=$('.yk-is',bg);f.url.value=u;
         if(r.title&&!f.title.value)f.title.value=r.title;if(r.ingredients?.length&&!f.ing.value.trim())f.ing.value=r.ingredients.join('\n');if(r.steps?.length&&!f.steps.value.trim())f.steps.value=r.steps.join('\n');
         if(r.time&&!f.time.value)f.time.value=r.time;if(r.serves&&!f.serves.value)f.serves.value=r.serves;if(r.img&&!img){img=r.img;$('.yk-pv',bg).innerHTML=`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<i>📷</i><small>Fotoğraf</small>'">`}
-        if(r.cat)(f.querySelector(`[name=cat][value="${r.cat}"]`)||{}).checked=true;
-        s.textContent=r.ingredients?.length?`✓ ${r.ingredients.length} malzeme, ${r.steps.length} adım geldi`:'✓ Başlık ve fotoğraf geldi (malzemeler sayfada bulunamadı)'}});
-    f.addEventListener('submit',e=>{e.preventDefault();const ing=f.ing.value.trim(),stp=f.steps.value.trim(),u=f.url.value.trim();
+        if(r.cat)(f.querySelector(`[name=cat][value="${r.cat}"]`)||{}).checked=true;if(r.ingredients?.length){recOpen=true;prod=null}vis();
+        s.textContent=r.ingredients?.length?`✓ ${r.ingredients.length} malzeme, ${r.steps.length} adım geldi`:'✓ Başlık ve fotoğraf geldi (malzemeler sayfada bulunamadı)'}
+    f.addEventListener('submit',e=>{e.preventDefault();const recV=!f.classList.contains('rec-off'),ing=recV?f.ing.value.trim():'',stp=recV?f.steps.value.trim():'',u=f.url.value.trim();
       const P=prod&&!ing&&!stp?{kind:'urun',code:prod.code||'',kcal:prod.kcal||0,nutri:prod.nutri||'',own:!!prod.own||(img&&img.startsWith('data:'))}:{kind:''};
       const o=norm({...it,...P,catSet:true,brand:f.brand.value.trim(),title:f.title.value.trim(),cat:f.cat.value||'tatli',time:f.time.value,serves:f.serves.value,img,src:isUrl(u)?u:'',
-      ingredients:f.ing.value.split('\n'),steps:f.steps.value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,''))});put(o);close();go('#food/r/'+o.id);if(!id)try{toast(isP(o)?'Eklendi':'Tarif eklendi')}catch{}});
+      where:f.where.value.trim(),price:f.price.value.trim(),ingredients:ing.split('\n'),steps:stp.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,''))});put(o);close();go('#food/r/'+o.id);if(!id)try{toast(isP(o)?'Eklendi':'Tarif eklendi')}catch{}});
     setTimeout(()=>(id?f.title:f.url).focus(),60)}
   // bağlantıdan tarif: schema.org Recipe (JSON-LD) — yoksa sadece başlık + foto
   const isoMin=s=>{const m=String(s||'').match(/P(?:T)?(?:(\d+)H)?(?:(\d+)M)?/i);return m?(+m[1]||0)*60+(+m[2]||0):0};
@@ -312,5 +333,20 @@ const Food=(()=>{
     img:p.image_front_url||p.image_front_small_url||'',kcal:Math.round(+(p.nutriments?.['energy-kcal_100g'])||0),nutri:/^[a-e]$/.test(p.nutriscore_grade||'')?p.nutriscore_grade:'',cat:(OFFCAT.find(([t])=>tags.includes(t))||[,'atistirmalik'])[1]}};
   async function offSearch(q){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(`${OFF}cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=${OFF_F}`,{signal:ac.signal});
     return((await r.json()).products||[]).map(offPack).filter(d=>d.title)}finally{clearTimeout(tm)}}
+  /* İnternette ara: Bing RSS (aracı servisle) → yoksa DuckDuckGo HTML. Sonuç {title,link,host} */
+  const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
+  const unTag=t=>{const d=document.createElement('textarea');d.innerHTML=String(t||'').replace(/<[^>]+>/g,'');return d.value.trim()};
+  async function webSearch(q){if(!window.Cors)throw new Error('arama yok');const seen=new Set(),out=[];
+    const push=(t,l)=>{t=unTag(t);if(!t||!/^https?:/.test(l||''))return;const h=hostOf(l);if(!h||seen.has(l)||/bing\.com|duckduckgo|google\./.test(h))return;seen.add(l);out.push({title:t.slice(0,110),link:l,host:h})};
+    try{const r=await Cors.get('https://www.bing.com/search?format=rss&setlang=tr&cc=TR&q='+encodeURIComponent(q),{rss:true});
+      if(r.xml){const x=new DOMParser().parseFromString(r.xml,'text/xml');$$('item',x).forEach(i=>push(i.querySelector('title')?.textContent,i.querySelector('link')?.textContent))}
+      else(r.r2j.items||[]).forEach(i=>push(i.title,i.link))}catch{}
+    if(out.length<3)try{const r=await Cors.get('https://html.duckduckgo.com/html/?kl=tr-tr&q='+encodeURIComponent(q),{rss:false});
+      const d=new DOMParser().parseFromString(r.xml||'','text/html');$$('a.result__a',d).forEach(a=>{let l=a.getAttribute('href')||'';const m=l.match(/[?&]uddg=([^&]+)/);if(m)l=decodeURIComponent(m[1]);if(l.startsWith('//'))l='https:'+l;push(a.textContent,l)})}catch{}
+    if(!out.length)throw new Error('sonuç yok');return out.slice(0,6)}
+  /* Vikipedi'de ilk uyan madde: ad, görsel, kısa açıklama */
+  async function wikiFind(q){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);try{
+    const r=await fetch('https://tr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=2&pithumbsize=800',{signal:ac.signal});
+    const pg=Object.values((await r.json()).query?.pages||{})[0];if(!pg)return null;return{title:pg.title,img:pg.thumbnail?.source||'',ext:String(pg.extract||'').slice(0,220)}}finally{clearTimeout(tm)}}
   function dismiss(){$$('.yk-bg,.yk-rpop').forEach(x=>x.remove());clearInterval(heroT)}
   return{render,soft,startLocal,startCloud,dismiss,items:()=>all(),add:o=>{const n=norm(o);put(n);return n}}})();

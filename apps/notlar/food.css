@@ -80,7 +80,7 @@
 .yk-im.pk .yk-ph,.yk-hero.pk .yk-ph{background:none}.yk-im.pk:has(img) .yk-ph,.yk-hero.pk:has(img) .yk-ph{visibility:hidden}
 .yk-pi{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px}.yk-pi span{display:grid;gap:3px;font-size:15px}.yk-pi b{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .yk-ns{display:inline-grid;place-items:center;width:28px;height:24px;border-radius:6px;font-style:normal;font-weight:800;color:#fff}.n-a{background:#038141}.n-b{background:#85BB2F}.n-c{background:#FECB02;color:#2a2000}.n-d{background:#EE8100}.n-e{background:#E63E11}
-.yk-or{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:250px;overflow:auto}.yk-or:empty{display:none}
+.yk-or{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:min(330px,42vh);overflow:auto}.yk-or:empty{display:none}
 .yk-or button{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:6px;border-radius:12px;background:var(--hover);color:var(--ink);min-height:56px}
 .yk-or button:hover{background:var(--hover2)}.yk-or button.on{box-shadow:0 0 0 2px #C2410C}
 .yk-or .mini{grid-row:1/3;position:relative;width:44px;height:44px;border-radius:9px;overflow:hidden;background:linear-gradient(165deg,#FBF8F2,#E9E3D8)}.yk-or .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;mix-blend-mode:multiply}
@@ -159,3 +159,14 @@ html[data-motion=off] :is(.yk-hs,.yk-hs img,.yk-im,.yk-rp,.yk-sk){transition:non
   .yk-ing input:focus-visible{outline:2px solid var(--accent)}}
 body:has(.yk-rpop) .yk-rp{visibility:hidden}
 .yk-im .yk-ph{padding-bottom:42px}.yk-im .yk-ph span{font-size:17px}
+/* Ekle: tarif alanları sadece evde yapılan yemekte; hazır/dışarıda → marka, nereden, fiyat */
+.yk-sh.rec-off .yk-rec,.yk-sh.buy-off .yk-buy{display:none}
+.yk-buy{display:grid;gap:10px}
+.yk-recx{justify-self:start;min-height:34px;padding:0 12px;border-radius:10px;color:var(--ink2);font-weight:600;font-size:13.5px}.yk-recx:hover{background:var(--hover);color:var(--ink)}.yk-recx[hidden]{display:none}
+.yk-or h4{grid-column:1/-1;margin:6px 2px 0;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink3)}.yk-or h4:first-child{margin-top:0}
+.yk-or .yk-wr .mini{background:var(--card)}.yk-or .yk-wr .mini img{object-fit:contain;padding:22%;mix-blend-mode:normal}
+.yk-or .yk-wk{grid-column:1/-1}.yk-or .yk-wk small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.yk-or .yk-wk .mini img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.yk-gg{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none}.yk-gg:hover{background:var(--hover);color:var(--ink)}
+.yk-sk2{display:block;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--hover),var(--hover2),var(--hover));background-size:200% 100%;animation:ykSk 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.yk-sk2{animation:none}}html[data-motion=off] .yk-sk2{animation:none}
+@media (max-width:700px){.yk-recx,.yk-gg{min-height:40px}.yk-or{max-height:300px}}

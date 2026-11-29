@@ -7027,5 +7027,20 @@
     "fix": "bilerek: program açılmadan Jarvis çalışamaz"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T12:27:53",
+  "change": "Yemek: tarif alanları artık sadece evde yapılan yemeklerde çıkıyor (atıştırmalık/içecek/dışarıda için marka, nereden, fiyat). Adını yazıp “İnternette bul”a basınca internetten tarifler, Vikipedi ve hazır ürünler geliyor; bir tarife dokununca malzemeler ve adımlar kendiliğinden doluyor. Altta “Google’da ara” bağlantısı da var.",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
  }
 ]

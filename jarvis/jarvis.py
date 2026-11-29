@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29c"
+VERSION = "2026.11.29d"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1695,6 +1695,7 @@ class Session:
         self.scale = 1.0
         self.model = ""
         self.last = time.time()
+        self.tl = None  # yalın modda bu iş için seçilen araçlar
         self.deep = False  # bu istek zor mu (is_deep) → derin düşünme + güçlü model
 
     async def send(self, **m):
@@ -2172,6 +2173,48 @@ OA_TOOLS.append({"type": "function", "function": {"name": "web_search", "descrip
 SCHEMA["web_search"] = {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}
 
 
+# ── Yalın mod (Groq/OpenRouter): ücretsiz planda dakikalık token sınırı küçük (Groq ~8–12 bin). Uzun talimat + 24 aracın tam
+#    tanımı tek istekte ~4–5 bin token ediyordu → 2 dakikada sınır. Burada kısa talimat + isteğe göre seçilmiş, kısa açıklamalı araçlar.
+LEAN = ("groq", "openrouter")
+SYSTEM_LEAN = """Sen JARVIS'sin: kullanıcının bilgisayarında çalışan, Türkçe konuşan kişisel asistan. Yanıtın sesli okunur: 1-2 kısa cümle; madde, emoji, kod bloğu yok.
+- Hemen yap, sonra kısaca söyle. Araçları GERÇEKTEN çağır; "açıyorum" deyip durma.
+- En kısa yol: site/uygulama/dosya için open_target; bilgi için web_search, bir sayfayı okumak için fetch_page; giriş gerektiren sitelerde browser_* (ayrı Jarvis tarayıcısı).
+- Açık pencereler için window, pano için clipboard; kullanıcının kalıcı tercihlerini remember ile kaydet.
+- Bir yol olmazsa başka yol dene. Yapmadığını yaptım deme.
+- Geri alınamaz işlerde (gönderme, silme, satın alma, komut) araç kullanıcıdan onay ister; ne yapacağını net söyle."""
+CORE_T = {"open_target", "web_search", "fetch_page", "browser_go", "browser_look", "browser_click", "browser_type", "browser_keys",
+          "press_keys", "type_text", "window", "clipboard", "remember", "wait"}
+OPT_T = [(r"dosya|klasör|belge|masaüst|indir|txt|pdf|oku\b", {"list_files", "read_file"}),
+         (r"komut|powershell|cmd|terminal|python|script|kod|hesapla|dönüştür|sistem|kaç (gb|mb)", {"run_command", "run_python"}),
+         (r"araç|tool", {"create_tool", "delete_tool", "run_python"}),
+         (r"hatırlat|anımsat|alarm|bildirim", {"appshell_reminder"}),
+         (r"ekran|tıkla|uygulamanın içinde|pencerede", {"screenshot", "click"})]
+
+
+def slim_fn(f):
+    d = re.split(r"(?<=[.!?])\s", f["description"])[0][:130]
+    o = {"name": f["name"], "description": d}
+    if f.get("parameters"):
+        pr = json.loads(json.dumps(f["parameters"]))
+        for k, v in pr.get("properties", {}).items():
+            if k not in ("when", "params", "code") and isinstance(v, dict):
+                v.pop("description", None)
+        o["parameters"] = pr
+    return {"type": "function", "function": o}
+
+
+def lean_tools(text, deep, vision):
+    want = set(CORE_T)
+    for rx, names in OPT_T:
+        if re.search(rx, text, re.I):
+            want |= names
+    if deep:
+        want.add("plan")
+    if not vision:
+        want -= {"screenshot", "click"}
+    return [slim_fn(t["function"]) for t in oa_tools() if t["function"]["name"] in want or t["function"]["name"] in CUSTOM]
+
+
 def oa_tools():
     return OA_TOOLS + [{"type": "function", "function": {"name": n, "description": "[Senin yazdığın araç] " + c["description"],
                                                          **({"parameters": c["schema"]} if c["schema"]["properties"] else {})}} for n, c in CUSTOM.items()]
@@ -2198,7 +2241,9 @@ def rank_models(p, ids):
         PRO["gemini"] = [x[-1] for x in sorted(pro, reverse=True)][:2]
         return [x[-1] for x in sorted(sc, reverse=True)] or ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
     if p == "groq":
-        pref = ["openai/gpt-oss-120b", "moonshotai/kimi-k2-instruct-0905", "moonshotai/kimi-k2-instruct", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"]
+        # her modelin AYRI dakikalık/günlük sınırı var: biri dolunca beklemeden sıradakine geçilir (oa_turn)
+        pref = ["openai/gpt-oss-120b", "moonshotai/kimi-k2-instruct-0905", "moonshotai/kimi-k2-instruct", "llama-3.3-70b-versatile", "qwen/qwen3-32b",
+                "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "openai/gpt-oss-20b"]
         have = [m for m in pref if m in ids]
         return have or pref
     return ["openrouter/free"]
@@ -2301,10 +2346,13 @@ def ddg(q):
 
 
 async def oa_once(sess, rid, p, model, msgs, tools=True):
-    """Bir model turu (akış) → (yazı, araç çağrıları, bitiş sebebi)."""
-    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": 4096}
+    """Bir model turu (akış) → (yazı, araç çağrıları, bitiş sebebi). tools: True (hepsi) / liste / False."""
+    lean = p in LEAN
+    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": (3000 if getattr(sess, "deep", False) else 1500) if lean else 4096}
     if tools:
-        body["tools"] = oa_tools()
+        body["tools"] = tools if isinstance(tools, list) else oa_tools()
+    if "qwen3" in model:
+        body["reasoning_format"] = "hidden"
     ef = {"xhigh": "high"}.get(cfg.get("effort", "low"), cfg.get("effort", "low"))
     if p == "gemini" or "gpt-oss" in model:
         body["reasoning_effort"] = ef
@@ -2373,8 +2421,7 @@ def gem_contents(msgs):
                     args = {}
                 pt = {"functionCall": {"name": tc["function"]["name"], "args": args if isinstance(args, dict) else {}}}
                 sig = ((tc.get("extra_content") or {}).get("google") or {}).get("thought_signature")
-                if sig:
-                    pt["thoughtSignature"] = sig  # Gemini 3: araç çağrısının imzası aynen geri gönderilmeli
+                pt["thoughtSignature"] = sig or "skip_thought_signature_validator"  # Gemini 3 imza ister; başka sağlayıcıdan gelen çağrıda imza yok
                 parts.append(pt)
             out.append({"role": "model", "parts": parts or [{"text": "…"}]})
         elif isinstance(c, str):
@@ -2449,9 +2496,29 @@ async def gem_once(sess, rid, model, msgs, tools=True):
 SLOW = {}  # model → dakikalık sınıra takıldığı an (kısa süre o modeli atla, beklemeden diğerine geç)
 
 
-async def oa_turn(sess, rid, p, msgs, tools=True):
+def sys_for(p):
+    return SYSTEM_LEAN if p in LEAN else SYSTEM_FREE
+
+
+def oa_msgs(p, hist):
+    """Geçmişi sağlayıcıya göre hazırla: OpenAI uyumlularda Gemini'ye özel alanlar (düşünce imzası) gönderilmez."""
+    out = [{"role": "system", "content": sys_for(p)}]
+    for m in hist:
+        if p != "gemini" and m.get("tool_calls"):
+            m = {**m, "tool_calls": [{"id": c["id"], "type": "function", "function": c["function"]} for c in m["tool_calls"]]}
+        if p != "gemini" and m.get("role") == "tool" and "name" in m:
+            m = {k: v for k, v in m.items() if k != "name"}
+        out.append(m)
+    return out
+
+
+async def oa_turn(sess, rid, p, hist, tools=True, alt=False):
+    """alt=True: başka ücretsiz sağlayıcı hazır → sınırda beklemek yerine hemen 429 ver (ajan oraya geçer)."""
     key = key_of(p)
     waited = 0.0
+    msgs = oa_msgs(p, hist)
+    if tools and p in LEAN:
+        tools = sess.tl or lean_tools("", sess.deep, FREE[p]["vision"])
     for attempt in range(8):
         models = await model_list(p, key)
         if not models:
@@ -2469,6 +2536,8 @@ async def oa_turn(sess, rid, p, msgs, tools=True):
                 raise
             if p == "gemini" and e.status == 400 and re.search(r"thinking", msg, re.I):
                 GEMTHINK[model] = GEMTHINK.get(model, 2) - 1; continue  # “minimal” desteklenmiyorsa low, o da değilse ayarsız
+            if e.status == 413:
+                BADM[model] = time.time() - 3 * 3600 + 600; continue  # istek bu modelin dakikalık sınırından büyük → 10 dk başka model
             if e.status == 404 or (e.status in (400, 403) and re.search(r"model|not found|not supported|does not exist|decommission", msg, re.I)):
                 BADM[model] = time.time(); continue  # bu model yok/ücretsiz değil → sıradaki
             if e.status == 429:
@@ -2478,6 +2547,8 @@ async def oa_turn(sess, rid, p, msgs, tools=True):
                 SLOW[model] = time.time()
                 if any(time.time() - SLOW.get(m, 0) > 65 for m in models if m != model):
                     continue  # dakikalık sınır: beklemeden sıradaki modelle devam
+                if alt:
+                    raise ApiErr(429, "rate", "dakikalık sınır doldu")
                 w = min(max(w, 3.0), 20.0)
                 if waited + w > 45:
                     raise ApiErr(429, "rate", "ücretsiz dakikalık sınır doldu")
@@ -2494,6 +2565,10 @@ async def oa_turn(sess, rid, p, msgs, tools=True):
                 raise
             await asyncio.sleep(1.5)
     raise ApiErr(429, "quota", "ücretsiz kullanım sınırı doldu")
+
+
+def alt_prov(cur, tried):
+    return next((q for q in FREE if q != cur and q not in tried and key_of(q)), None)
 
 
 def oa_trim_tools(hist, keep=4, size=500):
@@ -2524,14 +2599,28 @@ async def oa_agent(sess: Session, rid, text, p):
         sess.hist = sess.hist[cut:]; sess.n0 = 0
     sess.last = time.time()
     sess.hist.append({"role": "user", "content": ctx_for(sess) + "\n" + text})
-    vision = FREE[p]["vision"]
+    cur, tried = p, set()
+    vision = FREE[cur]["vision"]
+    sess.tl = lean_tools(text, sess.deep, vision) if cur in LEAN else None
     t0, seen, wrap = time.time(), {}, False
     budget = 360 if sess.deep else 150  # saniye: bunu aşınca araç bırakılır, yapılanlar özetlenir
     for _turn in range(14):
         oa_trim_images(sess.hist); oa_trim_tools(sess.hist)
         if wrap:
             sess.hist.append({"role": "user", "content": "[Sistem: bu iş çok uzadı. Araç kullanma; şu ana kadar ne yaptığını ve ne kaldığını 2-3 cümleyle söyle.]"})
-        said, calls, fin = await oa_turn(sess, rid, p, [{"role": "system", "content": SYSTEM_FREE}] + sess.hist, tools=not wrap)
+        while True:
+            try:
+                said, calls, fin = await oa_turn(sess, rid, cur, sess.hist, tools=not wrap, alt=bool(alt_prov(cur, tried)))
+                break
+            except ApiErr as e:
+                nx = alt_prov(cur, tried) if e.status == 429 and not getattr(e, "got", False) else None
+                if not nx:
+                    raise
+                tried.add(cur)
+                await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[cur]} ücretsiz sınırı doldu, {PNAME[nx]} ile devam ediyorum.")
+                log(f"sağlayıcı geçişi: {cur} → {nx}")
+                cur, vision = nx, FREE[nx]["vision"]
+                sess.tl = lean_tools(text, sess.deep, vision) if cur in LEAN else None
         if wrap:
             calls = []
         msg = {"role": "assistant"}
@@ -2557,9 +2646,7 @@ async def oa_agent(sess: Session, rid, text, p):
             wrap = True
         for c in calls:
             name = c["function"]["name"]
-            res = {"role": "tool", "tool_call_id": c["id"]}
-            if p == "gemini":
-                res["name"] = name
+            res = {"role": "tool", "tool_call_id": c["id"], "name": name}  # name: Gemini'ye çevirirken gerekli (diğerlerine gönderilmez, oa_msgs)
             try:
                 a = json.loads(c["function"]["arguments"] or "{}")
             except ValueError:
@@ -2578,7 +2665,7 @@ async def oa_agent(sess: Session, rid, text, p):
                     if vision:
                         imgs.append(out[0]["source"]); out = "Ekran görüntüsü alındı, aşağıda."
                     else:
-                        out = f"{PNAME[p]} ekranı göremiyor. Masaüstü yerine tarayıcı araçlarını (browser_*) ya da open_target/press_keys kullan."
+                        out = f"{PNAME[cur]} ekranı göremiyor. Masaüstü yerine tarayıcı araçlarını (browser_*) ya da open_target/press_keys kullan."
                 sess.hist.append({**res, "content": str(out)[:8000]})
                 await sess.send(t="step", id=rid, sid=c["id"], label=lbl, state="ok", tool=name)
             except asyncio.CancelledError:

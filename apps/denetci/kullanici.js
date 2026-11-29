@@ -178,10 +178,14 @@ SADECE şu JSON'u yaz: {"amac":"bir cümle: ne işe yarıyor","puan":0-10 (kulla
     { const { f } = await open(t.url); const w = f.contentWindow, d = f.contentDocument; if (d?.body) { let n = 0, bad = 0; const seen = new Set(), names = [];
         const foc = [...d.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && w.getComputedStyle(el).visibility !== 'hidden' }).slice(0, 18);
         /* odak göstergesi öğenin kendisinde ya da ilk iç öğelerinde olabilir (ör. simgenin halkası) */
+        /* programla odaklanınca tarayıcı fareyle gelindiğini sanıp :focus-visible'ı uygulamayabilir → sayfanın CSS'inde bu öğeye uyan bir odak kuralı (çerçeve/gölge/zemin) var mı diye de bak */
+        const FR = []; for (const sh of d.styleSheets) { let rs; try { rs = sh.cssRules } catch { continue } const walk = L => { for (const r of L) { if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue } const sel = r.selectorText || ''; if (!/:focus/.test(sel)) continue; const st = r.style; if (!(st.outlineStyle && st.outlineStyle !== 'none' || st.outline && !/none|^0/.test(st.outline) || st.boxShadow && st.boxShadow !== 'none' || st.background || st.backgroundColor || st.borderColor)) continue;
+              for (const part of sel.split(',')) { const p2 = part.replace(/:focus(-visible|-within)?/g, '').replace(/:(is|where)\(\s*\)/g, '').trim() || '*'; FR.push(p2) } } }; walk(rs || []) }
+        const focusRule = el => FR.some(q => { try { return el.matches(q) || [...el.querySelectorAll('*')].slice(0, 6).some(c => c.matches(q)) } catch { return false } });
         const look = el => [el, ...[...el.querySelectorAll('*')].slice(0, 4)].map(x => { const c = w.getComputedStyle(x); return c.outlineStyle + c.outlineWidth + c.boxShadow + c.backgroundColor + c.borderColor + c.color + c.transform + c.textDecorationLine }).join('|');
         for (const el of foc) { if (seen.has(el)) continue; seen.add(el); const o0 = look(el);
           el.focus({ focusVisible: true }); await sleep(30); if (d.activeElement !== el) continue; n++;
-          if (o0 === look(el)) { bad++; names.push(label(el) || el.tagName.toLowerCase()) } }
+          if (o0 === look(el) && !focusRule(el)) { bad++; names.push(label(el) || el.tagName.toLowerCase()) } }
         add('kbd', 'Klavyeyle gezinme', bad <= 1, bad > 1 ? `${bad}/${n} öğede odak görünmüyor: ${names.slice(0, 3).join(', ')}` : `${n} öğe denendi`)
       } }
     /* 6) çok küçük ekran (320 px, eski telefon) */
@@ -221,7 +225,7 @@ SADECE şu JSON'u yaz: {"amac":"bir cümle: ne işe yarıyor","puan":0-10 (kulla
         w.addEventListener('error', e => R.errs.push(String(e.message || e.error || 'hata').slice(0, 120)));
         w.addEventListener('unhandledrejection', e => R.errs.push(String(e.reason?.message || e.reason || 'hata').slice(0, 120)));
         const ce = w.console.error; w.console.error = (...a) => { R.errs.push(a.map(String).join(' ').slice(0, 120)); ce.apply(w.console, a) };
-        try { R.bad = w.performance.getEntriesByType('resource').filter(e => e.responseStatus >= 400).map(e => e.name.split('/').pop().slice(0, 60)).slice(0, 5) } catch { }
+        try { R.bad = w.performance.getEntriesByType('resource').filter(e => e.responseStatus >= 400 && e.name.startsWith(location.origin)) /* sadece kendi dosyalarımız: haber/kapak servislerinin yarışan aracılarından birinin hata vermesi normal */.map(e => e.name.split('/').pop().slice(0, 60)).slice(0, 5) } catch { }
         const text = outline(d, w);
         /* her basıştan önce düğmeyi YENİDEN bul: önceki basış ekranı yeniden çizdiyse eski öğe kopmuş olur (yanlışlıkla “tepkisiz” sayılmasın) */
         for (const l of candidates(d, w).map(label)) {

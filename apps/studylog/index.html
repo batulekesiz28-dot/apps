@@ -327,6 +327,7 @@ main{max-width:980px;margin:0 auto;padding:10px 22px 60px}
 .pi{display:grid;gap:2px;min-width:0}.pi b{font-size:14px;font-weight:600}.pi small{font-size:12.5px;color:var(--ink3)}.pi .ph2{color:var(--ink2)}
 .pw2{display:flex;gap:4px}.pw2 .chip{height:30px;padding:0 10px;font-size:12.5px}
 @media (max-width:600px){.ps{grid-template-columns:auto minmax(0,1fr)}.pw2{grid-column:2}.pbtn,.pw2 .chip,.pq .chip,.pcu input{min-height:40px}.psw{width:44px;height:28px}.psw i{top:5px}.pb{grid-template-columns:46px minmax(0,1fr)}}
+.calh .ib{flex-shrink:0}.calh b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp.on .tpx{color:var(--bg)}
 @media (max-width:680px){.calh .ib{width:40px;height:40px}.tp .tpx{width:40px}}
 </style>
 <script src="../../shared/skin.js?v=20261129b"></script>
@@ -534,8 +535,8 @@ function timerCard(){
   return`<section class="card tcard">
      <div class="today"><div class="t"><b class="num" id="todayT">${fm(dayTot(selDay))}</b><span>${esc(dl)}</span>${st.n?`<span class="streak">${st.n} gün seri</span>`:''}</div>
        <div class="bar" id="todayB"></div><div class="h"><span id="todayP"></span></div></div>
-     <div><span class="fl">Ders</span><div class="scroll" id="subs">${subs}</div></div>
-     <div><input class="topic" id="topic" aria-label="Konu" placeholder="Ne çalışıyorsun? (konu, sayfa, test…)" value="${esc(r?r.topic:lastTopic(set.sel))}" autocomplete="off" maxlength="120">
+     <div><span class="fl">1 · Ders seç</span><div class="scroll" id="subs">${subs}</div></div>
+     <div><span class="fl">2 · Konu <small style="font:400 12px var(--font,inherit);text-transform:none;letter-spacing:0">isteğe bağlı — boş bırakıp başlatabilirsin</small></span><input class="topic" id="topic" aria-label="Konu" placeholder="Ne çalışıyorsun? (konu, sayfa, test…)" value="${esc(r?r.topic:lastTopic(set.sel))}" autocomplete="off" maxlength="120">
        <div class="tps" id="tps">${topicChips(r?r.subj:set.sel,r?r.topic:lastTopic(set.sel))}</div>
        <div class="tlbl"><span class="fl" style="margin:0">Görev</span><small>seç, sayaçta görünsün</small></div><div class="tasks" id="tks">${taskHTML(r?r.subj:set.sel)}</div></div>
      <div class="seg" id="mode" ${r?'hidden':''}><button data-m="up" class="${set.mode==='up'?'on':''}">Kronometre</button><button data-m="down" class="${set.mode==='down'?'on':''}">Süreli</button></div>

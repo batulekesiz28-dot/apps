@@ -7555,5 +7555,163 @@
     "text": "Instagram/TikTok kapakları bir süre sonra açılmayabilir; o zaman kart renkli başlık kapağıyla görünür"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T21:00:00+03:00",
+  "change": "Denetçi bulguları (2. tur): Study Log adımları ve okunurluk, Öneriler'e arama, Saat'e yazarken şehir önerileri, Nerede İzlenir anahtarsız da çalışıyor (JustWatch), İstatistik boş ekranında düğmeler, Münazara geçmişi ve anahtar yazısı, Notlar tek arama + ilk sayfa düğmesi, Yansıt'a net başlat düğmeleri, Asfalt mod açıklamaları, Galeri yükleme hatası hangi dosya/neden, Haberler dar ekran, Jarvis durum yazısı; Denetçi'de iki yanlış alarm düzeltildi.",
+  "scores": {
+   "Saat masaüstü": {
+    "before": 100,
+    "after": 99
+   },
+   "Münazara Arenası masaüstü": {
+    "before": 100,
+    "after": 98
+   }
+  },
+  "items": [
+   {
+    "app": "studylog",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Konu kutusu ile ders seçimi karışıyordu; seçili konunun × düğmesi okunmuyordu; ay okları telefonda küçülüyordu",
+    "fix": "“1 · Ders seç”, “2 · Konu (isteğe bağlı)” etiketleri; × beyaz; oklar küçülmez"
+   },
+   {
+    "app": "oneriler",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Aradığını bulmak zordu",
+    "fix": "Üste arama kutusu (/ kısayolu); kaynak bağlantıları daha büyük"
+   },
+   {
+    "app": "denetci",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Klavye odağı testi Öneriler'de odak halkasını görmüyordu (tarayıcı fareyle gelindi sanıyordu)",
+    "fix": "Sayfanın CSS'indeki odak kuralları da okunuyor"
+   },
+   {
+    "app": "denetci",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Haber/kapak servislerinin yarışan aracılarından birinin hata vermesi “dosya yüklenemedi” sayılıyordu",
+    "fix": "Sadece uygulamanın kendi dosyaları sayılıyor"
+   },
+   {
+    "app": "saat",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Şehir adını hatasız yazmak gerekiyordu",
+    "fix": "Yazarken öneriler (Türkçe adlar + bütün saat dilimi şehirleri, aksan farkı tolere)"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "İki ayrı arama düğmesi vardı; “Henüz sayfa yok” eyleme geçirmiyordu",
+    "fix": "Sol paneldeki arama kaldırıldı (üstteki kaldı); “+ İlk sayfanı oluştur” düğmesi"
+   },
+   {
+    "app": "munazara",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Yarım” etiketi belirsizdi; anahtar yazısı net değildi",
+    "fix": "“Bitmedi · devam et →” + ipucu; “Claude anahtarını Netleştir’e ekle →”"
+   },
+   {
+    "app": "istatistik",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Boş ekranda düz yazı bağlantılar",
+    "fix": "İki gerçek düğme; hub içindeyse uygulamayı sekmede açar"
+   },
+   {
+    "app": "izle",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "TMDB anahtarı olmadan işe yaramıyordu",
+    "fix": "Anahtarsız her aramada JustWatch Türkiye kartı + desteklenen platformlar yazıyor; anahtar kutusu isteğe bağlı ve kapalı"
+   },
+   {
+    "app": "galeri",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“1 dosya yüklenemedi” hangi dosya/neden söylemiyordu",
+    "fix": "Her hata dosya adıyla ve sebebiyle"
+   },
+   {
+    "app": "haberler",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "320 px'te yana taşma; rozet/küçük yazı okunurluğu",
+    "fix": "Yatay taşma kırpıldı, uzun başlıklar satır kırıyor; yazılar 13px"
+   },
+   {
+    "app": "jarvis",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Bağlı değil” kafa karıştırıyordu",
+    "fix": "“Program kapalı” / “Bağlanıyor”"
+   },
+   {
+    "app": "yansit",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Ana işi yapan net bir düğme yoktu",
+    "fix": "Kartlarda “Yansıtmayı başlat →” / “Alıcıyı aç →”"
+   },
+   {
+    "app": "araba",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Sür/Kaçış/Garaj ne yapıyor belirsizdi",
+    "fix": "“Serbest sür · kimse peşinde değil”, “Kaçış · polisten kaç”, “Garaj · satın al, boya, değiştir”"
+   },
+   {
+    "app": "netlestir",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Anahtar şart gibi görünüyordu",
+    "fix": "“Anahtarsız da çalışır · daha iyi sonuç için Claude anahtarı ekle →”"
+   },
+   {
+    "app": "hub",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Bugün kartında görev dairesi dokunmatikte küçüktü; alışkanlık silme düğmesi",
+    "fix": "Dokunmatikte her genişlikte 40px; silme fareyle üstüne gelince ve klavye odağında, araya boşluk (silince Geri al var)"
+   },
+   {
+    "app": "hub",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Ana ekran kalabalık (oyun, borsa, SAT, haberler): bunlar senin eklediğin uygulama ve kutular; Sakin mod ve odak modları gizler"
+   },
+   {
+    "app": "netlestir",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Tür seçimi (Kod/Sohbet/Araştırma/Yazı/Tasarım) bilerek duruyor; isteğin türüne göre sonucu değiştiriyor"
+   },
+   {
+    "app": "yansit",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Telefon/tablet tarayıcıları ekran paylaşamıyor; rehber bu yüzden var"
+   },
+   {
+    "app": "araba",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Açılıştaki yükleniyor katmanı oyun yüklenene kadar ekranı kaplıyor (bilerek)"
+   },
+   {
+    "app": "galeri",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Etiketleme sürerken henüz etiketlenmemiş fotoğraflar içerikle aranamaz; ekranda “bittikçe sonuçlara eklenir” yazıyor"
+   }
+  ]
  }
 ]

@@ -20,6 +20,7 @@
   .opt:hover{box-shadow:inset 0 0 0 1px var(--line2),0 14px 34px -22px rgba(0,0,0,.35);transform:translateY(-2px)}.opt:active{transform:scale(.98)}
   .opt svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--acc)}
   .opt b{font-size:18px}.opt small{font-size:14px;color:var(--ink2)}
+  .opt .cta{justify-self:start;margin-top:6px;display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:650;font-size:14px;transition:transform .25s var(--spring)}.opt:hover .cta{transform:translateX(3px)}.opt+.opt .cta{background:var(--hover,rgba(0,0,0,.06));color:var(--ink)}
   .gd{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
   .gd h2{font-size:17px;font-weight:600}.gd>p{font-size:14px;color:var(--ink2);margin-top:4px}
   .gd>p{max-width:66ch}.ss-in{display:block;width:100%;margin-top:8px;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px/1 inherit;font-family:inherit}
@@ -118,8 +119,8 @@ const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>ALPH[x
 /* ── ana ekran ── */
 function home(){stopTx();$('#rx').hidden=true;
   $('#app').innerHTML=`<h1>Yansıt</h1><p class="sub">Bir ekranı başka bir cihazda göster.</p>
-  <div class="opts"><button class="opt" data-go="tx">${ic('scr')}<b>Bu ekranı göster</b><small>${canScreen?'Ekranını, bir pencereyi ya da sekmeyi':AND?'Bu cihazın ekranını ya da kamerasını':'Bu cihazın kamerasını'} başka bir cihaza yansıt.</small></button>
-    <button class="opt" data-go="rx">${ic('tv')}<b>Burada izle</b><small>Bu cihaz alıcı olsun: TV'de ya da bilgisayarda aç, çıkan kodu öbür cihaza gir.</small></button></div>
+  <div class="opts"><button class="opt" data-go="tx">${ic('scr')}<b>Bu ekranı göster</b><small>${canScreen?'Ekranını, bir pencereyi ya da sekmeyi':AND?'Bu cihazın ekranını ya da kamerasını':'Bu cihazın kamerasını'} başka bir cihaza yansıt.</small><em class="cta">Yansıtmayı başlat →</em></button>
+    <button class="opt" data-go="rx">${ic('tv')}<b>Burada izle</b><small>Bu cihaz alıcı olsun: TV'de ya da bilgisayarda aç, çıkan kodu öbür cihaza gir.</small><em class="cta">Alıcıyı aç →</em></button></div>
   <details class="gd" id="gd"><summary class="gds">Telefon ya da tabletin ekranını mı yansıtacaksın? <span>Nasıl yapılır</span></summary><p>Telefon ve tablet tarayıcıları (Android, iPad) ekranı paylaşamıyor — bu, tarayıcının sınırı. Cihazın kendi yansıtma özelliği hem çalışır hem en akıcısı:</p>
     <details><summary>Android telefon / tablet → televizyon</summary><ol><li>Ekranın üstünden iki kez aşağı kaydırıp hızlı ayarları aç.</li><li><b>Smart View</b>, <b>Ekran yansıtma</b> ya da <b>Yayınla</b>'ya dokun.</li><li>Listeden televizyonu seç (TV'nin Chromecast ya da Miracast desteklemesi gerekir; ikisi aynı Wi-Fi'de olmalı).</li></ol></details>
     <details><summary>Android telefon / tablet → Windows bilgisayar</summary><ol><li>Bilgisayarda <b>Ayarlar → Sistem → Bu bilgisayara yansıtma</b>'yı aç (ilk seferde “Kablosuz Ekran” isteğe bağlı özelliğini ekle).</li><li>Telefonda <b>Smart View / Ekran yansıtma</b>'dan bilgisayarı seç.</li><li>Kabloyla ve en akıcısı: ücretsiz <a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener">scrcpy</a> (telefonu USB ile bağla, telefondan da kontrol edersin).</li></ol></details>

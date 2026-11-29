@@ -104,8 +104,8 @@
 
 <div class="ov" id="menu"><div class="panel">
   <h1 class="brand">Asfalt<em>.</em></h1><p class="tag">Şehirde sür, peşindekilerden kaç, garajını doldur.</p>
-  <button class="btn pri" data-go="drive">Sür<small>serbest sürüş</small></button>
-  <button class="btn gl" data-go="chase">Kaçış<small id="bestTxt">bütün şehir peşinde</small></button>
+  <button class="btn pri" data-go="drive">Serbest sür<small>kimse peşinde değil · şehri gez</small></button>
+  <button class="btn gl" data-go="chase">Kaçış<small id="bestTxt">polisten kaç · ne kadar dayanırsın</small></button>
   <button class="btn gl" data-go="garage">Garaj<small id="garTxt"></small></button>
   <div class="row"><span>Saat</span><div class="seg" role="group" aria-label="Günün saati"><button data-tod="dusk">Gün batımı</button><button data-tod="day">Gündüz</button><button data-tod="night">Gece</button></div></div>
   <div class="row"><span>Grafik</span><div class="seg" role="group" aria-label="Grafik kalitesi"><button data-q="low">Hafif</button><button data-q="high">Güzel</button></div>
@@ -659,8 +659,8 @@ function paintHud(){$('#money span').textContent=SV.money.toLocaleString('tr-TR'
 /* ── menüler ── */
 function show(id){for(const x of['menu','pause','garage','over'])$('#'+x).hidden=x!==id;document.body.classList.toggle('play',!id)}
 function paintMenu(){$$('[data-tod]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tod===SV.tod));$$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===SV.q));
-  $$('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.snd===SV.snd));$('#bestTxt').textContent=SV.best?`en iyi ${fmtT(SV.best)}`:'bütün şehir peşinde';
-  $('#garTxt').textContent=`${SV.owned.length}/${CARS.length} araba`}
+  $$('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.snd===SV.snd));$('#bestTxt').textContent=SV.best?`polisten kaç · en iyi ${fmtT(SV.best)}`:'polisten kaç · ne kadar dayanırsın';
+  $('#garTxt').textContent=`${SV.owned.length}/${CARS.length} araba · satın al, boya, değiştir`}
 let garSel=SV.sel;
 function openGarage(from){state='garage';garFrom=from;garSel=SV.sel;show('garage');paintGarage();previewCar(garSel)}
 let garFrom='menu';

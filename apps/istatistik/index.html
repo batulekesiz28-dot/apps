@@ -57,7 +57,7 @@ svg.chart text{font:500 12px var(--font);fill:var(--ink3)}svg.chart .val{fill:va
 .tr{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--grid)}.tr i{height:100%;transition:width .6s var(--out)}.tr i:first-child{border-radius:4px 0 0 4px}.tr i:last-child{border-radius:0 4px 4px 0}
 .big{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}.big div small{display:block;font-size:12.5px;color:var(--ink3)}.big div b{font:600 24px var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .empty{display:grid;place-items:center;gap:4px;min-height:150px;padding:20px;text-align:center;color:var(--ink3);font-size:13px;border-radius:12px;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--grid) 8px 9px)}
-.empty b{color:var(--ink2);font-size:14px}
+.empty b{color:var(--ink2);font-size:14px}.eb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.eb .btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;border:0}.eb .btn.pri{background:var(--ink);color:var(--bg)}.eb .btn:hover{opacity:.9}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--ink3);font-weight:600}td.n{text-align:right;font-family:var(--mono)}
 .tbl{max-height:280px;overflow:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(420px,100%);background:var(--surface);box-shadow:-20px 0 60px -20px rgba(0,0,0,.35),inset 1px 0 0 var(--line);transform:translateX(102%);transition:transform .4s var(--out);display:flex;flex-direction:column;visibility:hidden}
@@ -174,6 +174,7 @@ const CH={};
 function tableOf(id){const c=CH[id];if(!c)return'';return`<div class="tbl"><table><thead><tr><th>${E(c.o.col||'Dönem')}</th>${c.keys.map(k=>`<th style="text-align:right">${E(k[1])}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr><td>${E(r.full||r.label)}</td>${c.keys.map(k=>`<td class="n">${c.o.fmt?c.o.fmt(r[k[0]]||0):r[k[0]]||0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function card(id,title,desc,body,cls='',tbl=true,legend=''){return`<section class="card ${cls} fade" data-card="${id}"><div class="ch"><div><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}</div><span class="sp"></span>${tbl&&CH[id]?`<button class="tbtn" data-tbl="${id}" aria-pressed="false">Tablo</button>`:''}</div>${legend}<div class="cb">${body}</div></section>`}
 const legendOf=keys=>keys.length>1?`<div class="legend">${keys.map(k=>`<span><i style="background:${k[2]}"></i>${E(k[1])}</span>`).join('')}</div>`:'';
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const k=g.dataset.go;try{if(parent!==window&&parent.HUB?.open){parent.HUB.open('p:'+k);return}}catch{}location.href='../'+k+'/'});
 const empty=(t,d)=>`<div class="empty"><div><b>${t}</b><br>${d}</div></div>`;
 /* zaman kovaları */
 function buckets(r){const out=[];if(r.days<=1){for(let h=0;h<24;h++)out.push({a:r.a+h*36e5,b:r.a+(h+1)*36e5,label:h+'',full:`${h}:00–${h+1}:00`});return out}
@@ -192,7 +193,7 @@ function render(){const r=range(),p=prevR(r),main=$('#main');
   const delta=(a,b,f=v=>v)=>{if(!a&&!b)return'<em>önceki dönemde de yok</em>';if(!b)return`<em class="up">önceki dönem: 0</em>`;const d=Math.round((a-b)/b*100);return`<em class="${d>=0?'up':'dn'}">${d>=0?'↑':'↓'} %${Math.abs(d)} · önceki ${f(b)}</em>`};
   const lbl={day:'bugün',week:'son 7 gün',month:'son 30 gün',year:'son 12 ay',custom:'seçilen aralık'}[R.k];
   $('#sub').textContent=`${new Date(r.a).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})} – ${new Date(r.b-1).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})} · ${lbl}`;
-  if(!D.pages.length&&!D.sessions.length&&!D.items.length&&!D.acts.length){main.innerHTML=empty('Henüz veri yok','İlk grafiğin için <a href="../studylog/">Study Log’da bir çalışma başlat</a> ya da <a href="../notlar/">Notlar’a bir sayfa yaz</a>. Hiçbir sayı uydurulmaz.');$('#srcNote').textContent=D.src;return}
+  if(!D.pages.length&&!D.sessions.length&&!D.items.length&&!D.acts.length){main.innerHTML=empty('Henüz veri yok','Grafikler senin gerçek çalışmandan ve notlarından çizilir; hiçbir sayı uydurulmaz. Başlamak için:<div class="eb"><button class="btn pri" data-go="studylog">Study Log’da sayaç başlat</button><button class="btn" data-go="notlar">Notlar’a sayfa yaz</button></div>');$('#srcNote').textContent=D.src;return}
   let h=`<div class="kpis">
     <button class="kpi fade" data-det="study"><small>Çalışma süresi · ${lbl}</small><b>${fm(mR)}</b>${delta(mR,mP,fm)}</button>
     <button class="kpi fade" data-det="todo"><small>Tamamlanan görevler · toplam</small><b>${tdone}<span style="font-size:15px;color:var(--ink3)"> / ${TODOS.length}</span></b><em>${TODOS.length?`%${Math.round(tdone/TODOS.length*100)} tamamlandı`:'görev yok'}</em></button>

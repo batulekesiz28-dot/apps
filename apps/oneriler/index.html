@@ -60,7 +60,8 @@ header{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:2
 .what{font-size:13.5px;padding:10px 12px;border-radius:12px;background:var(--bg2)}
 .what b{font:600 11px var(--mono);letter-spacing:.06em;color:var(--ok);display:block;margin-bottom:3px}
 .src{display:grid;gap:3px}
-.src a{font-size:12.5px;color:var(--ink3);text-decoration:none;display:flex;gap:6px;align-items:center;min-height:32px;padding:2px 0}
+.src a{font-size:12.5px;color:var(--ink3);text-decoration:none;display:flex;gap:6px;align-items:center;min-height:36px;min-width:44px;padding:2px 0;width:fit-content;max-width:100%}
+.oq{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;margin:18px 0 10px;border-radius:12px;background:var(--hover);color:var(--ink3);max-width:520px}.oq:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}.oq svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;flex-shrink:0}.oq input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font:inherit;font-size:14px;color:var(--ink)}
 .src a:hover{color:var(--ink);text-decoration:underline}
 .src a::before{content:'↗';font-size:11px}
 .acts{display:flex;gap:6px;margin-top:2px}
@@ -86,6 +87,7 @@ header{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:2
       <div class="meta" id="meta"></div></div>
     <button class="btn pri" id="send" title="İstediğin önerileri bir mesaj olarak panoya kopyalar; Claude sohbetine yapıştırınca Claude onları yapar"><svg viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>İstediklerimi kopyala</button>
   </header>
+  <label class="oq"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="oq" type="search" placeholder="Önerilerde ara: tablo, takvim, Notlar…" aria-label="Önerilerde ara" autocomplete="off"></label>
   <div class="bar" id="filters"></div>
   <div class="grid" id="list"><div class="empty">Yükleniyor…</div></div>
 </main>
@@ -95,7 +97,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const EFF={S:'küçük iş',M:'orta iş',L:'büyük iş'},ST={want:'istiyorum',later:'sonra',no:'hayır',done:'yapıldı'};
-let DATA=null,state=ls.get('oneriler:state',{}),filter='all',doc=null;
+let DATA=null,state=ls.get('oneriler:state',{}),filter='all',doc=null,Q='';
+const nq=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const FB={apiKey:'AIzaSyDpJc9g4XDBq32T9Pf1UKbuhzRmnx__mak',authDomain:'apps-f1cfd.firebaseapp.com',projectId:'apps-f1cfd'};
 
 /* Sync choices with the hub account when it's already signed in (same site → shared login). No sign-in UI here. */
@@ -115,7 +118,8 @@ function paint(){if(!DATA)return;const I=DATA.ideas,apps=[...new Set(I.map(i=>i.
     // uygulamaya göre süzme tek bir seçicide: 4 ana süzgeç + 1 seçici (bir sırada 8'den fazla düğme olmasın)
     +`<select class="chip asel${apps.includes(filter)?' on':''}" aria-label="Uygulamaya göre süz"><option value="">Uygulama…</option>${apps.map(a=>`<option value="${esc(a)}"${filter===a?' selected':''}>${esc(a)} (${cnt(a)})</option>`).join('')}</select>`;
   $('#filters').querySelector('.asel').onchange=e=>{filter=e.target.value||'all';paint()};
-  const list=I.filter(i=>filter==='all'||(filter==='want'?state[i.id]==='want':filter==='gap'?i.kind==='gap'&&i.status!=='done':filter==='done'?i.status==='done':i.app===filter))
+  const W=nq(Q).split(/\s+/).filter(Boolean),hit=i=>{if(!W.length)return true;const t=nq([i.title,i.app,i.area,i.why,i.what,i.gap,(i.best||[]).map(b=>b.n+' '+b.how).join(' ')].join(' '));return W.every(w=>t.includes(w))};
+  const list=I.filter(hit).filter(i=>filter==='all'||(filter==='want'?state[i.id]==='want':filter==='gap'?i.kind==='gap'&&i.status!=='done':filter==='done'?i.status==='done':i.app===filter))
     .sort((a,b)=>((a.status==='done')-(b.status==='done'))||((state[a.id]==='no')-(state[b.id]==='no'))||((b.kind==='gap')-(a.kind==='gap'))||(b.impact-a.impact));
   $('#list').innerHTML=list.length?list.map((i,n)=>{const dn=i.status==='done',s=dn?'done':state[i.id];return`<article class="card${s==='no'?' no':''}${dn?' dn':''}" style="animation-delay:${Math.min(n,8)*40}ms">
     <div class="tags">${i.kind==='gap'?'<span class="tag gap">EKSİK</span>':''}<span class="tag">${esc(i.app)} · ${esc(i.area)}</span><span class="tag">${EFF[i.effort]||''}</span><span class="tag imp">${'●'.repeat(i.impact)}${'○'.repeat(3-i.impact)} etki</span>${s?`<span class="st ${s}">${ST[s]}</span>`:''}</div>
@@ -124,7 +128,9 @@ function paint(){if(!DATA)return;const I=DATA.ideas,apps=[...new Set(I.map(i=>i.
     <div class="why">${esc(i.why)}</div><div class="what"><b>BİZDE NASIL OLUR</b>${esc(i.what)}</div>
     <div class="src">${i.sources.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div>
     ${dn?'<div class="done-l">✓ Yapıldı — hub’da kullanılabilir</div>':`<div class="acts">${['want','later','no'].map(k=>`<button data-id="${esc(i.id)}" data-s="${k}" class="${s===k?'on':''}" aria-label="${k==='want'?'Bu öneriyi istiyorum':k==='later'?'Bu öneriye sonra bak':'Bu öneriyi istemiyorum'}">${k==='want'?'İstiyorum':k==='later'?'Sonra':'Hayır'}</button>`).join('')}</div>`}</article>`}).join('')
-    :'<div class="empty">Bu filtrede öneri yok.</div>'}
+    :`<div class="empty">${Q?`“${esc(Q)}” ile eşleşen öneri yok.`:'Bu filtrede öneri yok.'}</div>`}
+{let qt=0;$('#oq').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{Q=e.target.value.trim();paint()},120)})}
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)){e.preventDefault();$('#oq').focus()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),b=e.target.closest('[data-s]');
   if(f){filter=f.dataset.f;paint()}
   else if(b){const id=b.dataset.id,s=b.dataset.s;state[id]=state[id]===s?undefined:s;if(!state[id])delete state[id];save();paint()}});

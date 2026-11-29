@@ -61,7 +61,7 @@ kbd{font:500 11px/1 var(--mono);color:var(--ink3);padding:3px 5px;border-radius:
 .grp{display:flex;align-items:center;justify-content:space-between;padding:18px 8px 4px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .grp button{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;opacity:.7}
 .grp button:hover{background:var(--hover2);opacity:1}
-.empty-s{padding:6px 10px;font-size:12.5px;color:var(--ink3)}
+.empty-s{padding:6px 10px;font-size:12.5px;color:var(--ink3)}button.empty-s{display:flex;align-items:center;width:100%;min-height:36px;border-radius:8px;text-align:left;color:var(--ink2);font-weight:500}button.empty-s:hover{background:var(--hover);color:var(--ink)}
 .side-f{display:flex;gap:4px;padding:8px 10px 12px;border-top:.5px solid var(--line)}
 .side-f .new{flex:1;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;font-size:13px;color:var(--ink2);transition:background .15s,color .15s}
 .side-f .new:hover{background:var(--hover);color:var(--ink)}
@@ -325,7 +325,7 @@ kbd{font:500 11px/1 var(--mono);color:var(--ink3);padding:3px 5px;border-radius:
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* Denetçi: telefonda dokunma alanları ve okunur yazı */
-@media (max-width:760px){.ni{height:40px;font-size:14px}.grp{font-size:11.5px}.grp button,.ni .more{width:32px;height:32px;opacity:1}kbd,.kbd{font-size:12px}.cnt,#saved{font-size:11.5px}#openPal,#newBtn{min-height:40px;min-width:40px}}
+@media (max-width:760px){.ni{height:40px;font-size:14px}.grp{font-size:11.5px}.grp button,.ni .more{width:32px;height:32px;opacity:1}kbd,.kbd{font-size:12px}.cnt,#saved{font-size:11.5px}#newBtn{min-height:40px;min-width:40px}}
 
 @media (max-width:760px){.hello p,.ag .d,.sh,.ni .cnt,.card small{font-size:12px}.ni .more,.grp button,#themeBtn,#burger{min-width:40px;min-height:40px}.ni .more{width:40px;height:40px}}
 @media (max-width:760px){.chk{width:36px;height:36px;border-width:9px;margin:-2px -3px -9px -7px}.fd-r .chk{margin:0 -9px}.muted{font-size:12px}.daybar .tb{min-width:40px;min-height:40px}.tl-m .pill{height:40px}.tlr .tld small{font-size:12px}.blk .bdate{min-height:36px}.fd-g .fd-h,.found .fd-pg{min-height:40px}#topAct .tb{min-width:40px;min-height:40px}}
@@ -637,7 +637,6 @@ body.rsz,body.rsz *{cursor:ew-resize!important;user-select:none}
   <div class="scrim" id="scrim"></div>
   <aside class="side" id="side">
     <div class="ws"><span class="ws-mark">N</span><span class="ws-name">Notlar</span><button class="me" id="me" hidden title="Hesap"></button></div>
-    <button class="srch" id="openPal"><svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>Ara</span><kbd>⌘K</kbd></button>
     <nav class="nav" id="nav"></nav>
     <div class="side-f">
       <button class="new" id="newBtn"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Yeni sayfa</button>
@@ -939,7 +938,7 @@ function renderSide(){queueMicrotask(tnavPins);
     navItem('#tpl',IC.tpl,'Şablonlar',view==='tpl')+
     (favs.length?`<div class="grp">Favoriler</div>`+favs.map(pageItem).join(''):'')+
     `<div class="grp">Sayfalar<button data-act="new" title="Yeni sayfa">${IC.plus}</button></div>`+
-    (rest.length?rest.map(p=>treeItem(p,0)).join(''):`<div class="empty-s">Henüz sayfa yok.</div>`)+
+    (rest.length?rest.map(p=>treeItem(p,0)).join(''):`<button class="empty-s" data-act="new">+ İlk sayfanı oluştur</button>`)+
     (daily.length?`<div class="grp">Günlük</div>`+daily.map(pageItem).join(''):'');
 }
 (()=>{const nav=$('#nav');
@@ -959,7 +958,7 @@ function renderSide(){queueMicrotask(tnavPins);
   nav.addEventListener('contextmenu',e=>{const a=e.target.closest('[data-pid]');if(!a)return;e.preventDefault();pageMenu(pages.get(a.dataset.pid),{getBoundingClientRect:()=>({left:e.clientX,right:e.clientX,top:e.clientY,bottom:e.clientY,width:0,height:0})})});
 })();
 $('#newBtn').onclick=()=>go('#p/'+newPage().id);
-$('#openPal').onclick=()=>palette();
+
 $('#burger').onclick=()=>$('#app').classList.add('drawer');
 /* üst gezinme: Ana Sayfa · Yapılacaklar · Notlar (sayfa paneli) · İstatistikler · AI Center */
 function openPages(){const app=$('#app');if(curMode!=='ws'){go(lastWs);setTimeout(()=>app.classList.add('drawer'),60)}else app.classList.toggle('drawer');tnavPaint()}

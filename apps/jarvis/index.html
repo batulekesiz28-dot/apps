@@ -161,7 +161,7 @@ html[data-motion=off] :is(body.fx-party .orb .c,body.fx-party .orb .au,body.fx-b
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<header class="top"><span class="wm">JARVIS</span><span class="st" id="st" data-s="off" role="status"><i></i><span>Bağlı değil</span></span><span class="sp"></span>
+<header class="top"><span class="wm">JARVIS</span><span class="st" id="st" data-s="off" role="status"><i></i><span>Program kapalı</span></span><span class="sp"></span>
   <button class="ib" id="logB" aria-pressed="false" title="Konuşma geçmişi" aria-label="Konuşma geçmişi"><svg viewBox="0 0 20 20"><path d="M4 4.5h12v8.5H9l-3.5 3v-3H4z"/><path d="M7 8h6M7 10.5h4"/></svg></button>
   <button class="ib" id="wakeB" aria-pressed="false" title="Hep dinle: “Jarvis” deyince uyanır" aria-label="Uyandırma kelimesi"><svg viewBox="0 0 20 20"><path d="M3 10h1.5M6.5 7v6M10 4.5v11M13.5 7v6M16 10h1.5"/></svg></button>
   <button class="ib" id="voiceB" aria-pressed="true" title="Jarvis sesli konuşsun" aria-label="Sesli yanıt"><svg viewBox="0 0 20 20"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9"/></svg></button>
@@ -201,10 +201,10 @@ const RUN={};  // id → {el, tx, steps, text}
 
 /* ── bağlantı ── */
 function connect(){clearTimeout(retryT);try{ws=new WebSocket(URL_WS)}catch{return later()}
-  setSt('try','Bağlanıyor…');
+  setSt('try','Bağlanıyor');
   ws.onopen=()=>{retry=0};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}on(m)};
-  ws.onclose=()=>{ok=false;setSt('off','Bağlı değil');orb('off');if(busy)endRun(busy,'Bağlantı koptu');later();showConn()};
+  ws.onclose=()=>{ok=false;setSt('off','Program kapalı');orb('off');if(busy)endRun(busy,'Bağlantı koptu');later();showConn()};
   ws.onerror=()=>{}}
 function later(){clearTimeout(retryT);retryT=setTimeout(connect,Math.min(8000,1500+retry++*1000))}
 const send=m=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true}return false};

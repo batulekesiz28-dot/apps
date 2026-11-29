@@ -60,3 +60,4 @@
 }
 @media (prefers-reduced-motion:reduce){.dc,.dc-t,.dc-c::after{transition:none}}
 html[data-motion=off] .dc,html[data-motion=off] .dc-t{transition:none}
+@media (pointer:coarse){.dc-c{width:40px;height:40px;border:6px solid transparent;margin:-6px;background-clip:padding-box}.dc-c::after{inset:7px}}

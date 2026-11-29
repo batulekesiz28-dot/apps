@@ -39,6 +39,10 @@
   /* anahtar satırı */
   .key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--hover);font-size:14px;line-height:1.45;color:var(--ink2)}
   .key b{color:var(--ink);font-weight:650}.key>span{max-width:72ch}
+  .plat{margin-top:16px;font-size:14px;line-height:1.5;color:var(--ink2);max-width:72ch}
+  details.key{display:block}details.key summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px;display:flex;align-items:center}details.key .kr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}details.key small{display:block;margin-top:8px;font-size:12.5px;color:var(--ink3)}
+  .jw{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:16px 18px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink)}.jw:hover{box-shadow:0 0 0 1px var(--acc)}.jw span{flex:1;min-width:0;display:grid;gap:3px}.jw b{font-size:15.5px;overflow-wrap:anywhere}.jw small{font-size:13px;color:var(--ink2)}.jw em{font-style:normal;font-weight:650;font-size:14px;color:var(--acc);white-space:nowrap}
+  @media (max-width:560px){.jw{flex-direction:column;align-items:flex-start}}
   .key input{flex:1 1 220px;height:40px;padding:0 12px;border:0;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:14px;outline:none}
   .key input:focus{box-shadow:0 0 0 2px var(--acc)}
   .key .sv{height:40px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:650;font-size:14px}
@@ -125,9 +129,10 @@ function paintRecent(){const r=ls.get('izle:recent',[]);$('#recent').innerHTML=r
 function remember(t){const r=ls.get('izle:recent',[]).filter(x=>x.toLocaleLowerCase('tr')!==t.toLocaleLowerCase('tr'));r.unshift(t);ls.set('izle:recent',r.slice(0,8));paintRecent()}
 
 /* ── anahtar satırı (yoksa) ── */
-function paintKey(){const k=tmdbKey();$('#key').innerHTML=k?'':`<div class="key"><span><b>Platform bilgisi için ücretsiz TMDB anahtarı gerekir.</b> Anahtar olmadan sadece Internet Archive'daki bedava klasik filmler aranır. Medya'da girdiysen burada da çalışır.</span>
-  <input id="tk" placeholder="TMDB API anahtarı (v3)" aria-label="TMDB API anahtarı" spellcheck="false"><button class="sv" data-save>Kaydet</button>
-  <a class="lnk" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Nasıl alınır ↗</a></div>`}
+function paintKey(){const k=tmdbKey();$('#key').innerHTML=k?'':`<p class="plat">Anahtarsız da çalışır: aradığını JustWatch'ta açar (Netflix, Prime Video, Disney+, Max, Exxen, TOD, MUBI, YouTube… hangisinde varsa) ve bedava klasikleri bulur.</p>
+  <details class="key"><summary>İsteğe bağlı: platformları burada görmek için ücretsiz TMDB anahtarı ekle</summary><div class="kr"><input id="tk" placeholder="TMDB API anahtarı (v3)" aria-label="TMDB API anahtarı" spellcheck="false"><button class="sv" data-save>Kaydet</button>
+  <a class="lnk" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Nasıl alınır ↗</a></div><small>Medya'da girdiysen burada da çalışır.</small></details>`}
+const jwHTML=q=>`<a class="jw" href="https://www.justwatch.com/tr/arama?q=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span><b>“${esc(q)}” hangi platformda?</b><small>JustWatch Türkiye'de Netflix, Prime Video, Disney+, Max, Exxen, TOD, MUBI ve kiralama/satın alma seçeneklerini gör</small></span><em>JustWatch'ta aç ↗</em></a>`;
 
 /* ── arama ── */
 let RUN=0;
@@ -142,7 +147,7 @@ async function search(q,pick){q=q.trim();if(!q){const i=$('#q');i.focus();i.plac
   const names=[...new Set([q,it?.original_title,it?.original_name,it?.title,it?.name].filter(Boolean))].slice(0,3);
   let ia=[];try{ia=await archive(names,it)}catch{}
   if(my!==RUN)return;
-  paint(q,it,cands,prov,ia,err)}
+  paint(q,it,cands,prov,ia,err);if(!tmdbKey())$('#out').insertAdjacentHTML('afterbegin',jwHTML(q))}
 
 async function archive(names,it){const yr=(it?.release_date||it?.first_air_date||'').slice(0,4);
   const t=names.map(n=>`title:("${n.replace(/["\\]/g,'')}")`).join(' OR ');
@@ -154,7 +159,7 @@ const pvHTML=(arr,sub)=>arr.map(p=>`<a class="pv" href="${esc(LINK)}" target="_b
 let LINK='';
 function paint(q,it,cands,prov,ia,err){
   if(!it&&!ia.length){$('#out').innerHTML=err?`<div class="err">TMDB'ye ulaşılamadı${err.status===401?': anahtar geçersiz görünüyor — Medya → Görünüm → TMDB anahtarı satırından ya da yukarıdan yeniden gir.':'. İnternet bağlantını kontrol edip tekrar dene.'}</div>`
-      :`<div class="empty"><b>“${esc(q)}” bulunamadı</b>${tmdbKey()?'Adı farklı yazmayı ya da özgün (İngilizce) adını denemeyi dene.':'TMDB anahtarı olmadan sadece bedava klasik filmler aranabiliyor.'}</div>`;return}
+      :!tmdbKey()?`<p class="plat">Bedava klasik filmler arasında yok.</p>`:`<div class="empty"><b>“${esc(q)}” bulunamadı</b>${tmdbKey()?'Adı farklı yazmayı ya da özgün (İngilizce) adını denemeyi dene.':'Bedava klasik filmler arasında yok; platformlar için yukarıdaki JustWatch bağlantısına bak.'}</div>`;return}
   const pr=prov||{},uniq=a=>{const s=new Set();return(a||[]).filter(p=>!s.has(p.provider_id)&&s.add(p.provider_id))};
   LINK=pr.link||(it?`https://www.themoviedb.org/${it.media_type}/${it.id}/watch?locale=TR`:'');
   const free=uniq([...(pr.free||[]),...(pr.ads||[])]),sub=uniq(pr.flatrate),buy=uniq([...(pr.rent||[]),...(pr.buy||[])]).filter(p=>!sub.some(s=>s.provider_id===p.provider_id));

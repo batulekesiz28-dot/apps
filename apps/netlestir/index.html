@@ -242,7 +242,7 @@ $('#kind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(
 $('#ctxTg').closest('label').addEventListener('click',e=>{e.preventDefault();cfg.ctx=!cfg.ctx;save();paintKind()});
 function save(){ls.set('netlestir:cfg',cfg)}
 function engLabel(){const e=cfg.engine;return e==='offline'?['off','Çevrimdışı']:e==='free'?['','Ücretsiz yardım']:key?['',`Claude · ${(MODELS.find(m=>m[0]===cfg.model)||MODELS[0])[1].split(' —')[0].replace('Claude ','')}`]:['','Ücretsiz yardım']}
-function paintEng(){const[c,t]=engLabel();$('#engDot').className=c;$('#engTxt').innerHTML=`Yardım: <b>${esc(t)}</b>`;$('#goHint').textContent=key||cfg.engine==='free'?'':'Claude anahtarı ekle — sonuç çok daha iyi olur →'}
+function paintEng(){const[c,t]=engLabel();$('#engDot').className=c;$('#engTxt').innerHTML=`Yardım: <b>${esc(t)}</b>`;$('#goHint').textContent=key||cfg.engine==='free'?'':'Anahtarsız da çalışır · daha iyi sonuç için Claude anahtarı ekle →'}
 $('#engBtn').onclick=engSheet;$('#goHint').onclick=engSheet;
 function engSheet(){const s=document.createElement('div');s.className='scrim';let eng=cfg.engine;
   s.innerHTML=`<div class="sheet" role="dialog" aria-label="Yardım ayarları"><h2>Dışarıdan yardım</h2>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurulum</title>
+<!--
+  Kurulum — bilgisayarı formatladıktan sonra uygulamalarını hızlıca geri yükle.
+  Örnek alınanlar: Ninite (kategorili liste, tek seferde kurulum), winstall.app (seçtiklerinden tek winget komutu),
+  UniGetUI (listeni “paket” olarak saklama), Patch My PC (kuruldu işaretleri).
+   · Listem: eklediğin uygulamalar; her satırda İndir (doğrudan kurulum dosyası ya da resmi indirme sayfası), Kuruldu işareti.
+   · Hepsini kur: listedeki winget kimliklerinden tek komut (Terminal'e yapıştır → hepsi sessizce kurulur).
+   · Katalog CAT: popüler uygulamalar (resmi bağlantılar, winget kimliği). Kendi uygulaman: ad + bağlantı (+ isteğe bağlı winget kimliği).
+  Kayıt: yerel kurulum:v1 {apps:[{id,n,u,p,w,s,c,note,done,at}],round} · girişliyken Firestore hub/kurulum (format sonrası liste kaybolmasın).
+  Korsan/crack bağlantısı YOK — sadece resmi siteler.
+-->
+<style>
+  :root{--bg:#FAFAF8;--card:#FFFFFF;--ink:#17171A;--ink2:#56565E;--ink3:#6B6B74;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--hover:rgba(0,0,0,.045);--hover2:rgba(0,0,0,.08);--acc:#2453C4;--acc2:#EAF1FF;--ok:#1D7447;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--serif:"Iowan Old Style","Charter",Georgia,serif;--out:cubic-bezier(.2,.8,.2,1)}
+  [data-theme=dark]{--bg:#0F0F11;--card:#17171A;--ink:#EDEDEF;--ink2:#A6A6AF;--ink3:#9393A0;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--hover:rgba(255,255,255,.06);--hover2:rgba(255,255,255,.1);--acc:#7DA7FF;--acc2:rgba(125,167,255,.14);--ok:#6BD49A;color-scheme:dark}
+  *{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 24px 90px}
+  header.top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  header.top>div{margin-right:auto}
+  h1{font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+  .sub{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink2);max-width:60ch}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:12px;background:var(--hover);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}
+  .btn:hover{background:var(--hover2)}.btn.pri{background:var(--ink);color:var(--bg)}.btn.pri:hover{opacity:.9}.btn svg{width:15px;height:15px}
+  .li{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  /* ilerleme + hepsini kur */
+  .bulk{margin:26px 0 8px;padding:18px 20px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 40px -26px rgba(0,0,0,.3);display:grid;gap:14px}
+  .bulk-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bulk-h b{font-size:17px}.bulk-h p{font-size:13.5px;color:var(--ink2);margin-top:2px}.bulk-h>div{margin-right:auto}
+  .bar{height:6px;border-radius:3px;background:var(--hover2);overflow:hidden}.bar i{display:block;height:100%;width:var(--p);background:var(--ok);border-radius:3px;transition:width .5s var(--out)}
+  .cmd{display:none;gap:10px}.bulk.open .cmd{display:grid}
+  .cmd ol{padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink2)}.cmd ol b{color:var(--ink)}
+  .cmd pre{position:relative;max-height:150px;overflow:auto;padding:12px 14px;border-radius:12px;background:#111214;color:#E6E6E9;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+  .cmd .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cmd small{font-size:12.5px;color:var(--ink3)}
+  .warn{margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--acc2);font-size:13.5px;line-height:1.5;color:var(--ink)}
+  /* liste */
+  .sec{margin-top:30px}.sec>h2{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px 4px}
+  .list{display:grid;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+  .it{display:grid;grid-template-columns:auto 44px 1fr auto auto;align-items:center;gap:12px;padding:10px 12px 10px 10px;min-height:64px;transition:background .2s}
+  .it+.it{box-shadow:0 -.5px 0 var(--line)}.it:hover{background:var(--hover)}
+  .ck{width:40px;height:40px;display:grid;place-items:center;border-radius:12px}.ck i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--line2);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+  .ck svg{width:13px;height:13px;stroke:#fff;stroke-width:2.4;opacity:0;transition:opacity .2s}.it.done .ck i{background:var(--ok);box-shadow:none}.it.done .ck svg{opacity:1}
+  .ico{width:44px;height:44px;border-radius:12px;background:var(--hover);display:grid;place-items:center;overflow:hidden;font-weight:700;font-size:18px;color:var(--ink2)}.ico img{width:28px;height:28px;object-fit:contain}
+  .nm{min-width:0}.nm b{display:block;font-size:15.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .it.done .nm b{color:var(--ink2)}
+  .dl{height:36px;padding:0 14px;border-radius:999px;background:var(--acc);color:#fff;font-size:13.5px;font-weight:650;display:inline-flex;align-items:center;gap:6px}.dl:hover{filter:brightness(1.08)}.dl svg{width:14px;height:14px}
+  [data-theme=dark] .dl{color:#0F0F11}.it.done .dl{background:var(--hover2);color:var(--ink)}
+  .more{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink3)}.more:hover{background:var(--hover2);color:var(--ink)}.more svg{width:16px;height:16px}
+  .empty{padding:40px 20px;text-align:center;color:var(--ink2);display:grid;gap:12px;justify-items:center}.empty h2{font-family:var(--serif);font-size:24px;color:var(--ink)}.empty p{font-size:14px;line-height:1.6;max-width:46ch}
+  /* menü */
+  .menu{position:fixed;z-index:60;min-width:220px;padding:6px;border-radius:14px;background:var(--card);box-shadow:0 20px 50px -18px rgba(0,0,0,.45),0 0 0 .5px var(--line2);display:grid}
+  .menu button,.menu a{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 12px;border-radius:9px;font-size:14px;text-align:left}.menu :is(button,a):hover,.menu :is(button,a):focus-visible{background:var(--hover)}.menu .red{color:#C0362C}[data-theme=dark] .menu .red{color:#FF8A80}
+  /* ekle penceresi */
+  .bg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(10,10,12,.36);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .sh{width:min(680px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:24px;background:var(--card);box-shadow:0 40px 90px -30px rgba(0,0,0,.55),0 0 0 .5px var(--line2);overflow:hidden}
+  .sh>header{display:flex;align-items:center;gap:10px;padding:16px 18px 10px}.sh h2{font-family:var(--serif);font-size:24px;margin-right:auto}
+  .x{width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--ink3)}.x:hover{background:var(--hover);color:var(--ink)}
+  .tabs{display:flex;gap:2px;padding:3px;margin:0 18px;border-radius:12px;background:var(--hover);width:fit-content}.tabs button{min-height:34px;padding:0 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink2)}.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .pane{padding:12px 18px 18px;overflow:auto;display:grid;grid-auto-rows:max-content;gap:12px;align-content:start;flex:1;min-height:0}
+  .srch{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:12px;background:var(--hover)}.srch input{flex:1;border:0;background:none;outline:0;height:100%;font-size:14.5px}.srch svg{width:15px;height:15px;color:var(--ink3)}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips button{flex-shrink:0;height:32px;padding:0 12px;border-radius:999px;background:var(--hover);font-size:13px;font-weight:550;color:var(--ink2)}.chips button.on{background:var(--ink);color:var(--bg)}
+  .cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+  .ci{display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);min-height:56px;transition:background .15s,box-shadow .15s}
+  .ci:hover{background:var(--hover)}.ci .ico{width:36px;height:36px;border-radius:10px;font-size:15px}.ci .ico img{width:22px;height:22px}
+  .ci b{font-size:14px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ci small{font-size:12px;color:var(--ink3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ci .pl{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--hover2);font-size:16px;line-height:1}
+  .ci.in{background:var(--acc2);box-shadow:inset 0 0 0 1.5px var(--acc)}.ci.in .pl{background:var(--acc);color:#fff}[data-theme=dark] .ci.in .pl{color:#0F0F11}
+  .f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}.f small{font-weight:400;color:var(--ink3)}
+  .f input{height:42px;padding:0 12px;border-radius:12px;border:0;background:var(--hover);font-size:14.5px;outline:0;color:var(--ink)}.f input:focus{box-shadow:0 0 0 2px var(--acc)}
+  .sh footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;box-shadow:0 -.5px 0 var(--line)}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:70;translate:-50% 0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+  .gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg)}.gate-c{display:grid;justify-items:center;gap:12px;text-align:center;width:min(320px,100%)}
+  .spin{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--line2);border-top-color:var(--ink);animation:sp 1s linear infinite}@keyframes sp{to{rotate:360deg}}
+  .sync{font-size:12.5px;color:var(--ink3)}
+  @media (max-width:640px){.wrap{padding:24px 16px 80px}h1{font-size:32px}
+    .it{grid-template-columns:auto 40px 1fr auto;gap:8px;padding-right:8px}.ico{width:40px;height:40px}.more{display:none}
+    .dl{height:40px;padding:0 12px}.dl span{display:none}.bg{place-items:end center;padding:0}.sh{border-radius:24px 24px 0 0;max-height:92vh}
+    .cat{grid-template-columns:1fr}.chips button,.tabs button{min-height:40px}.btn{min-height:44px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  html[data-motion=off] *{transition:none!important;animation:none!important}
+</style>
+<script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
+<script src="../../shared/skin.js?v=20261127c"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>Kurulum</h1><p class="sub">Format attıktan sonra uygulamalarını buradan geri yükle: tek tek <b>İndir</b>'e bas ya da hepsini tek komutla kur.</p></div>
+    <button class="btn pri" data-add><svg class="li" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Uygulama ekle</button></header>
+  <div id="note"></div>
+  <div id="main"></div>
+  <p class="sync" id="sync"></p>
+</main>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-label="Giriş"><div class="gate-c"><h1 style="font-size:24px">Kurulum</h1><p id="gMsg" class="sub"></p><span class="spin" id="gSpin"></span><button class="btn pri" id="gBtn" hidden>Google ile giriş yap</button><button class="btn" id="gOut" hidden>Başka hesapla gir</button></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const off=()=>document.documentElement.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const anim=(el,kf,o)=>(!el||off())?null:el.animate(kf,o);
+
+/* ── katalog: resmi bağlantılar. u = doğrudan kurulum dosyası (her zaman en yeni sürüm), p = resmi indirme sayfası, w = winget kimliği, s = 'msstore' ── */
+const CATS=[['web','Tarayıcı'],['chat','İletişim'],['game','Oyun'],['media','Müzik ve video'],['dev','Geliştirme'],['tool','Araçlar'],['work','Ofis ve notlar'],['sys','Sistem ve sürücü']];
+const CAT=[
+ {n:'Google Chrome',c:'web',w:'Google.Chrome',u:'https://dl.google.com/chrome/install/latest/chrome_installer.exe',p:'https://www.google.com/chrome/'},
+ {n:'Mozilla Firefox',c:'web',w:'Mozilla.Firefox',u:'https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=tr',p:'https://www.mozilla.org/firefox/'},
+ {n:'Brave',c:'web',w:'Brave.Brave',u:'https://laptop-updates.brave.com/latest/winx64',p:'https://brave.com/download/'},
+ {n:'Opera GX',c:'web',w:'Opera.OperaGX',p:'https://www.opera.com/gx'},
+ {n:'Discord',c:'chat',w:'Discord.Discord',u:'https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64',p:'https://discord.com/download'},
+ {n:'WhatsApp',c:'chat',w:'9NKSQGP7F2NH',s:'msstore',u:'ms-windows-store://pdp/?productid=9NKSQGP7F2NH',p:'https://www.whatsapp.com/download'},
+ {n:'Telegram',c:'chat',w:'Telegram.TelegramDesktop',u:'https://telegram.org/dl/desktop/win64',p:'https://desktop.telegram.org/'},
+ {n:'Zoom',c:'chat',w:'Zoom.Zoom',u:'https://zoom.us/client/latest/ZoomInstallerFull.exe?archType=x64',p:'https://zoom.us/download'},
+ {n:'Steam',c:'game',w:'Valve.Steam',u:'https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe',p:'https://store.steampowered.com/about/'},
+ {n:'Epic Games',c:'game',w:'EpicGames.EpicGamesLauncher',u:'https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi',p:'https://store.epicgames.com/download'},
+ {n:'Battle.net',c:'game',w:'Blizzard.BattleNet',u:'https://www.battle.net/download/getInstallerForGame?os=win&gameProgram=BATTLENET_APP&version=Live',p:'https://www.blizzard.com/apps/battle.net/desktop'},
+ {n:'EA app',c:'game',w:'ElectronicArts.EADesktop',p:'https://www.ea.com/ea-app'},
+ {n:'Ubisoft Connect',c:'game',w:'Ubisoft.Connect',p:'https://ubisoftconnect.com/'},
+ {n:'Riot Client (Valorant, LoL)',c:'game',p:'https://playvalorant.com/download/'},
+ {n:'Spotify',c:'media',w:'Spotify.Spotify',u:'https://download.scdn.co/SpotifySetup.exe',p:'https://www.spotify.com/download/windows/'},
+ {n:'VLC',c:'media',w:'VideoLAN.VLC',p:'https://www.videolan.org/vlc/download-windows.html'},
+ {n:'OBS Studio',c:'media',w:'OBSProject.OBSStudio',p:'https://obsproject.com/download'},
+ {n:'Bambu Studio',c:'tool',w:'Bambulab.Bambustudio',p:'https://bambulab.com/en/download/studio'},
+ {n:'Visual Studio Code',c:'dev',w:'Microsoft.VisualStudioCode',u:'https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user',p:'https://code.visualstudio.com/download'},
+ {n:'Git',c:'dev',w:'Git.Git',p:'https://git-scm.com/download/win'},
+ {n:'Python 3',c:'dev',w:'Python.Python.3.13',p:'https://www.python.org/downloads/windows/'},
+ {n:'Node.js (LTS)',c:'dev',w:'OpenJS.NodeJS.LTS',p:'https://nodejs.org/'},
+ {n:'Notepad++',c:'dev',w:'Notepad++.Notepad++',p:'https://notepad-plus-plus.org/downloads/'},
+ {n:'Claude',c:'work',w:'Anthropic.Claude',p:'https://claude.ai/download'},
+ {n:'Notion',c:'work',w:'Notion.Notion',p:'https://www.notion.so/desktop'},
+ {n:'Obsidian',c:'work',w:'Obsidian.Obsidian',p:'https://obsidian.md/download'},
+ {n:'LibreOffice',c:'work',w:'TheDocumentFoundation.LibreOffice',p:'https://www.libreoffice.org/download/download-libreoffice/'},
+ {n:'Google Drive',c:'work',w:'Google.GoogleDrive',u:'https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe',p:'https://www.google.com/drive/download/'},
+ {n:'7-Zip',c:'tool',w:'7zip.7zip',p:'https://www.7-zip.org/download.html'},
+ {n:'WinRAR',c:'tool',w:'RARLab.WinRAR',p:'https://www.win-rar.com/download.html'},
+ {n:'PowerToys',c:'tool',w:'Microsoft.PowerToys',p:'https://learn.microsoft.com/windows/powertoys/install'},
+ {n:'Everything (dosya arama)',c:'tool',w:'voidtools.Everything',p:'https://www.voidtools.com/downloads/'},
+ {n:'ShareX',c:'tool',w:'ShareX.ShareX',p:'https://getsharex.com/'},
+ {n:'AnyDesk',c:'tool',w:'AnyDesk.AnyDesk',u:'https://download.anydesk.com/AnyDesk.exe',p:'https://anydesk.com/download'},
+ {n:'qBittorrent',c:'tool',w:'qBittorrent.qBittorrent',p:'https://www.qbittorrent.org/download'},
+ {n:'Visual C++ Yeniden Dağıtılabilir',c:'sys',w:'Microsoft.VCRedist.2015+.x64',u:'https://aka.ms/vs/17/release/vc_redist.x64.exe',p:'https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist'},
+ {n:'.NET Masaüstü Çalışma Zamanı 8',c:'sys',w:'Microsoft.DotNet.DesktopRuntime.8',p:'https://dotnet.microsoft.com/download/dotnet/8.0'},
+ {n:'NVIDIA App (sürücü)',c:'sys',p:'https://www.nvidia.com/software/nvidia-app/'},
+ {n:'AMD Adrenalin (sürücü)',c:'sys',p:'https://www.amd.com/support/download/drivers.html'},
+ {n:'MSI Afterburner',c:'sys',w:'Guru3D.Afterburner',p:'https://www.msi.com/Landing/afterburner/graphics-cards'},
+ {n:'HWiNFO',c:'sys',w:'REALiX.HWiNFO',p:'https://www.hwinfo.com/download/'},
+ {n:'Logi Options+',c:'sys',w:'Logitech.OptionsPlus',p:'https://www.logitech.com/software/logi-options-plus.html'}];
+const STARTER=['Google Chrome','Discord','WhatsApp','Steam','Spotify','7-Zip','VLC','Visual C++ Yeniden Dağıtılabilir'];
+
+/* ── depo: yerel + bulut (hub/kurulum) ── */
+let S=Object.assign({apps:[],round:0},lg('kurulum:v1',{})),doc=null,ready=false;
+const nid=()=>'K'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const norm=a=>({id:a.id||nid(),n:String(a.n||'').slice(0,80),u:String(a.u||''),p:String(a.p||''),w:String(a.w||'').trim(),s:a.s==='msstore'?'msstore':'',c:a.c||'tool',note:String(a.note||'').slice(0,120),done:!!a.done,at:a.at||Date.now()});
+S.apps=(S.apps||[]).map(norm);
+function save(){ls('kurulum:v1',S);if(doc){$('#sync').textContent='Kaydediliyor…';doc.set({apps:S.apps,round:S.round||0,at:Date.now()}).then(()=>{$('#sync').textContent='Bulutta kayıtlı — format sonrası da burada.'}).catch(e=>{$('#sync').textContent='Buluta yazılamadı ('+(e.code||e.message)+') — bu cihazda kayıtlı.'})}}
+const has=n=>S.apps.some(a=>a.n.toLocaleLowerCase('tr')===n.toLocaleLowerCase('tr'));
+
+/* ── yardımcılar ── */
+const host=u=>{try{const h=new URL(u).hostname;return h}catch{return''}};
+const icoUrl=a=>{const h=host(a.p)||host(a.u);return h?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64`:''};
+const ico=a=>`<span class="ico" aria-hidden="true">${icoUrl(a)?`<img src="${E(icoUrl(a))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${E(a.n[0]||'?')}'))">`:E(a.n[0]||'?')}</span>`;
+const direct=a=>!!a.u;
+const how=a=>a.s==='msstore'?'Microsoft Store açılır':direct(a)?'Doğrudan indirilir':'Resmi indirme sayfası açılır';
+const wcmd=a=>`winget install -e --id ${a.w}${a.s?' -s msstore':''} --accept-package-agreements --accept-source-agreements`;
+const SV={dl:'<svg class="li" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10"/></svg>',chk:'<svg class="li" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+  more:'<svg class="li" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></svg>',s:'<svg class="li" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>'};
+function toast(t){$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);anim(d,[{opacity:0,translate:'-50% 10px'},{opacity:1,translate:'-50% 0'}],{duration:220,easing:'ease-out'});setTimeout(()=>d.remove(),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();return ok}}
+
+/* ── indir: yeni sekmede aç (doğrudan dosya ise tarayıcı indirir, sekme kendiliğinden kapanır; sayfa ise resmi indirme sayfası) ── */
+function download(a){const url=a.u||a.p;if(!url)return toast('Bu uygulamanın bağlantısı yok — ⋯ → Düzenle');
+  if(url.startsWith('ms-windows-store:'))location.href=url;else window.open(url,'_blank','noopener');
+  toast(a.s==='msstore'?`${a.n}: Microsoft Store açılıyor`:direct(a)?`${a.n} indiriliyor…`:`${a.n}: resmi indirme sayfası açıldı`)}
+
+/* ── çizim ── */
+function render(){const L=S.apps,dn=L.filter(a=>a.done).length,W=L.filter(a=>a.w&&!a.done);
+  if(!L.length){$('#main').innerHTML=`<div class="empty"><h2>Listen boş</h2><p>Bilgisayarında olmasını istediğin uygulamaları bir kez ekle. Format attığında bu sayfayı açıp hepsini geri kurarsın.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri" data-starter>Önerilen paketi ekle</button><button class="btn" data-add>Katalogdan seç</button></div><small style="font-size:12.5px;line-height:1.6;max-width:52ch;color:var(--ink3)">Önerilen: ${STARTER.join(', ')}</small></div>`;return}
+  const groups=CATS.map(([k,t])=>[t,L.filter(a=>a.c===k)]).concat([['Diğer',L.filter(a=>!CATS.some(c=>c[0]===a.c))]]).filter(g=>g[1].length);
+  $('#main').innerHTML=`<section class="bulk${$('.bulk.open')?' open':''}" aria-label="Hepsini kur">
+      <div class="bulk-h"><div><b>${dn===L.length?'Hepsi kuruldu 🎉':`${dn} / ${L.length} kuruldu`}</b><p>${W.length?`${W.length} uygulama tek komutla kurulabilir (Windows'un winget aracıyla, sessizce).`:dn===L.length?'Yeni bir format sonrası “Yeni kurulum” ile işaretleri sıfırla.':'Kalanları tek tek İndir ile kur.'}</p></div>
+        ${W.length?`<button class="btn pri" data-bulk aria-expanded="${!!$('.bulk.open')}">Hepsini tek komutla kur</button>`:''}${L.filter(a=>!a.done&&(a.u||a.p)).length>1?`<button class="btn" data-all>Hepsini indir</button>`:''}${dn?`<button class="btn" data-reset>Yeni kurulum</button>`:''}</div>
+      <div class="bar" role="progressbar" aria-label="Kurulum ilerlemesi" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${dn}"><i style="--p:${L.length?dn/L.length*100:0}%"></i></div>
+      ${W.length?`<div class="cmd"><ol><li><b>Başlat</b>'a sağ tıkla → <b>Terminal (Yönetici)</b>.</li><li>Aşağıdaki komutu kopyala, Terminal'e yapıştır, <b>Enter</b>.</li><li>Bitince bu sayfada kurulanları işaretle (ya da “Hepsini kuruldu say”).</li></ol>
+        <pre id="wcmd">${E(W.map(wcmd).join('; '))}</pre><div class="row"><button class="btn pri" data-copy>Komutu kopyala</button><button class="btn" data-alldone>Hepsini kuruldu say</button><small>winget Windows 10/11'de hazır gelir. Winget'te olmayanlar (${L.filter(a=>!a.w&&!a.done).length}) için İndir'i kullan.</small></div></div>`:''}</section>
+    ${groups.map(([t,G])=>`<section class="sec"><h2>${E(t)}</h2><div class="list">${G.map(a=>`<div class="it${a.done?' done':''}" data-id="${a.id}">
+      <button class="ck" data-done="${a.id}" role="checkbox" aria-checked="${a.done}" aria-label="${E(a.n)} kuruldu"><i>${SV.chk}</i></button>${ico(a)}
+      <div class="nm"><b>${E(a.n)}</b><small>${E(a.note||how(a))}${a.w?' · winget':''}</small></div>
+      <button class="dl" data-dl="${a.id}" aria-label="${E(a.n)} — indir" title="${E(how(a))}">${SV.dl}<span>${a.done?'Tekrar indir':'İndir'}</span></button>
+      <button class="more" data-more="${a.id}" aria-label="${E(a.n)} — diğer işlemler" aria-haspopup="menu">${SV.more}</button></div>`).join('')}</div></section>`).join('')}`}
+function paintNote(){const win=/Windows/i.test(navigator.userAgent),mob=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  $('#note').innerHTML=mob?`<p class="warn">Telefondasın: listeni buradan düzenleyebilirsin; indirmeler için bu sayfayı formatladığın <b>bilgisayarda</b> aç.</p>`:!win?`<p class="warn">Bu bağlantılar Windows kurulum dosyaları. Windows bilgisayarda aç.</p>`:''}
+
+/* ── menü ── */
+function menu(id,btn){$('.menu')?.remove();const a=S.apps.find(x=>x.id===id);if(!a)return;const m=document.createElement('div');m.className='menu';m.setAttribute('role','menu');
+  m.innerHTML=`${a.p?`<a role="menuitem" href="${E(a.p)}" target="_blank" rel="noopener">Resmi sayfayı aç</a>`:''}${a.w?`<button role="menuitem" data-m="w">winget komutunu kopyala</button>`:''}<button role="menuitem" data-m="e">Düzenle</button><button role="menuitem" class="red" data-m="x">Listeden çıkar</button>`;
+  document.body.appendChild(m);const r=btn.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-8))+'px';m.style.top=(r.bottom+m.offsetHeight+6>innerHeight?r.top-m.offsetHeight-4:r.bottom+4)+'px';
+  anim(m,[{opacity:0,scale:'.97'},{opacity:1,scale:'1'}],{duration:160,easing:'ease-out'});m.querySelector('a,button').focus();
+  const close=()=>{m.remove();removeEventListener('pointerdown',pd,true);removeEventListener('keydown',kd,true)},pd=e=>{if(!m.contains(e.target))close()},kd=e=>{const it=$$('a,button',m),i=it.indexOf(document.activeElement);
+    if(e.key==='Escape'){close();btn.focus()}else if(e.key==='ArrowDown'){e.preventDefault();it[(i+1)%it.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();it[(i-1+it.length)%it.length].focus()}};
+  setTimeout(()=>{addEventListener('pointerdown',pd,true);addEventListener('keydown',kd,true)});
+  m.addEventListener('click',async e=>{const k=e.target.closest('[data-m]')?.dataset.m;if(e.target.closest('a'))return close();if(!k)return;close();
+    if(k==='w'){toast(await copy(wcmd(a))?'Komut kopyalandı':'Kopyalanamadı')}else if(k==='e')sheet('own',a);
+    else if(k==='x'){const i=S.apps.indexOf(a);S.apps.splice(i,1);save();render();toast(`${a.n} listeden çıkarıldı`)}})}
+
+/* ── ekle penceresi: Katalog / Kendi uygulaman ── */
+function sheet(tab='cat',edit=null){$('.bg')?.remove();const bg=document.createElement('div');bg.className='bg';let q='',cf='';
+  bg.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${edit?'Düzenle':'Uygulama ekle'}"><header><h2>${edit?'Düzenle':'Uygulama ekle'}</h2><button class="x" data-x aria-label="Kapat">×</button></header>
+    ${edit?'':`<div class="tabs" role="tablist"><button role="tab" data-t="cat">Katalog</button><button role="tab" data-t="own">Kendi uygulamam</button></div>`}<div class="pane"></div><footer><button class="btn" data-x>${edit?'Vazgeç':'Bitti'}</button>${edit||tab==='own'?'<button class="btn pri" data-save>Kaydet</button>':''}</footer></div>`;
+  document.body.appendChild(bg);const pane=$('.pane',bg);anim(bg,[{opacity:0},{opacity:1}],{duration:180});anim($('.sh',bg),[{opacity:0,translate:'0 14px',scale:'.97'},{opacity:1,translate:'0 0',scale:'1'}],{duration:340,easing:'cubic-bezier(.3,1.2,.5,1)'});
+  const close=()=>{removeEventListener('keydown',kd,true);bg.remove();render()},kd=e=>{if(e.key==='Escape'&&bg.isConnected){e.stopPropagation();close()}};addEventListener('keydown',kd,true);
+  const catList=()=>{const nq=q.toLocaleLowerCase('tr');return CAT.filter(c=>(!cf||c.c===cf)&&(!nq||c.n.toLocaleLowerCase('tr').includes(nq)))};
+  const paintCat=()=>{const L=catList();$('.cat',pane).innerHTML=L.length?L.map(c=>{const i=has(c.n);return`<button class="ci${i?' in':''}" data-ci="${E(c.n)}" aria-pressed="${i}">${ico(c)}<span style="min-width:0"><b>${E(c.n)}</b><small>${i?'Listende':how(c)}</small></span><i class="pl" aria-hidden="true">${i?'✓':'+'}</i></button>`}).join('')
+    :`<p style="font-size:14px;color:var(--ink2);grid-column:1/-1">Katalogda yok — <button class="btn" data-t="own" style="height:32px">kendin ekle</button></p>`};
+  const show=t=>{tab=t;$$('[data-t]',bg).forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-selected',b.dataset.t===t)});$('footer',bg).innerHTML=`<button class="btn" data-x>${edit?'Vazgeç':t==='own'?'Vazgeç':'Bitti'}</button>${t==='own'?'<button class="btn pri" data-save>Kaydet</button>':''}`;
+    if(t==='cat'){pane.innerHTML=`<label class="srch">${SV.s}<input type="search" placeholder="Ara (ör. Steam, Python)" aria-label="Katalogda ara" value="${E(q)}"></label>
+      <div class="chips" role="group" aria-label="Kategori"><button data-cf="" class="${cf?'':'on'}">Hepsi</button>${CATS.map(([k,n])=>`<button data-cf="${k}" class="${cf===k?'on':''}">${n}</button>`).join('')}</div><div class="cat"></div>`;
+      paintCat();const inp=$('input',pane);inp.addEventListener('input',()=>{q=inp.value;paintCat()});setTimeout(()=>inp.focus(),40)}
+    else{const a=edit||{};pane.innerHTML=`<label class="f">Uygulamanın adı<input name="n" value="${E(a.n||'')}" placeholder="ör. Razer Synapse" required></label>
+      <label class="f">İndirme bağlantısı <small>kurulum dosyasının (.exe/.msi) ya da resmi indirme sayfasının adresi</small><input name="u" type="url" value="${E(a.u||a.p||'')}" placeholder="https://…"></label>
+      <label class="f">winget kimliği <small>isteğe bağlı — varsa tek komutla kurulanlara katılır (ör. Razer.Synapse3)</small><input name="w" value="${E(a.w||'')}" placeholder="Yayıncı.Uygulama" autocomplete="off" spellcheck="false"></label>
+      <label class="f">Not <small>isteğe bağlı — ör. lisans anahtarı nerede, hangi ayar</small><input name="note" value="${E(a.note||'')}" placeholder="ör. ayarları Google Drive'dan geri yükle"></label>`;setTimeout(()=>$('input',pane).focus(),40)}};
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-x]'))return close();const t=e.target.closest('[data-t]');if(t)return show(t.dataset.t);
+    const c=e.target.closest('[data-cf]');if(c){cf=c.dataset.cf;$$('[data-cf]',bg).forEach(b=>b.classList.toggle('on',b===c));return paintCat()}
+    const ci=e.target.closest('[data-ci]');if(ci){const it=CAT.find(x=>x.n===ci.dataset.ci);if(has(it.n)){S.apps=S.apps.filter(a=>a.n.toLocaleLowerCase('tr')!==it.n.toLocaleLowerCase('tr'))}else S.apps.push(norm(it));save();paintCat();return}
+    if(e.target.closest('[data-save]')){const n=$('[name=n]',pane).value.trim(),u=$('[name=u]',pane).value.trim(),w=$('[name=w]',pane).value.trim().replace(/^winget\s+install\s+(-e\s+)?(--id\s+)?/i,''),note=$('[name=note]',pane).value.trim();
+      if(!n){$('[name=n]',pane).focus();return toast('Bir ad yaz')}const url=u&&!/^[a-z-]+:/i.test(u)?'https://'+u:u,isFile=/\.(exe|msi|msix|zip)(\?|$)/i.test(url)||/download|installer|dl\./i.test(url);
+      const o={n,w,note,u:isFile?url:'',p:isFile?(edit?.p||''):url,c:edit?.c||'tool',s:edit?.s||''};
+      if(edit)Object.assign(edit,o);else S.apps.push(norm(o));save();close();toast(edit?'Kaydedildi':`${n} eklendi`)}});
+  show(edit?'own':tab)}
+
+/* ── olaylar ── */
+document.addEventListener('click',async e=>{const t=e.target;
+  if(t.closest('[data-add]'))return sheet('cat');
+  if(t.closest('[data-starter]')){STARTER.forEach(n=>{const c=CAT.find(x=>x.n===n);if(c&&!has(n))S.apps.push(norm(c))});save();render();return toast(`${STARTER.length} uygulama eklendi`)}
+  const d=t.closest('[data-dl]');if(d){const a=S.apps.find(x=>x.id===d.dataset.dl);if(a)download(a);return}
+  const ck=t.closest('[data-done]');if(ck){const a=S.apps.find(x=>x.id===ck.dataset.done);a.done=!a.done;save();render();$(`[data-done="${a.id}"]`)?.focus();
+    if(a.done)anim($(`[data-done="${a.id}"] i`),[{scale:'.6'},{scale:'1.15'},{scale:'1'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.3)'});return}
+  const m=t.closest('[data-more]');if(m)return menu(m.dataset.more,m);
+  if(t.closest('[data-bulk]')){const b=$('.bulk');b.classList.toggle('open');t.closest('[data-bulk]').setAttribute('aria-expanded',b.classList.contains('open'));if(b.classList.contains('open'))anim($('.cmd'),[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'});return}
+  if(t.closest('[data-copy]')){return toast(await copy($('#wcmd').textContent)?'Komut kopyalandı — Terminal\'e yapıştır':'Kopyalanamadı — metni elle seç')}
+  if(t.closest('[data-alldone]')){S.apps.forEach(a=>{if(a.w)a.done=true});save();render();return toast('winget ile kurulanlar işaretlendi')}
+  if(t.closest('[data-all]')){const L=S.apps.filter(a=>!a.done&&(a.u||a.p));toast(`${L.length} uygulama açılıyor — tarayıcı “birden çok indirme” izni sorarsa İzin ver`);L.forEach((a,i)=>setTimeout(()=>download(a),i*900));return}
+  const r=t.closest('[data-reset]');if(r){if(r.dataset.arm!=='1'){r.dataset.arm='1';r.textContent='Emin misin? İşaretler sıfırlanır';setTimeout(()=>{if(r.isConnected){r.dataset.arm='';r.textContent='Yeni kurulum'}},4000);return}
+    S.apps.forEach(a=>a.done=false);S.round=(S.round||0)+1;save();render();toast('İşaretler sıfırlandı — iyi kurulumlar')}});
+addEventListener('storage',e=>{if(e.key==='notlar:theme'){try{document.documentElement.dataset.theme=JSON.parse(e.newValue)}catch{}}});
+
+/* ── giriş + bulut (format sonrası liste kaybolmasın) ── */
+const FB={apiKey:'AIzaSyDpJc9g4XDBq32T9Pf1UKbuhzRmnx__mak',authDomain:'apps-f1cfd.firebaseapp.com',projectId:'apps-f1cfd'};
+const OWNER='batulekesiz28@gmail.com',CLOUD=/^https?:$/.test(location.protocol)&&!new URLSearchParams(location.search).has('local');
+function gate(st,msg){const g=$('#gate');g.hidden=false;$('#gSpin').hidden=st!=='loading';$('#gBtn').hidden=!(st==='signin'||st==='error');$('#gOut').hidden=st!=='denied';$('#gMsg').innerHTML=msg??(st==='loading'?'Bağlanıyor…':'Listen bulutta saklanır; devam etmek için giriş yap.')}
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+$('#gBtn').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await firebase.auth().signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))return firebase.auth().signInWithRedirect(p);if(e.code!=='auth/popup-closed-by-user')gate('error','Giriş başarısız: '+(e.code||e.message))}};
+$('#gOut').onclick=()=>firebase.auth().signOut();
+paintNote();render();
+(async()=>{if(!CLOUD){$('#sync').textContent='Bu cihazda kayıtlı.';return}
+  gate('loading');try{const b='https://www.gstatic.com/firebasejs/10.12.2/';if(!window.firebase?.firestore){await loadScript(b+'firebase-app-compat.js');await Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')])}}
+  catch{$('#gate').hidden=true;$('#sync').textContent='Buluta bağlanılamadı — liste bu cihazda kayıtlı.';return}
+  if(!firebase.apps.length)firebase.initializeApp(FB);const fs=firebase.firestore();
+  firebase.auth().onAuthStateChanged(u=>{if(!u)return gate('signin');if((u.email||'').toLowerCase()!==OWNER)return gate('denied',`<b>${E(u.email)}</b> bu alana erişemez.`);
+    $('#gate').hidden=true;doc=fs.collection('hub').doc('kurulum');let first=true;
+    doc.onSnapshot(s=>{const d=s.data();if(first){first=false;const local=S.apps;
+        if(d?.apps){S.apps=d.apps.map(norm);S.round=d.round||0;for(const a of local)if(!has(a.n))S.apps.push(a);if(local.some(a=>!d.apps.some(x=>x.n===a.n)))save();else ls('kurulum:v1',S)}else if(local.length)save();
+        $('#sync').textContent='Bulutta kayıtlı — format sonrası da burada.';if(!$('.bg'))render();return}
+      if(d?.apps&&!s.metadata.hasPendingWrites){S.apps=d.apps.map(norm);S.round=d.round||0;ls('kurulum:v1',S);if(!$('.bg')&&!$('.menu'))render()}},()=>{$('#sync').textContent='Bulut okunamadı — liste bu cihazda kayıtlı.'})})})();
+</script>
+</body>
+</html>

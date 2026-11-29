@@ -160,6 +160,13 @@
    "icon": "car",
    "color": "amber",
    "desc": "Oyun: üçüncü şahıs şehir sürüşü — geniş, canlı şehir, trafik, drift, rampalar · Kaçış modu: bütün arabalar sana çarpmaya çalışır, sen kaç · para topla, garajda yeni arabalar al · gün batımı, gündüz, gece"
+  },
+  {
+   "slug": "kurulum",
+   "name": "Kurulum",
+   "icon": "download",
+   "color": "blue",
+   "desc": "Format sonrası uygulamalarını geri yükle: listene eklediğin programların altında İndir düğmesi (resmi kurulum dosyası), tek komutla hepsini kur (winget), kuruldu işaretleri · bulutta saklanır"
   }
  ]
 }

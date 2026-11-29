@@ -6836,5 +6836,42 @@
     "fix": "başlık yukarı alındı"
    }
   ]
+ },
+ {
+  "at": "2026-11-29T10:00",
+  "change": "Yeni uygulama: Kurulum — format sonrası programlarını geri yükle. Listene eklediğin her uygulamanın yanında İndir düğmesi var; istersen hepsini tek komutla (winget) kurarsın. Kuruldu işaretleri, hazır katalog, kendi uygulamanı ekleme; liste bulutta saklanır.",
+  "scores": {
+   "kurulum telefon": {
+    "before": 0,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 0,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "kurulum",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Gizli giriş katmanı tıklamaları engelliyordu",
+    "fix": "gizliyken tamamen kaldırılıyor"
+   },
+   {
+    "app": "kurulum",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Katalogda kategori çipleri eziliyordu",
+    "fix": "satır yükseklikleri sabitlendi"
+   },
+   {
+    "app": "kurulum",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Önerilen paket metni sıkışıktı",
+    "fix": "satır aralığı açıldı"
+   }
+  ]
  }
 ]

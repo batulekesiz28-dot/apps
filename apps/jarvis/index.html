@@ -208,7 +208,7 @@ function connect(){clearTimeout(retryT);try{ws=new WebSocket(URL_WS)}catch{retur
   ws.onerror=()=>{}}
 function later(){clearTimeout(retryT);retryT=setTimeout(connect,Math.min(8000,1500+retry++*1000))}
 const send=m=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true}return false};
-const NEED='2026.11.29h',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
+const NEED='2026.11.30a',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
 function setSt(s,t){const e=$('#st');e.dataset.s=s;e.querySelector('span').textContent=t}
 
 let lastMsg=Date.now();
@@ -482,6 +482,7 @@ function srcHTML(items){return items.slice(0,6).map(x=>`<a href="${esc(x.u)}" ta
 function srcList(r,items){if(!items?.length)return;let d=r.el.querySelector('.srcs');if(!d){d=document.createElement('div');d.className='srcs';r.el.appendChild(d)}d.innerHTML=srcHTML(items);const c=$('#srcs');c.innerHTML=srcHTML(items);c.hidden=false}
 /* ── GİZLİ ÖZELLİKLER (ekran tarafı) ── “gizli özellikler” de ya da ? tuşuna bas → liste */
 const TIPS=[
+ ['Her yerden (masaüstü)',[['Alt+J','her uygulamada mini bar · ChatGPT/Gemini Alt+Space gibi'],['Metni seç → Alt+J → Düzelt','seçili metni düzelt/özetle/çevir, “Yerine yaz” · Raycast'],['🖥 düğmesi','ekranını da görür · Copilot Vision'],['Her sabah 9’da hava durumunu ve maçları söyle','rutin: o saatte kendisi yapar · ChatGPT Tasks'],['Rutinlerim','listele / “1. rutini sil”'],['Telefondan komut almayı aç','ntfy ile telefondan iş ver · OpenClaw'],['Başlangıca ekle','Windows açılınca pencere olmadan başlar']]],
  ['Zaman',[['5 dakika sonra çayı hatırlat','zamanlayıcı · Siri'],['Akşam 7’de spor hatırlat','saatli hatırlatma'],['Pomodoro başlat','25 dk odak'],['Zamanlayıcıları göster','kalan süre'],['Zamanlayıcıyı iptal et',''],['Yarın sabah 9’da beni uyandır','alarm']]],
  ['Hesap & çevirme',[['250’nin yüzde 18’i kaç','hesap · Raycast'],['15 çarpı 23',''],['100 dolar kaç TL','güncel kur'],['5 mil kaç km','birim'],['100 fahrenheit kaç derece',''],['800 liraya yüzde 10 bahşiş ve 4 kişiye böl','hesap bölme']]],
  ['Dünya',[['Hava nasıl','Open-Meteo'],['Yarın yağmur yağacak mı',''],['Ankara’da yaşıyorum','şehrini öğret'],['Merhaba İngilizcesi ne','çeviri'],['Mütevazı ne demek','TDK sözlük'],['Günaydın','sabah özeti · Alexa']]],

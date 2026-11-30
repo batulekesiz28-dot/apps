@@ -131,3 +131,63 @@ Kaynaklar: ESPN gizli API rehberi (zuplo.com), DuckDuckGo 202 engeli (DuckDuckGo
 - Sohbet yolu: selamlaşma/duygu/fikir cümleleri araç kullanmadan, kısa ve samimi cevaplanır.
 - İki dil: yapay zekâ dinlemesi dil kilitsiz (Whisper otomatik dil + kelime ipucu); tarayıcı tanıması sadece Türkçe olduğu için anahtar varsa varsayılan yapay zekâ dinlemesi.
 
+
+## 50 asistan incelemesi → Jarvis'e ne aldık (2026-11-30)
+
+Kullanıcı: “sadece AppShell'de kalmasın, mini bar olarak her yerden açılsın, her işimi yaptırabileyim; en popüler 50 Jarvis'i incele, farklı yaptıklarını uygula.”
+Kaynaklar: ürün sayfaları/el kitapları (Raycast Manual), haber/inceleme yazıları (Windows Central, 9to5Mac, MacRumors, TechTarget, Zapier, DataCamp), GitHub/PyPI projeleri, Reddit derlemeleri (Vellum). Instagram/YouTube videoları izlenemedi; videolarda en çok gösterilen “Iron Man Jarvis” projeleri GitHub tarafından incelendi.
+
+| # | Asistan | Farklı yaptığı | Jarvis'te |
+|---|---|---|---|
+| 1 | ChatGPT masaüstü | Alt+Space ile her uygulamanın üstünde küçük pencere | **Masaüstü bar, Alt+J** ✓ |
+| 2 | ChatGPT Tasks | “her sabah…” işi o saatte kendisi yapar | **Rutinler** (`parse_job`, `jobs_loop`) ✓ |
+| 3 | ChatGPT agent mode (Operator) | tarayıcıda uzun iş, onayla | tarayıcı araçları + onay (vardı) |
+| 4 | GPT-Live | tam çift yönlü ses (konuşurken dinler) | sohbet modu (vardı); söz kesme: kısayol konuşmayı susturur ✓ |
+| 5 | Gemini Windows | Alt+Space hızlı açılış | bar (Alt+J, yedek Ctrl+Alt+J / Alt+Space) ✓ |
+| 6 | Gemini Live | ekran/kamera paylaşımı | **🖥 ekranımı da gör** ✓ |
+| 7 | Gemini “proactive audio” | gereksiz sese cevap vermez | uyandırma kelimesi (vardı) |
+| 8 | Microsoft Copilot | “Hey Copilot” + Vision + Actions | uyandırma + ekran + ajan (vardı/✓) |
+| 9 | Copilot Actions/Cowork | onayla yerel dosyada iş | onay kartı; **bar'da Evet/Hayır** ✓ |
+| 10 | Click to Do | ekrandaki şeye göre işlem | seçili metin işlemleri ✓ |
+| 11 | Claude masaüstü | hızlı giriş penceresi | bar ✓ |
+| 12 | Claude computer use / Cowork | ekran görerek fare/klavye | screenshot+click (vardı) |
+| 13 | Claude Code | kod yazıp çalıştırır | run_python, create_tool (vardı) |
+| 14 | Codex background computer use | işi arka planda yapar, sen çalışırsın | **bar gizlenir, iş bitince bildirim** ✓ |
+| 15 | Siri (yeni) | ekran farkındalığı, uygulama içi eylem | ekran + kısayollar |
+| 16 | Apple Shortcuts | adımları birleştirme | “X dediğimde Y” (vardı) |
+| 17 | Alexa+ | rutinler, ajan web işleri | rutinler ✓ |
+| 18 | Google Assistant | rutinler | rutinler ✓ |
+| 19 | Bixby | cihaz ayarları | ms-settings kısayolları (vardı) |
+| 20 | Raycast Quick AI | **seçili metin bağlamı** | ✓ `grab_selection` |
+| 21 | Raycast AI Commands | **sonucu seçimin yerine yaz** | **Yerine yaz** ✓ |
+| 22 | Raycast Quick Fix | tek tuşla yazım düzelt | “Düzelt” çipi ✓ |
+| 23 | Raycast Screen Awareness | ekran hakkında sor | 🖥 ✓ |
+| 24 | Alfred | iş akışları, kısayol | alias (vardı) |
+| 25 | PowerToys Run / Command Palette | her yerden başlatıcı | bar ✓ |
+| 26 | Flow Launcher | hızlı arama + eklenti | bar + araçlar |
+| 27 | Perplexity Assistant | kaynaklı cevap | araştırma + kaynak listesi (vardı) |
+| 28 | Perplexity Comet | tarayıcı ajanı | Browser araçları (vardı) |
+| 29 | Opera Neon / Fellou | tarayıcıda görev | aynı |
+| 30 | Manus | bulutta uzun görev | arka planda iş + bildirim ✓ |
+| 31 | Genspark | çok adımlı plan | plan aracı (vardı) |
+| 32 | OpenClaw | **telefondan mesajla iş**, heartbeat, beceriler, MEMORY.md | **ntfy ile telefondan komut** ✓, rutinler ✓, kendi araçları/hafıza (vardı) |
+| 33 | Personal Jarvis | fare/klavyedeyken **ekran kenarı çerçevesi**, ajan yönlendirici | **kırmızı kontrol çerçevesi** ✓, `route` (vardı) |
+| 34 | Open Interpreter | yerelde kod, onaylı | run_python onaylı (vardı) |
+| 35 | Leon AI | yerel, modüler beceri | araçlar |
+| 36 | OpenVoiceOS / Mycroft | uyandırma, beceri | uyandırma (vardı) |
+| 37 | Home Assistant Assist | ev cihazları, yerel ses | — (cihaz yok) |
+| 38 | Rhasspy / Willow | çevrimdışı ses | — |
+| 39 | Khoj | notlarında arama | — (AppShell Notlar'da) |
+| 40 | Letta / MemGPT | uzun süreli hafıza | hafiza.json (vardı) |
+| 41 | Rewind / Limitless | geçmişi hatırla | — (gizlilik) |
+| 42 | Microsoft Recall | ekran zaman çizelgesi | — (gizlilik) |
+| 43 | Jan.ai | yerel model | — |
+| 44 | Pi | samimi sohbet | sohbet yolu (vardı) |
+| 45 | Rabbit R1 (LAM, teach mode) | göstererek öğret | alias (kısmen) |
+| 46 | Humane AI Pin | (başarısız) ders: ekransız her şey zor | bar = görünür arayüz ✓ |
+| 47 | Zapier Agents / n8n | tetikleyici + entegrasyon | rutinler + telefon ✓ |
+| 48 | Tasker / AutoHotkey | makro/kısayol | alias + global kısayol ✓ |
+| 49 | Vellum | kapsamlı izin, kimlik | onay kuralları; telefondan riskli iş YAPILMAZ ✓ |
+| 50 | PanPenek JarvisAi / ArhanCodes / TopMyster / Project JARVIS / HuggingGPT | 31 araç, ekran görme, uyandırma, metin yedeği, görev planlama | büyük kısmı vardı |
+
+**Uygulananlar (jarvis.py 2026.11.30a):** masaüstü mini bar `run_bar`/`Bar` (tkinter, Python'la gelir; çekirdek arka iş parçacığında), global kısayol `_hotkey_thread` (RegisterHotKey: Alt+J → Ctrl+Alt+J → Alt+Space), seçili metin `grab_selection` (Ctrl+C + pano sırası, terminalde yapılmaz, eski pano geri konur), `SEL_ACTS` çipleri, `paste_into` yerine yaz, ses kaydı MCI → `handle_stt`, sesli yanıt `handle_tts` → MCI, kontrol çerçevesi `Bar.control`, bildirim `Bar.toast`, rutinler `parse_job`/`jobs_cmd`/`jobs_loop`, telefondan komut `phone_cmd`/`_phone_reader`/`_phone_say` (ntfy, `HeadSession` onaylı işi yapmaz), Windows açılışı `autostart` (pythonw + .lnk, .bat YOK), ikinci kez başlatınca `GET /bar` çalışan barı açar.

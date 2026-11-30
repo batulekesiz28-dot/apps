@@ -7,6 +7,7 @@ extensions/*/_metadata/
 # Jarvis: kişisel ayarlar, anahtar, hafıza, tarayıcı profili (sadece kullanıcının bilgisayarında)
 jarvis/ayarlar.json
 jarvis/hafiza.json
+jarvis/bar_gecmis.json
 jarvis/tarayici-profili/
 jarvis/ekran/
 jarvis/.venv/

@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.29h"
+VERSION = "2026.11.30a"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1019,6 +1019,10 @@ def secret(s, raw):
     # 0) liste
     if re.fullmatch(r"(gizli özellikler(in)?|gizli komutlar(ın)?|neler yapabilirsin|ne yapabiliyorsun|yardım|komutlar)( neler| ne)?", s):
         return TIPS, "tips"
+    # 0b) masaüstü: rutinler (“her gün 9'da …”), telefondan komut, Windows açılınca başlat
+    r = desk_cmd(s)
+    if r:
+        return r
     # 1) zamanlayıcı / hatırlatıcı
     if re.fullmatch(r"(zamanlayıcı(lar)?|hatırlatma(lar)?|sayaç(lar)?)(ı|ları|m|larım)?\s*(göster|listele|ne kadar kaldı|neler)|ne kadar kaldı", s):
         T = sorted(_timers(), key=lambda t: t["at"])
@@ -2765,6 +2769,10 @@ CREATIVE = re.compile(r"\b(şiir|hikaye|hikâye|masal|şarkı sözü|mesaj|metin
 
 def route(text):
     """'answer' (araştırarak cevap), 'write' (internetsiz yaz/çevir), 'agent' (bilgisayarda iş)."""
+    if "\n[Seçili metin]\n" in text:  # bardan seçili metinle: yön sadece isteğe göre (seçili metnin içindeki kelimeler yanıltmasın)
+        instr = text.split("\n[Seçili metin]\n")[0]
+        r = route(instr)
+        return "write" if r != "write" and re.search(r"özet|düzelt|çevir|açıkla|anlat|cevap|yanıt|kısalt|madde|yeniden yaz|iyileştir|ton", instr, re.I) else r
     t = re.sub(r"^(hey |hay )?jarvis[, ]*", "", text.strip(), flags=re.I)
     end = re.sub(r"(\s+(lütfen|hemen|jarvis|bakalım|artık))+$", "", t.strip(" .!?"), flags=re.I)
     if PC_REF.search(t) or ACT.search(end) or re.search(r"\b(hatırlat|anımsat|not al|uyandır|randevu al|sipariş ver)\w*", t, re.I):
@@ -3680,6 +3688,10 @@ async def on_conn(r, w):
             w.write(f"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {acc}\r\n\r\n".encode())
             await w.drain()
             await handler(WsConn(r, w))
+        elif lines[0].split(" ")[1:2] == ["/bar"]:  # ikinci kez başlatılınca: çalışan Jarvis'in barını aç
+            if BAR["q"] is not None:
+                BAR["q"].put({"t": "_show", "hwnd": None, "sel": ""})
+            w.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok"); await w.drain()
         else:
             body = ui_html()
             w.write(f"HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
@@ -3754,6 +3766,905 @@ async def update_loop():
         await try_update()
 
 
+# ═════════════════════════ MASAÜSTÜ (AppShell'siz): mini bar · rutinler · telefondan komut · başlangıçta açılma ═════════════════════════
+# Araştırma (docs/JARVIS.md “50 asistan”): ChatGPT/Gemini/Copilot Alt+Space ile her yerden açılan küçük pencere; Raycast seçili metni
+# bağlam alır ve sonucu yerine yazar; Personal Jarvis fare/klavyeyi kullanırken ekranın kenarını boyar; OpenClaw telefondan mesajla iş
+# alır ve “heartbeat” ile kendiliğinden çalışır; ChatGPT Tasks her gün aynı saatte işi kendisi yapar. Hepsi EK PAKETSİZ: tkinter + ctypes.
+BAR = {"q": None, "sess": None, "hk": ""}
+
+
+class _QWS:
+    """Session'ın gönderdiklerini bir kuyruğa yazar (masaüstü bar)."""
+    def __init__(self, q):
+        self.q = q
+
+    async def send(self, s):
+        try:
+            self.q.put(json.loads(s))
+        except Exception:
+            pass
+
+
+class _Collect:
+    """Ekransız çalışma (rutin, telefon): yanıt metnini toplar."""
+    def __init__(self):
+        self.out, self.err, self.src = [], "", []
+
+    async def send(self, s):
+        try:
+            m = json.loads(s)
+        except Exception:
+            return
+        t = m.get("t")
+        if t in ("delta", "quick"):
+            self.out.append(m.get("text") or "")
+        elif t == "error":
+            self.err = m.get("msg") or ""
+        elif t == "src":
+            self.src = [x.get("u") for x in m.get("items") or []][:3]
+
+
+class HeadSession(Session):
+    """Onay isteyen iş ekransızken YAPILMAZ (telefondan/rutinden gelen istek bilgisayarda riskli bir şey yaptıramaz)."""
+    async def ask(self, rid, title, detail):
+        await self.send(t="note", id=rid, text=f"Onay gerekiyordu ({title}); ekransızken yapılmaz — bilgisayarda Jarvis'ten iste.")
+        return False
+
+
+async def run_head(text, sess=None):
+    c = _Collect()
+    s = sess or HeadSession(c)
+    s.ws = c
+    await handle_say(s, "h" + secrets.token_hex(3), text)
+    out = re.sub(r"\*\*|__|^#+\s*", "", "".join(c.out).strip(), flags=re.M)
+    return (out or c.err or "Bitti.") + (("\n" + "\n".join(c.src)) if c.src and out else "")
+
+
+# ── rutinler: “her gün 9'da hava durumunu söyle” → o saatte kendisi yapar ve haber verir ──
+GUNLER = {"pazartesi": 0, "salı": 1, "çarşamba": 2, "perşembe": 3, "cuma": 4, "cumartesi": 5, "pazar": 6}
+
+
+def saat_ek(h, m):
+    """09:00'da, 10:30'da, 07:15'te, 08:20'de, 19:00'da (Türkçe okunuşa göre bulunma eki)."""
+    D = {0: "da", 1: "de", 2: "de", 3: "te", 4: "te", 5: "te", 6: "da", 7: "de", 8: "de", 9: "da"}
+    T = {0: "da", 10: "da", 20: "de", 30: "da", 40: "ta", 50: "de"}
+    n = m or h
+    return D[n % 10] if n % 10 else T.get(n % 60 if m else (n % 100 if n < 100 else 0), "da")
+
+
+def parse_job(s):
+    m = re.fullmatch(r"(?:(hafta\s*içi|hafta\s*sonu)\s+)?her\s+(gün|sabah|öğlen|akşam|gece|hafta\s*içi|hafta\s*sonu|pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)\w*"
+                     r"(?:\s+(sabah|öğlen|öğleden sonra|akşam|gece))?(?:\s+(?:saat\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*'?(?:d|t)[ae])?\s*,?\s+(.{3,300})", s)
+    if not m:
+        return None
+    w, hh, mm, what = m.group(1) or (m.group(3) if m.group(2) == "gün" and m.group(3) and not m.group(4) else m.group(2)), m.group(4), m.group(5), m.group(6).strip(" .")
+    days = [0, 1, 2, 3, 4] if "içi" in w else [5, 6] if "sonu" in w else [GUNLER[w]] if w in GUNLER else list(range(7))
+    h = int(hh) if hh else {"sabah": 9, "öğlen": 12, "öğleden sonra": 15, "akşam": 20, "gece": 22}.get(m.group(3) or w, 9)
+    if hh and re.search(r"akşam|gece|öğleden sonra", s) and h < 12:
+        h += 12
+    if h > 23:
+        return None
+    j = {"id": secrets.token_hex(3), "text": what, "h": h, "m": int(mm or 0), "days": days, "last": ""}
+    if not (MOCK and not LOOP):  # --hizli-test kaydetmez
+        cfg.setdefault("jobs", []).append(j); save_cfg()
+    gun = "her gün" if len(days) == 7 else "hafta içi her gün" if days == [0, 1, 2, 3, 4] else "hafta sonları" if days == [5, 6] else f"her {w}"
+    return f"Tamam, {gun} {h:02d}:{j['m']:02d}'{saat_ek(h, j['m'])} kendim yapıp haber vereceğim: {what}. (Rutinleri görmek için “rutinlerim”.)"
+
+
+def jobs_cmd(s):
+    J = cfg.setdefault("jobs", [])
+    if re.fullmatch(r"(rutin(ler)?(im)?|zamanlanmış görev(ler)?(im)?|otomatik görev(ler)?(im)?)\s*(neler|göster|listele)?", s):
+        if not J:
+            return "Kurulu rutin yok. Örnek: “her sabah 9'da hava durumunu ve bugünkü maçları söyle”."
+        D = "Pzt Sal Çar Per Cum Cmt Paz".split()
+        return "Rutinlerin: " + "; ".join(f"{i + 1}) {j['h']:02d}:{j['m']:02d} {'her gün' if len(j['days']) == 7 else ','.join(D[d] for d in j['days'])} — {j['text']}" for i, j in enumerate(J))
+    m = re.fullmatch(r"(\d+)\.?\s*rutin(i)?\s*(sil|kaldır|iptal et)|rutin(ler)?(i|leri)?\s*(hepsini\s*)?(sil|kaldır|iptal et)", s)
+    if m:
+        if m.group(1):
+            i = int(m.group(1)) - 1
+            if 0 <= i < len(J):
+                j = J.pop(i); save_cfg(); return f"Silindi: {j['text']}"
+            return "O numarada rutin yok."
+        n = len(J); cfg["jobs"] = []; save_cfg(); return f"{n} rutin silindi."
+    return None
+
+
+async def notify_all(title, text):
+    for s in list(SESS):
+        await s.send(t="alarm", text=f"{title}: {text}" if title else text, id="j" + secrets.token_hex(2))
+    if cfg.get("phone") and cfg.get("phone_topic"):
+        await asyncio.get_running_loop().run_in_executor(None, phone_post, text, title or "Jarvis")
+
+
+async def jobs_loop():
+    while True:
+        await asyncio.sleep(20)
+        now = datetime.datetime.now(); today = now.strftime("%Y-%m-%d")
+        for j in list(cfg.get("jobs", [])):
+            if now.weekday() in j["days"] and (now.hour, now.minute) >= (j["h"], j["m"]) and (now.hour * 60 + now.minute) - (j["h"] * 60 + j["m"]) < 30 and j.get("last") != today:
+                j["last"] = today; save_cfg()
+                log("rutin:", j["text"])
+                if re.search(r"hatırlat|uyar|haber ver", j["text"]):  # sadece hatırlatma: yapay zekâya gerek yok
+                    msg = re.sub(r"\s*(diye\s*)?(bana\s*)?(hatırlat|uyar|haber ver)\w*\s*$", "", j["text"]).strip() or j["text"]
+                    await notify_all("Hatırlatma", msg[0].upper() + msg[1:])
+                else:
+                    try:
+                        out = await asyncio.wait_for(run_head(j["text"]), 240)
+                    except Exception as e:
+                        out = f"Yapamadım: {str(e)[:120]}"
+                    await notify_all(f"Rutin · {j['text'][:40]}", out[:1500])
+
+
+# ── telefondan komut (ntfy.sh: ücretsiz, hesapsız; konu adı şifre gibi rastgele) ──
+def phone_topic():
+    if not cfg.get("phone_topic"):
+        cfg["phone_topic"] = "jarvis-" + secrets.token_hex(8); save_cfg()
+    return cfg["phone_topic"]
+
+
+def phone_post(text, title="Jarvis"):
+    try:
+        req = urllib.request.Request(f"https://ntfy.sh/{phone_topic()}", data=str(text)[:3800].encode("utf-8"), method="POST",
+                                     headers={"Title": title.encode("utf-8").decode("latin-1", "ignore") or "Jarvis", "Tags": "robot_face", "User-Agent": UA})
+        urllib.request.urlopen(req, timeout=15).read()
+    except Exception as e:
+        log("telefon gönderilemedi:", repr(e)[:120])
+
+
+PHONE = {"sess": None}
+
+
+def _phone_reader(loop):
+    since = str(int(time.time()))
+    while True:
+        if not cfg.get("phone"):
+            time.sleep(5); continue
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{phone_topic()}/json?since={since}", headers={"User-Agent": UA}), timeout=95)
+            for line in r:
+                if not cfg.get("phone"):
+                    break
+                try:
+                    e = json.loads(line)
+                except Exception:
+                    continue
+                since = e.get("id") or since
+                if e.get("event") != "message" or "robot_face" in (e.get("tags") or []) or (e.get("title") or "").startswith("Jarvis"):
+                    continue
+                txt = (e.get("message") or "").strip()
+                if txt:
+                    asyncio.run_coroutine_threadsafe(_phone_say(txt), loop)
+        except Exception:
+            time.sleep(8)
+
+
+async def _phone_say(txt):
+    log("telefondan:", txt)
+    if not PHONE["sess"]:
+        PHONE["sess"] = HeadSession(_Collect())
+    try:
+        out = await asyncio.wait_for(run_head(txt, PHONE["sess"]), 300)
+    except Exception as e:
+        out = f"Yapamadım: {str(e)[:150]}"
+    await asyncio.get_running_loop().run_in_executor(None, phone_post, out, "Jarvis")
+    for s in list(SESS):
+        await s.send(t="alarm", text=f"Telefondan: {txt[:60]} → {out[:200]}", id="p" + secrets.token_hex(2))
+
+
+def phone_cmd(s):
+    if re.fullmatch(r"telefon(dan)?\s*(komut|kontrol|bağlantı)\w*\s*(almayı|alma)?\s*(aç|başlat|etkinleştir)", s):
+        cfg["phone"] = True; save_cfg()
+        return (f"Telefondan komut açık. Telefona ücretsiz “ntfy” uygulamasını kur → + → konu adı: {phone_topic()} → oraya ne yazarsan yaparım, "
+                "cevabı oraya gönderiririm. Onay isteyen (silme, gönderme…) işler telefondan yapılmaz. Konu adını kimseyle paylaşma.")
+    if re.fullmatch(r"telefon(dan)?\s*(komut|kontrol|bağlantı)\w*\s*(almayı|alma)?\s*(kapat|durdur)", s):
+        cfg["phone"] = False; save_cfg(); return "Telefondan komut kapandı."
+    return None
+
+
+# ── Windows açılınca başlat (konsolsuz pythonw + kısayol; .bat YOK) ──
+def startup_lnk():
+    return pathlib.Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Startup" / "Jarvis.lnk"
+
+
+def autostart(on):
+    if not WIN or MOCK:
+        return "Sadece Windows'ta."
+    p = startup_lnk()
+    if not on:
+        try:
+            p.unlink()
+        except Exception:
+            pass
+        return "Windows açılışında başlamayacak."
+    exe = pathlib.Path(sys.executable)
+    pyw = exe.with_name("pythonw.exe") if exe.with_name("pythonw.exe").exists() else exe
+    ps = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:J_LNK);$s.TargetPath=$env:J_EXE;"
+          "$s.Arguments='\"'+$env:J_PY+'\"';$s.WorkingDirectory=$env:J_DIR;$s.Description='Jarvis (Alt+J)';$s.Save()")
+    env = {**os.environ, "J_LNK": str(p), "J_EXE": str(pyw), "J_PY": str(ROOT / "jarvis.py"), "J_DIR": str(ROOT)}
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], env=env, capture_output=True, text=True, timeout=20, creationflags=0x08000000)
+    return "Windows açılınca arka planda (pencere olmadan) başlayacak; Alt+J ile açılır." if p.exists() else f"Kısayol oluşturulamadı: {(r.stderr or '')[:120]}"
+
+
+def desk_cmd(s):
+    if re.fullmatch(r"(windows|bilgisayar)\s*açılınca\s*(başla|aç(ıl)?|çalış)\w*|başlangıca\s*ekle|otomatik\s*başlat\w*", s):
+        return autostart(True)
+    if re.fullmatch(r"(başlangıçtan|açılıştan)\s*(çıkar|kaldır)|otomatik\s*başlatmayı\s*kapat", s):
+        return autostart(False)
+    return jobs_cmd(s) or phone_cmd(s) or parse_job(s)
+
+
+# ── hızlı pano (ctypes; PowerShell'den ~20 kat hızlı) ──
+def cb_get():
+    if not WIN:
+        return clip_get()
+    u, k = ctypes.windll.user32, ctypes.windll.kernel32
+    u.GetClipboardData.restype = ctypes.c_void_p; k.GlobalLock.restype = ctypes.c_void_p; k.GlobalLock.argtypes = [ctypes.c_void_p]; k.GlobalUnlock.argtypes = [ctypes.c_void_p]
+    for _ in range(10):
+        if u.OpenClipboard(None):
+            break
+        time.sleep(0.02)
+    else:
+        return None
+    try:
+        h = u.GetClipboardData(13)
+        if not h:
+            return None
+        p = k.GlobalLock(h)
+        try:
+            return ctypes.wstring_at(p)
+        finally:
+            k.GlobalUnlock(h)
+    finally:
+        u.CloseClipboard()
+
+
+def cb_set(t):
+    if not WIN:
+        return clip_set(t)
+    u, k = ctypes.windll.user32, ctypes.windll.kernel32
+    k.GlobalAlloc.restype = ctypes.c_void_p; k.GlobalLock.restype = ctypes.c_void_p; k.GlobalLock.argtypes = [ctypes.c_void_p]
+    k.GlobalUnlock.argtypes = [ctypes.c_void_p]; u.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+    b = (str(t) + "\0").encode("utf-16-le")
+    h = k.GlobalAlloc(0x0042, len(b))
+    p = k.GlobalLock(h); ctypes.memmove(p, b, len(b)); k.GlobalUnlock(h)
+    for _ in range(10):
+        if u.OpenClipboard(None):
+            break
+        time.sleep(0.02)
+    else:
+        return
+    try:
+        u.EmptyClipboard(); u.SetClipboardData(13, h)
+    finally:
+        u.CloseClipboard()
+
+
+def grab_selection(hwnd):
+    """Kısayola basıldığı an öndeki uygulamada seçili metni al (Ctrl+C → oku → panoyu eski haline getir). Terminalde yapılmaz (Ctrl+C programı durdurur)."""
+    if not WIN or MOCK or not cfg.get("bar_sel", True):
+        return ""
+    u = ctypes.windll.user32
+    cls = ctypes.create_unicode_buffer(128); u.GetClassNameW(hwnd, cls, 128)
+    if cls.value in ("ConsoleWindowClass", "CASCADIA_HOSTING_WINDOW_CLASS", "mintty", "VirtualConsoleClass", "PuTTY"):
+        return ""
+    t0 = time.time()
+    while time.time() - t0 < 0.6 and any(u.GetAsyncKeyState(v) & 0x8000 for v in (0x12, 0x11, 0x10, 0x5B)):  # Alt/Ctrl/Shift/Win bırakılsın
+        time.sleep(0.02)
+    old, seq = cb_get(), u.GetClipboardSequenceNumber()
+    keys("ctrl", "c")
+    t0 = time.time()
+    while time.time() - t0 < 0.35 and u.GetClipboardSequenceNumber() == seq:
+        time.sleep(0.02)
+    if u.GetClipboardSequenceNumber() == seq:
+        return ""
+    sel = cb_get() or ""
+    if old is not None:
+        cb_set(old)
+    return sel.strip()[:8000]
+
+
+def paste_into(hwnd, text):
+    """Sonucu seçili metnin yerine yaz (Raycast “Replace Selection”)."""
+    if not WIN or MOCK:
+        return
+    cb_set(text)
+    u = ctypes.windll.user32
+    u.keybd_event(0x12, 0, 0, 0); u.SetForegroundWindow(hwnd); u.keybd_event(0x12, 0, 2, 0)
+    time.sleep(0.18)
+    keys("ctrl", "v")
+
+
+# ── mini bar (tkinter: Python'la gelir) ──
+CONTROL_TOOLS = {"click", "type_text", "press_keys"}
+SEL_ACTS = [("Özetle", "Aşağıdaki metni kısaca, maddelerle özetle."), ("Düzelt", "Aşağıdaki metnin yazım ve dil bilgisi hatalarını düzelt. Sadece düzeltilmiş metni yaz, açıklama ekleme."),
+            ("Çevir", "Aşağıdaki metni çevir: Türkçeyse İngilizceye, değilse Türkçeye. Sadece çeviriyi yaz."), ("Açıkla", "Aşağıdakini sade bir dille açıkla."),
+            ("Cevap yaz", "Aşağıdaki mesaja kısa ve doğal bir cevap yaz. Sadece cevabı yaz.")]
+
+
+def run_bar():
+    """Ana iş parçacığında bar; çekirdek (asyncio) arka iş parçacığında. Bar kapanırsa Jarvis de kapanır."""
+    import queue, tkinter as tk
+    q = queue.Queue(); BAR["q"] = q
+
+    def core():
+        try:
+            asyncio.run(main())
+        except OSError as e:
+            if getattr(e, "errno", None) in (98, 10048, 48) or getattr(e, "winerror", None) == 10048:
+                q.put({"t": "_busy"})
+            else:
+                q.put({"t": "_fatal", "msg": str(e)})
+        except Exception as e:
+            q.put({"t": "_fatal", "msg": repr(e)})
+    threading.Thread(target=core, daemon=True).start()
+    if WIN and "--kisayolsuz" not in sys.argv:
+        threading.Thread(target=_hotkey_thread, args=(q,), daemon=True).start()
+    Bar(tk, q).run()
+
+
+def bar_ok():
+    """Masaüstü bar: Windows'ta varsayılan (kapatmak için --barsiz); başka sistemde --bar ile."""
+    if "--barsiz" in sys.argv or "--hizli-test" in sys.argv:
+        return False
+    if not (WIN or "--bar" in sys.argv):
+        return False
+    try:
+        import tkinter  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def _hotkey_thread(q):
+    u = ctypes.windll.user32
+    hk = cfg.get("hotkey") or "Alt+J"
+    combos = [(1, 0x4A, "Alt+J"), (3, 0x4A, "Ctrl+Alt+J"), (1, 0x20, "Alt+Space")]
+    combos.sort(key=lambda c: c[2] != hk)
+    name = ""
+    for mods, vk, nm in combos:
+        if u.RegisterHotKey(None, 1, mods | 0x4000, vk):
+            name = nm; break
+    q.put({"t": "_hk", "name": name})
+    import ctypes.wintypes as WT
+    msg = WT.MSG()
+    while u.GetMessageW(ctypes.byref(msg), None, 0, 0) != 0:
+        if msg.message == 0x0312:
+            hwnd = u.GetForegroundWindow()
+            sel = ""
+            try:
+                if hwnd not in getattr(q, "bar_hwnds", set()):
+                    sel = grab_selection(hwnd)
+            except Exception:
+                sel = ""
+            q.put({"t": "_show", "hwnd": hwnd, "sel": sel})
+
+
+class Bar:
+    BG, BG2, LINE, FG, MUTED, ACC, OK, ERR = "#141418", "#1D1D24", "#2A2A33", "#ECECF1", "#9A9AA8", "#8AA4FF", "#4ADE80", "#F87171"
+
+    def __init__(self, tk, q):
+        self.tk, self.q = tk, q
+        self.r = r = tk.Tk()
+        r.withdraw(); r.title("Jarvis"); r.overrideredirect(True); r.attributes("-topmost", True); r.configure(bg=self.BG)
+        self.S = max(1.0, r.winfo_fpixels("1i") / 96)
+        self.F = "Segoe UI" if WIN else "DejaVu Sans"
+        self.busy = None; self.rid = None; self.prev = None; self.sel = ""; self.ans = ""; self.steps = {}; self.ask = None
+        self.hist = self._lh(); self.hi = None; self.screen = False; self.speak = bool(cfg.get("bar_speak")); self.rec = False; self.shown = False
+        self.toasts = []; self.border = None; self.spin = 0
+        self._ui()
+        r.bind("<Escape>", lambda e: self.esc())
+        r.bind("<FocusOut>", lambda e: r.after(220, self._blur))
+        r.after(60, self.poll); r.after(120, self.anim)
+        if not cfg.get("bar_seen"):
+            r.after(900, self.welcome)
+
+    # ---- görünüm ----
+    def px(self, v):
+        return int(v * self.S)
+
+    def _ui(self):
+        tk, r, B = self.tk, self.r, self
+        f = tk.Frame(r, bg=self.BG, highlightthickness=1, highlightbackground=self.LINE); f.pack(fill="both", expand=True)
+        top = tk.Frame(f, bg=self.BG); top.pack(fill="x", padx=self.px(14), pady=(self.px(12), self.px(8)))
+        self.orb = tk.Canvas(top, width=self.px(18), height=self.px(18), bg=self.BG, highlightthickness=0); self.orb.pack(side="left", padx=(0, self.px(10)))
+        self.e = tk.Entry(top, bg=self.BG, fg=self.FG, insertbackground=self.FG, relief="flat", font=(self.F, 15), highlightthickness=0)
+        self.e.pack(side="left", fill="x", expand=True, ipady=self.px(4))
+        self.e.bind("<Return>", lambda e: self.submit()); self.e.bind("<Up>", lambda e: self.histmove(-1)); self.e.bind("<Down>", lambda e: self.histmove(1))
+        self.bmic = self.btn(top, "🎤", self.mic, "Konuş (tekrar bas: bitir)"); self.bscr = self.btn(top, "🖥", self.toggle_screen, "Ekranımı da gör")
+        self.bmenu = self.btn(top, "⋯", self.menu, "Menü")
+        self.ph = tk.Label(top, text="", bg=self.BG, fg=self.MUTED, font=(self.F, 10))
+        self.ctx = tk.Frame(f, bg=self.BG)
+        self.chips = tk.Frame(f, bg=self.BG)
+        self.stepl = tk.Label(f, text="", bg=self.BG, fg=self.MUTED, font=(self.F, 10), justify="left", anchor="w", wraplength=self.px(680))
+        self.t = tk.Text(f, bg=self.BG, fg=self.FG, relief="flat", wrap="word", font=(self.F, 12), height=1, highlightthickness=0,
+                         padx=self.px(16), pady=self.px(4), cursor="arrow", spacing2=self.px(2), spacing3=self.px(4))
+        self.t.tag_configure("err", foreground=self.ERR); self.t.tag_configure("dim", foreground=self.MUTED); self.t.tag_configure("src", foreground=self.ACC)
+        self.askf = tk.Frame(f, bg=self.BG2)
+        self.foot = tk.Frame(f, bg=self.BG)
+        self.hint = tk.Label(f, text="Enter gönder · Esc gizle · ↑ geçmiş", bg=self.BG, fg=self.MUTED, font=(self.F, 9), anchor="w")
+        self.top = top
+        self.relayout()
+
+    def relayout(self):
+        """İsteğe bağlı parçalar hep aynı sırayla: seçili metin · hızlı işlemler · adımlar · yanıt · onay · düğmeler · ipucu."""
+        P = self.px
+        for w in (self.ctx, self.chips, self.stepl, self.t, self.askf, self.foot, self.hint):
+            w.pack_forget()
+        if self.sel:
+            self.ctx.pack(fill="x", padx=P(16), pady=(0, P(6)))
+            self.chips.pack(fill="x", padx=P(16), pady=(0, P(8)))
+        if self.stepl.cget("text"):
+            self.stepl.pack(fill="x", padx=P(16))
+        if self.t.get("1.0", "end-1c").strip():
+            self.t.pack(fill="both", expand=True)
+        if self.ask:
+            self.askf.pack(fill="x", padx=P(14), pady=(0, P(8)))
+        if self.foot.winfo_children():
+            self.foot.pack(fill="x", padx=P(16), pady=(P(4), P(8)))
+        self.hint.pack(fill="x", padx=P(16), pady=(0, P(8)))
+        self.place()
+
+    def btn(self, p, txt, fn, tip="", kind="ib"):
+        tk = self.tk
+        b = tk.Label(p, text=txt, bg=self.BG if kind == "ib" else self.BG2, fg=self.FG if kind != "ib" else self.MUTED,
+                     font=(self.F, 13 if kind == "ib" else 10, "normal"), padx=self.px(8 if kind == "ib" else 12), pady=self.px(3 if kind == "ib" else 5), cursor="hand2")
+        if kind == "pri":
+            b.configure(bg=self.ACC, fg="#0B0B12")
+        b.bind("<Button-1>", lambda e: fn())
+        b.bind("<Enter>", lambda e: b.configure(fg=self.FG) if kind == "ib" else None)
+        b.bind("<Leave>", lambda e: b.configure(fg=(self.ACC if getattr(b, "_on", False) else self.MUTED)) if kind == "ib" else None)
+        b._tip = tip
+        if kind == "ib":
+            b.pack(side="left", padx=(self.px(2), 0))
+        return b
+
+    def place(self):
+        r = self.r; r.update_idletasks()
+        w = self.px(720); h = min(r.winfo_reqheight(), int(r.winfo_screenheight() * 0.78))
+        x = (r.winfo_screenwidth() - w) // 2; y = int(r.winfo_screenheight() * 0.14)
+        r.geometry(f"{w}x{h}+{x}+{y}")
+
+    def fit_text(self):
+        t = self.t
+        n = int(t.index("end-1c").split(".")[0])
+        try:
+            lines = t.count("1.0", "end", "displaylines")[0]
+        except Exception:
+            lines = n
+        t.configure(height=max(1, min(18, lines)))
+        self.place()
+
+    def show(self, hwnd=None, sel=""):
+        r = self.r
+        if hwnd is not None:
+            self.prev = hwnd
+        self.stop_voice()
+        if sel:
+            self.set_sel(sel)
+        r.deiconify(); r.lift(); r.attributes("-topmost", True)
+        self.shown = True
+        r.after(10, self._focus)
+        if WIN:
+            try:
+                h = ctypes.windll.user32.GetParent(r.winfo_id()) or r.winfo_id()
+                ctypes.windll.dwmapi.DwmSetWindowAttribute(h, 33, ctypes.byref(ctypes.c_int(2)), 4)  # Windows 11 yuvarlak köşe
+                self.q.bar_hwnds = {h, r.winfo_id()}
+            except Exception:
+                pass
+        self.place()
+
+    def _focus(self):
+        r = self.r
+        r.focus_force(); self.e.focus_set()
+        if WIN:
+            try:
+                u = ctypes.windll.user32; h = u.GetParent(r.winfo_id()) or r.winfo_id()
+                u.keybd_event(0x12, 0, 0, 0); u.SetForegroundWindow(h); u.keybd_event(0x12, 0, 2, 0)
+            except Exception:
+                pass
+
+    def hide(self):
+        self.r.withdraw(); self.shown = False
+
+    def _blur(self):
+        if not self.shown or self.ask or self.rec:
+            return
+        try:
+            if self.r.focus_get() is None:
+                self.hide()
+        except Exception:
+            self.hide()
+
+    def esc(self):
+        if self.ask:
+            return self.answer_ask(False)
+        if self.e.get():
+            self.e.delete(0, "end"); return
+        self.hide()
+
+    # ---- seçili metin ----
+    def set_sel(self, sel):
+        tk = self.tk
+        self.sel = sel
+        for w in self.ctx.winfo_children() + self.chips.winfo_children():
+            w.destroy()
+        if not sel:
+            return self.relayout()
+        short = re.sub(r"\s+", " ", sel)[:64] + ("…" if len(sel) > 64 else "")
+        x = self.btn(self.ctx, "×", lambda: self.set_sel(""), "Seçimi bırak"); x.pack_configure(side="right")
+        tk.Label(self.ctx, text=f"Seçili metin · {len(sel)} harf", bg=self.BG, fg=self.ACC, font=(self.F, 9, "bold")).pack(side="left")
+        tk.Label(self.ctx, text="“" + short + "”", bg=self.BG, fg=self.MUTED, font=(self.F, 10), anchor="w").pack(side="left", fill="x", expand=True, padx=(self.px(8), 0))
+        for name, prompt in SEL_ACTS:
+            b = self.btn(self.chips, name, lambda p=prompt, n=name: self.submit(p, n), kind="chip"); b.pack(side="left", padx=(0, self.px(6)))
+        self.relayout()
+
+    # ---- gönder ----
+    def submit(self, preset=None, label=None):
+        q = (preset or self.e.get()).strip()
+        if not q or not LOOP:
+            return
+        if not preset:
+            self.hist = [h for h in self.hist if h != q][-49:] + [q]; self._sh(); self.hi = None
+        text = q
+        if self.sel:
+            text = f"{q}\n\n[Seçili metin]\n{self.sel}"
+        if self.screen:
+            text = "Ekranıma bak (önce ekran görüntüsü al) ve şunu yap: " + text
+        if not preset:
+            self.e.delete(0, "end")
+        self.e.configure(fg=self.FG)
+        self.ans = ""; self.steps = {}
+        self.t.configure(state="normal"); self.t.delete("1.0", "end")
+        self.t.insert("end", "› " + (label + " · seçili metin" if label else q[:160]) + "\n", "dim")
+        self.t.configure(state="disabled"); self.stepl.configure(text="")
+        self.clear_foot(); self.ask = None; self.relayout(); self.fit_text()
+        self.rid = "b" + secrets.token_hex(3); self.busy = time.time()
+        rid = self.rid
+        asyncio.run_coroutine_threadsafe(self._say(rid, text), LOOP)
+
+    async def _say(self, rid, text):
+        s = BAR["sess"]
+        if s.task and not s.task.done():
+            s.task.cancel()
+            try:
+                await s.task
+            except BaseException:
+                pass
+        s.task = asyncio.current_task()
+        await handle_say(s, rid, text)
+
+    def stop(self):
+        s = BAR["sess"]
+        if s and s.task and not s.task.done():
+            LOOP.call_soon_threadsafe(s.task.cancel)
+
+    # ---- çekirdekten gelenler ----
+    def poll(self):
+        try:
+            for _ in range(60):
+                m = self.q.get_nowait()
+                try:
+                    self.on(m)
+                except Exception as e:
+                    log("bar:", repr(e))
+        except Exception:
+            pass
+        self.r.after(50, self.poll)
+
+    def on(self, m):
+        t = m.get("t")
+        if t == "_show":
+            if self.shown and not m.get("sel"):
+                return self.hide()
+            return self.show(m.get("hwnd"), m.get("sel") or "")
+        if t == "_hk":
+            BAR["hk"] = m.get("name") or ""
+            self.hint.configure(text=f"Enter gönder · Esc gizle · ↑ geçmiş · her yerden {BAR['hk'] or 'kısayol alınamadı'}")
+            return
+        if t == "_busy":
+            try:
+                LOCAL.open(f"http://127.0.0.1:{PORT}/bar", timeout=3).read()  # zaten çalışan Jarvis'in barını aç
+            except Exception:
+                pass
+            os._exit(0)
+        if t == "_fatal":
+            self.show(); self.write("Jarvis başlatılamadı: " + m.get("msg", ""), "err"); return
+        if t == "alarm":
+            return self.toast("Jarvis", m.get("text", ""), beep=True)
+        if t == "updating":
+            self.hint.configure(text=f"Güncelleniyor ({m.get('v')})…"); return
+        if t == "stt":
+            self.rec_ui(False)
+            if m.get("err"):
+                self.e.delete(0, "end"); self.e.insert(0, m["err"]); self.e.configure(fg=self.ERR); return
+            self.e.delete(0, "end"); self.e.insert(0, m.get("text", "")); self.e.configure(fg=self.FG)
+            if m.get("text"):
+                self.submit()
+            return
+        if t == "tts":
+            if m.get("b64"):
+                self.play(base64.b64decode(m["b64"]))
+            return
+        if m.get("id") != self.rid:
+            return
+        if t in ("quick", "delta"):
+            txt = re.sub(r"\*\*|__", "", m.get("text", ""))
+            self.ans += txt + ("\n" if t == "quick" else "")
+            self.write(txt + ("\n" if t == "quick" else ""))
+        elif t == "step":
+            self.steps[m.get("sid")] = (m.get("label", ""), m.get("state", "run"), m.get("tool", ""))
+            self.paint_steps()
+            if m.get("tool") in CONTROL_TOOLS or (m.get("label", "").startswith(("Tıklan", "Yazılıyor", "Tuş"))):
+                self.control(m.get("state") == "run")
+        elif t == "note":
+            self.steps["n"] = (m.get("text", "")[:140], "note", ""); self.paint_steps()
+        elif t == "plan":
+            st = m.get("steps") or []; d = int(m.get("done") or 0)
+            self.steps["plan"] = ("Plan: " + " → ".join(("✓ " if i < d else "") + s for i, s in enumerate(st))[:300], "note", ""); self.paint_steps()
+        elif t == "src":
+            self.src = [x.get("u") for x in m.get("items") or []]
+            self.write("\nKaynaklar: " + "  ".join(x.get("h", "") for x in m.get("items") or []) + "\n", "src")
+        elif t == "ask":
+            self.show_ask(m)
+        elif t == "askgone":
+            self.hide_ask()
+        elif t == "error":
+            self.write(m.get("msg", "") + "\n", "err")
+        elif t == "done":
+            self.busy = None; self.control(False); self.hide_ask()
+            if m.get("r") == "stopped":
+                self.write("\n(durduruldu)", "dim")
+            self.steps = {k: (l, "ok" if s == "run" else s, tl) for k, (l, s, tl) in self.steps.items()}; self.paint_steps(final=True)
+            self.foot_buttons()
+            if not self.shown and self.ans.strip():
+                self.toast("Jarvis bitti", self.ans.strip())
+            if self.speak and self.ans.strip():
+                asyncio.run_coroutine_threadsafe(handle_tts(BAR["sess"], {"id": "bar", "text": self.ans[:1100], "voice": cfg.get("bar_voice") or "tr-TR-EmelNeural"}), LOOP)
+
+    def write(self, txt, tag=None):
+        was = self.t.winfo_ismapped()
+        self.t.configure(state="normal"); self.t.insert("end", txt, tag or ()); self.t.see("end"); self.t.configure(state="disabled")
+        if not was:
+            self.relayout()
+        self.fit_text()
+
+    def paint_steps(self, final=False):
+        L = []
+        for lbl, st, _ in list(self.steps.values())[-5:]:
+            mark = {"run": "◌", "ok": "✓", "err": "✕", "note": "·"}.get(st, "·")
+            L.append(f"{mark} {lbl}")
+        was = bool(self.stepl.winfo_ismapped())
+        self.stepl.configure(text="\n".join(L))
+        self.relayout() if not was else self.place()
+
+    # ---- onay ----
+    def show_ask(self, m):
+        tk = self.tk
+        self.ask = m.get("aid")
+        for w in self.askf.winfo_children():
+            w.destroy()
+        tk.Label(self.askf, text="Onay gerekiyor: " + (m.get("title") or ""), bg=self.BG2, fg=self.FG, font=(self.F, 11, "bold"), anchor="w", wraplength=self.px(660), justify="left").pack(fill="x", padx=self.px(12), pady=(self.px(10), 0))
+        if m.get("detail"):
+            tk.Label(self.askf, text=str(m["detail"])[:400], bg=self.BG2, fg=self.MUTED, font=(self.F, 10), anchor="w", wraplength=self.px(660), justify="left").pack(fill="x", padx=self.px(12))
+        row = tk.Frame(self.askf, bg=self.BG2); row.pack(fill="x", padx=self.px(12), pady=self.px(10))
+        self.btn(row, "Evet, yap", lambda: self.answer_ask(True), kind="pri").pack(side="left")
+        self.btn(row, "Hayır", lambda: self.answer_ask(False), kind="chip").pack(side="left", padx=self.px(8))
+        self.relayout()
+        if not self.shown:
+            self.show()
+
+    def answer_ask(self, ok):
+        aid = self.ask
+        self.hide_ask()
+        s = BAR["sess"]
+        f = s.asks.get(aid) if s else None
+        if f:
+            LOOP.call_soon_threadsafe(lambda: f.done() or f.set_result(ok))
+
+    def hide_ask(self):
+        self.ask = None; self.relayout()
+
+    # ---- alttaki işlemler ----
+    def clear_foot(self):
+        for w in self.foot.winfo_children():
+            w.destroy()
+
+    def foot_buttons(self):
+        self.clear_foot()
+        a = self.ans.strip()
+        if not a:
+            return
+        if self.sel and self.prev:
+            self.btn(self.foot, "Yerine yaz", self.replace, kind="pri").pack(side="left", padx=(0, self.px(6)))
+        self.btn(self.foot, "Kopyala", lambda: (cb_set(a), self.flash("Kopyalandı")), kind="chip").pack(side="left", padx=(0, self.px(6)))
+        self.btn(self.foot, "Sesli oku", lambda: asyncio.run_coroutine_threadsafe(handle_tts(BAR["sess"], {"id": "bar", "text": a[:1100], "voice": cfg.get("bar_voice") or "tr-TR-EmelNeural"}), LOOP), kind="chip").pack(side="left", padx=(0, self.px(6)))
+        self.btn(self.foot, "AppShell'de aç", lambda: __import__("webbrowser").open(HUB + "apps/jarvis/"), kind="chip").pack(side="left")
+        self.relayout()
+
+    def replace(self):
+        a, h = self.ans.strip(), self.prev
+        self.hide(); self.set_sel("")
+        threading.Thread(target=paste_into, args=(h, a), daemon=True).start()
+
+    def flash(self, txt):
+        old = self.hint.cget("text"); self.hint.configure(text=txt, fg=self.OK)
+        self.r.after(1400, lambda: self.hint.configure(text=old, fg=self.MUTED))
+
+    # ---- geçmiş ----
+    def _lh(self):
+        try:
+            return json.loads((ROOT / "bar_gecmis.json").read_text("utf-8"))[-50:]
+        except Exception:
+            return []
+
+    def _sh(self):
+        try:
+            (ROOT / "bar_gecmis.json").write_text(json.dumps(self.hist[-50:], ensure_ascii=False), "utf-8")
+        except Exception:
+            pass
+
+    def histmove(self, d):
+        if not self.hist:
+            return "break"
+        self.hi = (len(self.hist) if self.hi is None else self.hi) + d
+        self.hi = max(0, min(len(self.hist), self.hi))
+        self.e.delete(0, "end")
+        if self.hi < len(self.hist):
+            self.e.insert(0, self.hist[self.hi])
+        return "break"
+
+    # ---- ekran, menü ----
+    def toggle_screen(self):
+        self.screen = not self.screen; self.bscr._on = self.screen
+        self.bscr.configure(fg=self.ACC if self.screen else self.MUTED)
+        self.flash("Ekranını da görecek (ekran görüntüsü alır)" if self.screen else "Ekran kapalı")
+
+    def menu(self):
+        tk = self.tk
+        m = tk.Menu(self.r, tearoff=0, bg=self.BG2, fg=self.FG, activebackground=self.LINE, activeforeground=self.FG, font=(self.F, 10))
+        m.add_command(label="Yeni sohbet", command=lambda: (BAR["sess"].hist.clear(), self.t.delete("1.0", "end"), self.flash("Yeni sohbet")))
+        m.add_command(label=("✓ " if self.speak else "   ") + "Cevapları sesli oku", command=self.toggle_speak)
+        m.add_command(label=("✓ " if cfg.get("bar_sel", True) else "   ") + "Seçili metni otomatik al", command=lambda: (cfg.__setitem__("bar_sel", not cfg.get("bar_sel", True)), save_cfg()))
+        m.add_command(label=("✓ " if WIN and startup_lnk().exists() else "   ") + "Windows açılınca başlat", command=lambda: self.say_local(autostart(not (WIN and startup_lnk().exists()))))
+        m.add_command(label=("✓ " if cfg.get("phone") else "   ") + "Telefondan komut al…", command=lambda: self.say_local(phone_cmd("telefondan komut almayı " + ("kapat" if cfg.get("phone") else "aç"))))
+        m.add_command(label="Rutinlerim", command=lambda: self.say_local(jobs_cmd("rutinlerim")))
+        m.add_separator()
+        m.add_command(label="AppShell'de aç", command=lambda: __import__("webbrowser").open(HUB + "apps/jarvis/"))
+        m.add_command(label=f"Eşleştirme kodu: {cfg.get('pair')}", state="disabled")
+        m.add_command(label="Jarvis'i kapat", command=lambda: os._exit(0))
+        x, y = self.bmenu.winfo_rootx(), self.bmenu.winfo_rooty() + self.bmenu.winfo_height()
+        m.tk_popup(x, y)
+
+    def say_local(self, txt):
+        self.show(); self.ans = txt; self.steps = {}; self.stepl.configure(text="")
+        self.t.configure(state="normal"); self.t.delete("1.0", "end"); self.clear_foot(); self.write(txt + "\n"); self.relayout()
+
+    def toggle_speak(self):
+        self.speak = not self.speak; cfg["bar_speak"] = self.speak; save_cfg()
+        self.flash("Cevapları sesli okuyacak" if self.speak else "Sessiz")
+
+    def welcome(self):
+        cfg["bar_seen"] = True; save_cfg()
+        self.show()
+        hk = BAR["hk"] or "Alt+J"
+        self.write(f"Merhaba! Artık beni her yerden {hk} ile açabilirsin — AppShell kapalıyken de.\n"
+                   "Bir yerde metin seçip kısayola basarsan onu da görürüm: özetle, düzelt, çevir, “yerine yaz”.\n"
+                   "Örnek: “her sabah 9'da hava durumunu söyle” · “telefondan komut almayı aç” · 🖥 ile ekranını görürüm.\n")
+        if WIN and not startup_lnk().exists():
+            self.clear_foot()
+            self.btn(self.foot, "Windows açılınca başlasın", lambda: self.say_local(autostart(True)), kind="pri").pack(side="left")
+            self.relayout()
+
+    # ---- ses: kayıt (MCI) → yazı; yanıtı oku ----
+    def mic(self):
+        if not WIN:
+            return self.flash("Ses kaydı sadece Windows'ta")
+        mci = ctypes.windll.winmm.mciSendStringW
+        if not self.rec:
+            if not stt_provs():
+                return self.say_local("Sesle konuşmak için Groq ya da Gemini anahtarı gerekiyor (AppShell → Jarvis → Ayarlar; ücretsiz).")
+            self.stop_voice()
+            mci("close jrec", None, 0, None)
+            if mci("open new type waveaudio alias jrec", None, 0, None) != 0:
+                return self.flash("Mikrofon açılamadı")
+            mci("set jrec bitspersample 16 channels 1 samplespersec 16000 alignment 2 bytespersec 32000", None, 0, None)
+            mci("record jrec", None, 0, None)
+            self.rec_ui(True); self.rec_t = time.time()
+            self.r.after(30000, lambda: self.rec and self.mic())
+        else:
+            p = pathlib.Path(tempfile.gettempdir()) / "jarvis_ses.wav"
+            mci("stop jrec", None, 0, None); mci(f'save jrec "{p}"', None, 0, None); mci("close jrec", None, 0, None)
+            self.rec = False; self.e.delete(0, "end"); self.e.insert(0, "Yazıya çevriliyor…"); self.e.configure(fg=self.MUTED)
+            try:
+                b64 = base64.b64encode(p.read_bytes()).decode()
+            except Exception:
+                b64 = ""
+            asyncio.run_coroutine_threadsafe(handle_stt(BAR["sess"], {"id": "bar", "b64": b64}), LOOP)
+
+    def rec_ui(self, on):
+        self.rec = on
+        self.bmic.configure(fg=self.ERR if on else self.MUTED)
+        if on:
+            self.e.delete(0, "end"); self.e.insert(0, "Dinliyorum… bitince 🎤'a ya da Enter'a bas"); self.e.configure(fg=self.MUTED)
+            self.e.bind("<Return>", lambda e: self.mic())
+        else:
+            self.e.bind("<Return>", lambda e: self.submit())
+
+    def play(self, mp3):
+        if not WIN:
+            return
+        mci = ctypes.windll.winmm.mciSendStringW
+        p = pathlib.Path(tempfile.gettempdir()) / f"jarvis_{secrets.token_hex(3)}.mp3"
+        p.write_bytes(mp3)
+        mci("close jtts", None, 0, None)
+        mci(f'open "{p}" type mpegvideo alias jtts', None, 0, None); mci("play jtts", None, 0, None)
+
+    def stop_voice(self):
+        if WIN:
+            ctypes.windll.winmm.mciSendStringW("close jtts", None, 0, None)
+
+    # ---- kontrol çerçevesi: Jarvis fareyi/klavyeyi kullanırken ekran kenarı parlar ----
+    def control(self, on):
+        tk = self.tk
+        if on and not self.border and (WIN or "--bar-test" in sys.argv):
+            b = tk.Toplevel(self.r); b.overrideredirect(True); b.attributes("-topmost", True)
+            W, H = self.r.winfo_screenwidth(), self.r.winfo_screenheight()
+            b.geometry(f"{W}x{H}+0+0"); key = "#010203"; b.configure(bg=key)
+            try:
+                b.attributes("-transparentcolor", key)
+            except Exception:
+                b.attributes("-alpha", 0.25)
+            c = tk.Canvas(b, width=W, height=H, bg=key, highlightthickness=0); c.pack()
+            c.create_rectangle(2, 2, W - 2, H - 2, outline="#FF5A5F", width=4)
+            c.create_text(W // 2, 18, text=f"Jarvis bilgisayarı kullanıyor · durdurmak için {BAR['hk'] or 'Alt+J'} → Durdur", fill="#FF5A5F", font=(self.F, 11, "bold"))
+            self.border = b
+            if self.shown:
+                self.clear_foot(); self.btn(self.foot, "Durdur", self.stop, kind="pri").pack(side="left"); self.relayout()
+        elif not on and self.border:
+            self.border.destroy(); self.border = None
+
+    # ---- bildirim (bar gizliyken iş bitince / alarm / rutin / telefon) ----
+    def toast(self, title, text, beep=False):
+        tk = self.tk
+        w = tk.Toplevel(self.r); w.overrideredirect(True); w.attributes("-topmost", True); w.configure(bg=self.BG2, highlightthickness=1, highlightbackground=self.LINE)
+        tk.Label(w, text=title, bg=self.BG2, fg=self.ACC, font=(self.F, 10, "bold"), anchor="w").pack(fill="x", padx=self.px(14), pady=(self.px(10), 0))
+        tk.Label(w, text=re.sub(r"\s+", " ", text)[:260], bg=self.BG2, fg=self.FG, font=(self.F, 10), anchor="w", justify="left", wraplength=self.px(330)).pack(fill="x", padx=self.px(14), pady=(self.px(2), self.px(10)))
+        w.update_idletasks()
+        W, H = self.px(360), w.winfo_reqheight()
+        y = self.r.winfo_screenheight() - H - self.px(70) - sum(t.winfo_height() + self.px(8) for t in self.toasts if t.winfo_exists())
+        w.geometry(f"{W}x{H}+{self.r.winfo_screenwidth() - W - self.px(18)}+{y}")
+        self.toasts.append(w)
+
+        def close(e=None):
+            if w.winfo_exists():
+                w.destroy()
+            self.toasts[:] = [t for t in self.toasts if t.winfo_exists()]
+        w.bind("<Button-1>", lambda e: (close(), self.show()))
+        for c in w.winfo_children():
+            c.bind("<Button-1>", lambda e: (close(), self.show()))
+        w.after(9000, close)
+        if beep and WIN:
+            try:
+                import winsound; winsound.MessageBeep(0x40)
+            except Exception:
+                pass
+
+    # ---- düşünürken nabız ----
+    def anim(self):
+        c = self.orb; c.delete("all"); s = self.px(18)
+        if self.busy:
+            self.spin = (self.spin + 1) % 24
+            k = 0.5 + 0.5 * abs(12 - self.spin) / 12
+            r = s * (0.28 + 0.14 * k)
+            c.create_oval(s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r, fill=self.ACC, outline="")
+        else:
+            c.create_oval(s * .22, s * .22, s * .78, s * .78, fill=self.ERR if self.rec else ("#5B5B66" if not LOOP else self.ACC), outline="")
+        self.r.after(60 if self.busy else 400, self.anim)
+
+    def run(self):
+        self.r.mainloop()
+
+
 async def main():
     for i in range(60 if "--bekle" in sys.argv else 1):  # güncellemeden sonra: eski süreç kapıyı bırakana kadar bekle
         try:
@@ -3765,6 +4676,10 @@ async def main():
     asyncio.create_task(update_loop())
     global LOOP
     LOOP = asyncio.get_running_loop()
+    if BAR["q"] is not None:  # masaüstü bar bu süreçte: kendi oturumu (alarm/rutin bildirimleri de ona gelir)
+        BAR["sess"] = Session(_QWS(BAR["q"])); SESS.add(BAR["sess"])
+    asyncio.create_task(jobs_loop())
+    threading.Thread(target=_phone_reader, args=(LOOP,), daemon=True).start()
     for t in _timers():  # yeniden başlayınca (güncelleme) kurulu zamanlayıcılar devam etsin
         sched(t)
     print("\n  ╭──────────────────────────────╮\n  │   J A R V I S   hazır        │\n  ╰──────────────────────────────╯")
@@ -3786,6 +4701,8 @@ if __name__ == "__main__":
                 print(f"{c!r:45} → HATA {type(e).__name__}: {e}")
         sys.exit()
     self_update()
+    if bar_ok():
+        run_bar(); sys.exit()
     try:
         asyncio.run(main())
     except KeyboardInterrupt:

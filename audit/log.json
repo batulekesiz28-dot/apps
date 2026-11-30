@@ -7713,5 +7713,29 @@
     "text": "Etiketleme sürerken henüz etiketlenmemiş fotoğraflar içerikle aranamaz; ekranda “bittikçe sonuçlara eklenir” yazıyor"
    }
   ]
+ },
+ {
+  "at": "2026-11-30T12:00:00+03:00",
+  "change": "Jarvis artık her yerden: Alt+J ile masaüstünde mini bar (AppShell kapalıyken de), seçtiğin metni özetle/düzelt/çevir ve yerine yaz, ekranını görme, sesle konuşma, “her sabah 9'da …” rutinleri, telefondan ntfy ile komut, Windows açılınca başlama. 50 asistan incelendi (docs/JARVIS.md).",
+  "scores": {
+   "Jarvis telefon": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Masaüstü bar Windows'ta; burada Linux sanal ekranda denendi, Alt+J kısayolu ve ses kaydı gerçek Windows'ta denenmedi"
+   },
+   {
+    "app": "jarvis",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Telefondan gelen komutlar onay isteyen işleri (silme, gönderme) yapmaz; bilgisayardan iste"
+   }
+  ]
  }
 ]

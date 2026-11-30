@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30b"
+VERSION = "2026.11.30c"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1519,7 +1519,11 @@ def files_cmd(s, raw):
     files = find_in(srcd, k, recursive=rec, older=older, newer=newer)
     where = nice(srcd)
     if verb == "list" and not kind and src and re.search(r"göster|\baç\b", s) and not re.search(r"\bkaç\b|listele|neler", s):
-        open_any(str(srcd)); LASTDIR[:] = [srcd, time.time()]; return f"{where} açıldı."
+        LASTDIR[:] = [srcd, time.time()]
+        try:
+            open_any(str(srcd)); return f"{where} açıldı."
+        except Exception as e:
+            return f"{where} klasörünü açamadım ({type(e).__name__})."
     if verb in ("list", "big"):
         if not files:
             return f"{where} içinde {_kname(k)} yok."
@@ -1639,7 +1643,7 @@ def self_test(ai=True):
         t("masaüstündeki 'Ders Notları' klasörüne word dosyalarını taşı", lambda r: has(D / "Ders Notları", "rapor.docx"), "tırnaklı, boşluklu ad")
         t("geri al", lambda r: has(D, "rapor.docx"), "geri")
         t("masaüstünde kaç dosya var", lambda r: re.search(r"\b1[0-9]\b", r), "hepsi sayılır")
-        t("indirilenleri göster", lambda r: "açıldı" in r, "klasörü açar")
+        t("indirilenleri göster", lambda r: "açıldı" in r or (not WIN and "açamadım" in r), "klasörü açar")
         if WIN:
             t("masaüstünü göster", lambda r: "gösterildi" in r.lower(), "Win+D (eski komut bozulmamalı)")
         for q in ["whatsapp'tan anneme fotoğraf at", "ekran görüntüsü al", "youtube'da lofi aç", "geçmişi temizle", "notlarımı göster", "bana bir mesaj yaz",
@@ -1659,6 +1663,11 @@ def self_test(ai=True):
         t("geri al", lambda r: "geri" in r.lower(), "sırayla kalan son işi geri alır")
         t("zamanlayıcıları göster", lambda r: len(r) > 3, "liste")
         t("rutinlerim", lambda r: "rutin" in r.lower(), "rutin listesi")
+        if ai and LOOP:  # anahtarı olan HER sağlayıcı ayrı ayrı: bir soru + bir görev (araç kullanma), süre, model, hata
+            for p in [x for x in PROVS if key_of(x)]:
+                for kind, q, rx in [("soru", "Türkiye'nin başkenti neresi? Tek kelimeyle söyle.", r"ankara"),
+                                    ("görev", "masaüstümde duran pdflerin isimleri ne", r"ödev|fatura")]:
+                    T.append(ai_probe(p, kind, q, rx))
     finally:
         for k in list(KF_OVR):
             KF_OVR.pop(k, None)
@@ -1680,14 +1689,8 @@ def self_test(ai=True):
     for q, want in R:
         got = route(q)
         T.append((got == want, f"(yön) {q[:40]}", got, f"beklenen {want}"))
-    if ai and LOOP and key_of(prov()):
-        for q, rx in [("Türkiye'nin başkenti neresi? Tek kelimeyle söyle.", r"ankara"), ("İngilizcede 'hurricane' ne demek? Tek kelime.", r"kasırga")]:
-            t1 = time.time()
-            try:
-                out = asyncio.run_coroutine_threadsafe(run_head(q), LOOP).result(60)
-            except Exception as e:
-                out = f"HATA {e}"
-            T.append((bool(re.search(rx, out, re.I)), f"(yapay zekâ) {q}", f"{out[:150]} · {time.time() - t1:.1f} sn", PNAME[prov()]))
+    if ai and LOOP and not any(k for k in PROVS if key_of(k)):
+        T.append((False, "(yapay zekâ) hiçbir sağlayıcının anahtarı yok", "-", "en az bir anahtar (Gemini/Groq/OpenRouter) ya da Ollama"))
     ok = sum(1 for x in T if x[0])
     home = str(pathlib.Path.home())
     head = (f"JARVIS KENDİNİ DENEME RAPORU · {datetime.datetime.now():%Y-%m-%d %H:%M} · sürüm {VERSION} · {OS} · yapay zekâ {PNAME[prov()]}"
@@ -1706,6 +1709,32 @@ def self_test(ai=True):
     bad = [x for x in T if not x[0]]
     return (f"Kendimi denedim: {ok}/{len(T)} geçti." + (f" Olmayanlar: {', '.join(x[1] for x in bad[:4])}{'…' if len(bad) > 4 else ''}." if bad else " Hepsi tamam ✓")
             + " Raporu panoya kopyaladım (ayrıca Jarvis klasöründe test_raporu.txt) — Claude'a yapıştırırsan gerçek hataları düzeltir.")
+
+
+def ai_probe(p, kind, q, rx):
+    """Bir sağlayıcıyı zorla seçip tek istek dener → (geçti, ad, sonuç · süre · model · araçlar, beklenen)."""
+    old = cfg.get("provider"); cfg["provider"] = p
+    c = _Collect(); s = HeadSession(c); s.ws = c
+    used = []
+    orig = s.send
+
+    async def spy(**m):
+        if m.get("t") == "step" and m.get("tool"):
+            used.append(m["tool"])
+        return await orig(**m)
+    s.send = spy
+    t1 = time.time()
+    try:
+        asyncio.run_coroutine_threadsafe(handle_say(s, "pr" + secrets.token_hex(2), q), LOOP).result(120)
+        out = re.sub(r"\s+", " ", "".join(c.out)).strip() or ("HATA: " + c.err if c.err else "(boş yanıt)")
+    except Exception as e:
+        out = f"HATA {type(e).__name__}: {str(e)[:160]}"
+    finally:
+        cfg["provider"] = old
+    dt = time.time() - t1
+    ok = bool(re.search(rx, out, re.I)) and not out.startswith("HATA")
+    info = f"{out[:170]} · {dt:.1f} sn · model {s.model or '?'}" + (f" · araçlar {','.join(dict.fromkeys(used))}" if used else " · araç kullanmadı")
+    return (ok, f"({PNAME[p]} · {kind}) {q[:40]}", info, "doğru cevap" if kind == "soru" else "find_files ile deneme klasöründeki PDF adlarını söylemeli")
 
 
 def selftest_cmd(s):

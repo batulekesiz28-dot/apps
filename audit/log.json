@@ -7776,5 +7776,18 @@
     "text": "Windows'a özel kısımlar (gerçek masaüstü yeri, Geri Dönüşüm Kutusu, Alt+J) burada denenemedi; “kendini dene” raporu bekleniyor"
    }
   ]
+ },
+ {
+  "at": "2026-11-30T23:00:00+03:00",
+  "change": "“Kendini dene” artık anahtarı olan her yapay zekâyı (Gemini, Groq, OpenRouter, Yerel, Claude) ayrı ayrı deniyor: bir soru + bir görev; süre, model, kullandığı araçlar ve hata metni rapora yazılıyor. Böylece “Gemini çalışmıyor / OpenRouter yavaş / Groq görev yapamıyor” sorunlarının gerçek sebebi görülecek.",
+  "scores": {},
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "hata",
+    "status": "open",
+    "text": "Gemini çalışmıyor, OpenRouter çok yavaş, Groq görev yapamıyor (kullanıcı bildirdi) — kendini dene raporu bekleniyor"
+   }
+  ]
  }
 ]

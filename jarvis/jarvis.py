@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30d"
+VERSION = "2026.11.30e"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -85,10 +85,15 @@ FREE = {
     "gemini": {"name": "Gemini", "url": "https://generativelanguage.googleapis.com/v1beta/", "vision": True},  # Google'ın kendi yolu: "AIza…" ve yeni "AQ.…" anahtarlar
     "groq": {"name": "Groq", "url": "https://api.groq.com/openai/v1/", "vision": False},
     "openrouter": {"name": "OpenRouter", "url": "https://openrouter.ai/api/v1/", "vision": False},
+    # 2026-11-30: kartsız ücretsiz katmanı olan OpenAI uyumlu servisler (GitHub Models kapandı, Cerebras kart istiyor → yok)
+    "mistral": {"name": "Mistral", "url": "https://api.mistral.ai/v1/", "vision": False},
+    "nvidia": {"name": "NVIDIA", "url": "https://integrate.api.nvidia.com/v1/", "vision": False},
+    "sambanova": {"name": "SambaNova", "url": "https://api.sambanova.ai/v1/", "vision": False},
+    "cohere": {"name": "Cohere", "url": "https://api.cohere.ai/compatibility/v1/", "vision": False},
     # Yerel yapay zekâ: Ollama bilgisayarda çalışıyorsa (anahtar yok, sınır yok, internet gerekmez; kalite/hız bilgisayara bağlı)
     "ollama": {"name": "Yerel (Ollama)", "url": os.environ.get("JARVIS_OLLAMA_URL", "http://127.0.0.1:11434/v1/"), "vision": False},
 }
-PROVS = ["gemini", "groq", "openrouter", "ollama", "claude"]
+PROVS = ["gemini", "groq", "mistral", "nvidia", "sambanova", "cohere", "openrouter", "ollama", "claude"]
 OLL = {"at": 0, "up": False}
 
 
@@ -925,7 +930,11 @@ def sc(x):
 
 
 def espn(sport, lg, dates):
-    j = jget(f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{lg}/scoreboard?limit=200&dates={dates}", timeout=7)
+    u = f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{lg}/scoreboard?limit=200&dates={dates}"
+    try:
+        j = jget(u, timeout=7)
+    except Exception:
+        j = json.loads(curl_get(u, 8))  # Python'un bağlantısı engellenirse (antivirüs/TLS) sistemin curl'ü
     out = []
     for e in j.get("events") or []:
         c = (e.get("competitions") or [{}])[0]
@@ -1689,6 +1698,26 @@ def self_test(ai=True):
     for q, want in R:
         got = route(q)
         T.append((got == want, f"(yön) {q[:40]}", got, f"beklenen {want}"))
+    for name, fn in [("DuckDuckGo", lambda: s_ddg("Ankara nüfusu")), ("Bing", lambda: s_bing("Ankara nüfusu")), ("Vikipedi", lambda: s_wiki("Ankara")),
+                     ("Google Haberler", lambda: s_gnews("Süper Lig")), ("Bing Haberler", lambda: s_bnews("Süper Lig")), ("Mojeek", lambda: s_mojeek("Ankara"))]:
+        t1 = time.time()
+        try:
+            n = len(fn() or [])
+            T.append((n > 0, f"(internet) {name}", f"{n} sonuç · {time.time() - t1:.1f} sn" + (f" · {ENGERR.get(name.lower().split()[0], '')}" if not n else ""), "en az 1 sonuç"))
+        except Exception as e:
+            T.append((False, f"(internet) {name}", f"{type(e).__name__}: {str(e)[:100]} · {time.time() - t1:.1f} sn", "bağlanabilmeli"))
+    t1 = time.time()
+    try:
+        ev = espn("soccer", "tur.1", (datetime.date.today() - datetime.timedelta(days=3)).strftime("%Y%m%d") + "-" + (datetime.date.today() + datetime.timedelta(days=7)).strftime("%Y%m%d"))
+        T.append((True, "(internet) ESPN maç servisi", f"Süper Lig ±1 hafta: {len(ev)} maç · {time.time() - t1:.1f} sn", "bağlanabilmeli"))
+    except Exception as e:
+        T.append((False, "(internet) ESPN maç servisi", f"{type(e).__name__}: {str(e)[:100]}", "bağlanabilmeli"))
+    for q in ["bugün hangi maçlar var", "galatasaray maçı ne zaman"]:
+        try:
+            r = sports_q(q)
+        except Exception as e:
+            r = f"HATA {type(e).__name__}: {e}"
+        T.append((bool(r) and not str(r).startswith("HATA"), f"(maç) {q}", str(r)[:200] if r else "None → araştırmaya düşer (ESPN'de bu gün maç yok ya da ulaşılamadı)", "maç listesi ya da sıradaki maç"))
     if ai and LOOP and not any(k for k in PROVS if key_of(k)):
         T.append((False, "(yapay zekâ) hiçbir sağlayıcının anahtarı yok", "-", "en az bir anahtar (Gemini/Groq/OpenRouter) ya da Ollama"))
     ok = sum(1 for x in T if x[0])
@@ -1714,6 +1743,18 @@ def self_test(ai=True):
             sec = (re.search(r"· ([\d.]+) sn", r) or [0, "?"])[1]
             prov_sum.setdefault(m.group(1), []).append(f"{m.group(2)} {'✓' if g else '✕'} {sec} sn")
     psum = " · ".join(f"{k}: {', '.join(v)}" for k, v in prov_sum.items())
+    sc = {}
+    for g, c, r, w in T:
+        m = re.match(r"\((.+?) · (soru|görev)\)", c)
+        if m:
+            sec = float((re.search(r"· ([\d.]+) sn", r) or [0, 999])[1])
+            a = sc.setdefault(m.group(1), [0, 0.0]); a[0] += 1 if g else 0; a[1] += sec
+    if sc:
+        bestn = max(sc, key=lambda k: (sc[k][0], -sc[k][1]))
+        bp = next((p for p in PROVS if PNAME[p] == bestn), None)
+        if bp:
+            cfg["best_prov"] = bp; save_cfg()
+            psum += f". EN İYİSİ: {bestn} ({sc[bestn][0]}/2 doğru, toplam {sc[bestn][1]:.1f} sn) — geçmek için “en iyisine geç” de"
     return (f"Kendimi denedim: {ok}/{len(T)} geçti." + (f" Yapay zekâlar — {psum}." if psum else "") + (f" Olmayanlar: {', '.join(x[1] for x in bad[:4])}{'…' if len(bad) > 4 else ''}." if bad else " Hepsi tamam ✓")
             + " Raporu panoya kopyaladım (ayrıca Jarvis klasöründe test_raporu.txt) — Claude'a yapıştırırsan gerçek hataları düzeltir.")
 
@@ -3168,7 +3209,7 @@ SCHEMA["web_search"] = {"type": "object", "properties": {"query": {"type": "stri
 
 # ── Yalın mod (Groq/OpenRouter): ücretsiz planda dakikalık token sınırı küçük (Groq ~8–12 bin). Uzun talimat + 24 aracın tam
 #    tanımı tek istekte ~4–5 bin token ediyordu → 2 dakikada sınır. Burada kısa talimat + isteğe göre seçilmiş, kısa açıklamalı araçlar.
-LEAN = ("groq", "openrouter", "ollama")
+LEAN = ("groq", "openrouter", "ollama", "mistral", "nvidia", "sambanova", "cohere")
 SYSTEM_LEAN = """Sen JARVIS'sin: kullanıcının bilgisayarında çalışan, Türkçe konuşan kişisel asistan. Yanıtın sesli okunur: 1-2 kısa cümle; madde, emoji, kod bloğu yok.
 - Sözler sesten yazıya çevrilmiş olabilir ve Türkçe-İngilizce karışık olabilir (ör. “harikeyn” = hurricane): düzelt, önceki konuşmaya bakıp ASIL niyeti anla. Gerçekten iki anlama geliyorsa tek kısa soru sor.
 - Bir insanla konuşur gibi doğal ve sıcak konuş; “Tamam, X yapıldı” kalıbını tekrarlama, her seferinde farklı ve kısa söyle.
@@ -3244,6 +3285,13 @@ def rank_models(p, ids):
                 "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "openai/gpt-oss-20b"]
         have = [m for m in pref if m in ids]
         return have or pref
+    PREF = {"mistral": ["mistral-medium-latest", "mistral-large-latest", "mistral-small-latest"],
+            "nvidia": ["meta/llama-3.3-70b-instruct", "qwen/qwen3-235b-a22b", "mistralai/mistral-large-2-instruct", "nvidia/llama-3.3-nemotron-super-49b-v1", "meta/llama-3.1-405b-instruct", "openai/gpt-oss-120b"],
+            "sambanova": ["Meta-Llama-3.3-70B-Instruct", "DeepSeek-V3-0324", "Qwen3-32B", "Llama-4-Maverick-17B-128E-Instruct", "gpt-oss-120b"],
+            "cohere": ["command-a-03-2025", "command-r-plus-08-2024", "command-r-08-2024"]}
+    if p in PREF:  # araç çağırmada iyi bilinen modeller; servis listesinde olanlar önce, liste alınamazsa hepsi denenir
+        have = [m for m in PREF[p] if m in ids]
+        return have + [m for m in PREF[p] if m not in have] if have else PREF[p]
     if p == "ollama":  # araç çağırabilen modeller önce; gömme (embedding) modelleri çıkar
         pref = ["qwen3", "qwen2.5", "llama3.3", "llama3.1", "llama3.2", "mistral-nemo", "mistral-small", "mistral", "command-r", "granite3", "phi4", "gemma3"]
         ids = [i for i in ids if not re.search(r"embed|bge|minilm|nomic|whisper|llava|vision", i)]
@@ -3307,6 +3355,8 @@ def key_kind(k):
         return "openrouter"
     if k.startswith("sk-ant-"):
         return "claude"
+    if k.startswith("nvapi-"):
+        return "nvidia"
     if k.startswith(("AIza", "AQ.")):
         return "gemini"
     return None
@@ -3880,7 +3930,12 @@ def sys_for(p):
 def oa_msgs(p, hist, system=None):
     """Geçmişi sağlayıcıya göre hazırla: OpenAI uyumlularda Gemini'ye özel alanlar (düşünce imzası) gönderilmez."""
     out = [{"role": "system", "content": system or sys_for(p)}]
+    mid = (lambda x: hashlib.md5(str(x).encode()).hexdigest()[:9]) if p == "mistral" else (lambda x: x)  # Mistral: kimlik tam 9 harf/rakam olmalı
     for m in hist:
+        if p == "mistral" and m.get("tool_calls"):
+            m = {**m, "tool_calls": [{**c, "id": mid(c["id"])} for c in m["tool_calls"]]}
+        if p == "mistral" and m.get("role") == "tool":
+            m = {**m, "tool_call_id": mid(m.get("tool_call_id"))}
         if p != "gemini" and m.get("tool_calls"):
             m = {**m, "tool_calls": [{"id": c["id"], "type": "function", "function": c["function"]} for c in m["tool_calls"]]}
         if p != "gemini" and m.get("role") == "tool" and "name" in m:
@@ -4832,7 +4887,12 @@ def autostart(on):
 
 
 def ai_cmd(s):
-    m = re.fullmatch(r"(yerel|lokal|ollama|gemini|groq|openrouter|claude)(?:'?[ıiyea]\w*)?\s*(?:yapay\s*zek[aâ]\w*|ai|model\w*)?\s*(kullan|geç|seç|aç)\w*", s)
+    if re.fullmatch(r"en\s*iyi(si|sine|yi)?\s*(yapay\s*zek[aâ]\w*\s*)?(geç|seç|kullan)\w*", s):
+        bp = cfg.get("best_prov")
+        if not bp or not key_of(bp):
+            return "Önce “kendini dene” de; bütün yapay zekâları deneyip en iyisini bulayım."
+        cfg["provider"] = bp; save_cfg(); return f"Tamam, en iyi çıkan {PNAME[bp]} ile devam ediyorum."
+    m = re.fullmatch(r"(yerel|lokal|ollama|gemini|groq|openrouter|claude|mistral|nvidia|sambanova|cohere)(?:'?[ıiyea]\w*)?\s*(?:yapay\s*zek[aâ]\w*|ai|model\w*)?\s*(kullan|geç|seç|aç)\w*", s)
     if not m:
         return None
     p = {"yerel": "ollama", "lokal": "ollama"}.get(m.group(1), m.group(1))

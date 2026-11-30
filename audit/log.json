@@ -7808,5 +7808,42 @@
     "text": "Gerçek kullanımda yavaşlık/görev yapamama bildirildi; testte görülmedi — hangi komutta olduğu bekleniyor"
    }
   ]
+ },
+ {
+  "at": "2026-11-30T23:55",
+  "change": "Jarvis'e 4 yeni ücretsiz yapay zekâ eklendi (Mistral, NVIDIA, SambaNova, Cohere). “Kendini dene” artık internet arama motorlarını, maç servisini ve her yapay zekânın hızını tek tek ölçüp en iyisini seçiyor; “en iyisine geç” deyince ona geçer.",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "jarvis masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İnternet/maç sorunu modelden mi koddan mı belli değildi",
+    "fix": "Kendini dene her arama motorunu ve ESPN maç servisini ayrı ayrı deniyor, hangisi çalışmıyor yazıyor"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Maç servisi Python'dan engellenirse maçlar hiç gelmiyordu",
+    "fix": "Engellenirse Windows'un kendi curl'üyle yeniden deniyor"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Bağlantı sayfası ekranın çoğunu kaplıyor",
+    "fix": "Bilerek: Jarvis kapalıyken tek yapılacak iş o"
+   }
+  ]
  }
 ]

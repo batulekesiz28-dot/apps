@@ -208,7 +208,7 @@ function connect(){clearTimeout(retryT);try{ws=new WebSocket(URL_WS)}catch{retur
   ws.onerror=()=>{}}
 function later(){clearTimeout(retryT);retryT=setTimeout(connect,Math.min(8000,1500+retry++*1000))}
 const send=m=>{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true}return false};
-const NEED='2026.11.30d',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
+const NEED='2026.11.30e',OLDMSG='Bilgisayarındaki Jarvis programı eski sürüm, Gemini’yi tanımıyor. Jarvis’in siyah penceresini kapat, masaüstündeki Jarvis’e çift tıkla: kendini güncelleyip açılır.';let updAsked=0,pendKey=0;
 function setSt(s,t){const e=$('#st');e.dataset.s=s;e.querySelector('span').textContent=t}
 
 let lastMsg=Date.now();
@@ -444,6 +444,10 @@ function showSets(firstKey){$('#sets').hidden=false;paintSets(firstKey)}
 $('#setB').addEventListener('click',()=>{if(!ok)return showConn();$('#sets').hidden?showSets():($('#sets').hidden=true)});
 const PV={gemini:{n:'Gemini',tag:'ücretsiz',key:'https://aistudio.google.com/apikey',ph:'AIza… ya da AQ.…',info:'Ücretsiz; Google hesabı yeter, kart istemez. Ekranı görebilir. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir.'},
   groq:{n:'Groq',tag:'ücretsiz',key:'https://console.groq.com/keys',ph:'gsk_…',info:'Ücretsiz ve çok hızlı. Ekranı göremez; dakikalık sınırı düşük. Yanına ücretsiz bir Gemini anahtarı da eklersen Groq dolunca Jarvis beklemeden Gemini ile devam eder.'},
+  mistral:{n:'Mistral',tag:'ücretsiz',key:'https://console.mistral.ai/api-keys',ph:'Mistral anahtarı',info:'Ücretsiz “Experiment” planı: kart istemez, telefon doğrulaması ister. Araç kullanmada iyi, Türkçesi düzgün. Ücretsiz planda istekler modeli eğitmek için kullanılabilir; dakikada az istek.'},
+  nvidia:{n:'NVIDIA',tag:'ücretsiz',key:'https://build.nvidia.com/settings/api-keys',ph:'nvapi-…',info:'build.nvidia.com: ücretsiz, telefon doğrulaması ister. Llama 3.3 70B, Qwen gibi büyük modeller; dakikada ~40 istek.'},
+  sambanova:{n:'SambaNova',tag:'ücretsiz',key:'https://cloud.sambanova.ai/apis',ph:'SambaNova anahtarı',info:'Kartsız ücretsiz katman; çok hızlı Llama/DeepSeek/Qwen modelleri. Sınırlar değişken.'},
+  cohere:{n:'Cohere',tag:'ücretsiz deneme',key:'https://dashboard.cohere.com/api-keys',ph:'Cohere anahtarı',info:'Ücretsiz deneme anahtarı (kart yok): ayda ~1000 istek, dakikada 20. Command A araç kullanmada güçlü.'},
   openrouter:{n:'OpenRouter',tag:'ücretsiz',key:'https://openrouter.ai/keys',ph:'sk-or-…',info:'Ücretsiz modeller arasından uygun olanı seçer; hız ve kalite değişken.'},
   ollama:{n:'Yerel',tag:'bilgisayarında',nokey:1,key:'https://ollama.com/download',ph:'anahtar gerekmez',info:'Ollama ile bilgisayarında çalışan model: sınırsız, internetsiz, verin dışarı çıkmaz. Kur → komut satırında “ollama pull qwen3:8b”. Hız ve akıl ekran kartına bağlı; zor işlerde bulut modelleri daha iyi. Ücretsiz bulut sınırı dolunca Jarvis buna da geçebilir.'},
   claude:{n:'Claude',tag:'ücretli',key:'https://console.anthropic.com/settings/keys',ph:'sk-ant-…',info:'En akıllısı; karmaşık işlerde en iyisi. Kullandıkça ücret alır.'}};

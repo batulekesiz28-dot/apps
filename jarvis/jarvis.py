@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30c"
+VERSION = "2026.11.30d"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1707,7 +1707,14 @@ def self_test(ai=True):
     except Exception:
         pass
     bad = [x for x in T if not x[0]]
-    return (f"Kendimi denedim: {ok}/{len(T)} geçti." + (f" Olmayanlar: {', '.join(x[1] for x in bad[:4])}{'…' if len(bad) > 4 else ''}." if bad else " Hepsi tamam ✓")
+    prov_sum = {}
+    for g, c, r, w in T:  # sağlayıcı özeti kısa mesaja da girsin (kullanıcı çoğu zaman sadece bu satırı görür)
+        m = re.match(r"\((.+?) · (soru|görev)\)", c)
+        if m:
+            sec = (re.search(r"· ([\d.]+) sn", r) or [0, "?"])[1]
+            prov_sum.setdefault(m.group(1), []).append(f"{m.group(2)} {'✓' if g else '✕'} {sec} sn")
+    psum = " · ".join(f"{k}: {', '.join(v)}" for k, v in prov_sum.items())
+    return (f"Kendimi denedim: {ok}/{len(T)} geçti." + (f" Yapay zekâlar — {psum}." if psum else "") + (f" Olmayanlar: {', '.join(x[1] for x in bad[:4])}{'…' if len(bad) > 4 else ''}." if bad else " Hepsi tamam ✓")
             + " Raporu panoya kopyaladım (ayrıca Jarvis klasöründe test_raporu.txt) — Claude'a yapıştırırsan gerçek hataları düzeltir.")
 
 

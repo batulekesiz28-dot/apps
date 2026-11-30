@@ -7789,5 +7789,24 @@
     "text": "Gemini çalışmıyor, OpenRouter çok yavaş, Groq görev yapamıyor (kullanıcı bildirdi) — kendini dene raporu bekleniyor"
    }
   ]
+ },
+ {
+  "at": "2026-11-30T23:30:00+03:00",
+  "change": "Kullanıcının bilgisayarında “kendini dene” 83/83 geçti (dosya işleri, gerçek masaüstü yeri, çöp kutusu ve 3 yapay zekâ sağlayıcısının soru + görev testi). Kısa sonuç mesajına artık her yapay zekânın süresi de yazılıyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Kendini dene kullanıcının Windows'unda 83/83 geçti"
+   },
+   {
+    "app": "jarvis",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Gerçek kullanımda yavaşlık/görev yapamama bildirildi; testte görülmedi — hangi komutta olduğu bekleniyor"
+   }
+  ]
  }
 ]

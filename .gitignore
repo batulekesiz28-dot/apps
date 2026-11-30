@@ -8,6 +8,9 @@ extensions/*/_metadata/
 jarvis/ayarlar.json
 jarvis/hafiza.json
 jarvis/bar_gecmis.json
+jarvis/islem_gecmisi.json
+jarvis/test_raporu.txt
+jarvis/cop/
 jarvis/tarayici-profili/
 jarvis/ekran/
 jarvis/.venv/

@@ -7737,5 +7737,44 @@
     "text": "Telefondan gelen komutlar onay isteyen işleri (silme, gönderme) yapmaz; bilgisayardan iste"
    }
   ]
+ },
+ {
+  "at": "2026-11-30T22:00:00+03:00",
+  "change": "Jarvis dosya işlerini artık kendisi yapıyor (PowerShell'siz): masaüstünün gerçek yerini (OneDrive dahil) bilir; pdfleri topla, masaüstünü düzenle, taşı, kopyala, sıkıştır, çöpe at (onaylı), son indirileni aç/taşı, kaç dosya var — hepsi anında ve “geri al” ile geri alınır. “Kendini dene” 75 kontrolü bilgisayarında güvenli bir deneme klasöründe yapıp rapor çıkarır. Yerel yapay zekâ (Ollama) seçeneği eklendi.",
+  "scores": {
+   "Jarvis telefon": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "“Masaüstündeki pdfleri topla” PowerShell'e gidip başarısız oluyordu",
+    "fix": "Hazır dosya becerileri + gerçek klasör yerleri + geri al"
+   },
+   {
+    "app": "jarvis",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Türkiye'nin başkenti neresi” soru sayılmıyordu (araştırma yerine bilgisayarda iş yoluna gidiyordu)",
+    "fix": "“neresi, ne kadar, kaçta…” soru kelimelerine eklendi"
+   },
+   {
+    "app": "jarvis",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Bu sayfadaki yazıyı özetle” ekrana bakmak yerine internette arıyordu",
+    "fix": "“bu sayfa/ekrandaki/açık olan” bilgisayar işi sayılıyor"
+   },
+   {
+    "app": "jarvis",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Windows'a özel kısımlar (gerçek masaüstü yeri, Geri Dönüşüm Kutusu, Alt+J) burada denenemedi; “kendini dene” raporu bekleniyor"
+   }
+  ]
  }
 ]

@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30a"
+VERSION = "2026.11.30b"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -85,12 +85,32 @@ FREE = {
     "gemini": {"name": "Gemini", "url": "https://generativelanguage.googleapis.com/v1beta/", "vision": True},  # Google'ın kendi yolu: "AIza…" ve yeni "AQ.…" anahtarlar
     "groq": {"name": "Groq", "url": "https://api.groq.com/openai/v1/", "vision": False},
     "openrouter": {"name": "OpenRouter", "url": "https://openrouter.ai/api/v1/", "vision": False},
+    # Yerel yapay zekâ: Ollama bilgisayarda çalışıyorsa (anahtar yok, sınır yok, internet gerekmez; kalite/hız bilgisayara bağlı)
+    "ollama": {"name": "Yerel (Ollama)", "url": os.environ.get("JARVIS_OLLAMA_URL", "http://127.0.0.1:11434/v1/"), "vision": False},
 }
-PROVS = ["gemini", "groq", "openrouter", "claude"]
+PROVS = ["gemini", "groq", "openrouter", "ollama", "claude"]
+OLL = {"at": 0, "up": False}
+
+
+def ollama_up():
+    """Ollama açık mı (30 sn önbellek; 127.0.0.1'e vekilsiz, 0,6 sn)."""
+    if time.time() - OLL["at"] < 30:
+        return OLL["up"]
+    OLL["at"] = time.time()
+    try:
+        u = FREE["ollama"]["url"].replace("/v1/", "/api/tags")
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(u, timeout=0.6) as r:
+            OLL["models"] = [m.get("name", "") for m in json.loads(r.read()).get("models", [])]
+        OLL["up"] = True
+    except Exception:
+        OLL["up"] = False
+    return OLL["up"]
 PNAME = {**{k: v["name"] for k, v in FREE.items()}, "claude": "Claude"}
 
 
 def key_of(p):
+    if p == "ollama":
+        return "yerel" if ollama_up() else ""
     return api_key() if p == "claude" else str(cfg["keys"].get(p) or "")
 
 
@@ -1014,6 +1034,686 @@ def sports_q(s):
     return f"{gun} oynanacak maçlar — " + " · ".join(out)
 
 
+# ═════════════════════════ DOSYA İŞLERİ (PowerShell'siz, yapay zekâsız; geri alınabilir) ═════════════════════════
+# Kullanıcı: “masaüstündeki pdfleri topla dediğimde bile PowerShell'e gidip komut yazmaya çalışıyor”. Sebep: dosya aracı yoktu ve
+# masaüstünün yeri tahmin ediliyordu (çoğu Windows'ta OneDrive\Masaüstü). Artık: gerçek klasör yerleri Windows'a sorulur
+# (SHGetKnownFolderPath), işler Python'un kendi dosya işlemleriyle yapılır, her iş günlüğe yazılır (“geri al”), sonuç kontrol edilir.
+import uuid as _uuid, zipfile as _zip
+KF_GUID = {"desktop": "B4BFCC3A-DB2C-424C-B029-7FE99A87C641", "downloads": "374DE290-123F-4565-9164-39C4925E467B",
+           "documents": "FDD39AD0-238F-46AF-ADB4-6C85480369C7", "pictures": "33E28130-4E1E-4676-835A-98395C3BC3BB",
+           "music": "4BD8D571-6D19-48D3-BE97-422220080E43", "videos": "18989B1D-99B5-455B-841C-AB7C74E4DDFC",
+           "screenshots": "B7BEDE81-DF94-4682-A7D8-57A52620B86F"}
+KF_TR = {"desktop": "Masaüstü", "downloads": "İndirilenler", "documents": "Belgeler", "pictures": "Resimler", "music": "Müzik",
+         "videos": "Videolar", "screenshots": "Ekran görüntüleri"}
+KF_OVR = {}  # kendini dene: klasörler geçici bir deneme alanına yönlendirilir
+JOURNAL = ROOT / "islem_gecmisi.json"
+
+
+def known_dir(k):
+    """Windows'un bildiği gerçek klasör (OneDrive'a taşınmışsa da doğru yer)."""
+    if k in KF_OVR:
+        return KF_OVR[k]
+    if WIN and k in KF_GUID:
+        try:
+            class GUID(ctypes.Structure):
+                _fields_ = [("a", ctypes.c_ulong), ("b", ctypes.c_ushort), ("c", ctypes.c_ushort), ("d", ctypes.c_ubyte * 8)]
+            g = GUID(); ctypes.memmove(ctypes.byref(g), _uuid.UUID(KF_GUID[k]).bytes_le, 16)
+            p = ctypes.c_wchar_p()
+            if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(g), 0, None, ctypes.byref(p)) == 0 and p.value:
+                v = pathlib.Path(p.value); ctypes.windll.ole32.CoTaskMemFree(p)
+                return v
+        except Exception:
+            pass
+    home = pathlib.Path.home()
+    try:  # Linux: XDG
+        for ln in (home / ".config" / "user-dirs.dirs").read_text("utf-8").splitlines():
+            m = re.match(r'XDG_(DESKTOP|DOWNLOAD|DOCUMENTS|PICTURES|MUSIC|VIDEOS)_DIR="(.+)"', ln)
+            if m and {"DESKTOP": "desktop", "DOWNLOAD": "downloads", "DOCUMENTS": "documents", "PICTURES": "pictures", "MUSIC": "music", "VIDEOS": "videos"}[m.group(1)] == k:
+                return pathlib.Path(m.group(2).replace("$HOME", str(home)))
+    except Exception:
+        pass
+    if k == "screenshots":
+        return known_dir("pictures") / "Screenshots"
+    cand = {"desktop": ["Desktop", "OneDrive/Desktop", "OneDrive/Masaüstü", "Masaüstü"], "downloads": ["Downloads", "İndirilenler"],
+            "documents": ["Documents", "OneDrive/Documents", "OneDrive/Belgeler", "Belgeler"], "pictures": ["Pictures", "OneDrive/Pictures", "Resimler"],
+            "music": ["Music", "Müzik"], "videos": ["Videos", "Videolar"]}.get(k, [])
+    for c in cand:
+        if (home / c).is_dir():
+            return home / c
+    return home / (cand[0] if cand else k)
+
+
+def nice(p):
+    """C:\\Users\\x\\OneDrive\\Masaüstü\\PDF'ler → “Masaüstü › PDF'ler”."""
+    p = pathlib.Path(p)
+    best = None
+    for k in ("desktop", "downloads", "documents", "pictures", "music", "videos"):
+        try:
+            rel = p.relative_to(known_dir(k))
+            if best is None or len(rel.parts) < len(best[1].parts):
+                best = (k, rel)
+        except Exception:
+            pass
+    if best:
+        return " › ".join([KF_TR[best[0]], *best[1].parts])
+    try:
+        return "~ › " + " › ".join(p.relative_to(pathlib.Path.home()).parts)
+    except Exception:
+        return str(p)
+
+
+def folders_ctx():
+    return "; ".join(f"{KF_TR[k]}={known_dir(k)}" for k in ("desktop", "downloads", "documents", "pictures"))
+
+
+# türler: (ad, uzantılar, toplanınca klasör adı)
+KINDS = {
+    "pdf": ("PDF", {"pdf"}, "PDF'ler"),
+    "word": ("Word belgesi", {"doc", "docx", "odt", "rtf"}, "Word belgeleri"),
+    "excel": ("Excel dosyası", {"xls", "xlsx", "xlsm", "csv", "ods"}, "Excel dosyaları"),
+    "ppt": ("sunum", {"ppt", "pptx", "odp", "key"}, "Sunumlar"),
+    "txt": ("metin dosyası", {"txt", "md"}, "Metin dosyaları"),
+    "shots": ("ekran görüntüsü", {"png", "jpg", "jpeg", "webp"}, "Ekran görüntüleri"),
+    "images": ("resim", {"jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "tif", "tiff", "svg", "avif", "raw", "cr2", "nef"}, "Resimler"),
+    "videos": ("video", {"mp4", "mov", "mkv", "avi", "webm", "wmv", "m4v", "flv", "3gp"}, "Videolar"),
+    "music": ("ses dosyası", {"mp3", "wav", "flac", "m4a", "aac", "ogg", "wma", "opus"}, "Müzik"),
+    "archives": ("arşiv", {"zip", "rar", "7z", "tar", "gz", "bz2", "xz", "iso"}, "Arşivler"),
+    "installers": ("kurulum dosyası", {"exe", "msi", "msix", "appx", "dmg", "apk"}, "Kurulum dosyaları"),
+    "shortcuts": ("kısayol", {"lnk", "url"}, "Kısayollar"),
+    "docs": ("belge", {"pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "xlsm", "csv", "ods", "ppt", "pptx", "odp", "epub", "pages", "numbers"}, "Belgeler"),
+    "all": ("dosya", None, "Dosyalar"),
+}
+KIND_RX = [("shots", r"ekran\s*görüntü\w*|ekran\s*resim\w*|screenshot\w*|\bss'?l[ae]r\w*"), ("pdf", r"\bpdf\w*"),
+           ("word", r"\bword\w*|\bdocx?\b\S*"), ("excel", r"\bexcel\w*|\bxlsx?\b\S*|\bcsv\b\S*"), ("ppt", r"\bsunum\w*|\bpowerpoint\w*|\bpptx?\b\S*"),
+           ("txt", r"metin\s*dosya\w*|\btxt\b\S*|\bnot\s*dosya\w*"),
+           ("images", r"\bresim\w*|\bfotoğraf\w*|\bfoto\w*|\bgörsel\w*|\bjpe?g\b\S*|\bpng\b\S*|\bgörüntü\w*|\bfotoları\b"),
+           ("videos", r"\bvideo\w*|\bmp4\b\S*|\bfilm\w*"), ("music", r"\bmüzik\w*|\bşarkı\w*|\bses\s*dosya\w*|\bmp3\b\S*"),
+           ("archives", r"\bzip\b(?!\s*(?:yap|le|'le))\S*|\brar\b\S*|\barşiv(?:ler|leri)\w*|sıkıştırılmış\s*dosya\w*"),
+           ("installers", r"\bkurulum\s*dosya\w*|\bsetup\w*|\bexe\b\S*|\bmsi\b\S*|yükleyici\w*"), ("shortcuts", r"\bkısayol\w*"),
+           ("docs", r"\bbelge(?:ler|leri|yi)?\b|\bdok[üu]man\w*|\bdöküman\w*"), ("all", r"\bdosya\w*|\bher\s*şey\w*|\bhepsi\w*|\btümü\w*")]
+EXT_ALL = set().union(*[v[1] for v in KINDS.values() if v[1]])
+SKIP_NAMES = re.compile(r"^(desktop\.ini|thumbs\.db|\.ds_store|~\$.*|.*\.tmp|.*\.crdownload|.*\.part)$", re.I)
+SHOT_NAME = re.compile(r"ekran\s*görüntüsü|screen\s*shot|screenshot|ekran resmi|^ss[_ -]|snip", re.I)
+ORG = [("shots", "Ekran görüntüleri"), ("docs", "Belgeler"), ("images", "Resimler"), ("videos", "Videolar"), ("music", "Müzik"),
+       ("archives", "Arşivler"), ("installers", "Kurulum dosyaları")]
+PLACE_BASE = {"desktop": r"masa\s?üst[üu]m?|desktop", "downloads": r"indirilenler(?:im)?|indirilen\s+dosyalar|indirdiklerim|indirmeler(?:im)?|downloads?",
+              "documents": r"belgeler(?:im)?|dok[üu]manlar(?:ım)?|documents", "pictures": r"resimler(?:im)?|pictures",
+              "music": r"müzikler(?:im)?|müzik\s+klasör", "videos": r"videolar(?:ım)?|videos"}
+LOC = r"n?[dt][ae](?:ki)?|n?[dt][ae]n"
+DAT = r"y?[ae]|n[ae]"
+ACC = r"n?[ıiuü]|l[ae]r[ıi]"
+BLOCK_DIRS = re.compile(r"^[a-z]:\\(windows|program files|program files \(x86\)|programdata)(\\|$)|^/(usr|bin|etc|sys|proc|boot|lib)(/|$)", re.I)
+
+
+def kind_of(f, k):
+    e = f.suffix.lower().lstrip(".")
+    if k == "all":
+        return True
+    if k == "shots":
+        return e in KINDS["shots"][1] and bool(SHOT_NAME.search(f.name))
+    if k.startswith("ext:"):
+        return e == k[4:]
+    return e in KINDS[k][1]
+
+
+def find_in(src, kind="all", recursive=False, older=None, newer=None, name=None, limit=5000):
+    src = pathlib.Path(src)
+    if not src.is_dir():
+        raise FileNotFoundError(f"{nice(src)} klasörü yok")
+    it = src.rglob("*") if recursive else src.iterdir()
+    out, now = [], time.time()
+    for f in it:
+        try:
+            if not f.is_file() or SKIP_NAMES.match(f.name) or f.name.startswith("."):
+                continue
+            if kind and not kind_of(f, kind):
+                continue
+            if kind == "all" and f.suffix.lower() in (".lnk", ".url"):
+                continue  # toplu işlerde masaüstü kısayollarına dokunma
+            if name and name.lower() not in f.name.lower():
+                continue
+            mt = f.stat().st_mtime
+            if older and now - mt < older * 86400:
+                continue
+            if newer and now - mt > newer * 86400:
+                continue
+            out.append(f)
+            if len(out) >= limit:
+                break
+        except OSError:
+            continue
+    return out
+
+
+def _free(dst):
+    """Üzerine yazma yok: ad doluysa “ad (2).uzantı”."""
+    if not dst.exists():
+        return dst
+    i = 2
+    while True:
+        c = dst.with_name(f"{dst.stem} ({i}){dst.suffix}")
+        if not c.exists():
+            return c
+        i += 1
+
+
+def _journal(rec):
+    try:
+        J = json.loads(JOURNAL.read_text("utf-8"))
+    except Exception:
+        J = []
+    J.append(rec)
+    try:
+        JOURNAL.write_text(json.dumps(J[-30:], ensure_ascii=False), "utf-8")
+    except Exception:
+        pass
+
+
+def _safe_dir(p):
+    s = str(pathlib.Path(p).resolve())
+    if BLOCK_DIRS.search(s) or re.fullmatch(r"[a-z]:\\?|/", s, re.I):
+        raise PermissionError(f"{s} sistem klasörü; orada dosya işi yapmam")
+
+
+def move_many(files, dest, copy=False, desc=""):
+    """Taşı/kopyala → (yapılanlar [(kaynak, hedef)], hatalar [(ad, sebep)]). Hedef yoksa açılır; üzerine yazılmaz; sonuç kontrol edilir."""
+    dest = pathlib.Path(dest); _safe_dir(dest)
+    made = []
+    if not dest.exists():
+        dest.mkdir(parents=True); made.append(str(dest))
+    done, bad = [], []
+    for f in files:
+        f = pathlib.Path(f)
+        try:
+            if f.parent.resolve() == dest.resolve() and not copy:
+                continue
+            _safe_dir(f.parent)
+            to = _free(dest / f.name)
+            (shutil.copy2 if copy else shutil.move)(str(f), str(to))
+            if not to.exists() or (not copy and f.exists()):
+                raise OSError("doğrulanamadı")
+            done.append((str(f), str(to)))
+        except PermissionError:
+            bad.append((f.name, "açık ya da izin yok"))
+        except OSError as e:
+            bad.append((f.name, ("açık olabilir" if getattr(e, "winerror", 0) in (32, 33) else str(e)[:60])))
+    if done or made:
+        _journal({"at": time.time(), "op": "copy" if copy else "move", "pairs": done, "made": made, "desc": desc})
+    return done, bad
+
+
+def recycle(files, real=None):
+    """Çöp kutusuna (Windows: geri dönüşüm kutusu, geri yüklenebilir). Kalıcı silme YOK."""
+    real = WIN and (not KF_OVR if real is None else real)
+    done, bad = [], []
+    for f in files:
+        f = pathlib.Path(f)
+        try:
+            _safe_dir(f.parent)
+            if real:
+                class SHF(ctypes.Structure):
+                    _fields_ = [("hwnd", ctypes.c_void_p), ("wFunc", ctypes.c_uint), ("pFrom", ctypes.c_wchar_p), ("pTo", ctypes.c_wchar_p),
+                                ("fFlags", ctypes.c_ushort), ("aborted", ctypes.c_int), ("maps", ctypes.c_void_p), ("title", ctypes.c_wchar_p)]
+                op = SHF(None, 3, str(f) + "\0", None, 0x40 | 0x10 | 0x04 | 0x400, 0, None, None)
+                if ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op)) != 0 or f.exists():
+                    raise OSError("çöp kutusuna atılamadı")
+                done.append((str(f), "çöp"))
+            else:
+                bin_ = (KF_OVR.get("_trash") or ROOT / "cop"); bin_.mkdir(parents=True, exist_ok=True)
+                to = _free(bin_ / f.name); shutil.move(str(f), str(to)); done.append((str(f), str(to)))
+        except OSError as e:
+            bad.append((f.name, str(e)[:60]))
+    if done:
+        _journal({"at": time.time(), "op": "trash", "pairs": done, "made": [], "desc": "çöp"})
+    return done, bad
+
+
+def undo_last():
+    try:
+        J = json.loads(JOURNAL.read_text("utf-8"))
+    except Exception:
+        J = []
+    if not J:
+        return "Geri alınacak dosya işi yok."
+    r = J.pop()
+    back, bad = 0, 0
+    if r["op"] == "trash" and WIN and not KF_OVR:
+        JOURNAL.write_text(json.dumps(J, ensure_ascii=False), "utf-8")
+        return f"Çöp kutusuna attığım {len(r['pairs'])} dosyayı Geri Dönüşüm Kutusu'ndan geri yükleyebilirsin (sağ tık → Geri yükle)."
+    for src, dst in reversed(r["pairs"]):
+        try:
+            if r["op"] in ("copy", "zip") and pathlib.Path(dst).exists():
+                pathlib.Path(dst).unlink(); back += 1
+            elif pathlib.Path(dst).exists():
+                to = _free(pathlib.Path(src)); to.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(dst, str(to)); back += 1
+            else:
+                bad += 1
+        except OSError:
+            bad += 1
+    for d in reversed(r.get("made", [])):
+        try:
+            pathlib.Path(d).rmdir()  # sadece boşsa
+        except OSError:
+            pass
+    JOURNAL.write_text(json.dumps(J, ensure_ascii=False), "utf-8")
+    what = {"move": "taşıma", "copy": "kopyalama", "zip": "sıkıştırma", "trash": "çöpe atma", "mkdir": "klasör açma", "org": "düzenleme"}.get(r["op"], "işlem")
+    return f"Son {what} geri alındı: {back} dosya eski yerinde" + (f", {bad} dosya bulunamadı (sonradan taşınmış/silinmiş olabilir)" if bad else "") + "."
+
+
+def organize(src, desc=""):
+    src = pathlib.Path(src); _safe_dir(src)
+    files = find_in(src, "all")
+    plan = {}
+    for f in files:
+        e = f.suffix.lower().lstrip(".")
+        if e in KINDS["shortcuts"][1]:
+            continue  # masaüstü kısayollarına dokunma
+        tgt = next((fold for k, fold in ORG if kind_of(f, k)), "Diğer")
+        plan.setdefault(tgt, []).append(f)
+    if not plan:
+        return f"{nice(src)} zaten düzenli: ortada dosya yok.", None
+    pairs, made, bad = [], [], []
+    for fold, L in plan.items():
+        d = src / fold
+        if not d.exists():
+            d.mkdir(); made.append(str(d))
+        for f in L:
+            try:
+                to = _free(d / f.name); shutil.move(str(f), str(to))
+                if f.exists() or not to.exists():
+                    raise OSError("doğrulanamadı")
+                pairs.append((str(f), str(to)))
+            except OSError as e:
+                bad.append((f.name, "açık olabilir" if getattr(e, "winerror", 0) in (32, 33) else str(e)[:50]))
+    _journal({"at": time.time(), "op": "org", "pairs": pairs, "made": made, "desc": desc})
+    parts = ", ".join(f"{fold} {sum(1 for p in pairs if pathlib.Path(p[1]).parent.name == fold)}" for fold in plan)
+    return (f"{nice(src)} düzenlendi: {len(pairs)} dosya türüne göre klasörlere kondu ({parts}). Kısayollara dokunmadım."
+            + (f" {len(bad)} dosya taşınamadı ({', '.join(b[0] for b in bad[:3])}: {bad[0][1]})." if bad else "") + " Geri almak için “geri al” de."), pairs
+
+
+def zip_files(files, out, desc=""):
+    out = _free(pathlib.Path(out)); _safe_dir(out.parent)
+    with _zip.ZipFile(out, "w", _zip.ZIP_DEFLATED) as z:
+        for f in files:
+            z.write(f, pathlib.Path(f).name)
+    with _zip.ZipFile(out) as z:
+        n = len(z.namelist())
+    _journal({"at": time.time(), "op": "zip", "pairs": [("", str(out))], "made": [], "desc": desc})
+    return out, n
+
+
+def size_txt(n):
+    for u in ("bayt", "KB", "MB", "GB"):
+        if n < 1024 or u == "GB":
+            return f"{n:.0f} {u}" if u == "bayt" else f"{n:.1f} {u}".replace(".", ",")
+        n /= 1024
+
+
+LASTDIR = [None, 0]
+
+
+def _places(s):
+    """Cümledeki klasör adları: [(anahtar, rol src|dst|acc|bare, baş, son)]."""
+    out = []
+    for k, base in PLACE_BASE.items():
+        for m in re.finditer(rf"(?<![\wçğıöşü])({base})(?:['’])?({LOC}|{DAT}|{ACC})?(?:\s+klasör(?:ü|e|üne|ünde|ündeki|ünden|ü'?nde)?)?(?![\wçğıöşü])", s):
+            suf = m.group(2) or ""
+            tail = m.group(0)[len(m.group(1)) + len(suf):]
+            if "klasör" in tail:
+                suf = re.sub(r".*klasör", "", tail)
+                role = "dst" if re.fullmatch(r"(ü)?n?e", suf) else "src" if re.search(r"nde|nden", suf) else "bare"
+            else:
+                role = "src" if re.fullmatch(LOC, suf) else "dst" if re.fullmatch(DAT, suf) else "acc" if re.fullmatch(ACC, suf) else "bare"
+            if k in ("documents", "pictures", "music", "videos") and role in ("acc", "bare") and "klasör" not in m.group(0) and not m.group(1).endswith(("im", "ım", "ım")):
+                continue  # “resimleri topla” tür; “resimlerimi göster” yer  # “belgeleri/resimleri topla” → yer değil, tür
+            out.append((k, role, m.start(), m.end()))
+    return sorted(out, key=lambda x: x[2])
+
+
+def _kind(s):
+    m = re.search(r"(?<![\wçğıöşü])([a-z0-9]{2,5})'?(?:l[ae]r\w*|[ıiuü]\b|y[ıiuü]\b)?\s+(?:dosya|uzantı)", s)
+    if m and m.group(1) in EXT_ALL:
+        return "pdf" if m.group(1) == "pdf" else "ext:" + m.group(1)
+    for w in re.findall(r"(?<![\wçğıöşü])([a-z0-9]{2,5})'(?:l[ae]r\w*|[ıiuü]\w*)", s):
+        if w in EXT_ALL and w not in ("pdf",):
+            return "ext:" + w
+    for k, rx in KIND_RX:
+        if re.search(rx, s):
+            return k
+    return None
+
+
+def _kname(k, plural=True):
+    if k.startswith("ext:"):
+        return k[4:].upper() + " dosyası"
+    return KINDS[k][0]
+
+
+def _kfold(k):
+    return k[4:].upper() + " dosyaları" if k.startswith("ext:") else KINDS[k][2]
+
+
+def _age(s):
+    m = re.search(r"(\d+)\s*(gün|hafta|ay|yıl)(?:dan|den|lık|lik)?\s*(?:daha\s*)?eski", s)
+    if m:
+        return int(m.group(1)) * {"gün": 1, "hafta": 7, "ay": 30, "yıl": 365}[m.group(2)], None
+    if re.search(r"\bbugün(?:kü)?\b", s):
+        return None, max(0.01, (time.time() - datetime.datetime.combine(datetime.date.today(), datetime.time()).timestamp()) / 86400)
+    if re.search(r"\bbu\s*hafta\w*", s):
+        return None, 7
+    return None, None
+
+
+FN_STOP = re.compile(r"(?i)^(bir|yeni|bu|şu|o|ve|ile|tüm|bütün|hepsini|dosya\w*|klasör\w*|masa\s?üst\w*|indiril\w*|belge\w*|resim\w*|fotoğraf\w*|müzik\w*|video\w*|desktop|downloads?|.*['’]\w*|\w+(?:leri|ları|ini|ını|unu|ünü|yı|yi))$")
+
+
+def _folder_name(raw):
+    """“… Okul klasörüne” → Okul · “'Ders Notları' adlı klasör” → Ders Notları · “Proje 2026 klasörü” → Proje 2026."""
+    m = re.search(r"[\"“'‘]([^\"”'’]{1,60})[\"”'’]\s*(?:adlı\s+|isimli\s+|adında\s+)?klasör", raw)
+    if m:
+        return m.group(1).strip()
+    m = re.search(r"(?i)\s(?:adlı\s+|isimli\s+|adında\s+)?klasör", " " + raw)
+    if not m:
+        return None
+    toks = (" " + raw)[:m.start()].split()
+    name = []
+    while toks and (toks[-1][:1].isupper() or toks[-1].isdigit()) and not FN_STOP.match(toks[-1]) and len(name) < 4:
+        name.insert(0, toks.pop())
+    if not name and toks and not FN_STOP.match(toks[-1]) and re.fullmatch(r"[\wçğıöşüÇĞİÖŞÜ.-]{2,30}", toks[-1]):
+        name = [toks[-1]]
+    n = " ".join(name).strip(" ,.")
+    return n or None
+
+
+def _find_dir(name, near):
+    for base in [near, known_dir("desktop"), known_dir("documents"), known_dir("downloads")]:
+        try:
+            for d in pathlib.Path(base).iterdir():
+                if d.is_dir() and d.name.lower() == name.lower():
+                    return d
+        except OSError:
+            pass
+    return pathlib.Path(near) / name
+
+
+def files_cmd(s, raw):
+    """Türkçe dosya komutları → yapılan iş (metin) ya da onay isteyen iş {"ask","detail","do"}. Bilinmiyorsa None."""
+    if MOCK and not KF_OVR:
+        if re.search(r"(masa\s?üst|indiril|belgeler|klasör|pdf|dosya).*(topla|taşı|kopyala|düzenle|sil|sıkıştır|zip)", s):
+            return "(sahte) Dosya işi yapıldı sayıldı; gerçek modda yaparım."
+        return None
+    if re.fullmatch(r"masa\s?üst[üu]n[üu]\s*göster|masa\s?üst[üu]ne\s*(dön|geç|git)|masa\s?üst[üu]\s*(göster|aç)", s):
+        return None  # Win+D (eski hızlı komut)
+    if re.fullmatch(r"(son\s+)?(işlemi|taşımayı|düzenlemeyi|kopyalamayı|dosya işini|bunu)?\s*geri\s*al|geri\s*al(ır mısın)?", s):
+        return undo_last()
+    if re.fullmatch(r"(o\s+)?klasörü\s+aç|aç(abilir misin)?|göster", s) and LASTDIR[0] and time.time() - LASTDIR[1] < 600:
+        open_any(str(LASTDIR[0])); return f"{nice(LASTDIR[0])} açıldı."
+    if re.fullmatch(r"(klasörler(im)?|masaüstüm|masaüstü)\s*nerede|masaüstü(mün)?\s*(yolu|klasörü)\s*(ne|nerede)", s):
+        return "Klasörlerin: " + folders_ctx()
+    # son indirilen
+    m = re.search(r"son\s+indirdiğim\s+(?:dosya|şey|pdf|resim|video)?\w*", s)
+    if m:
+        k0 = _kind(s[m.start():m.end()] + " ") or "all"
+        L = sorted(find_in(known_dir("downloads"), k0 if k0 != "all" else "all"), key=lambda f: f.stat().st_mtime, reverse=True)
+        if not L:
+            return "İndirilenler klasörün boş."
+        f = L[0]
+        dst = [p for p in _places(s[m.end():]) if p[1] in ("dst",)]
+        if re.search(r"\b(taşı|götür|at|koy|kopyala)\w*", s) and dst:
+            done, bad = move_many([f], known_dir(dst[0][0]), copy="kopyala" in s, desc="son indirilen")
+            LASTDIR[:] = [known_dir(dst[0][0]), time.time()]
+            return f"“{f.name}” {nice(known_dir(dst[0][0]))} klasörüne {'kopyalandı' if 'kopyala' in s else 'taşındı'} ✓" if done else f"Taşıyamadım: {bad[0][1]}"
+        if re.search(r"\baç\w*", s):
+            open_any(str(f)); return f"Son indirdiğin dosyayı açtım: {f.name}"
+        return None
+    verb = ("trash" if re.search(r"\bsil\w*|çöpe\s*at|çöp\s*kutusuna|\bkaldır\w*", s) else
+            "zip" if re.search(r"\bzip(?:le|'le|\s*yap|\s*haline)|sıkıştır\w*|arşivle\w*", s) else
+            "copy" if re.search(r"\bkopyala\w*|\byedekle\w*", s) else
+            "move" if re.search(r"\btaşı\w*|\bgötür\w*|\baktar\w*|\byerleştir\w*|\bkoy\b|\bat\b", s) else
+            "collect" if re.search(r"\btopla\w*|bir\s*araya|tek\s*klasör", s) else
+            "org" if re.search(r"\bdüzenle\w*|\btoparla\w*|\borganize\w*|\btemizle\w*|\btertiple\w*|\bsınıflandır\w*", s) else
+            "mkdir" if re.search(r"klasör\w*\s+(oluştur|aç|yap)\w*|yeni\s+klasör", s) else
+            "big" if re.search(r"en\s+büyük", s) else
+            "list" if re.search(r"\blistele\w*|\bgöster\w*|neler\s*var|ne\s*var|\bkaç\b|\bsay\b|hangi\s*dosya", s) else None)
+    if not verb or re.search(r"whatsapp|telegram|instagram|discord|\bmail|e-?posta|mesaj|\bgönder|youtube|spotify|tarayıcı|sekme", s):
+        return None  # mesaj/uygulama işi: ajana
+    P = _places(s)
+    src = next((p for p in P if p[1] in ("src", "acc", "bare")), None)
+    dst = next((p for p in P if p[1] == "dst" and p is not src), None)
+    masked = s
+    for p in P:
+        masked = masked[:p[2]] + " " * (p[3] - p[2]) + masked[p[3]:]
+    kind = _kind(masked)
+    fname = _folder_name(raw)
+    if not P and not kind and not fname:
+        return None
+    if not kind and not src and verb not in ("mkdir",):
+        return None  # dosya işi olduğu belli değil
+    if verb in ("move", "copy") and not (src or dst or fname):
+        return None  # nereden/nereye belli değil (ör. “fotoğraf at”): ajana
+    if kind == "shots" and not src and known_dir("screenshots").is_dir():
+        src = ("screenshots", "src", 0, 0)
+    srcd = known_dir(src[0]) if src else known_dir("desktop")
+    if src and src[0] == "screenshots" and not srcd.is_dir():
+        srcd = known_dir("desktop")
+    rec = bool(re.search(r"alt\s*klasör\w*\s*(dahil|ile)|tüm\s*alt\s*klasör|içindekiler\s*dahil", s))
+    older, newer = _age(s)
+    if verb == "mkdir":
+        if not fname:
+            return None
+        base = known_dir(dst[0]) if dst else srcd
+        d = base / fname
+        if d.exists():
+            LASTDIR[:] = [d, time.time()]; return f"{nice(d)} zaten var."
+        _safe_dir(base); d.mkdir(parents=True)
+        _journal({"at": time.time(), "op": "mkdir", "pairs": [], "made": [str(d)], "desc": "klasör"})
+        LASTDIR[:] = [d, time.time()]
+        return f"{nice(d)} klasörünü oluşturdum ✓"
+    if verb == "org":
+        if kind and kind != "all":
+            verb = "collect"
+        else:
+            out, _ = organize(srcd, f"{nice(srcd)} düzenle"); LASTDIR[:] = [srcd, time.time()]; return out
+    k = kind or "all"
+    files = find_in(srcd, k, recursive=rec, older=older, newer=newer)
+    where = nice(srcd)
+    if verb == "list" and not kind and src and re.search(r"göster|\baç\b", s) and not re.search(r"\bkaç\b|listele|neler", s):
+        open_any(str(srcd)); LASTDIR[:] = [srcd, time.time()]; return f"{where} açıldı."
+    if verb in ("list", "big"):
+        if not files:
+            return f"{where} içinde {_kname(k)} yok."
+        if verb == "big":
+            files = sorted(files, key=lambda f: f.stat().st_size, reverse=True)[:8]
+            return f"{where} içindeki en büyük dosyalar: " + "; ".join(f"{f.name} ({size_txt(f.stat().st_size)})" for f in files)
+        names = ", ".join(f.name for f in files[:8]) + (f" ve {len(files) - 8} tane daha" if len(files) > 8 else "")
+        return f"{where} içinde {len(files)} {_kname(k)} var: {names}."
+    if not files:
+        return f"{where} içinde {_kname(k)} bulamadım" + (" (alt klasörlere bakmamı istersen “alt klasörler dahil” de)" if not rec else "") + "."
+    if verb == "trash":
+        L = files
+
+        def do():
+            done, bad = recycle(L)
+            return (f"{len(done)} {_kname(k)} çöp kutusuna atıldı ✓ (Geri Dönüşüm Kutusu'ndan geri yükleyebilirsin)" + (f"; {len(bad)} tanesi atılamadı" if bad else ""))
+        return {"ask": f"{where} içindeki {len(L)} {_kname(k)} çöp kutusuna atılsın mı?",
+                "detail": ", ".join(f.name for f in L[:12]) + (f" … (+{len(L) - 12})" if len(L) > 12 else "") + "\nKalıcı silinmez; Geri Dönüşüm Kutusu'ndan geri alınabilir.", "do": do}
+    if verb == "zip":
+        out, n = zip_files(files, srcd / (_kfold(k) + ".zip"), desc="zip")
+        LASTDIR[:] = [srcd, time.time()]
+        return f"{n} {_kname(k)} sıkıştırıldı: {nice(out)} ✓ (asıl dosyalar yerinde duruyor)"
+    # taşı / kopyala / topla
+    if dst:
+        destd = known_dir(dst[0])
+        if fname and re.search(rf"{re.escape(fname.lower())}\s*(?:adlı\s+|isimli\s+)?klasör", s):
+            destd = _find_dir(fname, destd)
+    elif fname:
+        destd = _find_dir(fname, srcd)
+    else:
+        destd = srcd / _kfold(k)
+    if destd.resolve() == srcd.resolve():
+        return f"Dosyalar zaten {where} içinde."
+    copy = verb == "copy"
+
+    def run():
+        done, bad = move_many(files, destd, copy=copy, desc=f"{_kname(k)} → {nice(destd)}")
+        LASTDIR[:] = [destd, time.time()]
+        n = len(files)
+        head = f"{where} içinde {n} {_kname(k)} buldum, {len(done)} tanesini {nice(destd)} klasörüne {'kopyaladım' if copy else 'taşıdım'}"
+        tail = " ✓ Hepsi yerinde." if len(done) == n else (f". {len(bad)} tanesi olmadı: " + ", ".join(f"{a} ({b})" for a, b in bad[:3]) + "." if bad else ".")
+        return head + tail + " Geri almak için “geri al”, klasörü görmek için “aç” de."
+    if len(files) > 300:
+        return {"ask": f"{len(files)} dosya {'kopyalansın' if copy else 'taşınsın'} mı?", "detail": f"{where} → {nice(destd)}", "do": run}
+    return run()
+
+
+# ── kendini dene: bilgisayarında GEÇİCİ bir deneme klasöründe gerçek komutları dener, rapor çıkarır (bana yapıştır) ──
+def self_test(ai=True):
+    import tempfile as _tf
+    t0 = time.time()
+    box = pathlib.Path(_tf.mkdtemp(prefix="jarvis_deneme_"))
+    names = {"desktop": "Masaüstü", "downloads": "İndirilenler", "documents": "Belgeler", "pictures": "Resimler", "music": "Müzik", "videos": "Videolar"}
+    real = {k: str(known_dir(k)) for k in ("desktop", "downloads", "documents", "pictures")}
+    global JOURNAL
+    oldJ, oldMock = JOURNAL, MOCK
+    for k, n in names.items():
+        (box / n).mkdir(); KF_OVR[k] = box / n
+    KF_OVR["_trash"] = box / "_cop"; JOURNAL = box / "gunluk.json"
+    D, DL = KF_OVR["desktop"], KF_OVR["downloads"]
+    for n in ["ödev.pdf", "Fatura.PDF", "rapor.docx", "bütçe.xlsx", "sunum.pptx", "notlar.txt", "tatil.jpg", "kedi.png",
+              "Ekran görüntüsü 2026-11-30 101010.png", "Screenshot_20261130.png", "klip.mp4", "şarkı.mp3", "yedek.zip", "kurulum.exe", "desktop.ini"]:
+        (D / n).write_bytes(b"jarvis deneme " + n.encode())
+    (D / "Chrome.lnk").write_bytes(b"lnk"); (D / "Okul").mkdir()
+    for i, n in enumerate(["makale.pdf", "arsiv.zip", "setup.msi", "foto.jpg", "eski.txt", "en_yeni.pdf"]):
+        p = DL / n; p.write_bytes(b"x" * (1000 * (i + 1)))
+        os.utime(p, (time.time() - (90 * 86400 if n == "eski.txt" else (6 - i) * 60), time.time() - (90 * 86400 if n == "eski.txt" else (6 - i) * 60)))
+    has = lambda d, *ns: all((d / n).exists() for n in ns)
+    T = []
+
+    def t(cmd, ok, why=""):
+        try:
+            r = quick(cmd)
+            if isinstance(r, dict):
+                r = r["do"]()
+            if isinstance(r, tuple):
+                r = r[0]
+            good = bool(ok(r or ""))
+        except Exception as e:
+            r, good = f"HATA {type(e).__name__}: {e}", False
+        T.append((good, cmd, str(r)[:220], why))
+    try:
+        t("masaüstündeki pdfleri topla", lambda r: has(D / "PDF'ler", "ödev.pdf", "Fatura.PDF") and not (D / "ödev.pdf").exists(), "Masaüstü › PDF'ler içinde 2 PDF")
+        t("geri al", lambda r: has(D, "ödev.pdf", "Fatura.PDF") and not (D / "PDF'ler").exists(), "PDF'ler masaüstüne geri, boş klasör silinmiş")
+        t("masaüstündeki pdfleri Okul klasörüne taşı", lambda r: has(D / "Okul", "ödev.pdf", "Fatura.PDF"), "var olan Okul klasörüne")
+        t("geri al", lambda r: has(D, "ödev.pdf"), "geri")
+        t("masaüstündeki fotoğrafları resimlere taşı", lambda r: has(KF_OVR["pictures"], "tatil.jpg", "kedi.png"), "Resimler klasörüne")
+        t("geri al", lambda r: has(D, "tatil.jpg"), "geri")
+        t("masaüstündeki ekran görüntülerini topla", lambda r: len(list((D / "Ekran görüntüleri").glob("*"))) == 2 and has(D, "tatil.jpg"), "sadece ekran görüntüleri (2)")
+        t("geri al", lambda r: not (D / "Ekran görüntüleri").exists(), "geri")
+        t("masaüstünü düzenle", lambda r: has(D / "Belgeler", "ödev.pdf", "rapor.docx", "notlar.txt") and has(D / "Resimler", "tatil.jpg") and has(D / "Videolar", "klip.mp4")
+          and has(D / "Kurulum dosyaları", "kurulum.exe") and has(D, "Chrome.lnk", "desktop.ini"), "türlere göre; kısayol/desktop.ini yerinde")
+        t("geri al", lambda r: has(D, "ödev.pdf", "klip.mp4", "kurulum.exe") and not (D / "Belgeler").exists(), "hepsi geri, klasörler silinmiş")
+        t("indirilenleri düzenle", lambda r: has(DL / "Belgeler", "makale.pdf") and has(DL / "Arşivler", "arsiv.zip"), "İndirilenler düzenlendi")
+        t("geri al", lambda r: has(DL, "makale.pdf", "arsiv.zip"), "geri")
+        t("masaüstündeki word dosyalarını belgelere kopyala", lambda r: has(KF_OVR["documents"], "rapor.docx") and has(D, "rapor.docx"), "kopya; asıl yerinde")
+        t("geri al", lambda r: not (KF_OVR["documents"] / "rapor.docx").exists(), "kopya silindi")
+        t("masaüstünde kaç pdf var", lambda r: re.search(r"\b2\b", r), "2 PDF")
+        t("indirilenlerdeki en büyük dosyalar", lambda r: "en_yeni.pdf" in r, "boyuta göre")
+        t("son indirdiğim dosyayı masaüstüne taşı", lambda r: has(D, "en_yeni.pdf"), "en yeni indirilen")
+        t("geri al", lambda r: has(DL, "en_yeni.pdf"), "geri")
+        t("masaüstündeki pdfleri sıkıştır", lambda r: (D / "PDF'ler.zip").exists() and has(D, "ödev.pdf"), "zip; asıllar yerinde")
+        t("geri al", lambda r: not (D / "PDF'ler.zip").exists(), "zip silindi")
+        t("indirilenlerdeki 30 günden eski dosyaları sil", lambda r: not (DL / "eski.txt").exists() and has(DL, "makale.pdf"), "sadece eski dosya, onaylı")
+        t("masaüstünde Projeler klasörü oluştur", lambda r: (D / "Projeler").is_dir(), "klasör")
+        t("masaüstündeki mp4 dosyalarını videolara taşı", lambda r: has(KF_OVR["videos"], "klip.mp4"), "uzantıyla")
+        t("pdfleri belgelere taşı", lambda r: has(KF_OVR["documents"], "ödev.pdf"), "yer söylenmezse masaüstü")
+        t("geri al", lambda r: has(D, "ödev.pdf"), "geri")
+        t("Masaüstümdeki PDF dosyalarını PDF klasörüne taşı", lambda r: has(D / "PDF", "ödev.pdf"), "büyük harf, yeni “PDF” klasörü")
+        t("geri al", lambda r: has(D, "ödev.pdf") and not (D / "PDF").exists(), "geri")
+        t("masaüstümdeki pdf dosyalarını bir klasörde topla", lambda r: has(D / "PDF'ler", "ödev.pdf"), "“bir klasörde topla”")
+        t("geri al", lambda r: has(D, "ödev.pdf"), "geri")
+        t("indirilenler klasöründeki resimleri masaüstüne kopyala", lambda r: has(D, "foto.jpg") and has(DL, "foto.jpg"), "klasör sözcüğüyle kaynak")
+        t("geri al", lambda r: not (D / "foto.jpg").exists(), "geri")
+        t("pdf'leri topla", lambda r: has(D / "PDF'ler", "ödev.pdf"), "yer söylenmeden")
+        t("geri al", lambda r: has(D, "ödev.pdf"), "geri")
+        t("masaüstündeki 'Ders Notları' klasörüne word dosyalarını taşı", lambda r: has(D / "Ders Notları", "rapor.docx"), "tırnaklı, boşluklu ad")
+        t("geri al", lambda r: has(D, "rapor.docx"), "geri")
+        t("masaüstünde kaç dosya var", lambda r: re.search(r"\b1[0-9]\b", r), "hepsi sayılır")
+        t("indirilenleri göster", lambda r: "açıldı" in r, "klasörü açar")
+        if WIN:
+            t("masaüstünü göster", lambda r: "gösterildi" in r.lower(), "Win+D (eski komut bozulmamalı)")
+        for q in ["whatsapp'tan anneme fotoğraf at", "ekran görüntüsü al", "youtube'da lofi aç", "geçmişi temizle", "notlarımı göster", "bana bir mesaj yaz",
+                  "spotify'ı kapat", "çöp kutusunu boşalt", "chrome'da yeni sekme aç", "dosya gezginini aç", "bilgisayarı yeniden başlat", "bugün ne yapsam",
+                  "instagram'a fotoğraf yükle", "ses dosyası nasıl kaydedilir"]:
+            try:
+                rr = files_cmd(q, q)
+            except Exception as e:
+                rr = f"HATA {e}"
+            T.append((rr is None, f"(dokunmamalı) {q}", str(rr)[:120] if rr else "dokunmadı ✓", "dosya işi sanmamalı"))
+        t("masaüstündeki excel dosyalarını listele", lambda r: "bütçe.xlsx" in r, "liste")
+        t("15 çarpı 23", lambda r: "345" in r, "hesap")
+        t("250'nin yüzde 18'i kaç", lambda r: "45" in r, "yüzde")
+        t("5 mil kaç km", lambda r: "8,04" in r, "birim")
+        t("100 fahrenheit kaç derece", lambda r: re.search(r"37,[78]", r), "sıcaklık")
+        t("saat kaç", lambda r: re.search(r"\d{1,2}:\d{2}", r), "saat")
+        t("geri al", lambda r: "geri" in r.lower(), "sırayla kalan son işi geri alır")
+        t("zamanlayıcıları göster", lambda r: len(r) > 3, "liste")
+        t("rutinlerim", lambda r: "rutin" in r.lower(), "rutin listesi")
+    finally:
+        for k in list(KF_OVR):
+            KF_OVR.pop(k, None)
+        JOURNAL = oldJ
+        shutil.rmtree(box, ignore_errors=True)
+    for k, v in real.items():
+        T.append((pathlib.Path(v).is_dir(), f"(klasör) {KF_TR[k]} gerçek yeri", v.replace(str(pathlib.Path.home()), "~"), "var olan bir klasör"))
+    if WIN:
+        tmpf = pathlib.Path(_tf.gettempdir()) / f"jarvis_cop_deneme_{secrets.token_hex(3)}.txt"
+        try:
+            tmpf.write_text("deneme"); d, b = recycle([tmpf], real=True)
+            T.append((not tmpf.exists() and bool(d), "(çöp kutusu) gerçek Geri Dönüşüm Kutusu'na atma", "atıldı" if d else str(b), "geçici dosya çöpe gitmeli"))
+        except Exception as e:
+            T.append((False, "(çöp kutusu) gerçek Geri Dönüşüm Kutusu'na atma", repr(e)[:120], "çalışmalı"))
+    R = [("Türkiye'nin başkenti neresi", "answer"), ("Everest'in yüksekliği ne kadar", "answer"), ("ekrandaki hatayı açıkla", "agent"),
+         ("açık olan pdf'i özetle", "agent"), ("dolar ne kadar", "answer"), ("bana kısa bir şiir yaz", "write"), ("merhaba nasılsın", "chat"),
+         ("bu sayfadaki yazıyı özetle", "agent"), ("dünkü maçın skoru ne", "answer"), ("whatsapp'tan anneme mesaj at", "agent"),
+         ("Aşağıdaki metni kısaca özetle.\n\n[Seçili metin]\nbu dosyayı ekranda aç", "write")]
+    for q, want in R:
+        got = route(q)
+        T.append((got == want, f"(yön) {q[:40]}", got, f"beklenen {want}"))
+    if ai and LOOP and key_of(prov()):
+        for q, rx in [("Türkiye'nin başkenti neresi? Tek kelimeyle söyle.", r"ankara"), ("İngilizcede 'hurricane' ne demek? Tek kelime.", r"kasırga")]:
+            t1 = time.time()
+            try:
+                out = asyncio.run_coroutine_threadsafe(run_head(q), LOOP).result(60)
+            except Exception as e:
+                out = f"HATA {e}"
+            T.append((bool(re.search(rx, out, re.I)), f"(yapay zekâ) {q}", f"{out[:150]} · {time.time() - t1:.1f} sn", PNAME[prov()]))
+    ok = sum(1 for x in T if x[0])
+    home = str(pathlib.Path.home())
+    head = (f"JARVIS KENDİNİ DENEME RAPORU · {datetime.datetime.now():%Y-%m-%d %H:%M} · sürüm {VERSION} · {OS} · yapay zekâ {PNAME[prov()]}"
+            f"{' (anahtar var)' if key_of(prov()) else ' (anahtar YOK)'} · {ok}/{len(T)} geçti · {time.time() - t0:.1f} sn\n"
+            f"Klasörler: " + "; ".join(f"{KF_TR[k]}={v.replace(home, '~')}" for k, v in real.items()) + "\n")
+    body = "\n".join(f"{'✓' if g else '✕'} {c} → {r}" + ("" if g else f"   [beklenen: {w}]") for g, c, r, w in T)
+    rep = head + body
+    try:
+        (ROOT / "test_raporu.txt").write_text(rep, "utf-8")
+    except Exception:
+        pass
+    try:
+        cb_set(rep)
+    except Exception:
+        pass
+    bad = [x for x in T if not x[0]]
+    return (f"Kendimi denedim: {ok}/{len(T)} geçti." + (f" Olmayanlar: {', '.join(x[1] for x in bad[:4])}{'…' if len(bad) > 4 else ''}." if bad else " Hepsi tamam ✓")
+            + " Raporu panoya kopyaladım (ayrıca Jarvis klasöründe test_raporu.txt) — Claude'a yapıştırırsan gerçek hataları düzeltir.")
+
+
+def selftest_cmd(s):
+    if re.fullmatch(r"(jarvis\s*)?(kendini|kendine)\s*(dene|test et|sına|kontrol et)|test\s*(et|yap)\s*kendini|kendi\s*testini\s*(yap|çalıştır)|deneme\s*testi\s*(yap|çalıştır)", s):
+        return self_test(ai=True)
+    return None
+
+
 def secret(s, raw):
     """Gizli hızlı komutlar. Eşleşirse yanıt metni ya da (metin, efekt) döner."""
     # 0) liste
@@ -1021,6 +1721,10 @@ def secret(s, raw):
         return TIPS, "tips"
     # 0b) masaüstü: rutinler (“her gün 9'da …”), telefondan komut, Windows açılınca başlat
     r = desk_cmd(s)
+    if r:
+        return r
+    # 0c) dosya işleri (PowerShell'siz, geri alınabilir)
+    r = files_cmd(s, raw)
     if r:
         return r
     # 1) zamanlayıcı / hatırlatıcı
@@ -1278,7 +1982,7 @@ def run_parts(cmd):
     out = []
     for p in parts:
         r = quick(p)
-        if not r:
+        if not r or isinstance(r, dict):
             return None
         out.append(r[0] if isinstance(r, tuple) else r)
     return " · ".join(out)
@@ -1673,6 +2377,7 @@ Nasıl çalışırsın:
 - En kısa yolu seç: adresi biliyorsan doğrudan aç (open_target ya da browser_go), arama kutusuna yazıp tıklama. Uygulamayı open_target ile doğrudan aç.
 - Tarayıcıda bir sitede iş yapacaksan (giriş gerektiren: YouTube, YouTube Music, Gmail, takvim, randevu siteleri) browser_* araçlarını kullan; bu ayrı Jarvis tarayıcısıdır, kullanıcı bir kez giriş yapmıştır. Giriş istenirse kullanıcıya o pencerede giriş yapmasını söyle.
 - Açık bir pencereye geçmek/kapatmak/küçültmek için window aracı (ekran görüntüsü almadan, anında).
+- Dosya/klasör işleri (bul, taşı, kopyala, topla, düzenle, zip, çöpe at, geri al) için find_files, move_files, make_folder, organize_folder, zip_files, trash_files, undo_files kullan; PowerShell/run_command ile dosya işi YAPMA. Masaüstü/İndirilenler gibi yerleri tahmin etme: where='masaüstü' yaz ya da bağlamdaki gerçek yolu kullan. Önce find_files ile ne bulduğunu gör, sonra tek seferde taşı; araç sonucu doğrular — kaç dosyanın nereye gittiğini söyle.
 - Masaüstü uygulamalarında screenshot → click/type_text/press_keys kullan. Tıkladıktan sonra sonucu kontrol et.
 - Bir yol olmazsa pes etme, alternatif düşün: başka bir sayfa, başka bir uygulama, kısayol tuşu, arama. Örnek: YouTube Music'te yorum özelliği yoksa aynı şarkının YouTube videosunu bul ve yorumu oraya yaz.
 - Bilgi soruları için web_search kullan; kısa ve kesin cevap ver.
@@ -1707,9 +2412,19 @@ TOOLS = [
       {"x": {"type": "integer"}, "y": {"type": "integer"}, "double": {"type": "boolean"}, "right": {"type": "boolean"}}, ["x", "y"]),
     T("type_text", "Odaktaki yere klavyeyle yazı yaz (masaüstü).", {"text": S}, ["text"]),
     T("press_keys", "Klavye kısayolu/tuş (masaüstü), ör. 'ctrl+t', 'alt+tab', 'enter', 'win+d'.", {"keys": S}, ["keys"]),
-    T("run_command", "Bilgisayarda komut çalıştır (Windows'ta PowerShell). Kullanıcı onayı istenir. Çıktıyı döndürür.",
+    T("run_command", "SON ÇARE: bilgisayarda komut çalıştır (Windows'ta PowerShell). Dosya bulma/taşıma/kopyalama/düzenleme/zip/silme için ASLA kullanma (find_files, move_files, organize_folder, zip_files, trash_files var). Kullanıcı onayı istenir.",
       {"command": S, "why": {"type": "string", "description": "kullanıcıya gösterilecek kısa sebep"}}, ["command", "why"]),
     T("list_files", "Klasördeki dosyaları listele.", {"path": S}, ["path"]),
+    T("find_files", "Dosya bul. where: 'masaüstü', 'indirilenler', 'belgeler', 'resimler' ya da tam yol (masaüstünün gerçek yerini sen tahmin etme, bunu kullan). kind: pdf, word, excel, ppt, txt, images, shots (ekran görüntüleri), videos, music, archives, installers, docs, all ya da uzantı (mp4).",
+      {"where": S, "kind": S, "name": {"type": "string", "description": "adında geçen yazı"}, "recursive": {"type": "boolean"}, "older_days": {"type": "integer"}}, ["where"]),
+    T("move_files", "Dosyaları taşı ya da kopyala (PowerShell KULLANMA, bunu kullan). Ya files (tam yollar) ya da where+kind ver. dest: 'masaüstü/PDF'ler', 'belgeler', tam yol… yoksa açılır. Üzerine yazmaz, sonucu doğrular, geri alınabilir.",
+      {"where": S, "kind": S, "files": {"type": "array", "items": {"type": "string"}}, "dest": S, "copy": {"type": "boolean"}}, ["dest"]),
+    T("make_folder", "Klasör oluştur (ör. 'masaüstü/Projeler').", {"path": S}, ["path"]),
+    T("organize_folder", "Bir klasördeki dosyaları türlerine göre alt klasörlere ayır (Belgeler, Resimler, Videolar, Müzik, Arşivler, Kurulum dosyaları, Ekran görüntüleri, Diğer). Kısayollara dokunmaz.", {"where": S}, ["where"]),
+    T("zip_files", "Dosyaları zip yap (asıllar yerinde kalır). files ya da where+kind; dest zip yolu (isteğe bağlı).", {"where": S, "kind": S, "files": {"type": "array", "items": {"type": "string"}}, "dest": S}),
+    T("trash_files", "Dosyaları çöp kutusuna at (kalıcı silmez; kullanıcı onayı istenir). files ya da where+kind (+older_days).",
+      {"where": S, "kind": S, "files": {"type": "array", "items": {"type": "string"}}, "older_days": {"type": "integer"}}),
+    T("undo_files", "Son dosya işini (taşıma, kopyalama, düzenleme, zip, klasör) geri al."),
     T("read_file", "Küçük bir metin dosyasını oku (en çok 20 KB).", {"path": S}, ["path"]),
     T("appshell_reminder", "AppShell'de hatırlatıcı kur (telefona ve bilgisayara bildirim gelir).",
       {"text": S, "when": {"type": "string", "description": "yerel saatle ISO tarih-saat, ör. 2026-11-26T09:00"}}, ["text", "when"]),
@@ -1889,6 +2604,90 @@ def check_input(name, a):
             raise ValueError(f"'{k}' türü yanlış ({t} olmalı)")
 
 
+FILE_TOOLS = {"find_files", "move_files", "make_folder", "organize_folder", "zip_files", "trash_files", "undo_files"}
+
+
+def resolve_dir(t):
+    """'masaüstü', 'masaüstü/PDF'ler', 'indirilenler', 'C:/…' → gerçek yol (masaüstü OneDrive'daysa da doğru)."""
+    t = str(t or "").strip().strip("\"'")
+    if not t:
+        return known_dir("desktop")
+    low = t.replace("İ", "i").lower().replace("\\", "/")
+    for k, base in PLACE_BASE.items():
+        m = re.match(rf"({base})\w*(?:['’]\w*)?(?:\s+klasör\w*)?(?:/+(.*))?$", low)
+        if m:
+            rest = t.replace("\\", "/").split("/", 1)[1] if m.group(2) else ""
+            return known_dir(k) / rest if rest else known_dir(k)
+    for k, n in KF_TR.items():
+        if low.startswith(n.lower()) and k in KF_GUID:
+            rest = t.replace("\\", "/")[len(n):].lstrip("/")
+            return known_dir(k) / rest if rest else known_dir(k)
+    p = pathlib.Path(os.path.expandvars(os.path.expanduser(t)))
+    return p if p.is_absolute() else known_dir("desktop") / p
+
+
+def tool_kind(k):
+    k = str(k or "all").strip().lower().lstrip(".")
+    if k in KINDS:
+        return k
+    if k in EXT_ALL:
+        return "ext:" + k
+    return _kind(k) or "all"
+
+
+def tool_files(a):
+    if a.get("files"):
+        return [pathlib.Path(os.path.expandvars(os.path.expanduser(str(f)))) for f in a["files"]]
+    return find_in(resolve_dir(a.get("where")), tool_kind(a.get("kind")), recursive=bool(a.get("recursive")), older=a.get("older_days"), name=a.get("name"))
+
+
+def file_tool(name, a):
+    if name == "find_files":
+        L = tool_files(a)
+        if not L:
+            return f"{nice(resolve_dir(a.get('where')))} içinde eşleşen dosya yok."
+        return f"{len(L)} dosya ({nice(resolve_dir(a.get('where')))}):\n" + "\n".join(f"{f}  ({size_txt(f.stat().st_size)})" for f in L[:150])
+    if name == "move_files":
+        L = tool_files(a)
+        if not L:
+            return "Taşınacak dosya bulunamadı."
+        dest = resolve_dir(a["dest"])
+        done, bad = move_many(L, dest, copy=bool(a.get("copy")), desc=f"ajan → {nice(dest)}")
+        LASTDIR[:] = [dest, time.time()]
+        return f"{len(done)}/{len(L)} dosya {nice(dest)} klasörüne {'kopyalandı' if a.get('copy') else 'taşındı'} (doğrulandı)." + (f" Olmayanlar: " + ", ".join(f"{x} ({y})" for x, y in bad[:5]) if bad else "")
+    if name == "make_folder":
+        d = resolve_dir(a["path"]); _safe_dir(d.parent)
+        if d.exists():
+            return f"{nice(d)} zaten var."
+        d.mkdir(parents=True); _journal({"at": time.time(), "op": "mkdir", "pairs": [], "made": [str(d)], "desc": "klasör"})
+        return f"{nice(d)} oluşturuldu."
+    if name == "organize_folder":
+        return organize(resolve_dir(a.get("where")), "ajan düzenle")[0]
+    if name == "zip_files":
+        L = tool_files(a)
+        if not L:
+            return "Sıkıştırılacak dosya yok."
+        out = resolve_dir(a["dest"]) if a.get("dest") else resolve_dir(a.get("where")) / "Arşiv.zip"
+        if out.suffix.lower() != ".zip":
+            out = out.with_suffix(".zip")
+        out, n = zip_files(L, out, "ajan zip")
+        return f"{n} dosya sıkıştırıldı: {nice(out)}"
+    if name == "undo_files":
+        return undo_last()
+    raise ValueError(name)
+
+
+async def trash_tool(sess, rid, a):
+    loop = asyncio.get_running_loop()
+    L = await loop.run_in_executor(None, tool_files, a)
+    if not L:
+        return "Çöpe atılacak dosya bulunamadı."
+    if not await sess.ask(rid, f"{len(L)} dosya çöp kutusuna atılsın mı?", ", ".join(f.name for f in L[:12]) + (f" … (+{len(L) - 12})" if len(L) > 12 else "") + "\nKalıcı silinmez; Geri Dönüşüm Kutusu'ndan geri alınabilir."):
+        return "Kullanıcı onaylamadı; hiçbir dosyaya dokunulmadı."
+    done, bad = await loop.run_in_executor(None, recycle, L)
+    return f"{len(done)} dosya çöp kutusuna atıldı." + (f" {len(bad)} tanesi olmadı." if bad else "")
+
+
 async def run_tool(sess: Session, rid, name, a):
     """Bir aracı çalıştır → tool_result içeriği (metin ya da görüntü listesi)."""
     loop = asyncio.get_running_loop()
@@ -1966,6 +2765,8 @@ async def run_tool(sess: Session, rid, name, a):
         p = pathlib.Path(os.path.expandvars(os.path.expanduser(a["path"])))
         L = sorted(p.iterdir(), key=lambda x: (not x.is_dir(), x.name.lower()))[:200]
         return "\n".join(("📁 " if x.is_dir() else "") + x.name for x in L) or "(boş)"
+    if name in FILE_TOOLS:
+        return await loop.run_in_executor(None, file_tool, name, a) if name != "trash_files" else await trash_tool(sess, rid, a)
     if name == "read_file":
         p = pathlib.Path(os.path.expandvars(os.path.expanduser(a["path"])))
         if p.stat().st_size > 20000:
@@ -2094,7 +2895,7 @@ def context_note(full=True):
             pass
         return f"[Şimdi: {now:%Y-%m-%d %H:%M}, {g}{w}]"
     mem = memory()
-    return (f"[Bağlam — şimdi: {now:%Y-%m-%d %H:%M}, {g}; işletim sistemi: {OS}; kullanıcı klasörü: {pathlib.Path.home()}{win_ctx()}"
+    return (f"[Bağlam — şimdi: {now:%Y-%m-%d %H:%M}, {g}; işletim sistemi: {OS}; kullanıcı klasörü: {pathlib.Path.home()}; gerçek klasörler: {folders_ctx()}{win_ctx()}"
             + (f"; hatırladıkların: {' | '.join(mem[-15:])}" if mem else "") + "]")
 
 
@@ -2171,7 +2972,7 @@ async def sse_stream(url, headers, body):
     try:
         while True:
             try:
-                x = await asyncio.wait_for(q.get(), 45)
+                x = await asyncio.wait_for(q.get(), 150 if "127.0.0.1" in url or "localhost" in url else 45)  # yerel model ilk açılışta yüklenirken uzun susabilir
             except asyncio.TimeoutError:
                 raise TimeoutError("yanıt 45 sn gecikti")
             if x is END:
@@ -2331,7 +3132,7 @@ SCHEMA["web_search"] = {"type": "object", "properties": {"query": {"type": "stri
 
 # ── Yalın mod (Groq/OpenRouter): ücretsiz planda dakikalık token sınırı küçük (Groq ~8–12 bin). Uzun talimat + 24 aracın tam
 #    tanımı tek istekte ~4–5 bin token ediyordu → 2 dakikada sınır. Burada kısa talimat + isteğe göre seçilmiş, kısa açıklamalı araçlar.
-LEAN = ("groq", "openrouter")
+LEAN = ("groq", "openrouter", "ollama")
 SYSTEM_LEAN = """Sen JARVIS'sin: kullanıcının bilgisayarında çalışan, Türkçe konuşan kişisel asistan. Yanıtın sesli okunur: 1-2 kısa cümle; madde, emoji, kod bloğu yok.
 - Sözler sesten yazıya çevrilmiş olabilir ve Türkçe-İngilizce karışık olabilir (ör. “harikeyn” = hurricane): düzelt, önceki konuşmaya bakıp ASIL niyeti anla. Gerçekten iki anlama geliyorsa tek kısa soru sor.
 - Bir insanla konuşur gibi doğal ve sıcak konuş; “Tamam, X yapıldı” kalıbını tekrarlama, her seferinde farklı ve kısa söyle.
@@ -2339,12 +3140,13 @@ SYSTEM_LEAN = """Sen JARVIS'sin: kullanıcının bilgisayarında çalışan, Tü
 - Bilgi gerekiyorsa research aracı (tarayıcı/ekran DEĞİL). Tarayıcı sadece sitede iş yapmak için.
 - En kısa yol: site/uygulama/dosya için open_target; bir sayfayı okumak için fetch_page; giriş gerektiren sitelerde browser_* (ayrı Jarvis tarayıcısı).
 - Açık pencereler için window, pano için clipboard; kullanıcının kalıcı tercihlerini remember ile kaydet.
+- Dosya işleri için find_files/move_files/organize_folder/zip_files/trash_files/undo_files (where='masaüstü' gibi); PowerShell ile dosya işi YAPMA.
 - Bir yol olmazsa başka yol dene. Yapmadığını yaptım deme.
 - Geri alınamaz işlerde (gönderme, silme, satın alma, komut) araç kullanıcıdan onay ister; ne yapacağını net söyle."""
 CORE_T = {"open_target", "research", "web_search", "fetch_page", "press_keys", "type_text", "window", "clipboard", "remember", "wait"}
 OPT_T = [(r"youtube|yt music|gmail|e-?posta|mail|takvim|instagram|twitter|whatsapp|site|sayfa|giriş|hesab|yorum|mesaj|sepet|sipariş|satın|randevu|rezervasyon|form|doldur|tıkla|tarayıcı|abone|beğen|oynat|izle|dinle|\bçal|listeme|playlist|çalma listesi|netflix|spotify",
           {"browser_go", "browser_look", "browser_click", "browser_type", "browser_keys"}),
-         (r"dosya|klasör|belge|masaüst|indir|txt|pdf|oku\b", {"list_files", "read_file"}),
+         (r"dosya|klasör|belge|masaüst|indir|txt|pdf|oku\b|taşı|kopyala|topla|düzenle|sil|zip|sıkıştır|resim|fotoğraf|video|müzik|ekran görüntü|geri al", {"list_files", "read_file"} | FILE_TOOLS),
          (r"komut|powershell|cmd|terminal|python|script|kod|hesapla|dönüştür|sistem|kaç (gb|mb)", {"run_command", "run_python"}),
          (r"araç|tool", {"create_tool", "delete_tool", "run_python"}),
          (r"hatırlat|anımsat|alarm|bildirim", {"appshell_reminder"}),
@@ -2406,6 +3208,11 @@ def rank_models(p, ids):
                 "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "openai/gpt-oss-20b"]
         have = [m for m in pref if m in ids]
         return have or pref
+    if p == "ollama":  # araç çağırabilen modeller önce; gömme (embedding) modelleri çıkar
+        pref = ["qwen3", "qwen2.5", "llama3.3", "llama3.1", "llama3.2", "mistral-nemo", "mistral-small", "mistral", "command-r", "granite3", "phi4", "gemma3"]
+        ids = [i for i in ids if not re.search(r"embed|bge|minilm|nomic|whisper|llava|vision", i)]
+        sc = lambda i: next((n for n, k in enumerate(pref) if i.startswith(k)), 99)
+        return sorted(ids, key=lambda i: (sc(i), -int((re.search(r":(\d+)b", i) or [0, 0])[1] or 0))) or ["qwen3:8b"]
     return ["openrouter/free"]
 
 
@@ -2757,9 +3564,9 @@ def sources_block(src, per):
 
 
 # Soru mu, bilgisayarda iş mi? Soru/araştırma → araştır + tek seferde cevap (tarayıcı/ekran yok).
-PC_REF = re.compile(r"\b(dosya\w*|klasör\w*|pencere\w*|ekran\w*|masaüst\w*|bilgisayar(ım|da|ımda|ımı)\w*|indirilen\w*|pano\w*|kopyaladığ\w*|bunu|şunu|buna|şuna|burada|sekme\w*|uygulama\w*)\b", re.I)
+PC_REF = re.compile(r"\b(dosya\w*|klasör\w*|pencere\w*|ekran\w*|masaüst\w*|bilgisayar(ım|da|ımda|ımı)\w*|indirilen\w*|pano\w*|kopyaladığ\w*|bunu|şunu|buna|şuna|burada|sekme\w*|uygulama\w*|bu\s+(?:sayfa|site|yazı|metin|video|belge|pdf|tablo|mail|e-?posta|mesaj)\w*|ekrandaki\w*|açık\s+olan\w*|şu\s+an\s+açık\w*)\b", re.I)
 ACT = re.compile(r"\b(aç|kapat|başlat|çalıştır|tıkla|gönder|kaydet|sil|kur|yükle|oynat|çal|durdur|taşı|kopyala|yapıştır|ekle|değiştir|ayarla|doldur|giriş yap|paylaş|yorum yap|mesaj at|mail at|abone ol|beğen|sırala|düzenle|oluştur)\w{0,6}$", re.I)
-ASKQ = re.compile(r"\?|\b(ne|neler|nedir|nelerdir|kim|kimdir|kimler|nasıl|neden|niye|niçin|hangi(si)?|kaç|ne zaman|nerede|nereye|nereden|m[ıiuü](yım|yız|sın|dır)?|var mı|mümkün mü)\b|"
+ASKQ = re.compile(r"\?|\b(ne|neler|nedir|nelerdir|kim|kimdir|kimler|nasıl|neden|niye|niçin|hangi(si)?|kaç|ne zaman|nerede|nereye|nereden|neresi|nereli|ne kadar|kaçta|kaçıncı|m[ıiuü](yım|yız|sın|dır)?|var mı|mümkün mü)\b|"
                   r"\b(araştır|öğren|anlat|açıkla|özetle|karşılaştır|bilgi ver|hakkında|tavsiye|öner|en iyi|farkı|avantaj|fiyat|haber|son durum|güncel)\w*", re.I)
 CHAT = re.compile(r"^(merhaba|selam|hey|naber|nasılsın|iyiyim|kötüyüm|sıkıldım|canım sıkkın|yorgunum|mutluyum|üzgünüm|teşekkür\w*|sağ ?ol\w*|günaydın|iyi geceler|iyi akşamlar|"
                   r"konuşalım|sohbet edelim|bana bir şey anlat|ne düşünüyorsun|sence|sen ne dersin|seni seviyorum|harika|süper|tamam|evet|hayır|olur|peki)\b|"
@@ -2881,7 +3688,7 @@ async def oa_once(sess, rid, p, model, msgs, tools=True):
     body = {"model": model, "messages": msgs, "stream": True, "max_tokens": 400 if sess.quiet else (3000 if getattr(sess, "deep", False) else 1500) if lean else 4096}
     if tools:
         body["tools"] = tools if isinstance(tools, list) else oa_tools()
-    if "qwen3" in model:
+    if "qwen3" in model and p == "groq":
         body["reasoning_format"] = "hidden"
     ef = {"xhigh": "high"}.get(cfg.get("effort", "low"), cfg.get("effort", "low"))
     if p == "gemini" or "gpt-oss" in model:
@@ -3235,6 +4042,9 @@ async def handle_say(sess: Session, rid, text):
                 text = val  # hızlı yoldan yapılamayan parça var → yapay zekâ hepsini yapsın
         else:
             q = await loop.run_in_executor(None, quick, text)
+        if isinstance(q, dict) and q.get("ask"):  # hızlı yol ama onay gerekiyor (ör. çöpe atma, çok sayıda dosya)
+            ok = await sess.ask(rid, q["ask"], q.get("detail", ""))
+            q = (await loop.run_in_executor(None, q["do"])) if ok else "Tamam, hiçbir şeye dokunmadım."
         if isinstance(q, tuple):
             q, fx = q
         if q:
@@ -3985,12 +4795,26 @@ def autostart(on):
     return "Windows açılınca arka planda (pencere olmadan) başlayacak; Alt+J ile açılır." if p.exists() else f"Kısayol oluşturulamadı: {(r.stderr or '')[:120]}"
 
 
+def ai_cmd(s):
+    m = re.fullmatch(r"(yerel|lokal|ollama|gemini|groq|openrouter|claude)(?:'?[ıiyea]\w*)?\s*(?:yapay\s*zek[aâ]\w*|ai|model\w*)?\s*(kullan|geç|seç|aç)\w*", s)
+    if not m:
+        return None
+    p = {"yerel": "ollama", "lokal": "ollama"}.get(m.group(1), m.group(1))
+    if p == "ollama" and not ollama_up():
+        return ("Yerel yapay zekâ için Ollama gerekiyor: ollama.com/download'dan kur, sonra komut satırında “ollama pull qwen3:8b” "
+                "(8 GB+ ekran kartı varsa “qwen3:14b”). Ollama açıkken tekrar “yerel yapay zekâyı kullan” de.")
+    if p != "ollama" and not key_of(p):
+        return f"{PNAME[p]} anahtarı yok; Jarvis ekranındaki Ayarlar'dan ekleyebilirsin."
+    cfg["provider"] = p; save_cfg()
+    return f"Tamam, artık {PNAME[p]} ile düşünüyorum." + (f" Model: {rank_models('ollama', OLL.get('models') or [])[0]}." if p == "ollama" else "")
+
+
 def desk_cmd(s):
     if re.fullmatch(r"(windows|bilgisayar)\s*açılınca\s*(başla|aç(ıl)?|çalış)\w*|başlangıca\s*ekle|otomatik\s*başlat\w*", s):
         return autostart(True)
     if re.fullmatch(r"(başlangıçtan|açılıştan)\s*(çıkar|kaldır)|otomatik\s*başlatmayı\s*kapat", s):
         return autostart(False)
-    return jobs_cmd(s) or phone_cmd(s) or parse_job(s)
+    return selftest_cmd(s) or ai_cmd(s) or jobs_cmd(s) or phone_cmd(s) or parse_job(s)
 
 
 # ── hızlı pano (ctypes; PowerShell'den ~20 kat hızlı) ──
@@ -4476,6 +5300,10 @@ class Bar:
             return
         if self.sel and self.prev:
             self.btn(self.foot, "Yerine yaz", self.replace, kind="pri").pack(side="left", padx=(0, self.px(6)))
+        if LASTDIR[0] and time.time() - LASTDIR[1] < 20:
+            d = LASTDIR[0]
+            self.btn(self.foot, "Klasörü aç", lambda: open_any(str(d)), kind="pri").pack(side="left", padx=(0, self.px(6)))
+            self.btn(self.foot, "Geri al", lambda: self.say_local(undo_last()), kind="chip").pack(side="left", padx=(0, self.px(6)))
         self.btn(self.foot, "Kopyala", lambda: (cb_set(a), self.flash("Kopyalandı")), kind="chip").pack(side="left", padx=(0, self.px(6)))
         self.btn(self.foot, "Sesli oku", lambda: asyncio.run_coroutine_threadsafe(handle_tts(BAR["sess"], {"id": "bar", "text": a[:1100], "voice": cfg.get("bar_voice") or "tr-TR-EmelNeural"}), LOOP), kind="chip").pack(side="left", padx=(0, self.px(6)))
         self.btn(self.foot, "AppShell'de aç", lambda: __import__("webbrowser").open(HUB + "apps/jarvis/"), kind="chip").pack(side="left")
@@ -4528,6 +5356,8 @@ class Bar:
         m.add_command(label=("✓ " if WIN and startup_lnk().exists() else "   ") + "Windows açılınca başlat", command=lambda: self.say_local(autostart(not (WIN and startup_lnk().exists()))))
         m.add_command(label=("✓ " if cfg.get("phone") else "   ") + "Telefondan komut al…", command=lambda: self.say_local(phone_cmd("telefondan komut almayı " + ("kapat" if cfg.get("phone") else "aç"))))
         m.add_command(label="Rutinlerim", command=lambda: self.say_local(jobs_cmd("rutinlerim")))
+        m.add_command(label="Kendini dene (rapor)", command=lambda: (self.e.delete(0, "end"), self.e.insert(0, "kendini dene"), self.submit()))
+        m.add_command(label="Son dosya işini geri al", command=lambda: self.say_local(undo_last()))
         m.add_separator()
         m.add_command(label="AppShell'de aç", command=lambda: __import__("webbrowser").open(HUB + "apps/jarvis/"))
         m.add_command(label=f"Eşleştirme kodu: {cfg.get('pair')}", state="disabled")

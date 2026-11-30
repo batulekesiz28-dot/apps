@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30e"
+VERSION = "2026.11.30f"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -3257,11 +3257,17 @@ def lean_tools(text, deep, vision, slim=True):
 def oa_tools():
     return OA_TOOLS + [{"type": "function", "function": {"name": n, "description": "[Senin yazdığın araç] " + c["description"],
                                                          **({"parameters": c["schema"]} if c["schema"]["properties"] else {})}} for n, c in CUSTOM.items()]
-MODELS, BADM, PRO = {}, {}, {}  # sağlayıcı → (zaman, sıralı modeller) · model → kotası bitti (zaman) · sağlayıcı → güçlü modeller (zor işlerde önce)
+MODELS, BADM, PRO = {}, {}, {}  # sağlayıcı → (zaman, sıralı modeller) · "sağlayıcı|model" → kotası bitti (zaman) · sağlayıcı → güçlü modeller (zor işlerde önce)
 
 
 def oa_base(p):
     return (os.environ.get("JARVIS_GEM_URL") if p == "gemini" else os.environ.get("JARVIS_OA_URL")) or FREE[p]["url"]
+
+
+# servis listesinden güncel, araç çağırabilen sohbet modelleri (sabit ad yerine aile — servisler modelleri emekliye ayırıyor)
+DYN = [r"gpt-oss-120b", r"qwen3-?235b|qwen3-next.*instruct", r"deepseek-v3", r"kimi-k2", r"llama-3\.3-70b", r"mistral-(large|medium)",
+       r"nemotron.*(super|ultra)", r"llama-4-maverick", r"qwen3-32b", r"llama-3\.1-405b", r"command-a"]
+DYN_X = r"embed|rerank|vision|-vl\b|vl-|guard|safety|reward|retriev|parse|clip|tts|asr|whisper|ocr|base\b|coder|math|translate|audio|image"
 
 
 def rank_models(p, ids):
@@ -3289,9 +3295,14 @@ def rank_models(p, ids):
             "nvidia": ["meta/llama-3.3-70b-instruct", "qwen/qwen3-235b-a22b", "mistralai/mistral-large-2-instruct", "nvidia/llama-3.3-nemotron-super-49b-v1", "meta/llama-3.1-405b-instruct", "openai/gpt-oss-120b"],
             "sambanova": ["Meta-Llama-3.3-70B-Instruct", "DeepSeek-V3-0324", "Qwen3-32B", "Llama-4-Maverick-17B-128E-Instruct", "gpt-oss-120b"],
             "cohere": ["command-a-03-2025", "command-r-plus-08-2024", "command-r-08-2024"]}
-    if p in PREF:  # araç çağırmada iyi bilinen modeller; servis listesinde olanlar önce, liste alınamazsa hepsi denenir
+    if p in PREF:  # araç çağırmada iyi bilinen modeller; liste alınabildiyse SADECE listedekiler (emekli modeller 410 verir)
+        if not ids:
+            return PREF[p]
         have = [m for m in PREF[p] if m in ids]
-        return have + [m for m in PREF[p] if m not in have] if have else PREF[p]
+        ok = [i for i in ids if not re.search(DYN_X, i, re.I)]
+        dyn = [i for rx in DYN for i in ok if re.search(rx, i, re.I)]
+        out = list(dict.fromkeys(have + dyn))[:8]
+        return out or ok[:5] or PREF[p]
     if p == "ollama":  # araç çağırabilen modeller önce; gömme (embedding) modelleri çıkar
         pref = ["qwen3", "qwen2.5", "llama3.3", "llama3.1", "llama3.2", "mistral-nemo", "mistral-small", "mistral", "command-r", "granite3", "phi4", "gemma3"]
         ids = [i for i in ids if not re.search(r"embed|bge|minilm|nomic|whisper|llava|vision", i)]
@@ -3375,7 +3386,7 @@ async def model_list(p, key):
         except Exception:
             ids = []
         L = rank_models(p, ids); MODELS[p] = (time.time(), L)
-    return [m for m in L if time.time() - BADM.get(m, 0) > 3 * 3600]
+    return [m for m in L if time.time() - BADM.get(p + "|" + m, 0) > 3 * 3600]
 
 
 def ddg(q):
@@ -3758,11 +3769,11 @@ async def answer(sess, rid, text, p, mode):
             said, _, fin = await oa_turn(sess, rid, cur, msgs, tools=False, alt=bool(alt_prov(cur, tried)), system=sysm)
             break
         except ApiErr as e:
-            nx = alt_prov(cur, tried) if e.status == 429 and not getattr(e, "got", False) else None
+            nx = alt_prov(cur, tried) if e.status in (429, 410) and not getattr(e, "got", False) else None
             if not nx:
                 raise
             tried.add(cur); cur = nx
-            await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[p]} ücretsiz sınırı doldu, {PNAME[nx]} ile devam ediyorum.")
+            await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[p]} " + ("şu an çalışmıyor" if e.status == 410 else "ücretsiz sınırı doldu") + f", {PNAME[nx]} ile devam ediyorum.")
     sess.hist.append({"role": "user", "content": text})
     sess.hist.append({"role": "assistant", "content": said or "…"})
     return "ok"
@@ -3947,17 +3958,17 @@ def oa_msgs(p, hist, system=None):
 async def oa_turn(sess, rid, p, hist, tools=True, alt=False, system=None):
     """alt=True: başka ücretsiz sağlayıcı hazır → sınırda beklemek yerine hemen 429 ver (ajan oraya geçer)."""
     key = key_of(p)
-    waited = 0.0
+    waited, gone = 0.0, False
     msgs = oa_msgs(p, hist, system)
     if tools is True:
         tools = sess.tl or lean_tools("", sess.deep, FREE[p]["vision"], p in LEAN)
     for attempt in range(8):
         models = await model_list(p, key)
         if not models:
-            raise ApiErr(429, "quota", "ücretsiz günlük kota bitti")
+            raise ApiErr(410, "gone", "çalışan model kalmadı") if gone else ApiErr(429, "quota", "ücretsiz günlük kota bitti")
         # güçlü (Pro) model sadece Ayarlar'da “yüksek” seçiliyse: ücretsiz sınırı çok düşük, sürekli bekletiyordu
-        strong = [m for m in PRO.get(p, []) if time.time() - BADM.get(m, 0) > 3 * 3600] if cfg.get("effort") in ("high", "xhigh") else []
-        free = [m for m in strong + models if time.time() - SLOW.get(m, 0) > 65]
+        strong = [m for m in PRO.get(p, []) if time.time() - BADM.get(p + "|" + m, 0) > 3 * 3600] if cfg.get("effort") in ("high", "xhigh") else []
+        free = [m for m in strong + models if time.time() - SLOW.get(p + "|" + m, 0) > 65]
         model = (free or strong or models)[0]
         sess.model = model
         try:
@@ -3969,15 +3980,15 @@ async def oa_turn(sess, rid, p, hist, tools=True, alt=False, system=None):
             if p == "gemini" and e.status == 400 and re.search(r"thinking", msg, re.I):
                 GEMTHINK[model] = GEMTHINK.get(model, 2) - 1; continue  # “minimal” desteklenmiyorsa low, o da değilse ayarsız
             if e.status == 413:
-                BADM[model] = time.time() - 3 * 3600 + 600; continue  # istek bu modelin dakikalık sınırından büyük → 10 dk başka model
-            if e.status == 404 or (e.status in (400, 403) and re.search(r"model|not found|not supported|does not exist|decommission", msg, re.I)):
-                BADM[model] = time.time(); continue  # bu model yok/ücretsiz değil → sıradaki
+                BADM[p + "|" + model] = time.time() - 3 * 3600 + 600; continue  # istek bu modelin dakikalık sınırından büyük → 10 dk başka model
+            if e.status in (404, 410) or (e.status in (400, 403, 422) and re.search(r"model|not found|not supported|does not exist|decommission|end of life|deprecated", msg, re.I)):
+                BADM[p + "|" + model] = time.time(); gone = True; continue  # bu model yok/emekli (410)/ücretsiz değil → sıradaki
             if e.status == 429:
                 w = e.retry or float((re.search(r"(?:retry in|try again in)\s*([\d.]+)\s*s", msg, re.I) or [0, 0])[1] or 0)
                 if re.search(r"limit:\s*0\b|per ?day|PerDay|daily|TPD|RPD", msg) or w > 40 or model in PRO.get(p, []):
-                    BADM[model] = time.time(); continue  # bu modelin ücretsiz kotası bitti → başka model
-                SLOW[model] = time.time()
-                if any(time.time() - SLOW.get(m, 0) > 65 for m in models if m != model):
+                    BADM[p + "|" + model] = time.time(); continue  # bu modelin ücretsiz kotası bitti → başka model
+                SLOW[p + "|" + model] = time.time()
+                if any(time.time() - SLOW.get(p + "|" + m, 0) > 65 for m in models if m != model):
                     continue  # dakikalık sınır: beklemeden sıradaki modelle devam
                 if alt:
                     raise ApiErr(429, "rate", "dakikalık sınır doldu")
@@ -3996,7 +4007,7 @@ async def oa_turn(sess, rid, p, hist, tools=True, alt=False, system=None):
             if attempt >= 2:
                 raise
             await asyncio.sleep(1.5)
-    raise ApiErr(429, "quota", "ücretsiz kullanım sınırı doldu")
+    raise ApiErr(410, "gone", "çalışan model bulunamadı") if gone else ApiErr(429, "quota", "ücretsiz kullanım sınırı doldu")
 
 
 def alt_prov(cur, tried):
@@ -4045,11 +4056,11 @@ async def oa_agent(sess: Session, rid, text, p):
                 said, calls, fin = await oa_turn(sess, rid, cur, sess.hist, tools=not wrap, alt=bool(alt_prov(cur, tried)))
                 break
             except ApiErr as e:
-                nx = alt_prov(cur, tried) if e.status == 429 and not getattr(e, "got", False) else None
+                nx = alt_prov(cur, tried) if e.status in (429, 410) and not getattr(e, "got", False) else None
                 if not nx:
                     raise
                 tried.add(cur)
-                await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[cur]} ücretsiz sınırı doldu, {PNAME[nx]} ile devam ediyorum.")
+                await sess.send(t="note", id=rid, nid="pv", text=f"{PNAME[cur]} " + ("şu an çalışmıyor" if e.status == 410 else "ücretsiz sınırı doldu") + f", {PNAME[nx]} ile devam ediyorum.")
                 log(f"sağlayıcı geçişi: {cur} → {nx}")
                 cur, vision = nx, FREE[nx]["vision"]
                 sess.tl = lean_tools(text, sess.deep, vision, cur in LEAN)
@@ -4171,6 +4182,7 @@ async def handle_say(sess: Session, rid, text):
                          if "ACCESS_TOKEN_TYPE" in str(e) else f"{n} anahtarı geçersiz. Ayarlar'dan yeniden gir."), 403: f"{n} anahtarının bu modele izni yok.",
                    429: f"{n} ücretsiz kullanım sınırı doldu; biraz sonra tekrar dene ya da Ayarlar'dan başka ücretsiz sağlayıcı seç."
                    if prov() != "claude" else "Çok sık istek; birkaç saniye sonra tekrar dene.",
+                   410: f"{n}'da denediğim modellerin hepsi emekliye ayrılmış; Ayarlar'dan başka bir sağlayıcı seç ya da “kendini dene” de.",
                    529: f"{n} şu an çok yoğun; biraz sonra tekrar dene."}.get(e.status, f"{n} hatası ({e.status}): {e}")
             if prov() == "openrouter" and e.status in (402, 403) and re.search(r"limit|credit|balance|key", str(e), re.I):
                 msg = ("OpenRouter anahtarın harcama sınırı yüzünden reddetti. Jarvis orada sadece ücretsiz modelleri kullanır; "

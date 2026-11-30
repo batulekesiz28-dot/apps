@@ -7845,5 +7845,31 @@
     "fix": "Bilerek: Jarvis kapalıyken tek yapılacak iş o"
    }
   ]
+ },
+ {
+  "at": "2026-11-30T23:59",
+  "change": "Jarvis: NVIDIA “410 Gone” hatası düzeltildi. Servis bir modeli emekliye ayırınca Jarvis artık durmuyor, o servisteki sıradaki modele, o da yoksa başka ücretsiz yapay zekâna geçiyor. Modeller sabit listeden değil servisin güncel listesinden seçiliyor.",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "err",
+    "status": "fixed",
+    "text": "NVIDIA hatası (410): emekli modelde takılıp kalıyordu",
+    "fix": "410 gelince sıradaki modele / başka sağlayıcıya geçiyor"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bir serviste bozulan model (ör. gpt-oss-120b) diğer servislerde de yasaklanıyordu",
+    "fix": "Bozuk model kaydı artık servise göre ayrı"
+   }
+  ]
  }
 ]

@@ -7871,5 +7871,38 @@
     "fix": "Bozuk model kaydı artık servise göre ayrı"
    }
   ]
+ },
+ {
+  "at": "2026-12-01T00:10",
+  "change": "Jarvis: “merhaba”, “selam nasılsın”, “teşekkürler” gibi selamlar artık yapay zekâya gitmiyor, anında cevaplanıyor. Sohbet ve kısa sorularda model uzun uzun düşünmüyor, düşünceleri de ekrana yazılmıyor.",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "err",
+    "status": "fixed",
+    "text": "“Merhaba” deyince model dakikalarca kendi kendine düşünüyordu",
+    "fix": "Selamlar hazır cevapla 0 ms; sohbette düşünme kapalı (gpt-oss low, Qwen /no_think, Gemini minimal)"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bazı modellerin <think> düşünceleri cevabın içinde görünüyordu",
+    "fix": "Düşünce kısmı ayıklanıyor, sadece cevap gösteriliyor"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“Bugün çok yorgunum” gibi sohbet cümleleri araçlı ajana gidiyordu",
+    "fix": "Duygu cümleleri sohbet yoluna gidiyor"
+   }
+  ]
  }
 ]

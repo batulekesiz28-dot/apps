@@ -21,7 +21,7 @@ Kurulum (Windows, Win+R'ye yapıştır):
   py -c "import urllib.request as u;exec(u.urlopen('https://batulekesiz28-dot.github.io/apps/jarvis/kur.py').read())"
 Çalıştır:  python jarvis.py          Test: python jarvis.py --sahte  (hiçbir şeyi gerçekten yapmaz)
 """
-import asyncio, base64, datetime, hashlib, html as htmlmod, json, os, pathlib, platform, re, secrets, shutil, struct, subprocess, sys, tempfile, threading, time, zlib
+import asyncio, base64, datetime, hashlib, html as htmlmod, json, os, pathlib, platform, random, re, secrets, shutil, struct, subprocess, sys, tempfile, threading, time, zlib
 import urllib.error, urllib.parse, urllib.request
 
 try:
@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30f"
+VERSION = "2026.11.30g"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -1694,10 +1694,14 @@ def self_test(ai=True):
     R = [("Türkiye'nin başkenti neresi", "answer"), ("Everest'in yüksekliği ne kadar", "answer"), ("ekrandaki hatayı açıkla", "agent"),
          ("açık olan pdf'i özetle", "agent"), ("dolar ne kadar", "answer"), ("bana kısa bir şiir yaz", "write"), ("merhaba nasılsın", "chat"),
          ("bu sayfadaki yazıyı özetle", "agent"), ("dünkü maçın skoru ne", "answer"), ("whatsapp'tan anneme mesaj at", "agent"),
-         ("Aşağıdaki metni kısaca özetle.\n\n[Seçili metin]\nbu dosyayı ekranda aç", "write")]
+         ("Aşağıdaki metni kısaca özetle.\n\n[Seçili metin]\nbu dosyayı ekranda aç", "write"), ("bugün çok yorgunum", "chat"), ("bugün maç var mı", "answer")]
     for q, want in R:
         got = route(q)
         T.append((got == want, f"(yön) {q[:40]}", got, f"beklenen {want}"))
+    for q in ["merhaba", "selam nasılsın", "teşekkürler", "sa", "naber jarvis"]:  # selam: yapay zekâya gitmeden, anında
+        t1 = time.time(); g = greet_q(q); ms = (time.time() - t1) * 1000
+        T.append((bool(g) and ms < 50, f"(selam) {q}", f"{g!r} {ms:.0f} ms", "anında hazır cevap"))
+    T.append((greet_q("selam annemi ara") is None, "(selam) selam annemi ara", "selam sanılmadı" if greet_q("selam annemi ara") is None else "selam sanıldı", "iş isteği selam sanılmamalı"))
     for name, fn in [("DuckDuckGo", lambda: s_ddg("Ankara nüfusu")), ("Bing", lambda: s_bing("Ankara nüfusu")), ("Vikipedi", lambda: s_wiki("Ankara")),
                      ("Google Haberler", lambda: s_gnews("Süper Lig")), ("Bing Haberler", lambda: s_bnews("Süper Lig")), ("Mojeek", lambda: s_mojeek("Ankara"))]:
         t1 = time.time()
@@ -1791,6 +1795,57 @@ def selftest_cmd(s):
     return None
 
 
+GREET = [  # (tür, kelime kalıbı) — mesajın TAMAMI bunlardan oluşuyorsa yapay zekâsız cevap
+    ("hi", r"merhaba(lar)?|merhabalar|mrb|selam(lar)?|slm|sa|selamün aleyküm|selamun aleykum|selamın aleyküm|aleyküm selam|hey|hello|hi|alo|heyy+"),
+    ("how", r"nasılsın(ız)?|naber|nbr|ne haber|n'?aber|nasıl gidiyor|ne var ne yok|iyi misin|keyifler nasıl|how are you"),
+    ("ok", r"iyiyim|ben de iyiyim|iyi|süper|harika|fena değil|idare eder"),
+    ("thx", r"teşekkür(ler| ederim| ederiz)?|tşk|tesekkurler|sağ ?ol(un|asın)?|eyvallah|eline sağlık|thanks|thank you|mersi"),
+    ("yes", r"tamam(dır)?|peki|ok(ey)?|olur|anladım|anlaşıldı|güzel|tamamdır"),
+    ("bye", r"görüşürüz|hoşça ?kal|bay ?bay|bye|kendine iyi bak|sonra görüşürüz"),
+    ("gm", r"günaydın"), ("ge", r"iyi akşamlar"), ("gn", r"iyi geceler|tatlı rüyalar"),
+    ("who", r"(sen )?kimsin|adın ne|ismin ne"),
+]
+GREET_RX = [(k, re.compile(rf"(?:{rx})")) for k, rx in GREET]
+
+
+def greet_q(s):
+    """“merhaba”, “selam nasılsın”, “teşekkürler”, “iyi geceler”… → anında hazır cevap (yapay zekâ yok, düşünme yok)."""
+    t = re.sub(r"[.!?,;:…]+", " ", s).strip()
+    t = re.sub(r"\b(jarvis|dostum|kanka|abi|knk|ya|be|canım)\b", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    if not t or len(t) > 40:
+        return None
+    kinds = []
+    while t:  # cümleyi baştan kalıplarla tüket; tanımadığı tek kelime kalırsa selam değildir → None
+        for k, rx in GREET_RX:
+            m = rx.match(t)
+            if m and (m.end() == len(t) or t[m.end()] == " "):
+                kinds.append(k); t = t[m.end():].strip(); break
+        else:
+            return None
+    if not kinds:
+        return None
+    h = datetime.datetime.now().hour
+    K = set(kinds)
+    if "who" in K:
+        return "Ben Jarvis, bilgisayarındaki asistanın. Ne yapayım?"
+    if "thx" in K:
+        return random.choice(["Rica ederim.", "Ne demek.", "Her zaman."])
+    if "bye" in K or "gn" in K:
+        return "İyi geceler!" if "gn" in K or h >= 22 or h < 5 else "Görüşürüz!"
+    if "gm" in K:
+        return "Günaydın! Ne yapalım?" if 4 <= h < 12 else "Günaydın! (Gerçi saat " + f"{h:02d}" + ":00 oldu.) Ne yapalım?"
+    if "ge" in K:
+        return "İyi akşamlar! Ne yapalım?"
+    if "how" in K:
+        return random.choice(["İyiyim, sağ ol. Ne yapalım?", "Gayet iyiyim. Sen söyle, ne yapayım?"])
+    if "hi" in K:
+        return random.choice(["Merhaba! Ne yapayım?", "Selam, dinliyorum.", "Buradayım, söyle."]) if "selamün aleyküm" not in s and not s.startswith("sa") else "Aleyküm selam! Ne yapayım?"
+    if K <= {"ok", "yes"}:
+        return random.choice(["Tamam.", "Peki."]) if "yes" in K else "Sevindim. Ne yapalım?"
+    return None
+
+
 def secret(s, raw):
     """Gizli hızlı komutlar. Eşleşirse yanıt metni ya da (metin, efekt) döner."""
     # 0) liste
@@ -1802,6 +1857,10 @@ def secret(s, raw):
         return r
     # 0c) dosya işleri (PowerShell'siz, geri alınabilir)
     r = files_cmd(s, raw)
+    if r:
+        return r
+    # 0d) selamlaşma: yapay zekâya HİÇ gitmez, anında cevap (kullanıcı: “merhaba dediğim salise cevap versin”)
+    r = greet_q(s)
     if r:
         return r
     # 1) zamanlayıcı / hatırlatıcı
@@ -2640,6 +2699,7 @@ class Session:
         self.tl = None  # yalın modda bu iş için seçilen araçlar
         self.quiet = False  # arka plan çağrısı (sorgu planı): ekrana yazılmaz
         self.deep = False  # bu istek zor mu (is_deep) → derin düşünme + güçlü model
+        self.fast = False  # sohbet/kısa cevap: model DÜŞÜNMEDEN hemen cevaplasın
 
     async def send(self, **m):
         if m.get("t") == "step" and m.get("label") == "plan":
@@ -3668,6 +3728,7 @@ ASKQ = re.compile(r"\?|\b(ne|neler|nedir|nelerdir|kim|kimdir|kimler|nasıl|neden
 CHAT = re.compile(r"^(merhaba|selam|hey|naber|nasılsın|iyiyim|kötüyüm|sıkıldım|canım sıkkın|yorgunum|mutluyum|üzgünüm|teşekkür\w*|sağ ?ol\w*|günaydın|iyi geceler|iyi akşamlar|"
                   r"konuşalım|sohbet edelim|bana bir şey anlat|ne düşünüyorsun|sence|sen ne dersin|seni seviyorum|harika|süper|tamam|evet|hayır|olur|peki)\b|"
                   r"\b(sohbet|muhabbet|dertleş|moral ver|motive et|tavsiye ver bana)\b", re.I)
+FEEL = re.compile(r"\b(yorgun|bitkin|sıkıl|üzgün|mutlu|moral|canım sıkkın|stres|gergin|kızgın|sinirli|heyecanlı|uykum|uykusuz|hasta(yım)?|keyfim|bunaldım|yalnız)\w*", re.I)
 CREATIVE = re.compile(r"\b(şiir|hikaye|hikâye|masal|şarkı sözü|mesaj|metin|yazı|e-?posta|mail|dilekçe|özgeçmiş|cv)\w*.*\b(yaz|hazırla|oluştur)\w*|\b(çevir|düzelt|kısalt|uzat|yeniden yaz)\w*\b|\bfıkra\b", re.I)
 
 
@@ -3683,8 +3744,11 @@ def route(text):
         return "agent"
     if CREATIVE.search(t):
         return "write"
-    if CHAT.search(t) and not re.search(r"\b(araştır|haber|fiyat|maç|skor|bugün|güncel)\w*", t, re.I):
+    news = re.search(r"\b(araştır|haber|fiyat|maç|skor|güncel|hava durumu|kaç)\w*", t, re.I)
+    if CHAT.search(t) and not news and not (re.search(r"\bbugün", t, re.I) and ASKQ.search(t)):
         return "chat"
+    if len(t.split()) <= 8 and FEEL.search(t) and not news and not ASKQ.search(t):
+        return "chat"  # “bugün çok yorgunum”, “moralim bozuk” → sohbet (araçsız, hızlı)
     if ASKQ.search(t):
         return "answer"
     return "agent"
@@ -3782,15 +3846,21 @@ async def answer(sess, rid, text, p, mode):
 async def oa_once(sess, rid, p, model, msgs, tools=True):
     """Bir model turu (akış) → (yazı, araç çağrıları, bitiş sebebi). tools: True (hepsi) / liste / False."""
     lean = p in LEAN
-    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": 400 if sess.quiet else (3000 if getattr(sess, "deep", False) else 1500) if lean else 4096}
+    fast = sess.quiet or getattr(sess, "fast", False)
+    body = {"model": model, "messages": msgs, "stream": True, "max_tokens": 400 if sess.quiet else 400 if getattr(sess, "fast", 0) == 2 else (3000 if getattr(sess, "deep", False) else 1500) if lean else 4096}
     if tools:
         body["tools"] = tools if isinstance(tools, list) else oa_tools()
+    ef = {"xhigh": "high"}.get(cfg.get("effort", "low"), cfg.get("effort", "low"))
     if "qwen3" in model and p == "groq":
         body["reasoning_format"] = "hidden"
-    ef = {"xhigh": "high"}.get(cfg.get("effort", "low"), cfg.get("effort", "low"))
-    if p == "gemini" or "gpt-oss" in model:
-        body["reasoning_effort"] = ef
+        if fast:
+            body["reasoning_effort"] = "none"
+    elif p == "gemini" or "gpt-oss" in model:
+        body["reasoning_effort"] = "low" if fast or not getattr(sess, "deep", False) and ef != "high" else ef
+    if fast and re.search(r"qwen3|qwq|deepseek-r|r1-|magistral", model, re.I) and msgs and msgs[-1].get("role") == "user" and isinstance(msgs[-1].get("content"), str):
+        msgs = msgs[:-1] + [{**msgs[-1], "content": msgs[-1]["content"] + " /no_think"}]; body["messages"] = msgs  # Qwen3: düşünmeyi kapat
     text, calls, fin, reas, got = "", {}, None, "", False
+    raw = ""  # bazı modeller düşünceyi cevabın içine <think>…</think> diye yazar → kullanıcıya gösterilmez
     try:
         async for ev in sse_stream(oa_base(p) + "chat/completions", {"authorization": f"Bearer {key_of(p)}"}, body):
             if ev.get("error"):
@@ -3800,12 +3870,17 @@ async def oa_once(sess, rid, p, model, msgs, tools=True):
                 r = d.get("reasoning") or d.get("reasoning_content")
                 if r:
                     reas += r; got = True
-                    if not sess.quiet:
+                    if not fast:  # hızlı cevapta düşünce ekrana dökülmez
                         await sess.send(t="note", id=rid, nid="r", text=reas[-700:])
                 if d.get("content"):
-                    text += d["content"]; got = True
-                    if not sess.quiet:
-                        await sess.send(t="delta", id=rid, text=d["content"])
+                    raw += d["content"]; got = True
+                    st = raw.lstrip()
+                    if not (len(st) < 7 and "<think>".startswith(st)):  # “<thi…” yarım etiketi bekle
+                        vis = re.sub(r"<think>.*?(?:</think>|$)", "", raw, flags=re.S).lstrip()
+                        add = vis[len(text):] if vis.startswith(text) else ""
+                        text = vis
+                        if add and not sess.quiet:
+                            await sess.send(t="delta", id=rid, text=add)
                 for tc in d.get("tool_calls") or []:
                     got = True
                     c = calls.setdefault(tc.get("index", len(calls)), {"id": "", "type": "function", "function": {"name": "", "arguments": ""}})
@@ -3883,12 +3958,13 @@ async def gem_once(sess, rid, model, msgs, tools=True):
     sysi, contents = gem_contents(msgs)
     ef = cfg.get("effort", "low")
     deep = getattr(sess, "deep", False)
-    think = {"includeThoughts": True}
-    hi = ef in ("high", "xhigh")
+    fast = getattr(sess, "fast", False)
+    think = {"includeThoughts": not fast}
+    hi = ef in ("high", "xhigh") and not fast
     if model.startswith("gemini-3") and GEMTHINK.get(model, 2):
-        think["thinkingLevel"] = "minimal" if sess.quiet else "high" if hi else "medium" if (deep or ef == "medium") else "low"
+        think["thinkingLevel"] = "minimal" if sess.quiet or fast else "high" if hi else "medium" if (deep or ef == "medium") else "low"
     elif "flash" in model:
-        think["thinkingBudget"] = 0 if sess.quiet else -1 if hi else 2048 if deep else 512  # biraz düşünme: ne kastedildiğini anlamak için  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
+        think["thinkingBudget"] = 0 if sess.quiet or fast else -1 if hi else 2048 if deep else 512  # biraz düşünme: ne kastedildiğini anlamak için  # 2.x Flash: kısa işte düşünme yok (hızlı, ucuz)
     body = {"contents": contents, "generationConfig": {"maxOutputTokens": 8192 if (deep or hi) else 4096, "thinkingConfig": think}}
     if tools:
         body["tools"] = [{"functionDeclarations": [t["function"] for t in tools]}] if isinstance(tools, list) else gem_tools()
@@ -4161,6 +4237,8 @@ async def handle_say(sess: Session, rid, text):
             await sess.send(t="note", id=rid, nid="d", text="Derin düşünüyor…")
         log(f"ajan ({PNAME[p]}{', derin' if sess.deep else ''}):", text)
         mode = route(text) if p != "claude" else "agent"
+        # sohbet/kısa soru: düşünmeden, hemen; bilgisayarda iş: sadece zor işte ya da Ayarlar'da “Derin” seçiliyse düşünür
+        sess.fast = 2 if mode == "chat" else 1 if mode != "agent" and not sess.deep or not sess.deep and cfg.get("effort", "low") not in ("high", "xhigh") else 0
         if mode != "agent" and (not MOCK or os.environ.get("JARVIS_OA_URL") or os.environ.get("JARVIS_GEM_URL")):
             log("yol:", mode)
             r = await answer(sess, rid, text, p, mode)

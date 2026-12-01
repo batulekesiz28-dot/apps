@@ -13,10 +13,12 @@ Object.assign(IC, {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   dice: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.8" cy="8.8" r="1.1" fill="currentColor"/><circle cx="15.2" cy="15.2" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/>',
   smile: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0M9.2 9.6v.4M14.8 9.6v.4"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
+  sync: '<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/>',
   pen: '<path d="M4.5 19.5l1-4L15 6a2 2 0 0 1 3 3l-9.5 9.5z"/>',
   ext: '<path d="M14 4.5h5.5V10M19.5 4.5L11 13M17 13.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18v-9a1.5 1.5 0 0 1 1.5-1.5H11"/>' });
 const Meme = (() => {
-  const M = new Map(); let fs = null, ready = false, F = lsg('meme:f', 'all'), cur = null, upQ = [], upRun = 0, aiQ = [], aiRun = false;
+  const M = new Map(); let fs = null, ready = false, F = lsg('meme:f', 'all'), G = lsg('meme:grp', false), cur = null, upQ = [], upRun = 0, aiQ = [], aiRun = false;
   const CH = 700000, MAXC = 40e6;
   const enc = encodeURIComponent;
   const KN = { yt: 'YouTube', tt: 'TikTok', ig: 'Instagram', x: 'X', rd: 'Reddit', vm: 'Vimeo', vid: 'Video', img: 'Görsel', link: 'Bağlantı' };
@@ -167,6 +169,12 @@ Sadece JSON döndür: {"ad":"başlık anlamsız ya da dosya adıysa 2-6 kelimeli
     if (q) { const W = q.split(/\s+/); L = L.map(x => { const t = textOf(x); let s = 0; for (const w of W) if (t.includes(w)) s += norm(x.title).includes(w) ? 3 : 1; return [s, x] }).filter(([s]) => s >= W.length).sort((a, b) => b[0] - a[0]).map(x => x[1]) }
     return L;
   }
+  /* türlere ayır (kullanıcı: “meme kartları bir tarafa, komedi videoları bir tarafa”) — sadece Hepsi süzgecinde ve aramasızken */
+  const GR = [['vid', 'Komedi videoları', 'play', isVid], ['img', 'Meme kartları', 'smile', x => x.k === 'img'], ['link', 'Gönderiler ve bağlantılar', 'link', x => !isVid(x) && x.k !== 'img']];
+  const grouping = () => G && F === 'all' && !norm(V.q || '').trim();
+  const groups = L => GR.map(([k, n, i, f]) => ({ k, n, i, L: L.filter(f) })).filter(g => g.L.length);
+  const ordered = () => grouping() ? groups(filtered()).flatMap(g => g.L) : filtered();
+  const photoMemes = () => { try { return typeof live === 'function' && typeof catOf === 'function' ? live().filter(x => catOf(x) === 'meme') : [] } catch { return [] } };
   function topTags() { const c = new Map(); for (const it of list()) for (const t of it.ut || []) c.set(t, (c.get(t) || 0) + 5); for (const it of list()) for (const t of (it.tags || []).slice(0, 6)) c.set(t, (c.get(t) || 0) + 1); return [...c].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]) }
   const hue = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h };
   function card(it, neu) {
@@ -186,11 +194,17 @@ Sadece JSON döndür: {"ad":"başlık anlamsız ya da dosya adıysa 2-6 kelimeli
     const N = new Set(neu), all = list(), L = filtered(), tt = topTags();
     const chips = [['all', 'Hepsi'], ['vid', 'Videolar'], ['img', 'Görseller'], ['link', 'Bağlantılar'], ['fav', '♥ Favoriler'], ...tt.map(t => ['#' + t, '#' + t])];
     let h = `<div class="me-add"><label class="me-in">${ic('link')}<input id="meUrl" type="url" inputmode="url" placeholder="Bağlantı yapıştır: YouTube, Shorts, TikTok, Instagram, X, Reddit…" aria-label="Meme bağlantısı yapıştır" autocomplete="off" enterkeyhint="done"></label><button class="btn" data-maddurl>Ekle</button><button class="btn ghost" data-mfile>${ic('dl')}Dosya</button></div>`;
-    if (all.length) h += `<div class="me-f" role="toolbar" aria-label="Süz">${chips.map(([k, l]) => `<button data-mf="${E(k)}" class="${F === k ? 'on' : ''}" aria-pressed="${F === k}">${E(l)}</button>`).join('')}<span class="me-sp"></span><button class="ib" data-mrand title="Rastgele meme (R)" aria-label="Rastgele meme">${ic('dice')}</button></div>`;
+    if (all.length) h += `<div class="me-f" role="toolbar" aria-label="Süz">${chips.map(([k, l]) => `<button data-mf="${E(k)}" class="${F === k ? 'on' : ''}" aria-pressed="${F === k}">${E(l)}</button>`).join('')}<span class="me-sp"></span><button class="ib${G ? ' on' : ''}" data-mgrp title="Türlere ayır: videolar, meme kartları, bağlantılar (T)" aria-label="Türlere ayır" aria-pressed="${!!G}">${ic('grid')}</button><button class="ib" data-mrand title="Rastgele meme (R)" aria-label="Rastgele meme">${ic('dice')}</button></div>`;
     if (!all.length) return h + `<div class="empty fade"><div class="art">${ic('smile')}</div><h2>Meme koleksiyonun boş</h2><p>Komik bir YouTube kesitini, Shorts'u, TikTok'u ya da herhangi bir bağlantıyı yukarı yapıştır; video, GIF ya da görseli sürükle bırak. Hepsi karta dönüşür, sonra adıyla ya da içeriğiyle bulursun.<br><br>Telefonda Galeri’yi uygulama olarak yüklersen YouTube/TikTok’ta <b>Paylaş → Galeri</b> de çalışır.</p></div>`;
     if (!L.length) return h + `<div class="empty fade"><div class="art">${ic('smile')}</div><h2>Bulunamadı</h2><p>${V.q ? `“${E(V.q)}” ile eşleşen meme yok.` : 'Bu süzgeçte meme yok.'}</p><button class="btn ghost" data-mf="all">Hepsini göster</button></div>`;
+    if (grouping()) {
+      const pm = photoMemes();
+      return h + groups(L).map(g => `<section class="me-gs" data-mg="${g.k}"><div class="me-sh"><h2>${E(g.n)}</h2><span>${g.L.length}</span></div><div class="me-g">${g.L.map(x => card(x, N.has(x.id))).join('')}</div></section>`).join('')
+        + (pm.length ? `<section class="me-gs" data-mg="ph"><div class="me-sh"><h2>Fotoğraflarındaki memeler</h2><span>${pm.length}</span><small>yapay zekâ ayırdı · Fotoğraflar’dan</small></div><div class="gr">${pm.slice(0, 60).map(x => tile(x)).join('')}</div></section>` : '');
+    }
     return h + `<div class="me-g">${L.map(x => card(x, N.has(x.id))).join('')}</div>`;
   }
+  function toggleGroup() { G = !G; lss('meme:grp', G); if (G && F !== 'all') { F = 'all'; lss('meme:f', F) } const m = $('#main'); anim(m, [{ opacity: .4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' }); repaint(); toast(G ? 'Türlere ayrıldı' : 'Tek liste', G ? 'videolar, meme kartları ve bağlantılar ayrı bölümlerde' : 'en yeniler önce') }
   function repaint(neu) { if (V.tab !== 'me' || !ready) return; const m = $('#main'), y = scrollY, a = document.activeElement?.id; m.innerHTML = html(neu); if (a === 'meUrl') { const i = $('#meUrl'); i.focus() } scrollTo(0, y); sub() }
   function sub() { if (V.tab !== 'me') return; const n = list().length, v = list().filter(isVid).length; $('#sub').textContent = n ? `${n} meme${v ? ` · ${v} video` : ''}` : 'Henüz meme yok' }
 
@@ -211,7 +225,7 @@ Sadece JSON döndür: {"ad":"başlık anlamsız ya da dosya adıysa 2-6 kelimeli
     const mw = Math.min(innerWidth - (PHONE() ? 0 : 140), 1200), mh = innerHeight - (PHONE() ? 210 : 190); let w = Math.min(mw, mh * ar); return [Math.round(w), Math.round(w / ar)];
   }
   async function open(id, L) {
-    vl = (L || filtered()).map(x => x.id); if (!vl.includes(id)) vl.unshift(id); cur = id;
+    vl = (L || ordered()).map(x => x.id); if (!vl.includes(id)) vl.unshift(id); cur = id;
     let v = $('.me-v'); if (!v) { v = document.createElement('div'); v.className = 'me-v'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Meme'); document.body.appendChild(v); document.body.style.overflow = 'hidden'; history.pushState({ me: 1 }, '', location.hash || '#meme'); wire(v) }
     paintV(true);
   }
@@ -279,6 +293,7 @@ Sadece JSON döndür: {"ad":"başlık anlamsız ya da dosya adıysa 2-6 kelimeli
     const mo = t.closest('[data-mmore]'); if (mo) { const r = mo.getBoundingClientRect(); more(mo.dataset.mmore, r.right - 210, r.bottom + 4); return }
     const f = t.closest('[data-mf]'); if (f) { F = f.dataset.mf; lss('meme:f', F); repaint(); return }
     if (t.closest('[data-mrand]')) return rand();
+    if (t.closest('[data-mgrp]')) return toggleGroup();
     if (t.closest('[data-maddurl]')) { const i = $('#meUrl'); if (i.value.trim()) addText(i.value).then(n => { if (n) i.value = '' }); else i.focus(); return }
     if (t.closest('[data-mfile]')) return $('#mfile').click();
   });
@@ -300,5 +315,5 @@ Sadece JSON döndür: {"ad":"başlık anlamsız ya da dosya adıysa 2-6 kelimeli
     const out = () => { if (m.matches(':hover')) return; vd.remove(); URL.revokeObjectURL(u); m.removeEventListener('pointerleave', out); if (hv === m) hv = null }; m.addEventListener('pointerleave', out) });
   function rand() { const L = filtered(); if (!L.length) return; const sh = [...L].sort(() => Math.random() - .5); open(sh[0].id, sh) }
 
-  return { start, html, repaint, sub, addText, addFiles, open, close, rand, parseUrl, get ready() { return ready }, get list() { return list() }, isOpen: () => !!$('.me-v'), _M: M };
+  return { start, html, repaint, sub, addText, addFiles, open, close, rand, toggleGroup, parseUrl, get ready() { return ready }, get list() { return list() }, isOpen: () => !!$('.me-v'), _M: M };
 })();

@@ -38,6 +38,14 @@
 .me-sk{border-radius:14px;margin-bottom:14px;aspect-ratio:3/4;break-inside:avoid}
 .me-sk:nth-child(3n){aspect-ratio:16/9}.me-sk:nth-child(4n){aspect-ratio:9/14}
 
+/* türlere ayır */
+.me-f .ib.on{background:var(--ink);color:var(--bg)}
+.me-gs{margin-top:8px}.me-gs+.me-gs{margin-top:26px}
+.me-sh{display:flex;align-items:baseline;gap:8px;margin:6px 0 12px}
+.me-sh h2{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.me-sh h2 svg.i{width:18px;height:18px;color:var(--ink3)}
+.me-sh span{font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums}.me-sh small{font-size:12.5px;color:var(--ink3);margin-left:4px}
+
 /* görüntüleyici */
 .me-v{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:#0a0a0a;color:#fff;padding:calc(56px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));animation:meFade .25s ease both;overflow:auto}
 @keyframes meFade{from{opacity:0}}
@@ -69,7 +77,9 @@
 .me-e input{font:14px var(--font)}
 
 @media (max-width:700px){
-  .me-add,.me-f{margin-left:14px;margin-right:14px}
+  .me-add,.me-f,.me-sh{margin-left:14px;margin-right:14px}
+  .me-f>.ib{order:-1;flex-shrink:0}.me-f>.me-sp{display:none}
+  .me-gs .gr{padding:0}
   .me-g{columns:2;column-gap:10px;padding:0 14px}
   .me-c{margin-bottom:14px}
   .me-add .btn{padding:0 12px}.me-add .btn.ghost svg{display:none}

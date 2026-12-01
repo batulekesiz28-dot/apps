@@ -7904,5 +7904,42 @@
     "fix": "Duygu cümleleri sohbet yoluna gidiyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-01T21:30",
+  "change": "Galeri: üstte yeni “Telefonun galerisiyle eşitle” düğmesi — bütün fotoğraflarını seçersin, zaten olanlar atlanır, sadece yeniler eklenir (bilgisayarda bir klasör bağlarsan her açılışta kendisi alır). Fotoğraflar'ın altındaki çubukta “Türler”: memeler, ekran görüntüleri, belgeler, doğa… ayrı bölümlerde. Meme sekmesinde ızgara düğmesi: komedi videoları, meme kartları ve bağlantılar ayrı bölümlerde.",
+  "scores": {
+   "galeri telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "galeri masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefondaki fotoğrafları tekrar seçince hepsi baştan işleniyordu",
+    "fix": "Galeride olan dosya açılmadan atlanıyor; “Her şey güncel” diyor"
+   },
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda Meme'deki türlere ayır düğmesi ekranın dışında kalıyordu",
+    "fix": "Telefonda satırın başına alındı"
+   },
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Tarayıcı telefonun galerisini kendiliğinden okuyamaz",
+    "fix": "Güvenlik kuralı; eşitleme seçerek ya da bilgisayarda klasör bağlayarak yapılıyor"
+   }
+  ]
  }
 ]

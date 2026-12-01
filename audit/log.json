@@ -7993,5 +7993,31 @@
     "fix": "Sadece buluta ulaştığı bilinen ve bulutta silinmiş olanlar silinir; gerisi yeniden gönderilir"
    }
   ]
+ },
+ {
+  "at": "2026-12-02T00:10",
+  "change": "Galeri güvenliği: girişsiz deneme modu (?local) artık bu cihazdaki fotoğraf kopyalarını göremiyor. Önceden aynı tarayıcıyı kullanan biri adrese ?local ekleyerek giriş yapmadan fotoğraflara bakabiliyordu. Buluttaki fotoğraflar giriş yapmadan okunamıyor (denendi: izin yok).",
+  "scores": {
+   "galeri telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "err",
+    "status": "fixed",
+    "text": "Aynı cihazda adrese ?local ekleyen biri giriş yapmadan fotoğrafları görebiliyordu",
+    "fix": "Deneme modu ayrı depo kullanıyor"
+   },
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "open",
+    "text": "Bulut kurallarının sadece sahibe mi yoksa her Google hesabına mı izin verdiği buradan görülemedi",
+    "fix": "Firebase panelinde Firestore kurallarını kontrol et"
+   }
+  ]
  }
 ]

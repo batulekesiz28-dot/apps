@@ -7967,5 +7967,31 @@
     "fix": "Düğmeler tek satır, sığmazsa alt satıra sağa geçiyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-01T23:30",
+  "change": "Galeri: “Hepsi buluta gönderildi” artık sadece bulut gerçekten aldıysa çıkıyor. Bağlantı yavaşsa “henüz buluta ulaşmadı, arka planda gönderiliyor” diyor. Buluta ulaşmamış fotoğraflar sayfa yenilenince ya da “Onar”a basınca artık silinmiyor; bir sonraki açılışta kendiliğinden yeniden gönderiliyor.",
+  "scores": {
+   "galeri telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "err",
+    "status": "fixed",
+    "text": "Yavaş bağlantıda 45 sn sonra fotoğraf buluta gitmeden “gönderildi” deniyordu",
+    "fix": "Bulut onayı gelmeden gönderildi denmiyor; onay gelince haber veriyor"
+   },
+   {
+    "app": "galeri",
+    "sev": "err",
+    "status": "fixed",
+    "text": "Buluta ulaşmamış fotoğraflar sayfa yenilenince/Onar'da kayboluyordu",
+    "fix": "Sadece buluta ulaştığı bilinen ve bulutta silinmiş olanlar silinir; gerisi yeniden gönderilir"
+   }
+  ]
  }
 ]

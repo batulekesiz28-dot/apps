@@ -230,8 +230,12 @@ const Store={
     this.meta().onSnapshot(d=>{S.albums=d.data()?.albums||[];lss('galeri:albums',S.albums);if(S.ready)render()},()=>{});
     let cloud=false;
     this.col().onSnapshot(q=>{const first=!cloud;cloud=true;S.cloudOk=true;$('#cfT')?.remove();const added=[];
-      if(first){const ids=new Set(q.docs.map(d=>d.id)),pend=new Set(CQ.map(j=>j.it.id));for(const id of [...S.items.keys()])if(!ids.has(id)&&!pend.has(id)){S.items.delete(id);IDB.del(id).catch(()=>{})}}
-      q.docChanges().forEach(c=>{if(c.type==='removed'){S.items.delete(c.doc.id);IDB.del(c.doc.id).catch(()=>{})}else{const had=S.items.has(c.doc.id);if(!first&&c.type==='added'&&!had)added.push(c.doc.id);const v=c.doc.data();S.items.set(c.doc.id,v);IDB.put(v).catch(()=>{})}});
+      /* bulutta olmayan yerel fotoğrafı SİLMEK sadece sunucudan gelen ilk tam listede (önbellek boş/yarım olabilir) ve sadece daha önce buluta ulaştığı bilinenler (sv) için;
+         hiç buluta ulaşmamış olanlar (yavaş bağlantı, “Onar”, sayfa kapandı) silinmez, yeniden gönderilir — eskiden “gönderildi” deyip kaybolabiliyordu */
+      if(!q.metadata.fromCache&&!S.srvSeen){S.srvSeen=true;const ids=new Set(q.docs.map(d=>d.id)),pend=new Set([...CQ.map(j=>j.it.id),...CQ.live]),resend=[];
+        for(const[id,it]of[...S.items]){if(ids.has(id)||pend.has(id))continue;if(!it.sv&&!it.del&&Date.now()-(it.up||0)<30*864e5)resend.push(it);else{S.items.delete(id);IDB.del(id).catch(()=>{})}}
+        if(resend.length)resendLocal(resend)}
+      q.docChanges().forEach(c=>{if(c.type==='removed'){S.items.delete(c.doc.id);IDB.del(c.doc.id).catch(()=>{})}else{const had=S.items.get(c.doc.id);if(!first&&c.type==='added'&&!had)added.push(c.doc.id);const v=c.doc.data();if(!c.doc.metadata.hasPendingWrites||had?.sv)v.sv=1;S.items.set(c.doc.id,v);IDB.put(v).catch(()=>{})}});
       const wasReady=S.ready;S.ready=true;if(first)purge();render(wasReady?added:[]);if(added.length&&!UP.busy)toast(`${added.length} yeni fotoğraf geldi`,'başka bir cihazdan',['Göster',()=>{go('ph');openV(added[0])}])},
       e=>{if(S.items.size){toast('Bulut okunamadı',fsWhy(e)+' · bu cihazdaki kopyalar gösteriliyor',null,8000);return}$('#main').innerHTML=emptyHTML('Galeri okunamadı',E(fsWhy(e)),'')});
     // 10 sn'de buluttan ses yoksa sonsuza dek gri kare kalmasın: ne olduğunu söyle, onarma yolu ver
@@ -248,20 +252,26 @@ const Store={
 // 30 günden eski silinenler kalıcı gider (Apple “Son Silinenler” gibi)
 function purge(){const lim=Date.now()-30*864e5;for(const it of S.items.values())if(it.del&&it.del<lim)Store.kill(it.id)}
 
-async function cloudFix(){if(CQ.n&&!confirm(`${CQ.n} fotoğraf henüz buluta gitmedi. Bağlantıyı onarmak onları bu cihazdan da silebilir. Devam edilsin mi?`))return;
+async function cloudFix(){const un=live().filter(x=>!x.sv).length;if(un&&!confirm(`${un} fotoğraf henüz buluta ulaşmadı. Onarınca bu cihazda kalırlar ve bağlantı gelince yeniden gönderilirler. Devam edilsin mi?`))return;
   toast('Bağlantı onarılıyor…','bulut önbelleği temizleniyor, sayfa yenilenecek',null,0);
   try{await firebase.firestore().terminate();await firebase.firestore().clearPersistence()}catch(e){console.warn('onar',e)}location.reload()}
 /* ── bulut gönderim sırası: 2 paralel, takılırsa sıradakine geçer (Firestore yarım kalanı arkada/sonraki açılışta tamamlar) ── */
-const CQ=[];CQ.n=0;CQ.run=0;CQ.err=new Set();
-function cloudPump(){while(CQ.run<2&&CQ.length){const j=CQ.shift();CQ.run++;
+const CQ=[];CQ.n=0;CQ.run=0;CQ.err=new Set();CQ.live=new Set();CQ.slow=new Set();
+const markSv=id=>{const x=S.items.get(id);if(x&&!x.sv){x.sv=1;IDB.put(x).catch(()=>{})}};
+async function resendLocal(L){let n=0;for(const it of L){if(CQ.some(j=>j.it.id===it.id)||CQ.live.has(it.id))continue;const b=await IDB.blob(it.id).catch(()=>null);const o={...it};delete o.sv;CQ.push({it:o,full:b||null});CQ.n++;n++}
+  if(n){toast(`${n} fotoğraf buluta ulaşmamıştı`,'bu cihazda duruyorlardı; şimdi yeniden gönderiliyor',null,7000);cloudPump()}}
+function cloudPump(){while(CQ.run<2&&CQ.length){const j=CQ.shift();CQ.run++;CQ.live.add(j.it.id);
     (async()=>{const wait=(pr,ms=45000)=>Promise.race([pr,new Promise(ok=>setTimeout(()=>ok('slow'),ms))]);
-      try{const r=await wait(Store.col().doc(j.it.id).set(j.it));if(r instanceof Error)throw r;
+      try{const{sv,...doc}=j.it;const r=await wait(Store.col().doc(j.it.id).set(doc));if(r instanceof Error)throw r;if(r==='slow')CQ.slow.add(j.it.id);else markSv(j.it.id); /* 45 sn'de onay gelmediyse GÖNDERİLDİ SAYILMAZ: Firestore arkada dener, onay gelince işaretlenir */
         if(j.full){const f=await wait(Store.fullc().doc(j.it.id).set({d:await b2url(j.full),at:Date.now()}));if(f instanceof Error){CQ.err.add(fsWhy(f));Store.col().doc(j.it.id).set({nofull:1},{merge:true}).catch(()=>{})}}}
       catch(e){CQ.err.add(fsWhy(e))}
-      finally{CQ.run--;CQ.n--;cloudNote();cloudPump()}})()}cloudNote()}
+      finally{CQ.run--;CQ.n--;CQ.live.delete(j.it.id);cloudNote();cloudPump()}})()}cloudNote()}
 let cnT=null;function cloudNote(){if(UP.busy)return progress();let t=$('#cnT');
   if(CQ.n>0){CQ.shown=1;if(!t){t=toast('','',null,0);t.id='cnT'}t.querySelector('.m').innerHTML=`Buluta gönderiliyor · ${CQ.n} kaldı<small>fotoğraflar bu cihazda hazır; sayfayı kapatsan da sonra devam eder</small>`;return}
-  if(t||CQ.shown){t?.remove();CQ.shown=0;toast(CQ.err.size?'Bazı fotoğraflar buluta gidemedi':'Hepsi buluta gönderildi ✓',CQ.err.size?[...CQ.err].slice(0,2).join(' · '):'diğer cihazlarında da görünür');CQ.err.clear()}}
+  if(t||CQ.shown){t?.remove();CQ.shown=0;
+    if(CQ.slow.size&&!CQ.err.size){const n=CQ.slow.size,w=toast(`${n} fotoğraf henüz buluta ulaşmadı`,'bağlantı yavaş · bu cihazda duruyorlar, gönderim arka planda sürüyor (sayfayı açık tut)',null,0);w.id='cnW';
+      S.fs?.waitForPendingWrites().then(()=>{for(const id of CQ.slow)markSv(id);CQ.slow.clear();$('#cnW')?.remove();toast('Hepsi buluta gönderildi ✓','diğer cihazlarında da görünür')}).catch(()=>{});return}
+    toast(CQ.err.size?'Bazı fotoğraflar buluta gidemedi':'Hepsi buluta gönderildi ✓',CQ.err.size?[...CQ.err].slice(0,2).join(' · ')+' · bu cihazda duruyorlar, sonraki açılışta yeniden denenir':'diğer cihazlarında da görünür');CQ.err.clear()}}
 
 /* ── EXIF (JPEG APP1): çekim zamanı, kamera, GPS ── */
 function exif(buf){const v=new DataView(buf);if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return{};let o=2;

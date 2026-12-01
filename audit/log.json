@@ -7941,5 +7941,31 @@
     "fix": "Güvenlik kuralı; eşitleme seçerek ya da bilgisayarda klasör bağlayarak yapılıyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-01T22:30",
+  "change": "Galeri: albümde yeni “Fotoğrafları bul” düğmesi. Albümün adına (ör. “Kedim”) ve içindeki fotoğraflara bakıp bütün galeriden uyanları buluyor; Gemini anahtarın varsa fotoğrafların içine bakıp gerçekten AYNI kedi/kişi olanları ayırıyor. Sen sadece kontrol edip “Ekle”ye basıyorsun. Yeni albüm açınca kendiliğinden açılıyor.",
+  "scores": {
+   "galeri telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Albüme fotoğrafları tek tek bulup eklemek gerekiyordu",
+    "fix": "Fotoğrafları bul: ad + etiket + anlam + görünüş benzerliği, Gemini ile “aynı mı” kontrolü"
+   },
+   {
+    "app": "galeri",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda ekle düğmesinin yazısı iki satıra kırılıyordu",
+    "fix": "Düğmeler tek satır, sığmazsa alt satıra sağa geçiyor"
+   }
+  ]
  }
 ]

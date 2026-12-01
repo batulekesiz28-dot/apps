@@ -127,6 +127,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .aik label>span{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink3);margin-bottom:6px}.aik label a{margin-left:auto;color:inherit;font-weight:500;text-decoration:underline;padding:6px 0}
 .aik input{width:100%;height:42px;padding:0 12px;border-radius:10px;border:0;background:var(--hover);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font:13px ui-monospace,Menlo,Consolas,monospace;outline:0}
 .aik.sy>.btn{margin-top:4px}.aik.sy h3{font-size:15px;font-weight:650;margin:22px 0 4px}.aik.sy p{margin-top:6px}.sy-d{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--hover);flex-wrap:wrap}.sy-d b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aik.af{width:min(860px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}.af-s{margin-top:4px;color:var(--ink3);font-size:13.5px}.af-s .lnk{font-size:13.5px}
+.af-w{flex:1;min-height:120px;overflow:auto;margin:12px -4px 0;padding:0 4px}.af-w h3{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:650;margin:10px 0 8px}.af-w h3 span{font-size:12.5px;color:var(--ink3);font-weight:500}
+.af-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px}.af-t{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--hover)}.af-t img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .25s,opacity .2s}
+.af-t i{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:transparent;border:2px solid #fff;background:rgba(0,0,0,.25);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.af-t.on i{background:var(--acc,#0a84ff);border-color:var(--acc,#0a84ff);color:#fff}.af-t.on img{scale:.9;border-radius:6px}.af-t:not(.on) img{opacity:.72}.af-t b{position:absolute;left:6px;bottom:6px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:6px}
+.aik.af .aik-b{flex-wrap:wrap;row-gap:8px}.aik.af .aik-b .btn{white-space:nowrap}.aik.af .aik-b [data-af=ok]{margin-left:auto}
+.af-t:focus-visible{outline:2px solid var(--acc,#0a84ff);outline-offset:2px}.af-e{padding:22px 4px;color:var(--ink2);max-width:52ch}
 .aik .aik-n{font-size:12.5px;color:var(--ink3);margin:12px 0 0}.aik .aik-e{font-size:13.5px;color:#D93036;margin:10px 0 0}.aik-b{display:flex;gap:8px;margin-top:18px}
 .skel{aspect-ratio:1;background:linear-gradient(90deg,var(--hover),var(--line),var(--hover));background-size:200% 100%;animation:sk 1.3s linear infinite}@keyframes sk{to{background-position:-200% 0}}
 
@@ -569,11 +576,12 @@ function collectionsHTML(){const c=cols();let h='';
   return h}
 function colHTML(k,N){const c=colByKey(k);if(!c)return`<button class="back" data-back>${ic('l')}Koleksiyonlar</button>`+emptyHTML('Bulunamadı','Bu koleksiyon artık yok.','');
   let h=`<button class="back" data-back>${ic('l')}Koleksiyonlar</button><div class="ch"><h2>${E(c.n)}</h2>`;
+  if(c.user)h+=`<button class="btn" data-alfind="${E(k.slice(2))}">${ic('spark')}Fotoğrafları bul</button>`;
   if(c.user)h+=`<button class="btn ghost" data-alren="${E(k.slice(2))}">Yeniden adlandır</button><button class="btn ghost" data-aldel="${E(k.slice(2))}">Albümü sil</button>`;
   if(k==='del'&&c.L.length)h+=`<button class="btn ghost" data-delall>Hepsini kalıcı sil</button>`;
   if(k==='dup'&&c.groups.length)h+=`<button class="btn" data-dupall>${ic('spark')}Hepsini temizle (en iyisi kalsın)</button>`;
   h+=`<p>${k==='del'?'30 gün sonra kendiliğinden kalıcı silinir. Geri almak için fotoğrafı aç.':k==='dup'?'Aynı ya da çok benzer kareler. En büyük ve favori olan tutulur.':`${c.L.length} fotoğraf`}</p></div>`;
-  if(!c.L.length)return h+emptyHTML(k==='fav'?'Favori yok':'Boş',k==='fav'?'Fotoğrafı açıp ♥’e bas.':k.startsWith('a:')?'Fotoğrafları seçip “Albüme ekle” de.':'Burada henüz bir şey yok.','');
+  if(!c.L.length)return h+emptyHTML(k==='fav'?'Favori yok':'Boş',k==='fav'?'Fotoğrafı açıp ♥’e bas.':k.startsWith('a:')?'Tek tek aramana gerek yok: <b>Fotoğrafları bul</b>’a bas, albümün adına uyanları galeriden ben bulayım. Ya da fotoğrafları seçip “Albüme ekle” de.':'Burada henüz bir şey yok.',k.startsWith('a:')?`<button class="btn" data-alfind="${E(k.slice(2))}">${ic('spark')}Fotoğrafları bul</button>`:'');
   if(k==='dup')return h+`<div class="dupw">${c.groups.map((g,i)=>{const keep=best(g);return`<div class="dup"><div class="dh"><b>${g.length} benzer · ${fmtDay(g[0].at)}</b><button class="btn ghost" data-dupone="${i}">Birini tut</button></div><div class="gr">${g.map(x=>tile(x).replace('class="tl','class="tl'+(x===keep?' keep':''))).join('')}</div></div>`}).join('')}</div>`;
   return h+`<div class="gr">${c.L.map(x=>tile(x,N.has(x.id))).join('')}</div>`}
 const best=g=>[...g].sort((a,b)=>(b.fav-a.fav)||(b.w*b.h-a.w*a.h)||(b.size-a.size))[0];
@@ -592,6 +600,67 @@ async function softDel(ids){for(const id of ids)await Store.patch(id,{del:Date.n
 async function download(ids){for(const id of ids){const it=S.items.get(id),b=await Store.full(id);const a=document.createElement('a');a.href=b?URL.createObjectURL(b):it.t;a.download=(it.name||'foto').replace(/\.\w+$/,'')+'.jpg';a.click();setTimeout(()=>b&&URL.revokeObjectURL(a.href),4000);await new Promise(r=>setTimeout(r,250))}}
 function albumMenu(ids,x,y){menu(x,y,[...S.albums.map(a=>[a.name,()=>addTo(ids,a.id),'al']),S.albums.length?'-':null,['__input','Yeni albüm adı…',n=>{const a={id:'A'+Date.now().toString(36),name:n};S.albums.push(a);Store.saveAlbums();addTo(ids,a.id)}]].filter(Boolean))}
 async function addTo(ids,aid){for(const id of ids){const it=S.items.get(id);if(it&&!(it.albums||[]).includes(aid))await Store.patch(id,{albums:[...(it.albums||[]),aid]})}const a=S.albums.find(x=>x.id===aid);toast(`${ids.length} fotoğraf “${a?.name}” albümüne eklendi`,'',['Aç',()=>go('co','a:'+aid)]);if(V.sel)selMode(false);else render()}
+/* ── albüme fotoğraf bul (kullanıcı: “kedime albüm açtım, bütün galeriden tek tek bulmak işkence”) ──
+   1) adaylar: albüm adı (searchRank + iyelik eki atılmış: “kedim”→“kedi”), albümdeki fotoğrafların ortak etiketleri, anlam benzerliği (gömmeler, albüm ortalamasına kosinüs), görünüş (dHash yakın);
+   2) albümde fotoğraf + Gemini anahtarı varsa: referanslar + 8'li aday grupları → “AYNI özne mi (aynı kedi, tür değil)?” evet/belki/hayır;
+   3) gözden geçir: eşleşenler seçili, belki seçisiz, elenenler gizli → “N fotoğrafı ekle”. */
+const AF={run:0};
+const cosv=(a,b)=>{let d=0,x=0,y=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return d/(Math.sqrt(x*y)||1)};
+const nameQ=n=>norm(n).split(/\s+/).filter(w=>w.length>1).map(w=>w.length>4?w.replace(/(ım|im|um|üm|ımız|imiz|ları|leri|lar|ler)$/,''):w).join(' ');
+async function gemJSON(parts,maxTok=800){for(let tr=0;tr<6;tr++){const M=await gemList();if(!M.length)throw new Error('Gemini ücretsiz günlük kotası doldu');const m=M[M.length>1&&/lite/.test(M[M.length-1])?M.length-1:0];
+    const r=await fetch(`${GM}models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':gemKey()},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:maxTok}})}).catch(()=>null);
+    if(!r){await new Promise(z=>setTimeout(z,3000));continue}
+    if(!r.ok){const t=await r.text();if(r.status===429){const w=parseFloat((t.match(/retry in ([\d.]+)s/i)||[])[1]||'0');if(/limit:\s*0\b|PerDay|per day/i.test(t)||w>60){gemBad[m]=1;continue}await new Promise(z=>setTimeout(z,Math.max(4,w)*1000));continue}
+      if(r.status===404||(r.status===400&&/model|not found|not supported/i.test(t))){gemBad[m]=1;continue}if([400,401,403].includes(r.status)){const e=new Error('Gemini anahtarı kabul edilmedi');e.key=1;throw e}await new Promise(z=>setTimeout(z,2500));continue}
+    const j=await r.json(),txt=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');try{return JSON.parse((txt.match(/\{[\s\S]*\}/)||[txt])[0])}catch{return{}}}
+  throw new Error('Gemini şu an cevap vermiyor')}
+const thumbPart=it=>{const[h,d]=String(it.t).split(',');return{inlineData:{mimeType:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg',data:d}}};
+function afCands(aid,name){const L=live(),inA=L.filter(x=>(x.albums||[]).includes(aid)),rest=L.filter(x=>!(x.albums||[]).includes(aid)),sc=new Map(),why=new Map();
+  const add=(it,v,w)=>{sc.set(it.id,(sc.get(it.id)||0)+v);if(w&&!why.has(it.id))why.set(it.id,w)};
+  const q=nameQ(name);if(q){searchRank(rest,q).slice(0,300).forEach((it,i)=>add(it,3-Math.min(1.5,i/120),'ad'))}
+  if(inA.length){const cnt=new Map(),gal=new Map();for(const x of L)for(const t of new Set(x.tags||[]))gal.set(t,(gal.get(t)||0)+1);
+    for(const x of inA)for(const t of new Set(x.tags||[]))cnt.set(t,(cnt.get(t)||0)+1);
+    const need=Math.max(1,Math.ceil(inA.length*.5)),common=[...cnt].filter(([t,n])=>n>=need&&(gal.get(t)||0)<L.length*.35).map(([t])=>t);
+    if(common.length)for(const x of rest){const n=(x.tags||[]).filter(t=>common.includes(t)).length;if(n)add(x,Math.min(3,n*.8),'etiket')}
+    const vs=inA.map(x=>EMB.get(x.id)?.v).filter(Boolean);if(vs.length){const c=vs[0].map((_,i)=>vs.reduce((s,v)=>s+v[i],0)/vs.length);
+      for(const x of rest){const e=EMB.get(x.id);if(!e)continue;const d=cosv(c,e.v);if(d>.62)add(x,(d-.62)*12,'anlam')}}
+    const hs=inA.filter(x=>x.hash&&x.hash.replace(/0/g,'').length>3);if(hs.length)for(const x of rest){if(!x.hash)continue;const m=Math.min(...hs.map(h=>ham(h.hash,x.hash)));if(m<=12)add(x,(13-m)/6,'görünüş')}}
+  return{inA,list:[...sc].sort((a,b)=>b[1]-a[1]).slice(0,160).map(([id,v])=>({it:S.items.get(id),v,why:why.get(id)})).filter(x=>x.it)}}
+async function albumFind(aid){const al=S.albums.find(a=>a.id===aid);if(!al)return;const run=++AF.run;$('.aik-bg')?.remove();
+  const w=document.createElement('div');w.className='aik-bg';w.innerHTML=`<div class="aik af" role="dialog" aria-modal="true" aria-labelledby="afT">
+    <h2 id="afT">“${E(al.name)}” için fotoğraf bul</h2><p class="af-s" id="afS" role="status">Galeri taranıyor…</p><div class="af-w" id="afW"></div>
+    <div class="aik-b"><button class="btn ghost" data-af="all" hidden>Hepsini seç</button><span style="flex:1"></span><button class="btn ghost" data-af="x">Vazgeç</button><button class="btn" data-af="ok" disabled>Ekle</button></div></div>`;
+  document.body.appendChild(w);const sel=new Set(),st=new Map();let C=null,done=false;
+  const close=()=>{AF.run++;w.remove()};
+  const status=t=>{const e=$('#afS');if(e)e.innerHTML=t};
+  const btn=()=>{const b=w.querySelector('[data-af=ok]');b.disabled=!sel.size;b.textContent=sel.size?`${sel.size} fotoğrafı ekle`:'Ekle';w.querySelector('[data-af=all]').hidden=!C?.list.length};
+  const tileA=x=>`<button class="af-t${sel.has(x.it.id)?' on':''}${st.get(x.it.id)==='no'?' no':''}" data-afid="${x.it.id}" aria-pressed="${sel.has(x.it.id)}" aria-label="${E(x.it.aname||fmtDay(x.it.at))}"><img src="${x.it.t}" alt="" loading="lazy"><i aria-hidden="true">✓</i>${st.get(x.it.id)==='yes'?'<b>aynı</b>':''}</button>`;
+  const paint=()=>{if(run!==AF.run)return;const L=C.list.filter(x=>st.get(x.it.id)!=='no'),yes=L.filter(x=>st.get(x.it.id)==='yes'),rest=L.filter(x=>st.get(x.it.id)!=='yes'),no=C.list.length-L.length;
+    $('#afW').innerHTML=(yes.length?`<h3>Eşleşenler <span>${yes.length}</span></h3><div class="af-g">${yes.map(tileA).join('')}</div>`:'')+(rest.length?`<h3>${yes.length||done&&C.verified?'Belki':'Bulunanlar'} <span>${rest.length}</span></h3><div class="af-g">${rest.map(tileA).join('')}</div>`:'')+(no&&done?`<p class="aik-n">${no} fotoğraf benzemediği için elendi.</p>`:'');btn()};
+  w.addEventListener('click',async e=>{if(e.target===w)return close();const t=e.target.closest('[data-afid]');if(t){const id=t.dataset.afid;sel.has(id)?sel.delete(id):sel.add(id);t.classList.toggle('on',sel.has(id));t.setAttribute('aria-pressed',sel.has(id));btn();return}
+    const b=e.target.closest('[data-af]');if(!b)return;const k=b.dataset.af;if(k==='x')return close();
+    if(k==='all'){const all=C.list.filter(x=>st.get(x.it.id)!=='no').map(x=>x.it.id),on=all.every(id=>sel.has(id));all.forEach(id=>on?sel.delete(id):sel.add(id));paint();return}
+    if(k==='ai'){close();aiSheet();return}
+    if(k==='ok'){const ids=[...sel];close();await addTo(ids,aid);return}});
+  w.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  // 1) adaylar (önce hızlı: ad + etiket + görünüş; anahtar varsa anlam benzerliği de)
+  if(gemKey()){status('Fotoğraflar anlamca karşılaştırılıyor…');try{await embEnsure(live())}catch(er){console.warn('gömme',er)}}
+  if(run!==AF.run)return;C=afCands(aid,al.name);
+  if(!C.list.length){done=true;status(C.inA.length?'Benzer fotoğraf bulamadım.':`“${E(al.name)}” adından bir şey çıkaramadım.`);
+    $('#afW').innerHTML=`<p class="af-e">${C.inA.length?'Albüme birkaç farklı fotoğraf daha ekle, ona benzeyenleri bulayım.':'Önce albüme 1–2 fotoğraf ekle (fotoğrafı aç → ⋯ → Albüme ekle); sonra onlara benzeyen diğer fotoğrafları bulayım.'}</p>${gemKey()?'':'<button class="btn ghost" data-af="ai">Otomatik etiketi aç</button>'}`;btn();return}
+  for(const x of C.list)if(x.v>=2.6&&(x.why==='ad'||x.why==='etiket'))sel.add(x.it.id);
+  // 2) Gemini ile “aynı özne mi?” doğrulaması (albümde örnek varsa)
+  const canV=gemKey()&&C.inA.length>0;
+  if(!canV){done=true;paint();status(`${C.list.length} olası fotoğraf · istemediklerinin seçimini kaldır`+(gemKey()?'':' · <button class="lnk" data-af="ai">Gemini anahtarı eklersen fotoğrafların içine bakıp gerçekten aynı olanları ayırırım</button>'));return}
+  C.verified=1;sel.clear();paint();const refs=C.inA.slice(0,3),V2=C.list.slice(0,96);let ok=0,err='';
+  for(let i=0;i<V2.length&&run===AF.run;i+=8){const part=V2.slice(i,i+8);status(`Aynı mı diye bakılıyor… ${Math.min(i+8,V2.length)}/${V2.length}`);
+    const parts=[{text:`Albüm adı: “${al.name}”. Aşağıdaki ilk ${refs.length} fotoğraf bu albümden ÖRNEK:`},...refs.map(thumbPart),{text:'Şimdi numaralı ADAYLAR:'}];
+    part.forEach((x,j)=>parts.push({text:`Aday ${j+1}:`},thumbPart(x.it)));
+    parts.push({text:`Hangi adaylarda örneklerdeki AYNI özne var? (Aynı kedi/köpek/kişi/eşya — sadece aynı tür değil: tüyün rengi, deseni, yüzü, belirgin işaretleri tutmalı.) Albüm adı bir konuysa (ör. “Deniz tatili”, “Yemekler”) aynı konuyu say. Emin değilsen "belki"ye yaz. SADECE JSON: {"evet":[numaralar],"belki":[numaralar]}`});
+    try{const o=await gemJSON(parts,300);const Y=new Set((o.evet||[]).map(Number)),M=new Set((o.belki||[]).map(Number));part.forEach((x,j)=>{const s2=Y.has(j+1)?'yes':M.has(j+1)?'maybe':'no';st.set(x.it.id,s2);if(s2==='yes')sel.add(x.it.id)});ok++}
+    catch(er){err=er.message;if(er.key)break;part.forEach(x=>st.set(x.it.id,'maybe'))}paint()}
+  if(run!==AF.run)return;done=true;paint();const yes=[...st.values()].filter(v=>v==='yes').length;
+  status(err&&!ok?`Gemini karşılaştıramadı (${E(err)}) · bulunanlar aşağıda, kendin seç`:`${yes} fotoğraf “${E(al.name)}” ile eşleşti${C.list.length>V2.length?` · ${C.list.length-V2.length} tanesine bakılmadı`:''} · eklemeden önce kontrol et`)}
 async function dupClean(groups){let n=0;const ids=[];for(const g of groups){const k=best(g);for(const x of g)if(x!==k){ids.push(x.id);n++}}if(!n)return;await softDel(ids)}
 
 /* ── menü + bildirim ── */
@@ -675,7 +744,8 @@ document.addEventListener('click',e=>{const t=e.target;if(t.closest('.cm')||t.cl
   const mo=t.closest('[data-month]');if(mo){V.zoom='all';lss('galeri:zoom','all');render();const s=document.getElementById('m-'+mo.dataset.month);if(s)scrollTo({top:s.getBoundingClientRect().top+scrollY-$('#top').offsetHeight+4});return}
   const c=t.closest('[data-col]');if(c)return go('co',c.dataset.col);if(t.closest('[data-back]'))return history.length>1&&V.col?history.back():go('co');
   if(t.closest('[data-up]'))return $('#file').click();
-  if(t.closest('[data-newal]')){const r=t.closest('[data-newal]').getBoundingClientRect();menu(r.left,r.bottom+6,[['__input','Albüm adı…',n=>{const a={id:'A'+Date.now().toString(36),name:n};S.albums.push(a);Store.saveAlbums();go('co','a:'+a.id)}]]);return}
+  const af=t.closest('[data-alfind]');if(af)return albumFind(af.dataset.alfind);
+  if(t.closest('[data-newal]')){const r=t.closest('[data-newal]').getBoundingClientRect();menu(r.left,r.bottom+6,[['__input','Albüm adı…',n=>{const a={id:'A'+Date.now().toString(36),name:n};S.albums.push(a);Store.saveAlbums();go('co','a:'+a.id);if(live().length)setTimeout(()=>albumFind(a.id),350)}]]);return}
   const rn=t.closest('[data-alren]');if(rn){const r=rn.getBoundingClientRect(),a=S.albums.find(x=>x.id===rn.dataset.alren);const m=menu(r.left,r.bottom+6,[['__input','Yeni ad…',n=>{a.name=n;Store.saveAlbums();render()}]]);m.querySelector('input').value=a?.name||'';return}
   const ad=t.closest('[data-aldel]');if(ad){const id=ad.dataset.aldel;S.albums=S.albums.filter(x=>x.id!==id);Store.saveAlbums();live().forEach(x=>{if((x.albums||[]).includes(id))Store.patch(x.id,{albums:x.albums.filter(a=>a!==id)})});toast('Albüm silindi','fotoğraflar galeride duruyor');go('co');return}
   if(t.closest('[data-delall]')){const L=colByKey('del').L;const r=t.closest('[data-delall]').getBoundingClientRect();menu(r.left,r.bottom+6,[[`${L.length} fotoğrafı kalıcı sil`,async()=>{for(const x of L)await Store.kill(x.id);render()},'trash','red']]);return}

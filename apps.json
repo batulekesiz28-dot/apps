@@ -106,11 +106,11 @@
    "desc": "Film ya da dizi adını yaz; Türkiye'de yasal olarak nerede izlenir — önce bedava seçenekler (reklamlı platformlar, Internet Archive klasikleri), sonra abonelik ve kiralama. Medya, sinema, dizi"
   },
   {
-   "slug": "galeri",
-   "name": "Galeri",
-   "icon": "image",
+   "slug": "tasi",
+   "name": "Taşı",
+   "icon": "send",
    "color": "blue",
-   "desc": "Fotoğraf galerisi: telefondan ve bilgisayardan fotoğraf yükle, çekim tarihine, yere ve türe göre (kamera, ekran görüntüsü, belge, kopyalar) kendiliğinden düzenlenir · albümler, favoriler, geçmişte bugün · Meme: komik videolar, YouTube kesitleri, GIF ve bağlantılar karta dönüşür"
+   "desc": "Telefondan bilgisayara (ve tersi) fotoğraf, yazı, bağlantı ve dosya gönder: bir cihazda gönder, öbüründe anında belirir · kopyala, indir, yapıştır, sürükle bırak · telefonda Paylaş → Taşı · 7 gün sonra kendiliğinden silinir · aktar, transfer, kendine gönder"
   },
   {
    "slug": "jarvis",

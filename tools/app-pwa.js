@@ -24,7 +24,7 @@ const apps = JSON.parse(fs.readFileSync(path.join(root, 'apps.json'), 'utf8')).a
       icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
         { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
     m.id = './'; /* her uygulamanın kimliği kendi klasörü (start_url ile aynı) */
-    if (a.slug === 'galeri') { const rm = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8')); if (rm.share_target) m.share_target = { ...rm.share_target, action: './?share=1' } } /* telefonda “Paylaş → Galeri” */
+    if (a.slug === 'tasi') { const rm = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8')); if (rm.share_target) m.share_target = { ...rm.share_target, action: './?share=1' } } /* telefonda “Paylaş → Taşı” */
     fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), JSON.stringify(m, null, 2) + '\n');
     console.log('✓', a.slug);
   }

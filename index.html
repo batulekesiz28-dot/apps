@@ -1213,6 +1213,7 @@ if(SE_OK)document.documentElement.style.setProperty('--se',`path('${SE}')`);
 
 /* ── Icons & colors ───────────────────────────────────────── */
 const ICONS={
+  send:'<path d="M20.5 3.5L10 14M20.5 3.5l-6.5 17-3.5-7-7-3.5z"/>',
   grid:'<path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/>',
   chart:'<path d="M5 19V12M10 19V6M15 19v-5M20 19V9M3.5 19.5h17"/>',
   book:'<path d="M5 5.5A2 2 0 0 1 7 3.5h12v14H7a2 2 0 0 0-2 2zM5 19.5a2 2 0 0 0 2 2h12"/>',
@@ -3866,7 +3867,7 @@ buildMesh();introStart=performance.now();wake();
     gate('loading','Yükleniyor…');await mp;S=Cloud;await Cloud.start(fs);
     const me=$('#me');me.hidden=false;me.innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:esc(mono(u.displayName||u.email));
     await ungate();introStart=performance.now();introT=0;wakeMesh();
-    mountWidgets();syncNodes();booted=true;GX.key='';seedWidgets();seedMore();migrateLocal();autoClusters();ensureNotes();window.Worlds?.boot();window.DayCard?.start(fs);window.Notify?.start();window.Soon?.start(fs);window.NewsWatch?.start(fs);requestAnimationFrame(bootIntro);
+    mountWidgets();syncNodes();booted=true;GX.key='';seedWidgets();seedMore();migrateLocal();autoClusters();ensureNotes();window.Worlds?.boot();window.DayCard?.start(fs);window.Notify?.start();window.Soon?.start(fs);window.NewsWatch?.start(fs);window.TasiHub?.start(fs);requestAnimationFrame(bootIntro);
   });
 })();
 
@@ -3904,6 +3905,7 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.key==='
 <script src="ui/day.js?v=20261120c"></script>
 <link rel="stylesheet" href="ui/notify.css?v=20261120d">
 <script src="ui/notify.js?v=20261125a"></script>
+<script src="ui/tasi.js?v=20261202a"></script>
 <link rel="stylesheet" href="ui/soon.css?v=20261124a"><script src="ui/soon.js?v=20261124a"></script>
 <script src="shared/newswatch.js?v=20261126c"></script>
 <link rel="stylesheet" href="ui/os.css?v=20261121a">

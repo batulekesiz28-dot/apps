@@ -8019,5 +8019,42 @@
     "fix": "Firebase panelinde Firestore kurallarını kontrol et"
    }
   ]
+ },
+ {
+  "at": "2026-12-02T01:00",
+  "change": "Galeri hub'dan kaldırıldı, yerine Taşı geldi: telefondan bilgisayara (ve tersi) fotoğraf, yazı, bağlantı, dosya gönder; öbür cihazda anında belirir. Bilgisayarda yapıştır/sürükle bırak, telefonda Paylaş → Taşı. AppShell açıkken telefondan bir şey gelince üstteki adada haber verir (Aç / Kopyala). Gönderilenler 7 gün sonra kendiliğinden silinir. Eski fotoğrafların silinmedi; Galeri'nin adresi hâlâ açılıyor.",
+  "scores": {
+   "tasi telefon": {
+    "before": 0,
+    "after": 100
+   },
+   "tasi masaüstü": {
+    "before": 0,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "tasi",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda yazı kutusunda çift odak çerçevesi",
+    "fix": "Tek çerçeve"
+   },
+   {
+    "app": "tasi",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“telefon'dan” yanlış ek",
+    "fix": "telefondan / bilgisayardan / tabletten"
+   },
+   {
+    "app": "tasi",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek iki cihaz arası gönderim buradan denenemedi (sahte bulutla denendi)",
+    "fix": "İlk kullanımda telefondan bir fotoğraf gönderip bilgisayarda bak"
+   }
+  ]
  }
 ]

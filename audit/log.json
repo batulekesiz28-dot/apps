@@ -8401,5 +8401,35 @@
     "text": "Aktarıcı bir kez kurulmalı (Cloudflare hesabı + kur.ps1); kurulana kadar eski yol (ntfy) çalışır"
    }
   ]
+ },
+ {
+  "at": "2026-12-06T20:12:00.210Z",
+  "change": "Toplantı: “oynuyor” durumu sadece gerçekten açık olan oyunu gösteriyor (arkada çalışan programlar, Wallpaper Engine gibi araçlar artık oyun sayılmıyor); GIF paneli mesaj atınca kapanmıyor",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Arkadaşlarda oynamadıkları oyunlar “oynuyor” görünüyordu",
+    "fix": "Jarvis sadece ekranda penceresi olan oyunu sayıyor; oyun olmayan Steam araçları ayıklanıyor; eski Jarvis’ten gelen durum gösterilmiyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "GIF gönderince ya da mesaj yazınca GIF paneli kendiliğinden kapanıyordu",
+    "fix": "Panel açık kalıyor; dışarı dokununca ya da Esc ile kapanıyor"
+   }
+  ]
  }
 ]

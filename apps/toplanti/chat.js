@@ -270,7 +270,7 @@ const Chat=(()=>{
     const sq=$('.ch-sr input',host);sq?.addEventListener('input',()=>{V.q=sq.value.trim();V.qi=-1;paint();const l=qHits();if(l.length)qGo(1);else qCount()});
     sq?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qGo(e.shiftKey?-1:1)}else if(e.key==='Escape'){e.stopPropagation();search(false)}else if(e.key==='ArrowUp'){e.preventDefault();qGo(1)}else if(e.key==='ArrowDown'){e.preventDefault();qGo(-1)}});
     const nm=$('.ch-nm',host);nm?.addEventListener('submit',e=>{e.preventDefault();const v=$('input',nm).value.trim();if(!v){$('input',nm).focus();return}C.name=v;put('toplanti:name',v);nm.remove();V.el.f.hidden=false;ta.focus()});
-    V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);closePop()},{passive:true});
+    V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);if(!POP?.matches('.ch-gp,.ch-ep'))closePop()},{passive:true});
     paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
   function unmount(){closePop();V.code='';V.host=null;V.el={}}
   function setReply(m){V.rp=m;const b=V.el.rpb;if(!b)return;b.hidden=!m;if(m){$('b',b).textContent=mine(m.u)?'Sen':nameOf(m);$('b',b).style.color=mine(m.u)?'var(--acc)':nameCol(m.u);$('span',b).textContent=preview(m);V.el.ta.focus()}}
@@ -338,7 +338,7 @@ const Chat=(()=>{
     p.addEventListener('submit',async e=>{const f=e.target.closest('.ch-gkf');if(!f)return;e.preventDefault();const k=f.k.value.trim(),btn=$('button',f);if(!k){f.k.focus();return}btn.disabled=true;btn.textContent='Deneniyor…';
       try{await giphy('',0,undefined,k);put('toplanti:giphy',k);closePop();toast('GIPHY bağlandı ✓ — artık GIF arayabilirsin');gifPicker(anchor)}catch(err){btn.disabled=false;btn.textContent='Kaydet';toast(err.message==='key'?'Anahtar geçersiz — tekrar kopyala':'Denenemedi — internetini kontrol et')}});
     p.addEventListener('click',e=>{const t=e.target.closest('[data-gpt]');if(t){S.cat=+t.dataset.gpt;put(has?'toplanti:gifg':'toplanti:gifc',S.cat);inp.value='';S.q='';$$('[data-gpt]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gpt===S.cat)));load();return}
-      const b=e.target.closest('[data-gif]');if(b){send(V.code,b.dataset.gif,V.rp,liveX());setReply(null);closePop()}});
+      const b=e.target.closest('[data-gif]');if(b){send(V.code,b.dataset.gif,V.rp,liveX());setReply(null);b.animate?.([{scale:.9},{scale:1}],{duration:180})}});
     load();if(!MOBILE)setTimeout(()=>inp.focus(),30);return p}
   const liveX=()=>V.call&&V.code&&isDM(V.code)?{k:'live',c:V.call}:undefined;
   /* görüşme sırasında yazılanlar: kapalı gruplar (toplanti:lvc = kapalı görüşme kodları) */
@@ -371,7 +371,7 @@ const Chat=(()=>{
     setTimeout(()=>$('[data-qe]',p)?.focus(),30)}
 
   /* olaylar (görünüm içi) */
-  document.addEventListener('click',async e=>{if(POP&&!e.target.closest('.ch-pop')&&!e.target.closest('[data-ch=emoji],[data-ch=qr],[data-ch=rename],[data-ch=gif],[data-ch=game]'))closePop();
+  document.addEventListener('click',async e=>{if(POP&&!e.target.closest('.ch-pop')&&!e.target.closest('[data-ch=emoji],[data-ch=qr],[data-ch=rename],[data-ch=gif],[data-ch=game]')&&!(POP.matches('.ch-gp,.ch-ep')&&e.target.closest('.ch-f')))closePop();
     const b=e.target.closest('[data-ch]');if(!b)return;const a=b.dataset.ch,id=b.dataset.id;
     if(a==='lv'){const s=lvc(),c=b.dataset.c;s.has(c)?s.delete(c):s.add(c);put('toplanti:lvc',[...s].slice(-60));paint(true);return}
     if(a==='gif'){if(POP?.classList.contains('ch-gp')){closePop();return}gifPicker(b);return}

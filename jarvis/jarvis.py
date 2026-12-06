@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.12.06c"
+VERSION = "2026.12.07a"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -254,7 +254,9 @@ GAME_EXE = {"robloxplayerbeta.exe": "Roblox", "fortniteclient-win64-shipping.exe
             "eafc25.exe": "EA SPORTS FC 25", "fc25.exe": "EA SPORTS FC 25", "eafc26.exe": "EA SPORTS FC 26", "fc26.exe": "EA SPORTS FC 26",
             "pubg.exe": "PUBG", "tslgame.exe": "PUBG", "genshinimpact.exe": "Genshin Impact", "zenlesszonezero.exe": "Zenless Zone Zero",
             "starrail.exe": "Honkai: Star Rail", "deadlock.exe": "Deadlock", "marvel-win64-shipping.exe": "Marvel Rivals"}
-GAME_SKIP = re.compile(r"(launcher|crash|report|helper|setup|install|unins|update|anticheat|easyanticheat|battleye|redist|vc_redist|dxsetup|cefprocess|webhelper|overlay|steamservice|steam\.exe|epicgames|eossdk|ue4prereq|be(service|launcher))", re.I)
+GAME_SKIP = re.compile(r"(launcher|crash|report|helper|setup|install|unins|update|anticheat|easyanticheat|battleye|redist|vc_redist|dxsetup|cefprocess|webhelper|overlay|steamservice|steam\.exe|epicgames|eossdk|ue4prereq|be(service|launcher)|wallpaper|webwallpaper|server|dedicated|editor|tool|config|settings)", re.I)
+# Steam/Epic klasöründe olup OYUN OLMAYAN programlar (kullanıcı: “oynamadığım oyunları gösteriyor”): duvar kâğıdı, VR, ses/ekran araçları
+GAME_NOT = re.compile(r"(wallpaper|steamworks|steamvr|steam ?link|soundpad|lossless ?scaling|obs|voicemeeter|vtube|vseeface|rivatuner|msi afterburner|fps ?monitor|aseprite|blender|rpg ?maker|game ?maker|godot|unity hub|unreal engine|spacewar|proton|steamlinuxruntime|dedicated server|sdk|benchmark|3dmark|furmark|desktop ?mate|bongo ?cat|shimeji|ark tools|mod ?manager|vortex|launcher|riot client|directx|redist)", re.I)
 _GAME = {"at": 0.0, "v": ""}
 
 def _proc_paths():
@@ -295,9 +297,50 @@ def game_name(paths):
             if i >= 0:
                 rest = pth.replace("/", "\\")[i + len(mark):].split("\\")
                 nm = rest[0].strip() if len(rest) > 1 else ""
-                if nm and not re.search(r"(steamworks|steamvr|launcher|riot client|directx|redist)", nm, re.I):
+                if nm and not GAME_NOT.search(nm):
                     return nm[:60]
     return ""
+
+def _game_win_paths():
+    """SADECE ekranda büyük, görünür penceresi olan süreçlerin yolları (öndeki önce). Arkada çalışan servis/araç/duvar kâğıdı
+    sayılmaz → oyun kapatılınca ya da hiç açılmamışsa “oynuyor” görünmez. Simge durumundaki oyun da sayılır (alt+tab)."""
+    import ctypes
+    from ctypes import wintypes
+    u, k32 = ctypes.windll.user32, ctypes.WinDLL("kernel32")
+    pids, seen = [], set()
+    fg = u.GetForegroundWindow()
+    PROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def add(h):
+        if not u.IsWindowVisible(h) or u.GetWindow(h, 4) or not u.GetWindowTextLengthW(h):
+            return
+        if not u.IsIconic(h):
+            r = wintypes.RECT()
+            u.GetWindowRect(h, ctypes.byref(r))
+            if r.right - r.left < 400 or r.bottom - r.top < 300:
+                return
+        pid = wintypes.DWORD()
+        u.GetWindowThreadProcessId(h, ctypes.byref(pid))
+        if pid.value and pid.value not in seen:
+            seen.add(pid.value); pids.append(pid.value)
+
+    if fg:
+        add(fg)
+    cb = PROC(lambda h, _l: (add(h), True)[1])
+    u.EnumWindows(cb, 0)
+    out = []
+    for pid in pids:
+        h = k32.OpenProcess(0x1000, False, pid)
+        if not h:
+            continue
+        try:
+            buf = ctypes.create_unicode_buffer(1024)
+            n = wintypes.DWORD(1024)
+            if k32.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(n)):
+                out.append(buf.value)
+        finally:
+            k32.CloseHandle(h)
+    return out
 
 def game_now():
     if not WIN or MOCK:
@@ -305,7 +348,7 @@ def game_now():
     if time.time() - _GAME["at"] < 20:
         return _GAME["v"]
     try:
-        v = game_name(_proc_paths())
+        v = game_name(_game_win_paths())
     except Exception:
         v = ""
     _GAME.update(at=time.time(), v=v)

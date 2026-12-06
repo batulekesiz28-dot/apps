@@ -87,7 +87,7 @@ const People=(()=>{
   let gmBusy=0;
   function gameTick(force){if(!ST.user||!ST.me||typeof Pen==='undefined')return;const on=lsg('toplanti:game',true)!==false;
     if(!on){if(ST.me.gm)setGame('');return}const man=lsg('toplanti:gmman',null);if(man&&man.until>Date.now())return;if(!lsg('jarvis:token','')||gmBusy&&!force)return;gmBusy=1;setTimeout(()=>gmBusy=0,8000);
-    Pen.onGame=n=>{gmBusy=0;setGame(n)};Pen.connect().then(ws=>{if(!ws||Pen.ver<'2026.12.06c'){gmBusy=0;return}try{ws.send(JSON.stringify({t:'game'}))}catch{}})}
+    Pen.onGame=n=>{gmBusy=0;setGame(n)};Pen.connect().then(ws=>{if(!ws||Pen.ver<'2026.12.07a'){gmBusy=0;if(ST.me?.gm&&!lsg('toplanti:gmman',null))setGame('');return}try{ws.send(JSON.stringify({t:'game'}))}catch{}})}
   function setGame(n,ms){n=String(n||'').slice(0,60);if(!ST.me)return;const until=Date.now()+(ms||6*60e3),same=(ST.me.gm||'')===n;
     if(same&&(!n||ST.me.gx-Date.now()>3*60e3&&!ms))return;const gx=firebase.firestore.Timestamp.fromMillis(until);ST.me.gm=n;ST.me.gx=n?until:0;
     Chat.db().then(f=>users(f).doc(me()).update(n?(same?{gx}:{gm:n,ga:FSV().serverTimestamp(),gx}):{gm:FSV().delete(),ga:FSV().delete(),gx:FSV().delete()})).catch(()=>{});paint()}

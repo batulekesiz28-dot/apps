@@ -37,6 +37,19 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .hint{font-size:13px;color:var(--ink3);margin-top:8px;min-height:20px}
 .meter{height:6px;border-radius:99px;background:var(--sf);overflow:hidden}.meter i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--ok);transform-origin:left;scale:0 1;transition:scale .08s linear}
 
+/* doğrudan arama: küçük “aranıyor” penceresi */
+.oc{position:fixed;z-index:80;top:calc(14px + env(safe-area-inset-top));left:50%;translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 8px 10px 10px;min-width:260px;max-width:calc(100vw - 24px);border-radius:20px;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 0 0 1px var(--line);animation:ocIn .42s var(--spring) both}
+.oc.out{animation:ocOut .22s ease both}
+.oc-a{position:relative;flex:none}.oc-a .ava{width:40px;height:40px;font-size:15px}
+.oc-a::after{content:'';position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 2px var(--ok);animation:ocP 1.6s ease-out infinite}
+.oc-t{flex:1;min-width:0;display:grid}.oc-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oc-t span{font-size:13px;color:var(--ink2)}
+.oc-x{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.oc-x:hover{background:var(--sf2);color:var(--ink)}.oc-x svg.i{width:18px;height:18px}
+@keyframes ocIn{from{opacity:0;translate:-50% -16px;scale:.94}}@keyframes ocOut{to{opacity:0;translate:-50% -10px;scale:.96}}
+@media (max-width:760px){.oc{top:calc(58px + env(safe-area-inset-top));min-width:0;width:calc(100vw - 32px)}}
+@keyframes ocP{from{opacity:.9;scale:1}to{opacity:0;scale:1.35}}
+@media (prefers-reduced-motion:reduce){.oc,.oc.out,.oc-a::after{animation:none}}
+html[data-motion=off] .oc,html[data-motion=off] .oc-a::after{animation:none}
+
 /* karşılama (people.js .wl) */
 .logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#7AA2FF,#9C86FF);color:#0B0C10;margin-bottom:22px}
 .logo svg.i{width:30px;height:30px;stroke-width:1.9}
@@ -204,16 +217,16 @@ select.in option{background:#1A1B22;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261206c">
-<link rel="stylesheet" href="people.css?v=20261206c">
+<link rel="stylesheet" href="chat.css?v=20261206g">
+<link rel="stylesheet" href="people.css?v=20261206g">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="chat.js?v=20261206c"></script>
-<script src="people.js?v=20261206c"></script>
-<script src="record.js?v=20261206c"></script>
+<script src="chat.js?v=20261206g"></script>
+<script src="people.js?v=20261206g"></script>
+<script src="record.js?v=20261206g"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -534,6 +547,18 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
   /* kaçan "merhaba"lar için: yalnızsan bir iki kez daha */
   [3500,10000].forEach(ms=>setTimeout(()=>{if(C.in&&!P.size)sig({t:'hello'}).catch(()=>{})},ms));
   try{C.lock=await navigator.wakeLock?.request('screen')}catch{}}
+/* doğrudan arama (arkadaşı ara / gelen aramayı kabul et): hazırlık ekranı yok; arayan tarafta küçük “aranıyor” penceresi, × ile kapanır */
+async function direct(code,d){C.code=code;document.title='Toplantı · '+fmtCode(code);if(d.n)outCall(d);
+  await Promise.all([L.raw?null:buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false}),L.camOn&&!L.cam?buildCam().catch(e=>{L.camErr=errTxt(e,'Kamera');L.camOn=false}):null]);
+  if(L.proc)L.proc.enabled=L.micOn;if(C.code!==code||C.in)return;
+  await enter();if(!C.in){ocClose();toast('Bağlanılamadı — tekrar dene');lobby(code);return}
+  if(L.micErr||L.camErr)toast([L.camErr,L.micErr].filter(Boolean).join(' '))}
+function outCall(d){ocClose(true);const el=document.createElement('div');el.className='oc';el.setAttribute('role','status');
+  el.innerHTML=`<div class="oc-a">${avatar(d.n||'?','oc',d.u)}</div><div class="oc-t"><b>${esc(d.n||'')}</b><span id="ocS">${d.grp?'Gruba haber verildi…':'Aranıyor…'}</span></div><button class="oc-x" aria-label="Kapat" data-tip="Kapat">${ic('x')}</button>`;
+  document.body.appendChild(el);$('.oc-x',el).addEventListener('click',()=>ocClose());const t0=Date.now();
+  C.oc=setInterval(()=>{if(!C.in&&Date.now()-t0>4e3&&!$('.call')){ocClose();return}if(P.size){ocClose();return}
+    if(Date.now()-t0>45e3){const s=$('#ocS');if(s&&!s.dataset.late){s.dataset.late=1;s.textContent=d.grp?'Henüz kimse katılmadı':'Cevap yok — bekleyebilirsin'}}},400)}
+function ocClose(now){clearInterval(C.oc);const el=$('.oc');if(!el)return;if(now||RM()){el.remove();return}el.classList.add('out');setTimeout(()=>el.remove(),240)}
 function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   $('#app').innerHTML=`<div class="call"><header class="top"><div class="t1"><b>Toplantı</b><button class="cd" data-a="invite" data-tip="Davet bağlantısını kopyala">${fmtCode(C.code)}${ic('copy')}</button></div>
     <span class="rc" id="rcChip" hidden></span><span class="tm" id="tm">00:00</span></header>
@@ -678,7 +703,7 @@ function toast(msg,act,fn){$('.toast')?.remove();const t=document.createElement(
   clearTimeout(TT);TT=setTimeout(()=>t.remove(),act?7000:3600)}
 
 /* ── ayrılma ── */
-function leaveQuiet(){if(!C.in)return;if(Rec.on)Rec.stop();C.in=false;P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){ocClose(true);if(!C.in)return;if(Rec.on)Rec.stop();C.in=false;P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
@@ -692,7 +717,7 @@ function route(){Chat.closePop();const h=location.hash,sc=h.match(/sohbet=([A-Z0
   const dm=h.match(/dm=([A-Za-z0-9]{10,40})/);if(dm){if(C.in)leaveQuiet();stopMedia();People.openDM(dm[1]);return}
   const ek=h.match(/ekle=([a-z0-9_.]{3,20})/i);if(ek){if(C.in)leaveQuiet();stopMedia();People.addLink(ek[1]);return}
   if(Chat.code)Chat.unmount();
-  const m=location.hash.match(/oda=([A-Z0-9]{6})/i);if(m){const c=m[1].toUpperCase();if(C.in&&C.code===c)return;if(C.in)leaveQuiet();lobby(c)}else if(location.hash!=='#bitti'){if(C.in){leaveQuiet();stopMedia()}stopMedia();home()}}
+  const m=location.hash.match(/oda=([A-Z0-9]{6})/i);if(m){const c=m[1].toUpperCase();if(C.in&&C.code===c)return;if(C.in)leaveQuiet();const d=C.direct;C.direct=null;if(d&&d.c===c)direct(c,d);else lobby(c)}else if(location.hash!=='#bitti'){if(C.in){leaveQuiet();stopMedia()}stopMedia();home()}}
 addEventListener('hashchange',route);
 People.start();
 route();

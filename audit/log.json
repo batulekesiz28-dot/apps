@@ -8090,5 +8090,17 @@
    {"app": "toplanti", "sev": "info", "status": "open", "text": "Kayıt klasörüne yazma tarayıcının deneme klasörüyle denendi; gerçek klasör seçme penceresi elle denenmeli"},
    {"app": "toplanti", "sev": "warn", "status": "kabul", "text": "Mesaj tepkisi hapı 32px (WhatsApp gibi küçük kalsın diye)"}
   ]
+ },
+ {
+  "at": "2026-12-06",
+  "change": "Toplantı: sağdaki boş tanıtım yazısı yerine artık katılma alanı var — gelen bağlantıyı ya da kodu yapıştır, adını yaz, Katıl (hesap gerekmez, misafir olarak girersin). “Davet bağlantısı oluştur” ile bağlantı yapıp kopyalayabilir, istediğine gönderebilirsin. Görüntülü ara’ya basınca büyük hazırlık ekranı çıkmıyor, doğrudan arıyor; üstte küçük “Aranıyor…” penceresi çıkıyor, × ile kapanıyor, karşı taraf katılınca kendiliğinden kapanıyor. Gelen aramayı kabul edince de doğrudan giriyorsun.",
+  "scores": {
+   "toplanti telefon": {"before": 98, "after": 100},
+   "toplanti masaüstü": {"before": 99, "after": 100}
+  },
+  "items": [
+   {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Telefonda “Aranıyor” penceresi üstteki toplantı kodunu örtüyordu", "fix": "Telefonda başlığın altına indi"},
+   {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Kopyalama olmazsa tarayıcının kutusu ekranı kilitliyordu", "fix": "Bağlantı seçili kalıyor, Ctrl+C ile kopyalanır"}
+  ]
  }
 ]

@@ -8431,5 +8431,24 @@
     "fix": "Panel açık kalıyor; dışarı dokununca ya da Esc ile kapanıyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-06T20:16:15.230Z",
+  "change": "Toplantı bildirim aktarıcısı kuruldu ve canlıda denendi: uygulama kapalıyken de mesaj ve arama bildirimi geliyor",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Aktarıcı bir kez kurulmalı (Cloudflare hesabı + kur.ps1); kurulana kadar eski yol (ntfy) çalışır",
+    "fix": "Kuruldu: toplanti-push.lekesiz.workers.dev"
+   }
+  ]
  }
 ]

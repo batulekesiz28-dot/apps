@@ -83,10 +83,10 @@ const People=(()=>{
   function syncNt(){if(!ST.user||!ST.me||typeof Bil==='undefined')return;if(ST.me.nt&&Bil.ph().topic!==ST.me.nt&&Bil.adopt(ST.me.nt))return;const p=Bil.ph(),want=p.on?p.topic:'';if((ST.me.nt||'')===want)return;
     Chat.db().then(f=>users(f).doc(me()).update({nt:want?want:FSV().delete()})).catch(()=>{})}
   const ntOf=u=>ST.prof.get(u)?.nt||'',site=()=>location.origin+location.pathname;
-  /* oyun: Jarvis açıksa (ws) hangi oyunun çalıştığını sorar → profilde gm (Discord'daki “Oynuyor”) */
+  /* oyun: Toplantı'nın Windows uygulamasındaysak (tpNative) ya da Jarvis açıksa hangi oyunun çalıştığını sorar → profilde gm (Discord'daki “Oynuyor”); elle yazmak gerekmez */
   let gmBusy=0;
   function gameTick(force){if(!ST.user||!ST.me||typeof Pen==='undefined')return;const on=lsg('toplanti:game',true)!==false;
-    if(!on){if(ST.me.gm)setGame('');return}const man=lsg('toplanti:gmman',null);if(man&&man.until>Date.now())return;if(!lsg('jarvis:token','')||gmBusy&&!force)return;gmBusy=1;setTimeout(()=>gmBusy=0,8000);
+    if(!on){if(ST.me.gm)setGame('');return}const man=lsg('toplanti:gmman',null);if(man&&man.until>Date.now())return;if(!(typeof window.tpNative==='function'||lsg('jarvis:token',''))||gmBusy&&!force)return;gmBusy=1;setTimeout(()=>gmBusy=0,8000);
     Pen.onGame=n=>{gmBusy=0;setGame(n)};Pen.connect().then(ws=>{if(!ws||Pen.ver<'2026.12.07a'){gmBusy=0;if(ST.me?.gm&&!lsg('toplanti:gmman',null))setGame('');return}try{ws.send(JSON.stringify({t:'game'}))}catch{}})}
   function setGame(n,ms){n=String(n||'').slice(0,60);if(!ST.me)return;const until=Date.now()+(ms||6*60e3),same=(ST.me.gm||'')===n;
     if(same&&(!n||ST.me.gx-Date.now()>3*60e3&&!ms))return;const gx=firebase.firestore.Timestamp.fromMillis(until);ST.me.gm=n;ST.me.gx=n?until:0;
@@ -94,7 +94,7 @@ const People=(()=>{
   /* elle oyun yaz (Jarvis yoksa): 4 saat görünür, istediğin an kaldırırsın */
   function gameSheet(){const cur=lsg('toplanti:gmman',null),on=cur&&cur.until>Date.now();Chat.closePop?.();
     const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Ne oynuyorsun?');bg.innerHTML=`<div class="sh gms" style="max-width:440px"><div class="sh-h"><h2>Ne oynuyorsun?</h2><button class="sd-x" data-gms="x" aria-label="Kapat">${ic('x')}</button></div>
-      <div class="sh-b"><p class="hint">Arkadaşların adının altında “🎮 … oynuyor” görür. Bilgisayarında Jarvis açıksa oyunu kendisi bulur; değilse buraya yaz (4 saat görünür).</p>
+      <div class="sh-b"><p class="hint">Arkadaşların adının altında “🎮 … oynuyor” görür. Toplantı'nın Windows uygulamasını kullanırsan oyunu kendisi bulur (Discord gibi), yazmana gerek kalmaz. Telefondaysan ya da tarayıcıdaysan buraya yaz (4 saat görünür).</p>
       <form class="gms-f"><input id="gmsIn" maxlength="60" placeholder="Örn. Valorant, Minecraft, CS2" value="${esc(on?cur.n:'')}" autocomplete="off" aria-label="Oyun adı"><button class="btn pri">Kaydet</button></form>
       <div class="gms-q">${['Valorant','Minecraft','CS2','League of Legends','Fortnite','GTA V','Roblox','EA FC'].map(g=>`<button type="button" data-gmq="${g}">${g}</button>`).join('')}</div>
       ${on||ST.me?.gm?'<button class="btn sec gms-c" data-gms="clr">Oyun durumunu kaldır</button>':''}</div></div>`;
@@ -286,13 +286,13 @@ const People=(()=>{
     const nm=ST.me?.n||C.name||'',h=new Date().getHours(),hi=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':h<23?'İyi akşamlar':'İyi geceler',first=nm.trim().split(/\s+/)[0]||'';
     /* sade ana ekran (ilk gelen için tek bakışta anlaşılır): selam · Yeni toplantı + tek katıl satırı · iki küçük bağlantı · son toplantılar.
        Ekrana çiz (görüşmede paylaşım şeridinde ve Ayarlar'da) ve cihaz listesi (Ayarlar → Ses) buradan kaldırıldı — docs/KARARLAR.md */
-    $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`<button class="hm-ib" data-bl="inst" aria-label="Toplantı'yı indir" data-tip="İndir">${ic('dl')}</button><button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
+    $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`${typeof window.tpNative==='function'?'':`<button class="hm-ib" data-bl="inst" aria-label="Toplantı'yı indir" data-tip="İndir">${ic('dl')}</button>`}<button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
       <div class="hm-b"><section class="hm-w hm-x"><h1>${hi}${first?', '+esc(first):''}</h1><p class="hm-d">Görüntülü görüşme başlat ya da bir toplantıya katıl.</p>
         <div class="hm-main"><button class="btn pri hm-new" data-a="new">${ic('video')}Yeni toplantı</button>
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
             ${ST.user?`<input type="hidden" id="wjn" value="${esc(nm)}">`:`<input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Görüneceğin ad" value="${esc(nm)}">`}<button class="btn sec go">Katıl</button></form></div>
         <p class="msg" id="wjm" role="status" aria-live="polite"></p>
-        <div class="hm-more"><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button></div>
+        <div class="hm-more"><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">${ic('dl')}Windows uygulamasını indir</button>`:''}</div>
         <div class="wi-l" id="wil" hidden></div></section>
         <section class="hm-s hm-x"><h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div>${onlineHTML()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});

@@ -9004,5 +9004,30 @@
     "fix": "Tek sütun: selam, Yeni toplantı + Katıl, iki küçük bağlantı, son toplantılar"
    }
   ]
+ },
+ {
+  "at": "2026-12-08T22:00:00+03:00",
+  "change": "Toplantı artık gerçek bir Windows uygulaması (Toplanti.exe): kendi penceresi, kapatınca tepside kalır. Oynadığın oyunu kendisi bulur, izin verdiğin kişiye uzaktan kontrol verir, her yerde ekrana çizer (Ctrl+Alt+D) — Jarvis gerekmez.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Toplanti.exe gerçek Windows'ta denenmedi (bu ortamda Wine açılmadı); sayfa tarafı sahte köprüyle denendi, hatasız."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Google girişi uygulama penceresinde engellenebilir (Google gömülü tarayıcıları bazen kabul etmiyor) — olursa tarayıcıdan girmek gerekir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Exe imzasız: Windows ilk açılışta “tanınmayan uygulama” uyarısı verir (Ek bilgi → Yine de çalıştır)."
+   }
+  ]
  }
 ]

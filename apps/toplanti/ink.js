@@ -60,6 +60,23 @@ const Ink=(()=>{
   addEventListener('keydown',e=>{if(e.key==='Escape'&&ST.on&&!RC.taking()){ST.on='';paint()}});
   return{recv,paint,toggle,box,norm,get on(){return ST.on},sendAll}})();
 
+/* ── Bilgisayar yardımcısı: Toplantı'nın Windows uygulamasındaysak (Toplanti.exe, tools/toplanti-exe) window.tpNative köprüsü,
+   değilse Jarvis (ws://127.0.0.1:8765). İkisi aynı dili konuşur (hello/auth/ready, game, draw/drawst, rc) → aşağıdaki kod ikisini de
+   WebSocket gibi kullanır (NSock). Uygulama oyunu kendisi bulur, uzaktan kontrol ve uygulama dışında çizim Jarvis'siz çalışır. ── */
+const NATIVE=typeof window.tpNative==='function';
+function NSock(){this.readyState=1;this.onmessage=this.onclose=this.onerror=null;NSock.all.add(this);setTimeout(()=>this._go({t:'hello'}),0)}
+NSock.all=new Set();
+NSock.prototype._go=function(m){if(this.readyState!==1)return;if(m.t==='rc')this._rc=m.e==='start'?1:m.e==='stop'?0:this._rc;
+  Promise.resolve(window.tpNative(JSON.stringify(m))).then(a=>{if(this.readyState===1)(a||[]).forEach(x=>this.onmessage?.({data:JSON.stringify(x)}))}).catch(()=>{})};
+NSock.prototype.send=function(s){let m;try{m=JSON.parse(s)}catch{return}this._go(m)};
+NSock.prototype.close=function(){if(this.readyState===3)return;if(this._rc)this._go({t:'rc',e:'stop'});this.readyState=3;NSock.all.delete(this);this.onclose?.({})};
+window.__tpNativeEv=m=>NSock.all.forEach(s=>s.onmessage?.({data:JSON.stringify(m)}));
+if(NATIVE)addEventListener('pagehide',()=>{try{window.tpNative('{"t":"rc","e":"stop"}')}catch{}});
+const jvSock=()=>NATIVE?new NSock():new WebSocket('ws://127.0.0.1:8765');
+const EXE_URL='../../download/Toplanti.exe';
+function getExe(){const a=document.createElement('a');a.href=EXE_URL;a.download='Toplanti.exe';document.body.append(a);a.click();a.remove();
+  toast('Toplanti.exe iniyor — çift tıkla. Windows “tanınmayan uygulama” derse: Ek bilgi → Yine de çalıştır.')}
+
 const RC=(()=>{
   const NEEDV='2026.12.06a';
   const ST={give:null,take:null,pend:'',jv:null,ask:null,mv:0,mq:null};
@@ -67,7 +84,7 @@ const RC=(()=>{
   /* Jarvis'e bağlan (paylaşan tarafta) → {ws} ya da hata metni */
   function jarvis(){return new Promise(res=>{let ws,done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);if(typeof v==='string')try{ws?.close()}catch{}res(v)};
     const t=setTimeout(()=>fin('Bilgisayarında Jarvis açık değil'),3000);
-    try{ws=new WebSocket('ws://127.0.0.1:8765')}catch{fin('Bilgisayarında Jarvis açık değil');return}
+    try{ws=jvSock()}catch{fin('Bilgisayarında Jarvis açık değil');return}
     ws.onerror=()=>fin('Bilgisayarında Jarvis açık değil');
     ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
       if(m.t==='hello'){if(String(m.v||'')<NEEDV){fin('Jarvis eski sürüm — Jarvis penceresini kapatıp aç, kendini güncellesin');return}if(m.os&&m.os!=='windows'&&m.os!=='Windows'){fin('Uzaktan kontrol şimdilik sadece Windows\'ta');return}
@@ -103,8 +120,8 @@ const RC=(()=>{
     bg.innerHTML=`<div class="rc-d"><div class="rc-ic">${ic('share')}</div><b id="rcT">${esc(p.name)} ekranını kontrol etmek istiyor</b>
       ${ok?`<p>İzin verirsen <b>faren ve klavyen</b> onun elinde olur: dosyalarını açabilir, yazabilir, tıklayabilir. Sadece güvendiğin kişiye ver.</p>
         <ul><li>Fareni oynatınca kontrol hemen sende kalır.</li><li>Üstteki şeritten istediğin an <b>Durdur</b>.</li><li>Ekran paylaşımı bitince kontrol de biter.</li></ul>`
-      :`<p>Tarayıcı tek başına fareni ve klavyeni başkasına veremez. Bunun için bilgisayarında <b>Jarvis</b> açık olmalı.</p><p class="rc-w">${esc(j)}</p>`}
-      <div class="rc-b"><button class="btn sec" data-rc="no">${ok?'Reddet':'Kapat'}</button>${ok?`<button class="btn pri dan" data-rc="yes">İzin ver</button>`:`<button class="btn pri" data-rc="jv">Jarvis'i aç</button>`}</div><small class="rc-t" aria-live="off"></small></div>`;
+      :`<p>Tarayıcı tek başına fareni ve klavyeni başkasına veremez. Bunun için Toplantı'yı <b>Windows uygulamasında</b> aç (Toplanti.exe, bir kez indirmen yeter) ve görüşmeye oradan katıl.</p><p class="rc-w">Ya da bilgisayarında Jarvis açık olsun. (${esc(j)})</p>`}
+      <div class="rc-b"><button class="btn sec" data-rc="no">${ok?'Reddet':'Kapat'}</button>${ok?`<button class="btn pri dan" data-rc="yes">İzin ver</button>`:`<button class="btn pri" data-rc="jv">Uygulamayı indir</button>`}</div><small class="rc-t" aria-live="off"></small></div>`;
     document.body.append(bg);if(!RM())bg.querySelector('.rc-d').animate([{opacity:0,scale:.94},{opacity:1,scale:1}],{duration:260,easing:'cubic-bezier(.2,1.1,.3,1)'});
     const t0=Date.now(),tick=setInterval(()=>{const s=30-Math.floor((Date.now()-t0)/1000);const e=bg.querySelector('.rc-t');if(e)e.textContent=`${Math.max(0,s)} sn içinde cevap vermezsen reddedilir`;if(s<=0)close(false)},500);
     ST.ask={p,bg};
@@ -112,10 +129,10 @@ const RC=(()=>{
       if(!yes){if(ok)try{j.ws.close()}catch{}send(p,{t:'rca',ok:0,why:ok?'':j});return}
       give(p,j.ws)};
     const key=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close(false)}};addEventListener('keydown',key,true);
-    bg.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;if(b.dataset.rc==='jv'){try{parent.HUB?.open?.('p:jarvis')}catch{}if(window.parent===window)open('../jarvis/','_blank');close(false);return}close(b.dataset.rc==='yes')});
+    bg.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;if(b.dataset.rc==='jv'){getExe();close(false);return}close(b.dataset.rc==='yes')});
     setTimeout(()=>bg.querySelector('[data-rc=no]')?.focus(),60)}
   function give(p,ws){if(!L.scr||!P.has(p.id)){try{ws.close()}catch{}send(p,{t:'rca',ok:0,why:'Ekran paylaşımı bitti'});return}
-    const s=L.scr.v.getSettings();ST.give={pid:p.id,ws};ws.send(JSON.stringify({t:'rc',e:'start',w:s.width|0,h:s.height|0}));
+    const s=L.scr.v.getSettings();ST.give={pid:p.id,ws};ws.send(JSON.stringify({t:'rc',e:'start',w:s.width|0,h:s.height|0,n:String(p.name||'').slice(0,40)}));
     send(p,{t:'rca',ok:1});bar(`<b>${esc(p.name)}</b> ekranını kontrol ediyor · fareni oynatınca kontrol sende`,'Durdur',()=>stopGive(true),true)}
   function stopGive(notify){const g=ST.give;if(!g)return;ST.give=null;try{g.ws.send(JSON.stringify({t:'rc',e:'stop'}))}catch{}setTimeout(()=>{try{g.ws.close()}catch{}},200);
     const p=P.get(g.pid);if(notify&&p)send(p,{t:'rcx'});barOff();toast('Kontrol sende — uzaktan kontrol kapandı')}
@@ -152,7 +169,7 @@ const Pen=(()=>{
     ST.conn=new Promise(res=>{let ws,done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);ST.conn=null;
         if(typeof v==='string'){ST.why=v;try{ws?.close()}catch{}res(null)}else{ST.ws=ws;ST.why='';res(ws)}paint()};
       const t=setTimeout(()=>fin('Bilgisayarında Jarvis açık değil'),3000);
-      try{ws=new WebSocket('ws://127.0.0.1:8765')}catch{fin('Bilgisayarında Jarvis açık değil');return}
+      try{ws=jvSock()}catch{fin('Bilgisayarında Jarvis açık değil');return}
       ws.onerror=()=>fin('Bilgisayarında Jarvis açık değil');
       ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
         if(m.t==='hello'){ST.v=String(m.v||'');if(String(m.v||'')<NEEDV){fin('Jarvis eski sürüm — Jarvis penceresini kapatıp aç, kendini güncellesin');return}
@@ -187,10 +204,10 @@ const Pen=(()=>{
     b.innerHTML=`<div class="pz">${ok?`<div class="opt"><div><b>Ekrana çizim</b><small>${ST.on?'Açık — ekranın üstünde araç çubuğu var.':'Kapalı'} Her yerden <b>${esc(hk)}</b> ile aç/kapat.</small></div><button class="sw" role="switch" data-pz="jv" aria-checked="${ST.on}" aria-label="Ekrana çizimi aç/kapat"></button></div>
       <div class="opt"><div><b>Çizimler kendiliğinden solsun</b><small>Lazer kalem gibi: her çizgi 3 saniye sonra kaybolur.</small></div><button class="sw" role="switch" data-pz="fade" aria-checked="${!!i.fade}" aria-label="Çizimler kendiliğinden solsun"></button></div>
       <span class="lb">Kalem rengi</span><div class="pz-c" role="radiogroup" aria-label="Kalem rengi">${COLS.map((c,k)=>`<button role="radio" data-pz="col" data-v="${c}" aria-checked="${i.col===c}" aria-label="${CN[k]}" data-tip="${CN[k]} (${k+1})" style="--c:${c}"></button>`).join('')}</div>`
-     :`<div class="pz-e"><b>Uygulama dışında çizim kapalı</b><p>İstersen bilgisayarındaki <b>Jarvis</b> ile Toplantı kapalıyken de gerçek ekranının üstüne çizebilirsin (isteğe bağlı, Windows).</p>
-      <div class="pz-a"><a class="btn sm sec" href="../jarvis/" target="_blank" rel="noopener">Jarvis'i kur / aç</a><button class="btn sm sec" data-pz="retry">Tekrar dene</button></div></div>`}
+     :`<div class="pz-e"><b>Uygulama dışında çizim kapalı</b><p>Toplantı'nın <b>Windows uygulamasında</b> (Toplanti.exe) gerçek ekranının her yerine çizebilirsin — Jarvis gerekmez. Jarvis açıksa o da olur.</p>
+      <div class="pz-a"><button class="btn sm pri" data-pz="exe">Uygulamayı indir</button><button class="btn sm sec" data-pz="retry">Tekrar dene</button></div></div>`}
       <p class="note"><b>Jarvis gerekmez:</b> görüşmede ekranını paylaşırken şeritteki <b>Çiz</b>'e ya da paylaşılan ekranın köşesindeki kaleme bas, fareyle üstüne çiz — herkes çizgiyi paylaşılan ekranın üstünde görür, 2,5 sn sonra solar. Esc ile bitir. Başkasının paylaştığı ekranın üstüne de çizebilirsin.</p>
-      <p class="note">Jarvis ile (uygulama dışında): sürükleyerek çiz · <b>1–6</b> renk · <b>P</b> kalem, <b>A</b> ok, <b>R</b> kutu, <b>E</b> silgi · sağ tık ya da Ctrl+Z geri al · <b>C</b> temizle · <b>M</b> fare modu (tıklamalar alttaki uygulamaya geçer, çizimler kalır) · <b>Esc</b> kapat. Ekranını paylaşırken çizdiklerini karşı taraf da görür; çizimler hiçbir yere kaydedilmez.</p></div>`}
+      <p class="note">${NATIVE?'Uygulama dışında':'Jarvis ile (uygulama dışında)'}: sürükleyerek çiz · <b>1–6</b> renk${NATIVE?'':' · <b>P</b> kalem, <b>A</b> ok, <b>R</b> kutu, <b>E</b> silgi'} · sağ tık ya da Ctrl+Z geri al · <b>C</b> temizle${NATIVE?' · <b>F</b> solsun':''} · <b>M</b> fare modu (tıklamalar alttaki uygulamaya geçer, çizimler kalır) · <b>Esc</b> kapat. Ekranını paylaşırken çizdiklerini karşı taraf da görür; çizimler hiçbir yere kaydedilmez.</p></div>`}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const k=b.dataset.pz;
-    if(k==='jv'){if(ST.ws?.readyState===1)ST.ws.send(JSON.stringify({t:'draw'}))}else if(k==='retry'){ST.tried=0;ST.why='';connect();paint()}else if(k==='fade')set('fade',!ST.info?.fade);else if(k==='col')set('col',b.dataset.v)});
+    if(k==='jv'){if(ST.ws?.readyState===1)ST.ws.send(JSON.stringify({t:'draw'}))}else if(k==='exe')getExe();else if(k==='retry'){ST.tried=0;ST.why='';connect();paint()}else if(k==='fade')set('fade',!ST.info?.fade);else if(k==='col')set('col',b.dataset.v)});
   return{toggle,settings,connect,paint,get on(){return ST.on},get ver(){return ST.v||''},get ws(){return ST.ws?.readyState===1?ST.ws:null},onGame:null}})();

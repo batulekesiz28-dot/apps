@@ -312,13 +312,13 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="notify.js?v=20261208a"></script>
+<script src="notify.js?v=20261208n"></script>
 <script src="chat.js?v=20261208a"></script>
 <script src="games.js?v=20261208a"></script>
-<script src="people.js?v=20261208b"></script>
+<script src="people.js?v=20261208n"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
-<script src="ink.js?v=20261206x"></script>
+<script src="ink.js?v=20261208n"></script>
 <script src="cc.js?v=20261207b"></script>
 <script src="watch.js?v=20261206t"></script>
 <script src="vox.js?v=20261206u"></script>
@@ -986,7 +986,7 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
   else if(SH.tab==='hes'){const u=People.user,m=People.me,st=m?.st||'';
     b.innerHTML=u?`<div class="st-me">${avatar(m?.n||'Sen','me',People.uid)}<div><b>${esc(m?.n||u.displayName||'')}</b><small>${m?.h?'@'+esc(m.h)+' · ':''}${esc(u.email||'')}</small></div><button class="btn sm sec" data-p="prof">Profili düzenle</button></div>
       <span class="lb">Durumun</span><div class="st-l" role="radiogroup" aria-label="Durumun">${People.stOpts.map(([k,n,d])=>`<button role="radio" aria-checked="${st===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
-      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Bilgisayarında Jarvis açıkken hangi oyunda olduğun arkadaşlarına “🎮 … oynuyor” diye görünür (Discord gibi). Oyun kapanınca kalkar.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
+      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Toplantı'nın Windows uygulaması açıkken hangi oyunda olduğun kendiliğinden arkadaşlarına “🎮 … oynuyor” diye görünür (Discord gibi). Oyun kapanınca kalkar.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
       <button class="btn sec st-out" data-p="out2">Çıkış yap</button>`
      :`<p class="hint">Giriş yapmadan da toplantılara katılabilirsin. Google ile girersen arkadaş ekler, onları doğrudan arar ve özel mesaj yazarsın.</p><button class="btn pri" data-p="signin" style="margin-top:14px">Google ile giriş yap</button>
       <label class="lb" for="stNm">Görüneceğin ad</label><input class="in" id="stNm" maxlength="40" autocomplete="name" value="${esc(C.name||'')}" placeholder="Adın">`;
@@ -1135,7 +1135,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]'
     const ok=await Bil.ping(Bil.ph().topic,{key:'t'+a,gap:3e3,title:call?'Deneme arıyor':'Toplantı',body:call?'Görüntülü arama · açmak için dokun':'Deneme mesajı — bildirimler çalışıyor ✓',prio:call?5:4,url:location.origin+location.pathname+(call?'#test-call':'#test')});
     if(ok!==true&&m)m.textContent=ok===429?'Bildirim sunucusu (ntfy) bugünlük sınırı doldurdu — kendi aktarıcın kurulunca bu olmaz':'Gönderilemedi — internetini kontrol et'}
   else if(a==='try')Bil.play('msg',true);
-  else if(a==='game'){const on=lsg('toplanti:game',true)===false;lss('toplanti:game',on);People.gameTick?.(true);shPaint();toast(on?'Oyun durumun arkadaşlarına görünecek (Jarvis açıkken)':'Oyun durumun gizlendi')}
+  else if(a==='game'){const on=lsg('toplanti:game',true)===false;lss('toplanti:game',on);People.gameTick?.(true);shPaint();toast(on?'Oyun durumun arkadaşlarına görünecek (Windows uygulaması açıkken)':'Oyun durumun gizlendi')}
   else if(a==='inst')instSheet();
   else if(a==='perm'){await Bil.ask();shPaint()}
   else if(a==='test'){const ok=await Bil.show('Toplantı','Bildirimler çalışıyor ✓',{tag:'tp-test'});Bil.play('notify');if(!ok)toast('Bildirim gösterilemedi')}
@@ -1143,14 +1143,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]'
   else if(a==='copy'){try{await navigator.clipboard.writeText(Bil.ph().topic);toast('Konu adı kopyalandı')}catch{toast('Kopyalanamadı — elle seç')}}
   else if(a==='phtest'){const m=$('#blM');if(m)m.textContent='Gönderiliyor…';const ok=await Bil.ping(Bil.ph().topic,{key:'test',gap:3e3,title:'Toplantı',body:'Deneme — telefonun bunu gösterdiyse hazırsın ✓',prio:5,tags:['bell'],url:location.origin+location.pathname});
     if(m)m.textContent=ok===true?'Gönderildi. Telefonuna geldi mi?':ok===429?'ntfy bu internet bağlantısı için bugünkü ücretsiz sınırı doldurdu — yarın sıfırlanır.':'Gönderilemedi — internetini kontrol et.'}});
-/* İndir: uygulama olarak yükle (tarayıcı) ya da Windows için .exe (AppShell başlatıcısı, adı Toplanti.exe → doğrudan Toplantı açılır) */
+/* İndir: uygulama olarak yükle (tarayıcı) ya da Windows uygulaması download/Toplanti.exe (tools/toplanti-exe: kendi penceresi, oyun durumu, uzaktan kontrol, ekrana çiz, tepside kalır) */
 function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),win=/Windows/.test(navigator.userAgent);
   const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Toplantı\'yı indir');
   bg.innerHTML=`<div class="sh in-sh" style="max-width:460px"><div class="sh-h"><h2>Toplantı'yı indir</h2><button class="sd-x" data-in="x" aria-label="Kapat">${ic('x')}</button></div><div class="sh-b">
     <p class="hint">Kendi simgesi ve penceresiyle açılır, görev çubuğuna sabitlenir. Hep en yeni sürüm açılır.</p>
-    ${sa?'<p class="in-ok">Zaten uygulama olarak açıksın ✓</p>':''}
+    ${sa||typeof window.tpNative==='function'?'<p class="in-ok">Zaten uygulama olarak açıksın ✓</p>':''}
     <div class="in-l"><button class="in-r" data-in="pwa"><span class="in-ic">${ic('dl')}</span><span><b>Uygulama olarak yükle</b><small>${ios?'Paylaş → Ana Ekrana Ekle':'Tarayıcı kurar — telefon ve bilgisayar'}</small></span></button>
-    ${win||!ios?`<a class="in-r" href="../../download/AppShell.exe" download="Toplanti.exe" data-in="exe"><span class="in-ic">${ic('pip')}</span><span><b>Windows için indir (.exe)</b><small>Toplanti.exe — çift tıkla, doğrudan Toplantı açılır</small></span></a>`:''}</div>
+    ${win||!ios?`<a class="in-r" href="../../download/Toplanti.exe" download="Toplanti.exe" data-in="exe"><span class="in-ic">${ic('pip')}</span><span><b>Windows uygulaması (.exe)</b><small>Kendi penceresi · oynadığın oyunu kendisi gösterir · uzaktan kontrol ve ekrana çizim · kapatınca tepside kalır, aramalar gelir</small></span></a>`:''}</div>
     <p class="hint" id="inM" role="status"></p></div></div>`;
   document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});
   bg.addEventListener('click',async e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest('[data-in]');if(!b)return;const a=b.dataset.in,m=$('#inM',bg);

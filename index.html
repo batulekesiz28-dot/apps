@@ -3134,7 +3134,7 @@ addEventListener('appinstalled',()=>{instEvt=null;instPaint();closeSheet?.();toa
 function instPaint(){const b=$('#instBtn');if(b)b.hidden=instStandalone()||location.protocol==='file:'}
 /* tek bir uygulamayı ayrı yükle: kendi sekmesinde ?install ile açılır (yükleme sadece üst pencerede olur) → shared/install.js çubuğu */
 function instApp(slug){if(!slug)return;window.open(new URL(`apps/${slug}/?install`,location.href).href,'_blank');toast('Açılan sekmede “Yükle”ye bas')}
-function exeApp(slug){const a=document.createElement('a');a.href='download/AppShell.exe';a.download=(slug||'AppShell')+'.exe';document.body.appendChild(a);a.click();a.remove();toast(`${slug}.exe iniyor — çift tıklayınca doğrudan o uygulama açılır`)}
+function exeApp(slug){const a=document.createElement('a');a.href=slug==='toplanti'?'download/Toplanti.exe':'download/AppShell.exe';a.download=(slug||'AppShell')+'.exe';document.body.appendChild(a);a.click();a.remove();toast(`${slug}.exe iniyor — çift tıklayınca doğrudan o uygulama açılır`)}
 function installSheet(){const win=/Windows/i.test(navigator.userAgent),mob=matchMedia('(pointer:coarse)').matches&&!win,edge=/Edg\//.test(navigator.userAgent),ios=/iPhone|iPad/.test(navigator.userAgent);
   sheet('AppShell\'i bilgisayarına indir',`<div class="gom inst">
     <p>İki yol var; ikisi de AppShell'i <b>kendi penceresinde</b> açar ve <b>siteyi canlı</b> yükler — yaptığım her güncelleme kendiliğinden gelir, bir daha indirmen gerekmez.</p>

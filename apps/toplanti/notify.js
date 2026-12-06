@@ -45,9 +45,13 @@ const Bil=(()=>{
   function stack(tag,line){line=String(line||'').trim();const now=Date.now();let s=STK.get(tag);if(!s||now-s.at>10*60e3)s={l:[],at:now};
     if(line&&s.l[s.l.length-1]!==line)s.l.push(line);s.l=s.l.slice(-5);s.at=now;STK.set(tag,s);return s.l.join('\n')}
   function stackClear(tag){if(tag)STK.delete(tag);else STK.clear();if(tag)closeTag(tag)}
-  async function show(title,body,o={}){if(perm()!=='granted')return false;if(o.stack)body=stack(o.tag||'toplanti',body);const url=o.url||location.href,opt={body:String(body||'').slice(-400),tag:o.tag||'toplanti',renotify:true,icon:o.icon||'icon-192.png',badge:'icon-192.png',data:{url},requireInteraction:!!o.sticky,silent:o.silent??(cfg().on&&audible()),vibrate:o.vibrate||[180,90,180]};
+  async function show(title,body,o={}){
+    /* Windows uygulamasında (Toplanti.exe): bildirimi uygulama gösterir (tepsi → Windows bildirimi); tıklayınca pencere açılır */
+    if(typeof window.tpNative==='function'){if(o.stack)body=stack(o.tag||'toplanti',body);try{await window.tpNative(JSON.stringify({t:'notify',title:String(title||'Toplantı').slice(0,60),body:String(body||'').slice(-250),url:o.url||location.href,call:o.tag==='tp-call'}));return true}catch{return false}}
+    if(perm()!=='granted')return false;if(o.stack)body=stack(o.tag||'toplanti',body);const url=o.url||location.href,opt={body:String(body||'').slice(-400),tag:o.tag||'toplanti',renotify:true,icon:o.icon||'icon-192.png',badge:'icon-192.png',data:{url},requireInteraction:!!o.sticky,silent:o.silent??(cfg().on&&audible()),vibrate:o.vibrate||[180,90,180]};
     try{const r=navigator.serviceWorker&&await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(r,800))]);if(r?.showNotification){await r.showNotification(title,opt);return true}}catch{}
     try{const n=new Notification(title,opt);n.onclick=()=>{try{focus();parent.focus?.()}catch{}if(o.url)location.href=o.url;n.close()};return true}catch{return false}}
+  window.__tpNativeGo=u=>{if(typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}};
   navigator.serviceWorker?.addEventListener?.('message',e=>{const u=e.data?.tpGo;if(u&&typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}});
 
   /* ── telefonda çalsın (ntfy) ── */

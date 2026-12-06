@@ -6,12 +6,13 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Hesap B)
-**Son commit:** bu commit — Toplantı: oyun yeniden başlama, bildirim, geri tuşu düzeltmeleri
+**Son commit:** bu commit — Toplantı Windows uygulaması (Toplanti.exe, WebView2)
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`) — Teams/Zoom benzeri görüntülü görüşme + sohbet uygulaması. Hata düzeltme aşaması.
 
 ## Son biten işler (Hesap B, 8 Aralık)
+- **Toplanti.exe** (`tools/toplanti-exe`, `download/Toplanti.exe`): gerçek Windows uygulaması (WebView2 penceresi, tepside kalır). Oyunu kendisi bulur, Jarvis'siz uzaktan kontrol + her yerde ekrana çizim (Ctrl+Alt+D). Sayfa `window.tpNative` köprüsüyle konuşur (ink.js `NSock`). Ayrıntı CLAUDE.md haritası. Windows'ta DENENMEDİ (Wine bu ortamda açılmıyor).
 - Mini oyunlar “sürekli baştan başlıyordu”: sohbet her yenilenişte bütün taş animasyonları yeniden oynuyordu → sadece yeni taş canlanıyor.
 - Bildirim sadece ilk mesajda geliyordu (45 sn aralık) → 6 sn, arada gelenler “N yeni mesaj” olarak gidiyor; aynı sohbetin mesajları bildirimde birikiyor.
 - Telefonda geri tuşu açık pencereyi kapatıyor; profil kartına × geldi.
@@ -32,8 +33,9 @@
 - GIF araması için kullanıcının ücretsiz GIPHY anahtarı girmesi gerekiyor.
 
 ## Sıradaki adım
-- Kullanıcı istedi, KARAR BEKLİYOR: oyun durumunu Discord gibi kendiliğinden bilmek + Jarvis'siz uzaktan kontrol/ekrana çizim. Tarayıcı süreçleri göremez / fareyi yönetemez → küçük masaüstü yardımcısı gerekir (önerilen: mevcut Toplantı.exe/AppShell.exe Go başlatıcısına eklemek). Kullanıcı onay verirse başla.
-- Kullanıcı üç düzeltmeyi gerçek cihazda denesin; geri butonu eksik başka ekran söylerse oradan devam.
+- Kullanıcı Toplanti.exe'yi indirip denesin: açılıyor mu, Google girişi, kamera/mikrofon, ekran paylaşımı, oyun durumu, uzaktan kontrol (iki bilgisayar), Ctrl+Alt+D çizim, kapatınca tepside kalma, bildirim. Hata söylerse `tools/toplanti-exe` düzelt → `build.sh` (rsrc: `go install github.com/akavel/rsrc@latest`) → `download/Toplanti.exe` commit.
+- Google girişi uygulama penceresinde engellenirse: sistem tarayıcısında giriş + uygulamaya aktarma gerekir (henüz yok).
+- Kullanıcı önceki üç düzeltmeyi (oyun, bildirim, geri tuşu) gerçek cihazda denesin.
 - İmkân olunca `python3 audit/run.py toplanti` ile ekran denetimi.
 
 ## Token tasarrufu ayarları

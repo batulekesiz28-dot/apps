@@ -1,0 +1,113 @@
+/* Toplantı — kabuk (sohbet listesi + bölme), arkadaşlar, profil, gelen arama. Önekler: sb- (kenar çubuğu), wl (karşılama), pf- (profil), gp- (grup), rg- (arama), pm (menü) */
+.shell{height:100%;display:flex;background:var(--bg)}
+.sb{flex:none;width:368px;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.pane{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.pane .ch-host{flex:1}
+
+/* kenar çubuğu başlığı */
+.sb-h{flex:none;display:flex;align-items:center;gap:12px;padding:14px 14px 10px;padding-top:calc(14px + env(safe-area-inset-top))}
+.sb-me{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--ink2);transition:transform .2s var(--spring),box-shadow .15s}
+.sb-me:hover{box-shadow:0 0 0 3px var(--sf2)}.sb-me:active{transform:scale(.95)}.sb-me .ava{width:44px;font-size:16px}
+.sb-ti{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.sb-ti b{font-size:17px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-ti small{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-ib{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--ink2);transition:background .15s,color .15s}
+.sb-ib:hover{background:var(--sf);color:var(--ink)}.sb-ib svg.i{width:20px;height:20px}
+.sb-acts{flex:none;display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:2px 14px 10px}
+.sb-acts .btn{height:44px;padding:0 12px;font-size:14.5px;border-radius:13px}.sb-acts svg.i{width:19px;height:19px}
+.sb-join{flex:none;padding:0 14px 6px}.sb-join .in{height:44px}.sb-join .btn{height:44px;padding:0 16px}.sb-join .msg{margin-top:6px;min-height:0}
+.sb-tabs{flex:none;margin:2px 14px 8px}
+.sb-bd{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:6px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-style:normal;font-weight:700;vertical-align:1px}
+.sb-add{flex:none;display:flex;gap:8px;padding:2px 14px 0}.sb-add .in{height:44px}.sb-add .btn{width:44px;height:44px;padding:0;flex:none}
+.sb-add+.msg{margin:6px 16px 0;min-height:0}.sb-add+.msg:empty{display:none}
+.sb-share{margin:4px 8px 2px;align-self:flex-start}
+
+/* liste */
+.sb-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 8px 18px}
+.sb-r{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;text-align:left;transition:background .15s}
+button.sb-r:hover,.sb-r.fr:hover{background:var(--sf)}.sb-r.on{background:var(--sf2)}
+.sb-rb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:0;border-radius:12px}
+.sb-av{position:relative;flex:none;display:grid}.sb-av .ava{width:48px;font-size:17px}
+.sb-on{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2.5px var(--bg)}
+.sb-rt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.sb-rt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-rt span{font-size:13.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb-rt span.ty,.sb-rt span.on{color:var(--ok)}
+.sb-rm{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;align-self:flex-start;padding-top:3px}
+.sb-rm small{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}.sb-rm small.nw{color:var(--acc);font-weight:600}
+.sb-rm i{min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;font-style:normal;display:grid;place-items:center}
+.sb-ra{flex:none;display:flex;align-items:center;gap:4px}
+.sb-ok{height:34px;padding:0 12px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13.5px;white-space:nowrap;transition:background .15s,transform .2s var(--spring)}
+.sb-ok:hover{background:#93B4FF}.sb-ok:active{transform:scale(.96)}
+.sb-tx{height:34px;padding:0 10px;border-radius:10px;color:var(--ink2);font-size:13.5px;font-weight:500}.sb-tx:hover{background:var(--sf2);color:var(--ink)}
+.sb-sh{font-size:13px;font-weight:600;color:var(--ink3);margin:16px 10px 6px}.sb-sh em{font-style:normal;font-weight:500;color:var(--ok);margin-left:6px}
+.sb-e{text-align:center;padding:40px 18px;color:var(--ink2);font-size:14px;display:grid;justify-items:center;gap:6px}
+.sb-e b{color:var(--ink);font-size:16px;font-weight:600}.sb-e .btn{margin-top:12px;height:44px;font-size:14.5px}
+.sb-in{margin:10px 6px;padding:24px 20px;border-radius:20px;background:var(--sf);text-align:center;display:grid;justify-items:center;gap:6px;font-size:14px;color:var(--ink2)}
+.sb-in b{color:var(--ink);font-size:16.5px;font-weight:650}.sb-in p{max-width:300px}.sb-in small{font-size:12.5px;color:var(--ink3);margin-top:4px}
+.sb-ini{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(122,162,255,.15);color:var(--acc);margin-bottom:6px}
+.sb-g{width:100%;margin-top:10px;background:#F3F4F8!important;color:#1A1B22!important;height:46px}.sb-g:hover{background:#fff!important}
+svg.i.gg{stroke:none;width:20px;height:20px}
+.sb-hint{margin-top:14px}
+.sb-pa{display:flex;align-items:center;gap:12px;margin:6px 2px 4px;padding:12px;border-radius:16px;background:rgba(122,162,255,.1);box-shadow:inset 0 0 0 1px rgba(122,162,255,.25);font-size:14px;color:var(--ink2)}
+.sb-pa p{flex:1}
+
+/* + menüsü, sağ tık menüsü (chat.js .ch-pop içinde) */
+.ch-pop.pmp{padding:6px;min-width:220px}
+.pm{display:flex;flex-direction:column}
+.pm button{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--ink);text-align:left}
+.pm button:hover,.pm button:focus-visible{background:var(--sf2)}.pm svg.i{width:19px;height:19px;color:var(--ink2)}.pm .dan,.pm .dan svg.i{color:var(--err)}
+
+/* karşılama (masaüstünde, sohbet seçilmemişken) */
+.wl{flex:1;overflow:auto;display:grid;place-items:center;padding:48px 28px}
+.wlc{max-width:460px;width:100%}
+.wl h1{font-size:36px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.wl .sub{margin-top:10px;font-size:16px;color:var(--ink2)}
+.wl .feat{margin-top:30px}
+
+/* profil penceresi */
+.pf-in{font-size:14px;color:var(--ink2);margin-top:12px}
+.pf-ph{display:flex;align-items:center;gap:18px;margin-top:18px}
+.pf-pic{position:relative;width:88px;height:88px;flex:none;border-radius:50%;transition:transform .2s var(--spring)}.pf-pic:active{transform:scale(.96)}
+.pf-av,.pf-av .ava,.pf-av img{width:88px;height:88px;border-radius:50%;display:block}.pf-av .ava{display:grid;font-size:32px}.pf-av img{object-fit:cover}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 3px #15161C}
+.pf-cam svg.i{width:17px;height:17px}
+.pf-pa{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.pf-pa .lnk{height:40px}
+.pf-h{position:relative}.pf-h span{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--ink3);pointer-events:none}.pf-h .in{padding-left:30px}
+.hint.good{color:var(--ok)}.hint.bad{color:var(--err)}
+.pf-go{width:100%;margin-top:22px}
+.pf-out{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.pf-out span{font-size:13px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-out .lnk{color:var(--err);flex:none;height:40px}
+
+/* grup: arkadaş seçimi */
+.gp-l{display:flex;flex-direction:column;gap:2px;max-height:320px;overflow:auto;margin:0 -8px}
+.gp-r{position:relative;display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;cursor:pointer;transition:background .15s}.gp-r:hover{background:var(--sf)}
+.gp-r input{position:absolute;opacity:0;pointer-events:none}
+.gp-r:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:-2px}
+.gp-av .ava{width:40px;font-size:15px}
+.gp-n{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px;font-weight:500;line-height:1.3}.gp-n small{font-size:12.5px;color:var(--ink3);font-weight:400}
+.gp-ck{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line2);color:transparent;transition:background .15s,box-shadow .15s}
+.gp-ck svg.i{width:16px;height:16px;stroke-width:2.4}
+.gp-r:has(input:checked) .gp-ck{background:var(--acc);box-shadow:none;color:var(--acc-ink)}
+
+/* gelen arama */
+.rg-bg{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:24px;background:rgba(6,7,11,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.rg{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rg-av{position:relative;margin-bottom:22px}.rg-av .ava{width:124px;font-size:44px;position:relative;z-index:1}
+.rg-av::before,.rg-av::after{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(122,162,255,.28);animation:rgP 2s ease-out infinite}
+.rg-av::after{animation-delay:1s}
+@keyframes rgP{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.rg b{font-size:28px;font-weight:650;letter-spacing:-.02em}.rg p{color:var(--ink2);margin-top:4px;font-size:15.5px}
+.rg-b{display:flex;gap:64px;margin-top:44px}
+.rg-b span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}.rg-b small{font-size:13px}
+.rg-b .rb{width:66px;height:66px}.rg-b .rb svg.i{width:28px;height:28px}
+.rb.ok{background:var(--ok);color:#0B0C10}.rb.ok:hover{background:#5BE69A}
+
+@media (prefers-reduced-motion:reduce){.rg-av::before,.rg-av::after{animation:none;opacity:0}}
+html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animation:none;opacity:0}
+
+/* masaüstünde geri düğmesi gereksiz (liste solda duruyor) */
+@media (min-width:761px){.shell .ch-bk{display:none}}
+@media (max-width:760px){
+  .sb{width:100%;border:0}.shell.open .sb{display:none}.shell:not(.open) .pane{display:none}
+  .sb-ok,.sb-tx{height:40px}.sb-ib{width:44px;height:44px}
+}

@@ -6,35 +6,115 @@ service cloud.firestore {
         && request.auth.token.email == 'batulekesiz28@gmail.com'
         && request.auth.token.email_verified == true;
     }
-    // Toplantı sohbeti: bağlantıyla gelen misafirler de yazar (hesap yok). Oda kodu = anahtar.
-    // Odalar listelenemez (üst koleksiyon ve koleksiyon grubu sorgusu kapalı); sadece biçimi doğru mesaj yazılır, silinemez.
+
+    // ── Toplantı ─────────────────────────────────────────────────────────────
+    function signed() { return request.auth != null; }
+    function d() { return request.resource.data; }
+    // mesaj biçimi (grup ve özel mesaj aynı): u yazan, n ad, t metin, at sunucu zamanı, re tepkiler (ilk yazışta boş), rp yanıt, k/c kart (arama / gruba davet)
+    function msgOK(id) {
+      return id.matches('^[a-z0-9]{12,32}$')
+        && d().keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp', 'k', 'c'])
+        && d().keys().hasAll(['u', 'n', 't', 'at', 're'])
+        && d().n is string && d().n.size() <= 40
+        && d().t is string && d().t.size() > 0 && d().t.size() <= 4000
+        && d().at == request.time
+        && d().re is map && d().re.size() == 0
+        && (!('rp' in d()) || (d().rp is map
+            && d().rp.keys().hasOnly(['i', 'n', 't'])
+            && d().rp.i is string && d().rp.i.size() <= 32
+            && d().rp.n is string && d().rp.n.size() <= 40
+            && d().rp.t is string && d().rp.t.size() <= 300))
+        && (!('k' in d()) || (d().k in ['call', 'inv'] && d().c is string && d().c.matches('^[A-Z0-9]{6}$')))
+        && (!('c' in d()) || 'k' in d());
+    }
+    function reOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['re'])
+        && d().re is map && d().re.size() <= 60;
+    }
+    function seenOK() {
+      return d().keys().hasOnly(['n', 'at', 'ty'])
+        && d().n is string && d().n.size() <= 40
+        && (!('at' in d()) || d().at is timestamp)
+        && (!('ty' in d()) || d().ty is timestamp);
+    }
+    // misafir kimliği (bu cihazda üretilen küçük harfli) ya da girişliyse kendi Firebase kimliği
+    function whoOK(u) { return u is string && (u.matches('^[a-z0-9]{12,32}$') || (signed() && u == request.auth.uid)); }
+
+    // Grup / toplantı sohbeti: bağlantıyla gelen misafirler de yazar. Oda kodu = anahtar.
+    // Odalar listelenemez (üst koleksiyon ve koleksiyon grubu sorgusu kapalı); mesaj silinemez.
     match /toplanti/{room} {
+      function roomOK() { return room.matches('^[A-Z0-9]{6}$'); }
       match /msgs/{id} {
-        allow get, list: if room.matches('^[A-Z0-9]{6}$');
-        allow create: if room.matches('^[A-Z0-9]{6}$') && id.matches('^[a-z0-9]{12,32}$')
-          && request.resource.data.keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp'])
-          && request.resource.data.keys().hasAll(['u', 'n', 't', 'at', 're'])
-          && request.resource.data.u is string && request.resource.data.u.matches('^[a-z0-9]{12,32}$')
-          && request.resource.data.n is string && request.resource.data.n.size() <= 40
-          && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 4000
-          && request.resource.data.at == request.time
-          && request.resource.data.re is map && request.resource.data.re.size() == 0
-          && (!('rp' in request.resource.data) || (request.resource.data.rp is map
-              && request.resource.data.rp.keys().hasOnly(['i', 'n', 't'])
-              && request.resource.data.rp.i is string && request.resource.data.rp.i.size() <= 32
-              && request.resource.data.rp.n is string && request.resource.data.rp.n.size() <= 40
-              && request.resource.data.rp.t is string && request.resource.data.rp.t.size() <= 300));
-        allow update: if room.matches('^[A-Z0-9]{6}$')
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['re'])
-          && request.resource.data.re is map && request.resource.data.re.size() <= 60;
+        allow get, list: if roomOK();
+        allow create: if roomOK() && msgOK(id) && whoOK(d().u);
+        allow update: if roomOK() && reOnly();
       }
       match /seen/{uid} {
-        allow get, list: if room.matches('^[A-Z0-9]{6}$');
-        allow create, update: if room.matches('^[A-Z0-9]{6}$') && uid.matches('^[a-z0-9]{12,32}$')
-          && request.resource.data.keys().hasOnly(['n', 'at', 'ty'])
-          && request.resource.data.n is string && request.resource.data.n.size() <= 40
-          && (!('at' in request.resource.data) || request.resource.data.at is timestamp)
-          && (!('ty' in request.resource.data) || request.resource.data.ty is timestamp);
+        allow get, list: if roomOK();
+        allow create, update: if roomOK() && whoOK(uid) && seenOK();
+      }
+      match /meta/{doc} {
+        allow get: if roomOK();
+        allow create, update: if roomOK() && doc == 'info'
+          && d().keys().hasOnly(['n', 'at']) && d().n is string && d().n.size() <= 60 && d().at == request.time;
+      }
+    }
+
+    // Profiller: girişli herkes tek tek okuyabilir (liste yok → kullanıcılar taranamaz); sadece sahibi yazar.
+    // Kullanıcı adı tekil: toplanti_handles/<ad> belgesi sahibini gösterir; profil sadece kendi adını taşıyabilir.
+    match /toplanti_users/{u} {
+      allow get: if signed();
+      allow create, update: if signed() && request.auth.uid == u
+        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at'])
+        && d().n is string && d().n.size() > 0 && d().n.size() <= 40
+        && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
+        && getAfter(/databases/$(database)/documents/toplanti_handles/$(d().h)).data.u == u
+        && (!('ph' in d()) || (d().ph is string && d().ph.size() <= 150000
+            && (d().ph == '' || d().ph.matches('^(data:image/(jpeg|png|webp);base64,|https://)[^\\s"<>]*$'))))
+        && (!('on' in d()) || d().on is timestamp)
+        && (!('at' in d()) || d().at is timestamp);
+
+      // Arkadaşlık: iki tarafa birlikte yazılır. Kendi listene: istek gönder (out), sana gelen isteği kabul et (ok).
+      // Karşı tarafın listesine: istek bırak (in, sadece yoksa), onun isteğini kabul et (out → ok). Her iki taraf da silebilir.
+      match /friends/{f} {
+        function fOK() { return d().keys().hasOnly(['s', 'at']) && d().at == request.time; }
+        allow get: if signed() && (request.auth.uid == u || request.auth.uid == f);
+        allow list: if signed() && request.auth.uid == u;
+        allow create, update: if signed() && request.auth.uid == u && f != u && fOK()
+          && (d().s == 'out' || (d().s == 'ok' && resource != null && resource.data.s in ['in', 'ok']));
+        allow create: if signed() && request.auth.uid == f && f != u && fOK() && d().s == 'in'
+          && exists(/databases/$(database)/documents/toplanti_users/$(u));
+        allow update: if signed() && request.auth.uid == f && fOK()
+          && ((resource.data.s == 'out' && d().s == 'ok') || (resource.data.s == 'in' && d().s == 'in'));
+        allow delete: if signed() && (request.auth.uid == u || request.auth.uid == f);
+      }
+      // grup listesi cihazlar arası (sadece sahibi)
+      match /rooms/{code} {
+        allow read, delete: if signed() && request.auth.uid == u;
+        allow create, update: if signed() && request.auth.uid == u && code.matches('^[A-Z0-9]{6}$')
+          && d().keys().hasOnly(['at']) && d().at == request.time;
+      }
+    }
+    match /toplanti_handles/{h} {
+      allow get: if signed();
+      allow create: if signed() && h.matches('^[a-z0-9_.]{3,20}$') && d().keys().hasOnly(['u']) && d().u == request.auth.uid;
+      allow delete: if signed() && resource.data.u == request.auth.uid;
+    }
+
+    // Özel mesaj: sadece iki kişi okur/yazar; yazmak için arkadaş olmak gerekir. Belge: <küçük uid>_<büyük uid>
+    match /toplanti_dm/{pair} {
+      function pp() { return pair.split('_'); }
+      function inPair() { return signed() && pp().size() == 2 && pp()[0] < pp()[1] && request.auth.uid in pp(); }
+      function other() { return pp()[0] == request.auth.uid ? pp()[1] : pp()[0]; }
+      function friends() { return get(/databases/$(database)/documents/toplanti_users/$(request.auth.uid)/friends/$(other())).data.s == 'ok'; }
+      match /msgs/{id} {
+        allow get, list: if inPair();
+        allow create: if inPair() && msgOK(id) && d().u == request.auth.uid && friends();
+        allow update: if inPair() && reOnly();
+      }
+      match /seen/{uid} {
+        allow get, list: if inPair();
+        allow create, update: if inPair() && uid == request.auth.uid && seenOK();
       }
     }
   }

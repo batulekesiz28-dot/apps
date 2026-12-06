@@ -1,0 +1,72 @@
+/* AppShell Toplantı — bildirim aktarıcı (Cloudflare Worker, ücretsiz katman).
+   ntfy.sh IP başına günde 250 mesaj veriyordu → bildirimler kesiliyordu. Bu aktarıcı aynı işi kendi başına yapar:
+   - POST /sub   {topic, sub:{endpoint,keys:{p256dh,auth}}}  → konunun cihaz listesine ekle (KV, en çok 12 cihaz)
+   - POST /unsub {topic, endpoint}                            → listeden çıkar
+   - POST /send  {topic, title, message, priority, click, icon} → o konudaki bütün cihazlara Web Push (RFC 8291 aes128gcm + VAPID)
+   - GET  /key   → VAPID açık anahtarı
+   Push içeriği ntfy biçimindedir ({event:'message',message:{…}}) → sw.js (tpPush) değişmeden gösterir.
+   Konu (tp + 18–40 harf) şifre gibidir: bilen bildirim atabilir; profildeki “nt” alanı sadece arkadaşlara açıktır.
+   Gizli: VAPID_PRIV (JWK, wrangler secret). KV: SUBS. */
+const ORIGINS=[/^https:\/\/batulekesiz28-dot\.github\.io$/,/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
+const TOPIC=/^tp[a-z0-9]{18,40}$/;
+const enc=new TextEncoder();
+const b64u=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const cat=(...a)=>{const n=a.reduce((x,y)=>x+y.length,0),o=new Uint8Array(n);let i=0;for(const y of a){o.set(y,i);i+=y.length}return o};
+
+/* HKDF (çıkar + genişlet tek adımda; WebCrypto) */
+async function hkdf(salt,ikm,info,bytes){const k=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},k,bytes*8))}
+
+/* RFC 8291: içerik şifreleme (aes128gcm) */
+export async function encrypt(sub,payload){const ua=ub64(sub.keys.p256dh),auth=ub64(sub.keys.auth);
+  const eph=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+  const as=new Uint8Array(await crypto.subtle.exportKey('raw',eph.publicKey));
+  const uaKey=await crypto.subtle.importKey('raw',ua,{name:'ECDH',namedCurve:'P-256'},false,[]);
+  const ecdh=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:uaKey},eph.privateKey,256));
+  const ikm=await hkdf(auth,ecdh,cat(enc.encode('WebPush: info\0'),ua,as),32);
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const cek=await hkdf(salt,ikm,enc.encode('Content-Encoding: aes128gcm\0'),16);
+  const nonce=await hkdf(salt,ikm,enc.encode('Content-Encoding: nonce\0'),12);
+  const key=await crypto.subtle.importKey('raw',cek,'AES-GCM',false,['encrypt']);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},key,cat(enc.encode(payload),new Uint8Array([2]))));
+  const hd=new Uint8Array(21);hd.set(salt,0);new DataView(hd.buffer).setUint32(16,4096);hd[20]=65;
+  return cat(hd,as,ct)}
+
+/* VAPID (RFC 8292): ES256 imzalı kısa ömürlü anahtar */
+export async function vapid(endpoint,privJwk){const aud=new URL(endpoint).origin;
+  const h=b64u(enc.encode(JSON.stringify({typ:'JWT',alg:'ES256'}))),p=b64u(enc.encode(JSON.stringify({aud,exp:Math.floor(Date.now()/1000)+12*3600,sub:'https://batulekesiz28-dot.github.io/apps/'})));
+  const k=await crypto.subtle.importKey('jwk',privJwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,enc.encode(h+'.'+p));
+  const pub=b64u(cat(new Uint8Array([4]),ub64(privJwk.x),ub64(privJwk.y)));
+  return`vapid t=${h}.${p}.${b64u(sig)}, k=${pub}`}
+
+export async function push(sub,payload,privJwk,o={}){const body=await encrypt(sub,payload);
+  return fetch(sub.endpoint,{method:'POST',headers:{'Content-Encoding':'aes128gcm','Content-Type':'application/octet-stream',TTL:String(o.ttl??86400),Urgency:o.urgent?'high':'normal',Authorization:await vapid(sub.endpoint,privJwk)},body})}
+
+const subOK=s=>s&&typeof s.endpoint==='string'&&/^https:\/\//.test(s.endpoint)&&s.endpoint.length<1200&&s.keys&&typeof s.keys.p256dh==='string'&&s.keys.p256dh.length<200&&typeof s.keys.auth==='string'&&s.keys.auth.length<60;
+const str=(v,n)=>String(v??'').slice(0,n);
+
+export default{async fetch(req,env){const o=req.headers.get('Origin')||'';const okO=ORIGINS.some(r=>r.test(o));
+  const H={'Access-Control-Allow-Origin':okO?o:'https://batulekesiz28-dot.github.io','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400','Vary':'Origin','Content-Type':'application/json'};
+  const J=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:H});
+  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:H});
+  const u=new URL(req.url),priv=JSON.parse(env.VAPID_PRIV);
+  if(u.pathname==='/key')return J({key:b64u(cat(new Uint8Array([4]),ub64(priv.x),ub64(priv.y)))});
+  if(req.method!=='POST')return J({ok:true,name:'toplanti-push'});
+  if(!okO)return J({err:'origin'},403);
+  let d;try{d=await req.json()}catch{return J({err:'json'},400)}
+  if(!TOPIC.test(d?.topic||''))return J({err:'topic'},400);
+  const kk='sub:'+d.topic;let list=[];try{list=JSON.parse(await env.SUBS.get(kk)||'[]')}catch{}
+  if(u.pathname==='/sub'){if(!subOK(d.sub))return J({err:'sub'},400);
+    list=list.filter(x=>x.endpoint!==d.sub.endpoint);list.push({endpoint:d.sub.endpoint,keys:{p256dh:d.sub.keys.p256dh,auth:d.sub.keys.auth},at:Date.now()});
+    list=list.slice(-12);await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400});return J({ok:true,n:list.length})}
+  if(u.pathname==='/unsub'){const n=list.length;list=list.filter(x=>x.endpoint!==d.endpoint);if(list.length!==n)await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400});return J({ok:true})}
+  if(u.pathname==='/send'){if(!list.length)return J({ok:true,sent:0,none:true});
+    const pr=Math.min(5,Math.max(1,d.priority|0||3));
+    const payload=JSON.stringify({event:'message',message:{title:str(d.title,80)||'Toplantı',message:str(d.message,300)||' ',priority:pr,click:/^https?:\/\//.test(d.click||'')?str(d.click,500):undefined,icon:/^https:\/\//.test(d.icon||'')?str(d.icon,500):undefined}});
+    const res=await Promise.all(list.map(s=>push(s,payload,priv,{urgent:pr>=4,ttl:pr>=5?60:86400}).then(r=>r.status).catch(()=>0)));
+    const dead=list.filter((s,i)=>res[i]===404||res[i]===410);
+    if(dead.length){list=list.filter(s=>!dead.includes(s));await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400})}
+    return J({ok:res.some(s=>s>=200&&s<300),sent:res.filter(s=>s>=200&&s<300).length,res})}
+  return J({err:'path'},404)}};

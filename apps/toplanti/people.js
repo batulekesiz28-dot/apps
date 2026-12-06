@@ -151,7 +151,9 @@ const People=(()=>{
      başka program önde) masaüstü bildirimi + ses gerekir. hasFocus iç çerçeveleri de sayar. */
   const hubSeen=()=>{try{return!!hubOK()&&parent.document.visibilityState==='visible'&&parent.document.hasFocus()}catch{return false}};
   const away=()=>document.visibilityState!=='visible'||!document.hasFocus()||(()=>{try{return!!window.frameElement?.hidden}catch{return false}})();
-  const viaPush=dm=>dm&&ST.user&&typeof Bil!=='undefined'&&Bil.pushOK&&document.visibilityState!=='visible';
+  /* Sayfa canlıyken bildirimi HER ZAMAN kendisi gösterir (push gelmeyebilir: servis kotası, kapalı tarayıcı izni). Push da gelirse aynı etiket
+     (tp-dm=<uid> / tp-sohbet=<kod>, sw.js ile aynı) → ikinci bildirim birincinin yerine geçer, çift görünmez. */
+  const viaPush=()=>false,ntag=(dm,k)=>'tp-'+(dm?'dm='+otherOf(k):'sohbet='+k).slice(0,59);
   function incoming(k,m){if(Chat.isMine(m.u))return;const dm=String(k).startsWith('dm:'),dnd=ST.me?.st==='dnd',v=/^Sesli/.test(m.t);
     if(m.k==='call'&&/^[A-Z0-9]{6}$/.test(m.c)&&Date.now()-m.at<45e3&&!(C.in&&C.code===m.c)){const n=nameOf(m.u)||m.n||'Biri';
       if(dnd){toast(`Cevapsız ${v?'sesli ':''}arama: ${n} (Rahatsız etmeyin açık)`,'Geri ara',()=>call(k,{voice:v}));return}
@@ -161,7 +163,7 @@ const People=(()=>{
     const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');return}
     const who=nameOf(m.u)||m.n||'Biri',txt=m.k==='inv'?'Seni bir gruba ekledi':m.t;
     if(!(away()&&hubSeen())&&!viaPush(dm))B?.play('msg');
-    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:'tp-'+k,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
+    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:ntag(dm,k),icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
     if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}
     else if(C.in)toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
     else toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k))}

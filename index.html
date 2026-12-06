@@ -3076,7 +3076,7 @@ function mountFrame(t){const f=document.createElement('iframe'),a=t.app;f.classN
   t.loading=true;f.addEventListener('load',()=>frameLoaded(t,f));W.el.appendChild(f);t.fr=f}
 function dropFrame(t){if(FL?.t===t)floKill();if(t.fr){t.fr.remove();t.fr=null}if(t.blob){URL.revokeObjectURL(t.blob);t.blob=null}t.loading=false}
 // keep memory in check: the least recently used background apps go to sleep (reloaded when you come back)
-function sleepExtra(){const live=mru().filter(t=>t.fr&&!t.app.win&&t!==FL?.t);for(const t of live.slice(MAXLIVE))if(t!==curTab())dropFrame(t)} // müzik (win) sekmeleri uyumaz: arkada çalmaya devam eder
+function sleepExtra(){const live=mru().filter(t=>t.fr&&!t.app.win&&t.app.slug!=='toplanti'&&t!==FL?.t);for(const t of live.slice(MAXLIVE))if(t!==curTab())dropFrame(t)} // müzik (win) sekmeleri uyumaz: arkada çalmaya devam eder; Toplantı da uyumaz (mesaj/arama bildirimleri dinlemede kalsın)
 let progA=null;
 function progress(){const p=$('#prog');progA?.cancel();p.style.opacity=1;
   progA=anim(p,[{transform:'scaleX(0)'},{transform:'scaleX(.35)',offset:.2},{transform:'scaleX(.85)'}],{duration:2600,easing:'cubic-bezier(.1,.6,.2,1)',fill:'forwards'})}

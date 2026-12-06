@@ -312,10 +312,10 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="notify.js?v=20261207b"></script>
+<script src="notify.js?v=20261207c"></script>
 <script src="chat.js?v=20261207b"></script>
 <script src="games.js?v=20261207b"></script>
-<script src="people.js?v=20261207b"></script>
+<script src="people.js?v=20261207c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="ink.js?v=20261206x"></script>
@@ -1133,7 +1133,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]'
     const r=await Bil.pushOn();People.syncNt?.();shPaint();if(r.ok){toast('Hazır ✓ — Toplantı kapalıyken de bildirim gelir');Bil.play('notify')}else{toast(r.why);const n=$('#blP');if(n)n.textContent=r.why}}
   else if(a==='ptest'||a==='pcall'){const m=$('#blP');if(m)m.textContent='Gönderildi — birkaç saniye içinde gelir';const call=a==='pcall';
     const ok=await Bil.ping(Bil.ph().topic,{key:'t'+a,gap:3e3,title:call?'Deneme arıyor':'Toplantı',body:call?'Görüntülü arama · açmak için dokun':'Deneme mesajı — bildirimler çalışıyor ✓',prio:call?5:4,url:location.origin+location.pathname+(call?'#test-call':'#test')});
-    if(ok!==true&&m)m.textContent=ok===429?'Bugünlük bildirim sınırı doldu, yarın tekrar dene':'Gönderilemedi — internetini kontrol et'}
+    if(ok!==true&&m)m.textContent=ok===429?'Bildirim sunucusu (ntfy) bugünlük sınırı doldurdu — kendi aktarıcın kurulunca bu olmaz':'Gönderilemedi — internetini kontrol et'}
   else if(a==='try')Bil.play('msg',true);
   else if(a==='game'){const on=lsg('toplanti:game',true)===false;lss('toplanti:game',on);People.gameTick?.(true);shPaint();toast(on?'Oyun durumun arkadaşlarına görünecek (Jarvis açıkken)':'Oyun durumun gizlendi')}
   else if(a==='inst')instSheet();

@@ -1,0 +1,5 @@
+# Toplantı bildirim aktarıcısı — Cloudflare Workers (ücretsiz katman). Kurulum: kur.ps1 (KV kimliğini aşağıya kendisi ekler).
+name = "toplanti-push"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

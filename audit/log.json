@@ -8365,5 +8365,41 @@
     "text": "Sesli komut tarayıcının ses tanımasıyla çalışır (Chrome/Edge); diğerlerinde K/A tuşları"
    }
   ]
+ },
+ {
+  "at": "2026-12-06T20:06:54.083Z",
+  "change": "Toplantı bildirimleri: arkadayken gelmiyordu (AppShell Toplantı’yı uyutuyordu, sayfa da bildirimi sunucuya bırakıyordu) — düzeldi. Uygulama kapalıyken bildirim için ntfy’ın günlük sınırına takılmayan kendi bildirim aktarıcımız yazıldı (bir kez kurulur: tools\\push-relay\\kur.ps1)",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Toplantı arkadayken mesaj bildirimi gelmiyordu",
+    "fix": "AppShell Toplantı’yı artık uyutmuyor; sayfa açıkken bildirimi her zaman kendisi gösteriyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Uygulama kapalıyken bildirim gelmiyordu (ntfy.sh günlük 250 mesaj sınırı dolmuştu)",
+    "fix": "Kendi aktarıcımız: Cloudflare üzerinde, günlük 100 bin istek, sınır yok"
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "open",
+    "text": "Aktarıcı bir kez kurulmalı (Cloudflare hesabı + kur.ps1); kurulana kadar eski yol (ntfy) çalışır"
+   }
+  ]
  }
 ]

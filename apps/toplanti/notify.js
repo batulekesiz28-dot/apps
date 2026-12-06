@@ -50,8 +50,23 @@ const Bil=(()=>{
   const setPh=o=>{const p={...ph(),...o};put('toplanti:ntfy',p);return p};
   const last=new Map();
   /* başkasına (konusu profilinde) bildirim: kısa aralıkla tekrar etmez */
+  /* ── KENDİ AKTARICIMIZ (tools/push-relay, Cloudflare Worker): ntfy.sh herkese açık sunucuda IP başına günde 250 mesaj veriyor; dolunca
+     (429) hiçbir bildirim gitmiyordu. Aktarıcının adresi + VAPID açık anahtarı tools/push-relay/relay.json'da (kur.ps1 yazar).
+     Dosya yoksa (henüz kurulmadıysa) eski yol: ntfy.sh. Gönderme: önce aktarıcı; kimseye ulaşmadıysa (eski cihaz ntfy'a kayıtlı) ntfy.sh. */
+  const RELAYF=new URL('../../tools/push-relay/relay.json',location.href).href;
+  let RL=get('toplanti:relay',null);
+  async function relay(){const fresh=RL&&Date.now()-RL.at<(RL.url?6:1)*3600e3;if(fresh)return RL.url?RL:null;
+    try{const r=await fetch(RELAYF,{cache:'no-store'});const j=r.ok?await r.json():{};
+      RL={url:/^https:\/\//.test(j.url||'')&&/^B[\w-]{80,90}$/.test(j.key||'')?j.url.replace(/\/+$/,''):'',key:j.key||'',at:Date.now()}}
+    catch{RL={url:RL?.url||'',key:RL?.key||'',at:Date.now()-(RL?.url?5.5:.5)*3600e3}}
+    put('toplanti:relay',RL);return RL.url?RL:null}
+  const jpost=(u,d)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
   async function ping(topic,o){if(!/^tp[a-z0-9]{18,40}$/.test(topic||''))return false;const key=topic+'|'+(o.key||'');const gap=o.gap??30e3;if(Date.now()-(last.get(key)||0)<gap)return false;last.set(key,Date.now());
-    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,title:String(o.title||'Toplantı').slice(0,80),message:String(o.body||'').slice(0,300)||' ',priority:o.prio||3,tags:o.tags||[],click:o.url||undefined,icon:o.icon&&/^https:/.test(o.icon)?o.icon:undefined})});return r.ok?true:r.status}catch{return 0}}
+    const m={title:String(o.title||'Toplantı').slice(0,80),message:String(o.body||'').slice(0,300)||' ',priority:o.prio||3,click:o.url||undefined,icon:o.icon&&/^https:/.test(o.icon)?o.icon:undefined};
+    let rs=0;const R=await relay();
+    if(R)try{const r=await jpost(R.url+'/send',{topic,...m});const j=await r.json().catch(()=>({}));if(j.sent>0&&(o.prio||3)<5)return true;rs=j.sent>0?true:r.ok?0:r.status}catch{}
+    /* ntfy.sh: aktarıcı kimseye ulaşamadıysa; aramada (öncelik 5) ntfy uygulamasındaki gerçek zil için her zaman (sessiz hata) */
+    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,...m,tags:o.tags||[]})});return rs===true||r.ok?true:r.status}catch{return rs===true?true:0}}
   /* ── ARKA PLAN BİLDİRİMİ (web push, sunucusuz): tarayıcının push aboneliği ntfy.sh'ın herkese açık web push anahtarıyla açılır ve
      ntfy.sh'a "bu konuya mesaj gelince bana push at" diye kaydedilir (POST /v1/webpush). Arkadaşın Bil.ping ile o konuya yazınca
      ntfy.sh bu cihaza push gönderir → kök sw.js (tpPush) bildirimi gösterir: site/sekme kapalıyken de (Android Chrome, bilgisayarda
@@ -67,19 +82,24 @@ const Bil=(()=>{
   async function pushOn(){if(!pushCan())return{ok:false,why:IOS?'iPhone’da önce Safari’de Paylaş → Ana Ekrana Ekle, sonra uygulamayı oradan açıp tekrar dene.':'Bu tarayıcı arka plan bildirimini desteklemiyor — Chrome ya da Edge kullan.'};
     const pm=await ask();if(pm!=='granted')return{ok:false,why:pm==='denied'?'Bildirim izni engelli — adres çubuğundaki ayar simgesinden Bildirimler → İzin ver.':'Bildirim izni verilmedi.'};
     try{const r=await swReg();let s=await r.pushManager.getSubscription();
-      const k=s?.options?.applicationServerKey;if(s&&k&&btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')!==NKEY){await s.unsubscribe();s=null}
-      if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(NKEY)});
+      const R=await relay(),KEY=R?R.key:NKEY;
+      const k=s?.options?.applicationServerKey;if(s&&k&&btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')!==KEY){await s.unsubscribe();s=null}
+      if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)});
       const j=s.toJSON(),p=setPh({on:true});
-      const res=await fetch('https://ntfy.sh/v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[p.topic]})});
+      const res=R?await jpost(R.url+'/sub',{topic:p.topic,sub:{endpoint:j.endpoint,keys:j.keys}}).catch(()=>({ok:false,status:0}))
+        :await fetch('https://ntfy.sh/v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[p.topic]})});
       if(!res.ok)return{ok:false,why:'Bildirim sunucusu kaydı almadı ('+res.status+'). Biraz sonra tekrar dene.'};
-      put('toplanti:push',{on:true,at:Date.now(),ep:j.endpoint,tp:p.topic});try{People.syncNt?.()}catch{}return{ok:true}}
+      put('toplanti:push',{on:true,at:Date.now(),ep:j.endpoint,tp:p.topic,via:R?R.url:'ntfy'});try{People.syncNt?.()}catch{}return{ok:true}}
     catch(e){return{ok:false,why:'Açılamadı: '+(e?.message||e)}}}
   async function pushOff(){const c=pushCfg();put('toplanti:push',{on:false,at:0});
     try{const r=await navigator.serviceWorker.getRegistration(swScope.href),s=await r?.pushManager.getSubscription();
-      if(s){await fetch('https://ntfy.sh/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});await s.unsubscribe()}}catch{}return c}
-  /* kayıt ntfy'da 60 günde düşer: günde bir yenile; konu değiştiyse (başka cihazın konusunu benimsedik) hemen */
-  async function pushKeep(force){const c=pushCfg();if(!c.on||!pushCan()||perm()!=='granted')return;if(!force&&Date.now()-c.at<20*3600e3&&c.tp===ph().topic)return;await pushOn()}
+      if(s){const R=await relay();if(R)await jpost(R.url+'/unsub',{topic:ph().topic,endpoint:s.endpoint}).catch(()=>{});
+        await fetch('https://ntfy.sh/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});await s.unsubscribe()}}catch{}return c}
+  /* kayıt ntfy'da 60 gün, aktarıcıda 90 gün: günde bir yenile; konu değiştiyse (başka cihazın konusunu benimsedik) ya da aktarıcı yeni
+     kurulduysa (via değişti → yeni anahtarla yeniden abone) hemen */
+  async function pushKeep(force){const c=pushCfg();if(!c.on||!pushCan()||perm()!=='granted')return;const R=await relay();
+    if(!force&&Date.now()-c.at<20*3600e3&&c.tp===ph().topic&&(c.via||'ntfy')===(R?R.url:'ntfy'))return;await pushOn()}
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

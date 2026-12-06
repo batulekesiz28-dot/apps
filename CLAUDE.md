@@ -12,6 +12,7 @@ Bu proje uzun bir çalışmanın ürünü ve **çalışıyor**. Sen onu devralı
 - Kullanıcıya soru sorarak durma; en makul yorumu seç, yap, sonunda ne seçtiğini bir cümleyle söyle.
 - Kullanıcıyla Türkçe, kısa ve samimi konuş. Teknik ayrıntı yerine “ne değişti, nereden görürsün” anlat. Bitince “Ctrl+Shift+R ile yenile” de.
 - Değişikliği yerelde gerçekten dene (Playwright/Chrome ile ekran görüntüsü al), sonra Denetçi kuralını uygula.
+- **İki Claude hesabı dönüşümlü çalışıyor:** işe başlarken `HANDOFF.md`'yi oku (nerede kalındı). Her commit'te onu da güncelle. Kullanıcı “limit doluyor, devir yap” derse işi çalışır hâlde bırak, `HANDOFF.md`'yi eksiksiz yaz, commit + push et.
 
 ## Kararlar — `docs/KARARLAR.md`
 Geçerli tasarım kararlarının tek listesi. Yeni istek bir kararla çelişirse bunu söyle, kararı orada güncelle, eski kararın kodunu SİL (üstüne yama ekleme).

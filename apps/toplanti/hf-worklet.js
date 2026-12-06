@@ -1,7 +1,7 @@
 /* Toplantı — gürültü engellemeden SONRA ses düzeltici ('toplanti-post').
    giriş 0: temizlenmiş ses · giriş 1 (isteğe bağlı): ham sesin 8 kHz üstü (GTCRN 16 kHz model → tizler kaybolur) · giriş 2: ham ses (aynı gecikmeyle).
    1) Seviye koruması: gürültü engelleme konuşmayı da kısarsa, ham sesteki KONUŞMA gücüne (gürültü tabanı çıkarılmış) göre geri yükseltir.
-      Sadece konuşurken ayarlanır, susunca kazanç olduğu yerde kalır → gürültü büyütülmez. Asla kısmaz (en az 1×), en çok +12 dB.
+      Sadece konuşurken ayarlanır, susunca kazanç olduğu yerde kalır → gürültü büyütülmez. Asla kısmaz (en az 1×), en çok +8 dB (fazlası kalıntıları da büyütüp sesi bozuyordu).
    2) Tiz geri getirme: konuşma varken ham sesin tizini ekler, sessizlikte kapatır.
    3) Yumuşak sınırlayıcı: yükseltilen ses patlamasın. */
 class Post extends AudioWorkletProcessor{
@@ -17,7 +17,7 @@ class Post extends AudioWorkletProcessor{
     if(w){this.sD=this.bs*this.sD+(1-this.bs)*pD;this.sR=this.bs*this.sR+(1-this.bs)*pR;
       if(this.nR<0)this.nR=this.sR;else this.nR=Math.min(this.nR*this.nUp,this.sR);
       const sp=10*Math.log10(this.sD+1e-12)>-55&&this.sR>2.5*this.nR+1e-10;
-      if(sp){const t=Math.min(3.98,Math.max(1,Math.sqrt(Math.max(this.sR-this.nR,0)/(this.sD+1e-12))));this.G=this.bg*this.G+(1-this.bg)*t}}
+      if(sp){const t=Math.min(2.51,Math.max(1,Math.sqrt(Math.max(this.sR-this.nR,0)/(this.sD+1e-12))));this.G=this.bg*this.G+(1-this.bg)*t}}
     const G1=this.G;
     for(let i=0;i<n;i++){const x=a[i],p=x*x;this.env=p>this.env?this.a*this.env+(1-this.a)*p:this.r*this.env+(1-this.r)*p;
       const db=10*Math.log10(this.env+1e-12),t=db<=-50?0:db>=-38?1:(db+50)/12;

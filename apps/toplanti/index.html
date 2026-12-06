@@ -136,7 +136,10 @@ html[data-motion=off] .oc,html[data-motion=off] .oc-a::after{animation:none}
 .strip{display:none;flex:none;flex-direction:column;gap:10px;overflow:auto;width:220px;padding-right:2px}
 .stage.focus .strip{display:flex}
 .stage.solo:not(.focus) .main{padding-bottom:78px}
-.stage.focus .main .tile{width:100%!important;height:100%!important}
+.stage.focus:not(.multi) .main .tile{width:100%!important;height:100%!important}
+.tile .nw{position:absolute;left:10px;top:10px;z-index:2;height:26px;padding:0 9px 0 7px;border-radius:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:500;color:#ffc46b;display:flex;align-items:center;gap:6px}
+.tile .nw[hidden]{display:none}.tile .nw svg{width:15px;height:15px;flex:none}.tile .nw.bad{color:#ff8a80}
+.strip .tile .nw{left:6px;top:6px;height:22px;padding:0 5px}.strip .tile .nw span{display:none}
 
 .tile{position:relative;border-radius:18px;overflow:hidden;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:1;transition:opacity .25s}
@@ -508,10 +511,10 @@ function scrTo(p){if(!p.tr)return;const s=L.scr;
   if(p.sS)p.sS.replaceTrack(s?.v||null).catch(()=>{});else if(s?.v){p.sS=p.pc.addTrack(s.v,L.scrStream);prefCodec(p)}
   if(p.sA)p.sA.replaceTrack(s?.a||null).catch(()=>{});else if(s?.a)p.sA=p.pc.addTrack(s.a,L.scrStream);
   tuneSenders(p)}
-const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id});
+const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me});
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
-function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){const was=p.st.scr,wr=p.st.rec;p.st=m;if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;if(!C.pin)toast(`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
+function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){const was=p.st.scr,wr=p.st.rec;p.st=m;if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
   else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='bye')drop(p.id,'ayrıldı')}
 function onSig(m){if(!C.in||(m.to&&m.to!==me))return;
   if(m.t==='hello'){const old=P.get(m.from);if(old&&old.pc.connectionState==='connected')return;if(old)drop(m.from,'');peer(m.from,m.name,true);toast(`${m.name||'Biri'} katıldı`)}
@@ -557,7 +560,7 @@ function paintChip(txt){const c=$('#schip');if(!c)return;if(!L.scr){c.hidden=tru
 /* ── kutucuklar ── */
 const TL=new Map();
 function tileEl(k){let t=TL.get(k);if(t)return t;const el=document.createElement('div');el.className='tile';el.dataset.k=k;
-  el.innerHTML=`<video playsinline autoplay muted></video><div class="av"></div><div class="st"></div><div class="tag"></div><div class="bd"></div><button class="fs" data-a="fs" aria-label="Tam ekran" data-tip="Tam ekran">${ic('fs')}</button>`;
+  el.innerHTML=`<video playsinline autoplay muted></video><div class="av"></div><div class="st"></div><div class="tag"></div><div class="bd"></div><div class="nw" hidden role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="10" width="3" height="5" rx="1" fill="currentColor"/><rect x="6" y="6.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".3"/><rect x="11" y="2" width="3" height="13" rx="1" fill="currentColor" opacity=".3"/></svg><span></span></div><button class="fs" data-a="fs" aria-label="Tam ekran" data-tip="Tam ekran">${ic('fs')}</button>`;
   t={el,v:$('video',el),k,src:null,shown:false};TL.set(k,t);return t}
 function setSrc(t,s){if(t.src===s)return;t.src=s;t.v.srcObject=s;if(s)t.v.play().catch(()=>{})}
 function tiles(){const list=[{k:'me',me:1,name:C.name||'Sen',lbl:(C.name||'Sen')+' (sen)',s:L.cam?(L.camPrev&&L.camPrev.getVideoTracks()[0]===L.cam?L.camPrev:(L.camPrev=new MediaStream([L.cam]))):null,mic:!!(L.micOn&&L.raw),lvl:()=>L.micOn?level(L.an):0}];
@@ -567,15 +570,16 @@ function tiles(){const list=[{k:'me',me:1,name:C.name||'Sen',lbl:(C.name||'Sen')
   if(L.scr)list.push({k:'me:s',me:1,scr:1,name:C.name,lbl:'Senin ekranın',s:L.scrPrev&&L.scrPrev.getVideoTracks()[0]===L.scr.v?L.scrPrev:(L.scrPrev=new MediaStream([L.scr.v])),mic:true});
   return list}
 /* odak: sabitlenen ya da ilk uzak ekran paylaşımı; kendi ekranın küçük kalır (sonsuz ayna olmasın) */
-function focusKey(L_=tiles()){const keys=new Set(L_.map(x=>x.k));if(C.pin&&!keys.has(C.pin))C.pin='';if(C.pin)return C.pin;if(C.grid)return'';return L_.find(x=>x.scr&&!x.me)?.k||''}
+function focusKeys(L_=tiles()){const keys=new Set(L_.map(x=>x.k));if(C.pin&&!keys.has(C.pin))C.pin='';if(C.pin)return[C.pin];if(C.grid)return[];return L_.filter(x=>x.scr&&!x.me).map(x=>x.k).slice(0,4)}
+function focusKey(L_=tiles()){return focusKeys(L_)[0]||''}
 function fit(n,W,H,ar=16/9,gap=10){let b={c:1,w:0,h:0};for(let c=1;c<=n;c++){const r=Math.ceil(n/c);let w=(W-gap*(c-1))/c,h=w/ar;if(h*r+gap*(r-1)>H){h=(H-gap*(r-1))/r;w=h*ar}if(w>b.w)b={c,w:Math.floor(w),h:Math.floor(h)}}return b}
 const put=(par,el,before=null)=>{if(el.parentNode===par&&(before?el.nextSibling===before:!el.nextSibling))return;/* moveBefore: video oynarken taşınınca durmasın; sadece sayfadaki öğede çalışır */
   if(par.moveBefore&&el.isConnected&&par.isConnected)try{par.moveBefore(el,before)}catch{par.insertBefore(el,before)}else par.insertBefore(el,before);const v=$('video',el);if(v?.srcObject)v.play().catch(()=>{})};
 function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');if(!main)return;const L_=tiles(),keys=new Set(L_.map(x=>x.k));
   TL.forEach((t,k)=>{if(!keys.has(k)){t.el.remove();TL.delete(k)}});
-  const F=focusKey(L_);
+  const FK=focusKeys(L_),F=FK[0]||'';
   const duo=!F&&L_.length===2&&!L_.some(x=>x.scr);
-  stage.classList.toggle('focus',!!F);stage.classList.toggle('duo',duo);
+  stage.classList.toggle('focus',!!F);stage.classList.toggle('multi',FK.length>1);stage.classList.toggle('duo',duo);
   for(const x of L_){const t=tileEl(x.k),el=t.el,fresh=!el.parentNode;
     el.classList.toggle('me',x.k==='me');el.classList.toggle('mirror',x.k==='me');el.classList.toggle('scr',!!x.scr);el.classList.toggle('mine-scr',x.k==='me:s');
     el.classList.toggle('off',!x.s);setSrc(t,x.s);t.lvl=x.lvl;
@@ -583,20 +587,51 @@ function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');
     $('.tag',el).innerHTML=`${x.mic?'':ic('micOff')}<span>${esc(x.lbl)}</span>`;
     $('.st',el).textContent=x.k==='me:s'?(F==='me:s'?'':'Ekranın paylaşılıyor'):(x.stt||'');
     $('.fs',el).hidden=!x.scr;el.title=x.scr?'Çift tıkla: büyüt / küçült':'';
-    if(F){el.style.width=el.style.height='';put(x.k===F?main:strip,el)}else put(main,el);
+    if(F){el.style.width=el.style.height='';put(FK.includes(x.k)?main:strip,el)}else put(main,el);
     if(fresh&&!RM()){el.animate([{opacity:0,scale:.8},{opacity:1,scale:1.03,offset:.7},{opacity:1,scale:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});if(x.p){el.classList.add('hi');setTimeout(()=>el.classList.remove('hi'),1600)}}}
   /* sıra: önce uzaktakiler, sen sonda */
   if(!F){const me_=TL.get('me')?.el;if(me_)put(main,me_)}
   const al=$('#alone');if(al)al.hidden=P.size>0;stage.classList.toggle('solo',P.size===0);
   layout()}
 function layout(){const main=$('#main'),stage=$('#stage');if(!main)return;const r0=main.getBoundingClientRect(),cs=getComputedStyle(main),r={width:r0.width,height:r0.height-parseFloat(cs.paddingBottom||0)};
-  if(stage.classList.contains('focus'))return;
+  if(stage.classList.contains('focus')){if(stage.classList.contains('multi')){const els=[...main.children].filter(e=>e.classList.contains('tile')),b=fit(els.length,r.width,r.height);els.forEach(e=>{e.style.width=b.w+'px';e.style.height=b.h+'px'})}netPaint();return}
   if(stage.classList.contains('duo')){const o=[...main.children].filter(e=>!e.classList.contains('me'));o.forEach(e=>{const b=fit(1,r.width,r.height);e.style.width=b.w+'px';e.style.height=b.h+'px'});const m=TL.get('me')?.el;if(m){m.style.width='';m.style.height=''}return}
   const els=[...main.children].filter(e=>e.classList.contains('tile')),b=fit(els.length,r.width,r.height);els.forEach(e=>{e.style.width=b.w+'px';e.style.height=b.h+'px'})}
 addEventListener('resize',()=>{layout()});
 /* gelen ekran paylaşımının gerçek çözünürlüğü / kare hızı → kutucuk rozeti (akıcılık gözle görülsün) */
 setInterval(async()=>{if(!C.in)return;for(const p of P.values()){const t=TL.get(p.id+':s'),ss=scrOf(p);if(!t||!ss)continue;const vt=ss.getVideoTracks()[0];if(!vt)continue;
   const rc=p.pc.getReceivers().find(r=>r.track===vt);if(!rc)continue;try{const st=await rc.getStats();st.forEach(r=>{if(r.type==='inbound-rtp'&&r.kind==='video'&&r.frameHeight)$('.bd',t.el).textContent=`${r.frameHeight}p · ${Math.round(r.framesPerSecond||0)} kare/sn`})}catch{}}},1500);
+/* ── zayıf bağlantı: 2 sn'de bir kayıp / gecikme / titreşim / bant genişliği ölçülür.
+   Benim bağlantım: karşı tarafların benden aldığı (remote-inbound kayıp) + kodlayıcının bant genişliği sınırı → kutucuğumda rozet + uyarı (kamerayı kapat önerisi).
+   Karşı taraf: kendi ölçtüğü (durum mesajında net) ya da benim ondan aldığımda kayıp (herkesten kötü alıyorsam sorun bende sayılır). Titremesin diye son 2 ölçüm aynı olmalı. */
+const NET={me:'ok',h:[],warn:0};
+const netQ=(loss,rtt,jit)=>loss>8||rtt>700?'bad':loss>3||rtt>350||jit>60?'weak':'ok';
+const netW=a=>a.length>=2&&a.slice(-2).every(x=>x!=='ok')?(a.slice(-2).includes('bad')?'bad':'weak'):a.length&&a.at(-1)==='ok'?'ok':null;
+async function netTick(){if(!C.in||!P.size){if(NET.me!=='ok'){NET.me='ok';NET.h=[]}return}let up=[],inn=[];
+  for(const p of P.values()){if(p.pc.connectionState!=='connected')continue;try{const st=await p.pc.getStats(),pv=p.nq||{};let lost=0,recv=0,rtt=0,jit=0,rl=0,bw=false;
+    st.forEach(r=>{if(r.type==='candidate-pair'&&(r.nominated||r.selected)&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
+      if(r.type==='inbound-rtp'){lost+=r.packetsLost||0;recv+=r.packetsReceived||0;if(r.kind==='audio'&&r.jitter)jit=Math.max(jit,r.jitter*1000)}
+      if(r.type==='remote-inbound-rtp'&&r.fractionLost!=null)rl=Math.max(rl,r.fractionLost*100);
+      if(r.type==='outbound-rtp'&&r.kind==='video'&&r.qualityLimitationReason==='bandwidth'&&(r.framesPerSecond||0)<12)bw=true});
+    const dl=lost-(pv.lost||0),dr=recv-(pv.recv||0),loss=pv.at&&dl+dr>0?Math.max(0,dl/(dl+dr)*100):0;p.nq={at:Date.now(),lost,recv};
+    const iq=netQ(loss,rtt,jit);p.nh=(p.nh||[]).concat(iq).slice(-3);inn.push(netW(p.nh)||'ok');
+    up.push(bw&&rl>1?'weak':netQ(rl,rtt,0))}catch{}}
+  if(!up.length)return;
+  const worst=a=>a.includes('bad')?'bad':a.includes('weak')?'weak':'ok';
+  /* herkesten kötü alıyorsam (2+ kişi) sorun benim indirmemde */
+  const mine=worst([worst(up.filter(x=>x!=='ok').length*2>=up.length?up:['ok']),inn.length>=2&&inn.every(x=>x!=='ok')?worst(inn):'ok']);
+  NET.h=NET.h.concat(mine).slice(-3);const q=netW(NET.h);
+  if(q&&q!==NET.me){NET.me=q;bcast()}
+  if(NET.me!=='ok'&&Date.now()-NET.warn>120e3){NET.warn=Date.now();
+    if(L.cam)toast('Bağlantın zayıf — kamerayı kapatırsan sesin daha net gider','Kamerayı kapat',()=>{if(L.cam)camSet(false)});
+    else toast('Bağlantın zayıf — sesin takılabilir. Wi-Fi\'ye yaklaşmayı ya da başka sekmelerdeki videoları durdurmayı dene.')}
+  netPaint()}
+function netPaint(){const all=[...P.values()].filter(p=>p.pc.connectionState==='connected'),allBad=all.length>=2&&all.every(p=>(netW(p.nh||[])||'ok')!=='ok');
+  TL.forEach((t,k)=>{const nw=t.el.querySelector('.nw');if(!nw)return;let q='ok',txt='';
+    if(k==='me'){q=NET.me;txt='Bağlantın zayıf'}
+    else{const p=P.get(k);if(p){const self=p.st.net==='bad'||p.st.net==='weak'?p.st.net:'ok',mes=allBad?'ok':netW(p.nh||[])||'ok';q=self==='bad'||mes==='bad'?'bad':self!=='ok'||mes!=='ok'?'weak':'ok';txt=(p.name||'Bağlantı')+' · bağlantısı zayıf'}}
+    nw.hidden=q==='ok';nw.classList.toggle('bad',q==='bad');const s=nw.querySelector('span');if(q!=='ok'&&s.textContent!==txt){s.textContent=txt;nw.title=txt}})}
+setInterval(netTick,2000);
 /* konuşan vurgusu + "mikrofonun kapalı" uyarısı + düğmedeki ses halkası */
 let hot=0,lastWarn=0;
 setInterval(()=>{if(!C.in&&!$('.pv'))return;
@@ -812,7 +847,8 @@ document.addEventListener('change',e=>{const s=e.target.closest('select[data-dev
   if(k==='spk'||k==='mic')setTimeout(()=>ecCheck().then(ecPaint),300)});
 /* çift tık: o kutucuğu büyüt; büyütülmüş olana çift tık → herkes eşit ızgara (yeni bir ekran paylaşımı başlayınca yine otomatik büyür) */
 document.addEventListener('dblclick',e=>{const t=e.target.closest('.tile');if(!t||!C.in||e.target.closest('button'))return;const k=t.dataset.k;
-  if(focusKey()===k){C.pin='';C.grid=true}else{C.pin=k;C.grid=false}paintStage()});
+  const L_=tiles(),fk=focusKeys(L_),ns=L_.filter(x=>x.scr&&!x.me).length;
+  if(C.pin===k||(fk.length===1&&fk[0]===k)){C.pin='';C.grid=ns<2}else{C.pin=k;C.grid=false}paintStage()});
 let ptt=false;
 addEventListener('keydown',e=>{const typing=e.target.closest?.('input,textarea,select,[contenteditable]');
   if(e.key==='Escape'){if($('.sh-bg')){shClose();return}if(C.side){C.side='';paintSide();paintDock();requestAnimationFrame(layout);return}}

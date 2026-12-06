@@ -155,10 +155,11 @@ const Pen=(()=>{
       try{ws=new WebSocket('ws://127.0.0.1:8765')}catch{fin('Bilgisayarında Jarvis açık değil');return}
       ws.onerror=()=>fin('Bilgisayarında Jarvis açık değil');
       ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
-        if(m.t==='hello'){if(String(m.v||'')<NEEDV){fin('Jarvis eski sürüm — Jarvis penceresini kapatıp aç, kendini güncellesin');return}
+        if(m.t==='hello'){ST.v=String(m.v||'');if(String(m.v||'')<NEEDV){fin('Jarvis eski sürüm — Jarvis penceresini kapatıp aç, kendini güncellesin');return}
           if(m.os&&!/^windows$/i.test(m.os)){fin('Ekrana çizim şimdilik sadece Windows\'ta');return}ws.send(JSON.stringify({t:'auth',token:lsg('jarvis:token','')}))}
         else if(m.t==='need_pair')fin('Jarvis bu tarayıcıyla eşleşmemiş — Jarvis uygulamasını bir kez açıp eşleştir');
         else if(m.t==='ready'){fin(ws);ws.send(JSON.stringify({t:'draw',q:1}))}
+        else if(m.t==='game'){try{Pen.onGame?.(String(m.name||''))}catch{}}
         else if(m.t==='drawst'){if(m.none){ST.why=m.why||'';ST.on=false;ST.info=null}else{ST.info=m;ST.on=!!m.on}paint()}};
       ws.onclose=()=>{if(!done)fin('Jarvis bağlantısı kapandı');if(ST.ws===ws){ST.ws=null;ST.on=false;ST.info=null;paint()}}});
     return ST.conn}
@@ -180,4 +181,4 @@ const Pen=(()=>{
       <p class="note">Nasıl kullanılır: sürükleyerek çiz · <b>1–6</b> renk · <b>P</b> kalem, <b>A</b> ok, <b>R</b> kutu, <b>E</b> silgi · sağ tık ya da Ctrl+Z geri al · <b>C</b> temizle · <b>M</b> fare modu (tıklamalar alttaki uygulamaya geçer, çizimler kalır) · <b>Esc</b> kapat. Ekranını paylaşırken çizdiklerini karşı taraf da görür; çizimler hiçbir yere kaydedilmez.</p></div>`}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const k=b.dataset.pz;
     if(k==='retry'){ST.tried=0;ST.why='';connect();paint()}else if(k==='fade')set('fade',!ST.info?.fade);else if(k==='col')set('col',b.dataset.v)});
-  return{toggle,settings,connect,get on(){return ST.on}}})();
+  return{toggle,settings,connect,get on(){return ST.on},get ver(){return ST.v||''},get ws(){return ST.ws?.readyState===1?ST.ws:null},onGame:null}})();

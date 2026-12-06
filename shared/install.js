@@ -11,8 +11,10 @@
   try { if ('serviceWorker' in navigator && isSecureContext) { navigator.serviceWorker.register(root + 'sw.js', { scope: root }).catch(function () { }) } } catch (e) { }
   var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone; if (standalone) return;
   var want = /[?&]install\b/.test(location.search), key = 'appshell:instno:' + slug, no = false; try { no = !!localStorage.getItem(key) } catch (e) { }
+  window.ASInstall = window.ASInstall || null;
+  addEventListener('beforeinstallprompt', function (e) { window.ASInstall = { prompt: function () { return e.prompt() } } });
   if (no && !want) return;
-  var name = (document.title || slug).split(/[—·|-]/)[0].trim();
+  var an = document.querySelector('meta[name="application-name"]'), name = an ? an.content : (document.title || slug).split(/[—·|-]/)[0].trim();
   function bar(html, act) {
     if (document.getElementById('asInst')) return;
     var b = document.createElement('div'); b.id = 'asInst'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Uygulamayı yükle');
@@ -23,7 +25,7 @@
     b.addEventListener('click', function (e) { var k = e.target.closest('[data-i]'); if (!k) return; if (k.dataset.i === 'y' && act) act(); try { localStorage.setItem(key, '1') } catch (er) { } b.remove() })
   }
   addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); var ev = e;
+    e.preventDefault(); var ev = e; window.ASInstall = { prompt: function () { return ev.prompt() } };
     setTimeout(function () { bar('<b>' + name + '</b> uygulamasını bilgisayarına/telefonuna yükle — kendi simgesi ve penceresiyle açılır.', function () { ev.prompt() }) }, want ? 300 : 4000)
   });
   if (want && /iPhone|iPad|iPod/.test(navigator.userAgent)) setTimeout(function () { bar('<b>' + name + '</b>: alttaki <b>Paylaş</b> düğmesine dokun → <b>Ana Ekrana Ekle</b>.') }, 600);

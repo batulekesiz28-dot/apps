@@ -3,7 +3,7 @@
    güncel gelir (Ctrl+Shift+R alışkanlığı bozulmasın); fetch dinleyicisi sadece paylaşım POST'unu yakalar, gerisine dokunmaz. */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('notificationclick',e=>{e.notification.close();const url=e.notification.data?.url;e.waitUntil((async()=>{if(url)return self.clients.openWindow(url);
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=e.notification.data?.url;e.waitUntil((async()=>{if(url){/* açık pencere varsa onu öne getir (Toplantı adrese gider), yoksa yeni pencere */const p=new URL(url).pathname,cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),w=cs.find(x=>new URL(x.url).pathname===p);if(w){w.postMessage({tpGo:url});return w.focus()}return self.clients.openWindow(url)}
   const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=cs.find(x=>new URL(x.url).pathname.startsWith(new URL(self.registration.scope).pathname));
   if(c)return c.focus();return self.clients.openWindow(self.registration.scope)})())});
 /* Taşı: telefonda “Paylaş → Taşı” (fotoğraf, video, dosya, yazı, bağlantı) → tasi-share deposu → sayfa açılınca kendiliğinden öbür cihaza gönderir */

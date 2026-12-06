@@ -88,7 +88,18 @@ svg.i.gg{stroke:none;width:20px;height:20px}
 .hm-dr span{display:grid;min-width:0}.hm-dr small{font-size:12px;color:var(--ink2)}.hm-dr b{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-l{margin:4px 0 0;padding-left:0;padding-right:0}
 @media (max-width:1180px){.hm-acts{grid-template-columns:1fr 1fr}.hm-acts .pri{grid-column:1/-1}.hm-cols{grid-template-columns:1fr;gap:30px}}
-@media (max-width:760px){.hm-b{padding:4px 18px 40px}.hm-w h1{font-size:28px}.hm-acts{grid-template-columns:1fr}.hm-j{flex-wrap:wrap}.hm-j .in{flex:1 1 100%}.hm-j .go{flex:1;height:48px}.sbt{display:none}}
+@media (max-width:760px){.hm-b{padding:4px 18px 40px}.hm-w h1{font-size:28px}.hm-acts{grid-template-columns:1fr}.hm-j{flex-wrap:wrap}.hm-j .in{flex:1 1 100%}.hm-j .go{flex:1;height:48px}.sbt,.ch-hm{display:none}}
+/* profil kartı (avatara tıklayınca büyür) */
+.pcard-bg{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:20px;background:rgba(5,6,9,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pcard{width:min(340px,100%);padding:28px 24px 22px;border-radius:28px;background:var(--sf);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line);text-align:center}
+.pcard .ava{width:min(200px,52vw);height:min(200px,52vw);margin:0 auto;font-size:64px;border-radius:50%;box-shadow:0 18px 50px -18px rgba(0,0,0,.7)}
+.pcard h2{margin:18px 0 2px;font-size:24px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.pcard .pc-h{font-size:14.5px;color:var(--ink2)}
+.pcard .pc-s{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px;border-radius:14px;background:var(--sf2);font-size:13.5px;color:var(--ink2)}.pcard .pc-s.gm{color:#3DD68C;background:rgba(61,214,140,.12)}
+.pcard .pc-a{display:flex;justify-content:center;gap:10px;margin-top:20px}.pcard .pc-a .btn{flex:1}
+.sb-av .ava[data-u],.ch-ha .ava[data-u],.st-me .ava[data-u]{cursor:zoom-in}
+/* indir penceresi */
+.in-l{display:grid;gap:8px;margin-top:14px}.in-r{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:16px;background:var(--sf2);text-align:left;color:var(--ink);text-decoration:none;transition:background .15s}
+.in-r:hover{background:var(--sf3)}.in-r b{display:block;font-size:15px}.in-r small{display:block;margin-top:2px;font-size:13px;color:var(--ink2)}.in-ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--acc);color:#fff}.in-ok{margin-top:10px;color:#3DD68C;font-weight:600}
 /* kenar çubuğunu gizle/göster (Ctrl+B) */
 .shell{overflow:hidden}.sb{transition:margin-left .36s var(--spring)}.shell.sbx .sb{margin-left:-369px}
 @media (min-width:761px){.sb-set{display:none}}

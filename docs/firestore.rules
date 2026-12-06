@@ -24,7 +24,7 @@ service cloud.firestore {
             && d().rp.i is string && d().rp.i.size() <= 32
             && d().rp.n is string && d().rp.n.size() <= 40
             && d().rp.t is string && d().rp.t.size() <= 300))
-        && (!('k' in d()) || (d().k in ['call', 'inv'] && d().c is string && d().c.matches('^[A-Z0-9]{6}$')))
+        && (!('k' in d()) || (d().k in ['call', 'inv', 'live'] && d().c is string && d().c.matches('^[A-Z0-9]{6}$')))
         && (!('c' in d()) || 'k' in d())
         && (!('f' in d()) || fileOK(d().f));
     }
@@ -97,7 +97,7 @@ service cloud.firestore {
     match /toplanti_users/{u} {
       allow get: if signed();
       allow create, update: if signed() && request.auth.uid == u
-        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl'])
+        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'hd'])
         && d().n is string && d().n.size() > 0 && d().n.size() <= 40
         && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
         && getAfter(/databases/$(database)/documents/toplanti_handles/$(d().h)).data.u == u
@@ -106,7 +106,13 @@ service cloud.firestore {
         && (!('on' in d()) || d().on is timestamp)
         && (!('at' in d()) || d().at is timestamp)
         && (!('st' in d()) || d().st in ['', 'busy', 'dnd'])
-        && (!('cl' in d()) || d().cl is timestamp);
+        && (!('cl' in d()) || d().cl is timestamp)
+        // nt: telefona bildirim konusu (ntfy), gm: şu an oynadığı oyun, ga: oyun başlangıcı
+        && (!('nt' in d()) || (d().nt is string && d().nt.matches('^tp[a-z0-9]{18,40}$')))
+        && (!('gm' in d()) || (d().gm is string && d().gm.size() <= 60))
+        && (!('ga' in d()) || d().ga is timestamp)
+        // hd: kullanıcı adının görünen yazılışı (büyük harfli olabilir; küçük hali h ile aynı)
+        && (!('hd' in d()) || (d().hd is string && d().hd.lower() == d().h));
 
       // Arkadaşlık: iki tarafa birlikte yazılır. Kendi listene: istek gönder (out), sana gelen isteği kabul et (ok).
       // Karşı tarafın listesine: istek bırak (in, sadece yoksa), onun isteğini kabul et (out → ok). Her iki taraf da silebilir.

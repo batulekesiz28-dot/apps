@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.12.06b"
+VERSION = "2026.12.06c"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -244,6 +244,73 @@ def open_any(target: str):
 
 
 # ── pencereler (Windows): öndeki pencere, açık pencereler, öne getir / küçült / büyüt / kapat ──
+# ── şu an oynanan oyun (Toplantı'da arkadaşlara "oynuyor" durumu; Discord gibi) ──
+# Ek paket yok: çalışan süreçlerin dosya yolları (psapi EnumProcesses + QueryFullProcessImageNameW).
+GAME_EXE = {"robloxplayerbeta.exe": "Roblox", "fortniteclient-win64-shipping.exe": "Fortnite", "cs2.exe": "Counter-Strike 2",
+            "gta5.exe": "Grand Theft Auto V", "gta5_enhanced.exe": "Grand Theft Auto V", "r5apex.exe": "Apex Legends",
+            "r5apex_dx12.exe": "Apex Legends", "overwatch.exe": "Overwatch 2", "valorant-win64-shipping.exe": "VALORANT",
+            "league of legends.exe": "League of Legends", "minecraft.windows.exe": "Minecraft", "rocketleague.exe": "Rocket League",
+            "dota2.exe": "Dota 2", "eldenring.exe": "Elden Ring", "cod.exe": "Call of Duty", "rainbowsix.exe": "Rainbow Six Siege",
+            "eafc25.exe": "EA SPORTS FC 25", "fc25.exe": "EA SPORTS FC 25", "eafc26.exe": "EA SPORTS FC 26", "fc26.exe": "EA SPORTS FC 26",
+            "pubg.exe": "PUBG", "tslgame.exe": "PUBG", "genshinimpact.exe": "Genshin Impact", "zenlesszonezero.exe": "Zenless Zone Zero",
+            "starrail.exe": "Honkai: Star Rail", "deadlock.exe": "Deadlock", "marvel-win64-shipping.exe": "Marvel Rivals"}
+GAME_SKIP = re.compile(r"(launcher|crash|report|helper|setup|install|unins|update|anticheat|easyanticheat|battleye|redist|vc_redist|dxsetup|cefprocess|webhelper|overlay|steamservice|steam\.exe|epicgames|eossdk|ue4prereq|be(service|launcher))", re.I)
+_GAME = {"at": 0.0, "v": ""}
+
+def _proc_paths():
+    import ctypes
+    from ctypes import wintypes
+    psapi = ctypes.WinDLL("psapi")
+    k32 = ctypes.WinDLL("kernel32")
+    arr = (wintypes.DWORD * 4096)()
+    cb = wintypes.DWORD()
+    if not psapi.EnumProcesses(ctypes.byref(arr), ctypes.sizeof(arr), ctypes.byref(cb)):
+        return []
+    out = []
+    for pid in arr[: cb.value // 4]:
+        h = k32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            continue
+        try:
+            buf = ctypes.create_unicode_buffer(1024)
+            n = wintypes.DWORD(1024)
+            if k32.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(n)):
+                out.append(buf.value)
+        finally:
+            k32.CloseHandle(h)
+    return out
+
+def game_name(paths):
+    """süreç yollarından oyunun adı: bilinen exe, Steam/Epic/Xbox/Riot klasörü"""
+    for pth in paths:
+        exe = os.path.basename(pth).lower()
+        if exe in GAME_EXE:
+            return GAME_EXE[exe]
+    for pth in paths:
+        low = pth.replace("/", "\\").lower()
+        if GAME_SKIP.search(os.path.basename(low)):
+            continue
+        for mark in ("\\steamapps\\common\\", "\\epic games\\", "\\xboxgames\\", "\\riot games\\", "\\gog galaxy\\games\\", "\\ubisoft game launcher\\games\\", "\\ea games\\"):
+            i = low.find(mark)
+            if i >= 0:
+                rest = pth.replace("/", "\\")[i + len(mark):].split("\\")
+                nm = rest[0].strip() if len(rest) > 1 else ""
+                if nm and not re.search(r"(steamworks|steamvr|launcher|riot client|directx|redist)", nm, re.I):
+                    return nm[:60]
+    return ""
+
+def game_now():
+    if not WIN or MOCK:
+        return ""
+    if time.time() - _GAME["at"] < 20:
+        return _GAME["v"]
+    try:
+        v = game_name(_proc_paths())
+    except Exception:
+        v = ""
+    _GAME.update(at=time.time(), v=v)
+    return v
+
 def _wins():
     """Görünür, başlıklı üst düzey pencereler: [(hwnd, başlık)] (öndeki ilk)."""
     if not WIN:
@@ -4768,6 +4835,8 @@ async def handler(ws):
                 BAR["q"].put({"t": "_drawset", **{k2: v for k2, v in m["set"].items() if k2 in ("fade", "col", "tool", "w")}})
             else:
                 BAR["q"].put({"t": "_draw", "on": m.get("on")})
+        elif k == "game":  # Toplantı: şu an oynanan oyun (arkadaşlara "oynuyor" durumu)
+            await sess.send(t="game", name=await asyncio.to_thread(game_now))
         elif k == "rc":  # Toplantı uzaktan kontrolü (izin Toplantı'da paylaşan kişiden alınır)
             e = m.get("e")
             if e == "start":

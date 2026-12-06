@@ -59,10 +59,10 @@
 .ch-re button i{font-style:normal;font-size:12px;color:var(--ink2)}.ch-re button.on{background:#2D3F6B}.ch-re button:hover{transform:scale(1.08)}
 
 /* üstüne gelince: tepki / yanıtla */
-.ch-act{display:flex;gap:2px;align-self:center;opacity:0;transition:opacity .12s}
+.ch-act{display:flex;gap:2px;align-self:center;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
 .ch-act button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}.ch-act button:hover{background:var(--sf2);color:var(--ink)}
 .ch-act svg.i{width:18px;height:18px}
-.ch-m:hover .ch-act,.ch-m:focus-within .ch-act{opacity:1}
+.ch-m:hover .ch-act,.ch-m:focus-within .ch-act{opacity:1;visibility:visible;transition-delay:0s}
 @media (hover:none){.ch-act{display:none}}
 
 /* yazıyor… */
@@ -159,6 +159,25 @@
 .ch-m.fm .ch-b{padding:4px 4px 6px;min-width:0}
 .ch-m.fm .ch-t{display:block;padding:6px 8px 0}
 .ch-m.fm .ch-meta{padding-right:6px}
+/* GIF / meme mesajı */
+.ch-gw{display:block;width:min(280px,62vw);border-radius:14px;overflow:hidden;background:var(--sf2);line-height:0}.ch-gw img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block}
+.ch-m.gm .ch-b{padding:4px}.ch-m.gm .ch-meta{margin:4px 6px 2px}
+/* görüşme sırasında yazılanlar (DM'de) */
+.ch-lv{align-self:center;display:inline-flex;align-items:center;gap:6px;margin:10px auto 6px;height:32px;padding:0 14px;border-radius:16px;font-size:12.5px;font-weight:600;color:#E8B931;background:rgba(232,185,49,.12);transition:background .15s}
+.ch-lv:hover{background:rgba(232,185,49,.2)}.ch-lv svg{width:14px;height:14px}.ch-lv i{font-style:normal;transition:rotate .2s}.ch-lv.cl i{rotate:-90deg}
+.ch-m.lv .ch-b{box-shadow:inset 3px 0 0 #E8B931}.ch-m.me.lv .ch-b{box-shadow:inset -3px 0 0 #E8B931}
+/* görüldü */
+.ch-sn{align-self:flex-end;margin:-2px 14px 6px;font-size:12px;color:var(--ink3)}
+/* GIF paneli */
+.ch-gp{width:min(380px,calc(100vw - 16px));padding:0;overflow:hidden}
+.ch-gpt{display:flex;gap:4px;padding:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.ch-gpt button{flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.ch-gpt button:hover{background:var(--sf2);color:var(--ink)}.ch-gpt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ch-gpg{height:340px;overflow:auto;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.ch-gpg button{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sf2);line-height:0;transition:filter .15s,scale .2s var(--spring)}
+.ch-gpg button:hover{filter:brightness(1.1)}.ch-gpg button:active{scale:.97}.ch-gpg img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-gpg p{grid-column:1/-1;margin:40px 12px;text-align:center;font-size:13.5px;color:var(--ink2)}
+.ch-gpn{padding:6px 10px 8px;font-size:11.5px;color:var(--ink3);text-align:center}
 .ch-ph{position:relative;display:block;width:min(300px,62vw);max-height:420px;overflow:hidden;border-radius:14px;background:var(--sf2);cursor:zoom-in;transition:filter .15s}
 .ch-ph:hover{filter:brightness(1.06)}
 .ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -184,8 +203,9 @@
 .ch-vwb{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));color:#fff}
 .ch-vwb span{flex:1;min-width:0;display:flex;flex-direction:column}.ch-vwb b{font-size:15px}.ch-vwb small{font-size:12.5px;color:rgba(255,255,255,.7)}
 .ch-vwb button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .15s}.ch-vwb button:hover{background:rgba(255,255,255,.12)}
-.ch-vwi{flex:1;min-height:0;display:grid;place-items:center;padding:8px 16px 16px}
-.ch-vwi img,.ch-vwi video{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.ch-vwi{flex:1;min-height:0;position:relative}
+/* resim/video her zaman ekrana sığar (önceden ızgarada taşıp alt kısmı görünmüyordu) */
+.ch-vwi img,.ch-vwi video{position:absolute;inset:0;margin:auto;max-width:calc(100% - 32px);max-height:calc(100% - 24px);object-fit:contain;border-radius:8px}
 .ch-vwc{margin:0;padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:15px}
 /* sohbette arama */
 .ch-sr{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;padding-top:env(safe-area-inset-top);background:var(--bg2)}
@@ -197,3 +217,5 @@
 .ch-t mark{background:#E8C547;color:#111;border-radius:3px;padding:0 1px}
 .ch-m.qh:not(.qc) .ch-b{opacity:.85}
 .ch-m.qc .ch-b{box-shadow:0 0 0 2px #E8C547}
+.ch-gb b{font-size:10.5px;font-weight:800;letter-spacing:.03em;border:1.6px solid currentColor;border-radius:5px;padding:1px 3px;line-height:1.2}
+@media (max-width:600px){.ch-lv{height:40px;border-radius:20px}}

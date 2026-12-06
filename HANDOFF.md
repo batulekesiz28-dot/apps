@@ -27,6 +27,10 @@
 ## Sıradaki adım
 - Kullanıcıya hangi hatanın hâlâ sürdüğünü sor / kullanıcının yeni bildirdiği hatadan devam et.
 
+## Token tasarrufu ayarları
+- Kullanıcının bilgisayarında (`%USERPROFILE%\.claude\settings.json`) RTK kancası + caveman eklentisi var; aynısı repoda `.claude/settings.json`.
+- Bulut oturumunda `rtk` kurulu değilse: `cargo install --locked --git https://github.com/rtk-ai/rtk rtk` (~4 dk; crates.io'daki “rtk” BAŞKA proje, `rtk gain` çalışmalı). Kurulu değilken kanca hata verir ama komutları engellemez.
+
 ## Bu dosyayı ne zaman güncelle
 - Her commit'te (bir satır bile olsa) — limit aniden dolabilir.
 - Kullanıcı **“limit doluyor, devir yap”** derse: yarım işi çalışır hâlde bırak, bu dosyayı eksiksiz yaz, commit + push, kullanıcıya öbür hesapta yazacağı cümleyi ver:

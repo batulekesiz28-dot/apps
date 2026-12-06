@@ -9092,5 +9092,44 @@
     "text": "Anket tek seçimli (oy = tepki; kişi başı bir tepki)."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T23:00:00+03:00",
+  "change": "Toplantı sohbeti: emojiler her cihazda Discord/Twitter (Twemoji) görünümünde; isteğe bağlı Mesaj Savaşı modu (⋯ menüsü → sağda Asker/Tank/Topçu/Uçak seç, kendi mesajlarına yerleştir, sırayla ateş et, rakibin balonlarını kır; kapatınca sohbet eski hâline döner); video gönderirken önizleme; yazarken basılan düğmenin kaybolması düzeldi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Mesaj Savaşı iki gerçek kişiyle denenmedi (bu ortamda Firebase yok); bilgisayara karşı ve telefon/bilgisayar görünümü Playwright ile denendi, konsol hatası yok."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Savaş hamleleri sohbetin işlem mesajı olarak gider: uzun bir savaş son 300 mesajlık pencereden birkaç eski mesajı yeni cihazda dışarı itebilir (tur başına tek mesaj)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "audit/run.py bu oturumda çalıştırılamadı (Python Playwright yok, yerel sunucu izni yok); onun yerine Playwright testleri: sohbet özellikleri, video önizleme, savaş modu."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Videoyu gönderirken tepside önizleme yoktu; bazı videolarda küçük resim de çıkmıyordu.",
+    "fix": "Tepside ilk kare + ▶ + süre; küçük resim için video tam yüklenip kare seçiliyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Karşı taraf yazarken liste yeniden çiziliyor, basılan düğme kayboluyordu; telefonda yazmaya başlayınca 🙈 düğmesi gizleniyordu.",
+    "fix": "“Yazıyor” balonu ayrı güncelleniyor, basılıyken çizim bekliyor; 🙈 hep görünür."
+   }
+  ]
  }
 ]

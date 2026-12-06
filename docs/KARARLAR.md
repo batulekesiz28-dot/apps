@@ -189,3 +189,9 @@ Kullanıcı: “kopyalama hemen gidiyor”, “bir şey atmadan önce Claude'dak
 - **Yıldız** ve **görünüm** (arka plan, yazı tipi, boyut) sadece bu cihazda (WhatsApp'ta da yıldız kişisel).
 - Dosyalar artık **önce tepsiye** (yapıştır/sürükle/seç), Gönder ile gider (en çok 10). Çift tık yazıda kelime seçer (yanıt sadece yazı dışında), seçim varken liste yeniden çizilmez.
 
+## Toplantı: Twemoji her yerde + Mesaj Savaşı modu (2026-12-09c)
+Kullanıcı: “discord ve twitter emojilerini kullan bundan böyle”, “isteğe bağlı bir mod: sağda asker tank seçme, askerleri kendi mesajlarımıza koyalım, stratejik olarak karşıyla savaştıralım, amaç sohbet balonlarını kırmak; modu kapatınca eski hâline dönsün”.
+- **Emoji = Twemoji** (Discord/Twitter görünümü) her cihazda: `vendor/twemoji/twemoji.woff2` (twemoji-colr-font 15.0.3, OFL-1.1; çizimler CC-BY 4.0). İki yüz: `Twemoji` sadece emoji kod noktaları (rakam/#/©/™/oklar/▶ metin fontunda kalır), `TwemojiX` tam (emoji paneli, tepkiler, büyük emoji, öneri şeridi). `--font` başında Twemoji, metin fontu `--fontT`. Eski Windows 10 Noto Color Emoji yükleyicisi SİLİNDİ (Twemoji onun yerine).
+- **Mesaj Savaşı** ayrı dosya `war.js`/`war.css`, ⋯ menüsünden aç/kapa (`toplanti:war:on`, cihazda). Kapalıyken sohbete hiçbir şey eklemez; kapatınca bütün süsler kalkar. Kural değişmedi: hamleler işlem mesajı `\u2063W\u2063<savaş>\u2063<json>` (DM'de de çalışsın diye eşleşme kanalı değil mesaj); turda tek mesaj → 300 mesajlık pencereyi az yer. Durum olaylardan her seferinde baştan kurulur (iki tarafta aynı). Hasar rastgele değil (strateji). Bilgisayara karşı yerel.
+- Sohbet listesi “yazıyor…” değişince artık baştan çizilmez, parmak/fare basılıyken de çizilmez (basılan düğme kayboluyordu). Telefonda yazarken 🙈 düğmesi gizlenmez.
+

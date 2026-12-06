@@ -74,6 +74,17 @@ service cloud.firestore {
         allow get, list: if roomOK();
         allow create, update: if roomOK() && whoOK(uid) && seenOK();
       }
+      // eşleşme mesajları (WebRTC teklif/cevap, merhaba/hoşça kal): kısa ömürlü; f gönderen, to alıcı ('' = herkes), z sıkıştırılmış yük
+      match /sig/{id} {
+        allow get, list: if roomOK();
+        allow create: if roomOK() && id.matches('^[a-z0-9]{8,40}$')
+          && d().keys().hasOnly(['f', 'to', 'z', 'at'])
+          && d().f is string && d().f.matches('^[a-z0-9]{4,32}$')
+          && d().to is string && d().to.size() <= 32
+          && d().z is string && d().z.size() > 0 && d().z.size() <= 120000
+          && d().at == request.time;
+        allow delete: if roomOK();
+      }
       match /meta/{doc} {
         allow get: if roomOK();
         allow create, update: if roomOK() && doc == 'info'

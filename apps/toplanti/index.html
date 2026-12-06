@@ -295,7 +295,8 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
-   Eşleşme: Yansıt'taki gibi ntfy.sh konusu (appshell-toplanti-v1-<kod>); bağlantı kurulunca bütün mesajlar (yeniden anlaşma, sohbet, durum) veri kanalından.
+   Eşleşme: Firebase toplanti/<kod>/sig (sunucu zamanlı; ntfy.sh 429 sınırına takılmaz), yedek olarak tek parçalık mesajlar ntfy.sh'a da (eski sürümler);
+   bağlantı kurulunca bütün mesajlar (yeniden anlaşma, sohbet, durum) veri kanalından. İsteğe bağlı kendi aktarıcın (TURN) toplanti:turn.
    Ses: mikrofon → [yapay zekâ gürültü engelleme: GTCRN (yedek RNNoise) · En güçlü'de + kapı] → tek bir MediaStreamDestination izi (her bağlantı aynı izi gönderir, mod değişince iz değişmez).
    Opus: SDP'de stereo + 510 kbit/sn izni, gönderici bit hızı moda göre (Konuşma 48 / Yüksek 128 / Müzik 320 kbit/sn).
    Ekran: getDisplayMedia 60 kare/sn + contentHint motion + H.264 önce (donanım kodlayıcı) + maintain-framerate + yüksek bit hızı; Net modda 30 kare/sn, VP9, maintain-resolution. */
@@ -306,6 +307,9 @@ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.do
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NT='https://ntfy.sh/',TOP=c=>'appshell-toplanti-v1-'+c.toLowerCase();
 const rid=()=>Math.random().toString(36).slice(2,10),me=rid()+rid().slice(0,4);
 const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+/* aktarıcı (TURN): ücretsiz herkese açık TURN kalmadı; kullanıcı kendi bilgisini girerse (Ayarlar → Bağlantı) eklenir */
+const turnCfg=()=>{const t=lsg('toplanti:turn',null);return t&&t.urls?t:null};
+const iceServers=()=>{const t=turnCfg();return t?[...ICE,{urls:String(t.urls).split(/[\s,]+/).filter(Boolean),username:t.u||'',credential:t.p||''}]:ICE};
 const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const canShare=!!navigator.mediaDevices?.getDisplayMedia&&!MOBILE;
 const gUM=c=>navigator.mediaDevices.getUserMedia(c);
@@ -362,13 +366,26 @@ const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-')
 const ub64=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pack(o){const s=new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'));return b64u(await new Response(s).arrayBuffer())}
 async function unpack(t){const s=new Blob([ub64(t)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(s).text())}
-async function sig(o){if(!C.code)return;const z=await pack({...o,from:me,name:C.name}),parts=z.match(/.{1,3200}/g)||[''],id=rid().slice(0,6);
-  for(let i=0;i<parts.length;i++){const r=await fetch(NT+TOP(C.code),{method:'POST',body:`${id}|${i}|${parts.length}|${parts[i]}`});if(!r.ok)throw new Error('eşleşme sunucusu '+r.status)}}
-function subscribe(code,on){const buf={};const es=new EventSource(`${NT}${TOP(code)}/sse?since=${Math.floor(Date.now()/1000)-2}`);
-  es.onmessage=async e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event&&d.event!=='message')return;const[id,i,n,part]=String(d.message||'').split('|');if(!part)return;
-    const b=buf[id]||(buf[id]={n:+n,p:[]});b.p[+i]=part;if(b.p.filter(Boolean).length<b.n)return;delete buf[id];
-    try{const m=await unpack(b.p.join(''));if(m.from!==me)on(m)}catch(er){console.warn('toplantı sinyal',er)}};
-  return new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('Eşleşme sunucusuna bağlanılamadı (internet?)')),9000);es.onopen=()=>{clearTimeout(t);res(es)};es.onerror=()=>{}})}
+/* eşleşme: asıl yol Firebase (toplanti/<kod>/sig — sunucu zamanlı, istek sınırı yok); tek parçalık mesajlar eski sürümler için ntfy.sh'a da (hatası sessiz) */
+const SIG={seen:new Set(),mine:[]},sigCol=(f,c)=>f.collection('toplanti').doc(c).collection('sig');
+const withT=(p,ms,msg)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(msg)),ms))]);
+async function sig(o){if(!C.code)return;const code=C.code,mid=rid()+rid(),z=await pack({...o,from:me,name:C.name,mid});
+  const fsW=withT(Chat.db().then(f=>sigCol(f,code).doc(mid).set({f:me,to:o.to||'',z,at:firebase.firestore.FieldValue.serverTimestamp()})),9000,'zaman aşımı').then(()=>{SIG.mine.push([code,mid])});
+  const nt=z.length<=3200?fetch(NT+TOP(code),{method:'POST',body:`${mid.slice(0,6)}|0|1|${z}`}).then(r=>{if(!r.ok)throw new Error('ntfy '+r.status)}):Promise.reject(new Error('büyük'));
+  const r=await Promise.allSettled([fsW,nt]);if(r[0].status==='rejected'&&r[1].status==='rejected')throw new Error('eşleşme sunucusuna ulaşılamadı ('+(r[0].reason?.message||'')+')')}
+function sigHandle(z,on){return unpack(z).then(m=>{if(m.from===me||(m.mid&&SIG.seen.has(m.mid)))return;if(m.mid)SIG.seen.add(m.mid);on(m)}).catch(e=>console.warn('toplantı sinyal',e))}
+function subscribe(code,on){let un=null,es=null,ok=false;const h={close(){try{un?.()}catch{}try{es?.close()}catch{}}};
+  return new Promise((res,rej)=>{const t=setTimeout(()=>{if(!ok){h.close();rej(new Error('Eşleşme sunucusuna bağlanılamadı (internet?)'))}},12000),done=()=>{if(ok)return;ok=true;clearTimeout(t);res(h)};
+    /* Firebase: ilk sunucu anlık görüntüsündekiler (önceden kalanlar) atlanır, sonra gelen her yeni belge işlenir — saat farkından etkilenmez */
+    Chat.db().then(f=>{let ready=false;un=sigCol(f,code).orderBy('at','desc').limit(40).onSnapshot({includeMetadataChanges:true},snap=>{
+      if(!ready){if(snap.metadata.fromCache)return;ready=true;done();const old=Date.now()-36e5;snap.docs.forEach(d=>{const a=d.data().at;if(a&&a.toMillis()<old)d.ref.delete().catch(()=>{})});return}
+      snap.docChanges().forEach(ch=>{if(ch.type!=='added')return;const d=ch.doc.data();if(!d||d.f===me||(d.to&&d.to!==me))return;sigHandle(d.z,on)})},e=>console.warn('sinyal (Firebase)',e))}).catch(e=>console.warn('sinyal (Firebase)',e));
+    /* ntfy.sh: eski sürümden katılanlar için */
+    try{es=new EventSource(`${NT}${TOP(code)}/sse?since=${Math.floor(Date.now()/1000)-2}`);const buf={};es.onopen=done;es.onerror=()=>{};
+      es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event&&d.event!=='message')return;const[id,i,n,part]=String(d.message||'').split('|');if(!part)return;
+        const b=buf[id]||(buf[id]={n:+n,p:[]});b.p[+i]=part;if(b.p.filter(Boolean).length<b.n)return;delete buf[id];sigHandle(b.p.join(''),on)}}catch{}})}
+/* kendi eşleşme mesajlarını sil (ayrılınca) */
+function sigClean(){const l=SIG.mine.splice(0);if(l.length)Chat.db().then(f=>l.forEach(([c,id])=>sigCol(f,c).doc(id).delete().catch(()=>{}))).catch(()=>{})}
 const iceDone=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})});
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>ALPH[x%ALPH.length]).join('');
 const parseCode=v=>{v=String(v||'').trim();const m=v.match(/(?:oda|sohbet)=([A-Z0-9]{6})/i);if(m)return m[1].toUpperCase();v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');return v.length===6?v:''};
@@ -467,7 +484,7 @@ const C={code:'',name:lsg('toplanti:name',''),es:null,t0:0,in:false,side:'',unre
 const P=new Map();
 
 function peer(id,name,init){let p=P.get(id);if(p)return p;
-  const pc=new RTCPeerConnection({iceServers:ICE,bundlePolicy:'max-bundle'});
+  const pc=new RTCPeerConnection({iceServers:iceServers(),bundlePolicy:'max-bundle'});
   const dc=pc.createDataChannel('ctl',{negotiated:true,id:0,ordered:true});
   p={id,name:name||'Katılımcı',pc,dc,polite:me<id,making:false,ignore:false,st:{},streams:new Map(),tr:false,aS:null,vS:null,sS:null,sA:null,an:null,lvl:0,at:Date.now(),fail:0,stats:{}};
   P.set(id,p);
@@ -475,11 +492,15 @@ function peer(id,name,init){let p=P.get(id);if(p)return p;
   pc.onnegotiationneeded=()=>negotiate(p);
   pc.onsignalingstatechange=()=>{if(pc.signalingState==='stable')tuneSenders(p)};
   pc.onconnectionstatechange=()=>{const s=pc.connectionState;
-    if(s==='connected'){p.fail=0;clearTimeout(p.dt)}
+    if(s==='connected'){p.fail=0;clearTimeout(p.dt);clearTimeout(p.kt);p.slow=false}
     else if(s==='failed'){if(p.fail++<2)pc.restartIce?.();else toast(`${p.name} ile bağlantı kurulamadı. Ağlarınızdan biri doğrudan bağlantıyı engelliyor olabilir.`)}
     else if(s==='disconnected'){clearTimeout(p.dt);p.dt=setTimeout(()=>{if(pc.connectionState!=='connected')drop(id,'bağlantı koptu')},20000)}
     paintAll()};
   dc.onopen=()=>{sendState(p);Watch.hello(p)};
+  /* takılırsa: 12 sn'de cevap yoksa teklifi yeniden gönder (eşleşme mesajı kaybolmuş olabilir), 30 sn'de kullanıcıya söyle */
+  const kick=n=>{p.kt=setTimeout(()=>{if(!P.has(id)||pc.connectionState==='connected')return;
+    if(n<2){if(!p.polite||init)try{pc.restartIce()}catch{}else sig({t:'hello',to:id}).catch(()=>{});kick(n+1)}
+    else{p.slow=true;paintAll();toast(`${p.name} ile bağlantı kurulamıyor. Ağlarınızdan biri doğrudan bağlantıyı engelliyor olabilir.`,'Tekrar dene',()=>{drop(id,'');sig({t:'hello'}).catch(()=>{})})}},n?9000:12000)};kick(0);
   dc.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}onMsg(p,m)};
   if(init)addTracks(p);
   paintAll();return p}
@@ -578,7 +599,7 @@ function tileEl(k){let t=TL.get(k);if(t)return t;const el=document.createElement
 function setSrc(t,s){if(t.src===s)return;t.src=s;t.v.srcObject=s;if(s)t.v.play().catch(()=>{})}
 function tiles(){const list=[{k:'me',me:1,name:C.name||'Sen',lbl:(C.name||'Sen')+' (sen)',s:L.cam?(L.camPrev&&L.camPrev.getVideoTracks()[0]===L.cam?L.camPrev:(L.camPrev=new MediaStream([L.cam]))):null,mic:!!(L.micOn&&L.raw),lvl:()=>L.micOn?level(L.an):0}];
   P.forEach(p=>{const cs=camOf(p),ok=p.pc.connectionState==='connected';
-    list.push({k:p.id,p,name:p.name,lbl:p.name,s:p.st.cam===false?null:vidOf(cs),mic:p.st.mic!==false,lvl:()=>level(p.an),stt:ok?'':p.pc.connectionState==='failed'?'Bağlanamadı':'Bağlanıyor…'});
+    list.push({k:p.id,p,name:p.name,lbl:p.name,s:p.st.cam===false?null:vidOf(cs),mic:p.st.mic!==false,lvl:()=>level(p.an),stt:ok?'':p.pc.connectionState==='failed'||p.slow?'Bağlanamadı':'Bağlanıyor…'});
     const ss=scrOf(p);if(p.st.scr&&ss)list.push({k:p.id+':s',p,scr:1,name:p.name,lbl:p.name+' · ekran',s:ss,mic:true})});
   const wt=Watch.tile();if(wt)list.push(wt);
   if(L.scr)list.push({k:'me:s',me:1,scr:1,name:C.name,lbl:'Senin ekranın',s:L.scrPrev&&L.scrPrev.getVideoTracks()[0]===L.scr.v?L.scrPrev:(L.scrPrev=new MediaStream([L.scr.v])),mic:true});
@@ -693,9 +714,10 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
   C.name=($('#nm')?.value||C.name||'').trim()||'Misafir';lss('toplanti:name',C.name==='Misafir'?'':C.name);
   ensureCtx();if(!L.raw&&L.micOn)await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false});
   try{C.es?.close();C.es=await subscribe(C.code,onSig)}catch(e){if(lm){lm.textContent=e.message;lm.className='msg err'}if(b)b.disabled=false;return}
+  SIG.seen.clear();
   C.in=true;C.t0=Date.now();CC.reset();try{People.callState(true)}catch{}C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
   C.bye=`${rid().slice(0,6)}|0|1|${await pack({t:'bye',from:me,name:C.name})}`;
-  sig({t:'hello'}).catch(e=>toast('Eşleşme mesajı gönderilemedi: '+e.message));callUI();
+  sig({t:'hello'}).catch(e=>toast('Eşleşme mesajı gönderilemedi — internetini kontrol et. ('+e.message+')'));callUI();
   /* kaçan "merhaba"lar için: yalnızsan bir iki kez daha */
   [3500,10000].forEach(ms=>setTimeout(()=>{if(C.in&&!P.size)sig({t:'hello'}).catch(()=>{})},ms));
   try{C.lock=await navigator.wakeLock?.request('screen')}catch{}}
@@ -857,7 +879,12 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <label class="lb" for="stNm">Görüneceğin ad</label><input class="in" id="stNm" maxlength="40" autocomplete="name" value="${esc(C.name||'')}" placeholder="Adın">`;
     $('#stNm')?.addEventListener('input',e=>{C.name=e.target.value.trim();lss('toplanti:name',C.name)})}
   else{b.innerHTML=`<div class="stt" id="stt"><p class="sd-e">Ölçülüyor…</p></div>
-      <p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları ntfy.sh üzerinden geçer. Grup sohbeti bulutta saklanır; bağlantıyı bilen herkes okuyabilir. Özel mesajları sadece iki arkadaş görebilir. Toplantı kaydı sadece kaydı alanın bilgisayarına kaydedilir. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p>`;
+      <p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları Firebase üzerinden geçer (görüşme bitince silinir). Grup sohbeti bulutta saklanır; bağlantıyı bilen herkes okuyabilir. Özel mesajları sadece iki arkadaş görebilir. Toplantı kaydı sadece kaydı alanın bilgisayarına kaydedilir. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p>`;
+    const tc=turnCfg()||{};b.insertAdjacentHTML('beforeend',`<span class="lb">Aktarıcı sunucu (TURN) — isteğe bağlı</span>
+      <p class="hint">Çoğu ağda gerek yok. Arkadaşınla “Bağlanıyor…”da kalıyorsanız (ör. mobil veri, okul/şirket ağı) ücretsiz bir aktarıcı hesabı (metered.ca “Open Relay” ya da Cloudflare TURN) açıp bilgilerini buraya yaz — sadece birinizin girmesi çoğu zaman yeter. Bilgiler sadece bu cihazda durur.</p>
+      <input class="in" id="tuU" placeholder="turn:adres:3478  (birden çoksa boşlukla)" aria-label="TURN adresi" value="${esc(tc.urls||'')}" spellcheck="false" style="margin-top:8px">
+      <div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="tuN" placeholder="Kullanıcı adı" aria-label="TURN kullanıcı adı" value="${esc(tc.u||'')}" autocomplete="off"><input class="in" id="tuP" type="password" placeholder="Şifre" aria-label="TURN şifresi" value="${esc(tc.p||'')}" autocomplete="off"></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" data-a="tusave">Kaydet ve dene</button>${tc.urls?'<button class="btn sm sec" data-a="tudel">Kaldır</button>':''}</div><p class="hint" id="tuM" role="status"></p>`);
     const t=async()=>{const e=$('#stt');if(!e)return;e.innerHTML=P.size?(await Promise.all([...P.values()].map(statRow))).join(''):'<p class="sd-e">Görüşmede başka kimse yok.</p>';SH.t=setTimeout(t,1000)};t()}
   devPaint();if(pg)stPrev()}
 /* ayarlar sayfasında durum/altyazı değişince sekme yeniden çizilir */
@@ -881,6 +908,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   if(b.dataset.sr){S.scrRes=+b.dataset.sr;save();shareApply();shPaint();return}
   if(b.dataset.sht){SH.tab=b.dataset.sht;if(L.monWant)monSet(false);else monitor(false);shPaint();return}
   if(a==='new'){location.hash='oda='+newCode()}
+  else if(a==='tudel'){localStorage.removeItem('toplanti:turn');toast('Aktarıcı kaldırıldı');shPaint();return}
+  else if(a==='tusave'){const u=$('#tuU').value.trim(),m=$('#tuM');if(!/^turns?:/i.test(u)){m.textContent='Adres turn: ya da turns: ile başlamalı.';return}
+    lss('toplanti:turn',{urls:u,u:$('#tuN').value.trim(),p:$('#tuP').value});m.textContent='Deneniyor…';
+    const ok=await new Promise(res=>{const pc=new RTCPeerConnection({iceServers:iceServers().slice(1),iceTransportPolicy:'relay'});pc.createDataChannel('t');let got=false;
+      pc.onicecandidate=e=>{if(e.candidate?.candidate&&/ typ relay /.test(e.candidate.candidate)&&!got){got=true;res(true);pc.close()}};pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>res(false));setTimeout(()=>{if(!got){res(false);pc.close()}},8000)});
+    m.textContent=ok?'Çalışıyor ✓ Bir sonraki görüşmede kullanılacak.':'Aktarıcıya ulaşılamadı — adres, kullanıcı adı ya da şifre yanlış olabilir.';return}
   else if(a==='pen'){Pen.toggle();return}
   else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash=(/sohbet=/i.test(v)?'sohbet=':'oda=')+c}
   else if(a==='newchat'){location.hash='sohbet='+newCode()}
@@ -934,7 +967,7 @@ addEventListener('keydown',e=>{const typing=e.target.closest?.('input,textarea,s
 addEventListener('keyup',e=>{if(ptt&&e.code==='Space'){ptt=false;L.micOn=false;L.proc.enabled=false;paintDock();bcast()}});
 document.addEventListener('pointerdown',()=>{if(L.ctx?.state==='suspended')L.ctx.resume().catch(()=>{})},{passive:true});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&C.in&&(!C.lock||C.lock.released))try{C.lock=await navigator.wakeLock?.request('screen')}catch{}});
-addEventListener('pagehide',()=>{if(C.in&&C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
+addEventListener('pagehide',()=>{if(!C.in)return;P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});if(C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
 
 /* ── toast ── */
 let TT=0;
@@ -945,7 +978,7 @@ function toast(msg,act,fn){$('.toast')?.remove();const t=document.createElement(
 /* ── ayrılma ── */
 function leaveQuiet(){C.isl=null;if(!C.in){miniBar();return}Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
-  [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;clearInterval(C.timer);clearTimeout(C.st);
+  [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
 function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
 function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');

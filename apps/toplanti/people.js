@@ -207,12 +207,13 @@ const People=(()=>{
         <div class="wi-l" id="wil" hidden></div></div></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});
     if(ST.inv)invPaint();
+    if(!RM())[...$('#pane .wlc').children].forEach((e,i)=>e.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:480,delay:60+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
     if(!MOBILE&&innerWidth>760)setTimeout(()=>{if(!$('.wj')||document.activeElement?.closest?.('input,textarea,[contenteditable]'))return;c.focus()},60);
     paint()}
   function invPaint(){const el=$('#wil');if(!el)return;const u=link(ST.inv);el.hidden=false;
     el.innerHTML=`<div class="wi-u"><span class="mono" title="${esc(u)}">${esc(u.replace(/^https?:\/\//,''))}</span><button class="btn sm" data-p="wcopy">${ic('copy')}Kopyala</button>${navigator.share?`<button class="btn sm" data-p="wshare">Paylaş</button>`:''}</div>
       <p class="hint">Bağlantıyı alan herkes hesapsız, misafir olarak katılır. Kod: <b class="mono">${fmtCode(ST.inv)}</b></p>
-      <button class="btn pri" data-p="wgo">${ic('video')}Toplantıya gir</button>`}
+      <button class="btn pri" data-p="wgo">${ic('video')}Toplantıya gir</button>`;if(!RM())el.animate([{opacity:0,translate:'0 -6px',scale:'.98'},{opacity:1,translate:'0 0',scale:'1'}],{duration:340,easing:'cubic-bezier(.2,1.1,.3,1)'})}
   async function copyInv(){const u=link(ST.inv);try{await navigator.clipboard.writeText(u);toast('Davet bağlantısı kopyalandı — istediğine gönder')}catch{const sp=$('.wi-u span');if(sp)getSelection().selectAllChildren(sp);toast('Kopyalanamadı — bağlantı seçili, Ctrl+C ile kopyala')}}
   function openChat(k){const sh=shell();sh.classList.add('open');ST.open=k;const pane=$('#pane');pane.innerHTML='<div class="ch-host" id="chh"></div>';Chat.mount($('#chh'),k,'full');
     document.title=Chat.titleOf(k)+' · Toplantı';paint();if(!RM()&&MOBILE===false&&innerWidth>760)pane.firstChild.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}
@@ -265,7 +266,7 @@ const People=(()=>{
           <p class="msg" id="fam" role="status" aria-live="polite"></p><button class="lnk sb-share" data-p="share">${ic('copy')}Profil bağlantımı kopyala</button>`:''}
         <div class="sb-l" id="sbl"></div>`}
     const bd=$('.sb-bd',sb);if(bd){bd.hidden=!nreq;bd.textContent=nreq}
-    const l=$('#sbl',sb);if(l){const h=tab==='friends'?listFriends():listChats();if(l._h!==h){l._h=h;l.innerHTML=h}}}
+    const l=$('#sbl',sb);if(l){const h=tab==='friends'?listFriends():listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;l.innerHTML=h;if(first&&!RM())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}}
 
   /* olaylar */
   document.addEventListener('click',async e=>{if(e.target.closest('.pmp button'))setTimeout(()=>Chat.closePop());const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const a=b.dataset.p,u=b.dataset.u;

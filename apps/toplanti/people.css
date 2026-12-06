@@ -25,7 +25,8 @@
 /* liste */
 .sb-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 8px 18px}
 .sb-r{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;text-align:left;transition:background .15s}
-button.sb-r:hover,.sb-r.fr:hover{background:var(--sf)}.sb-r.on{background:var(--sf2)}
+button.sb-r:hover,.sb-r.fr:hover{background:var(--sf)}
+.sb-r .ava{transition:scale .3s var(--spring)}button.sb-r:hover .ava{scale:1.06}button.sb-r:active{scale:.985}.sb-r.on{background:var(--sf2)}
 .sb-rb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:0;border-radius:12px}
 .sb-av{position:relative;flex:none;display:grid}.sb-av .ava{width:48px;font-size:17px}
 .sb-on{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2.5px var(--bg)}
@@ -118,3 +119,8 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
   .sb{width:100%;border:0}.shell.open .sb{display:none}.shell:not(.open) .pane{display:none}
   .sb-ok,.sb-tx{height:40px}.sb-ib{width:44px;height:44px}
 }
+
+/* hareket: sekme vurgusu, düğmeler */
+.sb-acts .btn,.wi-b .btn,.wj .go{transition:background .15s,scale .25s var(--spring),translate .25s var(--spring)}
+.sb-acts .btn:hover,.wi-b .btn:hover,.wj .go:hover{translate:0 -1px}.sb-acts .btn:active,.wi-b .btn:active,.wj .go:active{scale:.96;translate:0 0}
+.logo{transition:rotate .5s var(--spring),scale .5s var(--spring)}.wl .logo:hover{rotate:-8deg;scale:1.08}

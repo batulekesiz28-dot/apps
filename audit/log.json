@@ -8102,5 +8102,18 @@
    {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Telefonda “Aranıyor” penceresi üstteki toplantı kodunu örtüyordu", "fix": "Telefonda başlığın altına indi"},
    {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Kopyalama olmazsa tarayıcının kutusu ekranı kilitliyordu", "fix": "Bağlantı seçili kalıyor, Ctrl+C ile kopyalanır"}
   ]
+ },
+ {
+  "at": "2026-12-06",
+  "change": "Toplantı: ses kesilmeleri için düzeltmeler — her ses paketi bir öncekinin yedeğini taşıyor (Wi-Fi'de kaybolan paket sesi kesmez), dinleyen tarafta küçük bir tampon, ses işleme daha geniş arabellek, yavaş bilgisayarda hafif gürültü engellemeye kendiliğinden geçiş, “En güçlü” modda kelime sonları kesilmiyor. Ses kalitesi: yapay zekâ gürültü engelleme sesi telefon gibi boğuyordu, tizler (s, ş, nefes) geri geldi. Toplantıdayken sol üstteki oktan ana menüye dönebilirsin; görüşme sürer, üstte yeşil şerit çıkar, dokununca geri dönersin. Yeni: Efektler — 9 hazır ses efekti (Tada, Alkış, Ba dum tss…), her birine tuş atanabilir, kendi seslerini ekleyebilirsin (sadece bu cihazda), çalınca herkes duyar ve senin kutucuğunda emoji uçar. Daha çok animasyon: kutucuklar katılınca/ayrılınca kayarak yer değiştirir, konuşanın resmi nefes alır, düğmeler ve listeler akıcı.",
+  "scores": {
+   "toplanti telefon": {"before": 100, "after": 100},
+   "toplanti masaüstü": {"before": 100, "after": 100}
+  },
+  "items": [
+   {"app": "toplanti", "sev": "error", "status": "fixed", "text": "Telefonda alt düğme çubuğu ekrandan taşıyordu", "fix": "Dar ekranda düğmeler küçüldü, ekran paylaş gizlendi (telefon zaten paylaşamaz)"},
+   {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Yeşil görüşme şeridindeki beyaz yazı zor okunuyordu", "fix": "Yeşil koyulaştırıldı"},
+   {"app": "toplanti", "sev": "warn", "status": "open", "text": "Ses düzeltmeleri gerçek iki kişilik görüşmede denenmedi (ölçümler sentezlenmiş konuşmayla yapıldı)"}
+  ]
  }
 ]

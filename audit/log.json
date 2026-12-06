@@ -9029,5 +9029,18 @@
     "text": "Exe imzasız: Windows ilk açılışta “tanınmayan uygulama” uyarısı verir (Ek bilgi → Yine de çalıştır)."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T22:30:00+03:00",
+  "change": "Toplantı: açılan resimlerde çift tıkla yakınlaştır (tekerlek, iki parmak, sürükle de çalışır); GIF'ler de aynı ekranda açılıyor. Windows uygulaması ilk açılışta “Masaüstüne simge eklensin mi?” diye soruyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Masaüstü simgesi sorusu gerçek Windows'ta denenmedi."
+   }
+  ]
  }
 ]

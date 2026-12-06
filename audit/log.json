@@ -8056,5 +8056,23 @@
     "fix": "İlk kullanımda telefondan bir fotoğraf gönderip bilgisayarda bak"
    }
   ]
+ },
+ {
+  "at": "2026-12-06",
+  "change": "Yeni uygulama: Toplantı — kendi görüntülü toplantı uygulaman (Teams/Zoom gibi). Bağlantıyı paylaş, hesap gerekmez. Yapay zekâ gürültü engelleme (klavye, fan, köpek sesi gider), ses kalitesi modları (Konuşma, Yüksek kalite, Müzik · stereo), 60 kare/sn ve 1080p ekran paylaşımı (gelen ekranda gerçek çözünürlük ve kare hızı yazar), sohbet, kişiler, sessizdeyken konuşursan uyarı, Boşluk'a basılı tutup konuş.",
+  "scores": {
+   "toplanti telefon": {"before": 0, "after": 100},
+   "toplanti masaüstü": {"before": 0, "after": 99}
+  },
+  "items": [
+   {"app": "toplanti", "sev": "error", "status": "fixed", "text": "“Ayrıl” düğmesinin yazısı kırmızı üstünde zor okunuyordu", "fix": "Alt bardaki yazılar ayarlar başlıklarıyla aynı sınıfı kullanıyordu; ayrıldı, beyaz yazı + koyu kırmızı"},
+   {"app": "toplanti", "sev": "error", "status": "fixed", "text": "Tek başınayken “Davet et” kutusu kendi görüntünün adını örtüyordu", "fix": "Kutuya yer ayrıldı"},
+   {"app": "toplanti", "sev": "error", "status": "fixed", "text": "“Ekranın paylaşılıyor” katmanı ad etiketinin üstüne biniyordu", "fix": "Ortada küçük bir etiket, görüntü kararıyor"},
+   {"app": "toplanti", "sev": "error", "status": "fixed", "text": "Telefonda tam ekran düğmesi görünmüyordu (üstüne gelme yok)", "fix": "Dokunmatikte hep görünür"},
+   {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Telefonda küçük dokunma alanları (kod, bağlantı, anahtar)", "fix": "En az 40px"},
+   {"app": "toplanti", "sev": "warn", "status": "kabul", "text": "Ayarlar penceresi arkadaki ekranı örtüyor", "fix": "Bilerek: açılır pencere"},
+   {"app": "toplanti", "sev": "warn", "status": "open", "text": "Gerçek mikrofonla gürültü engelleme buradan denenemedi (sentetik gürültüyle ~40 dB azaldı)", "fix": "İlk toplantıda Ayarlar › Ses › Kendini dinle ile dene"},
+   {"app": "toplanti", "sev": "warn", "status": "open", "text": "Aracı (TURN) sunucu yok: çok sıkı şirket/okul ağlarında bağlanmayabilir", "fix": "Gerekirse ücretsiz bir TURN eklenir"}
+  ]
  }
 ]

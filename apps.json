@@ -128,6 +128,13 @@
    "desc": "Ekran yansıtma: bilgisayar ekranını televizyona ya da başka cihaza, telefon kamerasını bilgisayara kodla yansıt · telefon ekranı için Smart View / AirPlay rehberi"
   },
   {
+   "slug": "toplanti",
+   "name": "Toplantı",
+   "icon": "video",
+   "color": "teal",
+   "desc": "Görüntülü toplantı ve görüşme (Teams, Zoom, Meet gibi): bağlantıyla katıl, hesap gerekmez · yapay zekâ gürültü engelleme · yüksek kalite ve stereo müzik ses modları · 60 kare/sn ekran paylaşımı · sohbet · kamera, mikrofon, görüntülü arama"
+  },
+  {
    "slug": "araba",
    "name": "Asfalt",
    "icon": "car",

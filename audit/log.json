@@ -8210,5 +8210,69 @@
     "text": "Oyun durumu için bilgisayarda Jarvis açık olmalı"
    }
   ]
+ },
+ {
+  "at": "2026-12-06T19:14:40.661Z",
+  "change": "Toplantı: kendi kameranı istediğin yere sürükle, sağ üstte Gladyatör modu (konuştukça karakterler dövüşür), Stüdyo ses düğmesi (yakın, net, temiz ses), en düşük gecikme ayarı, 120 kare/sn ekran paylaşımı, Jarvis olmadan ekranın üstüne çizim, görüşmeden çıkınca “Görüşmeye dön” hapı ve küçük adaya dokununca geri dönüş",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti görüşme telefon": {
+    "before": 80,
+    "after": 100
+   },
+   "toplanti görüşme bilgisayar": {
+    "before": 98,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda Stüdyo ses düğmesiyle alt şerit ekrandan taşıyordu",
+    "fix": "Telefonda düğme Ayarlar → Ses’te"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda Arena düğmesi adanın altında kalıyordu",
+    "fix": "Toplantı kodunun yanına alındı"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Açık Arena düğmesinde yazı kontrastı sınırdaydı",
+    "fix": "Daha koyu altın zemin"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Görüşmeden çıkınca geri dönmenin yolu yoktu",
+    "fix": "3 dakika “Görüşmeye dön” hapı; küçük ada da görüşmeye götürür"
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "open",
+    "text": "Başkasının bilgisayarını yönetmek tarayıcıda Jarvis olmadan yapılamaz (güvenlik sınırı); izin penceresi yine sorar"
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "open",
+    "text": "120 kare/sn için iki tarafın da hızlı interneti ve 120 Hz ekran gerekir"
+   }
+  ]
  }
 ]

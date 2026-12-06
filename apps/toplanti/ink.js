@@ -56,7 +56,7 @@ const Ink=(()=>{
   /* kutucuklar yeniden çizilince: kanvas + düğme durumu */
   function paint(){TL.forEach((t,k)=>{const scr=/:s$/.test(k);if(scr)cv(t.el);t.el.classList.toggle('pen',ST.on===k);
       const b=t.el.querySelector('[data-a=ink]');if(b){b.setAttribute('aria-pressed',ST.on===k);b.dataset.tip=ST.on===k?'Çizimi bitir (Esc)':'Ekranın üstüne çiz'}});
-    if(ST.on&&!TL.has(ST.on))ST.on='';loop()}
+    if(ST.on&&!TL.has(ST.on))ST.on='';loop();if(typeof Pen!=='undefined')Pen.paint()}
   addEventListener('keydown',e=>{if(e.key==='Escape'&&ST.on&&!RC.taking()){ST.on='';paint()}});
   return{recv,paint,toggle,box,norm,get on(){return ST.on},sendAll}})();
 
@@ -163,22 +163,34 @@ const Pen=(()=>{
         else if(m.t==='drawst'){if(m.none){ST.why=m.why||'';ST.on=false;ST.info=null}else{ST.info=m;ST.on=!!m.on}paint()}};
       ws.onclose=()=>{if(!done)fin('Jarvis bağlantısı kapandı');if(ST.ws===ws){ST.ws=null;ST.on=false;ST.info=null;paint()}}});
     return ST.conn}
-  async function toggle(on){const ws=await connect();
-    if(!ws){toast(ST.why+' — ekrana çizmek için Jarvis gerekli.','Nasıl?',()=>{location.hash='ayarlar/cz'});return}
+  /* JARVIS'SİZ ÇİZİM (varsayılan): görüşmede paylaşılan bir ekran varsa uygulamanın kendi kalemi (Ink) açılır — kendi paylaşımınsa o kutucuk büyür,
+     çizgiler herkesin ekranında paylaşılan görüntünün üstünde görünür. Jarvis yalnızca uygulamanın DIŞINDA, gerçek ekranın üstüne çizmek için (isteğe bağlı). */
+  const inkKey=()=>{if(TL.has('me:s'))return'me:s';const f=focusKeys().find(k=>/:s$/.test(k));return f||[...TL.keys()].find(k=>/:s$/.test(k))||''};
+  async function toggle(on){
+    if(C.in){const k=inkKey();
+      if(k){const want=on==null?Ink.on!==k:!!on;Ink.toggle(k,want);
+        if(want&&k==='me:s'&&C.pin!=='me:s'){ST.pin0=C.pin||'';C.pin='me:s';paintAll()}
+        paint();return}
+      if(!ST.ws){toast('Çizmek için önce ekranını paylaş — çizdiklerini herkes paylaştığın ekranın üstünde görür','Paylaş',()=>$('[data-a=share]')?.click());return}}
+    const ws=ST.ws?.readyState===1?ST.ws:Date.now()-ST.tried>4000?await connect():null;
+    if(!ws){toast(C.in?'Çizmek için önce ekranını paylaş':'Görüşmede ekranını paylaşınca, paylaştığın ekranın üstüne çizebilirsin');return}
     if(ST.info===null&&ST.why){toast(ST.why);return}
     ws.send(JSON.stringify(on==null?{t:'draw'}:{t:'draw',on:!!on}))}
   function set(k,v){if(ST.ws?.readyState===1)ST.ws.send(JSON.stringify({t:'draw',set:{[k]:v}}))}
-  function paint(){$$('[data-a=pen]').forEach(b=>{b.setAttribute('aria-pressed',String(ST.on));if(b.closest('.schip'))b.textContent=ST.on?'Çiziliyor':'Çiz'});
+  function paint(){const on=ST.on||!!Ink.on;
+    if(ST.pin0!=null&&Ink.on!=='me:s'){if(C.pin==='me:s'){C.pin=ST.pin0;ST.pin0=null;paintAll()}else ST.pin0=null}
+    $$('[data-a=pen]').forEach(b=>{if(b.closest('.pz'))return;b.setAttribute('aria-pressed',String(on));if(b.closest('.schip'))b.textContent=on?'Çiziliyor':'Çiz'});
     const b=$('#shb .pz');if(b)settings(b.parentNode)}
   /* Ayarlar → Ekrana çiz */
   function settings(b){const i=ST.info,ok=!!(ST.ws&&i);if(!ST.ws&&!ST.conn&&Date.now()-ST.tried>4000)connect();
     const hk=i?.hk||'Ctrl+Alt+D';
-    b.innerHTML=`<div class="pz">${ok?`<div class="opt"><div><b>Ekrana çizim</b><small>${ST.on?'Açık — ekranın üstünde araç çubuğu var.':'Kapalı'} Her yerden <b>${esc(hk)}</b> ile aç/kapat.</small></div><button class="sw" role="switch" data-a="pen" aria-checked="${ST.on}" aria-label="Ekrana çizimi aç/kapat"></button></div>
+    b.innerHTML=`<div class="pz">${ok?`<div class="opt"><div><b>Ekrana çizim</b><small>${ST.on?'Açık — ekranın üstünde araç çubuğu var.':'Kapalı'} Her yerden <b>${esc(hk)}</b> ile aç/kapat.</small></div><button class="sw" role="switch" data-pz="jv" aria-checked="${ST.on}" aria-label="Ekrana çizimi aç/kapat"></button></div>
       <div class="opt"><div><b>Çizimler kendiliğinden solsun</b><small>Lazer kalem gibi: her çizgi 3 saniye sonra kaybolur.</small></div><button class="sw" role="switch" data-pz="fade" aria-checked="${!!i.fade}" aria-label="Çizimler kendiliğinden solsun"></button></div>
       <span class="lb">Kalem rengi</span><div class="pz-c" role="radiogroup" aria-label="Kalem rengi">${COLS.map((c,k)=>`<button role="radio" data-pz="col" data-v="${c}" aria-checked="${i.col===c}" aria-label="${CN[k]}" data-tip="${CN[k]} (${k+1})" style="--c:${c}"></button>`).join('')}</div>`
-     :`<div class="pz-e"><b>${ST.conn?'Jarvis aranıyor…':esc(ST.why||'Jarvis bekleniyor')}</b><p>Ekrana çizim, Toplantı kapalıyken de çalışsın diye bilgisayarındaki <b>Jarvis</b> programıyla yapılır (Windows). Jarvis açıkken Ctrl+Alt+D'ye bas ya da buradaki düğmeyi kullan.</p>
-      <div class="pz-a"><a class="btn sm pri" href="../jarvis/" target="_blank" rel="noopener">Jarvis'i kur / aç</a><button class="btn sm sec" data-pz="retry">Tekrar dene</button></div></div>`}
-      <p class="note">Nasıl kullanılır: sürükleyerek çiz · <b>1–6</b> renk · <b>P</b> kalem, <b>A</b> ok, <b>R</b> kutu, <b>E</b> silgi · sağ tık ya da Ctrl+Z geri al · <b>C</b> temizle · <b>M</b> fare modu (tıklamalar alttaki uygulamaya geçer, çizimler kalır) · <b>Esc</b> kapat. Ekranını paylaşırken çizdiklerini karşı taraf da görür; çizimler hiçbir yere kaydedilmez.</p></div>`}
+     :`<div class="pz-e"><b>Uygulama dışında çizim kapalı</b><p>İstersen bilgisayarındaki <b>Jarvis</b> ile Toplantı kapalıyken de gerçek ekranının üstüne çizebilirsin (isteğe bağlı, Windows).</p>
+      <div class="pz-a"><a class="btn sm sec" href="../jarvis/" target="_blank" rel="noopener">Jarvis'i kur / aç</a><button class="btn sm sec" data-pz="retry">Tekrar dene</button></div></div>`}
+      <p class="note"><b>Jarvis gerekmez:</b> görüşmede ekranını paylaşırken şeritteki <b>Çiz</b>'e ya da paylaşılan ekranın köşesindeki kaleme bas, fareyle üstüne çiz — herkes çizgiyi paylaşılan ekranın üstünde görür, 2,5 sn sonra solar. Esc ile bitir. Başkasının paylaştığı ekranın üstüne de çizebilirsin.</p>
+      <p class="note">Jarvis ile (uygulama dışında): sürükleyerek çiz · <b>1–6</b> renk · <b>P</b> kalem, <b>A</b> ok, <b>R</b> kutu, <b>E</b> silgi · sağ tık ya da Ctrl+Z geri al · <b>C</b> temizle · <b>M</b> fare modu (tıklamalar alttaki uygulamaya geçer, çizimler kalır) · <b>Esc</b> kapat. Ekranını paylaşırken çizdiklerini karşı taraf da görür; çizimler hiçbir yere kaydedilmez.</p></div>`}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const k=b.dataset.pz;
-    if(k==='retry'){ST.tried=0;ST.why='';connect();paint()}else if(k==='fade')set('fade',!ST.info?.fade);else if(k==='col')set('col',b.dataset.v)});
-  return{toggle,settings,connect,get on(){return ST.on},get ver(){return ST.v||''},get ws(){return ST.ws?.readyState===1?ST.ws:null},onGame:null}})();
+    if(k==='jv'){if(ST.ws?.readyState===1)ST.ws.send(JSON.stringify({t:'draw'}))}else if(k==='retry'){ST.tried=0;ST.why='';connect();paint()}else if(k==='fade')set('fade',!ST.info?.fade);else if(k==='col')set('col',b.dataset.v)});
+  return{toggle,settings,connect,paint,get on(){return ST.on},get ver(){return ST.v||''},get ws(){return ST.ws?.readyState===1?ST.ws:null},onGame:null}})();

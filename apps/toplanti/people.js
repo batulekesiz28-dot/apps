@@ -259,7 +259,7 @@ const People=(()=>{
       <div class="hm-b"><section class="hm-w"><p class="hm-d">${new Date().toLocaleDateString('tr',{weekday:'long',day:'numeric',month:'long'})}</p><h1>${hi}${first?', '+esc(first):''}</h1>
         <div class="hm-acts"><button class="hm-a pri" data-a="new">${ic('video')}<b>Hemen başlat</b><small>Yeni toplantı aç</small></button>
           <button class="hm-a" data-p="winv">${pi('link')}<b>Davet bağlantısı</b><small>Şimdi ya da sonra için</small></button>
-          <button class="hm-a" data-a="pen" aria-pressed="${pen}">${pi('pen')}<b>Ekrana çiz</b><small>Paylaşırken anlat · Ctrl+Alt+D</small></button></div>
+          <button class="hm-a" data-a="pen" aria-pressed="${pen}">${pi('pen')}<b>Ekrana çiz</b><small>Paylaşırken ekranın üstüne</small></button></div>
         <div class="wi-l" id="wil" hidden></div>
         <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Toplantı kodu ya da bağlantısı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
           <input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="${ST.user?'Adın':'Görüneceğin ad'}" aria-label="Adın" value="${esc(nm)}"><button class="btn pri go">Katıl</button></form>

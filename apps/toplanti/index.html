@@ -270,7 +270,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="chat.css?v=20261206s">
 <link rel="stylesheet" href="people.css?v=20261206s">
 <link rel="stylesheet" href="ink.css?v=20261206s">
-<link rel="stylesheet" href="cc.css?v=20261206s">
+<link rel="stylesheet" href="cc.css?v=20261206u">
 <link rel="stylesheet" href="watch.css?v=20261206t">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
@@ -282,7 +282,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="ink.js?v=20261206s"></script>
-<script src="cc.js?v=20261206s"></script>
+<script src="cc.js?v=20261206u"></script>
 <script src="watch.js?v=20261206t"></script>
 <script src="vox.js?v=20261206q"></script>
 <script>
@@ -728,7 +728,7 @@ function paintDock(){const d=$('#dock');if(!d)return;const mic=!!(L.micOn&&L.raw
   sb.dataset.tip=L.scr?'Paylaşımı durdur':canShare?'Ekran paylaş ya da birlikte izle':'Birlikte izle'}
   /* açılıp kapanan düğmenin simgesi yaylanır */
   [['mic',mic],['cam',!!L.cam],['share',!!L.scr]].forEach(([k,v])=>{const b=$(`[data-a=${k}]`,d);if(!b)return;const o=b.dataset.v;b.dataset.v=v;if(o!==undefined&&o!==String(v)&&!RM())$('svg.i',b)?.animate([{scale:'.55',rotate:'-12deg'},{scale:'1.15',rotate:'4deg',offset:.6},{scale:'1',rotate:'0deg'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1.2)'})});
-  const ccb=$('[data-a=cc]',d);if(ccb){ccb.innerHTML=`${ic('cc')}<span class="lb">Altyazı</span>`;ccb.setAttribute('aria-pressed',String(CC.on));ccb.classList.toggle('on-cc',CC.on);ccb.dataset.tip=CC.on?'Altyazıyı kapat':'Canlı altyazı';ccb.setAttribute('aria-label','Canlı altyazı')}CC.sync();
+  const ccb=$('[data-a=cc]',d);if(ccb){ccb.innerHTML=`${ic('cc')}<span class="lb">Altyazı</span>`;ccb.setAttribute('aria-pressed',String(CC.on));ccb.classList.toggle('on-cc',CC.on);ccb.dataset.tip=CC.on?'Altyazı ayarları':'Canlı altyazı';ccb.setAttribute('aria-label','Canlı altyazı')}CC.sync();
   ['chat','people'].forEach(k=>{const b=$(`[data-a=${k}]`,d);b.setAttribute('aria-pressed',String(C.side===k));let dot=$('.dot',b);
     const n=k==='chat'?C.unread:P.size+1;if(k==='chat'&&!n){dot?.remove();return}if(!dot){dot=document.createElement('i');dot.className='dot';b.append(dot)}dot.textContent=n>99?'99+':n})}
 /* FLIP: düzen değişince (biri katıldı/ayrıldı, ekran paylaşıldı) kutucuklar eski yerinden yenisine kayar */
@@ -843,7 +843,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='rec')Rec.toggle();
   else if(a==='sq')settings('ekr');
   else if(a==='chat'||a==='people')sideOpen(a);
-  else if(a==='cc')CC.toggle();
+  else if(a==='cc'){if(CC.on)CC.menu(b);else CC.toggle()}
   else if(a==='trs')CC.sheet();
   else if(a==='tab-chat'||a==='tab-people'||a==='tab-tr'){C.side=a.slice(4);if(C.side==='chat')C.unread=0;paintSide(true);paintDock()}
   else if(a==='sclose'){C.side='';paintSide();paintDock();requestAnimationFrame(layout)}

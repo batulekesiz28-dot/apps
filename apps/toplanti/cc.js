@@ -6,8 +6,9 @@
 const CC=(()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const LANGS=[['tr-TR','Türkçe'],['en-US','English']];
-  const ST={want:false,live:false,rec:null,seg:'',lines:[],cur:new Map(),sum:'',sumBusy:false,raf:0,told:new Set(),err:0,code:'',t0:0};
+  const ST={want:false,live:false,rec:null,seg:'',lines:[],spk:new Map(),sum:'',sumBusy:false,raf:0,told:new Set(),err:0,code:'',t0:0};
   const lang=()=>lsg('toplanti:cclang','tr-TR');
+  const self=()=>lsg('toplanti:ccself','1')!=='0'; /* kendi altyazımı ekranımda göster */
   const sendAll=m=>{const s=JSON.stringify(m);P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(s)}catch{}})};
   const need=()=>ST.want||[...P.values()].some(p=>p.st.cc);
   /* kim yazıya dökülmeli: görüşmedeyim + biri altyazı istiyor + mikrofonum açık */
@@ -15,25 +16,47 @@ const CC=(()=>{
       const who=[...P.values()].filter(p=>p.st.cc).map(p=>p.name);if(!ST.want&&who.length&&!ST.told.has(who[0])){ST.told.add(who[0]);toast(`${who[0]} altyazıyı açtı — konuşman yazıya dökülüyor`)}}
     else if(!n&&ST.live){ST.live=false;try{ST.rec?.abort()}catch{}ST.rec=null;ST.seg=''}}
   function run(){if(!ST.live||ST.rec)return;const r=new SR();r.lang=lang();r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
-    r.onresult=e=>{ST.err=0;for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i],t=res[0].transcript.trim();if(!t)continue;const fin=res.isFinal;
-      const id=ST.seg||(ST.seg=Math.random().toString(36).slice(2,10));push(me,C.name||'Sen',id,t,fin);sendAll({t:'cap',id,x:t.slice(0,600),f:fin?1:0});if(fin)ST.seg=''}};
+    r.onresult=e=>{ST.err=0;let fin='',live='';for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];if(res.isFinal)fin+=res[0].transcript;else live+=res[0].transcript}
+      const emit=(x,f)=>{x=x.replace(/\s+/g,' ').trim();if(!x)return;const id=ST.seg||(ST.seg=Math.random().toString(36).slice(2,10));push(me,C.name||'Sen',id,x,f);sendAll({t:'cap',id,x:x.slice(0,600),f:f?1:0});if(f)ST.seg=''};
+      emit(fin,true);emit(live,false)};
     r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){ST.err=9;toast('Tarayıcı ses tanımaya izin vermedi — konuşman yazıya dökülemiyor. Başkalarının altyazısını yine görürsün.')}
       else if(e.error==='network'){ST.err++;if(ST.err===3)toast('Ses tanıma hizmetine bağlanılamıyor — altyazı takılabilir')}};
     r.onend=()=>{ST.rec=null;if(ST.live)setTimeout(run,ST.err?1500:250)}; /* Chrome sessizlikte kendini kapatır → yeniden başlat */
     try{r.start();ST.rec=r}catch{ST.rec=null}}
   /* satır ekle / güncelle */
-  function push(u,n,id,t,fin){const k=u+':'+id;ST.cur.set(k,{u,n,t,at:Date.now(),fin});
+  /* konuşmacı başına akan yazı: bitmiş cümleler + o an söylenen; 5 sn sessizlikten sonra yeni konuşma temiz başlar */
+  function push(u,n,id,t,fin){const k=u+':'+id,now=Date.now();let s=ST.spk.get(u);
+    if(!s||(!s.live&&now-s.at>5000)){s={n,done:'',live:'',seg:'',at:now,first:s&&now-s.at<12000?s.first:now};ST.spk.set(u,s)}
+    s.n=n;if(id!==s.seg){if(s.live&&s.seg)s.done+=' '+s.live;s.live='';s.seg=id}
+    if(fin){s.done+=' '+t;s.live='';s.seg=''}else s.live=t;
+    if(s.done.length>420){s.done=s.done.slice(-420);s.done=s.done.slice(s.done.indexOf(' ')+1)}s.done=s.done.trim();s.at=now;
     if(fin){const ex=ST.lines.find(l=>l.k===k);if(ex)ex.t=t;else{ST.lines.push({k,u,n,t,at:Date.now()});if(ST.lines.length>3000)ST.lines.shift()}trPaint()}
     paint()}
   function recv(p,m){if(typeof m.id!=='string'||typeof m.x!=='string')return;push(p.id,p.name||'Biri',m.id.slice(0,12),m.x.slice(0,600),!!m.f)}
-  /* altyazı kutusu: son 2 konuşmacı, 6 sn sonra solar */
+  /* altyazı: her konuşmacının SABİT satırı — sen hep üstte, diğerleri ilk konuştukları sırayla altta (en çok 2).
+     Satır yeniden çizilmez, sadece yazısı değişir; en fazla 2 satır görünür, yeni kelimeler eskileri yukarı iter (alttan sabit). 7 sn susunca solup kapanır. */
+  const HUE=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))%360;return h};
   function paint(){if(ST.raf)return;ST.raf=requestAnimationFrame(()=>{ST.raf=0;const st=$('#stage');let el=$('#cc');
     if(!ST.want||!st){el?.remove();return}
-    if(!el){el=document.createElement('div');el.id='cc';el.className='ccap';el.setAttribute('aria-live','polite');el.setAttribute('role','log');el.setAttribute('aria-label','Canlı altyazı');st.append(el)}
-    const now=Date.now(),by=new Map();[...ST.cur.values()].filter(x=>now-x.at<6000).forEach(x=>by.set(x.u,x));const list=[...by.values()].sort((a,b)=>a.at-b.at).slice(-2);
-    const h=list.length?list.map(x=>`<p><b>${esc(x.u===me?'Sen':x.n)}</b>${esc(x.t.length>220?'…'+x.t.slice(-220):x.t)}</p>`).join(''):(ST.live||P.size?'':'<p class="cc-h">Altyazı açık — konuşmalar burada yazıya dökülür</p>');
-    if(el._h!==h){el._h=h;el.innerHTML=h}el.hidden=!h;
-    clearTimeout(ST.ft);if(list.length)ST.ft=setTimeout(paint,1000)})}
+    if(!el){el=document.createElement('div');el.id='cc';el.className='ccap';el.setAttribute('role','log');el.setAttribute('aria-label','Canlı altyazı');el.innerHTML='<p class="cc-h" hidden>Altyazı açık — konuşmalar burada yazıya dökülür</p>';st.append(el)}
+    const now=Date.now(),act=[...ST.spk].filter(([u,s])=>now-s.at<7000&&(s.done||s.live)&&(u!==me||self()));
+    const mine=act.filter(([u])=>u===me),oth=act.filter(([u])=>u!==me).sort((a,b)=>a[1].first-b[1].first).slice(-2),rows=[...mine,...oth];
+    const keep=new Set(rows.map(([u])=>u));
+    $$('.cc-r',el).forEach(r=>{if(!keep.has(r.dataset.u)&&!r.classList.contains('out')){r.classList.add('out');setTimeout(()=>r.remove(),RM()?0:320)}});
+    let prev=$('.cc-h',el);
+    rows.forEach(([u,s])=>{let r=el.querySelector(`.cc-r[data-u="${CSS.escape(u)}"]:not(.out)`);
+      if(!r){r=document.createElement('div');r.className='cc-r';r.dataset.u=u;r.innerHTML='<b></b><div class="cc-x"><span></span></div>';if(u!==me)r.style.setProperty('--h',HUE(u));else r.classList.add('me')}
+      if(prev.nextElementSibling!==r)prev.after(r);prev=r;
+      const nm=u===me?'Sen':s.n;if(r.firstChild.textContent!==nm)r.firstChild.textContent=nm;
+      const x=(s.done+(s.live?' '+s.live:'')).trim(),sp=r.querySelector('span');if(sp.textContent!==x)sp.textContent=x;r.classList.toggle('typing',!!s.live)});
+    const hint=!rows.length&&!ST.live&&!P.size;$('.cc-h',el).hidden=!hint;el.hidden=!rows.length&&!hint;
+    clearTimeout(ST.ft);if(rows.length)ST.ft=setTimeout(paint,1000)})}
+  /* altyazı açıkken düğme: küçük menü (kendi altyazım, dil, kapat) */
+  const CK='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function menu(b){Chat.pop(`<div class="pm ccm" role="menu"><button role="menuitemcheckbox" aria-checked="${self()}" data-cc="self">${self()?CK:'<i class="ccm-o"></i>'}Kendi altyazımı göster</button>
+      ${LANGS.map(([k,n])=>`<button role="menuitemradio" aria-checked="${lang()===k}" data-cclang="${k}">${lang()===k?CK:'<i class="ccm-o"></i>'}Konuşma dili: ${n}</button>`).join('')}
+      <button role="menuitem" data-cc="tr">${ic('note')}Dökümü aç</button><button role="menuitem" class="dan" data-cc="off">${ic('x')}Altyazıyı kapat</button></div>`,b,'pmp',true)}
+  function setSelf(on){lss('toplanti:ccself',on?'1':'0');paint();toast(on?'Kendi altyazın gösteriliyor':'Kendi altyazın gizlendi — başkaları seninkini yine görür')}
   function toggle(on=!ST.want){ST.want=on;if(on){ST.code=C.code;if(!ST.t0)ST.t0=Date.now();
       toast(SR?'Altyazı açık — konuşmalar tarayıcının ses tanımasıyla (Google) yazıya dökülür. Döküm sadece bu cihazda kalır.':'Altyazı açık. Bu tarayıcı senin konuşmanı yazıya dökemiyor (Chrome ya da Edge kullan); başkalarınınkini görürsün.')}
     bcast();sync();paint();paintDock()}
@@ -80,12 +103,12 @@ const CC=(()=>{
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
     const key=e=>{if(e.key==='Escape'){bg.remove();removeEventListener('keydown',key)}};addEventListener('keydown',key);bg.addEventListener('click',e=>{if(e.target===bg){bg.remove();removeEventListener('keydown',key)}})}
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-cc],[data-cclang]');if(!b)return;
-    if(b.dataset.cclang){lss('toplanti:cclang',b.dataset.cclang);try{ST.rec?.abort()}catch{}repaint();return}
-    const a=b.dataset.cc;if(a==='on')toggle(true);else if(a==='sum')summarize();
+    if(b.dataset.cclang){lss('toplanti:cclang',b.dataset.cclang);try{ST.rec?.abort()}catch{}repaint();if(b.closest('.pmp'))Chat.closePop();return}
+    const a=b.dataset.cc;if(a==='on')toggle(true);else if(a==='off'){Chat.closePop();toggle(false)}else if(a==='self'){Chat.closePop();setSelf(!self())}else if(a==='tr'){Chat.closePop();if(C.side!=='tr')sideOpen('tr')}else if(a==='sum')summarize();
     else if(a==='copy'){try{await navigator.clipboard.writeText(txt());toast('Döküm kopyalandı')}catch{toast('Kopyalanamadı')}}
     else if(a==='dl'){const u=URL.createObjectURL(new Blob([txt()],{type:'text/plain;charset=utf-8'})),x=document.createElement('a');x.href=u;x.download=`toplanti-${new Date(ST.t0||Date.now()).toISOString().slice(0,16).replace(/[T:]/g,'-')}.txt`;x.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
     else if(a==='x')b.closest('.sh-bg')?.remove()});
   /* görüşme bitti: tanıma durur, döküm kalır (bir sonraki görüşmede sıfırlanır) */
   function end(){ST.want=false;sync();$('#cc')?.remove()}
-  function reset(){ST.lines=[];ST.cur.clear();ST.sum='';ST.t0=0;ST.told.clear();ST.err=0}
-  return{toggle,sync,recv,paint,trHTML,trPaint,sheet,end,reset,get on(){return ST.want},get has(){return ST.lines.length>0},get live(){return ST.live},__t:ST}})();
+  function reset(){ST.lines=[];ST.spk.clear();ST.sum='';ST.t0=0;ST.told.clear();ST.err=0}
+  return{toggle,menu,sync,recv,paint,trHTML,trPaint,sheet,end,reset,get on(){return ST.want},get has(){return ST.lines.length>0},get live(){return ST.live},__t:ST}})();

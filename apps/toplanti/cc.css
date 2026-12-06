@@ -1,10 +1,21 @@
 /* Toplantı — canlı altyazı + döküm */
-.ccap{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:4;width:min(760px,calc(100% - 32px));display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.ccap{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:4;width:min(820px,calc(100% - 32px));display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:16px;background:rgba(8,9,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;transition:opacity .2s}
 .ccap[hidden]{display:none}
-.ccap p{margin:0;align-self:center;max-width:100%;padding:7px 14px;border-radius:12px;background:rgba(8,9,12,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:17px;line-height:1.4;color:#fff;text-wrap:pretty}
-.ccap p b{font-weight:650;color:var(--acc);margin-right:8px}
-.ccap .cc-h{font-size:14px;color:var(--ink2)}
-.stage.focus .ccap{width:min(760px,calc(100% - 252px));translate:calc(-50% - 115px) 0}
+/* her konuşmacının sabit satırı: ad + en çok 2 satır yazı; yazı alttan sabit, yeni kelimeler eskileri yukarı iter (kutu gidip gelmez) */
+.cc-r{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:10px;padding:3px 0;animation:ccIn .22s cubic-bezier(.2,.8,.2,1)}
+.cc-r>b{font-size:14px;font-weight:650;line-height:1.45;padding-bottom:1px;color:hsl(var(--h,210) 85% 72%);white-space:nowrap;min-width:44px}
+.cc-r.me>b{color:var(--acc)}
+.cc-x{height:2.9em;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:18px;line-height:1.45;color:#fff}
+.cc-x span{display:block;text-wrap:pretty}
+.cc-r.out{animation:ccOut .3s ease forwards}
+.cc-r+.cc-r{border-top:1px solid rgba(255,255,255,.07);padding-top:6px}
+@keyframes ccIn{from{opacity:0;translate:0 6px}}
+@keyframes ccOut{to{opacity:0}}
+.ccap .cc-h{margin:0;font-size:14px;color:var(--ink2)}
+.stage.focus .ccap{width:min(820px,calc(100% - 252px));translate:calc(-50% - 115px) 0}
+.ccm{min-width:250px}.ccm .ccm-o{width:19px;height:19px;flex:none}.ccm button[aria-checked=true] svg.i{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.cc-r,.cc-r.out{animation:none}}
+html[data-motion=off] .cc-r,html[data-motion=off] .cc-r.out{animation:none}
 .cb.on-cc{background:var(--ink);color:var(--acc-ink,#0B0C10)}
 /* döküm */
 .tr{display:flex;flex-direction:column;gap:14px;min-height:100%}
@@ -20,4 +31,4 @@
 .tr-n{margin:-6px 0 0;font-size:12px;color:var(--ink3)}
 .tr-lg{align-self:flex-start;display:inline-flex;width:auto}.tr-lg button{flex:none;padding:0 16px;white-space:nowrap}
 .trs .sh-b{padding-top:12px}.trs .sh-h b{flex:1;font-size:19px;font-weight:650}
-@media (max-width:700px){.ccap p{font-size:15px}.stage.focus .ccap{width:calc(100% - 20px);translate:-50% 0;bottom:110px}}
+@media (max-width:700px){.cc-x{font-size:15.5px}.cc-r>b{font-size:13px;min-width:0}.ccap{padding:8px 12px}.stage.focus .ccap{width:calc(100% - 20px);translate:-50% 0;bottom:110px}}

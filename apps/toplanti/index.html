@@ -269,6 +269,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
 <link rel="stylesheet" href="chat.css?v=20261206s">
 <link rel="stylesheet" href="people.css?v=20261206s">
+<link rel="stylesheet" href="ink.css?v=20261206s">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
@@ -278,6 +279,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="people.js?v=20261206s"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
+<script src="ink.js?v=20261206s"></script>
 <script src="vox.js?v=20261206q"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
@@ -514,13 +516,13 @@ function scrTo(p){if(!p.tr)return;const s=L.scr;
 const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me});
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
-function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){const was=p.st.scr,wr=p.st.rec;p.st=m;if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
-  else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='bye')drop(p.id,'ayrıldı')}
+function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){const was=p.st.scr,wr=p.st.rec;p.st=m;if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
+  else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='bye')drop(p.id,'ayrıldı')}
 function onSig(m){if(!C.in||(m.to&&m.to!==me))return;
   if(m.t==='hello'){const old=P.get(m.from);if(old&&old.pc.connectionState==='connected')return;if(old)drop(m.from,'');peer(m.from,m.name,true);toast(`${m.name||'Biri'} katıldı`)}
   else if(m.t==='sdp'){const p=P.get(m.from)||peer(m.from,m.name,false);onSdp(p,m.d)}
   else if(m.t==='bye')drop(m.from,'ayrıldı')}
-function drop(id,why){const p=P.get(id);if(!p)return;P.delete(id);clearTimeout(p.dt);try{p.pc.close()}catch{}
+function drop(id,why){const p=P.get(id);if(!p)return;RC.drop(id);P.delete(id);clearTimeout(p.dt);try{p.pc.close()}catch{}
   p.streams.forEach(s=>$(`#auds [data-s="${s.id}"]`)?.remove());
   C.flipR=rects();[id,id+':s'].forEach(k=>{const t=TL.get(k);if(t){ghost(t.el);t.el.remove();TL.delete(k);C.flipR.delete(t.el)}});if(C.pin.startsWith(id))C.pin='';
   if(why)toast(`${p.name} ${why}`);paintAll()}
@@ -544,7 +546,7 @@ async function shareStart(){if(!canShare){toast('Bu cihazın tarayıcısı ekran
   ensureCtx();const v=s.getVideoTracks()[0],a=s.getAudioTracks()[0]||null;if('contentHint' in v)v.contentHint=q.hint;if(a&&'contentHint' in a)a.contentHint='music';
   if(L.scr)L.scr.s.getTracks().forEach(t=>t.stop());L.scr={v,a,s};v.addEventListener('ended',()=>{if(L.scr?.v===v)shareStop()});
   P.forEach(scrTo);paintAll();bcast();shareTick()}
-function shareStop(){if(!L.scr)return;const s=L.scr;L.scr=null;P.forEach(scrTo);s.s.getTracks().forEach(t=>t.stop());if(C.pin==='me:s')C.pin='';paintAll();bcast()}
+function shareStop(){if(!L.scr)return;RC.shareEnded();const s=L.scr;L.scr=null;P.forEach(scrTo);s.s.getTracks().forEach(t=>t.stop());if(C.pin==='me:s')C.pin='';paintAll();bcast()}
 async function shareApply(){const v=L.scr?.v;if(!v)return;const q=scrQ();try{await v.applyConstraints({frameRate:{ideal:q.fps,max:q.fps},width:{ideal:q.w,max:q.w},height:{ideal:q.h,max:q.h}});if('contentHint' in v)v.contentHint=q.hint}catch{}P.forEach(p=>{prefCodec(p);tuneSenders(p)})}
 /* gerçekte giden görüntü (WebRTC istatistiği) → paylaşım çipi; ekran/bağlantı/işlemci istenen kareyi veremiyorsa söyler */
 async function shareTick(){if(!L.scr||!C.in){paintChip();return}
@@ -560,7 +562,7 @@ function paintChip(txt){const c=$('#schip');if(!c)return;if(!L.scr){c.hidden=tru
 /* ── kutucuklar ── */
 const TL=new Map();
 function tileEl(k){let t=TL.get(k);if(t)return t;const el=document.createElement('div');el.className='tile';el.dataset.k=k;
-  el.innerHTML=`<video playsinline autoplay muted></video><div class="av"></div><div class="st"></div><div class="tag"></div><div class="bd"></div><div class="nw" hidden role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="10" width="3" height="5" rx="1" fill="currentColor"/><rect x="6" y="6.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".3"/><rect x="11" y="2" width="3" height="13" rx="1" fill="currentColor" opacity=".3"/></svg><span></span></div><button class="fs" data-a="fs" aria-label="Tam ekran" data-tip="Tam ekran">${ic('fs')}</button>`;
+  el.innerHTML=`<video playsinline autoplay muted></video><div class="av"></div><div class="st"></div><div class="tag"></div><div class="bd"></div><div class="nw" hidden role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="10" width="3" height="5" rx="1" fill="currentColor"/><rect x="6" y="6.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".3"/><rect x="11" y="2" width="3" height="13" rx="1" fill="currentColor" opacity=".3"/></svg><span></span></div><div class="ta" hidden><button data-a="ink" aria-label="Ekranın üstüne çiz" aria-pressed="false" data-tip="Ekranın üstüne çiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.2-1 10.4-10.4a2.1 2.1 0 0 0-3-3L5.2 16 4 20z"/><path d="M14.5 6.5l3 3"/></svg></button><button data-a="rcq" aria-label="Kontrol iste" aria-pressed="false" data-tip="Kontrol iste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5l12.5 7.3-5.6 1.3-2.6 5.4L5 3.5z"/><path d="M12.2 12.4l4.6 6.1"/></svg></button></div><button class="fs" data-a="fs" aria-label="Tam ekran" data-tip="Tam ekran">${ic('fs')}</button>`;
   t={el,v:$('video',el),k,src:null,shown:false};TL.set(k,t);return t}
 function setSrc(t,s){if(t.src===s)return;t.src=s;t.v.srcObject=s;if(s)t.v.play().catch(()=>{})}
 function tiles(){const list=[{k:'me',me:1,name:C.name||'Sen',lbl:(C.name||'Sen')+' (sen)',s:L.cam?(L.camPrev&&L.camPrev.getVideoTracks()[0]===L.cam?L.camPrev:(L.camPrev=new MediaStream([L.cam]))):null,mic:!!(L.micOn&&L.raw),lvl:()=>L.micOn?level(L.an):0}];
@@ -586,11 +588,12 @@ function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');
     const av=$('.av',el),ak=x.p?.id||'me',au=x.me?People.uid:x.p?.st?.uid,an=x.name+ak+(au?People.ph(au).length:0);if(av.dataset.n!==an){av.dataset.n=an;av.innerHTML=avatar(x.name,ak,au)}
     $('.tag',el).innerHTML=`${x.mic?'':ic('micOff')}<span>${esc(x.lbl)}</span>`;
     $('.st',el).textContent=x.k==='me:s'?(F==='me:s'?'':'Ekranın paylaşılıyor'):(x.stt||'');
-    $('.fs',el).hidden=!x.scr;el.title=x.scr?'Çift tıkla: büyüt / küçült':'';
+    $('.fs',el).hidden=!x.scr;el.title=x.scr?'Çift tıkla: büyüt / küçült':'';const ta=$('.ta',el);if(ta){ta.hidden=!x.scr;$('[data-a=rcq]',ta).hidden=!!x.me}
     if(F){el.style.width=el.style.height='';put(FK.includes(x.k)?main:strip,el)}else put(main,el);
     if(fresh&&!RM()){el.animate([{opacity:0,scale:.8},{opacity:1,scale:1.03,offset:.7},{opacity:1,scale:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});if(x.p){el.classList.add('hi');setTimeout(()=>el.classList.remove('hi'),1600)}}}
   /* sıra: önce uzaktakiler, sen sonda */
   if(!F){const me_=TL.get('me')?.el;if(me_)put(main,me_)}
+  Ink.paint();RC.paint();
   const al=$('#alone');if(al)al.hidden=P.size>0;stage.classList.toggle('solo',P.size===0);
   layout()}
 function layout(){const main=$('#main'),stage=$('#stage');if(!main)return;const r0=main.getBoundingClientRect(),cs=getComputedStyle(main),r={width:r0.width,height:r0.height-parseFloat(cs.paddingBottom||0)};
@@ -840,13 +843,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='tohome'){Sfx.close(true);location.hash=''}
   else if(a==='tocall')location.hash='oda='+C.code;
   else if(a==='rejoin'){location.hash='oda='+C.code}
+  else if(a==='ink'){const k=b.closest('.tile')?.dataset.k;if(k)Ink.toggle(k)}
+  else if(a==='rcq'){const k=b.closest('.tile')?.dataset.k;if(k)RC.ask(k)}
   else if(a==='fs'){const el=b.closest('.tile');(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})}});
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-dev]');if(!s)return;const k=s.dataset.dev;S[k]=s.value;save();
   if(k==='mic'&&L.raw)buildMic().catch(er=>toast(errTxt(er,'Mikrofon')));else if(k==='cam'&&L.cam)buildCam().catch(er=>toast(errTxt(er,'Kamera')));
   else if(k==='spk')$$('#auds audio').forEach(a=>a.setSinkId?.(S.spk).catch(()=>{}));
   if(k==='spk'||k==='mic')setTimeout(()=>ecCheck().then(ecPaint),300)});
 /* çift tık: o kutucuğu büyüt; büyütülmüş olana çift tık → herkes eşit ızgara (yeni bir ekran paylaşımı başlayınca yine otomatik büyür) */
-document.addEventListener('dblclick',e=>{const t=e.target.closest('.tile');if(!t||!C.in||e.target.closest('button'))return;const k=t.dataset.k;
+document.addEventListener('dblclick',e=>{const t=e.target.closest('.tile');if(!t||!C.in||e.target.closest('button'))return;if(t.classList.contains('rc-on')||t.classList.contains('pen'))return;const k=t.dataset.k;
   const L_=tiles(),fk=focusKeys(L_),ns=L_.filter(x=>x.scr&&!x.me).length;
   if(C.pin===k||(fk.length===1&&fk[0]===k)){C.pin='';C.grid=ns<2}else{C.pin=k;C.grid=false}paintStage()});
 let ptt=false;
@@ -868,7 +873,7 @@ function toast(msg,act,fn){$('.toast')?.remove();const t=document.createElement(
   clearTimeout(TT);TT=setTimeout(()=>t.remove(),act?7000:3600)}
 
 /* ── ayrılma ── */
-function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.remove();document.body.classList.remove('has-mbar');if(Rec.on)Rec.stop();C.in=false;try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.remove();document.body.classList.remove('has-mbar');if(Rec.on)Rec.stop();RC.end();C.in=false;try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}

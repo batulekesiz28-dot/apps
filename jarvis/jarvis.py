@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.11.30g"
+VERSION = "2026.12.06a"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -481,6 +481,111 @@ def mouse_click(x, y, double=False, right=False):
         subprocess.run(["cliclick", ("rc:" if right else "dc:" if double else "c:") + f"{int(x)},{int(y)}"])
     else:
         raise NotHere("Bu sistemde ekrana tıklama yok; tarayıcı araçlarını (browser_*) kullan.")
+
+
+# ── Toplantı uzaktan kontrolü ────────────────────────────────────────────────
+# Sadece ekranını paylaşan kişi Toplantı'da “İzin ver”e bastıktan sonra, o sayfanın açtığı (eşleşmiş) bağlantıdan gelir.
+# Koordinatlar 0..1 (paylaşılan ekran görüntüsüne göre) → paylaşılan monitöre eşlenir. Yerel kullanıcı fareyi oynatınca uzaktaki 2 sn bekler.
+BKEY = {"ContextMenu": "menu", "AltGraph": "alt", "OS": "win", " ": "space", "Del": "delete"}
+
+
+class RemoteCtl:
+    def __init__(self):
+        self.sess = None; self.rect = (0, 0, 1, 1); self.last = None; self.pause = 0.0; self.btn = set(); self.keys = set()
+
+    @staticmethod
+    def monitors():
+        out = []
+        if not WIN:
+            return out
+        try:
+            class RECT(ctypes.Structure):
+                _fields_ = [("l", W.LONG), ("t", W.LONG), ("r", W.LONG), ("b", W.LONG)]
+
+            class MINFO(ctypes.Structure):
+                _fields_ = [("size", W.DWORD), ("mon", RECT), ("work", RECT), ("flags", W.DWORD)]
+            CB = ctypes.WINFUNCTYPE(W.BOOL, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, W.LPARAM)
+
+            def cb(h, dc, rc, lp):
+                mi = MINFO(); mi.size = ctypes.sizeof(MINFO)
+                if U32.GetMonitorInfoW(ctypes.c_void_p(h), ctypes.byref(mi)):
+                    r = mi.mon; out.append((r.l, r.t, r.r - r.l, r.b - r.t, bool(mi.flags & 1)))
+                return True
+            U32.EnumDisplayMonitors(None, None, CB(cb), 0)
+        except Exception as e:
+            log("monitör listesi alınamadı: " + str(e))
+        return out
+
+    def start(self, sess, w, h):
+        ms = self.monitors() or [(0, 0, U32.GetSystemMetrics(0), U32.GetSystemMetrics(1), True)]
+        ar = (w / h) if w and h else 0
+
+        def score(m):  # önce aynı boy, sonra en yakın en-boy oranı, eşitse ana ekran
+            return (0 if (m[2], m[3]) == (w, h) else 1, abs(m[2] / max(m[3], 1) - ar) if ar else 0, 0 if m[4] else 1)
+        self.stop()
+        self.rect = min(ms, key=score)[:4]; self.sess = sess; self.last = None; self.pause = 0.0
+        log(f"Uzaktan kontrol açıldı (Toplantı) → ekran {self.rect}")
+        return len(ms)
+
+    def stop(self, sess=None):
+        if sess is not None and sess is not self.sess:
+            return
+        if self.sess is not None and WIN:
+            try:  # basılı kalan tuş / düğme bırakılsın
+                ups = {1: 0x4, 2: 0x10, 4: 0x40}
+                items = [_kb(v, True) for v in self.keys] + [_ms(ups[b]) for b in self.btn]
+                if items:
+                    _send(items)
+            except Exception:
+                pass
+            log("Uzaktan kontrol kapandı.")
+        self.sess = None; self.btn.clear(); self.keys.clear()
+
+    def _xy(self, x, y):
+        l, t, w, h = self.rect
+        cl = lambda v: max(0.0, min(1.0, float(v)))
+        return int(l + cl(x) * (w - 1)), int(t + cl(y) * (h - 1))
+
+    def _local(self):
+        """İmleç bizim koyduğumuz yerde değilse yerel kullanıcı oynatmıştır → 2 sn ona bırak."""
+        pt = W.POINT()
+        if self.last is None or not U32.GetCursorPos(ctypes.byref(pt)):
+            return False
+        if abs(pt.x - self.last[0]) + abs(pt.y - self.last[1]) > 24:
+            self.pause = time.time() + 2; self.last = (pt.x, pt.y)
+            return True
+        return False
+
+    def do(self, sess, m):
+        if not WIN or MOCK or sess is not self.sess:
+            return
+        e = m.get("e")
+        if time.time() < self.pause or (e in ("mv", "dn", "up", "wh") and self._local()):
+            return
+        if e in ("mv", "dn", "up"):
+            x, y = self._xy(m.get("x", 0), m.get("y", 0)); U32.SetCursorPos(x, y); self.last = (x, y)
+        if e in ("dn", "up"):
+            b = {0: 1, 1: 4, 2: 2}.get(int(m.get("b", 0) or 0), 1)
+            fl = {1: (0x2, 0x4), 2: (0x8, 0x10), 4: (0x20, 0x40)}[b]
+            _send([_ms(fl[0] if e == "dn" else fl[1])])
+            (self.btn.add if e == "dn" else self.btn.discard)(b)
+        elif e == "wh":
+            d = int(max(-1200, min(1200, -float(m.get("dy", 0) or 0))))
+            if d:
+                _send([INP(0, _IU(mi=MI(0, 0, d & 0xFFFFFFFF, 0x800, 0, 0)))])
+        elif e in ("kd", "ku"):
+            k = str(m.get("k", ""))[:24]
+            try:
+                v = vk_of(BKEY.get(k, k))
+            except ValueError:
+                return
+            _send([_kb(v, e == "ku")])
+            (self.keys.add if e == "kd" else self.keys.discard)(v)
+        elif e == "tx":
+            os_type(str(m.get("text", ""))[:8])
+
+
+RCTL = RemoteCtl()
 
 
 def png_bytes(w, h, rgb: bytes) -> bytes:
@@ -4654,6 +4759,22 @@ async def handler(ws):
         elif k == "update":
             v = await try_update(force=bool(m.get("now")))
             await sess.send(t="upd", v=v or "", cur=VERSION)
+        elif k == "rc":  # Toplantı uzaktan kontrolü (izin Toplantı'da paylaşan kişiden alınır)
+            e = m.get("e")
+            if e == "start":
+                if not WIN or MOCK:
+                    await sess.send(t="rc", ok=False, why="Uzaktan kontrol şimdilik sadece Windows'ta")
+                else:
+                    n = RCTL.start(sess, int(m.get("w") or 0), int(m.get("h") or 0))
+                    await sess.send(t="rc", ok=True, mons=n)
+            elif e == "stop":
+                RCTL.stop(sess)
+            else:
+                try:
+                    RCTL.do(sess, m)
+                except Exception as ex:
+                    log("uzaktan kontrol: " + str(ex))
+    RCTL.stop(sess)
     SESS.discard(sess)
     if sess.task and not sess.task.done():
         sess.task.cancel()

@@ -79,6 +79,7 @@ func main() {
 		return
 	}
 
+	updateInstalled() // yeni indirilen sürüm, masaüstü simgesinin açtığı kopyayı günceller
 	dpi := systemDPI()
 	sw, _, _ := pGetSystemMetrics.Call(16) // SM_CXFULLSCREEN
 	sh, _, _ := pGetSystemMetrics.Call(17)
@@ -142,6 +143,8 @@ func main() {
 	w.Navigate(url)
 	if hidden {
 		pShowWindow.Call(mainHwnd, swHide)
+	} else {
+		go func() { time.Sleep(1800 * time.Millisecond); w.Dispatch(askShortcut) }()
 	}
 	w.Run()
 	trayRemove()
@@ -186,6 +189,8 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 			inkShow(!ink.on)
 		case 3:
 			setAutostart(!autostartOn())
+		case 4:
+			shortcutNow()
 		case 9:
 			quitting = true
 			rc.stop()
@@ -330,6 +335,9 @@ func trayMenu() {
 		chk = 0x8 // MF_CHECKED
 	}
 	add(3, "Windows açılınca başlat", chk)
+	if !shortcutExists() {
+		add(4, "Masaüstüne simge ekle", 0)
+	}
 	add(0, "", 0x800) // ayırıcı
 	add(9, "Çıkış", 0)
 	p := cursorPos()
@@ -349,7 +357,7 @@ func autostartOn() bool {
 	}
 	defer k.Close()
 	v, _, err := k.GetStringValue("Toplanti")
-	return err == nil && strings.Contains(strings.ToLower(v), strings.ToLower(filepath.Base(exePath())))
+	return err == nil && v != ""
 }
 
 func setAutostart(on bool) {
@@ -359,7 +367,7 @@ func setAutostart(on bool) {
 	}
 	defer k.Close()
 	if on {
-		_ = k.SetStringValue("Toplanti", `"`+exePath()+`" --tray`)
+		_ = k.SetStringValue("Toplanti", `"`+appExe()+`" --tray`)
 	} else {
 		_ = k.DeleteValue("Toplanti")
 	}

@@ -158,14 +158,34 @@ const Chat=(()=>{
     GET.set(f.id,p);return p}
   async function download(code,f){try{const u=await blobOf(code,f),a=document.createElement('a');a.href=u;a.download=f.nm;document.body.append(a);a.click();a.remove()}catch(e){toast('Dosya indirilemedi: '+(e.message||e))}}
   /* fotoğraf / video görüntüleyici */
-  async function viewer(code,m){const f=m.f;closePop();document.querySelector('.ch-vw')?.remove();const v=document.createElement('div');v.className='ch-vw';v.setAttribute('role','dialog');v.setAttribute('aria-label',f.nm);
-    v.innerHTML=`<div class="ch-vwb"><span><b>${esc(mine(m.u)?'Sen':nameOf(m))}</b><small>${esc(when(m.at))} · ${kb(f.sz)}</small></span><button data-vw="dl" aria-label="İndir" data-tip="İndir">${ti('dl')}</button><button data-vw="x" aria-label="Kapat">${ti('x')}</button></div>
-      <div class="ch-vwi">${isVid(f)?'<video controls playsinline></video>':`<img alt="${esc(cap(m)||f.nm)}" src="${f.th}">`}</div>${cap(m)?`<p class="ch-vwc">${esc(cap(m))}</p>`:''}`;
+  /* resim yakınlaştırma (Windows Fotoğraflar gibi): çift tık / çift dokunuş 1× ↔ 2,5× tıklanan yere, tekerlek ve iki parmak 1–5×,
+     yakınken sürükle = kaydır, klavye + − 0. Video hariç. */
+  function zoomable(img,v){let s=1,tx=0,ty=0,last=0,lx=0,ly=0,tt=0,pinch=null,drag=null;const P=new Map();
+    const lim=()=>{const mx=(s-1)*img.offsetWidth/2,my=(s-1)*img.offsetHeight/2;tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
+    const apply=sm=>{lim();img.style.transition=sm&&!RM()?'transform .24s cubic-bezier(.2,.9,.3,1)':'none';img.style.transform=s>1?`translate(${tx}px,${ty}px) scale(${s})`:'';v.classList.toggle('zm',s>1)};
+    const at=(cx,cy,ns,sm)=>{ns=Math.max(1,Math.min(5,ns));const r=img.getBoundingClientRect(),c1=cx-(r.left+r.width/2-tx),c2=cy-(r.top+r.height/2-ty);
+      tx=c1-ns/s*(c1-tx);ty=c2-ns/s*(c2-ty);s=ns;if(s<1.02){s=1;tx=ty=0}apply(sm)};
+    const mid=()=>{const r=img.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+    img.addEventListener('dblclick',e=>{e.preventDefault();if(Date.now()-tt<600)return;at(e.clientX,e.clientY,s>1?1:2.5,true)});
+    v.addEventListener('wheel',e=>{if(!e.target.closest('.ch-vwi'))return;e.preventDefault();at(e.clientX,e.clientY,s*Math.exp(-e.deltaY*(e.deltaMode===1?.06:.0022)),false)},{passive:false});
+    img.addEventListener('pointerdown',e=>{try{img.setPointerCapture(e.pointerId)}catch{}P.set(e.pointerId,[e.clientX,e.clientY]);
+      if(P.size===2){const[a,b]=[...P.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,s};drag=null}else if(P.size===1){drag={x:e.clientX,y:e.clientY,tx,ty,moved:0};if(s>1)img.classList.add('grab')}});
+    img.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+      if(pinch&&P.size===2){const[a,b]=[...P.values()];at((a[0]+b[0])/2,(a[1]+b[1])/2,pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,false)}
+      else if(drag&&s>1){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;drag.moved=1;apply(false)}});
+    const up=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null;if(!P.size){drag=null;img.classList.remove('grab')}
+      if(e.type==='pointerup'&&e.pointerType==='touch'&&!P.size){const n=Date.now();if(n-last<320&&Math.hypot(e.clientX-lx,e.clientY-ly)<30){tt=n;last=0;at(e.clientX,e.clientY,s>1?1:2.5,true)}else{last=n;lx=e.clientX;ly=e.clientY}}};
+    img.addEventListener('pointerup',up);img.addEventListener('pointercancel',up);
+    return{key:k=>{const[cx,cy]=mid();if(k==='+'||k==='=')at(cx,cy,s*1.5,true);else if(k==='-')at(cx,cy,s/1.5,true);else if(k==='0')at(cx,cy,1,true);else return false;return true},get s(){return s},reset(){s=1;tx=ty=0;apply(true)}}}
+  async function viewer(code,m,src){const f=m.f||{nm:'GIF',th:src,ty:'image/gif',sz:0,gif:1};closePop();document.querySelector('.ch-vw')?.remove();const v=document.createElement('div');v.className='ch-vw';v.setAttribute('role','dialog');v.setAttribute('aria-label',f.nm);
+    v.innerHTML=`<div class="ch-vwb"><span><b>${esc(mine(m.u)?'Sen':nameOf(m))}</b><small>${esc(when(m.at))}${f.sz?' · '+kb(f.sz):''}</small></span>${f.gif?'':`<button data-vw="dl" aria-label="İndir" data-tip="İndir">${ti('dl')}</button>`}<button data-vw="x" aria-label="Kapat">${ti('x')}</button></div>
+      <div class="ch-vwi">${isVid(f)?'<video controls playsinline></video>':`<img alt="${esc(cap(m)||f.nm)}" src="${esc(f.th)}" draggable="false"${f.gif?' referrerpolicy="no-referrer"':''}>`}</div>${cap(m)?`<p class="ch-vwc">${esc(cap(m))}</p>`:''}`;
     document.body.append(v);const close=()=>{removeEventListener('keydown',key,true);if(RM()){v.remove();return}v.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=()=>v.remove();setTimeout(()=>v.remove(),400)};
-    const key=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};addEventListener('keydown',key,true);
+    const img=$('img',v),Z=img?zoomable(img,v):null;
+    const key=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();if(Z?.s>1)Z.reset();else close()}else if(Z&&!e.ctrlKey&&!e.metaKey&&Z.key(e.key))e.preventDefault()};addEventListener('keydown',key,true);
     v.addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(b?.dataset.vw==='dl')download(V.code||code,f);else if(b?.dataset.vw==='x'||e.target===v||e.target.classList.contains('ch-vwi'))close()});
     if(!RM())v.animate([{opacity:0},{opacity:1}],{duration:200});$('[data-vw=x]',v).focus();
-    try{const u=await blobOf(code,f);const el=$('img,video',v);if(el)el.src=u}catch(e){toast('Tam boyu yüklenemedi: '+(e.message||e))}}
+    if(f.gif)return;try{const u=await blobOf(code,f);const el=$('img,video',v);if(el)el.src=u}catch(e){toast('Tam boyu yüklenemedi: '+(e.message||e))}}
   function fileHTML(s,m){const f=m.f,up=UP.has(m.id),prog=up?`<span class="ch-up"><i style="width:${Math.round(UP.get(m.id)*100)}%"></i></span>`:'';
     if((isImg(f)||isVid(f))&&f.th){const r=f.w&&f.h?Math.max(.5,Math.min(1.8,f.h/f.w)):.75;
       return`<button class="ch-ph${isVid(f)?' vid':''}" data-ch="view" data-id="${m.id}" style="aspect-ratio:1/${r.toFixed(3)}" aria-label="${isVid(f)?'Videoyu':'Fotoğrafı'} aç: ${esc(f.nm)}"><img src="${m.local&&isImg(f)?m.local:f.th}" alt="" loading="lazy">${isVid(f)?'<span class="ch-pl"></span>':''}${prog}</button>`}
@@ -203,7 +223,7 @@ const Chat=(()=>{
       ${!me&&group?`<div class="ch-av">${last?avatar(nm,m.u,m.u):''}</div>`:''}
       <div class="ch-bw">${!me&&group&&first?`<div class="ch-n" style="color:${nameCol(m.u)}">${esc(nm)}</div>`:''}
         <div class="ch-b" tabindex="0" aria-label="${esc((me?'Sen':nm)+': '+preview(m))}">${m.rp?`<button class="ch-rp" data-ch="jump" data-id="${esc(m.rp.i)}"><b style="color:${mine(s.msgs.get(m.rp.i)?.u)?'var(--acc)':nameCol(s.msgs.get(m.rp.i)?.u||m.rp.n||'')}">${esc(m.rp.n||'')}</b><span>${esc(m.rp.t)}</span></button>`:''}
-          ${game?Games.card(m,s.code):card?cardHTML(m,me):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${hit(cap(m))}</span>`:''):`<span class="ch-t">${hit(m.t)}</span>`}<span class="ch-meta">${hm(m.at)}${me?stat(s,m):''}</span></div>
+          ${game?Games.card(m,s.code):card?cardHTML(m,me):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${hit(cap(m))}</span>`:''):`<span class="ch-t">${hit(m.t)}</span>`}<span class="ch-meta">${hm(m.at)}${me?stat(s,m):''}</span></div>
         ${Object.keys(re).length?`<div class="ch-re">${Object.entries(re).map(([e,n])=>`<button data-ch="re" data-id="${m.id}" data-e="${e}" class="${mineRe===e?'on':''}" aria-label="${e} ${n}${mineRe===e?', senin tepkin':''}">${e}${n>1?`<i>${n}</i>`:''}</button>`).join('')}</div>`:''}</div>
       <div class="ch-act"><button data-ch="qr" data-id="${m.id}" aria-label="Tepki ver">${ti('smile')}</button><button data-ch="reply" data-id="${m.id}" aria-label="Yanıtla">${ti('reply')}</button></div></div>`}
   /* ── sohbette arama ── */
@@ -378,6 +398,7 @@ const Chat=(()=>{
     const b=e.target.closest('[data-ch]');if(!b)return;const a=b.dataset.ch,id=b.dataset.id;
     if(a==='lv'){const s=lvc(),c=b.dataset.c;s.has(c)?s.delete(c):s.add(c);put('toplanti:lvc',[...s].slice(-60));paint(true);return}
     if(a==='gif'){if(POP?.classList.contains('ch-gp')){closePop();return}gifPicker(b);return}
+    if(a==='gview'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();const m=room(V.code).msgs.get(id);if(m)viewer(V.code,m,b.getAttribute('href'));return}
     if(a==='game'){if(POP?.classList.contains('gm-pop')){closePop();return}if(typeof Games!=='undefined')Games.picker(b,V.code);return}
     if(a==='emoji'){if(POP?.classList.contains('ch-ep')){closePop();return}emojiPicker(b,(x,keep)=>{insert(x);if(!keep&&MOBILE)closePop()})}
     else if(a==='qr'){if(POP?.classList.contains('ch-qr')){closePop();return}quick(b.closest('.ch-m')?.querySelector('.ch-b')||b,id)}

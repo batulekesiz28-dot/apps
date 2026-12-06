@@ -214,6 +214,10 @@
 .ch-vwi{flex:1;min-height:0;position:relative}
 /* resim/video her zaman ekrana sığar (önceden ızgarada taşıp alt kısmı görünmüyordu) */
 .ch-vwi img,.ch-vwi video{position:absolute;inset:0;margin:auto;max-width:calc(100% - 32px);max-height:calc(100% - 24px);object-fit:contain;border-radius:8px}
+/* yakınlaştırma (zoomable): çift tık / tekerlek / iki parmak; yakınken sürükle */
+.ch-vwi{overflow:hidden}.ch-vwi img{cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:center}
+.ch-vw.zm .ch-vwi img{cursor:grab;border-radius:0}.ch-vw.zm .ch-vwi img.grab{cursor:grabbing}
+.ch-vwc{transition:opacity .2s}.ch-vw.zm .ch-vwc{opacity:0;pointer-events:none}
 .ch-vwc{margin:0;padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:15px}
 /* sohbette arama */
 .ch-sr{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;padding-top:env(safe-area-inset-top);background:var(--bg2)}

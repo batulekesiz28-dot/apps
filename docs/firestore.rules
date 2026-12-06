@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /hub/{doc=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == 'batulekesiz28@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    // Toplantı sohbeti: bağlantıyla gelen misafirler de yazar (hesap yok). Oda kodu = anahtar.
+    // Odalar listelenemez (üst koleksiyon ve koleksiyon grubu sorgusu kapalı); sadece biçimi doğru mesaj yazılır, silinemez.
+    match /toplanti/{room} {
+      match /msgs/{id} {
+        allow get, list: if room.matches('^[A-Z0-9]{6}$');
+        allow create: if room.matches('^[A-Z0-9]{6}$') && id.matches('^[a-z0-9]{12,32}$')
+          && request.resource.data.keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp'])
+          && request.resource.data.keys().hasAll(['u', 'n', 't', 'at', 're'])
+          && request.resource.data.u is string && request.resource.data.u.matches('^[a-z0-9]{12,32}$')
+          && request.resource.data.n is string && request.resource.data.n.size() <= 40
+          && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 4000
+          && request.resource.data.at == request.time
+          && request.resource.data.re is map && request.resource.data.re.size() == 0
+          && (!('rp' in request.resource.data) || (request.resource.data.rp is map
+              && request.resource.data.rp.keys().hasOnly(['i', 'n', 't'])
+              && request.resource.data.rp.i is string && request.resource.data.rp.i.size() <= 32
+              && request.resource.data.rp.n is string && request.resource.data.rp.n.size() <= 40
+              && request.resource.data.rp.t is string && request.resource.data.rp.t.size() <= 300));
+        allow update: if room.matches('^[A-Z0-9]{6}$')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['re'])
+          && request.resource.data.re is map && request.resource.data.re.size() <= 60;
+      }
+      match /seen/{uid} {
+        allow get, list: if room.matches('^[A-Z0-9]{6}$');
+        allow create, update: if room.matches('^[A-Z0-9]{6}$') && uid.matches('^[a-z0-9]{12,32}$')
+          && request.resource.data.keys().hasOnly(['n', 'at', 'ty'])
+          && request.resource.data.n is string && request.resource.data.n.size() <= 40
+          && (!('at' in request.resource.data) || request.resource.data.at is timestamp)
+          && (!('ty' in request.resource.data) || request.resource.data.ty is timestamp);
+      }
+    }
+  }
+}

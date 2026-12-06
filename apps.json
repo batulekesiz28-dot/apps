@@ -132,7 +132,7 @@
    "name": "Toplantı",
    "icon": "video",
    "color": "teal",
-   "desc": "Görüntülü toplantı ve görüşme (Teams, Zoom, Meet gibi): bağlantıyla katıl, hesap gerekmez · yapay zekâ gürültü engelleme · yüksek kalite ve stereo müzik ses modları · 60 kare/sn ekran paylaşımı · sohbet · kamera, mikrofon, görüntülü arama"
+   "desc": "Görüntülü toplantı ve görüşme (Teams, Zoom, Meet gibi): bağlantıyla katıl, hesap gerekmez · yapay zekâ gürültü engelleme · yüksek kalite ve stereo müzik ses modları · 60 kare/sn ekran paylaşımı · WhatsApp gibi kalıcı sohbet, mesajlaşma, emoji, tepki, yanıtla, okundu · kamera, mikrofon, görüntülü arama"
   },
   {
    "slug": "araba",

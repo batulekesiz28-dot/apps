@@ -44,7 +44,7 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .logo svg.i{width:30px;height:30px;stroke-width:1.9}
 .home h1{font-size:40px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
 .home .sub{margin-top:10px;font-size:16px;color:var(--ink2);max-width:460px}
-.home .new{margin-top:30px;width:100%;height:54px;font-size:16px}
+.home .acts{margin-top:30px;display:flex;gap:10px}.home .new{flex:1.4;height:54px;font-size:16px}.home .nch{flex:1;height:54px;font-size:16px}
 .or{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--ink3);font-size:13px}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
 .join{display:flex;gap:10px}.join .in{flex:1;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}.join .in::placeholder{font-family:var(--font);letter-spacing:0;text-transform:none}
 .feat{margin-top:36px;display:grid;gap:14px}.feat div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink2)}.feat b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
@@ -114,7 +114,8 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .strip .tile .tag{height:26px;font-size:12px;left:8px;bottom:8px}
 .strip .tile .bd,.strip .tile .fs{display:none}.strip .tile .av{place-items:start center;padding-top:12%}.strip .ava{width:min(30%,52px);font-size:16px}
 .stage.duo .main .tile.me{position:absolute;right:16px;bottom:16px;width:min(26%,240px)!important;height:auto!important;aspect-ratio:16/9;z-index:3;box-shadow:0 12px 32px -10px rgba(0,0,0,.6),inset 0 0 0 1px var(--line2)}
-.stage.duo .main .tile.me .tag{height:24px;font-size:12px}
+.stage.duo .main .tile.me .tag{height:24px;font-size:12px;left:8px;bottom:8px}
+.stage.duo .main .tile.me .av{place-items:start center;padding-top:6%}.stage.duo .main .tile.me .ava{width:min(22%,40px);font-size:14px}
 
 .alone{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:rgba(18,19,25,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line2);font-size:14px;white-space:nowrap}
 .alone .btn{height:38px;padding:0 14px;font-size:14px;border-radius:11px}
@@ -146,14 +147,7 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .sd-h{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 12px;border-bottom:1px solid var(--line)}
 .sd-h .seg{flex:1}.sd-x{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--ink2)}.sd-x:hover{background:var(--sf)}
 .sd-b{flex:1;min-height:0;overflow:auto;padding:14px}
-.msgs{display:flex;flex-direction:column;gap:12px}
-.cm .w{font-size:12.5px;color:var(--ink3);margin-bottom:3px}.cm .w b{color:var(--ink2);font-weight:600;margin-right:6px}
-.cm p{display:inline-block;max-width:100%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--sf);font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.cm.me{text-align:right}.cm.me p{border-radius:14px 14px 4px 14px;background:rgba(122,162,255,.18);text-align:left}
-.cm a{color:var(--acc)}
 .sd-e{color:var(--ink3);font-size:14px;text-align:center;padding:40px 12px}
-.sd-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-.sd-f .in{height:44px}.sd-f .snd{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);flex:none}.sd-f .snd:disabled{opacity:.4}
 .pp{display:flex;align-items:center;gap:12px;padding:8px 4px;border-radius:12px}
 .pp .ava{width:36px;font-size:14px}.pp .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}.pp .n small{color:var(--ink3);font-size:12.5px;margin-left:6px}
 .pp .ic{display:flex;gap:8px;color:var(--ink3)}.pp .ic svg.i{width:18px;height:18px}.pp .ic .no{color:var(--err)}
@@ -183,7 +177,7 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:104px;translate:-50% 0;z-index:80;max-width:min(520px,calc(100% - 32px));padding:11px 16px;border-radius:14px;background:#22232B;box-shadow:0 14px 40px -12px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);font-size:14px;display:flex;align-items:center;gap:12px}
 .toast button{height:32px;padding:0 10px;border-radius:9px;color:var(--acc);font-weight:600;white-space:nowrap}.toast button:hover{background:var(--sf)}
 
-@media (max-width:900px){.lw{grid-template-columns:1fr;gap:24px}.lobby{place-items:start center}.side{position:absolute;inset:56px 0 0;width:auto;z-index:30;border-radius:18px 18px 0 0}}
+@media (max-width:900px){.call:has(.side:not([hidden])) .stage{visibility:hidden}.lw{grid-template-columns:1fr;gap:24px}.lobby{place-items:start center}.side{position:absolute;inset:56px 0 0;width:auto;z-index:30;border-radius:18px 18px 0 0}}
 @media (max-width:640px){
   .home h1{font-size:32px}.top{padding:0 10px}.top .t1 b{display:none}.body{padding:0 8px}
   .dock{gap:6px;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}.cb{min-width:44px;width:44px;height:44px;padding:0;border-radius:50%}.cb .lb{display:none}.cb.leave{min-width:54px;width:54px;margin-left:0}.sep{display:none}
@@ -200,11 +194,13 @@ select.in option{background:#1A1B22;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
+<link rel="stylesheet" href="chat.css?v=20261206a">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
+<script src="chat.js?v=20261206a"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -273,7 +269,7 @@ function subscribe(code,on){const buf={};const es=new EventSource(`${NT}${TOP(co
   return new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('Eşleşme sunucusuna bağlanılamadı (internet?)')),9000);es.onopen=()=>{clearTimeout(t);res(es)};es.onerror=()=>{}})}
 const iceDone=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})});
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>ALPH[x%ALPH.length]).join('');
-const parseCode=v=>{v=String(v||'').trim();const m=v.match(/oda=([A-Z0-9]{6})/i);if(m)return m[1].toUpperCase();v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');return v.length===6?v:''};
+const parseCode=v=>{v=String(v||'').trim();const m=v.match(/(?:oda|sohbet)=([A-Z0-9]{6})/i);if(m)return m[1].toUpperCase();v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');return v.length===6?v:''};
 
 /* ── yerel medya ── */
 const L={ctx:null,dest:null,proc:null,raw:null,graph:[],an:null,cam:null,av:null,scrStream:null,scr:null,
@@ -484,14 +480,17 @@ setInterval(()=>{if(!C.in&&!$('.pv'))return;
 function home(){leaveQuiet();document.title='Toplantı';
   $('#app').innerHTML=`<div class="scroll"><div class="home"><div class="hw"><div class="logo">${ic('video')}</div><h1>Toplantı</h1>
   <p class="sub">Görüntülü görüşme ve ekran paylaşımı. Hesap gerekmez: bağlantıyı gönder, katılsınlar.</p>
-  <button class="btn pri new" data-a="new">${ic('video')}Yeni toplantı</button>
+  <div class="acts"><button class="btn pri new" data-a="new">${ic('video')}Yeni toplantı</button><button class="btn sec nch" data-a="newchat">${ic('chat')}Yeni sohbet</button></div>
   <div class="or">ya da</div>
   <div class="join"><input class="in" id="jc" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı"><button class="btn sec" data-a="join">Katıl</button></div>
   <p class="msg" id="jm" role="status" aria-live="polite"></p>
   <div class="feat"><div>${ic('wave')}<span><b>Yapay zekâ gürültü engelleme</b>Klavye, fan, trafik sesi karşı tarafa gitmez.</span></div>
     <div>${ic('note')}<span><b>Stüdyo kalitesinde ses</b>Konuşma, yüksek kalite ve stereo müzik modu.</span></div>
-    <div>${ic('bolt')}<span><b>60 kare/sn ekran paylaşımı</b>Oyun, video ve kaydırma takılmadan; yazı için net mod.</span></div></div>
+    <div>${ic('bolt')}<span><b>60 kare/sn ekran paylaşımı</b>Oyun, video ve kaydırma takılmadan; yazı için net mod.</span></div>
+    <div>${ic('chat')}<span><b>Sohbet</b>WhatsApp gibi: emoji, tepki, yanıtla, okundu bilgisi. Mesajlar kaydedilir.</span></div></div>
+  <div class="ch-rooms" id="rooms" hidden></div>
   </div></div></div>`;
+  Chat.homeList($('#rooms'));$('.feat').hidden=!$('#rooms').hidden;
   const jc=$('#jc');jc.addEventListener('keydown',e=>{if(e.key==='Enter')$('[data-a=join]').click()})}
 async function lobby(code){C.code=code;document.title='Toplantı · '+fmtCode(code);
   $('#app').innerHTML=`<div class="scroll"><div class="lobby"><div class="lw">
@@ -527,7 +526,7 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
   C.name=($('#nm')?.value||C.name||'').trim()||'Misafir';lss('toplanti:name',C.name==='Misafir'?'':C.name);
   ensureCtx();if(!L.raw&&L.micOn)await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false});
   try{C.es?.close();C.es=await subscribe(C.code,onSig)}catch(e){if(lm){lm.textContent=e.message;lm.className='msg err'}if(b)b.disabled=false;return}
-  C.in=true;C.t0=Date.now();C.chat=[];C.unread=0;C.pin='';C.side='';
+  C.in=true;C.t0=Date.now();C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
   C.bye=`${rid().slice(0,6)}|0|1|${await pack({t:'bye',from:me,name:C.name})}`;
   sig({t:'hello'}).catch(e=>toast('Eşleşme mesajı gönderilemedi: '+e.message));callUI();
   /* kaçan "merhaba"lar için: yalnızsan bir iki kez daha */
@@ -560,25 +559,25 @@ function paintAll(){if(C.in){paintStage();paintDock();paintSide();paintChip()}el
 
 /* ── yan panel: sohbet + kişiler ── */
 function sideOpen(k){C.side=C.side===k?'':k;if(C.side==='chat')C.unread=0;paintSide(true);paintDock();requestAnimationFrame(layout);if(C.side==='chat')setTimeout(()=>$('#ci')?.focus(),40)}
-function paintSide(full){const sd=$('#side');if(!sd)return;if(!C.side){sd.hidden=true;sd.innerHTML='';return}
+function paintSide(full){const sd=$('#side');if(!sd)return;if(C.side!=='chat'&&Chat.code)Chat.unmount();if(!C.side){sd.hidden=true;sd.innerHTML='';sd.dataset.k='';return}
   const was=sd.hidden;sd.hidden=false;
   if(full||was||sd.dataset.k!==C.side){sd.dataset.k=C.side;
     sd.innerHTML=`<div class="sd-h"><div class="seg" role="tablist"><button data-a="tab-chat" aria-pressed="${C.side==='chat'}">Sohbet</button><button data-a="tab-people" aria-pressed="${C.side==='people'}">Kişiler (${P.size+1})</button></div><button class="sd-x" data-a="sclose" aria-label="Kapat">${ic('x')}</button></div>
-    <div class="sd-b" id="sdb"></div>${C.side==='chat'?`<form class="sd-f" id="cf"><input class="in" id="ci" maxlength="2000" autocomplete="off" placeholder="Mesaj yaz" aria-label="Mesaj"><button class="snd" aria-label="Gönder">${ic('send')}</button></form>`:''}`;
+    ${C.side==='chat'?'<div class="ch-host" id="sdc"></div>':'<div class="sd-b" id="sdb"></div>'}`;
     if(!RM()&&was)sd.animate([{opacity:0,translate:'16px 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
-    $('#cf')?.addEventListener('submit',e=>{e.preventDefault();const i=$('#ci');chatSend(i.value);i.value=''})}
+    if(C.side==='chat')Chat.mount($('#sdc'),C.code,'side')}
   else{const pt=$('[data-a=tab-people]',sd);if(pt)pt.textContent=`Kişiler (${P.size+1})`}
-  const b=$('#sdb');if(C.side==='chat'){const atEnd=b.scrollHeight-b.scrollTop-b.clientHeight<40;
-    b.innerHTML=C.chat.length?`<div class="msgs">${C.chat.map(m=>`<div class="cm ${m.me?'me':''}"><div class="w"><b>${esc(m.me?'Sen':m.name)}</b>${new Date(m.at).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'})}</div><p>${linkify(m.text)}</p></div>`).join('')}</div>`:'<p class="sd-e">Mesajlar sadece bu görüşmedekilere gider ve kaydedilmez.</p>';
-    if(atEnd||full)b.scrollTop=b.scrollHeight}
-  else{const row=(n,k,mic,cam,sub)=>`<div class="pp">${avatar(n,k)}<span class="n">${esc(n)}${sub?`<small>${sub}</small>`:''}</span><span class="ic">${mic?ic('mic'):ic('micOff','no')}${cam?ic('cam'):ic('camOff','no')}</span></div>`;
+  const b=$('#sdb');if(C.side==='chat')return;
+  {const row=(n,k,mic,cam,sub)=>`<div class="pp">${avatar(n,k)}<span class="n">${esc(n)}${sub?`<small>${sub}</small>`:''}</span><span class="ic">${mic?ic('mic'):ic('micOff','no')}${cam?ic('cam'):ic('camOff','no')}</span></div>`;
     b.innerHTML=row(C.name,'me',L.micOn&&!!L.raw,!!L.cam,'sen')+[...P.values()].map(p=>row(p.name,p.id,p.st.mic!==false,!!p.st.cam,p.pc.connectionState==='connected'?(p.st.scr?'ekran paylaşıyor':''):'bağlanıyor')).join('')+
       `<div class="inv"><p>Başkasını eklemek için bağlantıyı gönder. Hesap gerekmez.</p><button class="btn sec" data-a="invite">${ic('copy')}Bağlantıyı kopyala</button></div>`}}
 const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
-function chatSend(text){text=String(text||'').trim();if(!text)return;const m={t:'chat',id:rid(),text,at:Date.now(),name:C.name};C.chat.push({...m,me:1});
-  P.forEach(p=>{if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(m))}catch{}});paintSide()}
-function chatIn(p,m){if(C.chat.some(x=>x.id===m.id))return;C.chat.push({id:m.id,text:String(m.text||'').slice(0,2000),at:Date.now(),name:p.name});
-  if(C.side!=='chat'){C.unread++;toast(`${p.name}: ${String(m.text).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}paintSide();paintDock()}
+/* sohbet kalıcı (chat.js, Firestore); görüşmedeyken mesaj veri kanalından da anında gider */
+function chatDC(code,m){if(!C.in||code!==C.code)return;P.forEach(p=>{if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(m))}catch{}})}
+function chatIn(p,m){if(C.in)Chat.fromDC(C.code,m,p)}
+Chat.onIncoming=(code,m)=>{if(C.in&&code===C.code&&C.side!=='chat'){C.unread++;paintDock();toast(`${m.n||'Biri'}: ${String(m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}};
+function chatView(code){if(C.in)leaveQuiet();stopMedia();C.code=code;document.title='Sohbet · '+fmtCode(code);
+  $('#app').innerHTML='<div class="chv"><div class="ch-host" id="chh"></div></div>';Chat.mount($('#chh'),code,'full')}
 
 /* ── ayarlar ── */
 let SH={tab:'ses',t:0};
@@ -609,7 +608,7 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <p class="note">60 kare/sn için paylaşırken <b>Tüm ekran</b>'ı seç ve ekranın en az 60 Hz olsun. Paylaşım sürerken burada değiştirdiğin her şey anında uygulanır. Ekranın sesi için paylaşım penceresinde “Sistem sesini de paylaş”ı işaretle.${L.scr?'<br><br>Şu an: <span id="srNow">ölçülüyor…</span>':''}</p>`;
     if(L.scr){const t=async()=>{const e=$('#srNow');if(!e)return;e.innerHTML=$('#schip span')?.innerHTML.replace(/^Ekranını paylaşıyorsun · /,'')||'';SH.t=setTimeout(t,1000)};t()}}
   else{b.innerHTML=`<div class="stt" id="stt"><p class="sd-e">Ölçülüyor…</p></div>
-      <p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları ntfy.sh üzerinden geçer. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p>`;
+      <p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları ntfy.sh üzerinden geçer. Sohbet mesajları bulutta saklanır; toplantı bağlantısını bilen herkes okuyabilir. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p>`;
     const t=async()=>{const e=$('#stt');if(!e)return;e.innerHTML=P.size?(await Promise.all([...P.values()].map(statRow))).join(''):'<p class="sd-e">Görüşmede başka kimse yok.</p>';SH.t=setTimeout(t,1000)};t()}
   devPaint()}
 async function statRow(p){let rtt='',out=0,inn=0,typ='',vin='',loss='';
@@ -630,7 +629,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   if(b.dataset.sr){S.scrRes=+b.dataset.sr;save();shareApply();shPaint();return}
   if(b.dataset.sht){SH.tab=b.dataset.sht;monitor(false);shPaint();return}
   if(a==='new'){location.hash='oda='+newCode()}
-  else if(a==='join'){const c=parseCode($('#jc')?.value);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash='oda='+c}
+  else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash=(/sohbet=/i.test(v)?'sohbet=':'oda=')+c}
+  else if(a==='newchat'){location.hash='sohbet='+newCode()}
+  else if(a==='tochat'){location.hash='sohbet='+C.code}
   else if(a==='home'){location.hash=''}
   else if(a==='enter')enter();
   else if(a==='invite'){const u=link(C.code);try{await navigator.clipboard.writeText(u);toast('Davet bağlantısı kopyalandı')}catch{prompt('Bu bağlantıyı gönder:',u)}}
@@ -679,10 +680,11 @@ function leaveQuiet(){if(!C.in)return;C.in=false;P.forEach(p=>{try{if(p.dc.ready
 function stopMedia(){monitor(false);try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
 function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
   $('#app').innerHTML=`<div class="end"><div><h1>Görüşmeden ayrıldın</h1><p>Süre ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</p>
-    <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
+    <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button><button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 
 /* ── yönlendirme: #oda=KOD → hazırlık; boş → ana sayfa ── */
-function route(){const m=location.hash.match(/oda=([A-Z0-9]{6})/i);if(m){const c=m[1].toUpperCase();if(C.in&&C.code===c)return;if(C.in)leaveQuiet();lobby(c)}else if(location.hash!=='#bitti'){if(C.in){leaveQuiet();stopMedia()}stopMedia();home()}}
+function route(){const sc=location.hash.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}if(Chat.code)Chat.unmount();
+  const m=location.hash.match(/oda=([A-Z0-9]{6})/i);if(m){const c=m[1].toUpperCase();if(C.in&&C.code===c)return;if(C.in)leaveQuiet();lobby(c)}else if(location.hash!=='#bitti'){if(C.in){leaveQuiet();stopMedia()}stopMedia();home()}}
 addEventListener('hashchange',route);
 route();
 </script>

@@ -1086,7 +1086,8 @@
      "t": "Slack — huddle yardım sayfası",
      "u": "https://slack.com/help/articles/4402059015315"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpTranslate",
@@ -1186,7 +1187,8 @@
      "t": "Android Authority — en iyi Meet özellikleri",
      "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpMissed",
@@ -1466,7 +1468,8 @@
      "t": "Product Hunt — görüntülü sohbette neler bozuk",
      "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpTwoShare",
@@ -1494,7 +1497,8 @@
      "t": "Slack — huddle’larda yeni özellikler",
      "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpResize",
@@ -1738,7 +1742,8 @@
      "t": "Whereby — özellikler",
      "u": "https://whereby.com/information/features"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpTurn",
@@ -1838,7 +1843,8 @@
      "t": "G2 — Google Meet ile Zoom",
      "u": "https://learn.g2.com/google-meet-vs-zoom"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpSearch",
@@ -1870,7 +1876,8 @@
      "t": "Slack — huddle’larda yeni özellikler",
      "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpPresence",
@@ -1902,7 +1909,8 @@
      "t": "Vikipedi — Discord",
      "u": "https://en.wikipedia.org/wiki/Discord"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpHangout",
@@ -1978,7 +1986,8 @@
      "t": "Product Hunt — görüntülü sohbette neler bozuk",
      "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpWatch",
@@ -2010,7 +2019,8 @@
      "t": "Whereby — yan gruplar",
      "u": "https://whereby.com/blog/introducing-breakout-groups/"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpTimer",

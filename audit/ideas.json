@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20",
+ "updated": "2026-12-06",
  "method": "İki tür öneri var. “Eksik” olanlar: her uygulamamızın özelliklerini tek tek çıkarıp o alanda en iyi yapan uygulamalarla (Notion, Obsidian, Bear, Pomofocus, Session, Toggl, Bluebook, World Time Buddy, Todoist) karşılaştırdım; neyi atladığımızı, kimin en iyi yaptığını ve bizde nasıl olacağını yazdım. Diğerleri: Reddit / forum tartışmalarından çıkan genel fikirler. Hepsi kaynaklı ve kendi cümlelerimle.",
  "ideas": [
   {
@@ -1041,6 +1041,1038 @@
     {
      "t": "Sunsama — Daily planning",
      "u": "https://www.sunsama.com/features/daily-planning-and-shutdown"
+    }
+   ]
+  },
+  {
+   "id": "tpCaptions",
+   "app": "Toplantı",
+   "area": "Konuşma",
+   "kind": "gap",
+   "title": "Canlı altyazı",
+   "gap": "Görüşmede konuşulanlar yazı olarak görünmüyor. Gürültülü ortamda, sesi kısıkken ya da biri hızlı konuşunca kaçırıyorsun.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Altyazı konuşurken ekranda akıyor; yazı tipi, boyut ve renk ayarlanıp hatırlanıyor, geriye kaydırıp önceki cümleler okunabiliyor."
+    },
+    {
+     "n": "Webex",
+     "how": "Altyazı hiçbir asistan açmadan düğmelerin hemen üstünde çıkıyor."
+    },
+    {
+     "n": "Slack",
+     "how": "Huddle’da altyazı var ama sadece İngilizce ve görüşme bitince siliniyor — kullanıcılar bunu eksik buluyor."
+    }
+   ],
+   "why": "Meet, Teams, Zoom, Webex ve Slack’in hepsinde var; BGR yazısı sessizde bile toplantıyı takip etmeyi en çok işe yarayan özellik olarak öne çıkarıyor.",
+   "what": "Herkes kendi sesini tarayıcının konuşma tanımasıyla (Türkçe) yazıya çevirip veri kanalıyla gönderir; kutucuğun altında ad + cümle görünür, CC düğmesiyle açılır, son 50 satır yan panelde kaydırılabilir. Sunucu yok, ses dışarı gitmez.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Google — çevirili altyazı",
+     "u": "https://support.google.com/meet/answer/10964115"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "Webex — gelişmiş iş birliği özellikleri",
+     "u": "https://blog.webex.com/collaboration/hybrid-work/webex-advanced-collaboration-features/"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    }
+   ]
+  },
+  {
+   "id": "tpTranslate",
+   "app": "Toplantı",
+   "area": "Konuşma",
+   "kind": "gap",
+   "title": "Çevirili altyazı",
+   "gap": "Yabancı bir arkadaşla konuşurken dil engeli için başka bir uygulamaya geçmen gerekiyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Altyazıda “şu dilden şu dile” seçiliyor, herkes kendi dilinde okuyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Konuşanın sesi çevrilip herkese kendi dilinde duyuruluyor (2026 sonu)."
+    },
+    {
+     "n": "Teams",
+     "how": "Sırayla çeviri modu: biri konuşur, çeviri gelir, sonra öbürü."
+    }
+   ],
+   "why": "Üç büyük uygulama da 2026’da çeviriye yatırım yaptı; arkadaşlar arasında da yurt dışındaki biriyle konuşmak sık.",
+   "what": "Canlı altyazının üstüne: altyazı menüsünde “Çevir: İngilizce → Türkçe”. Gelen cümleler ücretsiz çeviri servisiyle (Jarvis’teki gibi) ya da Gemini anahtarı varsa onunla çevrilip altına küçük yazılır.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Google — çevirili altyazı",
+     "u": "https://support.google.com/meet/answer/10964115"
+    },
+    {
+     "t": "Zoom — 2026 toplantı özellikleri",
+     "u": "https://www.zoom.com/en/blog/zoom-meetings-features-2026/"
+    },
+    {
+     "t": "Zoom — Enterprise Connect 2026 duyuruları",
+     "u": "https://news.zoom.com/ec26-zoom-workplace/"
+    },
+    {
+     "t": "Teams — Nisan 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/whats-new-in-microsoft-teams--april-2026/4515907"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    }
+   ]
+  },
+  {
+   "id": "tpNotes",
+   "app": "Toplantı",
+   "area": "Toplantı sonrası",
+   "kind": "gap",
+   "title": "Toplantı dökümü ve özet",
+   "gap": "Görüşme bitince ne konuşulduğu, kim neyi üstlendi kayboluyor.",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Toplantı özetleri ayrı bir yerde toplanıyor; özetin biçimi (kısa, konuşmacıya göre, kendi istemin) seçilebiliyor, paylaşılan ekranın görüntüleri de özete giriyor."
+    },
+    {
+     "n": "Google Meet",
+     "how": "Döküm başlat/durdur düğmesi herkes açıkken görünüyor; bitince “sonraki adımlar” öneriliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Notlar etiketlenip paylaşılıyor; “ne kaçırdım” diye soru sorulabiliyor."
+    }
+   ],
+   "why": "Android Authority okur anketinde en çok istenen Meet özelliği yapay zekâ notları (%43); ama hepsi ücretli plana kilitli — bizde ücretsiz olabilir.",
+   "what": "Altyazılar açıkken döküm kendiliğinden birikir; görüşme bitince sohbete “Toplantı notu” kartı düşer (süre, katılanlar, döküm). Gemini anahtarı varsa 5 maddelik özet + yapılacaklar eklenir. Herkes döküm açıkken başlıkta bir işaret görür.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Teams — Temmuz 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/MicrosoftTeamsBlog/what%E2%80%99s-new-in-microsoft-teams--july-2026/4542510"
+    },
+    {
+     "t": "Teams — Şubat 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams%E2%80%93february-2026/4497206"
+    },
+    {
+     "t": "Google — toplantı dökümü",
+     "u": "https://support.google.com/meet/answer/12849897"
+    },
+    {
+     "t": "Google Meet — Ekim 2026 güncellemeleri",
+     "u": "https://workspaceupdates.googleblog.com/2026/10/weekly-recap-10-16-2026.html"
+    },
+    {
+     "t": "Zoom — yenilikler",
+     "u": "https://www.zoom.com/en/products/whats-new/"
+    },
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    }
+   ]
+  },
+  {
+   "id": "tpMissed",
+   "app": "Toplantı",
+   "area": "Toplantı sonrası",
+   "kind": "gap",
+   "title": "“Ne kaçırdım?”",
+   "gap": "Geç katılan ya da bir dakika kalkan kişi konuyu yakalamak için soruyor, herkes tekrar anlatıyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Geç katılana “şu ana kadarki özet” gösteriliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Dökümü baştan okumak yerine notlara soru sorulabiliyor."
+    }
+   ],
+   "why": "Küçük ama sık yaşanan bir sorun; döküm varsa maliyeti çok düşük.",
+   "what": "Döküm açıksa katılınca küçük bir “Ne kaçırdım?” düğmesi: son 10 dakikanın 3 cümlelik özeti (Gemini) ya da anahtar yoksa son 15 altyazı satırı.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "Zoom — yenilikler",
+     "u": "https://www.zoom.com/en/products/whats-new/"
+    }
+   ]
+  },
+  {
+   "id": "tpHand",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "El kaldır",
+   "gap": "Kalabalık görüşmede söz almak için araya girmek zorunda kalıyorsun.",
+   "best": [
+    {
+     "n": "Webex",
+     "how": "El kaldırma, beğeni ve alkış kamera hareketinden bile algılanıp ekranda simge oluyor."
+    },
+    {
+     "n": "Slack",
+     "how": "“El kaldırdım” sticker’ı indirene kadar kutucukta kalıyor."
+    },
+    {
+     "n": "Whereby",
+     "how": "El kaldıranlar sırayla listeleniyor."
+    }
+   ],
+   "why": "Bütün uygulamalarda temel bir düğme; bizde yok.",
+   "what": "Dock’a ✋ (kısayol H): kutucuğun köşesinde el kalır, kaldıranlara sıra numarası verilir, konuşmaya başlayınca kendiliğinden iner. Herkese kısa bir ses efekti.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Webex — gelişmiş iş birliği özellikleri",
+     "u": "https://blog.webex.com/collaboration/hybrid-work/webex-advanced-collaboration-features/"
+    },
+    {
+     "t": "Webex — yapay zekâ özellikleri",
+     "u": "https://blog.webex.com/hybrid-work/the-latest-webex-ai-features-empowering-the-future-of-work/"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    }
+   ]
+  },
+  {
+   "id": "tpReact",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "Sessiz anlık tepkiler",
+   "gap": "Sadece ses efektli tepkiler var; sessizce 👍 ya da 😂 atmanın yolu yok.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Tepkiler, efektler ve GIF’ler kısa süre ekranda uçuyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Telefonda tepkiler “Diğer” menüsünün en üstüne taşındı, hep elde."
+    },
+    {
+     "n": "Whereby",
+     "how": "Tepkiler hem görüntüde hem sohbette."
+    }
+   ],
+   "why": "Kamerası kapalı biri bile katıldığını gösterebiliyor; ses efekti panelinden çok daha hafif.",
+   "what": "Dock’ta tek düğme → 6 emoji şeridi; emoji gönderenin kutucuğundan yükselir (ses efektlerinin uçan emojisi gibi, ama sessiz).",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Zoom — sadeleştirilmiş arayüz",
+     "u": "https://www.zoom.com/en/blog/zoom-workplace-simplicity-ui-updates/"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    }
+   ]
+  },
+  {
+   "id": "tpBlur",
+   "app": "Toplantı",
+   "area": "Görüntü",
+   "kind": "gap",
+   "title": "Arka planı bulanıklaştır / değiştir",
+   "gap": "Arkadaki dağınık oda ya da odadan geçen biri herkese görünüyor.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Tarayıcıda, kurulum olmadan arka plan bulanık."
+    },
+    {
+     "n": "Teams",
+     "how": "Bulanık, kendi arka planın ve görüntü netleştirme (süper çözünürlük)."
+    },
+    {
+     "n": "Webex",
+     "how": "Kişiyi arka plandan yüz ve hareketle ayırıyor."
+    }
+   ],
+   "why": "Bütün rakiplerde temel özellik sayılıyor; telefonda ve odada en çok kullanılan görüntü ayarı.",
+   "what": "Cihazda çalışan kişi ayırma modeli (MediaPipe) ile kameradan önce tuvalde bulanıklaştır; Ayarlar › Görüntü: Kapalı · Hafif · Güçlü · Fotoğraf. Yavaş bilgisayarda kendiliğinden hafife düşer.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    },
+    {
+     "t": "Webex — yapay zekâ ile ses ve görüntü",
+     "u": "https://blog.webex.com/hybrid-work/ai-audio-and-video/"
+    },
+    {
+     "t": "Webex — yapay zekâ özellikleri",
+     "u": "https://blog.webex.com/hybrid-work/the-latest-webex-ai-features-empowering-the-future-of-work/"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    }
+   ]
+  },
+  {
+   "id": "tpLight",
+   "app": "Toplantı",
+   "area": "Görüntü",
+   "kind": "gap",
+   "title": "Düşük ışık düzeltme",
+   "gap": "Akşam loş odada kamera karanlık ve kumlu görünüyor.",
+   "best": [
+    {
+     "n": "Zoom",
+     "how": "Görüntü ve efektler bölümünde düşük ışık ayarı, ayrıca yüz rötuşu."
+    }
+   ],
+   "why": "Küçük iş, akşam görüşmelerinde fark yaratır.",
+   "what": "Kamera görüntüsü ortalama parlaklığa göre tuvalde/WebGL’de hafifçe aydınlatılır (otomatik/kapalı).",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Zoom — sadeleştirilmiş arayüz",
+     "u": "https://www.zoom.com/en/blog/zoom-workplace-simplicity-ui-updates/"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    }
+   ]
+  },
+  {
+   "id": "tpWhiteboard",
+   "app": "Toplantı",
+   "area": "Birlikte çalış",
+   "kind": "gap",
+   "title": "Ortak beyaz tahta",
+   "gap": "Bir şeyi çizerek anlatmanın yolu yok; kâğıda çizip kameraya tutuyorsun.",
+   "best": [
+    {
+     "n": "Jitsi",
+     "how": "Excalidraw tabanlı tahta; herkes çizebiliyor, PNG/SVG olarak kaydediliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Tahtada otomatik düzen ve el yazısını yazıya çevirme."
+    },
+    {
+     "n": "Google Meet",
+     "how": "Tahta sadece eklentiyle; G2 incelemesi bunu Meet’in eksiği olarak sayıyor."
+    }
+   ],
+   "why": "Ders çalışırken ya da plan yaparken arkadaşlar arasında en çok işe yarayan ortak araç.",
+   "what": "Dock’ta “Tahta”: sahnede büyük kutucuk olur, kalem/silgi/metin/şekil, çizgiler veri kanalıyla herkese gider, sonradan gelene tamamı yollanır, “PNG kaydet” sohbete de eklenebilir.",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Jitsi — beyaz tahta",
+     "u": "https://jitsi.org/blog/introducing-whiteboards-in-jitsi-meet/"
+    },
+    {
+     "t": "Zoom — yenilikler",
+     "u": "https://www.zoom.com/en/products/whats-new/"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    }
+   ]
+  },
+  {
+   "id": "tpAnnotate",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "Paylaşılan ekranın üstüne çizim",
+   "gap": "Paylaşılan ekranda bir yeri göstermek için “şu sağ üstteki…” diye tarif etmek zorundasın.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Kalemle herkes paylaşılan ekranın üstüne çiziyor, çizimler kısa sürede soluyor."
+    },
+    {
+     "n": "Teams",
+     "how": "Tüm masaüstünü değil tek pencereyi paylaşırken de çizim yapılabiliyor."
+    }
+   ],
+   "why": "Product Hunt ve Reddit’te ekran paylaşımındaki en büyük şikâyetlerden biri, işaret etmenin zorluğu.",
+   "what": "Gelen ekran paylaşımında ✏︎ düğmesi: üstüne şeffaf çizim katmanı, çizgiler orana göre (0–1) gönderilir ve 3 sn’de solar; paylaşan kendi ekranında küçük bir önizlemede görür. Ayrıca “işaretçi”: tıklanan yerde halka.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    },
+    {
+     "t": "Teams — Mart 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams--march-2026/4506985"
+    },
+    {
+     "t": "Product Hunt — görüntülü sohbette neler bozuk",
+     "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
+    }
+   ]
+  },
+  {
+   "id": "tpTwoShare",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "İki kişi aynı anda ekran paylaşsın",
+   "gap": "Biri paylaşırken öbürü paylaşamıyor; karşılaştırma yapmak için sırayla açıp kapatıyorsunuz.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Aynı anda iki kişi paylaşabiliyor, tıklanan paylaşım büyüyor, herkesin imleci canlı görünüyor."
+    }
+   ],
+   "why": "Birlikte oyun, kod ya da ödev karşılaştırırken işe yarar.",
+   "what": "Paylaşımlar ayrı kutucuk olsun (ikisi yan yana, tıklayınca odak); imleç konumu veri kanalıyla küçük adlı ok olarak gösterilir.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    }
+   ]
+  },
+  {
+   "id": "tpResize",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "Paylaşım ile kişiler arasındaki ayırıcı sürüklensin",
+   "gap": "Ekran paylaşılırken kişilerin şeridi sabit; ya paylaşım küçük kalıyor ya yüzler.",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Paylaşılan içerik ile kişi galerisi arasındaki çizgi sürüklenip ayarlanıyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Galeri daha az boşluk bırakıp ekranı dolduruyor."
+    }
+   ],
+   "why": "Teams bunu 2026’da üç ayrı duyuruda öne çıkardı.",
+   "what": "Odak görünümünde şerit ile sahne arasında tutamak; oran hatırlanır, çift tık sıfırlar.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — Teams’te yenilikler",
+     "u": "https://support.microsoft.com/en-us/office/d7092a6d-c896-424c-b362-a472d5f105de"
+    },
+    {
+     "t": "Teams — Nisan 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/whats-new-in-microsoft-teams--april-2026/4515907"
+    },
+    {
+     "t": "Zoom — Enterprise Connect 2026 duyuruları",
+     "u": "https://news.zoom.com/ec26-zoom-workplace/"
+    }
+   ]
+  },
+  {
+   "id": "tpPopout",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "Görüşmeyi ayrı küçük pencerede tut",
+   "gap": "Başka sekmeye geçince görüşme görünmez oluyor; kimin konuştuğunu, paylaşımı kaçırıyorsun.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Paylaşılan ekran ayrı pencerede açılıyor; görüşme diğer sekmelerde de üstte kalıyor."
+    },
+    {
+     "n": "Whereby",
+     "how": "Resim içinde resim ile görüşme her sekmede görünüyor."
+    },
+    {
+     "n": "Gather",
+     "how": "Mini mod: diğer uygulamaları kullanırken küçük pencere."
+    }
+   ],
+   "why": "Ekran paylaşırken kendi uygulamana geçmek zorundasın; tam o anda görüşme kayboluyor.",
+   "what": "Dock’ta “Ayrı pencere”: Document Picture-in-Picture ile küçük, her zaman üstte pencere — konuşan kişi ya da paylaşım + mikrofon/kamera/ayrıl düğmeleri. Desteklemeyen tarayıcıda video PiP.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Google Meet — paylaşımı ayrı pencerede aç",
+     "u": "https://workspaceupdates.googleblog.com/2026/02/weekly-recap-02-13-2026.html"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "Gather — sanal ofis",
+     "u": "https://www.gather.town/"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    }
+   ]
+  },
+  {
+   "id": "tpPoll",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "Hızlı anket",
+   "gap": "“Hangi film?”, “saat kaçta?” gibi kararlar sohbette dağılıp gidiyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Anket görüşmede açılıyor; BGR telefondan anket açılamamasını eksik olarak yazıyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Anket ve soru-cevap bütün planlarda."
+    }
+   ],
+   "why": "Arkadaş grubunda karar vermek sık; anket kartı sohbet geçmişinde de kalır.",
+   "what": "Sohbette “+ Anket”: soru + 2–6 seçenek → kart, dokununca oy, sonuç çubukları canlı (Firestore’daki mesaja `v{uid:seçenek}`). Telefondan da açılabilir.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "ClickUp — Google Meet ile Zoom",
+     "u": "https://clickup.com/blog/google-meet-vs-zoom/"
+    }
+   ]
+  },
+  {
+   "id": "tpBreakout",
+   "app": "Toplantı",
+   "area": "Oda yönetimi",
+   "kind": "gap",
+   "title": "Yan odalar",
+   "gap": "Kalabalık görüşmede ikiye ayrılıp sonra buluşmanın yolu yok; yeni oda kurup bağlantı atmak gerekiyor.",
+   "best": [
+    {
+     "n": "Zoom",
+     "how": "Otomatik ya da elle dağıtım, kişiler odayı kendisi seçebiliyor, geri sayımla kapanış, “yardım iste”, bütün odalara duyuru."
+    },
+    {
+     "n": "Whereby",
+     "how": "Odalara ad veriliyor (“mutfak”, “salon”); ev partisi gibi."
+    },
+    {
+     "n": "Teams",
+     "how": "Hangi yan odaya gireceğini kendin seçiyorsun."
+    }
+   ],
+   "why": "Zapier karşılaştırmasında Zoom’un ücretsiz plandaki en belirgin üstünlüklerinden biri.",
+   "what": "Ana oda kodundan türeyen alt kodlar (KOD-1, KOD-2): “Yan odalar” → sayı + otomatik/seç, isteğe bağlı sayaç; bitince herkes ana odaya döner. Ana odaya “herkese duyuru” mesajı.",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Zoom — yan odalar yardım sayfası",
+     "u": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540"
+    },
+    {
+     "t": "Whereby — yan gruplar",
+     "u": "https://whereby.com/blog/introducing-breakout-groups/"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    },
+    {
+     "t": "Zapier — Google Meet ile Zoom karşılaştırması",
+     "u": "https://zapier.com/blog/google-meet-vs-zoom/"
+    },
+    {
+     "t": "ClickUp — Google Meet ile Zoom",
+     "u": "https://clickup.com/blog/google-meet-vs-zoom/"
+    }
+   ]
+  },
+  {
+   "id": "tpHost",
+   "app": "Toplantı",
+   "area": "Oda yönetimi",
+   "kind": "gap",
+   "title": "Oda sahibi kontrolleri ve kapı çalma",
+   "gap": "Bağlantıyı bilen herkes doğrudan giriyor; biri gürültü yapınca susturamıyor, istenmeyeni çıkaramıyorsun.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Bekleme odası, kilitli oda, kapıyı çalınca tarayıcı bildirimi; sahip herkesin sesini/kamerasını kapatabiliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Tek tuşla bütün katılımcı etkinliğini askıya alma."
+    },
+    {
+     "n": "Google Meet",
+     "how": "Kimin sunabileceğini ve sohbeti kısıtlama, yardımcı sahip."
+    }
+   ],
+   "why": "Bağlantı yanlış yere giderse tek koruma bu; Product Hunt’ta “herkesi sustur” isteği de var.",
+   "what": "Odayı açan kişi sahip: kişi menüsünde “sesini kapat”, “çıkar”; başlıkta “Odayı kilitle” → yeni gelen “kapıyı çalar”, sahibe bildirim (Kabul/Reddet). Kararlar veri kanalıyla, çıkarılan aynı odaya otomatik dönemez.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    },
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    },
+    {
+     "t": "Product Hunt — görüntülü sohbette neler bozuk",
+     "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
+    }
+   ]
+  },
+  {
+   "id": "tpNet",
+   "app": "Toplantı",
+   "area": "Bağlantı",
+   "kind": "gap",
+   "title": "Zayıf bağlantı uyarısı",
+   "gap": "Ses takılınca neden takıldığını bilmiyorsun — senin internetin mi, karşınınki mi?",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Zayıf bağlantıda hem sana hem bağlantısı zayıf kişinin yanında uyarı, “görüntüyü kapat” önerisi."
+    },
+    {
+     "n": "Whereby",
+     "how": "Gelen görüntüyü kapatıp bant genişliği kazanma."
+    }
+   ],
+   "why": "Ses kesilmesi bu uygulamada en çok yaşanan sorundu; sebebini göstermek kullanıcının işine yarar.",
+   "what": "getStats’tan kayıp/gidiş-dönüş süresi: kötü olan kişinin kutucuğunda küçük çubuk simgesi; senin bağlantın kötüyse tek seferlik ipucu “Görüntünü kapat” (dokununca kapatır) ve “Gelen görüntüleri kapat” modu.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Teams — Şubat 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams%E2%80%93february-2026/4497206"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    }
+   ]
+  },
+  {
+   "id": "tpTurn",
+   "app": "Toplantı",
+   "area": "Bağlantı",
+   "kind": "gap",
+   "title": "Sıkı ağlarda da bağlan (TURN)",
+   "gap": "Okul, iş yeri ya da bazı mobil operatörlerde iki kişi birbirine hiç bağlanamıyor.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Düşük bant genişliğinde ve zor ağlarda güvenilir görüşme özellik olarak öne çıkıyor."
+    },
+    {
+     "n": "Jitsi Meet",
+     "how": "Kendi aktarım sunucusu sayesinde bağlantı kurulamayan durum çok az."
+    }
+   ],
+   "why": "Şu an sadece STUN var; doğrudan bağlantı kurulamayan ağlarda görüşme hiç başlamıyor.",
+   "what": "Ücretsiz bir TURN hizmeti (ör. kota sınırlı) ya da kullanıcının kendi TURN bilgisi Ayarlar’a; sadece doğrudan bağlantı başarısız olunca kullanılır (ICE politikası). Bağlanamayınca “Aktarım sunucusuyla dene” düğmesi.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Jitsi Meet — özellikler",
+     "u": "https://jitsi.org/jitsi-meet/"
+    }
+   ]
+  },
+  {
+   "id": "tpCompanion",
+   "app": "Toplantı",
+   "area": "Katılma",
+   "kind": "gap",
+   "title": "İkinci cihazdan katıl",
+   "gap": "Bilgisayarda ekran paylaşırken telefondan da girersen yankı yapıyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Refakatçi mod: ses ve görüntü kapalı girip sadece sohbet, tepki ve el kaldırma."
+    }
+   ],
+   "why": "Telefonu “kumanda” gibi kullanmak (tepki, sohbet, sessize al) pratik.",
+   "what": "Aynı hesap ikinci kez katılınca “Refakatçi olarak mı?” sorusu: mikrofon/kamera/hoparlör kapalı, kutucuk açılmaz, sohbet + tepki çalışır.",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    }
+   ]
+  },
+  {
+   "id": "tpFiles",
+   "app": "Toplantı",
+   "area": "Sohbet",
+   "kind": "gap",
+   "title": "Sohbette dosya ve fotoğraf gönderme",
+   "gap": "Görüşmede bir fotoğrafı ya da PDF’i göstermek için başka uygulamaya geçiyorsun.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Sohbete sürükle-bırak dosya."
+    },
+    {
+     "n": "Teams",
+     "how": "Paylaşılan fotoğraftan konum ve cihaz bilgisi (EXIF) kendiliğinden siliniyor; dosya yüklenirken yazmaya devam edilebiliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Görüşme sohbetinde dosya yükleme; G2 incelemesi Meet’te bunun olmamasını eksik sayıyor."
+    }
+   ],
+   "why": "WhatsApp tarzı sohbetin eksik kalan en temel parçası.",
+   "what": "Sohbete sürükle-bırak/yapıştır/ataç: görseller küçültülüp (Taşı’daki gibi) parçalara bölünerek Firestore’a, EXIF silinir; görüşmedeyken küçük dosyalar doğrudan veri kanalıyla. Fotoğraf balonu dokununca büyür.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Teams — Mart 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams--march-2026/4506985"
+    },
+    {
+     "t": "Microsoft — Teams’te yenilikler",
+     "u": "https://support.microsoft.com/en-us/office/d7092a6d-c896-424c-b362-a472d5f105de"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    }
+   ]
+  },
+  {
+   "id": "tpSearch",
+   "app": "Toplantı",
+   "area": "Sohbet",
+   "kind": "gap",
+   "title": "Sohbette arama",
+   "gap": "Eski bir bağlantıyı ya da adresi bulmak için yukarı kaydırıp duruyorsun.",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Tarih, kişi, bahsedilme ve ek dosyaya göre süzgeçli arama."
+    },
+    {
+     "n": "Slack",
+     "how": "Huddle sohbeti kanala kaydedilip sonradan aranabiliyor."
+    }
+   ],
+   "why": "Sohbet kalıcı olduğundan zamanla aranması gerekiyor.",
+   "what": "Sohbet başlığında 🔍: yazdıkça eşleşen mesajlar vurgulanır, ↑↓ ile gezilir; çipler “Bağlantılar”, “Fotoğraflar”, kişi.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — Teams’te yenilikler",
+     "u": "https://support.microsoft.com/en-us/office/d7092a6d-c896-424c-b362-a472d5f105de"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    }
+   ]
+  },
+  {
+   "id": "tpPresence",
+   "app": "Toplantı",
+   "area": "Arkadaşlar",
+   "kind": "gap",
+   "title": "Durum: müsait / meşgul / görüşmede",
+   "gap": "Arkadaşını aramadan önce müsait mi bilmiyorsun.",
+   "best": [
+    {
+     "n": "Gather",
+     "how": "Müsait, odaklanmış, toplantıda durumları."
+    },
+    {
+     "n": "Discord",
+     "how": "Arkadaşının şu an ne yaptığı görünüyor ve tek tıkla katılınabiliyor."
+    }
+   ],
+   "why": "Çevrimiçi noktası zaten var; durum seçmek bunun doğal devamı.",
+   "what": "Profil menüsünde durum (Müsait · Meşgul · Rahatsız etme); görüşmedeyken kendiliğinden “Görüşmede” + “Katıl” düğmesi (oda açıksa). Rahatsız etmede gelen arama zil çalmaz, bildirim olur.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Gather — sanal ofis",
+     "u": "https://www.gather.town/"
+    },
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    }
+   ]
+  },
+  {
+   "id": "tpHangout",
+   "app": "Toplantı",
+   "area": "Arkadaşlar",
+   "kind": "gap",
+   "title": "Hep açık takılma odası",
+   "gap": "Arkadaşlarla “boşta takılmak” için her seferinde biri arama başlatmak zorunda.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Sesli kanallar hep açık; giren herkese görünüyor, istediğin zaman girip çıkıyorsun."
+    },
+    {
+     "n": "Slack",
+     "how": "Huddle’a planlamadan anında katılınıyor, son kişi çıkınca bitiyor."
+    },
+    {
+     "n": "Gather",
+     "how": "Yakına yürüyünce konuşma başlıyor."
+    }
+   ],
+   "why": "Toplantıdan çok arkadaş uygulaması olarak kullanıldığında en çok fark yaratacak özellik.",
+   "what": "Gruplara “Ses odası” anahtarı: grubun sabit oda kodu, listede kimin içeride olduğu küçük avatarlarla görünür, dokununca hazırlık ekranı olmadan girersin (mikrofon açık, kamera kapalı).",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    },
+    {
+     "t": "Gather — sanal ofis",
+     "u": "https://www.gather.town/"
+    }
+   ]
+  },
+  {
+   "id": "tpVoiceCall",
+   "app": "Toplantı",
+   "area": "Arkadaşlar",
+   "kind": "gap",
+   "title": "Sesli arama (kamerasız başla)",
+   "gap": "Arkadaşını arayınca kamera da açılıyor; sadece konuşmak istediğinde önce kamerayı kapatman gerekiyor.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Huddle sesle başlıyor, görüntü isteğe bağlı."
+    },
+    {
+     "n": "Product Hunt yorumları",
+     "how": "“Sadece mikrofonum ve ekranım” modunu bulmanın zor olması şikâyet konusu."
+    }
+   ],
+   "why": "Arkadaş aramalarının çoğu sesli.",
+   "what": "Sohbet başlığında 📞 Sesli ara (kamera kapalı) ve 🎥 Görüntülü ara ayrı; gelen aramada da hangisi olduğu yazar.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    },
+    {
+     "t": "Product Hunt — görüntülü sohbette neler bozuk",
+     "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
+    }
+   ]
+  },
+  {
+   "id": "tpWatch",
+   "app": "Toplantı",
+   "area": "Eğlence",
+   "kind": "gap",
+   "title": "Birlikte izle",
+   "gap": "Görüşmede video izlemek için ekran paylaşınca ses ve görüntü bozuluyor.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Birlikte YouTube izleme etkinliği."
+    },
+    {
+     "n": "Whereby",
+     "how": "Yan odalarda bile YouTube ve Miro gibi eklentiler."
+    }
+   ],
+   "why": "Ekran paylaşımı videoyu sıkıştırır; herkesin kendi oynatıcısını senkron oynatmak çok daha net ve hafif.",
+   "what": "“Birlikte izle” + YouTube bağlantısı: herkes kendi oynatıcısını açar, oynat/duraklat/sarma veri kanalıyla eşitlenir (en fazla 0,5 sn fark).",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    },
+    {
+     "t": "Whereby — yan gruplar",
+     "u": "https://whereby.com/blog/introducing-breakout-groups/"
+    }
+   ]
+  },
+  {
+   "id": "tpTimer",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "Oda sayacı",
+   "gap": "Ders çalışma ya da sunum görüşmesinde süreyi herkes ayrı tutuyor.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Odada herkesin gördüğü sayaç."
+    },
+    {
+     "n": "Zoom",
+     "how": "Yan odalar geri sayımla kapanıyor, bitmeden uyarıyor."
+    }
+   ],
+   "why": "Arkadaşlarla pomodoro çalışmak için ideal; hub’da zaten odak sayacı var.",
+   "what": "Başlıkta ⏱: 25/50 dk ya da serbest; herkes aynı sayacı görür, bitince ses efekti + mola sayacı.",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Zoom — yan odalar yardım sayfası",
+     "u": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540"
+    }
+   ]
+  },
+  {
+   "id": "tpFun",
+   "app": "Toplantı",
+   "area": "Eğlence",
+   "kind": "gap",
+   "title": "Buz kırıcı oyunlar",
+   "gap": "Sessizlik olunca ne konuşacağınızı bilemiyorsunuz.",
+   "best": [
+    {
+     "n": "Zoom",
+     "how": "Görüşmede yapay zekâ ile kelime bulutu ve mini bilgi yarışması (2026 sonu)."
+    },
+    {
+     "n": "Discord",
+     "how": "Botlarla mini oyunlar."
+    }
+   ],
+   "why": "Arkadaş görüşmelerine eğlence katar; ses efektleri gibi bu uygulamanın kişiliğine uyar.",
+   "what": "Dock › Eğlence: “Rastgele soru” (herkese aynı soru kartı), “Kim daha hızlı” bilgi sorusu (ilk doğru cevap puan alır), çark (kim başlasın).",
+   "effort": "M",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Zoom — 2026 toplantı özellikleri",
+     "u": "https://www.zoom.com/en/blog/zoom-meetings-features-2026/"
+    },
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
     }
    ]
   }

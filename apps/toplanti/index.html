@@ -270,6 +270,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="chat.css?v=20261206s">
 <link rel="stylesheet" href="people.css?v=20261206s">
 <link rel="stylesheet" href="ink.css?v=20261206s">
+<link rel="stylesheet" href="cc.css?v=20261206s">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
@@ -280,6 +281,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="ink.js?v=20261206s"></script>
+<script src="cc.js?v=20261206s"></script>
 <script src="vox.js?v=20261206q"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
@@ -302,7 +304,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -513,11 +515,11 @@ function scrTo(p){if(!p.tr)return;const s=L.scr;
   if(p.sS)p.sS.replaceTrack(s?.v||null).catch(()=>{});else if(s?.v){p.sS=p.pc.addTrack(s.v,L.scrStream);prefCodec(p)}
   if(p.sA)p.sA.replaceTrack(s?.a||null).catch(()=>{});else if(s?.a)p.sA=p.pc.addTrack(s.a,L.scrStream);
   tuneSenders(p)}
-const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me});
+const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me,cc:CC.on});
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
 function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){const was=p.st.scr,wr=p.st.rec;p.st=m;if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
-  else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='bye')drop(p.id,'ayrıldı')}
+  else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(m.t==='cap')CC.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='bye')drop(p.id,'ayrıldı')}
 function onSig(m){if(!C.in||(m.to&&m.to!==me))return;
   if(m.t==='hello'){const old=P.get(m.from);if(old&&old.pc.connectionState==='connected')return;if(old)drop(m.from,'');peer(m.from,m.name,true);toast(`${m.name||'Biri'} katıldı`)}
   else if(m.t==='sdp'){const p=P.get(m.from)||peer(m.from,m.name,false);onSdp(p,m.d)}
@@ -682,7 +684,7 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
   C.name=($('#nm')?.value||C.name||'').trim()||'Misafir';lss('toplanti:name',C.name==='Misafir'?'':C.name);
   ensureCtx();if(!L.raw&&L.micOn)await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false});
   try{C.es?.close();C.es=await subscribe(C.code,onSig)}catch(e){if(lm){lm.textContent=e.message;lm.className='msg err'}if(b)b.disabled=false;return}
-  C.in=true;C.t0=Date.now();try{People.callState(true)}catch{}C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
+  C.in=true;C.t0=Date.now();CC.reset();try{People.callState(true)}catch{}C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
   C.bye=`${rid().slice(0,6)}|0|1|${await pack({t:'bye',from:me,name:C.name})}`;
   sig({t:'hello'}).catch(e=>toast('Eşleşme mesajı gönderilemedi: '+e.message));callUI();
   /* kaçan "merhaba"lar için: yalnızsan bir iki kez daha */
@@ -709,7 +711,7 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="x" data-a="share">Durdur</button></div>
   <nav class="dock" id="dock" aria-label="Görüşme kontrolleri">
     <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button>
-    ${canShare?'<button class="cb" data-a="share"></button>':''}<button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><i class="sep"></i>
+    ${canShare?'<button class="cb" data-a="share"></button>':''}<button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><i class="sep"></i>
     <button class="cb" data-a="chat" data-tip="Sohbet">${ic('chat')}<span class="lb">Sohbet</span></button>
     <button class="cb" data-a="people" data-tip="Kişiler">${ic('people')}<span class="lb">Kişiler</span></button>
     <button class="cb" data-a="set" data-tip="Ayarlar">${ic('gear')}<span class="lb">Ayarlar</span></button>
@@ -723,6 +725,7 @@ function paintDock(){const d=$('#dock');if(!d)return;const mic=!!(L.micOn&&L.raw
   sb.dataset.tip=L.scr?'Paylaşımı durdur':'Ekranını paylaş'}
   /* açılıp kapanan düğmenin simgesi yaylanır */
   [['mic',mic],['cam',!!L.cam],['share',!!L.scr]].forEach(([k,v])=>{const b=$(`[data-a=${k}]`,d);if(!b)return;const o=b.dataset.v;b.dataset.v=v;if(o!==undefined&&o!==String(v)&&!RM())$('svg.i',b)?.animate([{scale:'.55',rotate:'-12deg'},{scale:'1.15',rotate:'4deg',offset:.6},{scale:'1',rotate:'0deg'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1.2)'})});
+  const ccb=$('[data-a=cc]',d);if(ccb){ccb.innerHTML=`${ic('cc')}<span class="lb">Altyazı</span>`;ccb.setAttribute('aria-pressed',String(CC.on));ccb.classList.toggle('on-cc',CC.on);ccb.dataset.tip=CC.on?'Altyazıyı kapat':'Canlı altyazı';ccb.setAttribute('aria-label','Canlı altyazı')}CC.sync();
   ['chat','people'].forEach(k=>{const b=$(`[data-a=${k}]`,d);b.setAttribute('aria-pressed',String(C.side===k));let dot=$('.dot',b);
     const n=k==='chat'?C.unread:P.size+1;if(k==='chat'&&!n){dot?.remove();return}if(!dot){dot=document.createElement('i');dot.className='dot';b.append(dot)}dot.textContent=n>99?'99+':n})}
 /* FLIP: düzen değişince (biri katıldı/ayrıldı, ekran paylaşıldı) kutucuklar eski yerinden yenisine kayar */
@@ -748,11 +751,12 @@ function sideOpen(k){C.side=C.side===k?'':k;if(C.side==='chat')C.unread=0;paintS
 function paintSide(full){const sd=$('#side');if(!sd)return;if(C.side!=='chat'&&Chat.code)Chat.unmount();if(!C.side){sd.hidden=true;sd.innerHTML='';sd.dataset.k='';return}
   const was=sd.hidden;sd.hidden=false;
   if(full||was||sd.dataset.k!==C.side){sd.dataset.k=C.side;
-    sd.innerHTML=`<div class="sd-h"><div class="seg" role="tablist"><button data-a="tab-chat" aria-pressed="${C.side==='chat'}">Sohbet</button><button data-a="tab-people" aria-pressed="${C.side==='people'}">Kişiler (${P.size+1})</button></div><button class="sd-x" data-a="sclose" aria-label="Kapat">${ic('x')}</button></div>
-    ${C.side==='chat'?'<div class="ch-host" id="sdc"></div>':'<div class="sd-b" id="sdb"></div>'}`;
+    sd.innerHTML=`<div class="sd-h"><div class="seg" role="tablist"><button data-a="tab-chat" aria-pressed="${C.side==='chat'}">Sohbet</button><button data-a="tab-people" aria-pressed="${C.side==='people'}">Kişiler (${P.size+1})</button><button data-a="tab-tr" aria-pressed="${C.side==='tr'}">Döküm</button></div><button class="sd-x" data-a="sclose" aria-label="Kapat">${ic('x')}</button></div>
+    ${C.side==='chat'?'<div class="ch-host" id="sdc"></div>':C.side==='tr'?'<div class="sd-b" id="sdt"></div>':'<div class="sd-b" id="sdb"></div>'}`;
     if(!RM()&&was)sd.animate([{opacity:0,translate:'16px 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
     if(C.side==='chat')Chat.mount($('#sdc'),C.code,'side')}
   else{const pt=$('[data-a=tab-people]',sd);if(pt)pt.textContent=`Kişiler (${P.size+1})`}
+  if(C.side==='tr'){if(full||was||!$('#sdt .tr'))CC.trPaint();return}
   const b=$('#sdb');if(C.side==='chat')return;
   {const row=(n,k,mic,cam,sub,u)=>{const fs=u&&People.signed&&u!==People.uid?People.friendState(u):null;
       return`<div class="pp">${avatar(n,k,u)}<span class="n">${esc(n)}${sub?`<small>${sub}</small>`:''}</span>${fs===''?`<button class="add" data-p="addu" data-u="${esc(u)}" data-tip="Arkadaş olarak ekle">Ekle</button>`:fs==='out'?'<small class="pps">İstek gitti</small>':''}<span class="ic">${mic?ic('mic'):ic('micOff','no')}${cam?ic('cam'):ic('camOff','no')}</span></div>`};
@@ -832,7 +836,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='rec')Rec.toggle();
   else if(a==='sq')settings('ekr');
   else if(a==='chat'||a==='people')sideOpen(a);
-  else if(a==='tab-chat'||a==='tab-people'){C.side=a.slice(4);if(C.side==='chat')C.unread=0;paintSide(true);paintDock()}
+  else if(a==='cc')CC.toggle();
+  else if(a==='trs')CC.sheet();
+  else if(a==='tab-chat'||a==='tab-people'||a==='tab-tr'){C.side=a.slice(4);if(C.side==='chat')C.unread=0;paintSide(true);paintDock()}
   else if(a==='sclose'){C.side='';paintSide();paintDock();requestAnimationFrame(layout)}
   else if(a==='set')settings();
   else if(a==='shx')shClose();
@@ -873,14 +879,14 @@ function toast(msg,act,fn){$('.toast')?.remove();const t=document.createElement(
   clearTimeout(TT);TT=setTimeout(()=>t.remove(),act?7000:3600)}
 
 /* ── ayrılma ── */
-function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.remove();document.body.classList.remove('has-mbar');if(Rec.on)Rec.stop();RC.end();C.in=false;try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.remove();document.body.classList.remove('has-mbar');if(Rec.on)Rec.stop();RC.end();C.in=false;CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
 function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
 function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
   $('#app').innerHTML=`<div class="end"><div><h1>Görüşmeden ayrıldın</h1><p>Süre ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</p>
-    <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button><button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
+    <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 
 /* ── yönlendirme: #oda=KOD → hazırlık; boş → ana sayfa ── */
 function route(){Chat.closePop();const h=location.hash,sc=h.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}

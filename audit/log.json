@@ -8274,5 +8274,96 @@
     "text": "120 kare/sn için iki tarafın da hızlı interneti ve 120 Hz ekran gerekir"
    }
   ]
+ },
+ {
+  "at": "2026-12-06T19:52:44.489Z",
+  "change": "Toplantı: bildirimler ekrana bakmazken de sesli geliyor, telefona ve bilgisayara üstten bildirim (Toplantı kapalıyken de), arama telefonu gerçekten çaldırıyor; GIPHY ile aranabilir GIF paneli (az az yüklenir); arkadaşlarla mini oyunlar (XOX, Dört Bağla, Taş Kağıt Makas) ve skor; arkadaşların oynadığı oyunlar; kulaklık kapama; gelen sesi %300’e kadar açma; mesaj silme (herkesten / benden); Gladyatör’de “kalkan” deyince savurma, “ateş” deyince vurma; AppShell arkadayken masaüstü bildirimi; DM bazen açılmıyordu düzeldi; Görüşmeye dön yenilemede de kalıyor; Ayarlar › Hesap’taki beyaz çizgi düzeldi",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti ayarlar hesap telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bildirimler telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ayarlar › Hesap’ta sayfa boyu beyaz çizgi geçiyordu",
+    "fix": "“Rahatsız etmeyin” noktasının içindeki çizgi kutusuna sabitlendi"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Aynı kişinin sohbetine dönünce ya da bildirimden açınca DM bazen açılmıyordu",
+    "fix": "Adres aynıysa sayfa elle açılıyor; girişten hemen sonraki izin hatası yeniden deneniyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "AppShell arkadayken mesaj ve arama bildirimi görünmüyordu (sadece ada)",
+    "fix": "AppShell önde değilse masaüstü bildirimi + ses"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Bildirim izni hiç sorulmuyordu (sadece Ayarlar’da)",
+    "fix": "Girişten sonra bir kez “İzin ver” önerisi"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Sayfa yenilenince “Görüşmeye dön” hapı kayboluyor, basınca da bağlanmıyordu",
+    "fix": "Hap kaydediliyor, aynı adreste de katılıyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“Görüşmeye dön” hapı sohbet başlığını örtüyordu",
+    "fix": "Hap varken sayfa aşağı kayıyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Arena ipucu yazısı açık renkli kamerada okunmuyordu",
+    "fix": "Gölge eklendi"
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "open",
+    "text": "GIF araması için ücretsiz GIPHY anahtarı gerekiyor (Tenor kapandı); panel nasıl alınacağını gösteriyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "open",
+    "text": "Bugün bu bağlantıdan ntfy.sh günlük gönderim sınırı doldu; telefon bildirimleri yarın kendiliğinden düzelir"
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "open",
+    "text": "Sesli komut tarayıcının ses tanımasıyla çalışır (Chrome/Edge); diğerlerinde K/A tuşları"
+   }
+  ]
  }
 ]

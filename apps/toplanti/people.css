@@ -163,7 +163,7 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 .logo{transition:rotate .5s var(--spring),scale .5s var(--spring)}
 /* durum: müsait (yeşil) · meşgul / görüşmede (kırmızı) · rahatsız etmeyin (kırmızı, beyaz çizgi) */
 .sb-on.busy,.sb-on.call,.sb-on.dnd{background:var(--err)}
-.sb-on.dnd::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff}
+.sb-on.dnd{overflow:hidden}.sb-on.dnd::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#fff}
 .sb-me{position:relative}.sb-me .sb-on{right:-1px;bottom:-1px;width:12px;height:12px}
 .stm button{height:auto;min-height:48px;padding:7px 12px}
 .stm .sb-on{position:relative;right:auto;bottom:auto;flex:0 0 auto;width:12px;height:12px;box-shadow:none}
@@ -186,7 +186,7 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 .st-me small{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-l{display:grid;gap:4px}.st-l button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:14px;text-align:left;transition:background .15s}
 .st-l button:hover{background:var(--sf)}.st-l button[aria-checked=true]{background:var(--sf2)}
-.st-l .sb-on{position:static;flex:none;box-shadow:none}.st-l span{display:grid}.st-l b{font-size:14.5px;font-weight:600}.st-l small{font-size:12.5px;color:var(--ink2)}
+.st-l .sb-on{position:relative;right:auto;bottom:auto;flex:none;box-shadow:none}.st-l span{display:grid}.st-l b{font-size:14.5px;font-weight:600}.st-l small{font-size:12.5px;color:var(--ink2)}
 .st-out{margin-top:22px}
 /* ayarlar → ekrana çiz */
 .pz-c{display:flex;gap:10px}.pz-c button{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:scale .2s var(--spring),box-shadow .15s}
@@ -196,3 +196,9 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 @media (max-width:760px){.st-p{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 16px;gap:0}
   .st-n{flex-direction:row;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}.st-n button{flex:none;height:40px}
   .st-c h1{display:none}}
+/* oyun durumu */
+.hm-g .hm-rt small.gm{color:#7CE3A2;font-weight:600}
+.gms-f{display:flex;gap:8px;margin:12px 0}.gms-f input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;background:var(--sf2);border:1px solid var(--line2);color:var(--ink);font-size:15px}
+.gms-q{display:flex;flex-wrap:wrap;gap:6px}.gms-q button{height:34px;padding:0 12px;border-radius:17px;background:var(--sf2);font-size:13px;color:var(--ink2)}.gms-q button:hover{color:var(--ink);background:var(--line2)}
+.gms-c{margin-top:14px}
+.pm [data-p=gms]{display:flex;align-items:center;gap:10px}

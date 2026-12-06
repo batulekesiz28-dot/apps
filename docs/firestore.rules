@@ -13,7 +13,7 @@ service cloud.firestore {
     // mesaj biçimi (grup ve özel mesaj aynı): u yazan, n ad, t metin, at sunucu zamanı, re tepkiler (ilk yazışta boş), rp yanıt, k/c kart (arama / gruba davet)
     function msgOK(id) {
       return id.matches('^[a-z0-9]{12,32}$')
-        && d().keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp', 'k', 'c', 'f'])
+        && d().keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp', 'k', 'c', 'f', 'g'])
         && d().keys().hasAll(['u', 'n', 't', 'at', 're'])
         && d().n is string && d().n.size() <= 40
         && d().t is string && d().t.size() > 0 && d().t.size() <= 4000
@@ -24,7 +24,9 @@ service cloud.firestore {
             && d().rp.i is string && d().rp.i.size() <= 32
             && d().rp.n is string && d().rp.n.size() <= 40
             && d().rp.t is string && d().rp.t.size() <= 300))
-        && (!('k' in d()) || (d().k in ['call', 'inv', 'live'] && d().c is string && d().c.matches('^[A-Z0-9]{6}$')))
+        && (!('k' in d()) || (d().k in ['call', 'inv', 'live'] && d().c is string && d().c.matches('^[A-Z0-9]{6}$'))
+            || (d().k == 'game' && 'g' in d() && gameOK(d().g) && !('c' in d())))
+        && (!('g' in d()) || d().k == 'game')
         && (!('c' in d()) || 'k' in d())
         && (!('f' in d()) || fileOK(d().f));
     }
@@ -43,6 +45,30 @@ service cloud.firestore {
     // dosya parçası: <dosya kimliği>_<sıra> {d base64}; sadece oluşturulur, değiştirilemez, silinemez, listelenemez
     function partOK(pid) {
       return pid.matches('^[a-z0-9]{12,32}_[0-9]{1,2}$') && d().keys().hasOnly(['d']) && d().d is string && d().d.size() > 0 && d().d.size() <= 1000000;
+    }
+    // mini oyun (games.js): t tür, p iki oyuncu, n adlar, b tahta, x sıra, w kazanan, sc skor, m taş-kağıt-makas seçimleri
+    function gameOK(g) {
+      return g is map && g.keys().hasOnly(['t', 'p', 'n', 'b', 'x', 'w', 'sc', 'm'])
+        && g.t in ['xox', 'c4', 'tkm']
+        && g.p is list && g.p.size() == 2 && g.n is list && g.n.size() == 2
+        && g.b is string && g.b.size() <= 64
+        && g.x is int && g.x >= 0 && g.x <= 1
+        && (!('w' in g) || (g.w is string && g.w.size() <= 40))
+        && (!('sc' in g) || (g.sc is map && g.sc.size() <= 12))
+        && (!('m' in g) || (g.m is map && g.m.size() <= 2));
+    }
+    // oyun hamlesi: sadece g değişir, tür aynı kalır
+    function gameUp() {
+      return resource.data.get('k', '') == 'game'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g'])
+        && gameOK(d().g) && d().g.t == resource.data.g.t;
+    }
+    // herkesten silme: içerik boşalır, x:true kalır (yazan, ad, zaman aynı); başka alan eklenemez
+    function delOK() {
+      return d().get('x', false) == true
+        && d().keys().hasOnly(['u', 'n', 't', 'at', 're', 'x'])
+        && d().u == resource.data.u && d().n == resource.data.n && d().at == resource.data.at
+        && d().t == '' && d().re is map && d().re.size() == 0;
     }
     function reOnly() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['re'])
@@ -64,7 +90,7 @@ service cloud.firestore {
       match /msgs/{id} {
         allow get, list: if roomOK();
         allow create: if roomOK() && msgOK(id) && whoOK(d().u);
-        allow update: if roomOK() && reOnly();
+        allow update: if roomOK() && (reOnly() || gameUp() || (delOK() && whoOK(resource.data.u)));
       }
       match /files/{pid} {
         allow get: if roomOK();
@@ -97,7 +123,7 @@ service cloud.firestore {
     match /toplanti_users/{u} {
       allow get: if signed();
       allow create, update: if signed() && request.auth.uid == u
-        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'hd'])
+        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'gx', 'aw', 'hd'])
         && d().n is string && d().n.size() > 0 && d().n.size() <= 40
         && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
         && getAfter(/databases/$(database)/documents/toplanti_handles/$(d().h)).data.u == u
@@ -111,6 +137,9 @@ service cloud.firestore {
         && (!('nt' in d()) || (d().nt is string && d().nt.matches('^tp[a-z0-9]{18,40}$')))
         && (!('gm' in d()) || (d().gm is string && d().gm.size() <= 60))
         && (!('ga' in d()) || d().ga is timestamp)
+        // gx: oyun durumunun geçerlilik sonu (en çok 5 saat ileri), aw: uzakta (sekme arkada/kapalı → arkadaşları push gönderir)
+        && (!('gx' in d()) || (d().gx is timestamp && d().gx < request.time + duration.value(5, 'h')))
+        && (!('aw' in d()) || d().aw is bool)
         // hd: kullanıcı adının görünen yazılışı (büyük harfli olabilir; küçük hali h ile aynı)
         && (!('hd' in d()) || (d().hd is string && d().hd.lower() == d().h));
 
@@ -150,7 +179,7 @@ service cloud.firestore {
       match /msgs/{id} {
         allow get, list: if inPair();
         allow create: if inPair() && msgOK(id) && d().u == request.auth.uid && friends();
-        allow update: if inPair() && reOnly();
+        allow update: if inPair() && (reOnly() || gameUp() || (delOK() && resource.data.u == request.auth.uid));
       }
       match /files/{pid} {
         allow get: if inPair();

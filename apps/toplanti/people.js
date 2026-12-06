@@ -17,14 +17,18 @@ const People=(()=>{
   const me=()=>ST.user?.uid||'';
   const dmKey=u=>'dm:'+[me(),u].sort().join('_');
   const otherOf=k=>String(k).slice(3).split('_').find(x=>x!==me())||'';
-  const norm=d=>({n:String(d?.n||'').slice(0,40),h:String(d?.h||''),hd:d?.hd&&String(d.hd).toLowerCase()===String(d?.h||'')?String(d.hd):String(d?.h||''),ph:/^(data:image\/|https:\/\/)/.test(d?.ph||'')?String(d.ph):'',on:d?.on?.toMillis?.()||0,st:['busy','dnd'].includes(d?.st)?d.st:'',cl:d?.cl?.toMillis?.()||0,nt:/^tp[a-z0-9]{18,40}$/.test(d?.nt||'')?d.nt:'',gm:String(d?.gm||'').slice(0,60),ga:d?.ga?.toMillis?.()||0});
+  /* adres aynıysa hashchange olmaz → sayfa değişmezdi (ör. ana ekrandan aynı DM'ye dönüş, bildirimden açış): o zaman yönlendirmeyi elle çalıştır */
+  const go=h=>{h=String(h).replace(/^#/,'');if(location.hash.replace(/^#/,'')===h){if(typeof route==='function')route()}else location.hash=h};
+  const norm=d=>({n:String(d?.n||'').slice(0,40),h:String(d?.h||''),hd:d?.hd&&String(d.hd).toLowerCase()===String(d?.h||'')?String(d.hd):String(d?.h||''),ph:/^(data:image\/|https:\/\/)/.test(d?.ph||'')?String(d.ph):'',on:d?.on?.toMillis?.()||0,st:['busy','dnd'].includes(d?.st)?d.st:'',cl:d?.cl?.toMillis?.()||0,nt:/^tp[a-z0-9]{18,40}$/.test(d?.nt||'')?d.nt:'',gm:String(d?.gm||'').slice(0,60),ga:d?.ga?.toMillis?.()||0,gx:d?.gx?.toMillis?.()||0,aw:d?.aw===true});
   const nameOf=u=>ST.prof.get(u)?.n||'';
-  const online=u=>{const t=ST.prof.get(u)?.on||0;return Date.now()-t<150e3};
+  const online=u=>{const p=ST.prof.get(u);return!!p&&!p.aw&&Date.now()-(p.on||0)<150e3};
+  /* şu an oynadığı oyun: gx = geçerlilik sonu (Jarvis'ten gelirse birkaç dakikada bir uzar; elle yazılırsa 4 saat) */
+  const gameOf=u=>{const p=u===me()?ST.me:ST.prof.get(u);return p?.gm&&(p.gx?p.gx>Date.now():Date.now()-(p.ga||0)<10*60e3)?p.gm:''};
   /* durum: kullanıcının seçtiği (Müsait / Meşgul / Rahatsız etmeyin) + kendiliğinden “Görüşmede” (cl: görüşmedeyken her dakika yenilenir) */
   const STN={on:'çevrimiçi',busy:'Meşgul',call:'Görüşmede',dnd:'Rahatsız etmeyin'};
   const stOf=u=>{const p=ST.prof.get(u);if(!p||!online(u))return'';if(p.st==='dnd')return'dnd';if(Date.now()-(p.cl||0)<150e3)return'call';return p.st==='busy'?'busy':'on'};
   const dot=u=>{const s=stOf(u);return s?`<i class="sb-on ${s}" aria-label="${STN[s]}"></i>`:''};
-  const seenTxt=u=>{const p=ST.prof.get(u);if(!p)return'';if(online(u))return p.gm?'🎮 '+p.gm+' oynuyor':STN[stOf(u)];return p.on?'son görülme '+Chat.when(p.on).toLocaleLowerCase('tr'):'@'+p.h};
+  const seenTxt=u=>{const p=ST.prof.get(u);if(!p)return'';const g=gameOf(u);if(g)return'🎮 '+g+' oynuyor';if(online(u))return STN[stOf(u)];return p.on?'son görülme '+Chat.when(p.on).toLocaleLowerCase('tr'):'@'+p.h};
   const GG='<svg class="i gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" stroke="none" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" stroke="none" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" stroke="none" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>';
   const PI={sbar:'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',plus:'<path d="M12 5.5v13M5.5 12h13"/>',group:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.2" r="2.5"/><path d="M15.8 14.1c2.4.1 4.2 1.7 4.7 4.4"/>',
     add:'<circle cx="9.5" cy="8.5" r="3.3"/><path d="M3.5 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M18.5 8v6M15.5 11h6"/>',link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',key:'<path d="M4 12h9M9.5 8.5 13 12l-3.5 3.5"/><path d="M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14"/>',
@@ -44,9 +48,16 @@ const People=(()=>{
   function signOut(){$('.sh-bg')?.remove();try{Chat.db().then(f=>users(f).doc(me()).update({on:firebase.firestore.Timestamp.fromMillis(Date.now()-3e5)})).catch(()=>{})}catch{}
     setTimeout(()=>ST.auth?.signOut(),150);toast('Çıkış yaptın')}
   function stopAll(){ST.un.forEach(f=>{try{f()}catch{}});ST.un=[];ST.pun.forEach(f=>{try{f()}catch{}});ST.pun.clear();ST.friends=new Map();ST.fsBoot=false;ST.meOk=false;clearInterval(ST.pt)}
+  /* bildirim izni yoksa hiçbir masaüstü/telefon bildirimi çıkamaz → girişten sonra bir kez (3 günde bir) sor; izin gelince
+     “Toplantı kapalıyken de” (web push) kendiliğinden açılır */
+  function askPerm(){if(typeof Bil==='undefined'||!Bil.can()||Bil.perm()!=='default'||C.in||!ST.user)return;if(Date.now()-(+lsg('toplanti:permAsk',0)||0)<3*864e5)return;
+    lss('toplanti:permAsk',Date.now());
+    toast('Mesaj ve aramalar ekranında bildirim olarak çıksın mı?','İzin ver',async()=>{const r=await Bil.ask();if(r!=='granted'){toast('İzin verilmedi — Ayarlar › Bildirimler’den açabilirsin');return}
+      let ok=true;if(Bil.pushCan())try{ok=(await Bil.pushOn())?.ok!==false}catch{ok=false}
+      toast(ok?'Bildirimler açık ✓ Toplantı kapalıyken de gelir':'Bildirimler açık ✓');Bil.play?.('notify')},14000)}
   function onUser(u){stopAll();ST.user=u||null;ST.ready=true;ST.me=null;
     if(!u){Chat.setMe(null);paint();return}
-    Chat.setMe(u.uid);paint();
+    Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{
       ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;ST.meOk=true;syncNt();
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
@@ -64,19 +75,34 @@ const People=(()=>{
         const cloud=new Set(s.docs.map(d=>d.id));Chat.rooms().filter(r=>/^[A-Z0-9]{6}$/.test(r.c)&&!cloud.has(r.c)).slice(0,30).forEach(r=>cloudTrack(r.c));watchList();paint()}).catch(()=>{});
       if(ST.pendAdd)resolveAdd()});
     presence();ST.pt=setInterval(presence,60e3)}
-  function presence(){if(!ST.user||!ST.me||document.visibilityState!=='visible'&&!C.in)return;const ts=FSV().serverTimestamp();Chat.db().then(f=>users(f).doc(me()).update(C.in?{on:ts,cl:ts}:{on:ts})).catch(()=>{})}
+  function presence(){if(!ST.user||!ST.me)return;const up=o=>Chat.db().then(f=>users(f).doc(me()).update(o)).catch(()=>{});
+    if(document.visibilityState!=='visible'&&!C.in){if(!ST.awOn){ST.awOn=1;up({aw:true})}return}ST.awOn=0;const ts=FSV().serverTimestamp();up(C.in?{on:ts,cl:ts,aw:false}:{on:ts,aw:false})}
+  addEventListener('pagehide',()=>{if(ST.user&&ST.me&&!C.in){ST.awOn=1;Chat.db().then(f=>users(f).doc(me()).update({aw:true})).catch(()=>{})}});
   /* görüşmeye girince/çıkınca “Görüşmede” durumu hemen değişsin */
   /* telefon bildirimi konusu profilde (açıksa) — arkadaşların arayınca/yazınca telefonun çalar */
-  function syncNt(){if(!ST.user||!ST.me||typeof Bil==='undefined')return;const p=Bil.ph(),want=p.on?p.topic:'';if((ST.me.nt||'')===want)return;
+  function syncNt(){if(!ST.user||!ST.me||typeof Bil==='undefined')return;if(ST.me.nt&&Bil.ph().topic!==ST.me.nt&&Bil.adopt(ST.me.nt))return;const p=Bil.ph(),want=p.on?p.topic:'';if((ST.me.nt||'')===want)return;
     Chat.db().then(f=>users(f).doc(me()).update({nt:want?want:FSV().delete()})).catch(()=>{})}
   const ntOf=u=>ST.prof.get(u)?.nt||'',site=()=>location.origin+location.pathname;
   /* oyun: Jarvis açıksa (ws) hangi oyunun çalıştığını sorar → profilde gm (Discord'daki “Oynuyor”) */
   let gmBusy=0;
   function gameTick(force){if(!ST.user||!ST.me||typeof Pen==='undefined')return;const on=lsg('toplanti:game',true)!==false;
-    if(!on){if(ST.me.gm)setGame('');return}if(!lsg('jarvis:token','')||gmBusy&&!force)return;gmBusy=1;setTimeout(()=>gmBusy=0,8000);
+    if(!on){if(ST.me.gm)setGame('');return}const man=lsg('toplanti:gmman',null);if(man&&man.until>Date.now())return;if(!lsg('jarvis:token','')||gmBusy&&!force)return;gmBusy=1;setTimeout(()=>gmBusy=0,8000);
     Pen.onGame=n=>{gmBusy=0;setGame(n)};Pen.connect().then(ws=>{if(!ws||Pen.ver<'2026.12.06c'){gmBusy=0;return}try{ws.send(JSON.stringify({t:'game'}))}catch{}})}
-  function setGame(n){n=String(n||'').slice(0,60);if(!ST.me||(ST.me.gm||'')===n)return;ST.me.gm=n;
-    Chat.db().then(f=>users(f).doc(me()).update(n?{gm:n,ga:FSV().serverTimestamp()}:{gm:FSV().delete(),ga:FSV().delete()})).catch(()=>{})}
+  function setGame(n,ms){n=String(n||'').slice(0,60);if(!ST.me)return;const until=Date.now()+(ms||6*60e3),same=(ST.me.gm||'')===n;
+    if(same&&(!n||ST.me.gx-Date.now()>3*60e3&&!ms))return;const gx=firebase.firestore.Timestamp.fromMillis(until);ST.me.gm=n;ST.me.gx=n?until:0;
+    Chat.db().then(f=>users(f).doc(me()).update(n?(same?{gx}:{gm:n,ga:FSV().serverTimestamp(),gx}):{gm:FSV().delete(),ga:FSV().delete(),gx:FSV().delete()})).catch(()=>{});paint()}
+  /* elle oyun yaz (Jarvis yoksa): 4 saat görünür, istediğin an kaldırırsın */
+  function gameSheet(){const cur=lsg('toplanti:gmman',null),on=cur&&cur.until>Date.now();Chat.closePop?.();
+    const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Ne oynuyorsun?');bg.innerHTML=`<div class="sh gms" style="max-width:440px"><div class="sh-h"><h2>Ne oynuyorsun?</h2><button class="sd-x" data-gms="x" aria-label="Kapat">${ic('x')}</button></div>
+      <div class="sh-b"><p class="hint">Arkadaşların adının altında “🎮 … oynuyor” görür. Bilgisayarında Jarvis açıksa oyunu kendisi bulur; değilse buraya yaz (4 saat görünür).</p>
+      <form class="gms-f"><input id="gmsIn" maxlength="60" placeholder="Örn. Valorant, Minecraft, CS2" value="${esc(on?cur.n:'')}" autocomplete="off" aria-label="Oyun adı"><button class="btn pri">Kaydet</button></form>
+      <div class="gms-q">${['Valorant','Minecraft','CS2','League of Legends','Fortnite','GTA V','Roblox','EA FC'].map(g=>`<button type="button" data-gmq="${g}">${g}</button>`).join('')}</div>
+      ${on||ST.me?.gm?'<button class="btn sec gms-c" data-gms="clr">Oyun durumunu kaldır</button>':''}</div></div>`;
+    document.body.append(bg);const inp=$('#gmsIn',bg);setTimeout(()=>inp.focus(),30);const close=()=>bg.remove();
+    const save=n=>{n=String(n||'').trim().slice(0,60);if(!n){inp.focus();return}lss('toplanti:gmman',{n,until:Date.now()+4*3600e3});setGame(n,4*3600e3);close();toast('Arkadaşların “🎮 '+n+' oynuyor” görüyor')};
+    bg.addEventListener('click',e=>{if(e.target===bg)close();const q=e.target.closest('[data-gmq]');if(q)save(q.dataset.gmq);const g=e.target.closest('[data-gms]');if(!g)return;
+      if(g.dataset.gms==='x')close();else{lss('toplanti:gmman',null);setGame('');close();toast('Oyun durumu kaldırıldı')}});
+    $('.gms-f',bg).addEventListener('submit',e=>{e.preventDefault();save(inp.value)});bg.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
   setTimeout(()=>{gameTick();setInterval(gameTick,40e3)},9000);
   /* profil kartı: avatara tıklayınca büyür (fotoğraf, ad, kullanıcı adı, durum, oyun) */
   function pcard(u){if(!u)return;$('.pcard-bg')?.remove();const mine=u===me(),p=mine?ST.me:ST.prof.get(u);if(!mine)watchProf(u);const n=(mine?ST.me?.n:nameOf(u))||p?.n||'Biri',fr=ST.friends.get(u)?.s==='ok';
@@ -94,7 +120,7 @@ const People=(()=>{
   function callState(on){if(!ST.user||!ST.me)return;Chat.db().then(f=>users(f).doc(me()).update(on?{on:FSV().serverTimestamp(),cl:FSV().serverTimestamp()}:{cl:FSV().delete()})).catch(()=>{})}
   const ST_OPT=[['','Müsait','Aramalar ve bildirimler gelir'],['busy','Meşgul','Aramalar yine çalar, durumun görünür'],['dnd','Rahatsız etmeyin','Arama çalmaz, bildirim gelmez']];
   function stMenu(b){const cur=ST.me?.st||'';
-    Chat.pop(`<div class="pm stm" role="menu">${ST_OPT.map(([k,n,d])=>`<button role="menuitemradio" aria-checked="${cur===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span class="stm-t"><b>${n}</b><small>${d}</small></span>${cur===k?pi('check','stm-c'):''}</button>`).join('')}<hr><button role="menuitem" data-p="prof">${pi('group')}Profili düzenle</button></div>`,b,'pmp',false)}
+    Chat.pop(`<div class="pm stm" role="menu">${ST_OPT.map(([k,n,d])=>`<button role="menuitemradio" aria-checked="${cur===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span class="stm-t"><b>${n}</b><small>${d}</small></span>${cur===k?pi('check','stm-c'):''}</button>`).join('')}<hr><button role="menuitem" data-p="gms">🎮<span>${ST.me?.gm&&gameOf(me())?'Oynuyor: '+esc(ST.me.gm):'Ne oynuyorsun?'}</span></button><button role="menuitem" data-p="prof">${pi('group')}Profili düzenle</button></div>`,b,'pmp',false)}
   function setSt(k){if(!ST.me)return;const old=ST.me.st;ST.me.st=k;ST.skel='';paint();Chat.closePop?.();toast('Durumun: '+(ST_OPT.find(x=>x[0]===k)?.[1]||'Müsait'));
     Chat.db().then(f=>users(f).doc(me()).update({st:k})).catch(()=>{ST.me.st=old;ST.skel='';paint();toast('Durum kaydedilemedi.')})}
   document.addEventListener('visibilitychange',presence);
@@ -116,12 +142,16 @@ const People=(()=>{
   /* o.voice → sesli arama: kamera kapalı girer (karşı taraf da kamerasız katılır, sonra açabilir) */
   function call(k,o={}){const v=o.voice?1:0;if(String(k).startsWith('dm:')){const code=newCode(),u=String(k).slice(3).split('_').find(x=>x!==ST.user?.uid);
       Chat.send(k,v?'Sesli arama':'Görüntülü arama',null,{k:'call',c:code});
-      if(typeof Bil!=='undefined'&&ntOf(u))Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code});C.direct={c:code,n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k};location.hash='oda='+code}
+      if(typeof Bil!=='undefined'&&ntOf(u)){Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code,icon:ST.me?.ph});C.outRing={t:ntOf(u),c:code,n:ST.me?.n||C.name||'Arkadaşın'}}C.direct={c:code,n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k};location.hash='oda='+code}
     else{Chat.send(k,v?'Sesli toplantı':'Görüntülü toplantı',null,{k:'call',c:k});C.direct={c:k,n:Chat.titleOf(k),grp:1,v};location.hash='oda='+k}}
 
   /* ── gelen mesaj / arama ── */
   const hubOK=()=>{try{return parent!==window&&parent.HUB?.alert}catch{return null}};
-  const away=()=>document.visibilityState!=='visible'||(()=>{try{return!!window.frameElement?.hidden}catch{return false}})();
+  /* AppShell (hub) gerçekten görünüyor ve odakta mı? Hub'ın ada bildirimi sadece o zaman görülür; değilse (simge durumunda, başka sekme ya da
+     başka program önde) masaüstü bildirimi + ses gerekir. hasFocus iç çerçeveleri de sayar. */
+  const hubSeen=()=>{try{return!!hubOK()&&parent.document.visibilityState==='visible'&&parent.document.hasFocus()}catch{return false}};
+  const away=()=>document.visibilityState!=='visible'||!document.hasFocus()||(()=>{try{return!!window.frameElement?.hidden}catch{return false}})();
+  const viaPush=dm=>dm&&ST.user&&typeof Bil!=='undefined'&&Bil.pushOK&&document.visibilityState!=='visible';
   function incoming(k,m){if(Chat.isMine(m.u))return;const dm=String(k).startsWith('dm:'),dnd=ST.me?.st==='dnd',v=/^Sesli/.test(m.t);
     if(m.k==='call'&&/^[A-Z0-9]{6}$/.test(m.c)&&Date.now()-m.at<45e3&&!(C.in&&C.code===m.c)){const n=nameOf(m.u)||m.n||'Biri';
       if(dnd){toast(`Cevapsız ${v?'sesli ':''}arama: ${n} (Rahatsız etmeyin açık)`,'Geri ara',()=>call(k,{voice:v}));return}
@@ -130,13 +160,13 @@ const People=(()=>{
     if(dnd)return;
     const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');return}
     const who=nameOf(m.u)||m.n||'Biri',txt=m.k==='inv'?'Seni bir gruba ekledi':m.t;
-    if(!(away()&&hubOK()))B?.play('msg');
-    if(away()&&!hubOK())B?.show(who,String(txt).replace(/\s+/g,' '),{tag:'tp-'+k,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
-    if(away()&&hubOK())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}location.hash=dm?'dm='+m.u:'sohbet='+k},1]],ms:6000,key:'tp-'+k})}catch{}
+    if(!(away()&&hubSeen())&&!viaPush(dm))B?.play('msg');
+    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:'tp-'+k,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
+    if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}
     else if(C.in)toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
-    else toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>location.hash=dm?'dm='+otherOf(k):'sohbet='+k)}
+    else toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k))}
   function reqNote(u){const go=()=>{ST.tab='friends';lss('toplanti:tab','friends');location.hash=''};
-    setTimeout(()=>{const n=nameOf(u)||'Biri';if(C.in){toast(`${n} sana arkadaşlık isteği gönderdi`);return}if(away()&&hubOK())try{parent.HUB.alert({ic:'👋',t:n,sub:'Arkadaşlık isteği gönderdi',acts:[['Göster',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go()},1]],ms:8000,key:'tp-req'})}catch{}else toast(`${n} sana arkadaşlık isteği gönderdi`,'Göster',go)},500)}
+    setTimeout(()=>{const n=nameOf(u)||'Biri';if(C.in){toast(`${n} sana arkadaşlık isteği gönderdi`);return}if(away()&&!hubSeen())try{Bil?.show(n,'Sana arkadaşlık isteği gönderdi',{tag:'tp-req',url:site()})}catch{}if(away()&&hubSeen())try{parent.HUB.alert({ic:'👋',t:n,sub:'Arkadaşlık isteği gönderdi',acts:[['Göster',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go()},1]],ms:8000,key:'tp-req'})}catch{}else toast(`${n} sana arkadaşlık isteği gönderdi`,'Göster',go)},500)}
   /* çalan arama: tam ekran kart + zil (45 sn) */
   let RG=null;
   function ring(k,m){stopRing();const u=m.u,n=nameOf(u)||m.n||'Biri',v=/^Sesli/.test(m.t);
@@ -144,8 +174,7 @@ const People=(()=>{
     bg.innerHTML=`<div class="rg"><div class="rg-av">${avatar(n,u,u)}</div><b>${esc(n)}</b><p>${v?'Sesli':'Görüntülü'} arıyor…</p>
       <div class="rg-b"><span><button class="rb off" data-rg="no" aria-label="Reddet">${ic('leave')}</button><small>Reddet</small></span><span><button class="rb ok" data-rg="yes" aria-label="Katıl">${ic(v?'mic':'video')}</button><small>Katıl</small></span></div></div>`;
     document.body.append(bg);if(!RM())$('.rg',bg).animate([{opacity:0,scale:.9,translate:'0 16px'},{opacity:1,scale:1,translate:'0 0'}],{duration:380,easing:'cubic-bezier(.2,1.2,.3,1)'});
-    RG={bg,k,m,t:setTimeout(()=>{stopRing();toast(`Cevapsız ${v?'sesli ':''}arama: ${n}`,'Geri ara',()=>call(k,{voice:v}))},45e3),snd:typeof Bil!=='undefined'?Bil.ring():tone()};
-    if(away()&&!hubOK()&&typeof Bil!=='undefined')Bil.show(n+' arıyor',(v?'Sesli':'Görüntülü')+' arama · açmak için dokun',{tag:'tp-call',sticky:true,icon:ph(u)&&/^https:/.test(ph(u))?ph(u):undefined,url:site()+'#oda='+m.c});
+    RG={bg,k,m,t:setTimeout(()=>{stopRing();toast(`Cevapsız ${v?'sesli ':''}arama: ${n}`,'Geri ara',()=>call(k,{voice:v}))},45e3),snd:typeof Bil!=='undefined'?Bil.ring({title:n+' arıyor',body:(v?'Sesli':'Görüntülü')+' arama · açmak için dokun',icon:ph(u)&&/^https:/.test(ph(u))?ph(u):undefined,url:site()+'#oda='+m.c,when:()=>away()&&!hubSeen()&&!viaPush(true)}):tone()};
     bg.addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;const yes=b.dataset.rg==='yes';stopRing();if(yes){C.direct={c:m.c,v:v?1:0,dm:k};location.hash='oda='+m.c}});
     setTimeout(()=>$('[data-rg=yes]',bg)?.focus(),60);
     if(away()&&hubOK())try{parent.HUB.alert({ic:v?'📞':'📹',img:ph(u)||undefined,t:n+' arıyor',sub:(v?'Sesli':'Görüntülü')+' arama · Toplantı',acts:[['Katıl',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}stopRing();C.direct={c:m.c,v:v?1:0,dm:k};location.hash='oda='+m.c},1],['Reddet',()=>stopRing()]],ms:40000,sound:true,key:'tp-call'})}catch{}}
@@ -246,8 +275,10 @@ const People=(()=>{
     return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r"><span class="sb-av">${pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c)}</span>
       <span class="hm-rt"><b>${esc(x.title)}</b><small>${esc([fmtCode(r.c),x.at?Chat.when(x.at):''].filter(Boolean).join(' · '))}</small></span>
       <button class="hm-ib" data-p="open" data-k="${esc(r.c)}" aria-label="${esc(x.title)} sohbetini aç" data-tip="Sohbet">${pi('msg')}</button><button class="btn sm sec" data-p="rjoin" data-k="${esc(r.c)}" aria-label="${esc(x.title)} toplantısına katıl">Katıl</button></div>`}).join('')}
-  function onlineHTML(){if(!ST.user)return'';const on=okFriends().filter(online).slice(0,5);if(!on.length)return'';
-    return`<h2 class="hm-h mt">Çevrimiçi arkadaşlar</h2>`+on.map(u=>{const n=nameOf(u)||'Arkadaş';return`<div class="hm-r"><span class="sb-av">${avatar(n,u,u)}${dot(u)}</span><span class="hm-rt"><b>${esc(n)}</b><small>${esc(seenTxt(u)||'')}</small></span>
+  function onlineHTML(){if(!ST.user)return'';const gm=okFriends().filter(gameOf),on=okFriends().filter(u=>online(u)&&!gameOf(u)).slice(0,5);if(!on.length&&!gm.length)return'';
+    const gh=gm.length?`<h2 class="hm-h mt">Şu an oynuyor</h2>`+gm.slice(0,6).map(u=>{const n=nameOf(u)||'Arkadaş';return`<div class="hm-r hm-g"><span class="sb-av">${avatar(n,u,u)}${dot(u)}</span><span class="hm-rt"><b>${esc(n)}</b><small class="gm">🎮 ${esc(gameOf(u))}</small></span><button class="hm-ib" data-p="voice" data-u="${esc(u)}" aria-label="${esc(n)} kişisini sesli ara" data-tip="Sesli ara">${ic('mic')}</button></div>`}).join(''):'';
+    if(!on.length)return gh;
+    return gh+`<h2 class="hm-h mt">Çevrimiçi arkadaşlar</h2>`+on.map(u=>{const n=nameOf(u)||'Arkadaş';return`<div class="hm-r"><span class="sb-av">${avatar(n,u,u)}${dot(u)}</span><span class="hm-rt"><b>${esc(n)}</b><small>${esc(seenTxt(u)||'')}</small></span>
       <button class="hm-ib" data-p="voice" data-u="${esc(u)}" aria-label="${esc(n)} kişisini sesli ara" data-tip="Sesli ara">${ic('mic')}</button><button class="hm-ib" data-p="vcall" data-u="${esc(u)}" aria-label="${esc(n)} kişisini görüntülü ara" data-tip="Görüntülü ara">${ic('video')}</button></div>`}).join('')}
   function devFill(){if(typeof devList!=='function')return;devList().then(d=>{const el=$('#hmd');if(!el)return;
     const row=(icn,k,l)=>{const a=d[k]||[],cur=a.find(x=>x.deviceId===S[k])||a[0];return`<div class="hm-dr">${ic(icn)}<span><small>${l}</small><b>${esc(cur?.label||(a.length?'Varsayılan':'Bulunamadı'))}</b></span></div>`};
@@ -284,6 +315,8 @@ const People=(()=>{
   function openChat(k){const sh=shell();sh.classList.add('open');ST.open=k;const pane=$('#pane');pane.innerHTML='<div class="ch-host" id="chh"></div>';Chat.mount($('#chh'),k,'full');
     document.title=Chat.titleOf(k)+' · Toplantı';paint();if(!RM()&&MOBILE===false&&innerWidth>760)pane.firstChild.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}
   function openDM(u){if(location.hash!=='#dm='+u){location.hash='dm='+u;return}
+    /* zaten bu DM açıksa (ve sohbet listesi yerindeyse) yeniden kurma */
+    if(ST.open===dmKey(u)&&ST.user&&$('#pane .ch-host')){shell().classList.add('open');return}
     if(!ST.ready){setTimeout(()=>openDM(u),150);return}
     if(!ST.user){home();ST.tab='friends';paint();toast('Özel mesajları görmek için giriş yap','Giriş yap',signIn);return}
     watchProf(u);openChat(dmKey(u))}
@@ -337,11 +370,11 @@ const People=(()=>{
   /* olaylar */
   document.addEventListener('click',async e=>{if(e.target.closest('.pmp button'))setTimeout(()=>Chat.closePop());const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const a=b.dataset.p,u=b.dataset.u;
     if(a==='tab'){ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();if(MOBILE===false)$('#faq')?.focus()}
-    else if(a==='open'){const k=b.dataset.k;location.hash=k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k}
+    else if(a==='open'){const k=b.dataset.k;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k)}
     else if(a==='dm')openDM(u);
     else if(a==='sbt')sbToggle();
     else if(a==='set')location.hash='ayarlar'+(b.dataset.t?'/'+b.dataset.t:'');
-    else if(a==='home')location.hash='';
+    else if(a==='home')go('');
     else if(a==='rjoin')location.hash='oda='+b.dataset.k;
     else if(a==='voice')call(dmKey(u),{voice:1});
     else if(a==='vcall')call(dmKey(u));
@@ -352,6 +385,7 @@ const People=(()=>{
     else if(a==='signin')signIn();
     else if(a==='me'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else stMenu(b)}
     else if(a==='st')setSt(b.dataset.s||'');
+    else if(a==='gms')gameSheet();
     else if(a==='prof'){Chat.closePop?.();profileSheet(false)}
     else if(a==='group')groupSheet();
     else if(a==='new'){Chat.pop(`<div class="pm"><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-a="new">${ic('video')}Yeni toplantı</button></div>`,b,'pmp',false)}
@@ -381,6 +415,6 @@ const People=(()=>{
   Chat.onChange=paint;
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
-  return{start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
+  return{go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
     friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,get me(){return ST.me},stOpts:ST_OPT,get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

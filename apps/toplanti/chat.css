@@ -113,6 +113,14 @@
 .ch-qa{display:flex;gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .ch-qa button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:10px;font-size:14px;color:var(--ink2)}.ch-qa button:hover{background:var(--sf);color:var(--ink)}
 .ch-qa svg.i{width:17px;height:17px}
+.ch-qa{display:grid;grid-template-columns:1fr 1fr}.ch-qa.ch-qa1{grid-template-columns:1fr;border-top:0;margin-top:0;padding-top:0}
+.ch-qa .ch-qd{color:var(--err)}.ch-qa .ch-qd:hover{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err)}
+.ch-qa .ch-qd.arm{background:var(--err);color:#fff}
+/* silinen mesaj */
+.ch-m.del .ch-b{background:transparent!important;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink3)}
+.ch-m.del .ch-t{display:inline-flex;align-items:center;gap:6px;font-style:italic;color:var(--ink3)}
+.ch-m.del .ch-t svg.i{width:15px;height:15px;flex:none}
+.ch-m.del .ch-meta{color:var(--ink3)}
 
 /* ana sayfa: sohbet listesi */
 .ch-rooms{margin-top:34px}
@@ -217,5 +225,20 @@
 .ch-t mark{background:#E8C547;color:#111;border-radius:3px;padding:0 1px}
 .ch-m.qh:not(.qc) .ch-b{opacity:.85}
 .ch-m.qc .ch-b{box-shadow:0 0 0 2px #E8C547}
-.ch-gb b{font-size:10.5px;font-weight:800;letter-spacing:.03em;border:1.6px solid currentColor;border-radius:5px;padding:1px 3px;line-height:1.2}
+.ch-gb b{font-size:12px;font-weight:800;letter-spacing:.03em;border:1.6px solid currentColor;border-radius:5px;padding:1px 3px;line-height:1.2}
 @media (max-width:600px){.ch-lv{height:40px;border-radius:20px}}
+/* GIF paneli (WhatsApp gibi): arama + kategoriler + sayfa sayfa ızgara */
+.ch-gps{display:flex;align-items:center;gap:8px;margin:8px 8px 0;padding:0 10px;height:40px;border-radius:20px;background:var(--sf2);color:var(--ink3)}
+.ch-gps svg{width:18px;height:18px;flex:none}.ch-gps input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--ink);font-size:14px}
+.ch-gps:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ch-gp .ch-gpg{grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px}
+.ch-gp .ch-gpg button{aspect-ratio:auto;height:96px;position:relative}
+.ch-gp .ch-gpg button img{height:100%;aspect-ratio:auto!important}
+.ch-gp .ch-gpg button i{position:absolute;left:4px;bottom:4px;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.6);color:#fff;font:700 10px/1.4 system-ui;font-style:normal}
+.ch-gsn{grid-column:1/-1;height:1px}
+.ch-gsh{grid-column:1/-1;margin:6px 2px 2px;font-size:12px;font-weight:600;color:var(--ink3)}
+.ch-gk{grid-column:1/-1;padding:12px;border-radius:12px;background:var(--sf2);font-size:13px;line-height:1.45}
+.ch-gk>b{display:block;font-size:14px;margin-bottom:4px}.ch-gpg .ch-gk p{margin:0 0 6px;text-align:left;font-size:13px;color:var(--ink2)}.ch-gk ol{margin:0 0 8px;padding-left:18px;color:var(--ink2)}.ch-gk a{color:var(--acc)}
+.ch-gk small{display:block;margin-top:8px;color:var(--ink3);font-size:12px}
+.ch-gkf{display:flex;align-items:center;gap:6px}.ch-gkf .btn{height:36px;flex:none}.ch-gkf input{flex:1;min-width:0;height:36px;padding:0 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font-size:13px}
+.ch-pg b{letter-spacing:.04em}

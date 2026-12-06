@@ -3,7 +3,29 @@
    güncel gelir (Ctrl+Shift+R alışkanlığı bozulmasın); fetch dinleyicisi sadece paylaşım POST'unu yakalar, gerisine dokunmaz. */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('notificationclick',e=>{e.notification.close();const url=e.notification.data?.url;e.waitUntil((async()=>{if(url){/* açık pencere varsa onu öne getir (Toplantı adrese gider), yoksa yeni pencere */const p=new URL(url).pathname,cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),w=cs.find(x=>new URL(x.url).pathname===p);if(w){w.postMessage({tpGo:url});return w.focus()}return self.clients.openWindow(url)}
+/* Toplantı arka plan bildirimi (web push, sunucusuz): abonelik ntfy.sh'ın web push anahtarıyla açılır, ntfy.sh konuya gelen mesajı buraya iter.
+   Mesajın türü tıklama adresinden anlaşılır: #oda=KOD (öncelik 5) → çalan arama (bildirim 3,5 sn'de bir yeniden çalar, ~35 sn),
+   #iptal=KOD → arayan kapattı (çalma durur, “Cevapsız arama”), #cevap=KOD → başka cihazda cevaplandı (sessizce durur), gerisi mesaj.
+   Toplantı o an önde ve odaktaysa hiçbir şey gösterilmez (uygulama kendisi çalıyor). */
+let TPRING=0;const tpWait=ms=>new Promise(r=>setTimeout(r,ms));
+const tpApp=()=>self.registration.scope+'apps/toplanti/';
+async function tpClose(tag){(await self.registration.getNotifications({tag})).forEach(n=>n.close())}
+async function tpPush(d){const m=d&&d.message||{};
+  if(d&&d.event==='subscription_expiring')return self.registration.showNotification('Toplantı',{body:'Bildirimler devam etsin diye Toplantı’yı bir kez aç.',tag:'tp-exp',icon:tpApp()+'icon-192.png',data:{url:tpApp()}});
+  let url=String(m.click||'');try{if(new URL(url).origin!==self.location.origin)url=tpApp()}catch{url=tpApp()}
+  const h=new URL(url).hash,title=String(m.title||'Toplantı').slice(0,80),body=String(m.message||'').slice(0,200),icon=/^https:/.test(m.icon||'')?m.icon:tpApp()+'icon-192.png';
+  const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),front=cs.some(c=>c.visibilityState==='visible'&&c.focused&&/\/toplanti\//.test(new URL(c.url).pathname));
+  if(/^#cevap=/.test(h)){TPRING=0;return tpClose('tp-call')}
+  if(/^#iptal=/.test(h)){const was=TPRING;TPRING=0;await tpClose('tp-call');if(front)return;return self.registration.showNotification(title,{body,tag:'tp-miss',icon,badge:tpApp()+'icon-192.png',data:{url:tpApp()},renotify:!!was})}
+  const test=/^#test/.test(h);if(front&&!test)return;
+  if((/^#oda=/.test(h)||h==='#test-call')&&(m.priority|0)>=5){const id=++TPRING,opt={body,tag:'tp-call',icon,badge:tpApp()+'icon-192.png',data:{url},requireInteraction:true,renotify:true,silent:false,vibrate:[700,300,700,300,700],actions:[{action:'yes',title:'Aç'},{action:'no',title:'Reddet'}]};
+    for(let i=0;i<10&&TPRING===id;i++){await self.registration.showNotification(title,opt);await tpWait(3500)}
+    if(TPRING===id){TPRING=0;await tpClose('tp-call');return self.registration.showNotification('Cevapsız arama',{body:title.replace(/ arıyor$/,'')+' aradı',tag:'tp-miss',icon,data:{url:tpApp()}})}return}
+  return self.registration.showNotification(title,{body,tag:'tp-'+h.slice(1,60),icon,badge:tpApp()+'icon-192.png',data:{url},renotify:true,silent:false,vibrate:[200,100,200]})}
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch{try{d={message:{message:e.data.text()}}}catch{}}e.waitUntil(tpPush(d))});
+self.addEventListener('notificationclose',e=>{if(e.notification.tag==='tp-call')TPRING=0});
+self.addEventListener('notificationclick',e=>{if(e.notification.tag==='tp-call'){TPRING=0;if(e.action==='no'){e.notification.close();return}}});
+self.addEventListener('notificationclick',e=>{if(e.notification.tag==='tp-call'&&e.action==='no')return;e.notification.close();const url=e.notification.data?.url;e.waitUntil((async()=>{if(url){/* açık pencere varsa onu öne getir (Toplantı adrese gider), yoksa yeni pencere */const p=new URL(url).pathname,cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),w=cs.find(x=>new URL(x.url).pathname===p);if(w){w.postMessage({tpGo:url});return w.focus()}return self.clients.openWindow(url)}
   const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=cs.find(x=>new URL(x.url).pathname.startsWith(new URL(self.registration.scope).pathname));
   if(c)return c.focus();return self.clients.openWindow(self.registration.scope)})())});
 /* Taşı: telefonda “Paylaş → Taşı” (fotoğraf, video, dosya, yazı, bağlantı) → tasi-share deposu → sayfa açılınca kendiliğinden öbür cihaza gönderir */

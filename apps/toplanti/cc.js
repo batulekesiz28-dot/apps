@@ -17,7 +17,7 @@ const CC=(()=>{
     else if(!n&&ST.live){ST.live=false;try{ST.rec?.abort()}catch{}ST.rec=null;ST.seg=''}}
   function run(){if(!ST.live||ST.rec)return;const r=new SR();r.lang=lang();r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
     r.onresult=e=>{ST.err=0;let fin='',live='';for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];if(res.isFinal)fin+=res[0].transcript;else live+=res[0].transcript}
-      const emit=(x,f)=>{x=x.replace(/\s+/g,' ').trim();if(!x)return;const id=ST.seg||(ST.seg=Math.random().toString(36).slice(2,10));push(me,C.name||'Sen',id,x,f);sendAll({t:'cap',id,x:x.slice(0,600),f:f?1:0});if(f)ST.seg=''};
+      const emit=(x,f)=>{x=x.replace(/\s+/g,' ').trim();if(!x)return;const id=ST.seg||(ST.seg=Math.random().toString(36).slice(2,10));push(me,C.name||'Sen',id,x,f);try{if(typeof Arena!=='undefined'&&Arena.on)Arena.hear('cc:'+id,x)}catch{}sendAll({t:'cap',id,x:x.slice(0,600),f:f?1:0});if(f)ST.seg=''};
       emit(fin,true);emit(live,false)};
     r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){ST.err=9;toast('Tarayıcı ses tanımaya izin vermedi — konuşman yazıya dökülemiyor. Başkalarının altyazısını yine görürsün.')}
       else if(e.error==='network'){ST.err++;if(ST.err===3)toast('Ses tanıma hizmetine bağlanılamıyor — altyazı takılabilir')}};

@@ -98,8 +98,16 @@ body.has-cisl.ci-call .schip{top:74px}
 .cisl.min .ci-m{min-width:0;gap:4px;padding:3px 10px 3px 3px}.cisl.min .ci-r{height:28px;padding:0 2px;gap:6px}.cisl.min .ci-av .ava{width:24px;height:24px;font-size:10px}
 .cisl.min .ci-tm{padding:0}
 .cback{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;translate:-50% 0;z-index:66;display:flex;align-items:center;gap:2px;padding:4px;border-radius:24px;background:#0E0F14;box-shadow:0 14px 36px -12px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);animation:cbIn .45s cubic-bezier(.2,1.3,.35,1)}
+/* hap varken sayfa aşağı kayar → sohbet başlığını ya da ana ekranı örtmez (ada ile aynı) */
+body.has-cback:not(.has-cisl) #app{height:calc(100% - 58px);margin-top:58px;transition:margin-top .32s var(--spring),height .32s var(--spring)}
+@media (prefers-reduced-motion:reduce){body.has-cback #app{transition:none}}
 .cback.out{opacity:0;scale:.9;transition:opacity .2s,scale .2s}@keyframes cbIn{from{opacity:0;scale:.7}}
 .cb-go{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 10px;border-radius:20px;background:#2F9E5C;color:#fff;text-align:left}.cb-go:hover{background:#36B068}.cb-go svg{width:18px;height:18px}
+.ppv{display:flex;align-items:center;gap:8px;margin:-4px 0 6px 48px;color:var(--ink3)}.ppv svg{width:16px;height:16px;flex:none}.ppv input{flex:1;min-width:0;accent-color:var(--acc);height:32px}.ppv output{width:42px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.bl-v.ov output{min-width:46px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.bl-nt{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.bl-nt summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink2)}.bl-nt summary:hover{color:var(--ink)}
+.cb[data-a=deaf].off{color:#FF8A8A}
+@media (max-width:400px){.dock .cb[data-a=rec]{display:none}}
 .cb-go b{display:block;font-size:13.5px;line-height:1.1}.cb-go small{display:block;font-size:11.5px;opacity:.85}.cb-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.cb-x:hover{background:var(--sf2);color:var(--ink)}
 @keyframes ciIn{from{opacity:0;translate:var(--cx) -18px;scale:.9}}@keyframes ciOut{to{opacity:0;translate:var(--cx) -12px;scale:.94}}
 @keyframes ocP{from{opacity:.9;scale:1}to{opacity:0;scale:1.35}}
@@ -291,8 +299,9 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261206w">
-<link rel="stylesheet" href="people.css?v=20261206w">
+<link rel="stylesheet" href="chat.css?v=20261207b">
+<link rel="stylesheet" href="games.css?v=20261207b">
+<link rel="stylesheet" href="people.css?v=20261207b">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261206u">
 <link rel="stylesheet" href="watch.css?v=20261206t">
@@ -303,16 +312,17 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="notify.js?v=20261206w"></script>
-<script src="chat.js?v=20261206w"></script>
-<script src="people.js?v=20261206x"></script>
+<script src="notify.js?v=20261207b"></script>
+<script src="chat.js?v=20261207b"></script>
+<script src="games.js?v=20261207b"></script>
+<script src="people.js?v=20261207b"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="ink.js?v=20261206x"></script>
-<script src="cc.js?v=20261206u"></script>
+<script src="cc.js?v=20261207b"></script>
 <script src="watch.js?v=20261206t"></script>
 <script src="vox.js?v=20261206u"></script>
-<script src="arena.js?v=20261206x"></script>
+<script src="arena.js?v=20261207b"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -338,7 +348,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -533,7 +543,8 @@ function peer(id,name,init){let p=P.get(id);if(p)return p;
     else if(s==='failed'){if(p.fail++<2)pc.restartIce?.();else toast(`${p.name} ile bağlantı kurulamadı. Ağlarınızdan biri doğrudan bağlantıyı engelliyor olabilir.`)}
     else if(s==='disconnected'){clearTimeout(p.dt);p.dt=setTimeout(()=>{if(pc.connectionState!=='connected')drop(id,'bağlantı koptu')},20000)}
     paintAll()};
-  dc.onopen=()=>{sendState(p);Watch.hello(p);if(!p.joined){p.joined=1;Bil.play('join')}};
+  dc.onopen=()=>{sendState(p);Watch.hello(p);if(!p.joined){p.joined=1;Bil.play('join');
+    if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Toplantı',body:'Arama cevaplandı',prio:1,url:location.origin+location.pathname+'#cevap='+r.c})}}};
   /* takılırsa: 12 sn'de cevap yoksa teklifi yeniden gönder (eşleşme mesajı kaybolmuş olabilir), 30 sn'de kullanıcıya söyle */
   const kick=n=>{p.kt=setTimeout(()=>{if(!P.has(id)||pc.connectionState==='connected')return;
     if(n<2){if(!p.polite||init)try{pc.restartIce()}catch{}else sig({t:'hello',to:id}).catch(()=>{});kick(n+1)}
@@ -585,7 +596,7 @@ function scrTo(p){if(!p.tr)return;const s=L.scr;
   if(p.sS)p.sS.replaceTrack(s?.v||null).catch(()=>{});else if(s?.v){p.sS=p.pc.addTrack(s.v,L.scrStream);prefCodec(p)}
   if(p.sA)p.sA.replaceTrack(s?.a||null).catch(()=>{});else if(s?.a)p.sA=p.pc.addTrack(s.a,L.scrStream);
   tuneSenders(p)}
-const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me,cc:CC.on});
+const stateMsg=()=>({t:'st',name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me,cc:CC.on,df:!!L.deaf});
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
 function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='arena')Arena.recv(p,m);else if(m.t==='st'){const was=p.st.scr,wr=p.st.rec;p.st=m;if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
@@ -602,9 +613,26 @@ function drop(id,why){const p=P.get(id);if(!p)return;if(C.in&&p.joined)Bil.play(
 function ghost(el){if(RM()||!el.isConnected)return;const r=el.getBoundingClientRect();if(!r.width)return;const g=el.cloneNode(true);g.querySelectorAll('video').forEach(v=>v.remove());
   Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:5,pointerEvents:'none'});document.body.append(g);
   g.animate([{opacity:1,scale:'1'},{opacity:0,scale:'.86'}],{duration:340,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).onfinish=()=>g.remove()}
-function playAudio(p,s){if($(`#auds [data-s="${s.id}"]`))return;const a=document.createElement('audio');a.autoplay=true;a.dataset.s=s.id;a.srcObject=s;
-  if(S.spk&&a.setSinkId)a.setSinkId(S.spk).catch(()=>{});$('#auds').append(a);a.play().catch(()=>{});
+function playAudio(p,s){if($(`#auds [data-s="${s.id}"]`))return;const a=document.createElement('audio');a.autoplay=true;a.dataset.s=s.id;a.dataset.p=p.id;a.srcObject=s;
+  if(S.spk&&a.setSinkId)a.setSinkId(S.spk).catch(()=>{});$('#auds').append(a);a.play().catch(()=>{});applyVol();
   if(!p.an&&s.id!==p.st.scrId)try{const ctx=ensureCtx(),an=ctx.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.3;ctx.createMediaStreamSource(s).connect(an);p.an=an}catch{}}
+/* GELEN SES SEVİYESİ: genel (Ayarlar → Ses “Gelen ses”, S.outV) × kişi (Kişiler paneli, toplanti:pvol {uid|n:ad}) — 0..%300.
+   %100'e kadar <audio>.volume; üstünde öğe susturulur, akış ayrı bir AudioContext'te kazançla çalınır (tarayıcı %100 üstüne izin vermez).
+   Kulaklık kapalıyken (L.deaf, Discord'daki “sağırlaştır”) hepsi 0. */
+const pvKey=p=>p?.st?.uid||'n:'+(p?.name||'');
+const pvGet=p=>{const v=lsg('toplanti:pvol',{})[pvKey(p)];return typeof v==='number'&&isFinite(v)?Math.max(0,Math.min(3,v)):1};
+function pvSet(p,v){const o=lsg('toplanti:pvol',{});o[pvKey(p)]=Math.round(v*100)/100;lss('toplanti:pvol',o);applyVol()}
+function outCtx(){if(!L.oc||L.oc.state==='closed'){L.oc=new AudioContext({latencyHint:'interactive'});if(S.spk&&L.oc.setSinkId)L.oc.setSinkId(S.spk).catch(()=>{})}if(L.oc.state==='suspended')L.oc.resume().catch(()=>{});return L.oc}
+function applyVol(){$$('#auds audio').forEach(a=>{const p=P.get(a.dataset.p),v=L.deaf?0:Math.max(0,Math.min(3,(S.outV??1)*pvGet(p)));
+  if(v<=1){if(a._b){try{a._b.src.disconnect();a._b.g.disconnect()}catch{}a._b=null}a.muted=false;a.volume=v;return}
+  a.volume=1;if(!a._b)try{const c=outCtx(),src=c.createMediaStreamSource(a.srcObject),g=c.createGain();g.gain.value=v;src.connect(g).connect(c.destination);a._b={src,g}}catch{a.muted=false;return}
+  a.muted=true;a._b.g.gain.setTargetAtTime(v,a._b.g.context.currentTime,.04)})}
+/* kulaklık kapama: kimseyi duymazsın, mikrofonun da kapanır; açınca mikrofon eski haline döner (Ctrl+Shift+D) */
+function deafSet(on){L.deaf=!!on;if(on){L.deafMic=!!(L.micOn&&L.raw);if(L.deafMic)micSet(false)}else if(L.deafMic){L.deafMic=false;micSet(true)}
+  applyVol();bcast();paintAll();Bil.play(on?'off':'on');toast(on?'Kulaklık kapalı — kimseyi duymuyorsun, mikrofonun da kapalı':'Kulaklık açık — herkesi duyuyorsun')}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='outV'){S.outV=+t.value;save();const o=$('#outVo');if(o)o.textContent=Math.round(S.outV*100)+'%';applyVol()}
+  else if(t.dataset.pv){const p=P.get(t.dataset.pv);if(!p)return;pvSet(p,+t.value);const o=t.nextElementSibling;if(o)o.textContent=Math.round(+t.value*100)+'%'}});
 const vidOf=s=>s&&s.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted)?s:null;
 const camOf=p=>{for(const s of p.streams.values())if(s.id===p.st.camId||(!p.st.camId&&s.id!==p.st.scrId))return s;return null};
 const scrOf=p=>p.st.scrId?p.streams.get(p.st.scrId)||null:null;
@@ -637,9 +665,9 @@ function tileEl(k){let t=TL.get(k);if(t)return t;const el=document.createElement
   el.innerHTML=`<video playsinline autoplay muted></video><div class="av"></div><div class="st"></div><div class="tag"></div><div class="bd"></div><div class="nw" hidden role="status"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="10" width="3" height="5" rx="1" fill="currentColor"/><rect x="6" y="6.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".3"/><rect x="11" y="2" width="3" height="13" rx="1" fill="currentColor" opacity=".3"/></svg><span></span></div><div class="ta" hidden><button data-a="ink" aria-label="Ekranın üstüne çiz" aria-pressed="false" data-tip="Ekranın üstüne çiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.2-1 10.4-10.4a2.1 2.1 0 0 0-3-3L5.2 16 4 20z"/><path d="M14.5 6.5l3 3"/></svg></button><button data-a="rcq" aria-label="Kontrol iste" aria-pressed="false" data-tip="Kontrol iste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5l12.5 7.3-5.6 1.3-2.6 5.4L5 3.5z"/><path d="M12.2 12.4l4.6 6.1"/></svg></button></div><button class="fs" data-a="fs" aria-label="Tam ekran" data-tip="Tam ekran">${ic('fs')}</button>`;
   t={el,v:$('video',el),k,src:null,shown:false};TL.set(k,t);return t}
 function setSrc(t,s){if(t.src===s)return;t.src=s;t.v.srcObject=s;if(s)t.v.play().catch(()=>{})}
-function tiles(){const list=[{k:'me',me:1,name:C.name||'Sen',lbl:(C.name||'Sen')+' (sen)',s:L.cam?(L.camPrev&&L.camPrev.getVideoTracks()[0]===L.cam?L.camPrev:(L.camPrev=new MediaStream([L.cam]))):null,mic:!!(L.micOn&&L.raw),lvl:()=>L.micOn?level(L.an):0}];
+function tiles(){const list=[{k:'me',me:1,name:C.name||'Sen',lbl:(C.name||'Sen')+' (sen)',s:L.cam?(L.camPrev&&L.camPrev.getVideoTracks()[0]===L.cam?L.camPrev:(L.camPrev=new MediaStream([L.cam]))):null,mic:!!(L.micOn&&L.raw),df:!!L.deaf,lvl:()=>L.micOn?level(L.an):0}];
   P.forEach(p=>{const cs=camOf(p),ok=p.pc.connectionState==='connected';
-    list.push({k:p.id,p,name:p.name,lbl:p.name,s:p.st.cam===false?null:vidOf(cs),mic:p.st.mic!==false,lvl:()=>level(p.an),stt:ok?'':p.pc.connectionState==='failed'||p.slow?'Bağlanamadı':'Bağlanıyor…'});
+    list.push({k:p.id,p,name:p.name,lbl:p.name,s:p.st.cam===false?null:vidOf(cs),mic:p.st.mic!==false,df:!!p.st.df,lvl:()=>level(p.an),stt:ok?'':p.pc.connectionState==='failed'||p.slow?'Bağlanamadı':'Bağlanıyor…'});
     const ss=scrOf(p);if(p.st.scr&&ss)list.push({k:p.id+':s',p,scr:1,name:p.name,lbl:p.name+' · ekran',s:ss,mic:true})});
   const wt=Watch.tile();if(wt)list.push(wt);
   if(L.scr)list.push({k:'me:s',me:1,scr:1,name:C.name,lbl:'Senin ekranın',s:L.scrPrev&&L.scrPrev.getVideoTracks()[0]===L.scr.v?L.scrPrev:(L.scrPrev=new MediaStream([L.scr.v])),mic:true});
@@ -659,7 +687,7 @@ function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');
     el.classList.toggle('me',x.k==='me');el.classList.toggle('mirror',x.k==='me');el.classList.toggle('scr',!!x.scr);el.classList.toggle('mine-scr',x.k==='me:s');if(x.w)Watch.mount(el);
     el.classList.toggle('off',!x.s);setSrc(t,x.s);t.lvl=x.lvl;
     const av=$('.av',el),ak=x.p?.id||'me',au=x.me?People.uid:x.p?.st?.uid,an=x.name+ak+(au?People.ph(au).length:0);if(av.dataset.n!==an){av.dataset.n=an;av.innerHTML=avatar(x.name,ak,au)}
-    $('.tag',el).innerHTML=`${x.mic?'':ic('micOff')}<span>${esc(x.lbl)}</span>`;
+    $('.tag',el).innerHTML=`${x.df?ic('headOff'):x.mic?'':ic('micOff')}<span>${esc(x.lbl)}</span>`;
     $('.st',el).textContent=x.k==='me:s'?(F==='me:s'?'':'Ekranın paylaşılıyor'):(x.stt||'');
     $('.fs',el).hidden=!x.scr&&!x.w;el.title=x.scr?'Çift tıkla: büyüt / küçült':'';const ta=$('.ta',el);if(ta){ta.hidden=!x.scr;$('[data-a=rcq]',ta).hidden=!!x.me}
     if(F){el.style.width=el.style.height='';put(FK.includes(x.k)?main:strip,el)}else put(main,el);
@@ -793,7 +821,7 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
     <aside class="side" id="side" hidden></aside></div>
   <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="q pen" data-a="pen" aria-pressed="false" data-tip="Ekrana çiz — paylaştığın ekranın üstüne, herkes görür">Çiz</button><button class="x" data-a="share">Durdur</button></div>
   <nav class="dock" id="dock" aria-label="Görüşme kontrolleri">
-    <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button><button class="cb" data-a="studio"></button>
+    <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button><button class="cb" data-a="deaf"></button><button class="cb" data-a="studio"></button>
     <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><i class="sep"></i>
     <button class="cb" data-a="chat" data-tip="Sohbet">${ic('chat')}<span class="lb">Sohbet</span></button>
     <button class="cb" data-a="people" data-tip="Kişiler">${ic('people')}<span class="lb">Kişiler</span></button>
@@ -804,6 +832,7 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
 function paintDock(){const d=$('#dock');if(!d)return;const mic=!!(L.micOn&&L.raw);
   const mb=$('[data-a=mic]',d);mb.innerHTML=`<i class="lv"></i>${ic(mic?'mic':'micOff')}<span class="lb">${mic?'Sesi kapat':'Sesi aç'}</span>`;mb.classList.toggle('off',!mic);mb.setAttribute('aria-pressed',String(mic));mb.dataset.tip=(mic?'Mikrofonu kapat':'Mikrofonu aç')+' (Ctrl+D)';mb.setAttribute('aria-label','Mikrofon');
   const cb=$('[data-a=cam]',d);cb.innerHTML=`${ic(L.cam?'cam':'camOff')}<span class="lb">${L.cam?'Kamerayı kapat':'Kamerayı aç'}</span>`;cb.classList.toggle('off',!L.cam);cb.setAttribute('aria-pressed',String(!!L.cam));cb.dataset.tip=(L.cam?'Kamerayı kapat':'Kamerayı aç')+' (Ctrl+E)';cb.setAttribute('aria-label','Kamera');
+  const df=$('[data-a=deaf]',d);if(df){df.innerHTML=`${ic(L.deaf?'headOff':'head')}<span class="lb">${L.deaf?'Duymuyorsun':'Kulaklık'}</span>`;df.classList.toggle('off',!!L.deaf);df.setAttribute('aria-pressed',String(!!L.deaf));df.setAttribute('aria-label',L.deaf?'Kulaklığı aç':'Kulaklığı kapat');df.dataset.tip=(L.deaf?'Kulaklığı aç':'Kulaklığı kapat — kimseyi duymazsın')+' (Ctrl+Shift+D)'}
   const so=$('[data-a=studio]',d);if(so){so.innerHTML=`${ic('spark')}<span class="lb">${S.studio?'Stüdyo açık':'Stüdyo ses'}</span>`;so.classList.toggle('on',!!S.studio);so.setAttribute('aria-pressed',String(!!S.studio));so.setAttribute('aria-label','Stüdyo ses');so.dataset.tip='Stüdyo ses — sesin yakın, net, temiz'}
   const sb=$('[data-a=share]',d);if(sb){sb.innerHTML=`${ic('share')}<span class="lb">${L.scr?'Paylaşımı durdur':'Paylaş'}</span>`;sb.classList.toggle('on-share',!!L.scr);sb.setAttribute('aria-pressed',String(!!L.scr));sb.setAttribute('aria-label','Ekran paylaş');
   sb.dataset.tip=L.scr?'Paylaşımı durdur':canShare?'Ekran paylaş ya da birlikte izle':'Birlikte izle'}
@@ -869,10 +898,11 @@ function paintSide(full){const sd=$('#side');if(!sd)return;if(C.side!=='chat'&&C
     if(C.side==='chat')Chat.mount($('#sdc'),callDM()||C.code,'side',{call:C.code})}
   else{const pt=$('[data-a=tab-people]',sd);if(pt)pt.textContent=`Kişiler (${P.size+1})`}
   if(C.side==='tr'){if(full||was||!$('#sdt .tr'))CC.trPaint();return}
-  const b=$('#sdb');if(C.side==='chat')return;
+  const b=$('#sdb');if(C.side==='chat')return;if(b&&b.contains(document.activeElement)&&document.activeElement.matches?.('input[type=range]'))return;
   {const row=(n,k,mic,cam,sub,u)=>{const fs=u&&People.signed&&u!==People.uid?People.friendState(u):null;
       return`<div class="pp">${avatar(n,k,u)}<span class="n">${esc(n)}${sub?`<small>${sub}</small>`:''}</span>${fs===''?`<button class="add" data-p="addu" data-u="${esc(u)}" data-tip="Arkadaş olarak ekle">Ekle</button>`:fs==='out'?'<small class="pps">İstek gitti</small>':''}<span class="ic">${mic?ic('mic'):ic('micOff','no')}${cam?ic('cam'):ic('camOff','no')}</span></div>`};
-    b.innerHTML=row(C.name,'me',L.micOn&&!!L.raw,!!L.cam,'sen',People.uid)+[...P.values()].map(p=>row(p.name,p.id,p.st.mic!==false,!!p.st.cam,p.pc.connectionState==='connected'?(p.st.rec?'kaydediyor':p.st.scr?'ekran paylaşıyor':''):'bağlanıyor',p.st.uid)).join('')+
+    const vol=p=>{const v=pvGet(p);return`<div class="ppv"><span aria-hidden="true">${ic('wave')}</span><input type="range" min="0" max="3" step=".05" value="${v}" data-pv="${esc(p.id)}" aria-label="${esc(p.name)} ses seviyesi"><output>${Math.round(v*100)}%</output></div>`};
+    b.innerHTML=row(C.name,'me',L.micOn&&!!L.raw,!!L.cam,L.deaf?'sen · kulaklık kapalı':'sen',People.uid)+[...P.values()].map(p=>row(p.name,p.id,p.st.mic!==false,!!p.st.cam,p.pc.connectionState==='connected'?(p.st.df?'kulaklığı kapalı':p.st.rec?'kaydediyor':p.st.scr?'ekran paylaşıyor':''):'bağlanıyor',p.st.uid)+vol(p)).join('')+
       `<div class="inv"><p>Başkasını eklemek için bağlantıyı gönder. Hesap gerekmez.</p><button class="btn sec" data-a="invite">${ic('copy')}Bağlantıyı kopyala</button></div>`}}
 const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 /* sohbet kalıcı (chat.js, Firestore); görüşmedeyken mesaj veri kanalından da anında gider */
@@ -880,7 +910,7 @@ function chatDC(code,m){if(!C.in||(code!==C.code&&code!==callDM()))return;P.forE
 function chatIn(p,m){if(C.in)Chat.fromDC(m.k==='live'&&callDM()||C.code,m,p)}
 /* gönderince: minik ses; özel sohbette karşı taraf çevrimdışıysa telefonuna bildirim (ntfy) */
 Chat.onSend=(k,m)=>{if(m.k==='call')return;Bil.play('sent');try{if(!String(k).startsWith('dm:')||!People.signed||C.in&&k===callDM())return;const u=k.slice(3).split('_').find(x=>x!==People.uid),t=People.ntOf(u);
-  if(t&&!People.online(u))Bil.ping(t,{key:k,gap:45e3,title:(People.me?.n||C.name||'Arkadaşın')+' mesaj gönderdi',body:m.f?'📎 '+(m.f.nm||'Dosya'):/^https:\/\/i\./.test(m.t)?'🖼️ GIF':String(m.t).slice(0,200),prio:3,tags:['speech_balloon'],url:location.origin+location.pathname+'#dm='+People.uid})}catch{}};
+  if(t&&!People.online(u))Bil.ping(t,{key:k,gap:45e3,title:(People.me?.n||C.name||'Arkadaşın')+' mesaj gönderdi',body:m.k==='game'?'🎮 Seni oyuna çağırıyor':m.f?'📎 '+(m.f.nm||'Dosya'):/^https:\/\/(i\.|media\d?\.giphy)/.test(m.t)?'🖼️ GIF':String(m.t).slice(0,200),prio:4,tags:['speech_balloon'],icon:People.me?.ph,url:location.origin+location.pathname+'#dm='+People.uid})}catch{}};
 Chat.onIncoming=(code,m)=>{if(C.in&&(code===C.code||code===callDM())&&m.k!=='call'){if(C.side!=='chat'&&m.k!=='call'){C.unread++;paintDock();toast(`${People.nameOf(m.u)||m.n||'Biri'}: ${String(m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}return}People.incoming(code,m)};
 function chatView(code){if(!C.in){stopMedia();C.code=code}People.openChat(code);miniBar()}
 
@@ -909,6 +939,8 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
   const pg=!!$('.st-p');if(pg){$('#stH').textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';if(location.hash!=='#ayarlar/'+SH.tab)history.replaceState(null,'','#ayarlar/'+SH.tab);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
   if(SH.tab==='ses'){const music=S.aq==='music';
     b.innerHTML=`<div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Tek dokunuşla yayın kalitesi: yapay zekâ gürültü temizliği, yakın mikrofon sıcaklığı, net ve parlak üst sesler, “s/ş” yumuşatma, hep aynı seviye. Karşındaki seni yanındaymışsın gibi duyar. En iyi sonuç için kulaklık kullan.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
+      <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
+      <p class="hint">%100'ün üstü herkesi yükseltir (en çok %300) — kulaklıkla kullan, hoparlörde yankı yapabilir. Tek kişiyi yükseltmek için görüşmede Kişiler panelindeki çubuk.</p>
       <label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
       <div class="meter" style="margin-top:10px" aria-hidden="true"><i id="shMeter"></i></div>
       <label class="lb" for="ss">Hoparlör</label><select class="in" id="ss" data-dev="spk" ${'setSinkId' in HTMLMediaElement.prototype?'':'disabled'}></select>
@@ -938,13 +970,17 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <div class="bl-v"><label class="lb" for="blV">Ses seviyesi</label><input type="range" id="blV" min="0" max="1" step=".05" value="${c.vol}"><button class="btn sm sec" data-bl="try">Dinle</button></div>
       <span class="lb">Bu cihazda</span><p class="hint">Toplantı arkadayken (başka sekme ya da pencere) gelen mesaj ve aramalar ekranın köşesine bildirim olarak düşer.</p>
       <div class="bl-r">${pm==='granted'?'<span class="bl-ok">Bildirimler açık ✓</span><button class="btn sm sec" data-bl="test">Dene</button>':pm==='denied'?'<p class="hint">Tarayıcı bu siteye bildirimi engellemiş. Adres çubuğundaki ayar simgesinden Bildirimler → İzin ver.</p>':pm==='unsupported'?'<p class="hint">Bu tarayıcı bildirim desteklemiyor.</p>':'<button class="btn sm pri" data-bl="perm">Bildirimlere izin ver</button>'}</div>
-      <span class="lb">Telefonun da çalsın</span>
-      <div class="opt"><div><b>Arayınca ve yazınca telefonuma bildir</b><small>Site kapalıyken de çalışır — ücretsiz <b>ntfy</b> uygulamasıyla. Arama yüksek öncelikle (çalar), mesaj sadece çevrimdışıyken gelir.</small></div><button class="sw" role="switch" data-bl="ph" aria-checked="${p.on}" aria-label="Telefonuma bildir"></button></div>
+      <span class="lb">Toplantı kapalıyken de</span>
+      <div class="opt bl-push"><div><b>Telefonda ve bilgisayarda yukarıdan düşsün</b><small>WhatsApp gibi: Toplantı kapalıyken bile mesaj gelince sesli bildirim, arayınca telefonun ya da bilgisayarın tekrar tekrar çalar. Her cihazda bir kez aç.${Bil.IOS?' <b>iPhone:</b> önce Safari’de Paylaş → Ana Ekrana Ekle, Toplantı’yı oradan aç.':''}</small></div><button class="sw" role="switch" data-bl="push" aria-checked="${Bil.pushOK}" aria-label="Arka plan bildirimleri"></button></div>
+      <div class="bl-r">${Bil.pushOK?'<span class="bl-ok">Bu cihazda açık ✓</span><button class="btn sm sec" data-bl="ptest">Mesaj dene</button><button class="btn sm sec" data-bl="pcall">Arama dene</button>':''}<span id="blP" role="status" class="hint"></span></div>
+      ${Bil.pushOK&&!People.signed?'<p class="note"><b>Arkadaşlarının sana ulaşabilmesi için Hesap sekmesinden giriş yap.</b></p>':''}
+      <details class="bl-nt"><summary>Sessizde bile çalan gerçek zil: ntfy uygulaması (isteğe bağlı)</summary>
+      <div class="opt"><div><b>ntfy uygulamasına da gönder</b><small>Ücretsiz ntfy uygulaması aramada gerçek zil sesiyle sürekli çalar. Arama her zaman, mesaj sen uzaktayken gelir.</small></div><button class="sw" role="switch" data-bl="ph" aria-checked="${p.on}" aria-label="Telefonuma bildir"></button></div>
       ${p.on?`<ol class="bl-st"><li>Telefonuna <b>ntfy</b> uygulamasını kur: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></li>
         <li>Uygulamada <b>+</b>'ya dokun, konu adına bunu yaz:<div class="bl-tp"><code>${p.topic}</code><button class="btn sm sec" data-bl="copy">Kopyala</button></div></li>
         <li><button class="btn sm pri" data-bl="phtest">Telefonuma deneme gönder</button> <span id="blM" role="status" class="hint"></span></li>
         <li>Aramada sürekli çalması için: ntfy'de konuya dokun → ⋮ → <b>Bildirim ayarları</b> → en yüksek öncelikte “Sürekli uyar”.</li></ol>
-        <p class="note">Konu adı şifre gibidir — sadece arkadaşların (profilinden) görür. ${People.signed?'':'<b>Arkadaşlarının seni çaldırabilmesi için Hesap sekmesinden giriş yap.</b>'}</p>`:''}`;
+        <p class="note">Konu adı şifre gibidir — sadece arkadaşların (profilinden) görür. ${People.signed?'':'<b>Arkadaşlarının seni çaldırabilmesi için Hesap sekmesinden giriş yap.</b>'}</p>`:''}</details>`;
     $('#blV')?.addEventListener('input',e=>Bil.setCfg({vol:+e.target.value}));$('#blV')?.addEventListener('change',()=>Bil.play('msg',true))}
   else if(SH.tab==='cz'){b.innerHTML='<p class="hint">Yükleniyor…</p>';if(typeof Pen!=='undefined')Pen.settings(b);else b.innerHTML='<p class="hint">Çizim aracı yüklenemedi.</p>'}
   else if(SH.tab==='hes'){const u=People.user,m=People.me,st=m?.st||'';
@@ -1000,6 +1036,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='home'){location.hash=''}
   else if(a==='enter')enter();
   else if(a==='invite'){const u=link(C.code);try{await navigator.clipboard.writeText(u);toast('Davet bağlantısı kopyalandı')}catch{prompt('Bu bağlantıyı gönder:',u)}}
+  else if(a==='deaf'){deafSet(!L.deaf)}
+  else if(a==='mic'&&L.deaf){deafSet(false)}
   else if(a==='mic'){Bil.play(L.micOn&&L.raw?'off':'on');micSet(!(L.micOn&&L.raw))}
   else if(a==='cam'){Bil.play(L.cam?'off':'on');camSet(!L.cam)}
   else if(a==='share'){if(L.scr){shareStop();return}
@@ -1028,14 +1066,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='studio'){S.studio=!S.studio;save();if(L.raw)buildMic().catch(()=>{});P.forEach(tuneSenders);paintDock();shPaint();Bil.play(S.studio?'on':'off');toast(S.studio?'Stüdyo ses açık ✨ — sesin yakın, net ve temiz gidiyor':'Stüdyo ses kapalı')}
   else if(a==='cismin'){const is=$('#cisl');is?.classList.remove('open');lss('toplanti:cislmin','1');miniBar();document.activeElement?.blur?.();toast('Ada küçüldü — büyütmek için üstteki süreye dokun')}
   else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if($('.call')){Sfx.close(true);location.hash=''}else location.hash='oda='+C.code}
-  else if(a==='rejoin'||a==='cback'){const b=C.back;C.back=null;backBar();if(b){C.direct={c:b.c,dm:b.dm||'',v:b.v?1:0};location.hash='oda='+b.c}else location.hash='oda='+C.code}
+  else if(a==='rejoin'||a==='cback'){const b=C.back;C.back=null;backBar();const h='oda='+(b?b.c:C.code);if(b)C.direct={c:b.c,dm:b.dm||'',v:b.v?1:0};/* adres zaten aynıysa (yenileme sonrası) hashchange olmaz */if(location.hash.slice(1)===h)route();else location.hash=h}
   else if(a==='cbackx'){C.back=null;backBar()}
   else if(a==='ink'){const k=b.closest('.tile')?.dataset.k;if(k)Ink.toggle(k)}
   else if(a==='rcq'){const k=b.closest('.tile')?.dataset.k;if(k)RC.ask(k)}
   else if(a==='fs'){const el=b.closest('.tile');(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})}});
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-dev]');if(!s)return;const k=s.dataset.dev;S[k]=s.value;save();
   if(k==='mic'&&L.raw)buildMic().catch(er=>toast(errTxt(er,'Mikrofon')));else if(k==='cam'&&L.cam)buildCam().catch(er=>toast(errTxt(er,'Kamera')));
-  else if(k==='spk')$$('#auds audio').forEach(a=>a.setSinkId?.(S.spk).catch(()=>{}));
+  else if(k==='spk'){$$('#auds audio').forEach(a=>a.setSinkId?.(S.spk).catch(()=>{}));L.oc?.setSinkId?.(S.spk).catch(()=>{})}
   if(k==='spk'||k==='mic')setTimeout(()=>ecCheck().then(ecPaint),300)});
 /* çift tık: o kutucuğu büyüt; büyütülmüş olana çift tık → herkes eşit ızgara (yeni bir ekran paylaşımı başlayınca yine otomatik büyür) */
 document.addEventListener('dblclick',e=>{const t=e.target.closest('.tile');if(!t||!C.in||e.target.closest('button'))return;if(t.classList.contains('rc-on')||t.classList.contains('pen'))return;const k=t.dataset.k;
@@ -1045,28 +1083,30 @@ let ptt=false;
 addEventListener('keydown',e=>{const typing=e.target.closest?.('input,textarea,select,[contenteditable]');
   if(e.key==='Escape'){if($('.sh-bg')){shClose();return}if(C.side){C.side='';paintSide();paintDock();requestAnimationFrame(layout);return}}
   if(!C.in)return;
-  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='d'||e.key==='D')){e.preventDefault();micSet(!(L.micOn&&L.raw))}
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==='d'||e.key==='D')){e.preventDefault();deafSet(!L.deaf)}
+  else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='d'||e.key==='D')){e.preventDefault();if(L.deaf)deafSet(false);else micSet(!(L.micOn&&L.raw))}
   else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='e'||e.key==='E')){e.preventDefault();camSet(!L.cam)}
   else if(!typing&&e.code==='Space'&&!e.repeat&&!L.micOn&&L.raw){e.preventDefault();ptt=true;L.micOn=true;L.proc.enabled=true;paintDock();bcast()}});
 addEventListener('keyup',e=>{if(ptt&&e.code==='Space'){ptt=false;L.micOn=false;L.proc.enabled=false;paintDock();bcast()}});
 document.addEventListener('pointerdown',()=>{if(L.ctx?.state==='suspended')L.ctx.resume().catch(()=>{})},{passive:true});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&C.in&&(!C.lock||C.lock.released))try{C.lock=await navigator.wakeLock?.request('screen')}catch{}});
-addEventListener('pagehide',()=>{if(!C.in)return;P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});if(C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
+addEventListener('pagehide',()=>{if(!C.in)return;lss('toplanti:back',{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+180e3});P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});if(C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
 
 /* ── toast ── */
 let TT=0;
-function toast(msg,act,fn){$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;
+function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;
   if(act)$('button',t).onclick=()=>{t.remove();fn?.()};document.body.append(t);if(!RM())t.animate([{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
-  clearTimeout(TT);TT=setTimeout(()=>t.remove(),act?7000:3600)}
+  clearTimeout(TT);TT=setTimeout(()=>t.remove(),ms||(act?7000:3600))}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.isl=null;if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
 function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
 /* ayrıldıktan sonra 3 dakika üstte “Görüşmeye dön” hapı (yanlışlıkla çıktıysan tek dokunuşla geri) */
-function backBar(){let b=$('#cback');const on=!C.in&&C.back&&Date.now()<C.back.until&&!/^#bitti/.test(location.hash);
+/* C.back localStorage'da da durur (toplanti:back): sayfa yenilense / sekme ya da AppShell'deki uygulama kapansa da 3 dk içinde dönülebilir */
+function backBar(){lss('toplanti:back',!C.in&&C.back&&Date.now()<C.back.until?C.back:null);let b=$('#cback');const on=!C.in&&C.back&&Date.now()<C.back.until&&!/^#bitti/.test(location.hash);document.body.classList.toggle('has-cback',!!on);
   if(!on){if(b){b.classList.add('out');setTimeout(()=>b.remove(),RM()?0:220)}clearInterval(backBar.t);backBar.t=0;if(C.back&&!C.in&&Date.now()>=C.back.until)C.back=null;return}
   if(!b||b.classList.contains('out')){b?.remove();b=document.createElement('div');b.id='cback';b.className='cback';b.setAttribute('role','region');b.setAttribute('aria-label','Görüşmeye dön');
     b.innerHTML=`<button class="cb-go" data-a="cback">${ic('video')}<span><b>Görüşmeye dön</b><small></small></span></button><button class="cb-x" data-a="cbackx" aria-label="Kapat">${ic('x')}</button>`;document.body.prepend(b)}
@@ -1089,6 +1129,11 @@ function route(){Chat.closePop();const h=location.hash;
 /* Ayarlar → Bildirimler */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]');if(!b)return;const a=b.dataset.bl;
   if(a==='snd'){Bil.setCfg({on:!Bil.cfg().on});if(Bil.cfg().on)Bil.play('msg');shPaint()}
+  else if(a==='push'){const m=$('#blP');if(Bil.pushOK){await Bil.pushOff();shPaint();toast('Bu cihazda arka plan bildirimi kapandı');return}if(m)m.textContent='Açılıyor…';
+    const r=await Bil.pushOn();People.syncNt?.();shPaint();if(r.ok){toast('Hazır ✓ — Toplantı kapalıyken de bildirim gelir');Bil.play('notify')}else{toast(r.why);const n=$('#blP');if(n)n.textContent=r.why}}
+  else if(a==='ptest'||a==='pcall'){const m=$('#blP');if(m)m.textContent='Gönderildi — birkaç saniye içinde gelir';const call=a==='pcall';
+    const ok=await Bil.ping(Bil.ph().topic,{key:'t'+a,gap:3e3,title:call?'Deneme arıyor':'Toplantı',body:call?'Görüntülü arama · açmak için dokun':'Deneme mesajı — bildirimler çalışıyor ✓',prio:call?5:4,url:location.origin+location.pathname+(call?'#test-call':'#test')});
+    if(ok!==true&&m)m.textContent=ok===429?'Bugünlük bildirim sınırı doldu, yarın tekrar dene':'Gönderilemedi — internetini kontrol et'}
   else if(a==='try')Bil.play('msg',true);
   else if(a==='game'){const on=lsg('toplanti:game',true)===false;lss('toplanti:game',on);People.gameTick?.(true);shPaint();toast(on?'Oyun durumun arkadaşlarına görünecek (Jarvis açıkken)':'Oyun durumun gizlendi')}
   else if(a==='inst')instSheet();
@@ -1142,7 +1187,8 @@ document.addEventListener('pointerdown',e=>{const is=$('#cisl');if(is?.classList
 document.addEventListener('click',e=>{const x=e.target.closest('#cisl .ci-xr button');if(x)setTimeout(()=>{$('#cisl')?.classList.remove('open');x.blur()},150)});
 addEventListener('hashchange',route);
 People.start();
-route();
+{const bk=lsg('toplanti:back',null);if(bk&&typeof bk.c==='string'&&/^[A-Z0-9]{6}$/.test(bk.c)&&+bk.until>Date.now())C.back={c:bk.c,dm:String(bk.dm||''),v:!!bk.v,n:String(bk.n||'').slice(0,60),until:Math.min(+bk.until,Date.now()+180e3)}}
+route();setTimeout(backBar,600);
 </script>
 </body>
 </html>

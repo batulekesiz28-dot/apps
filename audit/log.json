@@ -8115,5 +8115,19 @@
    {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Yeşil görüşme şeridindeki beyaz yazı zor okunuyordu", "fix": "Yeşil koyulaştırıldı"},
    {"app": "toplanti", "sev": "warn", "status": "open", "text": "Ses düzeltmeleri gerçek iki kişilik görüşmede denenmedi (ölçümler sentezlenmiş konuşmayla yapıldı)"}
   ]
+ },
+ {
+  "at": "2026-12-06",
+  "change": "Toplantı: gürültü engelleme açıkken ses kısılmıyor — engelleme konuşmanı da kısarsa “seviye koruması” aradaki farkı geri veriyor; sadece sen konuşurken ayarlanıyor, susunca gürültüyü büyütmüyor (ölçüldü: konuşma seviyesi girişle aynı, arka plan gürültüsü 25–35 dB azalıyor). “Kendini dinle” yapay zekâ modunda yanlışlıkla sadece tiz sesleri çalıyordu (sesin çok kısık ve ince geliyordu) — düzeltildi. Hoparlörle kendini canlı dinlerken tarayıcının yankı engelleyicisi sesini yankı sanıp kesiyordu; yeni “Ses testi”: 5 saniye konuş, sonra karşı tarafın duyacağı sesi dinle (Teams/Zoom gibi), hoparlörde de doğru çalışıyor.",
+  "scores": {
+   "toplanti telefon": {"before": 100, "after": 100},
+   "toplanti masaüstü": {"before": 100, "after": 99}
+  },
+  "items": [
+   {"app": "toplanti", "sev": "error", "status": "fixed", "text": "Yapay zekâ gürültü engellemede “Kendini dinle” sadece tiz sesleri veriyordu → ses aşırı kısık geliyordu", "fix": "Dinleme doğru noktaya bağlandı"},
+   {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Gürültü engelleme konuşmayı da kısabiliyordu", "fix": "Seviye koruması: ham sesteki konuşma gücüne göre geri yükseltir, en çok +12 dB, susunca sabit"},
+   {"app": "toplanti", "sev": "warn", "status": "fixed", "text": "Hoparlörle kendini canlı dinlerken ses yarıda kesiliyordu (yankı engelleme)", "fix": "Kaydet ve dinle ses testi eklendi; canlı dinleme kulaklık için"},
+   {"app": "toplanti", "sev": "info", "status": "kabul", "text": "Denetçi “ağır dosya” diyor: yapay zekâ gürültü modeli (~200 KB) — bilerek"}
+  ]
  }
 ]

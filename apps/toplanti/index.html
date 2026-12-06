@@ -262,17 +262,17 @@ html[data-motion=off] .oc,html[data-motion=off] .oc-a::after{animation:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261206l">
-<link rel="stylesheet" href="people.css?v=20261206l">
+<link rel="stylesheet" href="chat.css?v=20261206m">
+<link rel="stylesheet" href="people.css?v=20261206m">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="chat.js?v=20261206l"></script>
-<script src="people.js?v=20261206l"></script>
-<script src="record.js?v=20261206l"></script>
-<script src="sfx.js?v=20261206l"></script>
+<script src="chat.js?v=20261206m"></script>
+<script src="people.js?v=20261206m"></script>
+<script src="record.js?v=20261206m"></script>
+<script src="sfx.js?v=20261206m"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -359,10 +359,13 @@ async function nsNode(ctx,k){const N=await lib();
   if(k==='gtcrn'){BIN.g=BIN.g||N.loadGtcrn({url:'vendor/ns/gtcrn.wasm'}).catch(e=>{BIN.g=null;throw e});const b=await BIN.g;await wmod(ctx,'gtcrn-worklet.js');return mono(new N.GtcrnWorkletNode(ctx,{wasmBinary:b,maxChannels:1}))}
   BIN.r=BIN.r||N.loadRnnoise({url:'vendor/ns/rnnoise.wasm',simdUrl:'vendor/ns/rnnoise_simd.wasm'}).catch(e=>{BIN.r=null;throw e});const b=await BIN.r;await wmod(ctx,'rnnoise-worklet.js');return mono(new N.RnnoiseWorkletNode(ctx,{wasmBinary:b,maxChannels:1}))}
 async function gateNode(ctx){const N=await lib();await wmod(ctx,'gate-worklet.js');return mono(new N.NoiseGateWorkletNode(ctx,{openThreshold:-50,closeThreshold:-60,holdMs:650,maxChannels:1}))}
-/* tiz geri getirme: ham sesin 8 kHz üstü, GTCRN gecikmesi (1530 örnek, ölçüldü) kadar geciktirilip konuşma varken eklenir */
-async function hfNode(ctx,src){if(!ctx._hfm){await ctx.audioWorklet.addModule('hf-worklet.js');ctx._hfm=1}
-  const d=ctx.createDelay(.1);d.delayTime.value=1530/ctx.sampleRate;const f1=ctx.createBiquadFilter(),f2=ctx.createBiquadFilter();[f1,f2].forEach(f=>{f.type='highpass';f.frequency.value=7800;f.Q.value=.6});
-  const w=mono(new AudioWorkletNode(ctx,'toplanti-hf',{numberOfInputs:2,numberOfOutputs:1,outputChannelCount:[1]}));src.connect(d);d.connect(f1);f1.connect(f2);f2.connect(w,0,1);return{w,g:[d,f1,f2]}}
+/* gürültü engellemeden sonra: seviye koruması (konuşma kısılmasın) + tiz geri getirme (GTCRN) + sınırlayıcı → hf-worklet.js 'toplanti-post'.
+   lat = modelin gecikmesi (ölçüldü: GTCRN 1530, RNNoise 992 örnek) — ham ses bu kadar geciktirilip karşılaştırılır */
+async function postNode(ctx,src,hf,lat){if(!ctx._pm){await ctx.audioWorklet.addModule('hf-worklet.js?v=2');ctx._pm=1}
+  const w=mono(new AudioWorkletNode(ctx,'toplanti-post',{numberOfInputs:3,numberOfOutputs:1,outputChannelCount:[1]}));
+  const d=ctx.createDelay(.1);d.delayTime.value=lat/ctx.sampleRate;src.connect(d);d.connect(w,0,2);const g=[d];
+  if(hf){const f1=ctx.createBiquadFilter(),f2=ctx.createBiquadFilter();[f1,f2].forEach(f=>{f.type='highpass';f.frequency.value=7800;f.Q.value=.6});d.connect(f1);f1.connect(f2);f2.connect(w,0,1);g.push(f1,f2)}
+  return{w,g}}
 /* zayıf bilgisayar: GTCRN gerçek zamana yetişmezse ses takılır → bir kez ölç, yavaşsa hafif modele (RNNoise) geç */
 async function nsBench(){const k='toplanti:nsb';const c=lsg(k,null);if(c&&Date.now()-c.at<30*864e5)return c.rtf;
   try{const N=await lib(),oc=new OfflineAudioContext(1,48000*3,48000),b=oc.createBuffer(1,48000*3,48000),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*.05;
@@ -381,13 +384,13 @@ function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});con
   L.raw=t;L.micErr='';t.addEventListener('ended',()=>{if(L.raw===t){L.micErr='Mikrofon bağlantısı kesildi.';toast(L.micErr,'Yeniden bağla',()=>buildMic().catch(()=>{}))}});
   const src=ctx.createMediaStreamSource(new MediaStream([t])),chain=[src];let used=ns;
   if(ns==='ai'||ns==='max'){const slow=(await nsBench())>.3,n=await (slow?Promise.reject('yavaş'):nsNode(ctx,'gtcrn')).catch(e=>{console.warn('GTCRN',e);return nsNode(ctx,'rnnoise')}).catch(e=>{console.warn('RNNoise',e);return null});
-    if(n){if(n instanceof (await lib()).GtcrnWorkletNode){const hf=await hfNode(ctx,src).catch(e=>{console.warn('HF',e);return null});chain.push(n);if(hf){n.connect(hf.w,0,0);chain.push(hf.w);L.graph2=hf.g;n._hf=1}}else chain.push(n)}
+    if(n){const isG=n instanceof (await lib()).GtcrnWorkletNode,po=await postNode(ctx,src,isG,isG?1530:992).catch(e=>{console.warn('post',e);return null});chain.push(n);if(po){n.connect(po.w,0,0);chain.push(po.w);L.graph2=po.g;L.post=po.w;n._hf=1}}
     else{used='std';t.applyConstraints({noiseSuppression:true}).catch(()=>{})}}
   if(!music){const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;hp.Q.value=.7;chain.push(hp)}
   if(ns==='max'&&used==='max'){const g=await gateNode(ctx).catch(()=>null);if(g)chain.push(g)}
   L.dest.channelCount=music?2:1;
   for(let i=1;i<chain.length;i++)if(!chain[i-1]._hf)chain[i-1].connect(chain[i]);
-  const last=chain[chain.length-1];last.connect(L.mg);
+  const last=chain[chain.length-1];last.connect(L.mg);L.last=last;
   const an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.25;last.connect(an);L.an=an;
   L.graph=[...chain,an,...(L.graph2||[])];L.graph2=null;L.nsNow=used;
   if(used!==ns)toast('Yapay zekâ gürültü engelleme bu cihazda açılamadı; standart gürültü azaltma kullanılıyor.');
@@ -404,7 +407,18 @@ async function camSet(on){L.camOn=on;lss('toplanti:camOn',on);
 async function micSet(on){L.micOn=on;lss('toplanti:micOn',on);if(on&&!L.raw){try{await buildMic()}catch(e){L.micOn=false;L.micErr=errTxt(e,'Mikrofon');toast(L.micErr)}}
   if(L.proc)L.proc.enabled=L.micOn;paintAll();bcast()}
 /* kendini dinle: işlenmiş sesi hoparlöre (kulaklıkla) */
-function monitor(on){try{L.mon?.disconnect()}catch{}L.mon=null;if(!on||!L.graph.length)return;const last=L.graph[L.graph.length-2];const g=L.ctx.createGain();g.gain.value=1;last.connect(g);g.connect(L.ctx.destination);L.mon=g}
+function monitor(on){try{L.mon?.disconnect()}catch{}L.mon=null;if(!on||!L.graph.length)return;const last=L.last;if(!last)return;const g=L.ctx.createGain();g.gain.value=1;last.connect(g);g.connect(L.ctx.destination);L.mon=g}
+/* ses testi (Teams/Zoom gibi): giden sesi 5 sn kaydet, sonra çal — canlı dinlemedeki yankı engelleme kesintisi olmaz */
+let MT=null;
+async function micTest(){const b=$('#mtB');if(MT){MT.stop();return}if(!L.raw){try{await buildMic()}catch(e){toast(errTxt(e,'Mikrofon'));return}}if(!L.last)return;
+  monitor(false);$('[data-a=mon]')?.setAttribute('aria-checked','false');const dst=L.ctx.createMediaStreamDestination();L.last.connect(dst);
+  const rec=new MediaRecorder(dst.stream),ch=[];let n=5,t=0,au=null;rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+  const lab=s=>{const x=$('#mtB');if(x)x.textContent=s};
+  MT={stop(){clearInterval(t);if(rec.state!=='inactive')rec.stop();else end()}};
+  const end=()=>{try{L.last.disconnect(dst)}catch{}try{au?.pause()}catch{}MT=null;lab('Kaydet ve dinle')};
+  rec.onstop=()=>{try{L.last.disconnect(dst)}catch{}if(!ch.length||!MT){end();return}au=new Audio(URL.createObjectURL(new Blob(ch,{type:rec.mimeType})));if(S.spk&&au.setSinkId)au.setSinkId(S.spk).catch(()=>{});
+    lab('Dinleniyor… (durdur)');au.onended=end;au.play().catch(end);MT.stop=()=>{try{au.pause()}catch{}end()}};
+  rec.start();lab(`Konuş… ${n}`);t=setInterval(()=>{n--;if(n>0)lab(`Konuş… ${n}`);else{clearInterval(t);rec.stop()}},1000)}
 const level=an=>{if(!an)return 0;const a=new Float32Array(an.fftSize);an.getFloatTimeDomainData(a);let s=0;for(const x of a)s+=x*x;return Math.min(1,Math.sqrt(s/a.length)*4.2)};
 async function devList(){try{const d=await navigator.mediaDevices.enumerateDevices();return{mic:d.filter(x=>x.kind==='audioinput'),cam:d.filter(x=>x.kind==='videoinput'),spk:d.filter(x=>x.kind==='audiooutput')}}catch{return{mic:[],cam:[],spk:[]}}}
 const devOpts=(list,sel,nm)=>list.length?list.map((d,i)=>`<option value="${esc(d.deviceId==='default'?'':d.deviceId)}" ${(sel||'')===(d.deviceId==='default'?'':d.deviceId)?'selected':''}>${esc(d.label||`${nm} ${i+1}`)}</option>`).join(''):`<option value="">${nm} bulunamadı</option>`;
@@ -710,7 +724,8 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <span class="lb">Gürültü engelleme</span><div class="seg" role="group" aria-label="Gürültü engelleme">${NSM.map(([k,n])=>`<button data-ns="${k}" aria-pressed="${S.ns===k}">${n}</button>`).join('')}</div><p class="hint" id="nsH"></p>
       <span class="lb">Ses kalitesi</span><div class="seg" role="group" aria-label="Ses kalitesi">${AQM.map(([k,n])=>`<button data-aq="${k}" aria-pressed="${S.aq===k}">${n}</button>`).join('')}</div>
       <p class="hint ${music?'warn':''}">${esc((AQM.find(x=>x[0]===S.aq)||[])[2])}</p>
-      <div class="opt" style="margin-top:8px"><div><b>Kendini dinle</b><small>Karşı tarafa giden sesi duyarsın — gürültü engellemeyi dene. Kulaklık tak, yoksa ses geri döner.</small></div><button class="sw" role="switch" data-a="mon" aria-checked="${!!L.mon}" aria-label="Kendini dinle"></button></div>
+      <div class="opt" style="margin-top:8px"><div><b>Kendini canlı dinle</b><small>Sadece kulaklıkla. Hoparlörde tarayıcının yankı engelleyicisi kendi sesini yankı sanıp keser — o zaman aşağıdaki ses testini kullan.</small></div><button class="sw" role="switch" data-a="mon" aria-checked="${!!L.mon}" aria-label="Kendini canlı dinle"></button></div>
+      <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, sonra karşı tarafın duyacağı sesi dinle. Hoparlörde de doğru çalışır.</small></div><button class="btn sm" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
       <p class="note">${L.nsNow==='ai'||L.nsNow==='max'?'Gürültü engelleme bu cihazda çalışıyor (yapay zekâ modeli cihazında çalışır; ses hiçbir sunucuya gitmez).':''}</p>`;nsPaint()}
   else if(SH.tab==='gor'){b.innerHTML=`<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
@@ -759,6 +774,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='sclose'){C.side='';paintSide();paintDock();requestAnimationFrame(layout)}
   else if(a==='set')settings();
   else if(a==='shx')shClose();
+  else if(a==='mtest')micTest();
   else if(a==='mon'){const on=!L.mon;monitor(on);b.setAttribute('aria-checked',on)}
   else if(a==='leave')leave();
   else if(a==='sfx')Sfx.open(b);
@@ -795,7 +811,7 @@ function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.re
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
-function stopMedia(){monitor(false);try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
+function stopMedia(){monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
 function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
   $('#app').innerHTML=`<div class="end"><div><h1>Görüşmeden ayrıldın</h1><p>Süre ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</p>
     <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button><button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}

@@ -15,6 +15,7 @@
 - Mini oyunlar “sürekli baştan başlıyordu”: sohbet her yenilenişte bütün taş animasyonları yeniden oynuyordu → sadece yeni taş canlanıyor.
 - Bildirim sadece ilk mesajda geliyordu (45 sn aralık) → 6 sn, arada gelenler “N yeni mesaj” olarak gidiyor; aynı sohbetin mesajları bildirimde birikiyor.
 - Telefonda geri tuşu açık pencereyi kapatıyor; profil kartına × geldi.
+- Ana ekran sadeleşti (tek Yeni toplantı + Katıl satırı + son toplantılar; masaüstünde kenardaki tekrar düğmeler gizli).
 - Tarayıcıyla ekran denetimi bu oturumda çalıştırılamadı (izin engeli) → kullanıcı gerçek cihazda denemeli.
 
 ## Son biten işler (Hesap A, 6 Aralık akşamı)
@@ -31,6 +32,7 @@
 - GIF araması için kullanıcının ücretsiz GIPHY anahtarı girmesi gerekiyor.
 
 ## Sıradaki adım
+- Kullanıcı istedi, KARAR BEKLİYOR: oyun durumunu Discord gibi kendiliğinden bilmek + Jarvis'siz uzaktan kontrol/ekrana çizim. Tarayıcı süreçleri göremez / fareyi yönetemez → küçük masaüstü yardımcısı gerekir (önerilen: mevcut Toplantı.exe/AppShell.exe Go başlatıcısına eklemek). Kullanıcı onay verirse başla.
 - Kullanıcı üç düzeltmeyi gerçek cihazda denesin; geri butonu eksik başka ekran söylerse oradan devam.
 - İmkân olunca `python3 audit/run.py toplanti` ile ekran denetimi.
 

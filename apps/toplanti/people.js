@@ -273,7 +273,7 @@ const People=(()=>{
   const paneTop=(title,right)=>`<header class="hm-top"><button class="hm-ib sbt" data-p="sbt" aria-label="Kenar çubuğunu gizle ya da göster" data-tip="Kenar çubuğu (Ctrl+B)">${pi('sbar')}</button><h2 class="hm-tt">${title}</h2>${right}</header>`;
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
   function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).slice(0,6);
-    if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Hemen başlat</b> ile ilkini aç, bağlantısını gönder — katılanlar burada listelenir.</p>`;
+    if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Yeni toplantı</b> ile ilkini aç, bağlantısını gönder — katılanlar burada listelenir.</p>`;
     return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r"><span class="sb-av">${pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c)}</span>
       <span class="hm-rt"><b>${esc(x.title)}</b><small>${esc([fmtCode(r.c),x.at?Chat.when(x.at):''].filter(Boolean).join(' · '))}</small></span>
       <button class="hm-ib" data-p="open" data-k="${esc(r.c)}" aria-label="${esc(x.title)} sohbetini aç" data-tip="Sohbet">${pi('msg')}</button><button class="btn sm sec" data-p="rjoin" data-k="${esc(r.c)}" aria-label="${esc(x.title)} toplantısına katıl">Katıl</button></div>`}).join('')}
@@ -282,24 +282,19 @@ const People=(()=>{
     if(!on.length)return gh;
     return gh+`<h2 class="hm-h mt">Çevrimiçi arkadaşlar</h2>`+on.map(u=>{const n=nameOf(u)||'Arkadaş';return`<div class="hm-r"><span class="sb-av">${avatar(n,u,u)}${dot(u)}</span><span class="hm-rt"><b>${esc(n)}</b><small>${esc(seenTxt(u)||'')}</small></span>
       <button class="hm-ib" data-p="voice" data-u="${esc(u)}" aria-label="${esc(n)} kişisini sesli ara" data-tip="Sesli ara">${ic('mic')}</button><button class="hm-ib" data-p="vcall" data-u="${esc(u)}" aria-label="${esc(n)} kişisini görüntülü ara" data-tip="Görüntülü ara">${ic('video')}</button></div>`}).join('')}
-  function devFill(){if(typeof devList!=='function')return;devList().then(d=>{const el=$('#hmd');if(!el)return;
-    const row=(icn,k,l)=>{const a=d[k]||[],cur=a.find(x=>x.deviceId===S[k])||a[0];return`<div class="hm-dr">${ic(icn)}<span><small>${l}</small><b>${esc(cur?.label||(a.length?'Varsayılan':'Bulunamadı'))}</b></span></div>`};
-    el.innerHTML=row('mic','mic','Mikrofon')+row('cam','cam','Kamera')+row('wave','spk','Hoparlör')})}
   function home(){const sh=shell();Chat.unmount();ST.open='';sh.classList.remove('open');document.title='Toplantı';
     const nm=ST.me?.n||C.name||'',h=new Date().getHours(),hi=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':h<23?'İyi akşamlar':'İyi geceler',first=nm.trim().split(/\s+/)[0]||'';
-    const pen=typeof Pen!=='undefined'&&Pen.on;
+    /* sade ana ekran (ilk gelen için tek bakışta anlaşılır): selam · Yeni toplantı + tek katıl satırı · iki küçük bağlantı · son toplantılar.
+       Ekrana çiz (görüşmede paylaşım şeridinde ve Ayarlar'da) ve cihaz listesi (Ayarlar → Ses) buradan kaldırıldı — docs/KARARLAR.md */
     $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`<button class="hm-ib" data-bl="inst" aria-label="Toplantı'yı indir" data-tip="İndir">${ic('dl')}</button><button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
-      <div class="hm-b"><section class="hm-w"><p class="hm-d">${new Date().toLocaleDateString('tr',{weekday:'long',day:'numeric',month:'long'})}</p><h1>${hi}${first?', '+esc(first):''}</h1>
-        <div class="hm-acts"><button class="hm-a pri" data-a="new">${ic('video')}<b>Hemen başlat</b><small>Yeni toplantı aç</small></button>
-          <button class="hm-a" data-p="winv">${pi('link')}<b>Davet bağlantısı</b><small>Şimdi ya da sonra için</small></button>
-          <button class="hm-a" data-a="pen" aria-pressed="${pen}">${pi('pen')}<b>Ekrana çiz</b><small>Paylaşırken ekranın üstüne</small></button></div>
-        <div class="wi-l" id="wil" hidden></div>
-        <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Toplantı kodu ya da bağlantısı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
-          <input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="${ST.user?'Adın':'Görüneceğin ad'}" aria-label="Adın" value="${esc(nm)}"><button class="btn pri go">Katıl</button></form>
-        <p class="msg" id="wjm" role="status" aria-live="polite"></p></section>
-        <div class="hm-cols"><section class="hm-s"><h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div></section>
-          <section class="hm-s"><h2 class="hm-h">Cihazların</h2><div id="hmd"><div class="hm-dr"><span><small>Yükleniyor…</small></span></div></div><button class="lnk hm-l" data-p="set" data-t="ses">Sesi ve görüntüyü dene</button>${onlineHTML()}</section></div></div></div>`;
-    devFill();
+      <div class="hm-b"><section class="hm-w hm-x"><h1>${hi}${first?', '+esc(first):''}</h1><p class="hm-d">Görüntülü görüşme başlat ya da bir toplantıya katıl.</p>
+        <div class="hm-main"><button class="btn pri hm-new" data-a="new">${ic('video')}Yeni toplantı</button>
+          <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
+            ${ST.user?`<input type="hidden" id="wjn" value="${esc(nm)}">`:`<input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Görüneceğin ad" value="${esc(nm)}">`}<button class="btn sec go">Katıl</button></form></div>
+        <p class="msg" id="wjm" role="status" aria-live="polite"></p>
+        <div class="hm-more"><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button></div>
+        <div class="wi-l" id="wil" hidden></div></section>
+        <section class="hm-s hm-x"><h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div>${onlineHTML()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});
     if(ST.inv)invPaint();
     if(!RM())[...$('#pane .hm-b').children].forEach((e,i)=>e.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:440,delay:40+i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));

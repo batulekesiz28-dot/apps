@@ -8990,5 +8990,19 @@
     "text": "Bu oturumda tarayıcıyla ekran denetimi (audit/run.py) çalıştırılamadı; mantık testleri geçti, gerçek cihazda denenmeli"
    }
   ]
+ },
+ {
+  "at": "2026-12-06T21:18:12.000Z",
+  "change": "Toplantı: ana ekran sadeleşti — tek “Yeni toplantı” düğmesi, tek katıl satırı ve son toplantılar; kalabalık kartlar ve cihaz listesi kaldırıldı",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ana ekran ilk gelen için karmaşıktı (3 kart, iki sütun, cihaz listesi, kenarda aynı düğmelerin tekrarı)",
+    "fix": "Tek sütun: selam, Yeni toplantı + Katıl, iki küçük bağlantı, son toplantılar"
+   }
+  ]
  }
 ]

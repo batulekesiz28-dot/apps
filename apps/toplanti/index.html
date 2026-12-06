@@ -218,7 +218,7 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 .schip .d{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
 .schip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}.schip span b{color:var(--ink);font-weight:600}
 .schip button{height:34px;padding:0 12px;border-radius:10px;font-weight:600;font-size:13.5px;white-space:nowrap}
-.schip .q{background:var(--sf2)}.schip .q:hover{background:var(--sf3)}.schip .x{background:var(--red);color:#fff}
+.schip .q{background:var(--sf2)}.schip .q:hover{background:var(--sf3)}.schip .pen[aria-pressed=true]{background:var(--acc);color:var(--acc-ink,#0B0C10)}.schip .x{background:var(--red);color:#fff}
 
 /* yan panel */
 .side{flex:none;width:360px;display:flex;flex-direction:column;border-radius:18px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -274,9 +274,9 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261206s">
-<link rel="stylesheet" href="people.css?v=20261206s">
-<link rel="stylesheet" href="ink.css?v=20261206s">
+<link rel="stylesheet" href="chat.css?v=20261206v">
+<link rel="stylesheet" href="people.css?v=20261206v">
+<link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261206u">
 <link rel="stylesheet" href="watch.css?v=20261206t">
 <script src="../../shared/skin.js?v=20261129b"></script>
@@ -284,11 +284,11 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="chat.js?v=20261206s"></script>
-<script src="people.js?v=20261206s"></script>
+<script src="chat.js?v=20261206v"></script>
+<script src="people.js?v=20261206v"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
-<script src="ink.js?v=20261206s"></script>
+<script src="ink.js?v=20261206v"></script>
 <script src="cc.js?v=20261206u"></script>
 <script src="watch.js?v=20261206t"></script>
 <script src="vox.js?v=20261206u"></script>
@@ -313,7 +313,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -649,7 +649,7 @@ function netPaint(){const all=[...P.values()].filter(p=>p.pc.connectionState==='
 setInterval(netTick,2000);
 /* konuşan vurgusu + "mikrofonun kapalı" uyarısı + düğmedeki ses halkası */
 let hot=0,lastWarn=0;
-setInterval(()=>{if(!C.in&&!$('.pv'))return;
+setInterval(()=>{if(!C.in&&!$('.pv')&&!$('#shMeter'))return;
   TL.forEach(t=>{const v=t.lvl?t.lvl():0;t.el.classList.toggle('talk',v>.08)});
   const lv=level(L.an),ring=$('[data-a=mic] .lv');if(ring){ring.style.opacity=L.micOn&&lv>.06?1:0;ring.style.scale=String(.8+Math.min(.5,lv))}
   const pm=$('#pvMeter');if(pm)pm.style.scale=`${L.micOn?Math.min(1,lv*1.4):0} 1`;const sm=$('#shMeter');if(sm)sm.style.scale=`${Math.min(1,lv*1.4)} 1`;
@@ -714,7 +714,7 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   <div class="body"><section class="stage" id="stage"><div class="main" id="main"></div><div class="strip" id="strip"></div>
     <div class="alone" id="alone"><span>Henüz kimse yok. Bağlantıyı gönder, katılsınlar.</span><button class="btn pri" data-a="invite">${ic('copy')}Bağlantıyı kopyala</button></div></section>
     <aside class="side" id="side" hidden></aside></div>
-  <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="x" data-a="share">Durdur</button></div>
+  <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="q pen" data-a="pen" aria-pressed="false" data-tip="Ekrana çiz — paylaştığın ekranın üstüne (Ctrl+Alt+D)">Çiz</button><button class="x" data-a="share">Durdur</button></div>
   <nav class="dock" id="dock" aria-label="Görüşme kontrolleri">
     <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button>
     <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><i class="sep"></i>
@@ -811,7 +811,18 @@ function settings(tab){SH.tab=tab||SH.tab;$('.sh-bg')?.remove();const bg=documen
   if(!RM())$('.sh',bg).animate([{opacity:0,scale:.96,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
   setTimeout(()=>$(`[data-sht="${SH.tab}"]`,bg)?.focus(),30)}
 function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;if(RM()){bg.remove();return}bg.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=()=>bg.remove()}
+/* ayarlar sayfası (#ayarlar[/sekme]) — Teams'in Ayarlar'ı gibi sağ bölmede, solda sekmeler; görüşmedeyken aynı ayarlar pencere olarak açılır */
+const SHT=[['ses','Ses','mic'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user']];
+function setPage(tab){if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
+  People.page('Ayarlar',`<div class="st-p"><nav class="st-n" aria-label="Ayar bölümleri">${SHT.map(([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`).join('')}</nav>
+    <div class="st-c"><h1 id="stH"></h1><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
+/* görüşme dışında ayarlar sayfasında mikrofon/kamera önizlemesi (sayfadan çıkınca kapanır) */
+async function stPrev(){if(C.in||!SH.page)return;
+  if(SH.tab==='ses'&&!L.raw){ensureCtx();await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon')});devPaint()}
+  if(SH.tab==='gor'){if(!L.cam)await buildCam().catch(e=>{L.camErr=errTxt(e,'Kamera')});const v=$('#stv'),er=$('#stve');if(v){v.srcObject=L.cam?new MediaStream([L.cam]):null;er.hidden=!!L.cam;er.textContent=L.camErr||'Kamera açılamadı.'}devPaint()}
+  else if(L.cam){L.cam.stop();L.cam=null}}
 function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sht===SH.tab));clearTimeout(SH.t);
+  const pg=!!$('.st-p');if(pg){$('#stH').textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';if(location.hash!=='#ayarlar/'+SH.tab)history.replaceState(null,'','#ayarlar/'+SH.tab);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
   if(SH.tab==='ses'){const music=S.aq==='music';
     b.innerHTML=`<label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
       <div class="meter" style="margin-top:10px" aria-hidden="true"><i id="shMeter"></i></div>
@@ -823,7 +834,7 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <div class="opt" style="margin-top:8px"><div><b>Kendini canlı dinle</b><small>Sadece kulaklıkla. Hoparlörde tarayıcının yankı engelleyicisi kendi sesini yankı sanıp keser — o zaman aşağıdaki ses testini kullan.</small></div><button class="sw" role="switch" data-a="mon" aria-checked="${!!L.mon}" aria-label="Kendini canlı dinle"></button></div>
       <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, sonra karşı tarafın duyacağı sesi dinle. Hoparlörde de doğru çalışır.</small></div><button class="btn sm" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
       <p class="note">${['std','ai','max'].includes(L.nsNow)?'Gürültü engelleme bu cihazda çalışıyor (model cihazında çalışır; ses hiçbir sunucuya gitmez).':''}</p>`;nsPaint();ecPaint()}
-  else if(SH.tab==='gor'){b.innerHTML=`<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
+  else if(SH.tab==='gor'){b.innerHTML=`${pg&&!C.in?'<div class="st-cv"><video id="stv" playsinline autoplay muted></video><p id="stve" hidden></p></div>':''}<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
       <p class="hint">${S.camQ==1080?'Daha net ama daha çok internet harcar (≈3,8 Mbit/sn kişi başı).':'Dengeli: net ve az internet (≈1,8 Mbit/sn kişi başı).'}</p>`}
   else if(SH.tab==='ekr'){const q=scrQ();b.innerHTML=`<span class="lb">Ne paylaşacaksın?</span><div class="seg" role="group" aria-label="Paylaşım türü"><button data-sm="motion" aria-pressed="${S.scrMode==='motion'}">Akıcı · 60 kare/sn</button><button data-sm="detail" aria-pressed="${S.scrMode==='detail'}">Net yazı · 30 kare/sn</button></div>
@@ -832,10 +843,25 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <p class="note">60 kare/sn için paylaşırken <b>Tüm ekran</b>'ı seç ve ekranın en az 60 Hz olsun. Paylaşım sürerken burada değiştirdiğin her şey anında uygulanır. Ekranın sesi için paylaşım penceresinde “Sistem sesini de paylaş”ı işaretle.${L.scr?'<br><br>Şu an: <span id="srNow">ölçülüyor…</span>':''}</p>`;
     if(L.scr){const t=async()=>{const e=$('#srNow');if(!e)return;e.innerHTML=$('#schip span')?.innerHTML.replace(/^Ekranını paylaşıyorsun · /,'')||'';SH.t=setTimeout(t,1000)};t()}}
   else if(SH.tab==='kay'){b.innerHTML='<p class="hint">Yükleniyor…</p>';Rec.settings(b)}
+  else if(SH.tab==='alt'){const self=lsg('toplanti:ccself','1')!=='0',lg=lsg('toplanti:cclang','tr-TR');
+    b.innerHTML=`<span class="lb">Konuşma dili</span><div class="seg" role="radiogroup" aria-label="Konuşma dili">${[['tr-TR','Türkçe'],['en-US','English']].map(([k,n])=>`<button data-cclang="${k}" aria-pressed="${lg===k}">${n}</button>`).join('')}</div>
+      <p class="hint">Herkes kendi sesini kendi cihazında yazıya çevirir; burada seçtiğin dil senin konuşman için.</p>
+      <div class="opt" style="margin-top:14px"><div><b>Kendi altyazımı göster</b><small>Kapatınca ekranında sadece başkalarınınki görünür; seninki onlara yine gider.</small></div><button class="sw" role="switch" data-cc="self" aria-checked="${self}" aria-label="Kendi altyazımı göster"></button></div>
+      <p class="note">Altyazıyı görüşmede alttaki <b>Altyazı</b> düğmesiyle açarsın. Chrome ve Edge'de çalışır; döküm sadece bu cihazda tutulur.</p>`}
+  else if(SH.tab==='cz'){b.innerHTML='<p class="hint">Yükleniyor…</p>';if(typeof Pen!=='undefined')Pen.settings(b);else b.innerHTML='<p class="hint">Çizim aracı yüklenemedi.</p>'}
+  else if(SH.tab==='hes'){const u=People.user,m=People.me,st=m?.st||'';
+    b.innerHTML=u?`<div class="st-me">${avatar(m?.n||'Sen','me',People.uid)}<div><b>${esc(m?.n||u.displayName||'')}</b><small>${m?.h?'@'+esc(m.h)+' · ':''}${esc(u.email||'')}</small></div><button class="btn sm sec" data-p="prof">Profili düzenle</button></div>
+      <span class="lb">Durumun</span><div class="st-l" role="radiogroup" aria-label="Durumun">${People.stOpts.map(([k,n,d])=>`<button role="radio" aria-checked="${st===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
+      <button class="btn sec st-out" data-p="out2">Çıkış yap</button>`
+     :`<p class="hint">Giriş yapmadan da toplantılara katılabilirsin. Google ile girersen arkadaş ekler, onları doğrudan arar ve özel mesaj yazarsın.</p><button class="btn pri" data-p="signin" style="margin-top:14px">Google ile giriş yap</button>
+      <label class="lb" for="stNm">Görüneceğin ad</label><input class="in" id="stNm" maxlength="40" autocomplete="name" value="${esc(C.name||'')}" placeholder="Adın">`;
+    $('#stNm')?.addEventListener('input',e=>{C.name=e.target.value.trim();lss('toplanti:name',C.name)})}
   else{b.innerHTML=`<div class="stt" id="stt"><p class="sd-e">Ölçülüyor…</p></div>
       <p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları ntfy.sh üzerinden geçer. Grup sohbeti bulutta saklanır; bağlantıyı bilen herkes okuyabilir. Özel mesajları sadece iki arkadaş görebilir. Toplantı kaydı sadece kaydı alanın bilgisayarına kaydedilir. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p>`;
     const t=async()=>{const e=$('#stt');if(!e)return;e.innerHTML=P.size?(await Promise.all([...P.values()].map(statRow))).join(''):'<p class="sd-e">Görüşmede başka kimse yok.</p>';SH.t=setTimeout(t,1000)};t()}
-  devPaint()}
+  devPaint();if(pg)stPrev()}
+/* ayarlar sayfasında durum/altyazı değişince sekme yeniden çizilir */
+document.addEventListener('click',e=>{if(e.target.closest('#shb [data-p=st],#shb [data-cc=self],#shb [data-cclang]'))setTimeout(shPaint,80);if(e.target.closest('#shb [data-p=out2]')){People.signOut();setTimeout(shPaint,600)}});
 async function statRow(p){let rtt='',out=0,inn=0,typ='',vin='',loss='';
   try{const st=await p.pc.getStats(),now=Date.now(),prev=p.stats;let bo=0,bi=0,lost=0,recv=0;
     st.forEach(r=>{if(r.type==='candidate-pair'&&(r.nominated||r.selected)&&r.state==='succeeded'){rtt=r.currentRoundTripTime!=null?Math.round(r.currentRoundTripTime*1000)+' ms':'';const lc=st.get(r.localCandidateId);typ=lc?.candidateType||''}
@@ -855,6 +881,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   if(b.dataset.sr){S.scrRes=+b.dataset.sr;save();shareApply();shPaint();return}
   if(b.dataset.sht){SH.tab=b.dataset.sht;if(L.monWant)monSet(false);else monitor(false);shPaint();return}
   if(a==='new'){location.hash='oda='+newCode()}
+  else if(a==='pen'){Pen.toggle();return}
   else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash=(/sohbet=/i.test(v)?'sohbet=':'oda=')+c}
   else if(a==='newchat'){location.hash='sohbet='+newCode()}
   else if(a==='tochat'){location.hash='sohbet='+C.code}
@@ -926,7 +953,10 @@ function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);leaveQuiet();stopM
     <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 
 /* ── yönlendirme: #oda=KOD → hazırlık; boş → ana sayfa ── */
-function route(){Chat.closePop();const h=location.hash,sc=h.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}
+function route(){Chat.closePop();const h=location.hash;
+  if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
+  const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}
+  const sc=h.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}
   const dm=h.match(/dm=([A-Za-z0-9]{10,40})/);if(dm){if(!C.in)stopMedia();People.openDM(dm[1]);miniBar();return}
   const ek=h.match(/ekle=([a-z0-9_.]{3,20})/i);if(ek){if(!C.in)stopMedia();People.addLink(ek[1]);miniBar();return}
   if(Chat.code)Chat.unmount();

@@ -141,3 +141,43 @@ const RC=(()=>{
   function barOff(){document.querySelectorAll('.rcb').forEach(e=>e.remove())}
   function paintBtns(){TL.forEach((t,k)=>{t.el.classList.toggle('rc-on',ST.take?.k===k);const b=t.el.querySelector('[data-a=rcq]');if(b){const on=ST.take?.k===k;b.setAttribute('aria-pressed',on);b.dataset.tip=on?'Kontrolü bırak':'Kontrol iste';b.setAttribute('aria-label',b.dataset.tip)}})}
   return{ask,recv,drop,end,shareEnded,peerShareEnded,paint:paintBtns,taking:()=>!!ST.take,stopTake,get giving(){return!!ST.give}}})();
+
+/* ── Ekrana çiz (masaüstü): Jarvis çekirdeğindeki ScreenInk'i açıp kapatır. Uygulamadan çıkınca da çalışır —
+   Windows'ta ekranın üstünde saydam katman; ekran paylaşırken karşı taraf da görür. Kısayol Ctrl+Alt+D Jarvis'in kendisinde
+   (tarayıcı kapalıyken de). Toplantı sadece aç/kapat ve ayar gönderir; çizim hiçbir yere gönderilmez. ── */
+const Pen=(()=>{
+  const NEEDV='2026.12.06b',COLS=['#FF4D4F','#FFC53D','#4ADE80','#5B9DFF','#FFFFFF','#16161A'],CN=['Kırmızı','Sarı','Yeşil','Mavi','Beyaz','Siyah'];
+  const ST={ws:null,on:false,info:null,why:'',conn:null,tried:0};
+  function connect(){if(ST.ws&&ST.ws.readyState===1)return Promise.resolve(ST.ws);if(ST.conn)return ST.conn;ST.tried=Date.now();
+    ST.conn=new Promise(res=>{let ws,done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);ST.conn=null;
+        if(typeof v==='string'){ST.why=v;try{ws?.close()}catch{}res(null)}else{ST.ws=ws;ST.why='';res(ws)}paint()};
+      const t=setTimeout(()=>fin('Bilgisayarında Jarvis açık değil'),3000);
+      try{ws=new WebSocket('ws://127.0.0.1:8765')}catch{fin('Bilgisayarında Jarvis açık değil');return}
+      ws.onerror=()=>fin('Bilgisayarında Jarvis açık değil');
+      ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+        if(m.t==='hello'){if(String(m.v||'')<NEEDV){fin('Jarvis eski sürüm — Jarvis penceresini kapatıp aç, kendini güncellesin');return}
+          if(m.os&&!/^windows$/i.test(m.os)){fin('Ekrana çizim şimdilik sadece Windows\'ta');return}ws.send(JSON.stringify({t:'auth',token:lsg('jarvis:token','')}))}
+        else if(m.t==='need_pair')fin('Jarvis bu tarayıcıyla eşleşmemiş — Jarvis uygulamasını bir kez açıp eşleştir');
+        else if(m.t==='ready'){fin(ws);ws.send(JSON.stringify({t:'draw',q:1}))}
+        else if(m.t==='drawst'){if(m.none){ST.why=m.why||'';ST.on=false;ST.info=null}else{ST.info=m;ST.on=!!m.on}paint()}};
+      ws.onclose=()=>{if(!done)fin('Jarvis bağlantısı kapandı');if(ST.ws===ws){ST.ws=null;ST.on=false;ST.info=null;paint()}}});
+    return ST.conn}
+  async function toggle(on){const ws=await connect();
+    if(!ws){toast(ST.why+' — ekrana çizmek için Jarvis gerekli.','Nasıl?',()=>{location.hash='ayarlar/cz'});return}
+    if(ST.info===null&&ST.why){toast(ST.why);return}
+    ws.send(JSON.stringify(on==null?{t:'draw'}:{t:'draw',on:!!on}))}
+  function set(k,v){if(ST.ws?.readyState===1)ST.ws.send(JSON.stringify({t:'draw',set:{[k]:v}}))}
+  function paint(){$$('[data-a=pen]').forEach(b=>{b.setAttribute('aria-pressed',String(ST.on));if(b.closest('.schip'))b.textContent=ST.on?'Çiziliyor':'Çiz'});
+    const b=$('#shb .pz');if(b)settings(b.parentNode)}
+  /* Ayarlar → Ekrana çiz */
+  function settings(b){const i=ST.info,ok=!!(ST.ws&&i);if(!ST.ws&&!ST.conn&&Date.now()-ST.tried>4000)connect();
+    const hk=i?.hk||'Ctrl+Alt+D';
+    b.innerHTML=`<div class="pz">${ok?`<div class="opt"><div><b>Ekrana çizim</b><small>${ST.on?'Açık — ekranın üstünde araç çubuğu var.':'Kapalı'} Her yerden <b>${esc(hk)}</b> ile aç/kapat.</small></div><button class="sw" role="switch" data-a="pen" aria-checked="${ST.on}" aria-label="Ekrana çizimi aç/kapat"></button></div>
+      <div class="opt"><div><b>Çizimler kendiliğinden solsun</b><small>Lazer kalem gibi: her çizgi 3 saniye sonra kaybolur.</small></div><button class="sw" role="switch" data-pz="fade" aria-checked="${!!i.fade}" aria-label="Çizimler kendiliğinden solsun"></button></div>
+      <span class="lb">Kalem rengi</span><div class="pz-c" role="radiogroup" aria-label="Kalem rengi">${COLS.map((c,k)=>`<button role="radio" data-pz="col" data-v="${c}" aria-checked="${i.col===c}" aria-label="${CN[k]}" data-tip="${CN[k]} (${k+1})" style="--c:${c}"></button>`).join('')}</div>`
+     :`<div class="pz-e"><b>${ST.conn?'Jarvis aranıyor…':esc(ST.why||'Jarvis bekleniyor')}</b><p>Ekrana çizim, Toplantı kapalıyken de çalışsın diye bilgisayarındaki <b>Jarvis</b> programıyla yapılır (Windows). Jarvis açıkken Ctrl+Alt+D'ye bas ya da buradaki düğmeyi kullan.</p>
+      <div class="pz-a"><a class="btn sm pri" href="../jarvis/" target="_blank" rel="noopener">Jarvis'i kur / aç</a><button class="btn sm sec" data-pz="retry">Tekrar dene</button></div></div>`}
+      <p class="note">Nasıl kullanılır: sürükleyerek çiz · <b>1–6</b> renk · <b>P</b> kalem, <b>A</b> ok, <b>R</b> kutu, <b>E</b> silgi · sağ tık ya da Ctrl+Z geri al · <b>C</b> temizle · <b>M</b> fare modu (tıklamalar alttaki uygulamaya geçer, çizimler kalır) · <b>Esc</b> kapat. Ekranını paylaşırken çizdiklerini karşı taraf da görür; çizimler hiçbir yere kaydedilmez.</p></div>`}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const k=b.dataset.pz;
+    if(k==='retry'){ST.tried=0;ST.why='';connect();paint()}else if(k==='fade')set('fade',!ST.info?.fade);else if(k==='col')set('col',b.dataset.v)});
+  return{toggle,settings,connect,get on(){return ST.on}}})();

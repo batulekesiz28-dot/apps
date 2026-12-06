@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.12.06a"
+VERSION = "2026.12.06b"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -4759,6 +4759,15 @@ async def handler(ws):
         elif k == "update":
             v = await try_update(force=bool(m.get("now")))
             await sess.send(t="upd", v=v or "", cur=VERSION)
+        elif k == "draw":  # ekrana çiz (Toplantı'daki Çiz düğmesi): {on?} aç/kapat, {set:{...}} ayar, {q:1} durum
+            if BAR["q"] is None:
+                await sess.send(t="drawst", on=False, none=True, why="Ekrana çizim masaüstü Jarvis'te çalışır (Windows'ta Jarvis açıkken).")
+            elif m.get("q"):
+                BAR["q"].put({"t": "_drawq"})
+            elif isinstance(m.get("set"), dict):
+                BAR["q"].put({"t": "_drawset", **{k2: v for k2, v in m["set"].items() if k2 in ("fade", "col", "tool", "w")}})
+            else:
+                BAR["q"].put({"t": "_draw", "on": m.get("on")})
         elif k == "rc":  # Toplantı uzaktan kontrolü (izin Toplantı'da paylaşan kişiden alınır)
             e = m.get("e")
             if e == "start":
@@ -4882,7 +4891,7 @@ async def update_loop():
 # Araştırma (docs/JARVIS.md “50 asistan”): ChatGPT/Gemini/Copilot Alt+Space ile her yerden açılan küçük pencere; Raycast seçili metni
 # bağlam alır ve sonucu yerine yazar; Personal Jarvis fare/klavyeyi kullanırken ekranın kenarını boyar; OpenClaw telefondan mesajla iş
 # alır ve “heartbeat” ile kendiliğinden çalışır; ChatGPT Tasks her gün aynı saatte işi kendisi yapar. Hepsi EK PAKETSİZ: tkinter + ctypes.
-BAR = {"q": None, "sess": None, "hk": ""}
+BAR = {"q": None, "sess": None, "hk": "", "dk": "", "ink": None}
 
 
 class _QWS:
@@ -5117,6 +5126,15 @@ def ai_cmd(s):
 
 
 def desk_cmd(s):
+    if re.fullmatch(r"(ekrana|ekranın\s*üstüne)\s*çiz\w*|çizim\s*(aracını\s*|modunu\s*)?(aç|başlat)\w*|kalemi\s*aç\w*", s):
+        if BAR["q"] is None:
+            return "Ekrana çizim masaüstü Jarvis'te çalışır (Windows)."
+        BAR["q"].put({"t": "_draw", "on": True})
+        return f"Çizim açık — sürükleyerek çiz, Esc ya da {BAR.get('dk') or 'Ctrl+Alt+D'} ile kapat."
+    if re.fullmatch(r"çizim\w*\s*(aracını\s*|modunu\s*)?kapat\w*|kalemi\s*kapat\w*|çizimi\s*kapat\w*", s):
+        if BAR["q"] is not None:
+            BAR["q"].put({"t": "_draw", "on": False})
+        return "Çizim kapandı."
     if re.fullmatch(r"(windows|bilgisayar)\s*açılınca\s*(başla|aç(ıl)?|çalış)\w*|başlangıca\s*ekle|otomatik\s*başlat\w*", s):
         return autostart(True)
     if re.fullmatch(r"(başlangıçtan|açılıştan)\s*(çıkar|kaldır)|otomatik\s*başlatmayı\s*kapat", s):
@@ -5255,10 +5273,16 @@ def _hotkey_thread(q):
     for mods, vk, nm in combos:
         if u.RegisterHotKey(None, 1, mods | 0x4000, vk):
             name = nm; break
-    q.put({"t": "_hk", "name": name})
+    draw = ""  # ekrana çiz kısayolu (kimlik 2)
+    for mods, vk, nm in [(3, 0x44, "Ctrl+Alt+D"), (5, 0x44, "Alt+Shift+D")]:
+        if u.RegisterHotKey(None, 2, mods | 0x4000, vk):
+            draw = nm; break
+    q.put({"t": "_hk", "name": name, "draw": draw})
     import ctypes.wintypes as WT
     msg = WT.MSG()
     while u.GetMessageW(ctypes.byref(msg), None, 0, 0) != 0:
+        if msg.message == 0x0312 and msg.wParam == 2:
+            q.put({"t": "_draw"}); continue
         if msg.message == 0x0312:
             hwnd = u.GetForegroundWindow()
             sel = ""
@@ -5268,6 +5292,256 @@ def _hotkey_thread(q):
             except Exception:
                 sel = ""
             q.put({"t": "_show", "hwnd": hwnd, "sel": sel})
+
+
+class ScreenInk:
+    """Ekrana çiz: Toplantı'da ekran paylaşırken (ya da herhangi bir yerde) üstüne çizerek anlatmak için.
+    Ctrl+Alt+D (olmazsa Alt+Shift+D) aç/kapat, Esc kapatır. İmlecin olduğu ekranı kaplar.
+    Çizgiler renk anahtarı saydam bir pencerede durur (ekran paylaşımında karşı taraf da görür);
+    fareyi neredeyse görünmez (alpha .01) bir yakalayıcı pencere alır. Fare modunda yakalayıcı gizlenir:
+    tıklamalar alttaki uygulamalara geçer, çizimler ekranda kalır."""
+    COLS = ["#FF4D4F", "#FFC53D", "#4ADE80", "#5B9DFF", "#FFFFFF", "#16161A"]
+    KEY = "#010203"
+    TOOLS = [("pen", "✎", "Kalem"), ("arrow", "➚", "Ok"), ("box", "▭", "Kutu"), ("erase", "⌫", "Silgi")]
+    SIZES = [3, 5, 9]
+
+    def __init__(self, bar):
+        self.bar = bar; self.on = False; self.win = self.cat = self.tb = self.cv = None
+        self.tool = cfg.get("ink_tool") if cfg.get("ink_tool") in [t[0] for t in self.TOOLS] else "pen"
+        self.col = cfg.get("ink_col") if cfg.get("ink_col") in self.COLS else self.COLS[0]
+        self.w = int(cfg.get("ink_w") or 5) if int(cfg.get("ink_w") or 5) in self.SIZES else 5
+        self.fade = bool(cfg.get("ink_fade", False)); self.mouse = False; self.items = []; self.cur = None; self.p0 = None; self.pts = []; self.tbw = {}
+
+    # ---- aç / kapat ----
+    def toggle(self, on=None):
+        on = (not self.on) if on is None else bool(on)
+        if on and not self.on:
+            try:
+                self.open()
+            except Exception as e:
+                log("çizim açılamadı: " + repr(e)); self.close(); self.bar.toast("Ekrana çiz", "Çizim aracı açılamadı: " + str(e))
+        elif not on and self.on:
+            self.close()
+        self.state()
+
+    def setting(self, m):
+        if "fade" in m:
+            self.fade = bool(m["fade"])
+        if m.get("col") in self.COLS:
+            self.col = m["col"]
+        if m.get("tool") in [t[0] for t in self.TOOLS]:
+            self.tool = m["tool"]
+        if int(m.get("w") or 0) in self.SIZES:
+            self.w = int(m["w"])
+        self.save(); self.paint_tb(); self.state()
+
+    def save(self):
+        cfg["ink_tool"], cfg["ink_col"], cfg["ink_w"], cfg["ink_fade"] = self.tool, self.col, self.w, self.fade
+        try:
+            save_cfg()
+        except Exception:
+            pass
+
+    def info(self):
+        return {"on": self.on, "mouse": self.mouse, "fade": self.fade, "col": self.col, "tool": self.tool, "w": self.w, "hk": BAR.get("dk", "")}
+
+    def state(self):
+        if LOOP is None:
+            return
+        for s in list(SESS):
+            try:
+                asyncio.run_coroutine_threadsafe(s.send(t="drawst", **self.info()), LOOP)
+            except Exception:
+                pass
+
+    def _mon(self):
+        if WIN:
+            ms = RemoteCtl.monitors()
+            if ms:
+                pt = W.POINT(); U32.GetCursorPos(ctypes.byref(pt))
+                for x, y, w, h, _ in ms:
+                    if x <= pt.x < x + w and y <= pt.y < y + h:
+                        return x, y, w, h
+                return ms[0][:4]
+        r = self.bar.r
+        return 0, 0, r.winfo_screenwidth(), r.winfo_screenheight()
+
+    def open(self):
+        tk, r = self.bar.tk, self.bar.r
+        x, y, w, h = self._mon(); self.geo = (x, y, w, h); g = f"{w}x{h}+{x}+{y}"
+        self.win = v = tk.Toplevel(r); v.overrideredirect(True); v.attributes("-topmost", True); v.configure(bg=self.KEY); v.geometry(g)
+        try:
+            v.attributes("-transparentcolor", self.KEY)
+        except Exception:
+            v.attributes("-alpha", 0.6)
+        self.cv = tk.Canvas(v, width=w, height=h, bg=self.KEY, highlightthickness=0); self.cv.pack()
+        self.cv.create_rectangle(2, 2, w - 2, h - 2, outline=self.bar.ACC, width=3, tags="frame")  # çizim modunda olduğunu belli eder
+        self.cat = c = tk.Toplevel(r); c.overrideredirect(True); c.attributes("-topmost", True); c.configure(bg="#000000", cursor="pencil"); c.geometry(g)
+        c.attributes("-alpha", 0.01)
+        c.bind("<ButtonPress-1>", self.down); c.bind("<B1-Motion>", self.move); c.bind("<ButtonRelease-1>", self.up)
+        c.bind("<Button-3>", lambda e: self.undo())
+        self.items = []; self.mouse = False; self.on = True
+        self.tb = self.toolbar()
+        for wd in (c, self.tb):
+            wd.bind("<Key>", self.key); wd.bind("<Control-z>", lambda e: self.undo()); wd.bind("<Control-Z>", lambda e: self.undo())
+        self.tb.lift(); c.focus_force()
+
+    def close(self):
+        for wd in (self.tb, self.cat, self.win):
+            try:
+                if wd is not None:
+                    wd.destroy()
+            except Exception:
+                pass
+        self.tb = self.cat = self.win = self.cv = None; self.on = False; self.mouse = False; self.items = []; self.cur = None
+        self.save()
+
+    # ---- çizim ----
+    def down(self, e):
+        self.p0 = (e.x, e.y); cv = self.cv
+        if self.tool == "pen":
+            self.pts = [e.x, e.y, e.x + 1, e.y + 1]
+            self.cur = cv.create_line(*self.pts, fill=self.col, width=self.w, capstyle="round", joinstyle="round", smooth=True)
+        elif self.tool == "arrow":
+            self.cur = cv.create_line(e.x, e.y, e.x + 1, e.y + 1, fill=self.col, width=self.w, capstyle="round", arrow="last", arrowshape=(self.w * 3 + 8, self.w * 3 + 10, self.w + 5))
+        elif self.tool == "box":
+            self.cur = cv.create_rectangle(e.x, e.y, e.x + 1, e.y + 1, outline=self.col, width=self.w)
+        else:
+            self.cur = None; self.erase(e)
+
+    def move(self, e):
+        if self.tool == "erase":
+            return self.erase(e)
+        if not self.cur:
+            return
+        if self.tool == "pen":
+            if abs(e.x - self.pts[-2]) + abs(e.y - self.pts[-1]) < 2:
+                return
+            self.pts += [e.x, e.y]; self.cv.coords(self.cur, *self.pts)
+        else:
+            self.cv.coords(self.cur, self.p0[0], self.p0[1], e.x, e.y)
+
+    def up(self, e):
+        if self.cur:
+            i = self.cur; self.items.append(i)
+            if self.fade:
+                self.cv.after(2600, lambda: self.drop(i))
+        self.cur = None
+
+    def drop(self, i):
+        if self.cv is not None and i in self.items:
+            self.cv.delete(i); self.items.remove(i)
+
+    def erase(self, e):
+        r = self.w * 2 + 8
+        for i in self.cv.find_overlapping(e.x - r, e.y - r, e.x + r, e.y + r):
+            self.drop(i)
+
+    def undo(self):
+        if self.items:
+            self.drop(self.items[-1])
+
+    def clear(self):
+        for i in list(self.items):
+            self.drop(i)
+
+    def set_mouse(self, on):
+        self.mouse = bool(on)
+        if self.cat is None:
+            return
+        if self.mouse:
+            self.cat.withdraw(); self.cv.itemconfigure("frame", state="hidden")
+        else:
+            self.cat.deiconify(); self.cat.lift(); self.cv.itemconfigure("frame", state="normal"); self.tb.lift(); self.cat.focus_force()
+        self.paint_tb(); self.state()
+
+    def key(self, e):
+        k = (e.keysym or "").lower()
+        if k == "escape":
+            return self.toggle(False)
+        if k in "123456" and len(k) == 1:
+            self.col = self.COLS[int(k) - 1]
+        elif k in ("p", "a", "r", "e"):
+            self.tool = {"p": "pen", "a": "arrow", "r": "box", "e": "erase"}[k]
+        elif k == "c":
+            return self.clear()
+        elif k == "m":
+            return self.set_mouse(not self.mouse)
+        elif k == "f":
+            self.fade = not self.fade
+        elif k in ("bracketleft", "bracketright"):
+            i = self.SIZES.index(self.w) + (1 if k == "bracketright" else -1); self.w = self.SIZES[max(0, min(2, i))]
+        else:
+            return
+        self.save(); self.paint_tb(); self.state()
+
+    # ---- araç çubuğu (sürüklenebilir) ----
+    def toolbar(self):
+        tk, B = self.bar.tk, self.bar
+        x, y, w, h = self.geo
+        t = tk.Toplevel(B.r); t.overrideredirect(True); t.attributes("-topmost", True); t.configure(bg=B.BG2, highlightthickness=1, highlightbackground=B.LINE)
+        f = tk.Frame(t, bg=B.BG2); f.pack(padx=B.px(6), pady=B.px(6))
+        self.tbw = {}
+
+        def btn(key, text, tip, cmd, wide=False):
+            lb = tk.Label(f, text=text, bg=B.BG2, fg=B.FG, font=(B.F, 12 if not wide else 10), width=None, padx=B.px(10 if wide else 8), pady=B.px(5), cursor="hand2")
+            lb.pack(side="left", padx=B.px(1)); lb.bind("<Button-1>", lambda e: cmd())
+            lb.bind("<Enter>", lambda e: (lb.configure(bg=B.LINE) if not getattr(lb, "sel", False) else None, self.tipshow(tip)))
+            lb.bind("<Leave>", lambda e: (lb.configure(bg=B.ACC if getattr(lb, "sel", False) else B.BG2), self.tipshow("")))
+            self.tbw[key] = lb
+            return lb
+        grip = tk.Label(f, text="⋮⋮", bg=B.BG2, fg=B.MUTED, font=(B.F, 11), padx=B.px(4), cursor="fleur"); grip.pack(side="left")
+
+        def press(e):
+            self._dx, self._dy = e.x_root - t.winfo_x(), e.y_root - t.winfo_y()
+        grip.bind("<ButtonPress-1>", press)
+        grip.bind("<B1-Motion>", lambda e: t.geometry(f"+{e.x_root - self._dx}+{e.y_root - self._dy}"))
+        for k, ic, nm in self.TOOLS:
+            btn("t:" + k, ic, f"{nm} ({'PARE'[[a for a, _, _ in self.TOOLS].index(k)]})", lambda k=k: self.pick(tool=k))
+        tk.Frame(f, bg=B.LINE, width=1, height=B.px(22)).pack(side="left", padx=B.px(6))
+        for i, c in enumerate(self.COLS):
+            cv = tk.Canvas(f, width=B.px(24), height=B.px(24), bg=B.BG2, highlightthickness=0, cursor="hand2"); cv.pack(side="left", padx=B.px(1))
+            cv.bind("<Button-1>", lambda e, c=c: self.pick(col=c)); cv.bind("<Enter>", lambda e, i=i: self.tipshow(f"Renk ({i + 1})")); cv.bind("<Leave>", lambda e: self.tipshow(""))
+            self.tbw["c:" + c] = cv
+        btn("w", "", "Kalınlık ([ ])", lambda: self.pick(w=self.SIZES[(self.SIZES.index(self.w) + 1) % 3]))
+        tk.Frame(f, bg=B.LINE, width=1, height=B.px(22)).pack(side="left", padx=B.px(6))
+        btn("undo", "↶", "Geri al (Ctrl+Z, sağ tık)", self.undo)
+        btn("clear", "Temizle", "Hepsini sil (C)", self.clear, True)
+        btn("fade", "Solsun", "Çizimler 3 sn sonra kaybolsun (F)", lambda: self.pick(fade=not self.fade), True)
+        btn("mouse", "Fare", "Fare modu: tıklamalar alttaki uygulamaya geçer, çizimler kalır (M)", lambda: self.set_mouse(not self.mouse), True)
+        btn("x", "✕", f"Kapat (Esc · {BAR.get('dk') or 'Ctrl+Alt+D'})", lambda: self.toggle(False))
+        self.tip = tk.Label(t, text="", bg=B.BG2, fg=B.MUTED, font=(B.F, 9)); self.tip.pack(fill="x", padx=B.px(10), pady=(0, B.px(5)))
+        t.update_idletasks()
+        self.tb = t; self.paint_tb(); t.update_idletasks()
+        place = lambda: t.geometry(f"+{x + (w - t.winfo_reqwidth()) // 2}+{y + B.px(14)}") if t.winfo_exists() else None
+        place(); t.after(60, place)
+        self.paint_tb()
+        return t
+
+    def tipshow(self, s):
+        if self.tb is not None:
+            self.tip.configure(text=s or ("Fare modu — çizmek için Fare'ye bas" if self.mouse else "Sürükle: çiz · sağ tık: geri al · Esc: kapat"))
+
+    def pick(self, **m):
+        self.setting(m)
+        if "tool" in m and self.mouse:
+            self.set_mouse(False)
+
+    def paint_tb(self):
+        if self.tb is None:
+            return
+        B = self.bar
+        for k, lb in self.tbw.items():
+            if k.startswith("c:"):
+                c = k[2:]; lb.delete("all"); s = B.px(24); r = s * (0.36 if c == self.col else 0.27)
+                if c == self.col:
+                    lb.create_oval(s / 2 - r - 3, s / 2 - r - 3, s / 2 + r + 3, s / 2 + r + 3, outline=B.FG, width=2)
+                lb.create_oval(s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r, fill=c, outline=B.LINE if c == self.COLS[-1] else c)
+                continue
+            sel = (k == "t:" + self.tool and not self.mouse) or (k == "fade" and self.fade) or (k == "mouse" and self.mouse)
+            lb.sel = sel; lb.configure(bg=B.ACC if sel else B.BG2, fg="#0B0C10" if sel else B.FG)
+        self.tbw["w"].configure(text={3: "─", 5: "━", 9: "▬"}[self.w])
+        self.tipshow("")
 
 
 class Bar:
@@ -5283,6 +5557,7 @@ class Bar:
         self.hist = self._lh(); self.hi = None; self.screen = False; self.speak = bool(cfg.get("bar_speak")); self.rec = False; self.shown = False
         self.toasts = []; self.border = None; self.spin = 0
         self._ui()
+        self.ink = ScreenInk(self); BAR["ink"] = self.ink
         r.bind("<Escape>", lambda e: self.esc())
         r.bind("<FocusOut>", lambda e: r.after(220, self._blur))
         r.after(60, self.poll); r.after(120, self.anim)
@@ -5484,12 +5759,18 @@ class Bar:
 
     def on(self, m):
         t = m.get("t")
+        if t == "_draw":
+            return self.ink.toggle(m.get("on"))
+        if t == "_drawset":
+            return self.ink.setting(m)
+        if t == "_drawq":
+            return self.ink.state()
         if t == "_show":
             if self.shown and not m.get("sel"):
                 return self.hide()
             return self.show(m.get("hwnd"), m.get("sel") or "")
         if t == "_hk":
-            BAR["hk"] = m.get("name") or ""
+            BAR["hk"] = m.get("name") or ""; BAR["dk"] = m.get("draw") or ""
             self.hint.configure(text=f"Enter gönder · Esc gizle · ↑ geçmiş · her yerden {BAR['hk'] or 'kısayol alınamadı'}")
             return
         if t == "_busy":
@@ -5662,6 +5943,7 @@ class Bar:
         m.add_command(label=("✓ " if cfg.get("bar_sel", True) else "   ") + "Seçili metni otomatik al", command=lambda: (cfg.__setitem__("bar_sel", not cfg.get("bar_sel", True)), save_cfg()))
         m.add_command(label=("✓ " if WIN and startup_lnk().exists() else "   ") + "Windows açılınca başlat", command=lambda: self.say_local(autostart(not (WIN and startup_lnk().exists()))))
         m.add_command(label=("✓ " if cfg.get("phone") else "   ") + "Telefondan komut al…", command=lambda: self.say_local(phone_cmd("telefondan komut almayı " + ("kapat" if cfg.get("phone") else "aç"))))
+        m.add_command(label=f"Ekrana çiz ({BAR.get('dk') or 'kısayol yok'})", command=lambda: self.ink.toggle(True))
         m.add_command(label="Rutinlerim", command=lambda: self.say_local(jobs_cmd("rutinlerim")))
         m.add_command(label="Kendini dene (rapor)", command=lambda: (self.e.delete(0, "end"), self.e.insert(0, "kendini dene"), self.submit()))
         m.add_command(label="Son dosya işini geri al", command=lambda: self.say_local(undo_last()))

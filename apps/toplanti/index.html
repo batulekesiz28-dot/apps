@@ -299,7 +299,7 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261208z">
+<link rel="stylesheet" href="chat.css?v=20261209a">
 <link rel="stylesheet" href="games.css?v=20261208a">
 <link rel="stylesheet" href="people.css?v=20261208c">
 <link rel="stylesheet" href="ink.css?v=20261206v">
@@ -313,9 +313,9 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
 <script src="notify.js?v=20261208n"></script>
-<script src="chat.js?v=20261208z"></script>
+<script src="chat.js?v=20261209a"></script>
 <script src="games.js?v=20261208a"></script>
-<script src="people.js?v=20261208n"></script>
+<script src="people.js?v=20261209a"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="ink.js?v=20261208n"></script>
@@ -911,7 +911,7 @@ function chatIn(p,m){if(C.in)Chat.fromDC(m.k==='live'&&callDM()||C.code,m,p)}
 /* gönderince: minik ses; özel sohbette karşı taraf çevrimdışıysa telefonuna bildirim (ntfy) */
 Chat.onSend=(k,m)=>{if(m.k==='call')return;Bil.play('sent');try{if(!String(k).startsWith('dm:')||!People.signed||C.in&&k===callDM())return;const u=k.slice(3).split('_').find(x=>x!==People.uid),t=People.ntOf(u);
   if(t&&!People.online(u))Bil.ping(t,{key:k,gap:6e3,title:(People.me?.n||C.name||'Arkadaşın')+' mesaj gönderdi',body:m.k==='game'?'🎮 Seni oyuna çağırıyor':m.f?'📎 '+(m.f.nm||'Dosya'):/^https:\/\/(i\.|media\d?\.giphy)/.test(m.t)?'🖼️ GIF':String(m.t).slice(0,200),prio:4,tags:['speech_balloon'],icon:People.me?.ph,url:location.origin+location.pathname+'#dm='+People.uid})}catch{}};
-Chat.onIncoming=(code,m)=>{if(C.in&&(code===C.code||code===callDM())&&m.k!=='call'){if(C.side!=='chat'&&m.k!=='call'){C.unread++;paintDock();toast(`${People.nameOf(m.u)||m.n||'Biri'}: ${String(m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}return}People.incoming(code,m)};
+Chat.onIncoming=(code,m)=>{if(C.in&&(code===C.code||code===callDM())&&m.k!=='call'){if(C.side!=='chat'&&m.k!=='call'){C.unread++;paintDock();toast(`${People.nameOf(m.u)||m.n||'Biri'}: ${String(Chat.preview?.(m)||m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}return}People.incoming(code,m)};
 function chatView(code){if(!C.in){stopMedia();C.code=code}People.openChat(code);miniBar()}
 
 /* ── ayarlar ── */

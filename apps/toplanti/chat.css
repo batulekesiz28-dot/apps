@@ -246,3 +246,49 @@
 .ch-gk small{display:block;margin-top:8px;color:var(--ink3);font-size:12px}
 .ch-gkf{display:flex;align-items:center;gap:6px}.ch-gkf .btn{height:36px;flex:none}.ch-gkf input{flex:1;min-width:0;height:36px;padding:0 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font-size:13px}
 .ch-pg b{letter-spacing:.04em}
+/* ── spoiler / +18 (Discord gibi): bulanık kapak, dokununca açılır ── */
+.ch-spw{position:relative;display:block;cursor:pointer;border-radius:12px;overflow:hidden;min-width:120px;min-height:44px;outline-offset:2px}
+.ch-spw.s2{min-width:168px;min-height:68px}
+.ch-spc{display:block;filter:blur(22px) saturate(.8);pointer-events:none;user-select:none;-webkit-user-select:none}
+.ch-spw:not(.s2) .ch-spc{filter:blur(14px)}
+.ch-spl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgb(0 0 0/.28);color:#fff;text-align:center}
+.ch-spl b{padding:5px 12px;border-radius:999px;background:rgb(0 0 0/.62);font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.ch-spw.s2 .ch-spl b{background:#C8303A;letter-spacing:.02em;font-size:14px}
+.ch-spl small{font-size:12px;opacity:.9;text-shadow:0 1px 3px rgb(0 0 0/.6)}
+.ch-spw:hover .ch-spl b{filter:brightness(1.15)}
+.ch-18{font-style:normal;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:6px;background:#C8303A;color:#fff;margin-right:4px}
+.ch-ss{background:var(--ink);color:transparent;border-radius:4px;cursor:pointer;transition:background .15s,color .15s}
+.ch-ss *{visibility:hidden}
+.ch-ss.on{background:var(--sf2);color:inherit;cursor:auto}.ch-ss.on *{visibility:visible}
+.ch-spb{display:flex;align-items:center;gap:10px;margin:0 12px;padding:6px 6px 6px 12px;border-radius:14px 14px 0 0;background:var(--bg2);box-shadow:inset 3px 0 0 var(--ink3);font-size:13px;color:var(--ink2)}
+.ch-spb.s2{box-shadow:inset 3px 0 0 #C8303A}
+.ch-spb[hidden]{display:none}
+.ch-spb span{flex:1;min-width:0}
+.ch-spb button{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink2)}
+.ch-spk[aria-pressed=true]{background:var(--sf2)}
+/* kayıtlı GIF yıldızı (GIF panelinde) */
+.ch-gpg button{position:relative}
+.ch-gst{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;background:rgb(0 0 0/.55);color:#fff;opacity:0;transition:opacity .15s,scale .15s}
+.ch-gpg button:hover .ch-gst,.ch-gpg button:focus-visible .ch-gst,.ch-gst.on{opacity:1}
+.ch-gst.on{color:#FFC83D}
+.ch-gst:hover{scale:1.12}
+@media (hover:none){.ch-gst{opacity:.85}}
+.ch-gse{line-height:1.5}
+/* emoji arama + kayıtlı GIF'ler (emoji panelinde) */
+.ch-eps0{flex:none;display:flex;align-items:center;gap:8px;margin:8px 8px 0;padding:0 10px;height:36px;border-radius:18px;background:var(--sf2);color:var(--ink3)}
+.ch-eps0 svg{width:17px;height:17px;flex:none}
+.ch-eps0 input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--ink);font-size:14px}
+.ch-eps0:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ch-ept[hidden],.ch-epg[hidden],.ch-epr[hidden]{display:none}
+.ch-epr{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px}
+.ch-epr div{display:grid;grid-template-columns:repeat(8,1fr)}
+.ch-epr button{aspect-ratio:1;border-radius:10px;font-size:25px;line-height:1;display:grid;place-items:center;transition:background .1s,transform .15s var(--spring)}
+.ch-epr button:hover,.ch-epr button:focus-visible{background:var(--sf2);transform:scale(1.15)}
+.ch-eph{margin:24px 12px;text-align:center;font-size:13px;color:var(--ink2);line-height:1.5}
+.ch-eps .ch-epgf{grid-template-columns:repeat(3,1fr);gap:4px}
+.ch-eps .ch-epgf button{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--sf2);padding:0;font-size:0}
+.ch-eps .ch-epgf button:hover{transform:none;filter:brightness(1.1)}
+.ch-epgf img{width:100%;height:100%;object-fit:cover;display:block}
+/* Windows 10: eski Segoe UI Emoji yeni emojileri kare gösterir → Noto Color Emoji (sadece Win10'da yüklenir) */
+html.win10 body{font-family:var(--font),'Noto Color Emoji'}
+html.win10 .ch-eps button,html.win10 .ch-epr button,html.win10 .ch-ept button,html.win10 .ch-re button,html.win10 .ch-m.big .ch-t{font-family:'Noto Color Emoji',var(--font)}

@@ -171,3 +171,12 @@ Son güncelleme: 2026-11-15
 
 ## Toplantı'nın Windows uygulaması = Toplanti.exe (WebView2) (2026-12-08)
 Kullanıcı oyununu elle yazmak istemiyor (Discord gibi kendiliğinden), uzaktan kontrol ve uygulama dışı çizimi Jarvis'siz istiyor, exe'nin “Google kısayolu” olmasını istemiyor. Tarayıcı bunları yapamaz → Toplantı için ayrı, gerçek Windows uygulaması `tools/toplanti-exe` (kendi penceresi, tepside kalır). Site yine canlı açılır (güncelleme için exe yenilenmez; sadece yerel özellikler değişince yeniden derlenir). Jarvis yolu YEDEK olarak durur (eski kurulumlar). Elle oyun yazma (“Ne oynuyorsun?”) sadece telefon/tarayıcı için. Diğer uygulamaların .exe'si AppShell başlatıcısı olarak kalır.
+
+## Toplantı: spoiler/+18, anahtarsız GIF, emoji arama, Windows 10 (2026-12-09)
+Kullanıcı: “Discord gibi spoiler ve +18 seçebilme, seçince atılan şey bulanıklaşsın”, “api key olmadan GIF arama”, “WhatsApp gibi emoji arama”, “GIF kaydetme emojilerin içinde”, “Windows 10'a optimize et”.
+- **Spoiler/+18 işareti metnin içinde** (`||mesaj||` spoiler, `🔞||mesaj||` +18; dosyada metin = açıklama ya da dosya adı). Yeni alan eklenmedi → Firestore kuralı ve eski sürümler bozulmaz (Discord da dosyada `SPOILER_` adıyla yapar). Okurken `spl` ayıklar, yazarken `spw` ekler; `m.sp` sadece istemcide. Bildirim/önizleme içeriği göstermez (“🙈 Spoiler”, “🔞 +18 içerik”, satır içi `||…||` → ▒▒▒). Gönderen için de bulanık; açılan sadece o oturumda açık kalır. Kip gönderince sıfırlanır (yanlışlıkla sonraki mesaj da bulanık gitmesin).
+- **Anahtarsız GIF arama = Reddit arama JSON'u** (GIF toplulukları + Türk meme toplulukları, +18/spoiler gönderiler atlanır). GIPHY'nin herkese açık anahtarı gömülmedi (başkasının anahtarı + repo kuralı). GIPHY anahtarı isteğe bağlı kaldı (daha geniş arşiv). Türkçe kelimeler küçük sözlükle İngilizceye çevrilir (çeviri servisine gitmez).
+- **Emoji arama sözlüğü uygulamanın içinde** (`emoji-tr.js`, Unicode CLDR Türkçe + İngilizce açıklamaları, ~1900 emoji, ilk aramada yüklenir). Üretici `tools/emoji-tr.py`.
+- **Kayıtlı GIF'ler sadece bu cihazda** (`toplanti:gifsv`, en çok 120); GIF panelinin ilk sekmesi ve emoji panelinde ⭐ sekmesi.
+- **Windows 10:** emoji yazı tipi sadece Windows 10'da (UA-CH platformVersion < 13) Noto Color Emoji ile tamamlanır (Windows 11'in kendi emojileri kalır). Exe: başlık çubuğu Windows temasına uyar; WebView2 yoksa sorar, Microsoft'un resmi kurucusunu indirip sessiz kurar, olmazsa tarayıcıda açar.
+

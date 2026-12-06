@@ -5,13 +5,17 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-08 (Hesap B)
-**Son commit:** bu commit — resim yakınlaştırma + exe masaüstü simgesi sorusu
+**Son güncelleme:** 2026-12-09 (Hesap B)
+**Son commit:** bu commit — spoiler/+18, anahtarsız GIF arama, kayıtlı GIF, emoji arama, Windows 10, rakip analizi
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`) — Teams/Zoom benzeri görüntülü görüşme + sohbet uygulaması. Hata düzeltme aşaması.
 
-## Son biten işler (Hesap B, 8 Aralık)
+## Son biten işler (Hesap B, 9 Aralık)
+- Sohbet: Discord gibi spoiler ve +18 (🙈 düğmesi, bulanık, dokununca açılır; `||metin||`), GIF arama anahtarsız (Reddit, Türkçe de), GIF kaydet (☆ → GIF ve emoji panelinde ⭐), emoji arama (WhatsApp gibi). Windows 10: Noto emoji yazı tipi, exe'de koyu başlık + WebView2 yoksa kurulum.
+- Rakip analizi `docs/RAKIP-ANALIZI.md`: bizde olmayan ve en çok sevilen özellikler, önerilen sıra (el kaldır, kişi başına ses, global bas-konuş → sesli mesaj, @bahsetme → mesaj düzenleme/sabitleme → arka plan bulanıklaştırma → kalıcı sesli oda).
+
+## Önceki (Hesap B, 8 Aralık)
 - Sohbet resim görüntüleyicisinde çift tıkla yakınlaştırma (chat.js `zoomable`), GIF'ler de orada açılıyor. Exe ilk açılışta masaüstü simgesi soruyor (`shortcut.go`).
 - **Toplanti.exe** (`tools/toplanti-exe`, `download/Toplanti.exe`): gerçek Windows uygulaması (WebView2 penceresi, tepside kalır). Oyunu kendisi bulur, Jarvis'siz uzaktan kontrol + her yerde ekrana çizim (Ctrl+Alt+D). Sayfa `window.tpNative` köprüsüyle konuşur (ink.js `NSock`). Ayrıntı CLAUDE.md haritası. Windows'ta DENENMEDİ (Wine bu ortamda açılmıyor).
 - Mini oyunlar “sürekli baştan başlıyordu”: sohbet her yenilenişte bütün taş animasyonları yeniden oynuyordu → sadece yeni taş canlanıyor.
@@ -31,9 +35,10 @@
 - TURN (aracı) sunucu yok → çok sıkı şirket/okul ağlarında bağlanmayabilir (isteğe bağlı TURN ayarı var).
 - Google girişi + iki kişinin gerçekten arkadaş olması iki ayrı hesapla denenmedi.
 - Sohbet bağlantısını bilen misafir okuyup yazabilir.
-- GIF araması için kullanıcının ücretsiz GIPHY anahtarı girmesi gerekiyor.
+- Anahtarsız GIF arama (Reddit) gerçek tarayıcıda denenmedi (bu ortamdan Reddit kapalı).
 
 ## Sıradaki adım
+- Kullanıcı rakip analizinden hangilerini istediğini seçsin (öneri: el kaldır + kişi başına ses + global bas-konuş).
 - Kullanıcı Toplanti.exe'yi indirip denesin: açılıyor mu, Google girişi, kamera/mikrofon, ekran paylaşımı, oyun durumu, uzaktan kontrol (iki bilgisayar), Ctrl+Alt+D çizim, kapatınca tepside kalma, bildirim. Hata söylerse `tools/toplanti-exe` düzelt → `build.sh` (rsrc: `go install github.com/akavel/rsrc@latest`) → `download/Toplanti.exe` commit.
 - Google girişi uygulama penceresinde engellenirse: sistem tarayıcısında giriş + uygulamaya aktarma gerekir (henüz yok).
 - Kullanıcı önceki üç düzeltmeyi (oyun, bildirim, geri tuşu) gerçek cihazda denesin.

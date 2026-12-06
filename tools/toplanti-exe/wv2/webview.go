@@ -358,6 +358,9 @@ func (w *webview) CreateWithOptions(opts WindowOptions) bool {
 	_, _, _ = w32.User32SetFocus.Call(w.hwnd)
 
 	if !w.browser.Embed(w.hwnd) {
+		// Toplantı yaması: WebView2 yoksa boş pencere ekranda kalmasın (yeniden denenecek ya da tarayıcıda açılacak)
+		_, _, _ = w32.User32DestroyWindow.Call(w.hwnd)
+		w.hwnd = 0
 		return false
 	}
 	w.browser.Resize()

@@ -9042,5 +9042,30 @@
     "text": "Masaüstü simgesi sorusu gerçek Windows'ta denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T00:30:00+03:00",
+  "change": "Toplantı: GIF arama artık anahtarsız (Reddit, Türkçe yazınca da bulur); GIF'ler ☆ ile kaydediliyor (GIF ve emoji panelinde ⭐ sekmesi); emoji arama (WhatsApp gibi, Türkçe/İngilizce); Discord gibi spoiler ve +18 işaretleme (atılan şey bulanık, dokununca açılır; ||metin|| satır içi spoiler). Windows 10: yeni emojiler kare görünmesin diye Noto Color Emoji, exe'de koyu başlık çubuğu, WebView2 yoksa kendisi kurar. Rakip karşılaştırması docs/RAKIP-ANALIZI.md.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Anahtarsız GIF arama Reddit'in JSON aramasına dayanıyor; bu ortamdan Reddit'e erişilemedi, sahte cevapla denendi. Reddit tarayıcıdan gelen isteği engellerse arama çalışmaz (o zaman GIPHY anahtarı ile çalışır)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Spoiler/+18 işareti mesaj metninin içinde (||…||, 🔞||…||) — Firestore kuralı değişmedi; mesaj gönderildikten sonra işaret değiştirilemez."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Exe'nin Windows 10 eklemeleri (koyu başlık, WebView2 kurulumu) gerçek Windows 10'da denenmedi."
+   }
+  ]
  }
 ]

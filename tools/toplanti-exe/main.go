@@ -91,12 +91,18 @@ func main() {
 		wh = uint(sh) * 92 / 100
 	}
 	data := filepath.Join(os.Getenv("LOCALAPPDATA"), "Toplanti")
-	w := webview2.NewWithOptions(webview2.WebViewOptions{
-		Debug:         devMode,
-		AutoFocus:     true,
-		DataPath:      data,
-		WindowOptions: webview2.WindowOptions{Title: title, Width: ww, Height: wh, Center: true},
-	})
+	mk := func() webview2.WebView {
+		return webview2.NewWithOptions(webview2.WebViewOptions{
+			Debug:         devMode,
+			AutoFocus:     true,
+			DataPath:      data,
+			WindowOptions: webview2.WindowOptions{Title: title, Width: ww, Height: wh, Center: true},
+		})
+	}
+	w := mk()
+	if w == nil && installWebView2() { // Windows 10'da WebView2 yoksa kur, yeniden dene
+		w = mk()
+	}
 	if w == nil {
 		fallback(url)
 		return
@@ -104,6 +110,7 @@ func main() {
 	mainW = w
 	mainHwnd = uintptr(w.Window())
 	setIcon()
+	themeTitleBar(mainHwnd) // Windows 10/11 koyu tema → koyu başlık çubuğu
 
 	c := w.Browser()
 	if st, err := c.GetSettings(); err == nil {
@@ -154,6 +161,10 @@ func main() {
 // ── pencere iletileri: kapatınca tepsiye, tepsi, kısayol ──
 func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 	switch msg {
+	case wmSettingChange: // Windows teması değişti
+		if lp != 0 && windows.UTF16PtrToString(*(**uint16)(unsafe.Pointer(&lp))) == "ImmersiveColorSet" {
+			themeTitleBar(h)
+		}
 	case wmClose:
 		if quitting {
 			return 0, false

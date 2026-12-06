@@ -299,7 +299,7 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261209a">
+<link rel="stylesheet" href="chat.css?v=20261209b">
 <link rel="stylesheet" href="games.css?v=20261208a">
 <link rel="stylesheet" href="people.css?v=20261208c">
 <link rel="stylesheet" href="ink.css?v=20261206v">
@@ -313,9 +313,9 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
 <script src="notify.js?v=20261208n"></script>
-<script src="chat.js?v=20261209a"></script>
+<script src="chat.js?v=20261209b"></script>
 <script src="games.js?v=20261208a"></script>
-<script src="people.js?v=20261209a"></script>
+<script src="people.js?v=20261209b"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="ink.js?v=20261208n"></script>
@@ -415,6 +415,10 @@ function subscribe(code,on){let un=null,es=null,ok=false;const h={close(){try{un
     try{es=new EventSource(`${NT}${TOP(code)}/sse?since=${Math.floor(Date.now()/1000)-2}`);const buf={};es.onopen=done;es.onerror=()=>{};
       es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event&&d.event!=='message')return;const[id,i,n,part]=String(d.message||'').split('|');if(!part)return;
         const b=buf[id]||(buf[id]={n:+n,p:[]});b.p[+i]=part;if(b.p.filter(Boolean).length<b.n)return;delete buf[id];sigHandle(b.p.join(''),on)}}catch{}})}
+/* kalıcı sesli oda (Discord gibi): görüşmedeyken 40 sn'de bir “buradayım” nabzı. to:'~vc' → görüşme kodu bunu işlemez (to başkası);
+   grup sohbetinin başlığı bunlardan kim içeride gösterir (Chat vcWatch). Ayrılınca sigClean siler. */
+function vcBeat(){if(!C.in||!C.code)return;const code=C.code,id=rid()+rid(),z=JSON.stringify({n:C.name||'Biri',u:Chat.myId?.()||''});
+  Chat.db().then(f=>sigCol(f,code).doc(id).set({f:me,to:'~vc',z,at:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{SIG.mine.push([code,id]);const prev=C.vcId;C.vcId=[code,id];if(prev)sigCol(f,prev[0]).doc(prev[1]).delete().catch(()=>{})})).catch(()=>{})}
 /* kendi eşleşme mesajlarını sil (ayrılınca) */
 function sigClean(){const l=SIG.mine.splice(0);if(l.length)Chat.db().then(f=>l.forEach(([c,id])=>sigCol(f,c).doc(id).delete().catch(()=>{}))).catch(()=>{})}
 const iceDone=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})});
@@ -796,7 +800,7 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
   ensureCtx();if(!L.raw&&L.micOn)await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false});
   try{C.es?.close();C.es=await subscribe(C.code,onSig)}catch(e){if(lm){lm.textContent=e.message;lm.className='msg err'}if(b)b.disabled=false;return}
   SIG.seen.clear();
-  C.back=null;backBar();C.in=true;C.t0=Date.now();CC.reset();try{People.callState(true)}catch{}C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
+  C.back=null;backBar();C.in=true;C.t0=Date.now();clearInterval(C.vcT);C.vcId=null;C.vcT=setInterval(vcBeat,40e3);setTimeout(vcBeat,1500);CC.reset();try{People.callState(true)}catch{}C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
   C.bye=`${rid().slice(0,6)}|0|1|${await pack({t:'bye',from:me,name:C.name})}`;
   Bil.play('hello');pipArm();sig({t:'hello'}).catch(e=>toast('Eşleşme mesajı gönderilemedi — internetini kontrol et. ('+e.message+')'));callUI();
   /* kaçan "merhaba"lar için: yalnızsan bir iki kez daha */
@@ -1099,7 +1103,7 @@ function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createEleme
   clearTimeout(TT);TT=setTimeout(()=>t.remove(),ms||(act?7000:3600))}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}

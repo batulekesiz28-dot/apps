@@ -143,7 +143,7 @@ const People=(()=>{
   function call(k,o={}){const v=o.voice?1:0;if(String(k).startsWith('dm:')){const code=newCode(),u=String(k).slice(3).split('_').find(x=>x!==ST.user?.uid);
       Chat.send(k,v?'Sesli arama':'Görüntülü arama',null,{k:'call',c:code});
       if(typeof Bil!=='undefined'&&ntOf(u)){Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code,icon:ST.me?.ph});C.outRing={t:ntOf(u),c:code,n:ST.me?.n||C.name||'Arkadaşın'}}C.direct={c:code,n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k};location.hash='oda='+code}
-    else{Chat.send(k,v?'Sesli toplantı':'Görüntülü toplantı',null,{k:'call',c:k});C.direct={c:k,n:Chat.titleOf(k),grp:1,v};location.hash='oda='+k}}
+    else{if(!o.room)Chat.send(k,v?'Sesli toplantı':'Görüntülü toplantı',null,{k:'call',c:k});C.direct={c:k,n:Chat.titleOf(k),grp:1,v};location.hash='oda='+k}} /* o.room: kalıcı sesli oda (Discord gibi) — kimse çalınmaz, kart gitmez */
 
   /* ── gelen mesaj / arama ── */
   const hubOK=()=>{try{return parent!==window&&parent.HUB?.alert}catch{return null}};
@@ -159,9 +159,9 @@ const People=(()=>{
       if(dnd){toast(`Cevapsız ${v?'sesli ':''}arama: ${n} (Rahatsız etmeyin açık)`,'Geri ara',()=>call(k,{voice:v}));return}
       if(dm)return ring(k,m);
       toast(`${n} “${Chat.titleOf(k)}” grubunda ${v?'sesli ':''}toplantı başlattı`,'Katıl',()=>{C.direct={c:m.c,v:v?1:0};location.hash='oda='+m.c});return}
-    if(dnd)return;
+    const mt=!!Chat.mentionsMe?.(m);if(dnd&&!mt)return; /* @bahsetme rahatsız etmede de gelir (Discord gibi) */
     const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');B?.stackClear?.(ntag(dm,k));return}
-    const who=nameOf(m.u)||m.n||'Biri',txt=m.k==='inv'?'Seni bir gruba ekledi':m.k==='call'?m.t:Chat.preview(m);
+    const who=(nameOf(m.u)||m.n||'Biri')+(mt?' senden bahsetti':''),txt=m.k==='inv'?'Seni bir gruba ekledi':m.k==='call'?m.t:Chat.preview(m);
     if(!(away()&&hubSeen())&&!viaPush(dm))B?.play('msg');
     if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:ntag(dm,k),stack:true,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
     if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}

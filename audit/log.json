@@ -9067,5 +9067,30 @@
     "text": "Exe'nin Windows 10 eklemeleri (koyu başlık, WebView2 kurulumu) gerçek Windows 10'da denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T02:00:00+03:00",
+  "change": "Toplantı sohbeti: dosya/fotoğraf yapıştırınca hemen gitmiyor, önce yazma alanının üstünde önizleme (Claude gibi); yazı seçip kopyalama artık kaybolmuyor (çift tık kelime seçer, seçerken liste yenilenmez, seçiliyken sağ tık tarayıcının Kopyala menüsü); mesaj düzenleme (↑ ile son mesaj), sabitleme (üstte çubuk), yıldızlama, :emoji önerisi (Steam gibi, :fire: → 🔥), @bahsetme (rahatsız etmede de bildirim), sesli mesaj, anket (oylar tepki alanında), sohbet arka planı + yazı tipi + boyutu, kalıcı sesli oda (Discord gibi, grup başlığında 🔊 kim içeride). GIF aramaya yedekler: aracı servislerle Reddit, olmazsa Wikimedia Commons.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Düzenleme/sabitleme ayrı “işlem mesajı” olarak yazılıyor (kural değişmedi): son 300 mesajın dışına düşen düzenlemeler yeni cihazda görünmeyebilir; misafir odalarında kimlik doğrulanmadığı için düzenlemeyi yalnızca aynı kimlik yapabilir ama kimlik taklit edilebilir (mesaj yazmakla aynı güven düzeyi)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Sesli oda ve sesli mesaj gerçek iki kişiyle denenmedi (bu ortamda Firebase yok); sahte mikrofonla kayıt/oynatma denendi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Anket tek seçimli (oy = tepki; kişi başı bir tepki)."
+   }
+  ]
  }
 ]

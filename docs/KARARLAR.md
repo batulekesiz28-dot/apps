@@ -180,3 +180,12 @@ Kullanıcı: “Discord gibi spoiler ve +18 seçebilme, seçince atılan şey bu
 - **Kayıtlı GIF'ler sadece bu cihazda** (`toplanti:gifsv`, en çok 120); GIF panelinin ilk sekmesi ve emoji panelinde ⭐ sekmesi.
 - **Windows 10:** emoji yazı tipi sadece Windows 10'da (UA-CH platformVersion < 13) Noto Color Emoji ile tamamlanır (Windows 11'in kendi emojileri kalır). Exe: başlık çubuğu Windows temasına uyar; WebView2 yoksa sorar, Microsoft'un resmi kurucusunu indirip sessiz kurar, olmazsa tarayıcıda açar.
 
+## Toplantı sohbeti: düzenleme, sabitleme, anket, sesli oda… kural değiştirmeden (2026-12-09b)
+Kullanıcı: “kopyalama hemen gidiyor”, “bir şey atmadan önce Claude'daki gibi yukarıda çıksın”, “pinleme ve yıldızlama, :emoji (Steam), sesli mesaj, düzenleme, arka plan teması ve yazı tipi, @bahsetme, kalıcı sesli oda, anket”.
+- Firestore kurallarını bu oturumdan yayınlama yetkisi yok → yeni alan yerine **işlem mesajı**: `\u2063E\u2063<id>\u2063<metin>` düzenle (sadece aynı yazar uygulanır), `\u2063P/U\u2063<id>` sabitle/kaldır. Listede görünmez, bildirim çıkarmaz. Sabitlenenler cihazda da saklanır (`toplanti:pins:<kod>`).
+- **Anket** oyları tepki alanında (`re{uid:1️⃣…}`, kural zaten herkese açık) → tek seçim, tekrar dokununca geri alınır. Metin `\u2064📊 soru\n1️⃣ …` (eski sürümde düz yazı olarak okunur).
+- **Sesli mesaj** dosya olarak gider (`f.ty audio/*`, dalga biçimi `f.th` küçük PNG, süre `f.w` saniyenin onda biri); ayrı alan yok.
+- **Kalıcı sesli oda** = grubun kendi kodundaki sesli görüşme, çalmaz/kart göndermez (`People.call(k,{voice,room})`). Kim içeride: görüşmedekiler 40 sn'de bir eşleşme kanalına `to:'~vc'` nabzı yazar (görüşme kodu başkasına gideni işlemez), sohbet bunları okur (son 100 sn).
+- **Yıldız** ve **görünüm** (arka plan, yazı tipi, boyut) sadece bu cihazda (WhatsApp'ta da yıldız kişisel).
+- Dosyalar artık **önce tepsiye** (yapıştır/sürükle/seç), Gönder ile gider (en çok 10). Çift tık yazıda kelime seçer (yanıt sadece yazı dışında), seçim varken liste yeniden çizilmez.
+

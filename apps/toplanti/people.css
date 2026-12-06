@@ -91,7 +91,7 @@ svg.i.gg{stroke:none;width:20px;height:20px}
 @media (max-width:760px){.hm-b{padding:4px 18px 40px}.hm-w h1{font-size:28px}.hm-acts{grid-template-columns:1fr}.hm-j{flex-wrap:wrap}.hm-j .in{flex:1 1 100%}.hm-j .go{flex:1;height:48px}.sbt,.ch-hm{display:none}}
 /* profil kartı (avatara tıklayınca büyür) */
 .pcard-bg{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:20px;background:rgba(5,6,9,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.pcard{width:min(340px,100%);padding:28px 24px 22px;border-radius:28px;background:var(--sf);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line);text-align:center}
+.pcard{position:relative;width:min(340px,100%);padding:28px 24px 22px;border-radius:28px;background:var(--sf);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line);text-align:center}
 .pcard .ava{width:min(200px,52vw);height:min(200px,52vw);margin:0 auto;font-size:64px;border-radius:50%;box-shadow:0 18px 50px -18px rgba(0,0,0,.7)}
 .pcard h2{margin:18px 0 2px;font-size:24px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.pcard .pc-h{font-size:14.5px;color:var(--ink2)}
 .pcard .pc-s{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px;border-radius:14px;background:var(--sf2);font-size:13.5px;color:var(--ink2)}.pcard .pc-s.gm{color:#3DD68C;background:rgba(61,214,140,.12)}
@@ -202,3 +202,6 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 .gms-q{display:flex;flex-wrap:wrap;gap:6px}.gms-q button{height:34px;padding:0 12px;border-radius:17px;background:var(--sf2);font-size:13px;color:var(--ink2)}.gms-q button:hover{color:var(--ink);background:var(--line2)}
 .gms-c{margin-top:14px}
 .pm [data-p=gms]{display:flex;align-items:center;gap:10px}
+
+/* profil kartını kapat (telefonda dışarı dokunmak tek yol olmasın) */
+.pc-x{position:absolute;top:10px;right:10px}

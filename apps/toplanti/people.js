@@ -108,7 +108,7 @@ const People=(()=>{
   function pcard(u){if(!u)return;$('.pcard-bg')?.remove();const mine=u===me(),p=mine?ST.me:ST.prof.get(u);if(!mine)watchProf(u);const n=(mine?ST.me?.n:nameOf(u))||p?.n||'Biri',fr=ST.friends.get(u)?.s==='ok';
     const st=mine?(p?.gm?'🎮 '+p.gm+' oynuyor':STN[ST.me?.st||'on']||'çevrimiçi'):seenTxt(u);
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');
-    bg.innerHTML=`<div class="pcard">${avatar(n,u,u)}<h2>${esc(n)}</h2>${p?.h?`<div class="pc-h">@${esc(p.hd||p.h)}</div>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}
+    bg.innerHTML=`<div class="pcard"><button class="sd-x pc-x" data-pc="x" aria-label="Kapat">${ic('x')}</button>${avatar(n,u,u)}<h2>${esc(n)}</h2>${p?.h?`<div class="pc-h">@${esc(p.hd||p.h)}</div>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}
       <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div></div>`;
     document.body.append(bg);if(!RM()){$('.pcard',bg).animate([{opacity:0,scale:.86},{opacity:1,scale:1}],{duration:340,easing:'cubic-bezier(.2,1.25,.35,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
     const close=()=>{document.removeEventListener('keydown',kd,true);if(RM()){bg.remove();return}bg.style.pointerEvents='none';$('.pcard',bg).animate([{opacity:1,scale:1},{opacity:0,scale:.92}],{duration:160,fill:'forwards'});bg.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});setTimeout(()=>bg.remove(),190)};
@@ -160,10 +160,10 @@ const People=(()=>{
       if(dm)return ring(k,m);
       toast(`${n} “${Chat.titleOf(k)}” grubunda ${v?'sesli ':''}toplantı başlattı`,'Katıl',()=>{C.direct={c:m.c,v:v?1:0};location.hash='oda='+m.c});return}
     if(dnd)return;
-    const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');return}
+    const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');B?.stackClear?.(ntag(dm,k));return}
     const who=nameOf(m.u)||m.n||'Biri',txt=m.k==='inv'?'Seni bir gruba ekledi':m.t;
     if(!(away()&&hubSeen())&&!viaPush(dm))B?.play('msg');
-    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:ntag(dm,k),icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
+    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:ntag(dm,k),stack:true,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
     if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}
     else if(C.in)toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
     else toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k))}
@@ -314,7 +314,7 @@ const People=(()=>{
       <p class="hint">Bağlantıyı alan herkes hesapsız, misafir olarak katılır. Kod: <b class="mono">${fmtCode(ST.inv)}</b></p>
       <button class="btn pri" data-p="wgo">${ic('video')}Toplantıya gir</button>`;if(!RM())el.animate([{opacity:0,translate:'0 -6px',scale:'.98'},{opacity:1,translate:'0 0',scale:'1'}],{duration:340,easing:'cubic-bezier(.2,1.1,.3,1)'})}
   async function copyInv(){const u=link(ST.inv);try{await navigator.clipboard.writeText(u);toast('Davet bağlantısı kopyalandı — istediğine gönder')}catch{const sp=$('.wi-u span');if(sp)getSelection().selectAllChildren(sp);toast('Kopyalanamadı — bağlantı seçili, Ctrl+C ile kopyala')}}
-  function openChat(k){const sh=shell();sh.classList.add('open');ST.open=k;const pane=$('#pane');pane.innerHTML='<div class="ch-host" id="chh"></div>';Chat.mount($('#chh'),k,'full');
+  function openChat(k){const sh=shell();sh.classList.add('open');ST.open=k;const pane=$('#pane');pane.innerHTML='<div class="ch-host" id="chh"></div>';Chat.mount($('#chh'),k,'full');try{Bil.stackClear(ntag(String(k).startsWith('dm:'),k))}catch{}
     document.title=Chat.titleOf(k)+' · Toplantı';paint();if(!RM()&&MOBILE===false&&innerWidth>760)pane.firstChild.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}
   function openDM(u){if(location.hash!=='#dm='+u){location.hash='dm='+u;return}
     /* zaten bu DM açıksa (ve sohbet listesi yerindeyse) yeniden kurma */

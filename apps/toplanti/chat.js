@@ -107,9 +107,12 @@ const Chat=(()=>{
     db().then(f=>{const d={u:m.u,n:m.n,t:m.t,at:FS.serverTimestamp(),re:{}};if(m.rp)d.rp=m.rp;if(m.k==='game'){d.k='game';d.g=m.g}else if(m.k){d.k=m.k;d.c=m.c}if(m.f)d.f=m.f;
       return col(f,code,'msgs').doc(m.id).set(d)}).catch(e=>{console.warn('mesaj',e);s.fail.set(m.id,1);const x=s.msgs.get(m.id);if(x)x.pend=false;sched(code)})}
   /* oyun hamlesi: önce ekranda (anında), sonra Firestore işlemiyle (iki kişi aynı anda basarsa biri kazanır) */
-  function gameTx(code,id,fn){const s=room(code),m=s.msgs.get(id);if(m){const g=fn(m.g);if(!g)return Promise.resolve(null);m.g=g;sched(code)}
+  function gameTx(code,id,fn){const s=room(code),m=s.msgs.get(id);let before=null,opt=null;if(m){const g=fn(m.g);if(!g)return Promise.resolve(null);before=m.g;opt=g;m.g=g;sched(code)}
+    /* sunucu hamleyi kabul etmezse (sıra değişmiş, rakip önce oynamış) ekrandaki tahmini hamleyi geri al → tahta sunucuyla aynı kalır */
+    const undo=()=>{if(m&&m.g===opt&&before){m.g=before;sched(code)}};
     return db().then(f=>f.runTransaction(async tx=>{const r=col(f,code,'msgs').doc(id),d=await tx.get(r);if(!d.exists)return null;const g=fn(d.data().g);if(g)tx.update(r,{g});return g}))
-      .catch(e=>{console.warn('oyun',e);toast('Hamle gönderilemedi — tekrar dene');return null})}
+      .then(g=>{if(!g)undo();return g})
+      .catch(e=>{console.warn('oyun',e);undo();toast('Hamle gönderilemedi — tekrar dene');return null})}
   function react(code,id,e){const s=room(code),m=s.msgs.get(id);if(!m)return;const cur=m.re?.[uid];m.re={...m.re};if(cur===e)delete m.re[uid];else m.re[uid]=e;sched(code);if(cur!==e)useEmo(e);
     db().then(f=>col(f,code,'msgs').doc(id).update({['re.'+uid]:cur===e?FS.delete():e})).catch(()=>toast('Tepki gönderilemedi.'))}
   let tyAt=0;function typing(code,on){const now=Date.now();if(on&&now-tyAt<3500)return;if(!on&&!tyAt)return;tyAt=on?now:0;

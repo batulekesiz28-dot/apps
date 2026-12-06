@@ -21,7 +21,10 @@ async function tpPush(d){const m=d&&d.message||{};
   if((/^#oda=/.test(h)||h==='#test-call')&&(m.priority|0)>=5){const id=++TPRING,opt={body,tag:'tp-call',icon,badge:tpApp()+'icon-192.png',data:{url},requireInteraction:true,renotify:true,silent:false,vibrate:[700,300,700,300,700],actions:[{action:'yes',title:'Aç'},{action:'no',title:'Reddet'}]};
     for(let i=0;i<10&&TPRING===id;i++){await self.registration.showNotification(title,opt);await tpWait(3500)}
     if(TPRING===id){TPRING=0;await tpClose('tp-call');return self.registration.showNotification('Cevapsız arama',{body:title.replace(/ arıyor$/,'')+' aradı',tag:'tp-miss',icon,data:{url:tpApp()}})}return}
-  return self.registration.showNotification(title,{body,tag:'tp-'+h.slice(1,60),icon,badge:tpApp()+'icon-192.png',data:{url},renotify:true,silent:false,vibrate:[200,100,200]})}
+  /* aynı sohbetten gelenler alt alta birikir (ekrandaki bildirim varsa gövdesine eklenir, en çok 5 satır) — yoksa yeni mesaj öncekini siliyordu */
+  const tag='tp-'+h.slice(1,60);let lines=[];try{const o=(await self.registration.getNotifications({tag}))[0];if(o&&o.body)lines=String(o.body).split('\n')}catch{}
+  if(lines[lines.length-1]!==body)lines.push(body);
+  return self.registration.showNotification(title,{body:lines.slice(-5).join('\n'),tag,icon,badge:tpApp()+'icon-192.png',data:{url},renotify:true,silent:false,vibrate:[200,100,200]})}
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch{try{d={message:{message:e.data.text()}}}catch{}}e.waitUntil(tpPush(d))});
 self.addEventListener('notificationclose',e=>{if(e.notification.tag==='tp-call')TPRING=0});
 self.addEventListener('notificationclick',e=>{if(e.notification.tag==='tp-call'){TPRING=0;if(e.action==='no'){e.notification.close();return}}});

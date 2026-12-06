@@ -40,7 +40,11 @@ const Games=(()=>{
   function act(code,id,fn){return Chat.gameTx(code,id,g=>valid(g)?fn(clone(g)):null)}
 
   /* ── kart ── */
+  /* son çizilen tahta (oyun başına): sohbet listesi her değişiklikte baştan çizildiği için animasyon SADECE yeni konan taşta oynar
+     — yoksa her yeniden çizimde bütün taşlar yeniden düşüyor, oyun baştan başlıyor gibi görünüyordu */
+  const DRAWN=new Map();
   function card(m,code){const g=m.g;if(!valid(g))return`<span class="ch-t">${esc(m.t)}</span>`;
+    const pv=DRAWN.get(m.id);DRAWN.set(m.id,{b:g.b,w:g.w});const nw=i=>pv&&pv.b[i]!==g.b[i]?' nw':'';
     const s=seat(g),you=s>=0,wait=!g.p[1],nm=i=>g.p[i]===me()?'Sen':esc(g.n[i]||'Rakip'),done=!!g.w;
     let st;if(wait)st=g.p[0]===me()?'Rakip bekleniyor…':`${nm(0)} meydan okuyor`;
       else if(done)st=g.w==='d'?'Berabere 🤝':g.w===me()?'🏆 Kazandın!':`🏆 ${esc(g.n[g.p.indexOf(g.w)]||'Rakip')} kazandı`;
@@ -48,12 +52,12 @@ const Games=(()=>{
       else st=you&&g.x===s?'Sıra sende':`${nm(g.x)} oynuyor…`;
     const myTurn=you&&!done&&!wait&&g.x===s;let board='';
     if(g.t==='xox'){const r=xoxWin(g.b),win=new Set(r?.[1]||[]);
-      board=`<div class="gm-b gm-xox" role="grid" aria-label="XOX tahtası">${[...g.b].map((c,i)=>`<button data-gm="mv" data-i="${i}" class="${c==='X'?'x':c==='O'?'o':''}${win.has(i)?' w':''}" ${myTurn&&c==='.'?'':'disabled'} aria-label="${c==='.'?'Boş kare '+(i+1):c+' '+(i+1)}">${c==='X'?'✕':c==='O'?'◯':''}</button>`).join('')}</div>`}
+      board=`<div class="gm-b gm-xox" role="grid" aria-label="XOX tahtası">${[...g.b].map((c,i)=>`<button data-gm="mv" data-i="${i}" class="${c==='X'?'x':c==='O'?'o':''}${c!=='.'?nw(i):''}${win.has(i)?' w':''}" ${myTurn&&c==='.'?'':'disabled'} aria-label="${c==='.'?'Boş kare '+(i+1):c+' '+(i+1)}">${c==='X'?'✕':c==='O'?'◯':''}</button>`).join('')}</div>`}
     else if(g.t==='c4'){const r=c4Win(g.b),win=new Set(r?.[1]||[]);
       /* her sütun tek düğme (büyük dokunma alanı), içinde 6 taş */
-      board=`<div class="gm-b gm-c4" aria-label="Dört Bağla tahtası">${[0,1,2,3,4,5,6].map(c=>`<button data-gm="mv" data-i="${c}" ${myTurn&&g.b[c]==='.'?'':'disabled'} aria-label="Sütun ${c+1}">${[0,1,2,3,4,5].map(r=>{const k=r*7+c,v=g.b[k];return`<i class="${v==='R'?'r':v==='Y'?'y':''}${win.has(k)?' w':''}"></i>`}).join('')}</button>`).join('')}</div>`}
+      board=`<div class="gm-b gm-c4" aria-label="Dört Bağla tahtası">${[0,1,2,3,4,5,6].map(c=>`<button data-gm="mv" data-i="${c}" ${myTurn&&g.b[c]==='.'?'':'disabled'} aria-label="Sütun ${c+1}">${[0,1,2,3,4,5].map(r=>{const k=r*7+c,v=g.b[k];return`<i class="${v==='R'?'r':v==='Y'?'y':''}${v!=='.'?nw(k):''}${win.has(k)?' w':''}"></i>`}).join('')}</button>`).join('')}</div>`}
     else{const a=g.m?.[g.p[0]],b=g.m?.[g.p[1]];
-      board=done?`<div class="gm-tr"><span><i>${K[a]?.[0]||'?'}</i><small>${nm(0)}</small></span><b>vs</b><span><i>${K[b]?.[0]||'?'}</i><small>${nm(1)}</small></span></div>`
+      board=done?`<div class="gm-tr${pv&&!pv.w?' nw':''}"><span><i>${K[a]?.[0]||'?'}</i><small>${nm(0)}</small></span><b>vs</b><span><i>${K[b]?.[0]||'?'}</i><small>${nm(1)}</small></span></div>`
         :`<div class="gm-tk">${Object.entries(K).map(([k,[e,n]])=>`<button data-gm="pk" data-v="${k}" class="${g.m?.[me()]===k?'on':''}" ${you&&!wait&&!g.m?.[me()]?'':'disabled'} aria-label="${n}"><i>${e}</i><small>${n}</small></button>`).join('')}</div>`}
     const sc=done&&g.sc?Object.entries(g.sc).filter(([k])=>k==='d'||g.p.includes(k)).map(([k,v])=>k==='d'?`Berabere ${v}`:`${k===me()?'Sen':esc(g.n[g.p.indexOf(k)]||'')} ${v}`).join(' · '):'';
     const foot=wait&&g.p[0]!==me()?`<button class="gm-go" data-gm="join">Katıl ve oyna</button>`:done&&you?`<button class="gm-go" data-gm="again">Rövanş</button>`:'';

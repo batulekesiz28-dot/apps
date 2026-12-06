@@ -5,11 +5,17 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-06 (Hesap B, devralırken yazıldı)
-**Son commit:** `28289cf` — Toplantı: bildirim aktarıcısı kuruldu (relay.json, KV kimliği)
+**Son güncelleme:** 2026-12-08 (Hesap B)
+**Son commit:** bu commit — Toplantı: oyun yeniden başlama, bildirim, geri tuşu düzeltmeleri
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`) — Teams/Zoom benzeri görüntülü görüşme + sohbet uygulaması. Hata düzeltme aşaması.
+
+## Son biten işler (Hesap B, 8 Aralık)
+- Mini oyunlar “sürekli baştan başlıyordu”: sohbet her yenilenişte bütün taş animasyonları yeniden oynuyordu → sadece yeni taş canlanıyor.
+- Bildirim sadece ilk mesajda geliyordu (45 sn aralık) → 6 sn, arada gelenler “N yeni mesaj” olarak gidiyor; aynı sohbetin mesajları bildirimde birikiyor.
+- Telefonda geri tuşu açık pencereyi kapatıyor; profil kartına × geldi.
+- Tarayıcıyla ekran denetimi bu oturumda çalıştırılamadı (izin engeli) → kullanıcı gerçek cihazda denemeli.
 
 ## Son biten işler (Hesap A, 6 Aralık akşamı)
 - Bildirim aktarıcısı (Cloudflare Worker `tools/push-relay`) kuruldu, canlıda denendi: uygulama kapalıyken de mesaj/arama bildirimi geliyor (`toplanti-push.lekesiz.workers.dev`).
@@ -25,7 +31,8 @@
 - GIF araması için kullanıcının ücretsiz GIPHY anahtarı girmesi gerekiyor.
 
 ## Sıradaki adım
-- Kullanıcıya hangi hatanın hâlâ sürdüğünü sor / kullanıcının yeni bildirdiği hatadan devam et.
+- Kullanıcı üç düzeltmeyi gerçek cihazda denesin; geri butonu eksik başka ekran söylerse oradan devam.
+- İmkân olunca `python3 audit/run.py toplanti` ile ekran denetimi.
 
 ## Token tasarrufu ayarları
 - Kullanıcının bilgisayarında (`%USERPROFILE%\.claude\settings.json`) RTK kancası + caveman eklentisi var; aynısı repoda `.claude/settings.json`.

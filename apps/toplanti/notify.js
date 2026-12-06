@@ -39,7 +39,13 @@ const Bil=(()=>{
   /* ── tarayıcı bildirimi ── */
   const can=()=>'Notification' in window,perm=()=>can()?Notification.permission:'unsupported';
   async function ask(){if(!can())return'unsupported';try{return await Notification.requestPermission()}catch{return perm()}}
-  async function show(title,body,o={}){if(perm()!=='granted')return false;const url=o.url||location.href,opt={body:String(body||'').slice(0,180),tag:o.tag||'toplanti',renotify:true,icon:o.icon||'icon-192.png',badge:'icon-192.png',data:{url},requireInteraction:!!o.sticky,silent:o.silent??(cfg().on&&audible()),vibrate:o.vibrate||[180,90,180]};
+  /* aynı kişiden art arda gelen mesajlar tek bildirimde alt alta birikir (WhatsApp gibi); yoksa her yeni bildirim öncekinin yerine geçip
+     önceki mesaj kayboluyordu. Sohbet açılınca (stackClear) ya da 10 dk sessizlikte sıfırlanır. */
+  const STK=new Map();
+  function stack(tag,line){line=String(line||'').trim();const now=Date.now();let s=STK.get(tag);if(!s||now-s.at>10*60e3)s={l:[],at:now};
+    if(line&&s.l[s.l.length-1]!==line)s.l.push(line);s.l=s.l.slice(-5);s.at=now;STK.set(tag,s);return s.l.join('\n')}
+  function stackClear(tag){if(tag)STK.delete(tag);else STK.clear();if(tag)closeTag(tag)}
+  async function show(title,body,o={}){if(perm()!=='granted')return false;if(o.stack)body=stack(o.tag||'toplanti',body);const url=o.url||location.href,opt={body:String(body||'').slice(-400),tag:o.tag||'toplanti',renotify:true,icon:o.icon||'icon-192.png',badge:'icon-192.png',data:{url},requireInteraction:!!o.sticky,silent:o.silent??(cfg().on&&audible()),vibrate:o.vibrate||[180,90,180]};
     try{const r=navigator.serviceWorker&&await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(r,800))]);if(r?.showNotification){await r.showNotification(title,opt);return true}}catch{}
     try{const n=new Notification(title,opt);n.onclick=()=>{try{focus();parent.focus?.()}catch{}if(o.url)location.href=o.url;n.close()};return true}catch{return false}}
   navigator.serviceWorker?.addEventListener?.('message',e=>{const u=e.data?.tpGo;if(u&&typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}});
@@ -61,7 +67,12 @@ const Bil=(()=>{
     catch{RL={url:RL?.url||'',key:RL?.key||'',at:Date.now()-(RL?.url?5.5:.5)*3600e3}}
     put('toplanti:relay',RL);return RL.url?RL:null}
   const jpost=(u,d)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-  async function ping(topic,o){if(!/^tp[a-z0-9]{18,40}$/.test(topic||''))return false;const key=topic+'|'+(o.key||'');const gap=o.gap??30e3;if(Date.now()-(last.get(key)||0)<gap)return false;last.set(key,Date.now());
+  /* aralık içinde gelenler YUTULMAZ: aralık bitince en sonuncusu (birden çoksa “N yeni mesaj”) gönderilir — eskiden art arda yazılan
+     mesajlarda sadece ilki bildirim oluyordu */
+  const PEND=new Map();
+  async function ping(topic,o){if(!/^tp[a-z0-9]{18,40}$/.test(topic||''))return false;const key=topic+'|'+(o.key||'');const gap=o.gap??30e3,since=Date.now()-(last.get(key)||0);
+    if(since<gap){const p=PEND.get(key)||{n:0};p.n++;p.o=o;if(!p.t)p.t=setTimeout(()=>{PEND.delete(key);last.delete(key);ping(topic,{...p.o,gap:0,body:p.n>1?`${p.n} yeni mesaj · ${p.o.body||''}`:p.o.body})},gap-since+50);PEND.set(key,p);return true}
+    last.set(key,Date.now());
     const m={title:String(o.title||'Toplantı').slice(0,80),message:String(o.body||'').slice(0,300)||' ',priority:o.prio||3,click:o.url||undefined,icon:o.icon&&/^https:/.test(o.icon)?o.icon:undefined};
     let rs=0;const R=await relay();
     if(R)try{const r=await jpost(R.url+'/send',{topic,...m});const j=await r.json().catch(()=>({}));if(j.sent>0&&(o.prio||3)<5)return true;rs=j.sent>0?true:r.ok?0:r.status}catch{}
@@ -102,4 +113,4 @@ const Bil=(()=>{
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

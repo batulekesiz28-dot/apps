@@ -13,7 +13,7 @@ service cloud.firestore {
     // mesaj biçimi (grup ve özel mesaj aynı): u yazan, n ad, t metin, at sunucu zamanı, re tepkiler (ilk yazışta boş), rp yanıt, k/c kart (arama / gruba davet)
     function msgOK(id) {
       return id.matches('^[a-z0-9]{12,32}$')
-        && d().keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp', 'k', 'c'])
+        && d().keys().hasOnly(['u', 'n', 't', 'at', 're', 'rp', 'k', 'c', 'f'])
         && d().keys().hasAll(['u', 'n', 't', 'at', 're'])
         && d().n is string && d().n.size() <= 40
         && d().t is string && d().t.size() > 0 && d().t.size() <= 4000
@@ -25,7 +25,24 @@ service cloud.firestore {
             && d().rp.n is string && d().rp.n.size() <= 40
             && d().rp.t is string && d().rp.t.size() <= 300))
         && (!('k' in d()) || (d().k in ['call', 'inv'] && d().c is string && d().c.matches('^[A-Z0-9]{6}$')))
-        && (!('c' in d()) || 'k' in d());
+        && (!('c' in d()) || 'k' in d())
+        && (!('f' in d()) || fileOK(d().f));
+    }
+    // dosya bilgisi: ad, boyut (en çok 25 MB), tür, en-boy, küçük resim (≤60 KB dataURL), kimlik, parça sayısı
+    function fileOK(f) {
+      return f is map && f.keys().hasOnly(['nm', 'sz', 'ty', 'w', 'h', 'th', 'id', 'np']) && f.keys().hasAll(['nm', 'sz', 'ty', 'id', 'np'])
+        && f.nm is string && f.nm.size() > 0 && f.nm.size() <= 200
+        && f.sz is int && f.sz >= 0 && f.sz <= 26214400
+        && f.ty is string && f.ty.size() <= 100
+        && (!('w' in f) || (f.w is int && f.w >= 0 && f.w <= 20000))
+        && (!('h' in f) || (f.h is int && f.h >= 0 && f.h <= 20000))
+        && (!('th' in f) || (f.th is string && f.th.size() <= 61440 && (f.th == '' || f.th.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'))))
+        && f.id is string && f.id.matches('^[a-z0-9]{12,32}$')
+        && f.np is int && f.np >= 1 && f.np <= 40;
+    }
+    // dosya parçası: <dosya kimliği>_<sıra> {d base64}; sadece oluşturulur, değiştirilemez, silinemez, listelenemez
+    function partOK(pid) {
+      return pid.matches('^[a-z0-9]{12,32}_[0-9]{1,2}$') && d().keys().hasOnly(['d']) && d().d is string && d().d.size() > 0 && d().d.size() <= 1000000;
     }
     function reOnly() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['re'])
@@ -49,6 +66,10 @@ service cloud.firestore {
         allow create: if roomOK() && msgOK(id) && whoOK(d().u);
         allow update: if roomOK() && reOnly();
       }
+      match /files/{pid} {
+        allow get: if roomOK();
+        allow create: if roomOK() && partOK(pid);
+      }
       match /seen/{uid} {
         allow get, list: if roomOK();
         allow create, update: if roomOK() && whoOK(uid) && seenOK();
@@ -65,14 +86,16 @@ service cloud.firestore {
     match /toplanti_users/{u} {
       allow get: if signed();
       allow create, update: if signed() && request.auth.uid == u
-        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at'])
+        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl'])
         && d().n is string && d().n.size() > 0 && d().n.size() <= 40
         && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
         && getAfter(/databases/$(database)/documents/toplanti_handles/$(d().h)).data.u == u
         && (!('ph' in d()) || (d().ph is string && d().ph.size() <= 150000
             && (d().ph == '' || d().ph.matches('^(data:image/(jpeg|png|webp);base64,|https://)[^\\s"<>]*$'))))
         && (!('on' in d()) || d().on is timestamp)
-        && (!('at' in d()) || d().at is timestamp);
+        && (!('at' in d()) || d().at is timestamp)
+        && (!('st' in d()) || d().st in ['', 'busy', 'dnd'])
+        && (!('cl' in d()) || d().cl is timestamp);
 
       // Arkadaşlık: iki tarafa birlikte yazılır. Kendi listene: istek gönder (out), sana gelen isteği kabul et (ok).
       // Karşı tarafın listesine: istek bırak (in, sadece yoksa), onun isteğini kabul et (out → ok). Her iki taraf da silebilir.
@@ -111,6 +134,10 @@ service cloud.firestore {
         allow get, list: if inPair();
         allow create: if inPair() && msgOK(id) && d().u == request.auth.uid && friends();
         allow update: if inPair() && reOnly();
+      }
+      match /files/{pid} {
+        allow get: if inPair();
+        allow create: if inPair() && partOK(pid) && friends();
       }
       match /seen/{uid} {
         allow get, list: if inPair();

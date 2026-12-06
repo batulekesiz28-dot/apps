@@ -152,3 +152,48 @@
 /* grup adı penceresi */
 .ch-pop.ch-rnp{padding:14px;width:min(320px,calc(100vw - 24px))}
 .ch-rn label{display:block;font-size:13px;font-weight:600;color:var(--ink3)}.ch-rn .in{margin:8px 0 10px}.ch-rn .btn{width:100%;height:44px}
+
+/* ── dosya ve fotoğraf ── */
+.ch-at{cursor:pointer}
+.ch-at:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ch-m.fm .ch-b{padding:4px 4px 6px;min-width:0}
+.ch-m.fm .ch-t{display:block;padding:6px 8px 0}
+.ch-m.fm .ch-meta{padding-right:6px}
+.ch-ph{position:relative;display:block;width:min(300px,62vw);max-height:420px;overflow:hidden;border-radius:14px;background:var(--sf2);cursor:zoom-in;transition:filter .15s}
+.ch-ph:hover{filter:brightness(1.06)}
+.ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-ph.vid{cursor:pointer}
+.ch-pl{position:absolute;inset:50% auto auto 50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ch-pl::after{content:'';position:absolute;left:20px;top:15px;border:11px solid transparent;border-left:17px solid #fff;border-right:0}
+.ch-up{position:absolute;left:10px;right:10px;bottom:10px;height:4px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}
+.ch-up i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .25s}
+.ch-fl{position:relative;display:flex;align-items:center;gap:10px;min-width:min(260px,60vw);padding:8px 8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}
+.ch-fi{position:relative;width:40px;height:46px;flex:none;display:grid;place-items:center;color:var(--ink2)}
+.ch-fi .i{width:40px;height:46px;stroke-width:1.3}
+.ch-fi em{position:absolute;bottom:9px;font:700 9.5px/1 var(--font);font-style:normal;letter-spacing:.02em;color:var(--ink)}
+.ch-fx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ch-fx b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-fx small{font-size:12px;color:var(--ink2)}
+.ch-fd{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--ink);transition:background .15s,scale .2s var(--spring)}
+.ch-fd:hover{background:rgba(255,255,255,.18)}.ch-fd:active{scale:.92}
+.ch-fl .ch-up{bottom:3px}
+.ch-drop::after{content:'Bırak, gönderilsin';position:absolute;inset:8px;z-index:5;display:grid;place-items:center;border:2px dashed var(--acc);border-radius:18px;background:color-mix(in srgb,var(--bg) 80%,transparent);font-size:16px;font-weight:600;color:var(--ink);pointer-events:none}
+.ch-drop{position:relative}
+/* görüntüleyici */
+.ch-vw{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;background:rgba(6,7,10,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ch-vwb{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));color:#fff}
+.ch-vwb span{flex:1;min-width:0;display:flex;flex-direction:column}.ch-vwb b{font-size:15px}.ch-vwb small{font-size:12.5px;color:rgba(255,255,255,.7)}
+.ch-vwb button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .15s}.ch-vwb button:hover{background:rgba(255,255,255,.12)}
+.ch-vwi{flex:1;min-height:0;display:grid;place-items:center;padding:8px 16px 16px}
+.ch-vwi img,.ch-vwi video{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.ch-vwc{margin:0;padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:15px}
+/* sohbette arama */
+.ch-sr{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;padding-top:env(safe-area-inset-top);background:var(--bg2)}
+.ch-hd{position:relative}
+.ch-sr>span{color:var(--ink3);display:grid;place-items:center;width:28px}
+.ch-sr input{flex:1;min-width:0;height:42px;border:0;background:transparent;color:var(--ink);font:16px var(--font);outline:0}
+.ch-sr output{font-size:12.5px;color:var(--ink2);min-width:34px;text-align:right}
+.ch-sr button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);transition:background .15s}.ch-sr button:hover{background:var(--sf);color:var(--ink)}
+.ch-t mark{background:#E8C547;color:#111;border-radius:3px;padding:0 1px}
+.ch-m.qh:not(.qc) .ch-b{opacity:.85}
+.ch-m.qc .ch-b{box-shadow:0 0 0 2px #E8C547}

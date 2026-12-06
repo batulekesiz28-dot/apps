@@ -264,15 +264,15 @@ html[data-motion=off] .oc,html[data-motion=off] .oc-a::after{animation:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261206q">
-<link rel="stylesheet" href="people.css?v=20261206q">
+<link rel="stylesheet" href="chat.css?v=20261206s">
+<link rel="stylesheet" href="people.css?v=20261206s">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="chat.js?v=20261206q"></script>
-<script src="people.js?v=20261206q"></script>
+<script src="chat.js?v=20261206s"></script>
+<script src="people.js?v=20261206s"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261206q"></script>
 <script src="vox.js?v=20261206q"></script>
@@ -644,20 +644,20 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
   C.name=($('#nm')?.value||C.name||'').trim()||'Misafir';lss('toplanti:name',C.name==='Misafir'?'':C.name);
   ensureCtx();if(!L.raw&&L.micOn)await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false});
   try{C.es?.close();C.es=await subscribe(C.code,onSig)}catch(e){if(lm){lm.textContent=e.message;lm.className='msg err'}if(b)b.disabled=false;return}
-  C.in=true;C.t0=Date.now();C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
+  C.in=true;C.t0=Date.now();try{People.callState(true)}catch{}C.unread=0;C.pin='';C.side='';Chat.track(C.code);Chat.watch(C.code,300);
   C.bye=`${rid().slice(0,6)}|0|1|${await pack({t:'bye',from:me,name:C.name})}`;
   sig({t:'hello'}).catch(e=>toast('Eşleşme mesajı gönderilemedi: '+e.message));callUI();
   /* kaçan "merhaba"lar için: yalnızsan bir iki kez daha */
   [3500,10000].forEach(ms=>setTimeout(()=>{if(C.in&&!P.size)sig({t:'hello'}).catch(()=>{})},ms));
   try{C.lock=await navigator.wakeLock?.request('screen')}catch{}}
 /* doğrudan arama (arkadaşı ara / gelen aramayı kabul et): hazırlık ekranı yok; arayan tarafta küçük “aranıyor” penceresi, × ile kapanır */
-async function direct(code,d){C.code=code;document.title='Toplantı · '+fmtCode(code);if(d.n)outCall(d);
+async function direct(code,d){C.code=code;document.title='Toplantı · '+fmtCode(code);if(d.v&&L.camOn){L.camOn=false;const t=L.cam;L.cam=null;t?.stop()}if(d.n)outCall(d);
   await Promise.all([L.raw?null:buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false}),L.camOn&&!L.cam?buildCam().catch(e=>{L.camErr=errTxt(e,'Kamera');L.camOn=false}):null]);
   if(L.proc)L.proc.enabled=L.micOn;if(C.code!==code||C.in)return;
   await enter();if(!C.in){ocClose();toast('Bağlanılamadı — tekrar dene');lobby(code);return}
   if(L.micErr||L.camErr)toast([L.camErr,L.micErr].filter(Boolean).join(' '))}
 function outCall(d){ocClose(true);const el=document.createElement('div');el.className='oc';el.setAttribute('role','status');
-  el.innerHTML=`<div class="oc-a">${avatar(d.n||'?','oc',d.u)}</div><div class="oc-t"><b>${esc(d.n||'')}</b><span id="ocS">${d.grp?'Gruba haber verildi…':'Aranıyor…'}</span></div><button class="oc-x" aria-label="Kapat" data-tip="Kapat">${ic('x')}</button>`;
+  el.innerHTML=`<div class="oc-a">${avatar(d.n||'?','oc',d.u)}</div><div class="oc-t"><b>${esc(d.n||'')}</b><span id="ocS">${d.grp?'Gruba haber verildi…':d.st==='dnd'?'Rahatsız etmeyin açık — arama çalmayacak':d.st==='call'?'Başka bir görüşmede — aranıyor…':d.v?'Sesli aranıyor…':'Aranıyor…'}</span></div><button class="oc-x" aria-label="Kapat" data-tip="Kapat">${ic('x')}</button>`;
   document.body.appendChild(el);$('.oc-x',el).addEventListener('click',()=>ocClose());const t0=Date.now();
   C.oc=setInterval(()=>{if(!C.in&&Date.now()-t0>4e3&&!$('.call')){ocClose();return}if(P.size){ocClose();return}
     if(Date.now()-t0>45e3){const s=$('#ocS');if(s&&!s.dataset.late){s.dataset.late=1;s.textContent=d.grp?'Henüz kimse katılmadı':'Cevap yok — bekleyebilirsin'}}},400)}
@@ -832,7 +832,7 @@ function toast(msg,act,fn){$('.toast')?.remove();const t=document.createElement(
   clearTimeout(TT);TT=setTimeout(()=>t.remove(),act?7000:3600)}
 
 /* ── ayrılma ── */
-function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.remove();document.body.classList.remove('has-mbar');if(Rec.on)Rec.stop();C.in=false;P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){ocClose(true);if(!C.in)return;Sfx.stopAll();$('#mbar')?.remove();document.body.classList.remove('has-mbar');if(Rec.on)Rec.stop();C.in=false;try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}

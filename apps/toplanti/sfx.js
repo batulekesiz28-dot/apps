@@ -79,6 +79,7 @@ const Sfx=(()=>{
     return`<button class="fx-b${on?' on':''}${cap?' cap':''}" data-fx="${esc(x.id)}" aria-label="${esc(x.n)}${k?' — tuş '+esc(kbd(k)):''}"><i>${x.e}</i><span>${esc(x.n)}</span>${cap?'<kbd class="w">Tuşa bas…</kbd>':k?`<kbd>${esc(kbd(k))}</kbd>`:ST.edit?'<kbd class="n">Tuş yok</kbd>':''}${x.own&&ST.edit?`<em data-fxdel="${esc(x.id)}" role="button" aria-label="${esc(x.n)} sil">×</em>`:''}</button>`}
   function popHTML(){return`<div class="fx-h"><b>Ses efektleri</b><label class="fx-v" data-tip="Ses düzeyi">${ic('wave')}<input type="range" min="0" max="100" value="${Math.round(CF().vol*100)}" aria-label="Efekt ses düzeyi" id="fxVol"></label>
       <button class="fx-e${ST.edit?' on':''}" data-fxedit aria-pressed="${ST.edit}">${ST.edit?'Bitti':'Tuş ata'}</button></div>
+    ${!ST.edit&&typeof Vox!=='undefined'?Vox.html():''}
     ${ST.edit?'<p class="fx-n">Bir efekte dokun, sonra atamak istediğin tuşa bas. Silmek için ⌫.</p>':''}
     <div class="fx-g">${BUILT.map(padHTML).join('')}${ST.own.map(padHTML).join('')}<label class="fx-b fx-add"><i>＋</i><span>Ses ekle</span><input type="file" accept="audio/*" multiple hidden id="fxFile"></label></div>
     <p class="fx-f">Herkes duyar. Tuşlar yazı yazmıyorken çalışır. Eklediğin sesler sadece bu cihazda kalır.</p>`}
@@ -87,14 +88,16 @@ const Sfx=(()=>{
   function pulse(id){const b=ST.pop&&$(`[data-fx="${CSS.escape(id)}"]`,ST.pop);if(b&&!RM())b.animate([{scale:'1'},{scale:'.9'},{scale:'1.04'},{scale:'1'}],{duration:380,easing:'cubic-bezier(.3,1.4,.5,1)'})}
   function open(btn){if(ST.pop){close();return}const p=document.createElement('div');p.className='fxp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Ses efektleri');ST.pop=p;document.body.append(p);
     paintPop();place(btn);btn?.setAttribute('aria-pressed','true');
-    p.addEventListener('click',e=>{const d=e.target.closest('[data-fxdel]');if(d){e.preventDefault();e.stopPropagation();delOwn(d.dataset.fxdel);return}
+    p.addEventListener('click',async e=>{const v=e.target.closest('[data-vox]');if(v){await Vox.set(v.dataset.vox);paintPop();return}
+      if(e.target.closest('[data-voxmon]')){if(typeof monSet==='function'){await monSet(!L.monWant);const m=$('[data-a=mon]');if(m)m.setAttribute('aria-checked',!!L.monWant)}paintPop();return}
+      const d=e.target.closest('[data-fxdel]');if(d){e.preventDefault();e.stopPropagation();delOwn(d.dataset.fxdel);return}
       if(e.target.closest('[data-fxedit]')){ST.edit=!ST.edit;ST.cap='';paintPop();return}
       const b=e.target.closest('[data-fx]');if(!b)return;const id=b.dataset.fx;if(ST.edit){ST.cap=ST.cap===id?'':id;paintPop();return}play(id)});
     p.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-fx]');if(!b)return;e.preventDefault();ST.edit=true;ST.cap=b.dataset.fx;paintPop()});
     if(!RM())p.animate([{opacity:0,translate:'0 12px',scale:'.96'},{opacity:1,translate:'0 0',scale:'1'}],{duration:320,easing:'cubic-bezier(.2,1.2,.4,1)'});
     setTimeout(()=>addEventListener('pointerdown',outside,true),0)}
   function outside(e){if(!ST.pop)return;if(e.target.closest('.fxp,[data-a=sfx]'))return;close()}
-  function place(btn){const p=ST.pop,r=(btn||$('[data-a=sfx]'))?.getBoundingClientRect();if(!p||!r)return;const w=Math.min(380,innerWidth-16);p.style.width=w+'px';
+  function place(btn){const p=ST.pop,r=(btn||$('[data-a=sfx]'))?.getBoundingClientRect();if(!p||!r)return;const w=Math.min(420,innerWidth-16);p.style.width=w+'px';
     p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';p.style.bottom=(innerHeight-r.top+10)+'px'}
   function close(now){const p=ST.pop;if(!p)return;ST.pop=null;ST.cap='';ST.edit=false;removeEventListener('pointerdown',outside,true);$('[data-a=sfx]')?.setAttribute('aria-pressed','false');
     if(now||RM())p.remove();else{p.style.pointerEvents='none';p.animate([{opacity:1},{opacity:0,translate:'0 8px',scale:'.97'}],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=()=>p.remove();setTimeout(()=>p.remove(),400)}}

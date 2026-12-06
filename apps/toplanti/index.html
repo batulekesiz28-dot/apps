@@ -45,6 +45,7 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .fx-e{height:32px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sf2);color:var(--ink)}.fx-e.on{background:var(--acc);color:#0B0C10}
 .fx-n{font-size:13px;color:var(--ink2);margin:-4px 0 10px}
 .fx-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vx{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}.vx-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.vx-h b{font-size:15px;font-weight:600}.vx-h span{flex:1;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vx-m{height:32px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:500;background:var(--sf);color:var(--ink2);transition:background .15s,color .15s,scale .25s var(--spring)}.vx-m:hover{background:var(--sf2);color:var(--ink)}.vx-m.on{background:color-mix(in srgb,var(--ok) 22%,var(--sf));color:var(--ink)}.vx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.vx-b{min-width:0;height:66px;padding:4px 2px;border-radius:14px;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink);transition:background .15s,scale .25s var(--spring),box-shadow .2s}.vx-b:hover{background:var(--sf2);scale:1.04}.vx-b:active{scale:.95}.vx-b i{font-style:normal;font-size:24px;line-height:1.1;transition:scale .3s var(--spring)}.vx-b:hover i{scale:1.15}.vx-b span{font-size:12px;font-weight:500;max-width:100%;text-align:center;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vx-b.on{background:var(--sf3);box-shadow:inset 0 0 0 2px var(--ok)}@media(max-width:480px){.vx-m{height:40px}}
 .fx-b{position:relative;height:84px;border-radius:16px;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;color:var(--ink);cursor:pointer;transition:background .15s,scale .25s var(--spring),box-shadow .2s}
 .fx-b:hover{background:var(--sf2);scale:1.03}.fx-b:active{scale:.95}.fx-b i{font-style:normal;font-size:26px;line-height:1.1;transition:scale .3s var(--spring)}.fx-b:hover i{scale:1.15}
 .fx-b span{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -263,17 +264,18 @@ html[data-motion=off] .oc,html[data-motion=off] .oc-a::after{animation:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261206o">
-<link rel="stylesheet" href="people.css?v=20261206o">
+<link rel="stylesheet" href="chat.css?v=20261206q">
+<link rel="stylesheet" href="people.css?v=20261206q">
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="chat.js?v=20261206o"></script>
-<script src="people.js?v=20261206o"></script>
-<script src="record.js?v=20261206o"></script>
-<script src="sfx.js?v=20261206o"></script>
+<script src="chat.js?v=20261206q"></script>
+<script src="people.js?v=20261206q"></script>
+<script src="record.js?v=20261206q"></script>
+<script src="sfx.js?v=20261206q"></script>
+<script src="vox.js?v=20261206q"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -332,7 +334,7 @@ async function hsNow(){try{const d=await navigator.mediaDevices.enumerateDevices
   return HSRX.test(f('audiooutput',S.spk)?.label||'')||HSRX.test(f('audioinput',S.mic)?.label||'')}catch{return false}}
 async function ecWant(){if(S.aq==='music')return false;if(S.ec==='on')return true;if(S.ec==='off')return false;return !(await hsNow())}
 async function ecCheck(){if(S.ec!=='auto'||!L.raw||S.aq==='music')return;if((await ecWant())!==L.ecNow)buildMic().catch(()=>{})}
-const AQM=[['voice','Konuşma','Az internet harcar; zayıf bağlantıda bile net. Mono, 48 kbit/sn.'],['hq','Yüksek kalite','Daha dolu, doğal ses. Mono, 128 kbit/sn.'],
+const AQM=[['voice','Konuşma','Az internet harcar; zayıf bağlantıda bile net. Mono, 48 kbit/sn.'],['hq','Yüksek kalite','Yakın ses: stereo tam bant, 192 kbit/sn, tarayıcının ses yükseltmesi yerine yayın zinciri (sıcaklık, netlik, hava, yumuşak sıkıştırma). Sanki yanındaymışsın gibi — kulaklıkla en iyisi.'],
   ['music','Müzik / stüdyo','Enstrüman, şarkı, iyi mikrofon: stereo 320 kbit/sn ve ses hiç işlenmez. Kulaklık tak — yankı engelleme kapalı.']];
 const CAMQ={720:[1280,720,1.8e6],1080:[1920,1080,3.8e6]};
 const SRES=[[720,'720p'],[1080,'1080p'],[1440,'1440p'],[2160,'En yüksek']];
@@ -384,9 +386,9 @@ async function nsBench(){const k='toplanti:nsb';const c=lsg(k,null);if(c&&Date.n
 const errTxt=(e,d)=>e?.name==='NotAllowedError'?`${d} izni verilmedi. Adres çubuğundaki kilit simgesinden izin ver.`:e?.name==='NotFoundError'||e?.name==='OverconstrainedError'?`${d} bulunamadı.`:e?.name==='NotReadableError'?`${d} başka bir uygulama tarafından kullanılıyor.`:`${d} açılamadı: ${e?.message||e}`;
 /* mikrofon zinciri; her çağrıda yeniden kurulur ama gönderilen iz (L.proc) hep aynı → bağlantılara dokunmak gerekmez */
 let micBusy=null;
-function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});const ctx=ensureCtx(),music=S.aq==='music',ns=music?'off':S.ns;
+function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});const ctx=ensureCtx(),music=S.aq==='music',hq=S.aq==='hq',ns=music?'off':S.ns;
   const ec=L.monWant?false:await ecWant();L.ecNow=ec;
-  const want={echoCancellation:ec,autoGainControl:!music,noiseSuppression:false,channelCount:{ideal:music?2:1},sampleRate:{ideal:48000}};
+  const want={echoCancellation:ec,autoGainControl:S.aq==='voice',noiseSuppression:false,channelCount:{ideal:music?2:1},sampleRate:{ideal:48000}};
   if(S.mic)want.deviceId={exact:S.mic};
   let s;try{s=await gUM({audio:want})}catch(e){if(!S.mic)throw e;delete want.deviceId;s=await gUM({audio:want})}
   const t=s.getAudioTracks()[0];
@@ -396,13 +398,19 @@ function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});con
   if(ns==='std'||ns==='ai'||ns==='max'){const slow=ns!=='std'&&(await nsBench())>.3,n=await (ns==='std'?Promise.reject(0):slow?Promise.reject('yavaş'):nsNode(ctx,'gtcrn')).catch(e=>{if(e)console.warn('GTCRN',e);return nsNode(ctx,'rnnoise')}).catch(e=>{console.warn('RNNoise',e);return null});
     if(n){const isG=n instanceof (await lib()).GtcrnWorkletNode,po=await postNode(ctx,src,isG,isG?1530:992).catch(e=>{console.warn('post',e);return null});chain.push(n);if(po){n.connect(po.w,0,0);chain.push(po.w);L.graph2=po.g;L.post=po.w;n._hf=1}}
     else{used='tarayici';t.applyConstraints({noiseSuppression:true}).catch(()=>{})}}
-  if(!music){const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;hp.Q.value=.7;chain.push(hp)}
+  if(!music){const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=hq?45:70;hp.Q.value=.7;chain.push(hp)}
   if(ns==='max'&&used==='max'){const g=await gateNode(ctx).catch(()=>null);if(g)chain.push(g)}
+  /* ses değiştirici yuvası (vox.js): fi → karakter sesi → fo; seçim değişince sadece içi yeniden bağlanır */
+  {const fi=ctx.createGain(),fo=ctx.createGain();fi._out=fo;chain.push(fi);L.fxIn=fi;L.fxOut=fo;L.graph2=[...(L.graph2||[]),fo];if(typeof Vox!=='undefined')await Vox.wire(ctx,fi,fo).catch(e=>{console.warn('vox',e);try{fi.disconnect()}catch{}fi.connect(fo)});else fi.connect(fo)}
+  /* Yüksek kalite = “yakın ses”: tarayıcının otomatik yükseltmesi yerine yayın zinciri — sıcaklık (150 Hz), netlik (4,2 kHz), hava (10,5 kHz) + yumuşak sıkıştırma (ses hep aynı yakınlıkta) */
+  if(hq){for(const [ty,f,g,q] of [['lowshelf',150,2.5],['peaking',4200,2.5,.9],['highshelf',10500,2]]){const b=ctx.createBiquadFilter();b.type=ty;b.frequency.value=f;b.gain.value=g;if(q)b.Q.value=q;chain.push(b)}
+    const c=ctx.createDynamicsCompressor();c.threshold.value=-24;c.knee.value=12;c.ratio.value=2.5;c.attack.value=.006;c.release.value=.2;chain.push(c)}
   /* son kat: sınırlayıcı — tarayıcının otomatik ses yükseltmesi (yankı önleme açıkken çalışır) sesi 1.0'ın üstüne çıkarıp cızırtı yapıyordu (ölçüldü: tepe 1.12) */
   if(!music){const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;chain.push(lim)}
-  L.dest.channelCount=music?2:1;
-  for(let i=1;i<chain.length;i++)if(!chain[i-1]._hf)chain[i-1].connect(chain[i]);
-  const last=chain[chain.length-1];last.connect(L.mg);L.last=last;
+  /* stereo gönder (hq/müzik): Chrome Opus'u mono'da konuşma (VoIP) moduna, stereo'da tam bant müzik moduna sokar → yüksek kalitede tam bant */
+  L.dest.channelCount=music||hq?2:1;try{L.proc.contentHint=music||hq?'music':'speech'}catch{}
+  for(let i=1;i<chain.length;i++)if(!chain[i-1]._hf)(chain[i-1]._out||chain[i-1]).connect(chain[i]);
+  const last=chain[chain.length-1]._out||chain[chain.length-1];last.connect(L.mg);L.last=last;
   const an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.25;last.connect(an);L.an=an;
   L.graph=[...chain,an,...(L.graph2||[])];L.graph2=null;L.nsNow=used;
   if(used==='tarayici')toast('Gürültü engelleme modeli bu cihazda açılamadı; tarayıcının kendi gürültü azaltması kullanılıyor.');
@@ -488,7 +496,7 @@ function tune(sdp,p){const tr=p.sS&&p.pc.getTransceivers().find(t=>t.sender===p.
     if(smid!=null&&out.includes('a=mid:'+smid)){const mm=out[0].split(' '),pts=mm.slice(3),pri=pts.filter(pt=>first.test(map[pt]||''));if(pri.length)out[0]=[...mm.slice(0,3),...pri,...pts.filter(x=>!pri.includes(x))].join(' ')}
     return out.join('\r\n')}).join('\r\n')}
 function setP(s,f,deg){if(!s)return;try{const pr=s.getParameters();if(!pr.encodings?.length)return;pr.encodings.forEach(f);if(deg)pr.degradationPreference=deg;s.setParameters(pr).catch(()=>{})}catch{}}
-function tuneSenders(p){if(!p||p.pc.signalingState==='closed')return;const A={voice:48e3,hq:128e3,music:320e3}[S.aq]||128e3,q=scrQ();
+function tuneSenders(p){if(!p||p.pc.signalingState==='closed')return;const A={voice:48e3,hq:192e3,music:320e3}[S.aq]||192e3,q=scrQ();
   setP(p.aS,e=>{e.maxBitrate=A;e.priority='high';e.networkPriority='high'});
   setP(p.vS,e=>{e.maxBitrate=(CAMQ[S.camQ]||CAMQ[720])[2];e.maxFramerate=30;e.scaleResolutionDownBy=1},'balanced');
   setP(p.sS,e=>{e.maxBitrate=q.br;e.maxFramerate=q.fps;e.scaleResolutionDownBy=1;e.priority='high';e.networkPriority='high'},q.hint==='motion'?'maintain-framerate':'maintain-resolution');

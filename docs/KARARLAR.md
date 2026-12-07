@@ -253,3 +253,11 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Canlı arka planlar sıralı (2026-12-07):** en iyiden zayıfa; ilk 8 görünür, gerisi “Daha fazla göster”de.
 - **Toplantı hareketli arka plan etkileşimi (2026-12-07):** imleç takibi varsayılan KAPALI; etkileşim tıklamayla (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”). Arka plan açıkken yazılar buzlu zeminde.
 - **Toplantı sohbet listesi (2026-12-07):** bir sohbet listeye SADECE açıkça eklenir (açmak, mesaj göndermek, bulut listesi, grup kurmak); gelen mesaj, okundu bilgisi ya da arka plan dinleyicisi listeye EKLEMEZ.
+
+## Toplantı: şikayetler grubu, görüldü, grup ayarları (2026-12-07)
+- **Şikayetler ve öneriler** herkesin listesinde sabit bir grup (`SIKAYT`), silinemez, sessize alınabilir. Kullanıcı “şikayetleri hallet” deyince `tools/sikayet/oku.js` ile okunur, düzeltilir, `--bitti` ile işaretlenir.
+- **Görüldü WhatsApp gibi:** gri tek tik gönderildi, gri çift ulaştı, mavi çift okundu; tike dokununca okuyanlar listesi. Firestore kuralları değiştirilemediği için okunma geçmişi yerelde tahmin edilir (son okuma zamanından).
+- **Grup açıklaması** kontrol mesajı olarak gider (kurallar yeni alan kabul etmiyor). Gruptan çıkış iki adımlı + geri al.
+- **Tıklama/basılı tutma efekti** yazı, düğme, mesaj balonu ve yazma alanının üstünde ÇALIŞMAZ (kullanıcı şikayeti: yazılara tıklanamıyordu); sadece boş alanda.
+- **Stüdyo ses** “abartılı yayın” yerine doğal: büyük EQ ve parlatıcı yapaylık yapıyordu. Tarayıcıda hazır DeepFilterNet derlemesi bulunamadı (GitHub'da yalnız Python/CLI/LADSPA); mevcut GTCRN/RNNoise kalır.
+- **Medya geçmişi** başlıkta 🖼️ (telefonda ⋯ menüsünde) + profil kartında; **Rehber** Ayarlar'da ayrı sekme.

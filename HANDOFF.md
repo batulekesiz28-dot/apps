@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-07 (Hesap A) — NOT: gerçek tarih 7 Aralık; eski notlardaki 8–10 Aralık yanlış yazılmıştı
-**Son commit:** bu commit (Hesap A) — GIF arama yeniden çalışıyor (Reddit araması tarayıcıdan engelli → meme-api + Wikimedia + Reddit paralel, süreli; CLAUDE.md “sohbet ek 2”)
+**Son commit:** bu commit — Toplantı: Şikayetler grubu + okuma aracı (tools/sikayet), WhatsApp görüldü, grup bilgisi/ayarları, medya geçmişi, bekleme sesi, doğal stüdyo ses, Rehber, basılı tutma efekti, telefon onboarding düzeltmesi (CLAUDE.md “Toplantı ek 15”)
 **Önceki commit:** (Hesap B) — Kişiselleştir 2: önizleme, hazır stiller, yazı tipi, köşe, düğme, balon; arka planda yazılar buzlu zeminde
 **Önceki commit (Hesap B):** silinen grup başka cihazda geri gelmiyor (canlı bulut listesi), telefonda ataç, arka plan okunurluğu/tıklama/sıralama
 **Önceki commit (Hesap B):** Kişiselleştir'e 12 canlı arka plan (lookfx.js) + hız/yoğunluk/belirginlik/fare/yazı boyutu; kenar çubuğu altında sadece ⚙️

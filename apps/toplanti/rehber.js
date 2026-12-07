@@ -1,0 +1,71 @@
+/* Rehber: Ayarlar → Rehber. Uygulamadaki her özelliğin ne işe yaradığı ve nasıl kullanıldığı (aranabilir, açılır kapanır konu listesi). */
+(()=>{
+const R=[
+ ['🚀','Başlarken',[
+  ['Toplantı nedir?','Tarayıcıda çalışan sesli/görüntülü görüşme ve sohbet uygulaması. Kurulum gerekmez; istersen “Uygulamayı yükle” ile ana ekrana eklenir.'],
+  ['Hesap açmalı mıyım?','Hayır. Toplantılara ve gruplara hesapsız katılabilirsin. Arkadaş eklemek, özel mesaj (DM) ve profil fotoğrafı için Google ile giriş yap.'],
+  ['Profil ayarları nerede?','Sol üstte adına dokun → Ayarlar → Hesap açılır. Fotoğrafına dokunursan durumunu (Müsait, Dışarıda, Meşgul, Rahatsız etmeyin) seçersin.'],
+  ['İlk açılıştaki kişiselleştirme','Adını, temanı, gece/gündüz modunu ve arka planı seçtirir. Hepsini sonradan Ayarlar → Kişiselleştir’den değiştirebilirsin.']]],
+ ['📞','Görüşmeler',[
+  ['Görüşme başlatma','Ana ekranda “Yeni toplantı”ya bas; çıkan bağlantıyı gönder. Kod ile katılmak için kodu yazman yeter.'],
+  ['Arkadaşını arama','Sohbet başlığındaki 📞 (sesli) ya da 📹 (görüntülü) düğmesi. Karşı taraf açana kadar “dııt… dııt” bekleme sesi çalar (en fazla 45 sn); açınca ya da aramayı kapatınca susar.'],
+  ['Görüşmeden çıkmadan gezinme','Sol üstteki ← ile ana menüye dön; görüşme sürer. Üstte/altta çıkan “Görüşmeye dön” çubuğuna basınca geri girersin. Görüşmede başka kimse kalmazsa çubuk kendiliğinden kalkar.'],
+  ['Mikrofon, kamera, kulaklık','Ctrl+D mikrofon, Ctrl+E kamera, Ctrl+Shift+D kulaklık (kimseyi duymazsın). Konuştukça avatarın ve düğmeler sesinle nefes alır — mikrofonun çalıştığını buradan görürsün.'],
+  ['Stüdyo ses','Görüşme çubuğunda ✨ Stüdyo ses. Sesini yakın, net ve temiz yapar: uğultu ve klavye sesi azalır, ses seviyesi dengelenir. Müzik çalıyorsan Ayarlar → Ses → “Müzik” kalitesini seç.'],
+  ['Ekran paylaşma ve birlikte izleme','Paylaş düğmesi: ekranını, bir pencereyi ya da sekmeyi paylaşırsın. “Birlikte izle” ile YouTube vb. videoyu herkes aynı anda izler.'],
+  ['Efektler, altyazı, kayıt, ekrana çiz','Efektler: ses efektleri çalar (tuş atanabilir). Altyazı: konuşulanları yazıya döker. Kayıt: görüşmeyi kaydeder. Çiz: paylaşılan ekranın üstüne herkes çizebilir.'],
+  ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],
+ ['💬','Sohbet',[
+  ['Mesaj yazma ve gönderme','Enter gönderir, Shift+Enter yeni satır. **kalın**, _eğik_ gibi biçimler çalışır. “/” yazınca komut listesi açılır.'],
+  ['Yanıtlama, tepki, düzenleme','Mesaja basılı tut (telefonda) ya da üstüne gel: yanıtla, emoji tepkisi, kopyala, yıldızla, sabitle, düzenle, sil.'],
+  ['Fotoğraf, ses kaydı, GIF','Yazma çubuğundaki + menüsü: fotoğraf/dosya, GIF, anket, plan, oyun. Mikrofona basılı tutarak sesli mesaj kaydedersin.'],
+  ['Medya geçmişi','Sohbette gönderilen tüm fotoğraflar, bağlantılar ve dosyalar tek yerde: başlıktaki 🖼️ düğmesi, ⋯ menüsündeki “Medya, bağlantılar, dosyalar” ya da kişinin profil kartındaki “Medya geçmişi”.'],
+  ['Sohbette arama','Başlıktaki 🔍 ya da Ctrl+F. Bulunan mesajlar arasında ↑ ↓ oklarıyla gezersin.'],
+  ['Araç çubuğunu özelleştirme','⋯ → Araç çubuğu: yazma çubuğunda ve başlıkta hangi düğmelerin görüneceğini seç.']]],
+ ['✔️','Görüldü bilgisi',[
+  ['Tikler ne anlama geliyor?','Tek gri tik: gönderildi. Çift gri tik: karşı tarafa ulaştı (çevrimiçi oldu). Çift mavi tik: okundu.'],
+  ['Kim ne zaman okudu?','Kendi mesajındaki tike dokun ya da mesaj menüsünden “Mesaj bilgisi”: okuyanlar ve okunma saatleri, iletilenler ve bekleyenler listelenir.'],
+  ['Gruplarda','Her kişinin küçük fotoğrafı okuduğu son mesajın altında durur. DM’de son mesajın altında “Görüldü 14:32” yazar.']]],
+ ['👥','Gruplar',[
+  ['Grup kurma','Sol menüde Gruplar sekmesi → Yeni grup. Bağlantıyı paylaşan herkes katılabilir.'],
+  ['Grup bilgisi ve ayarları','Sohbet başlığında grubun adına dokun: fotoğraf, ad, açıklama, medya, sessize alma, yıldızlı/sabitlenen mesajlar, katılımcılar, sohbeti temizleme, gruptan çıkma.'],
+  ['Sessize alma','Grup bilgisi → Sessize al: 8 saat, 1 hafta ya da her zaman. Sessizdeki sohbetten bildirim gelmez; listede 🔕 görünür.'],
+  ['Gruptan çıkma','Grup bilgisinin en altındaki “Gruptan çık” (iki kez onaylanır) ya da listede sohbete sağ tık (listeden kaldırır). Hemen ardından “Geri al” ile vazgeçebilirsin.']]],
+ ['📣','Şikayetler ve öneriler',[
+  ['Bu grup ne?','Herkesin listesinde en üstte duran ortak grup. Bir hata gördüysen ya da bir fikrin varsa buraya yaz; ekran görüntüsü de ekleyebilirsin.'],
+  ['Nasıl iyi bir şikayet yazılır?','Ne yaptın, ne bekledin, ne oldu? Telefon mu bilgisayar mı? Ekran görüntüsü çok yardımcı olur. Yazılanlar okunup düzeltmeler yapılır, “Yenilikler” ekranında duyurulur.'],
+  ['Silebilir miyim?','Bu grup herkesin listesinde sabit durur, silinemez. İstersen grup bilgisinden sessize alabilirsin.']]],
+ ['🎨','Görünüm ve kişiselleştirme',[
+  ['Tema, renk, yazı tipi','Ayarlar → Kişiselleştir. Her bölümün üstünde ne işe yaradığı ve küçük bir önizleme var; seçtiğin anda tüm uygulama değişir.'],
+  ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir.'],
+  ['Basılı tutma efekti','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
+  ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
+ ['🔔','Bildirimler',[
+  ['Bildirimleri açma','Ayarlar → Bildirimler → İzin ver. Telefonda uygulamayı ana ekrana eklersen bildirimler daha güvenilir gelir.'],
+  ['Bildirimden sohbete geçme','Gelen bildirim kartına dokunursan sohbet açılır ve kart kapanır.'],
+  ['Dışarıda modu','Bilgisayardan uzaklaşınca (ya da durumunu “Dışarıda” yaparsan) mesajlar telefonuna düşer.']]],
+ ['⌨️','Kısayollar',[
+  ['Görüşme','Ctrl+D mikrofon · Ctrl+E kamera · Ctrl+Shift+D kulaklık · Esc açık pencereyi kapatır.'],
+  ['Sohbet','Ctrl+F sohbette ara · Enter gönder · Shift+Enter yeni satır.']]],
+ ['🛟','Sorun giderme',[
+  ['Değişiklikler görünmüyor','Sayfayı Ctrl+Shift+R ile yenile (telefonda: uygulamayı kapatıp aç).'],
+  ['Mikrofon/kamera çalışmıyor','Tarayıcının adres çubuğundaki kilit simgesinden izin ver. Ayarlar → Ses / Görüntü’de cihazı seç ve test et.'],
+  ['Ses kötü ya da yankı var','Kulaklık kullan; Stüdyo sesi aç. Bağlantı zayıfsa Ayarlar → Bağlantı’ya bak.'],
+  ['Hâlâ olmuyor','📣 Şikayetler ve öneriler grubuna yaz — ekran görüntüsüyle.']]]
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const low=s=>s.toLocaleLowerCase('tr');
+function settings(b){
+  b.innerHTML=`<div class="rh"><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir konuya dokun, açılsın.</p>
+    <input class="in rh-q" type="search" placeholder="Rehberde ara… (ör. görüldü, stüdyo, medya)" aria-label="Rehberde ara">
+    ${R.map(([e,t,it],i)=>`<section class="rh-s" data-i="${i}"><h3 class="rh-h"><span aria-hidden="true">${e}</span>${esc(t)}</h3>${it.map(([q,a])=>`<details class="rh-d"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')}
+    <p class="hint rh-no" hidden>Bu aramayla eşleşen konu yok. 📣 Şikayetler ve öneriler grubuna sorabilirsin.</p></div>`;
+  const q=b.querySelector('.rh-q');
+  q.addEventListener('input',()=>{const v=low(q.value.trim());let any=0;
+    b.querySelectorAll('.rh-s').forEach(s=>{let n=0;const ht=low(s.querySelector('.rh-h').textContent);
+      s.querySelectorAll('.rh-d').forEach(d=>{const m=!v||ht.includes(v)||low(d.textContent).includes(v);d.hidden=!m;if(m)n++;d.open=!!v&&m&&!ht.includes(v)});
+      s.hidden=!n;any+=n});
+    b.querySelector('.rh-no').hidden=!!any});
+}
+window.Rehber={settings,data:R};
+})();

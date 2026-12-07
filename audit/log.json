@@ -9525,5 +9525,60 @@
     "text": "Eski sürümle açık kalan sekme/uygulama yenilenene kadar grubu geri ekleyebilir."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:59:00+03:00",
+  "change": "Toplantı: Şikayetler ve öneriler grubu (herkeste, en üstte) + okuma aracı, WhatsApp tarzı görüldü/iletildi, grup bilgisi ve ayarları, medya geçmişi düğmeleri, bekleme sesi, doğal stüdyo ses, Rehber sekmesi, basılı tutma efekti, kişiselleştir önizlemeleri, telefon onboarding düzeltmesi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Telefonda ilk açılışın “Arka plan” adımında kart yarım kalıyor, arkadaki liste görünüyordu.",
+    "fix": "Onboarding'e eklenen 'pv' sınıfı görüşme önizlemesinin .pv kuralına (aspect-ratio 16/9) takılıyordu → sınıf kaldırıldı; adımda sabit önizleme sahnesi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Profil kartında Mesaj/Ara/Görüntülü düğmeleri sağdan taşıyordu.",
+    "fix": "Düğmeler simge üstte, yazı altta (WhatsApp gibi) eşit genişlikte."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Bildirim kartı, sohbete listeden girilince ekranda kalıyordu.",
+    "fix": "Sohbet açılınca o sohbetin bildirim kartı kapanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Tıklama efekti yüzünden bazen yazılara/linklere tıklanamıyordu.",
+    "fix": "Efekt yazı, düğme ve mesaj balonlarının üstünde çalışmaz; dokunma bir kare ertelenir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Yazıyor animasyonu her güncellemede baştan başlıyordu.",
+    "fix": "Balon kalıcı, faz CSS değişkeniyle sürer; yazanın fotoğrafı/adı görünür."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Stüdyo ses yapay/robotik.",
+    "fix": "Küçük EQ, yumuşak genişletici (en çok −8 dB), doğru s/ş yumuşatıcı, tek kompresör + tepe yakalayıcı, parlatıcı neredeyse kapalı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Görüldü/iletildi ve grup açıklaması gerçek Firebase ile bu ortamda denenemedi (sandbox gstatic'i engelliyor)."
+   }
+  ]
  }
 ]

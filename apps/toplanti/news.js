@@ -7,6 +7,17 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07h',d:'7 Aralık 2026',t:'Şikayetler grubu, görüldü bilgisi, grup ayarları',items:[
+      ['📣','Yeni “Şikayetler ve öneriler” grubu herkesin listesinde en üstte: bir hata ya da fikir varsa yaz, ekran görüntüsü ekle — okunup düzeltilecek.'],
+      ['✔️','WhatsApp gibi görüldü: gri çift tik ulaştı, mavi çift tik okundu. Tike dokun → kim ne zaman okudu. Gruplarda okuyanların fotoğrafı mesajın altında.'],
+      ['👥','Grup bilgisi: başlıkta grubun adına dokun — fotoğraf, ad, açıklama, medya, sessize alma, katılımcılar, sohbeti temizle, gruptan çık.'],
+      ['🖼️','Medya geçmişi: başlıktaki 🖼️ düğmesi ve profil kartındaki “Medya geçmişi” — tüm fotoğraflar, bağlantılar, dosyalar tek yerde.'],
+      ['📞','Arama yaparken karşı taraf açana kadar bekleme sesi çalar.'],
+      ['✨','Stüdyo ses yeniden ayarlandı: yapay/robotik tını gitti — daha doğal, yumuşak ve net.'],
+      ['📖','Ayarlar → Rehber: her özelliğin ne işe yaradığı ve nasıl kullanıldığı, aranabilir.'],
+      ['👆','Basılı tutma efekti her yerde (sohbetin boş alanı dahil): basılı tut, enerji toplansın, bırak patlasın. Yazıların üstünde çalışmaz — yazılara tıklamak bozulmaz.'],
+      ['🎨','Kişiselleştir: her ayarın önizlemesi ve nasıl kullanılacağı. Telefonda ilk açılıştaki arka plan adımı düzeldi.'],
+      ['🫧','Mikrofon sesine göre nefes alan arayüz, yazıyor balonunda kişinin fotoğrafı, sol üstte adına dokununca profil ayarları, bulanık yazılar düzeldi.']]},
     {v:'2026.12.07g',d:'7 Aralık 2026',t:'GIF arama düzeldi',items:[
       ['🔎','GIF ara yine çalışıyor (anahtarsız): yazdıkça sonuçlar gelir, Türkçe de olur — “kedi”, “gülme”, “dans”…'],
       ['⏱️','Arama artık asla “Yükleniyor…”da takılı kalmaz; bulunamazsa hemen söyler.']]},

@@ -47,7 +47,7 @@ const People=(()=>{
   const pi=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg>`;
 
   /* ── giriş ── */
-  const watchList=()=>Chat.rooms().filter(r=>!r.c.startsWith('dm:')).slice(0,15).forEach(r=>Chat.watch(r.c,25));
+  const watchList=()=>{const r=Chat.rooms().filter(x=>!x.c.startsWith('dm:'));[...r.filter(x=>x.c===Chat.SIK),...r.filter(x=>x.c!==Chat.SIK).slice(0,15)].forEach(x=>Chat.watch(x.c,25))};
   async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=c=>{ungone(c);(ST.tk||(ST.tk={}))[c]=Date.now();if(ST.user)cloudTrack(c);else if(/^[A-Z0-9]{6}$/.test(c)){const p=lsg('toplanti:cpend',[])||[];if(!p.includes(c))lss('toplanti:cpend',[c,...p].slice(0,40))}};watchList();
     try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();
       ST.auth.getRedirectResult().catch(authErr);ST.auth.onAuthStateChanged(onUser)}
@@ -146,12 +146,12 @@ const People=(()=>{
     const st=mine?(p?.gm?'🎮 '+p.gm+' oynuyor':STN[ST.me?.st||'on']||'çevrimiçi'):seenTxt(u);
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');
     bg.innerHTML=`<div class="pcard"><button class="sd-x pc-x" data-pc="x" aria-label="Kapat">${ic('x')}</button>${avatar(n,u,u)}<h2${colOf(u)?` style="color:${colOf(u)}"`:''}>${esc(n)}</h2>${p?.h?`<div class="pc-h">@${esc(p.hd||p.h)}</div>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}${bdOf(u)?`<span class="pc-bd${bdToday(u)?' on':''}">🎂 ${bdToday(u)?'Bugün doğum günü!':'Doğum günü: '+bdTxt(bdOf(u))}</span>`:''}
-      <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div></div>`;
+      <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div>${fr&&!mine?'<button class="lnk pc-md" data-pc="media">🖼️ Medya geçmişi</button>':''}</div>`;
     document.body.append(bg);if(!RM()){$('.pcard',bg).animate([{opacity:0,scale:.86},{opacity:1,scale:1}],{duration:340,easing:'cubic-bezier(.2,1.25,.35,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
     const close=()=>{document.removeEventListener('keydown',kd,true);if(RM()){bg.remove();return}bg.style.pointerEvents='none';$('.pcard',bg).animate([{opacity:1,scale:1},{opacity:0,scale:.92}],{duration:160,fill:'forwards'});bg.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});setTimeout(()=>bg.remove(),190)};
     const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
     bg.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(e.target===bg||b)close();if(!b)return;const a=b.dataset.pc;
-      if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u))});
+      if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u));else if(a==='media'){openChat(dmKey(u));setTimeout(()=>Chat.mediaSheet?.(),450)}});
     setTimeout(()=>$('.pcard button',bg)?.focus(),60)}
   document.addEventListener('click',e=>{const a=e.target.closest('.sb-av .ava[data-u],.ch-ha .ava[data-u],.st-me .ava[data-u]');if(!a)return;e.preventDefault();e.stopPropagation();pcard(a.dataset.u)},true);
   function callState(on){if(!ST.user||!ST.me)return;Chat.db().then(f=>users(f).doc(me()).update(on?{on:FSV().serverTimestamp(),cl:FSV().serverTimestamp()}:{cl:FSV().delete()})).catch(()=>{})}
@@ -166,6 +166,8 @@ const People=(()=>{
   /* mezar taşı: silinen grup kodu → silme anı (60 gün) */
   const gone=()=>{const g=lsg('toplanti:gone',{})||{},now=Date.now(),o={};for(const[k,v]of Object.entries(g))if(now-v<60*864e5)o[k]=v;return o};
   function ungone(code){const g=gone();if(!g[code])return;delete g[code];lss('toplanti:gone',g)}
+  /* gruptan çık: listeden + buluttaki listeden silinir, mezar taşı (başka cihazdan geri gelmez); 6 sn geri alınabilir */
+  function leave(k,msg='Gruptan çıktın'){if(k===Chat.SIK){toast('📣 Şikayetler grubu herkeste durur — istersen sessize alabilirsin (grup bilgisi).');return}const x=Chat.forget(k);bury(k);cloudForget(k);if(ST.open===k||location.hash.includes(k))location.hash='';toast(msg,'Geri al',()=>{ungone(k);Chat.restore(x);cloudTrack(k)})}
   function bury(code){const g=gone();g[code]=Date.now();lss('toplanti:gone',Object.fromEntries(Object.entries(g).slice(-200)))}
   function cloudForget(code){if(!ST.user)return;Chat.db().then(f=>users(f).doc(me()).collection('rooms').doc(code).delete()).catch(()=>{})}
 
@@ -202,13 +204,14 @@ const People=(()=>{
       if(dm)return ring(k,m);
       toast(`${n} “${Chat.titleOf(k)}” grubunda ${v?'sesli ':''}toplantı başlattı`,'Katıl',()=>{C.direct={c:m.c,v:v?1:0};location.hash='oda='+m.c});return}
     const mt=!!Chat.mentionsMe?.(m);if(dnd&&!mt)return; /* @bahsetme rahatsız etmede de gelir (Discord gibi) */
+    if(!mt&&Chat.muted?.(k))return; /* sessize alınmış sohbet (Grup bilgisi › Bildirimleri sessize al) — WhatsApp gibi @bahsetme yine gelir */
     const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');B?.stackClear?.(ntag(dm,k));return}
     const who=(nameOf(m.u)||m.n||'Biri')+(mt?' senden bahsetti':''),txt=m.k==='inv'?'Seni bir gruba ekledi':m.k==='call'?m.t:Chat.preview(m);
     if(!(away()&&hubSeen())&&!viaPush(dm))B?.play('msg');
     if(away()&&!hubSeen()&&!viaPush(dm))B?.show(who,String(txt).replace(/\s+/g,' '),{tag:ntag(dm,k),stack:true,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
     if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}
-    else if(C.in)toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
-    else toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k))}
+    else if(C.in){const t=toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);if(t)t.dataset.ck=k}/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
+    else{const t=toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k));if(t)t.dataset.ck=k}} /* sohbete başka yoldan girilince bu kart kalkar (Chat.mount) */
   function reqNote(u){const go=()=>{ST.tab='friends';lss('toplanti:tab','friends');location.hash=''};
     setTimeout(()=>{const n=nameOf(u)||'Biri';if(C.in){toast(`${n} sana arkadaşlık isteği gönderdi`);return}if(away()&&!hubSeen())try{Bil?.show(n,'Sana arkadaşlık isteği gönderdi',{tag:'tp-req',url:site()})}catch{}if(away()&&hubSeen())try{parent.HUB.alert({ic:'👋',t:n,sub:'Arkadaşlık isteği gönderdi',acts:[['Göster',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go()},1]],ms:8000,key:'tp-req'})}catch{}else toast(`${n} sana arkadaşlık isteği gönderdi`,'Göster',go)},500)}
   /* çalan arama: tam ekran kart + zil (45 sn) */
@@ -330,7 +333,7 @@ const People=(()=>{
   /* sağ bölme başlığı: kenar çubuğu düğmesi + başlık + sağ düğme (ayarlar / geri) */
   const paneTop=(title,right)=>`<header class="hm-top"><button class="hm-ib sbt" data-p="sbt" aria-label="Kenar çubuğunu gizle ya da göster" data-tip="Kenar çubuğu (Ctrl+B)">${pi('sbar')}</button><h2 class="hm-tt">${title}</h2>${right}</header>`;
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
-  function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).slice(0,6);
+  function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')&&r.c!==Chat.SIK).slice(0,6);
     if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Yeni toplantı</b> ile ilkini aç, bağlantısını gönder — katılanlar burada listelenir.</p>`;
     return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r"><span class="sb-av">${Chat.gpAv(r.c,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c))}</span>
       <span class="hm-rt"><b>${esc(x.title)}</b><small>${esc([fmtCode(r.c),x.at?Chat.when(x.at):''].filter(Boolean).join(' · '))}</small></span>
@@ -392,16 +395,16 @@ const People=(()=>{
     const av=dm?avatar(x.title,u,u):Chat.gpAv(x.key,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',x.key));
     return`<button class="sb-r${ST.open===x.key?' on':''}" data-p="open" data-k="${esc(x.key)}"><span class="sb-av">${av}${dm?dot(u):''}</span>
       <span class="sb-rt"><b>${esc(x.title)}</b><span class="${x.typing?'ty':''}">${x.typing?'yazıyor…':esc((x.pre||(dm?'':'Henüz mesaj yok')).replace(/\s+/g,' ').slice(0,90))}</span></span>
-      <span class="sb-rm"><small class="${x.unread?'nw':''}">${x.at&&x.last?Chat.when(x.at):''}</small>${x.unread?`<i>${x.unread>99?'99+':x.unread}</i>`:''}</span></button>`}
+      <span class="sb-rm"><small class="${x.unread?'nw':''}">${x.at&&x.last?Chat.when(x.at):''}</small><span class="sb-rb">${Chat.muted?.(x.key)?'<em class="sb-mu" aria-label="sessiz">🔕</em>':''}${x.unread?`<i${Chat.muted?.(x.key)?' class="mu"':''}>${x.unread>99?'99+':x.unread}</i>`:''}</span></span></button>`}
   function signInCard(why){return`<div class="sb-in"><div class="sb-ini">${pi('group')}</div><b>Arkadaşlarınla konuş</b><p>${why||'Giriş yap: adın ve fotoğrafın olsun, arkadaş ekle, özel mesajlaş, tek dokunuşla ara.'}</p>
     <button class="btn sec sb-g" data-p="signin">${GG}Google ile giriş yap</button><small>Toplantılara ve gruplara hesapsız da katılabilirsin.</small></div>`}
   function listChats(){const it=[];Chat.rooms().forEach(r=>{if(!r.c.startsWith('dm:'))it.push(Chat.peek(r.c))});
     if(ST.user)okFriends().forEach(u=>{const x=Chat.peek(dmKey(u));if(x.last)it.push(x)});
-    it.sort((a,b)=>(b.at||0)-(a.at||0));
+    it.sort((a,b)=>(b.key===Chat.SIK)-(a.key===Chat.SIK)||(b.at||0)-(a.at||0));
     if(!it.length)return ST.user?`<div class="sb-e"><b>Henüz sohbet yok</b><p>Arkadaşlar sekmesinden birine yaz ya da bir grup kur.</p><button class="btn sec" data-p="group">${pi('group')}Yeni grup</button></div>`:signInCard();
     return it.map(rowChat).join('')+(ST.user?'':`<div class="sb-hint">${signInCard('Giriş yaparsan arkadaş ekleyip özel mesajlaşabilirsin.')}</div>`)}
   /* Gruplar sekmesi: tek dokunuşla grup kur + koda katıl + sadece gruplar */
-  function listGroups(){const it=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)).sort((a,b)=>(b.at||0)-(a.at||0));
+  function listGroups(){const it=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)).sort((a,b)=>(b.key===Chat.SIK)-(a.key===Chat.SIK)||(b.at||0)-(a.at||0));
     return`<div class="sb-gn"><button class="sb-gnb" data-p="group"><span class="sb-gni">${pi('plus')}</span><span><b>Yeni grup</b><small>${ST.user?'Arkadaşlarını seç, adını yaz — hepsi bu':'Kur, bağlantısını gönder'}</small></span></button>
       <button class="sb-gnb" data-p="gjoin"><span class="sb-gni">${pi('key')}</span><span><b>Gruba katıl</b><small>Kod ya da bağlantı ile</small></span></button></div>`+
       (it.length?it.map(rowChat).join(''):`<div class="sb-e"><b>Henüz grup yok</b><p>Yeni grup kur; katılanlar burada listelenir.</p></div>`)}
@@ -428,7 +431,7 @@ const People=(()=>{
     const key=[!!ST.user,tab,m?.n,m?.h,(m?.ph||'').length,ST.ready,m?.st].join('|');
     if(ST.skel!==key){ST.skel=key;
       sb.innerHTML=`<header class="sb-h"><button class="sb-me" data-p="me" aria-label="${ST.user?'Profilin ve durumun':'Giriş yap'}" data-tip="${ST.user?'Durumun: '+(ST_OPT.find(x=>x[0]===curSt())?.[1]||'Müsait'):'Giriş yap'}">${ST.user?avatar(m?.n||ST.user.displayName||'?',uid,uid)+(m?`<i class="sb-on ${curSt()||'on'}"></i>`:''):pi('group')}</button>
-          <div class="sb-ti"><b>${ST.user?esc(m?.n||'Toplantı'):'Toplantı'}</b><small>${ST.user?(m?.h?'@'+esc(m.hd||m.h):'Profilini tamamla'):ST.ready?'Hesapsız kullanıyorsun':'Bağlanıyor…'}</small></div>
+          <button type="button" class="sb-ti" data-p="prof" data-tip="${ST.user?'Profil ayarları':'Giriş yap'}"><b>${ST.user?esc(m?.n||'Toplantı'):'Toplantı'}</b><small>${ST.user?(m?.h?'@'+esc(m.hd||m.h):'Profilini tamamla'):ST.ready?'Hesapsız kullanıyorsun':'Bağlanıyor…'}</small></button>
           <button class="sb-ib sb-x" data-p="sbt" aria-label="Kenar çubuğunu gizle" data-tip="Gizle (Ctrl+B)">${pi('sbar')}</button><button class="sb-ib" data-p="home" aria-label="Ana sayfa" data-tip="Ana sayfa">${ic('home')}</button><button class="sb-ib sb-set" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button><button class="sb-ib" data-p="new" aria-label="Yeni grup ya da arkadaş" data-tip="Yeni">${pi('plus')}</button></header>
         <div class="sb-acts"><button class="btn pri" data-a="new">${ic('video')}Yeni toplantı</button><button class="btn sec" data-p="join" aria-expanded="false">${pi('key')}Katıl</button></div>
         <form class="sb-join" hidden><div class="join"><input class="in" id="jc" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı"><button type="button" class="btn sec" data-a="join">Katıl</button></div><p class="msg" id="jm" role="status" aria-live="polite"></p></form>
@@ -456,6 +459,7 @@ const People=(()=>{
     else if(a==='decline')drop(u,'İstek silindi');
     else if(a==='cancel')drop(u,'İstek geri alındı');
     else if(a==='signin')signIn();
+    else if(a==='prof'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else location.hash='#ayarlar/hes'}
     else if(a==='me'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else stMenu(b)}
     else if(a==='st')setSt(b.dataset.s||'');
     else if(a==='gms')gameSheet();
@@ -482,7 +486,7 @@ const People=(()=>{
       if(n){C.name=n;lss('toplanti:name',n)}const ch=/sohbet=/i.test(v);if(!ch)C.direct={c:k};location.hash=(ch?'sohbet=':'oda=')+k}});
   /* sağ tık: grubu listeden kaldır · arkadaşlıktan çıkar */
   document.addEventListener('contextmenu',e=>{const r=e.target.closest('.sb-r');if(!r)return;const k=r.dataset.k,fu=r.dataset.fu;
-    if(k&&!k.startsWith('dm:')){e.preventDefault();const x=Chat.forget(k);bury(k);cloudForget(k);if(ST.open===k)location.hash='';toast('Sohbet listeden kaldırıldı','Geri al',()=>{ungone(k);Chat.restore(x);cloudTrack(k)})}
+    if(k&&!k.startsWith('dm:')){e.preventDefault();leave(k,'Sohbet listeden kaldırıldı')}
     else if(fu&&r.dataset.fs==='ok'){e.preventDefault();const p=Chat.pop(`<div class="pm"><button data-p="dm" data-u="${esc(fu)}">${pi('msg')}Mesaj yaz</button><button class="dan" data-unf="${esc(fu)}">${ic('x')}Arkadaşlıktan çıkar</button></div>`,r,'pmp',false);
       $('[data-unf]',p).addEventListener('click',()=>{Chat.closePop();const n=nameOf(fu)||'Bu kişi';if(confirm(`${n} arkadaş listenden çıkarılsın mı? Özel mesajlarınız silinmez.`))drop(fu,`${n} arkadaşlıktan çıkarıldı`)})}});
   /* çevrimiçi göstergesi kendiliğinden eskisin */
@@ -491,5 +495,5 @@ const People=(()=>{
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
   return{colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
-    friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
+    friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,leave,seenTxt:u=>{try{return seenTxt(u)}catch{return''}},handle:u=>ST.prof.get(u)?.hd||ST.prof.get(u)?.h||'',get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

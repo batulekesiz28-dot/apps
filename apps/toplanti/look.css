@@ -130,16 +130,11 @@ html.lk-light :is(.ch-re button.on,.ch-qrr button.on){background:color-mix(in sr
 html.lk-light #lkbg>.lk-scr{background:color-mix(in srgb,var(--bg) 18%,transparent)}
 #lkbg:not(.a-fx){--o:calc(.34 * var(--lk-dn,1) * var(--lk-ao,1))}html.lk-light #lkbg:not(.a-fx){--o:calc(.22 * var(--lk-dn,1) * var(--lk-ao,1))}
 /* kurulumdaki “Arka plan” adımı: arkadaki gerçek arka plan görünsün */
-.onb.pv{background:color-mix(in srgb,var(--bg) 18%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
-.onb.pv .onb-c{background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-@media (min-width:900px){.onb.pv{place-items:center end;padding-right:5vw}}
-@media (max-width:560px){.onb.pv .onb-c{max-height:62dvh}}
 .onb-c{transition:opacity .3s,translate .35s var(--ease,ease)}
 .onb.peek{cursor:pointer}.onb.peek .onb-c{opacity:0;translate:0 30px;pointer-events:none}
 .onb.peek::after{content:"Geri dönmek için dokun";position:fixed;left:50%;bottom:28px;translate:-50% 0;padding:8px 14px;border-radius:99px;background:color-mix(in srgb,var(--bg2) 80%,transparent);color:var(--ink2);font-size:13px;backdrop-filter:blur(10px)}
 /* sade arka planlarda tıklama dalgası */
-#lkbg>.lk-rip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px var(--acc),0 0 30px 6px color-mix(in srgb,var(--acc) 60%,transparent);animation:lkRip 1.1s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes lkRip{from{scale:.2;opacity:.9}to{scale:18;opacity:0}}
+@keyframes lkRip{from{scale:.2;opacity:.9}to{scale:var(--s,18);opacity:0}}
 /* sıralı liste: zayıflar “Daha fazla göster”de */
 .lk-anw:not(.more) .lk-a.lk-x{display:none}
 .lk-more{display:block;margin-top:10px}
@@ -198,3 +193,32 @@ html.lk-anim .hm-x{padding:18px 26px 22px;margin-top:12px}html.lk-anim .hm-x+.hm
 html.lk-anim .st-p>:last-child{padding:0 22px;margin-bottom:12px}
 @media (max-width:760px){html.lk-anim .hm-x{padding:14px 16px}html.lk-anim .st-p>:last-child{padding:0 12px}}
 html{font-synthesis-weight:none}
+/* tıkla / basılı tut efekti (CSS arka planlar için; bulanık #lkbg'nin DIŞINDA → tıklamada sayfa yeniden boyanmaz) */
+#lkfxl{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+#lkfxl>.lk-rip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px var(--acc),0 0 30px 6px color-mix(in srgb,var(--acc) 60%,transparent);animation:lkRip calc(1.1s + var(--k,0) * .5s) cubic-bezier(.2,.7,.2,1) forwards;--s:calc(9 + var(--k,0) * 22)}
+#lkfxl>.lk-hold{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 70%,#fff) 0,color-mix(in srgb,var(--acc) 40%,transparent) 45%,transparent 70%);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 70%,transparent);animation:lkCharge 2.2s cubic-bezier(.3,.1,.3,1) forwards,lkPulse .5s ease-in-out infinite alternate}
+@keyframes lkCharge{to{scale:3.4;box-shadow:0 0 0 2px var(--acc),0 0 40px 10px color-mix(in srgb,var(--acc) 60%,transparent)}}
+@keyframes lkPulse{to{opacity:.75}}
+/* canlı önizlemeler: arka plan + örnek balonlar (kurulumda ve Kişiselleştir'in her bölümünde) */
+.lk-pv,.lk-mini{position:relative;overflow:hidden;isolation:isolate}
+.lk-pvbg{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;overflow:hidden}.lk-pvbg canvas{width:100%;height:100%;display:block}
+.lk-pvbg .lkbg{position:absolute!important;inset:0;z-index:0}
+.lk-pv>:not(.lk-pvbg),.lk-mini>:not(.lk-pvbg){position:relative;z-index:1}
+.lk-pv.bg .lk-pvh,.lk-pv.bg .lk-pvf{background:color-mix(in srgb,var(--bg2) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:6px 8px}
+.lk-mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:12px;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.lk-mini .lk-pvb{margin:0}.lk-mini small{flex-basis:100%;font-size:12px;color:var(--ink3)}
+.lk-how{margin:-4px 0 12px;font-size:13px;line-height:1.5;color:var(--ink2)}.lk-how b{color:var(--ink);font-weight:600}
+.onb-stage{margin-bottom:14px}.onb-stage .lk-pv{min-height:170px}
+.onb.peek{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (max-width:560px){.onb-stage .lk-pv{min-height:130px}.onb-stage .lk-pvc{display:none}}
+/* Ayarlar → Rehber */
+.rh-top{margin:0 0 12px}.rh-q{width:100%;margin-bottom:8px}
+.rh-s{margin-top:18px}.rh-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;margin-bottom:6px}
+.rh-d{border-radius:12px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);margin-top:6px;overflow:hidden}
+.rh-d summary{cursor:pointer;list-style:none;padding:12px 40px 12px 14px;font-size:14px;font-weight:550;position:relative}
+.rh-d summary::-webkit-details-marker{display:none}
+.rh-d summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border:solid var(--ink3);border-width:0 2px 2px 0;translate:0 -70%;rotate:45deg;transition:rotate .2s}
+.rh-d[open] summary::after{rotate:225deg;translate:0 -20%}
+.rh-d summary:hover{background:var(--sf2)}
+.rh-d p{padding:0 14px 14px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.rh-no{margin-top:16px}

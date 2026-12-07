@@ -3,6 +3,16 @@
    İlk kez açan (kurulum ekranını gören) kullanıcıya gösterilmez — sadece görüldü sayılır. */
 const News=(()=>{
   const LOG=[
+    {v:'2026.12.10b',d:'10 Aralık 2026',t:'Planla, seç, oyna',items:[
+      ['📅','Plan / etkinlik: sohbette “Katılıyorum · Belki · Gelemem” kartı, 10 dakika önce hatırlatma; ana ekranda yaklaşan toplantılar.'],
+      ['☑️','Birden çok mesajı seç: basılı tut › Seç — hepsini birden yanıtla, kopyala, yıldızla ya da sil.'],
+      ['🖼️','⋯ › Medya, bağlantılar, dosyalar: sohbette paylaşılan her şey tek yerde.'],
+      ['▶️','YouTube / video bağlantısı sohbetin içinde oynar; liste yenilense de durmaz.'],
+      ['🖥️','Görüşmede “Düzen”: ekran paylaşımında kişiler yanda, altta, gizli ya da ızgara — kenarı sürükleyerek boyutla.'],
+      ['📝','Toplantı notları: konuşulanları yazar, “Şu ana kadar” özeti çıkarır, bitince sohbete bırakır.'],
+      ['✨','Emoji karıştır: iki emojiyi birleştiren çıkartmalar (emoji paneli › ✨).'],
+      ['🔥','Yeni oyunlar: Kibrit ve Kutu Kapmaca.'],
+      ['🎂','Profilinde adının rengi ve doğum günün; aynı odada iki cihaz varsa yankı uyarısı.']]},
     {v:'2026.12.10',d:'10 Aralık 2026',t:'Kendi Toplantı\'n',items:[
       ['🎨','Kişiselleştir: 8 tema, kendi rengin, gece/gündüz, parlaklık ayarı ve hareketli arka planlar (kutup ışığı, yıldızlar, dalga, kar…). Ayarlar › Kişiselleştir.'],
       ['🌍','“Dünyayla eş”: bulunduğun yerde güneş batarken ekran yavaş yavaş kararır, doğunca aydınlanır.'],

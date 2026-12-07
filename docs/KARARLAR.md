@@ -215,3 +215,13 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Kural değiştirilemiyor** (bu oturumdan yayınlanamaz) → fotoğraf `meta/info`'ya sığmaz (sadece `n`,`at`). Çözüm: fotoğraf küçük kare resim olarak (≤3.9 KB, mesaj `t` sınırı 4000) gizli 'G' işlem mesajıyla gider; `meta/info.n`'nin sonuna görünmez ayraç (U+2063) + o mesajın kimliği eklenir. Böylece yeni katılan, son 25+ mesajın dışında kalsa da fotoğrafı tek `get` ile bulur. Bedeli: fotoğraf varken grup adı en çok ~43 harf.
 - 96 px yeterli (avatarlar en çok 88 px gösteriliyor). Önce webp, desteklemeyen tarayıcıda jpeg.
 
+
+## Toplantı: DM listesi paketi (2026-12-10b)
+- **Bağlantı önizlemesi:** mesajda video bağlantısı (YouTube/Vimeo/mp4) varsa sohbette oynayan video kartı (`lkvHTML`, oynarken liste yenilense de durmaz); diğer bağlantılarda bağlantı kartı (`lpHTML`). İkisi aynı mesajda çıkmaz.
+- **Plan/etkinlik ve RSVP kuralsız:** plan kartı düz mesaj (`\u2065` işareti), katılım = tepki alanı. Firestore kuralı değişmedi.
+- **Hatırlatma sayfa kapalıyken de:** aktarıcıda `/later` + her dakika cron. Kullanıcı `wrangler deploy` yapana kadar sadece sayfa açıkken çalışır.
+- **TURN anahtarı depoda yok:** Cloudflare TURN gizlileri sadece Worker secret; ayarlanmamışsa STUN (çoğu ev ağında yeter).
+- **Kendi emojini oluştur = Emoji Kitchen** (Google'ın hazır karışımları). Yapay zekâ resmi (Pollinations) tarayıcıdan artık ücretli/engelli → kaldırıldı.
+- **Gboard pano resimleri** web sayfalarına verilmez (Android kısıtı); yerine “📋 Panodaki resmi yapıştır” (izin isteyen clipboard.read).
+- **İki ilk açılış sırası:** önce Kişiselleştir (look.js), sonra başlangıç rehberi (tour.js) — aynı anda açılmaz.
+- **Araç çubuğu:** 📅 Plan yeni araç, varsayılan gizli (+ menüsünde); görüşme çubuğunun “Diğer”i telefonda sığmayan düğmeleri de listeler.

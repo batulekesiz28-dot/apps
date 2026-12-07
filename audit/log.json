@@ -9182,5 +9182,60 @@
     "text": "Grup fotoğrafı Playwright'ta denendi (seç, değiştir, kaldır, uzak mesajla gelen, grup kurarken); iki gerçek kişiyle denenmedi. Fotoğraf varken grup adı en çok ~43 harf."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T06:00:00+03:00",
+  "change": "Toplantı: DM’de istenen 24 madde — çoklu seçim, modern mesaj menüsü, medya geçmişi, bağlantıdaki video sohbette oynar, plan/etkinlik (katılıyorum/belki/gelemem + 10 dk önce hatırlatma), yaklaşan toplantılar, Meet gibi düzen (yan/alt/gizli/ızgara), aynı odada iki cihaz uyarısı, otomatik TURN, toplantı notları ve özeti, emoji karıştır, iki yeni oyun (Kibrit, Kutu Kapmaca), ad rengi + doğum günü, başlangıç rehberi, kurulumsuz bildirim. Öbür hesabın aynı günkü işiyle birleştirildi.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 99,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "İlk açılışta Kişiselleştir penceresi ile başlangıç rehberi üst üste açılıyordu.",
+    "fix": "Rehber, Kişiselleştir kapanınca başlıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Kişiselleştir’deki “Atla” telefonda küçüktü.",
+    "fix": "Dokunma alanı 40 px."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "YouTube bağlantısında iki oynatıcı çıkabilirdi (bağlantı kartı + video kartı).",
+    "fix": "Video varsa sadece video kartı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Plan hatırlatması ve otomatik TURN için aktarıcının yeniden yayınlanması gerekiyor (kullanıcı: wrangler deploy; TURN için Cloudflare anahtarı)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Aynı oda uyarısı ve düzenler iki sekmede denendi; iki gerçek cihazla denenmedi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Gboard’un pano resimleri tarayıcıya verilmiyor (Android kısıtı) — “Panodaki resmi yapıştır” ile çözülüyor."
+   }
+  ]
  }
 ]

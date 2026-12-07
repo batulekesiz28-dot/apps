@@ -9648,5 +9648,41 @@
     "text": "Kare hızı ölçülemedi (önizleme penceresi arka plandaydı); gerçek cihazda akıcılık denenmeli. audit/run.py Windows'ta çalışmıyor (Linux Chrome yolu)."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:30:00+03:00",
+  "change": "Toplantı: Mayın Tarlası (tek kişilik, klasik kurallar), aranan kişi açmazsa sesli/görüntülü not bırakma, sesli mesajların yazıya dökülmesi, kamera kapalıyken konuşan avatar.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Mayın Tarlası tahtası pencereden 2–30 px taşıyordu (kareler arası boşluk ve kenarlık hesaba katılmamıştı).",
+    "fix": "Kare boyu boşluk + iç kenar + kenarlıkla hesaplanıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Kazanınca rekor satırı eski değeri gösteriyordu.",
+    "fix": "Rekor kaydedildikten sonra yenileniyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Sesli mesajın yazıya dökülmesi ve cevapsız arama akışı gerçek cihazda/gerçek aramayla denenmedi (test tarayıcısında konuşma tanıma yok)."
+   }
+  ]
  }
 ]

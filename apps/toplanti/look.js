@@ -88,7 +88,7 @@ const Look=(()=>{
   /* Tıkla / basılı tut — her yerde (sohbetin boşlukları dahil). Yazının, düğmenin, balonun ÜSTÜNDE çalışmaz (tıklama/seçme bozulmasın);
      efekt bir kare sonra başlar → tıklamayı asla geciktirmez. Kısa dokunuş = patlama; basılı tut = imlecin altında enerji dolar
      (sahne de tepki verir: galaksi hızlanır, yapraklar girdap olur, yağmur fırtınaya döner…), bırakınca gücü kadar büyük patlama. */
-  const NOFX='button,a,input,textarea,select,label,video,audio,iframe,img,canvas,svg,[contenteditable],[role=button],[role=menu],[role=dialog],[role=slider],[role=tab],[draggable=true],.ch-b,.ch-pop,.sh-bg,.onb-c,.tile,.dock,.vp,.sb-r,.cisl,.toast,.ch-mhs,.pcard-bg,.ch-vw,.ch-f,.ch-hd,.nws,.tt';
+  const NOFX='button,a,input,textarea,select,label,video,audio,iframe,img,canvas,svg,[contenteditable],[role=button],[role=menu],[role=dialog],[role=slider],[role=tab],[draggable=true],.ch-b,.ch-pop,.sh-bg,.onb-c,.tile,.dock,.vp,.sb-r,.cisl,.toast,.ch-mhs,.pcard-bg,.ch-vw,.ch-f,.ch-hd,.nws,.tt,.ms-bg,.memo-bg';
   const TXT='p,h1,h2,h3,h4,h5,b,strong,small,span,em,i,li,time,code,pre,kbd,dt,dd,td,th,figcaption,blockquote';
   /* imlecin altında gerçekten yazı var mı (kutunun boş kısmı sayılmaz) */
   function onText(e){const t=e.target;if(t.closest?.(TXT))return true;try{const r=document.caretRangeFromPoint?.(e.clientX,e.clientY);const n=r?.startContainer;

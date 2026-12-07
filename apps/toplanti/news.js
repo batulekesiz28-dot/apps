@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07k',d:'7 Aralık 2026',t:'Mayın Tarlası, cevapsız aramaya not, konuşan avatar',items:[
+      ['💣','Mayın Tarlası geldi: sohbette 🎮 Oyunlar → Tek kişilik. Klasik kurallar — ilk tık hep güvenli, sağ tık bayrak/?, sayıya tıkla etrafını aç, rekor süren kaydedilir. Telefonda basılı tut = bayrak.'],
+      ['📞','Aradığın kişi açmazsa ekranda “Not bırak” çıkar: 🎙️ sesli ya da 📹 görüntülü kısa not kaydet, sohbetine düşsün.'],
+      ['📝','Sesli mesajlar yazıya dökülür: konuşurken metin hazırlanır, mesajın altında okunur (dokun → tamamı). Ayarlar → Altyazı’dan kapatılabilir.'],
+      ['🙂','Kamera kapalıyken kutucuğunda konuşan bir avatar var: sen konuştukça ağzı oynar, göz kırpar. Ayarlar → Görüntü’den kapatılabilir.']]},
     {v:'2026.12.07j',d:'7 Aralık 2026',t:'Yeni açılış',items:[
       ['✦','Uygulama açılırken ince ışık çizgileri iki yandan gelip Origo logosunu çiziyor; renk mordan turkuaz ve bakıra dönüyor.'],
       ['👆','Beklemek istemezsen ekrana dokun ya da bir tuşa bas, hemen geçer.']]},

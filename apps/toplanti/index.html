@@ -181,6 +181,22 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 .tile.off video{opacity:0}
 .tile .av{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}
 .tile.off .av{opacity:1}
+/* konuşan avatar (S.tk, varsayılan açık; html.tk-off kapatır) */
+.tkr{display:none;width:min(48%,170px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)) drop-shadow(0 0 calc(var(--tl,0) * 22px) color-mix(in srgb,var(--acc) 55%,transparent))}
+html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{display:none}
+.strip .tkr{width:min(52%,64px)}
+.tk-hd{fill:var(--c)}.tk-in{fill:#FFB3C1;opacity:.8}.tk-an{stroke:var(--c);stroke-width:4;stroke-linecap:round;fill:none}.tk-ab{fill:#FFD166}
+.tk-ck{fill:#FF6F91;opacity:calc(.22 + var(--tl,0) * .5)}.tk-br path{fill:none;stroke:#2A0E18;stroke-width:3.4;stroke-linecap:round;opacity:.75}.tk-pp{fill:#1A1020}
+.tk-b{transform-box:view-box;transform-origin:60px 112px;transition:transform .12s}
+.tk-br{transform-box:fill-box;transform:translateY(calc(var(--tl,0) * -5px));transition:transform .08s linear}
+.tk-sm{fill:none;stroke:#2A0E18;stroke-width:3.4;stroke-linecap:round;opacity:calc(1 - var(--tl,0) * 9);transition:opacity .07s}.tk-mo{opacity:calc(var(--tl,0) * 9);transform-box:fill-box;transform-origin:50% 25%;transform:scale(calc(1 - var(--tl,0) * .12),calc(.16 + var(--tl,0) * 1.55));transition:transform .07s linear}
+.tk-ey{transform-box:fill-box;transform-origin:50% 50%;animation:tkBlink 4.8s var(--bd,0s) infinite}
+.tk-pp{animation:tkLook 9s var(--bd,0s) ease-in-out infinite}
+.tile.talk .tk-b{animation:tkBob .46s ease-in-out infinite alternate}
+@keyframes tkBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes tkLook{0%,30%,100%{transform:translate(0,0)}38%,55%{transform:translate(2.4px,-.6px)}63%,82%{transform:translate(-2.4px,.4px)}}
+@keyframes tkBob{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.tk-ey,.tk-pp,.tile.talk .tk-b{animation:none}}
 .ava{width:min(34%,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:clamp(18px,3.2vw,38px);color:#0B0C10;transition:box-shadow .15s}
 .tile .tag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:9px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:500}
 .tile .tag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -311,6 +327,7 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 
 /* bitti */
 .end{height:100%;display:grid;place-items:center;text-align:center;padding:24px}
+.end.na .na-av .ava{width:96px;margin:0 auto 16px;font-size:34px;box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 14%,transparent)}.end.na .row+.row{margin-top:12px}
 .end h1{font-size:30px;font-weight:650;letter-spacing:-.02em}.end p{color:var(--ink2);margin-top:8px}.end .row{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 
 /* bildirim */
@@ -336,9 +353,9 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261211c">
+<link rel="stylesheet" href="chat.css?v=20261207z">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
-<link rel="stylesheet" href="games.css?v=20261211a">
+<link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="war.css?v=20261209c">
 <link rel="stylesheet" href="people.css?v=20261207y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
@@ -356,11 +373,12 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="notify.js?v=20261210m"></script>
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261207y"></script>
-<script src="look.js?v=20261211c"></script>
-<script src="news.js?v=20261211d"></script>
+<script src="look.js?v=20261207z"></script>
+<script src="news.js?v=20261207z"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
-<script src="chat.js?v=20261211c"></script>
-<script src="games.js?v=20261210m"></script>
+<script src="chat.js?v=20261207z"></script>
+<script src="games.js?v=20261207z"></script>
+<script src="mayin.js?v=20261207z"></script>
 <script src="war.js?v=20261209c"></script>
 <script src="people.js?v=20261211c"></script>
 <script src="tour.js?v=20261210o"></script>
@@ -371,7 +389,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="watch.js?v=20261211a"></script>
 <script src="vox.js?v=20261206u"></script>
 <script src="arena.js?v=20261207b"></script>
-<script src="rehber.js?v=20261207y"></script>
+<script src="rehber.js?v=20261207z"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -435,7 +453,19 @@ const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).joi
 const avatar=(n,k,u)=>{const ph=u&&typeof People!=='undefined'?People.ph(u):'',du=u&&/^[A-Za-z0-9]{20,40}$/.test(u)?` data-u="${u}"`:'';if(ph)return`<div class="ava pic"${du}><img src="${esc(ph)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;const [r,g,b]=hue(k||n);return`<div class="ava"${du} style="background:rgb(${r} ${g} ${b})">${esc(initials(n))}</div>`};
 
 /* ── ayarlar ── */
+/* konuşan avatar: kamera kapalıyken kutucukta sesle ağzı oynayan karakter (Zoom avatarlarından esinlendi; tamamen yerel çizim, ağ trafiği yok).
+   Görünüş kişinin uid'inden (yoksa adından) türetilir → herkes aynı kişiyi aynı karakterle görür. Ağız/kaş/sallanma kutucuğun --tl ses seviyesinden (CSS). */
+const talker=(n,key)=>{let h=0;for(const c of String(key||n))h=(h*31+c.charCodeAt(0))>>>0;const [r,g,b]=HUES[h%HUES.length],sh=(h>>>4)%4,ey=(h>>>7)%2,bd=-((h>>>9)%40)/10;
+  const ears=sh===1?'<path class="tk-hd" d="M24 46 L30 10 L52 30 Z"/><path class="tk-hd" d="M96 46 L90 10 L68 30 Z"/><path class="tk-in" d="M31 36 L33 19 L44 30 Z"/><path class="tk-in" d="M89 36 L87 19 L76 30 Z"/>'
+    :sh===2?'<path class="tk-an" d="M60 24 V8"/><circle class="tk-ab" cx="60" cy="7" r="5"/>'
+    :sh===3?'<circle class="tk-hd" cx="28" cy="30" r="14"/><circle class="tk-hd" cx="92" cy="30" r="14"/><circle class="tk-in" cx="28" cy="30" r="7"/><circle class="tk-in" cx="92" cy="30" r="7"/>':'';
+  const eyes=ey?'<ellipse cx="44" cy="58" rx="8" ry="9" fill="#fff"/><ellipse cx="76" cy="58" rx="8" ry="9" fill="#fff"/><g class="tk-pp"><circle cx="45" cy="59" r="4.2"/><circle cx="77" cy="59" r="4.2"/><circle cx="46.5" cy="57" r="1.3" fill="#fff"/><circle cx="78.5" cy="57" r="1.3" fill="#fff"/></g>'
+    :'<g class="tk-pp"><ellipse cx="44" cy="58" rx="4.6" ry="5.6"/><ellipse cx="76" cy="58" rx="4.6" ry="5.6"/><circle cx="45.6" cy="56.2" r="1.4" fill="#fff"/><circle cx="77.6" cy="56.2" r="1.4" fill="#fff"/></g>';
+  return`<svg class="tkr" viewBox="0 0 120 120" aria-hidden="true" style="--c:rgb(${r} ${g} ${b});--bd:${bd}s"><g class="tk-b">${ears}<rect class="tk-hd" x="16" y="${sh===2?24:22}" width="88" height="86" rx="${sh===2?26:44}"/>
+    <ellipse class="tk-ck" cx="34" cy="76" rx="8" ry="5"/><ellipse class="tk-ck" cx="86" cy="76" rx="8" ry="5"/><g class="tk-br"><path d="M35 44 q9 -6 18 0"/><path d="M67 44 q9 -6 18 0"/></g>
+    <g class="tk-ey">${eyes}</g><path class="tk-sm" d="M50 83 q10 8 20 0"/><g class="tk-mo"><ellipse cx="60" cy="85" rx="12" ry="8" fill="#2A0E18"/><ellipse cx="60" cy="90" rx="6.5" ry="3.2" fill="#FF7A8C"/></g></g></svg>`};
 const S=Object.assign({ns:'ai',ec:'auto',aq:'hq',camQ:720,scrMode:'motion',scrRes:1080,mic:'',cam:'',spk:''},lsg('toplanti:cfg',{}));
+document.documentElement.classList.toggle('tk-off',S.tk===false);
 const save=()=>lss('toplanti:cfg',S);
 const NSM=[['off','Kapalı','Mikrofon olduğu gibi gider.'],['std','Standart','Hafif model (RNNoise) arka plan uğultusunu siler; zayıf bilgisayarda bile akıcı.'],
   ['ai','Yapay zekâ','Klavye, fan, trafik, köpek, kafe uğultusu… arka plan seslerini yapay zekâ ayıklar; sesin doğal kalır.'],
@@ -790,7 +820,7 @@ function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');
   for(const x of L_){const t=tileEl(x.k),el=t.el,fresh=!el.parentNode;
     el.classList.toggle('me',x.k==='me');el.classList.toggle('mirror',x.k==='me');el.classList.toggle('scr',!!x.scr);el.classList.toggle('mine-scr',x.k==='me:s');if(x.w)Watch.mount(el);
     el.classList.toggle('off',!x.s);setSrc(t,x.s);t.lvl=x.lvl;
-    const av=$('.av',el),ak=x.p?.id||'me',au=x.me?People.uid:x.p?.st?.uid,an=x.name+ak+(au?People.ph(au).length:0);if(av.dataset.n!==an){av.dataset.n=an;av.innerHTML=avatar(x.name,ak,au)}
+    const av=$('.av',el),ak=x.p?.id||'me',au=x.me?People.uid:x.p?.st?.uid,an=x.name+ak+(au?People.ph(au).length:0);if(av.dataset.n!==an){av.dataset.n=an;av.innerHTML=avatar(x.name,ak,au)+talker(x.name,au||x.name)}
     $('.tag',el).innerHTML=`${x.df?ic('headOff'):x.mic?'':ic('micOff')}<span>${esc(x.lbl)}</span>`;
     $('.st',el).textContent=x.k==='me:s'?(F==='me:s'?'':'Ekranın paylaşılıyor'):(x.stt||'');
     $('.fs',el).hidden=!x.scr&&!x.w;el.title=x.scr?'Çift tıkla: büyüt / küçült':'';const ta=$('.ta',el);if(ta){ta.hidden=!x.scr;$('[data-a=rcq]',ta).hidden=!!x.me}
@@ -1051,6 +1081,9 @@ function miniBar(){const show=C.in||!!C.isl,call=!!$('.call');let b=$('#cisl');d
   const mn=lsg('toplanti:cislmin','')==='1';b.classList.toggle('min',mn);document.body.classList.toggle('ci-min',show&&mn);
   if(!C.islT)C.islT=setInterval(miniBar,400);
   const ps=[...P.values()],mic=!!(L.micOn&&L.raw),cam=!!L.cam,[st,cls]=islStatus(),ttl=islTitle(),ring=!ps.length&&!!C.isl&&Date.now()-C.isl.t0<45e3,talk=ps.some(p=>level(p.an)>.08);ringback(ring);
+  /* cevapsız arama → not bırak (WhatsApp gibi): biri bir kez bile katıldıysa “cevaplandı” */
+  if(C.isl&&ps.length)C.isl.met=1;
+  if(C.isl&&C.isl.dm&&!C.isl.grp&&!C.isl.met&&!C.isl.na&&Date.now()-C.isl.t0>=45e3){C.isl.na=1;toast(`${C.isl.n||'Arkadaşın'} cevap vermedi`,'Not bırak',()=>{if(C.in||C.isl)leave()})}
   b.classList.toggle('ring',ring);b.classList.toggle('talk',talk);
   const tm=C.in?callTime():'',k=[ttl,st,cls,mic,cam,call,ps.map(p=>p.id+p.name).join()].join('|');
   const te=$('#ciT',b);if(te.textContent!==tm)te.textContent=tm;
@@ -1134,7 +1167,8 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
       <p class="note">${['std','ai','max'].includes(L.nsNow)?'Gürültü engelleme bu cihazda çalışıyor (model cihazında çalışır; ses hiçbir sunucuya gitmez).':''}</p>`;nsPaint();ecPaint()}
   else if(SH.tab==='gor'){b.innerHTML=`${pg&&!C.in?'<div class="st-cv"><video id="stv" playsinline autoplay muted></video><p id="stve" hidden></p></div>':''}<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
-      <p class="hint">${S.camQ==1080?'Daha net ama daha çok internet harcar (≈3,8 Mbit/sn kişi başı).':'Dengeli: net ve az internet (≈1,8 Mbit/sn kişi başı).'}</p>`}
+      <p class="hint">${S.camQ==1080?'Daha net ama daha çok internet harcar (≈3,8 Mbit/sn kişi başı).':'Dengeli: net ve az internet (≈1,8 Mbit/sn kişi başı).'}</p>
+      <div class="opt" style="margin-top:14px"><div><b>🙂 Konuşan avatar</b><small>Kamerası kapalı olanlar fotoğraf yerine sesle ağzı oynayan, göz kırpan bir karakter olarak görünür. Herkesin karakteri ona özeldir; sadece senin ekranında çizilir, internet harcamaz.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk!==false}" aria-label="Konuşan avatar"></button></div>`}
   else if(SH.tab==='ekr'){const q=scrQ();b.innerHTML=`<span class="lb">Ne paylaşacaksın?</span><div class="seg" role="group" aria-label="Paylaşım türü"><button data-sm="motion" aria-pressed="${S.scrMode==='motion'}">Akıcı · 60 kare/sn</button><button data-sm="fast" aria-pressed="${S.scrMode==='fast'}">Oyun · 120 kare/sn</button><button data-sm="detail" aria-pressed="${S.scrMode==='detail'}">Net yazı · 30 kare/sn</button></div>
       <span class="lb">Çözünürlük</span><div class="seg" role="group" aria-label="Çözünürlük">${SRES.map(([h,n])=>`<button data-sr="${h}" aria-pressed="${S.scrRes===h}">${n}</button>`).join('')}</div>
       <p class="hint" id="srH">${esc(scrHint())}</p>
@@ -1145,6 +1179,7 @@ function shPaint(){const b=$('#shb');if(!b)return;$$('[data-sht]').forEach(x=>x.
     b.innerHTML=`<span class="lb">Konuşma dili</span><div class="seg" role="radiogroup" aria-label="Konuşma dili">${[['tr-TR','Türkçe'],['en-US','English']].map(([k,n])=>`<button data-cclang="${k}" aria-pressed="${lg===k}">${n}</button>`).join('')}</div>
       <p class="hint">Herkes kendi sesini kendi cihazında yazıya çevirir; burada seçtiğin dil senin konuşman için.</p>
       <div class="opt" style="margin-top:14px"><div><b>Kendi altyazımı göster</b><small>Kapatınca ekranında sadece başkalarınınki görünür; seninki onlara yine gider.</small></div><button class="sw" role="switch" data-cc="self" aria-checked="${self}" aria-label="Kendi altyazımı göster"></button></div>
+      <div class="opt" style="margin-top:10px"><div><b>📝 Sesli mesajlarımı yazıya dök</b><small>Sesli mesaj kaydederken konuştukların yazıya da dökülür; mesajın altında görünür (WhatsApp gibi). Dili yukarıdaki seçim belirler. Chrome/Edge; telefonda yeni Chrome gerekir.</small></div><button class="sw" role="switch" data-a="vtx" aria-checked="${lsg('toplanti:vtx',1)!==0}" aria-label="Sesli mesajları yazıya dök"></button></div>
       <p class="note">Altyazıyı görüşmede alttaki <b>Altyazı</b> düğmesiyle açarsın. Chrome ve Edge'de çalışır; döküm sadece bu cihazda tutulur.</p>`}
   else if(SH.tab==='bil'){const c=Bil.cfg(),p=Bil.ph(),pm=Bil.perm();
     b.innerHTML=`<div class="opt"><div><b>Sesler</b><small>Mesaj, arama, katılma ve ayrılmada kısa, yumuşak sesler.</small></div><button class="sw" role="switch" data-bl="snd" aria-checked="${c.on}" aria-label="Sesler"></button></div>
@@ -1218,6 +1253,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash=(/sohbet=/i.test(v)?'sohbet=':'oda=')+c}
   else if(a==='newchat'){location.hash='sohbet='+newCode()}
   else if(a==='tochat'){location.hash='sohbet='+C.code}
+  else if(a==='nav'&&C.na){const na=C.na,go=()=>{location.hash='dm='+na.u};Chat.memo(na.dm,{video:b.dataset.v==='1',sub:na.n+' için — en fazla '+(b.dataset.v==='1'?'1 dakika':'2 dakika'),after:go})}
+  else if(a==='nacall'&&C.na){const na=C.na;Chat.call?.(na.dm,{voice:!!na.v})}
+  else if(a==='nachat'&&C.na){location.hash='dm='+C.na.u}
   else if(a==='home'){location.hash=''}
   else if(a==='enter')enter();
   else if(a==='invite'){const u=link(C.code);try{await navigator.clipboard.writeText(u);toast('Davet bağlantısı kopyalandı')}catch{prompt('Bu bağlantıyı gönder:',u)}}
@@ -1231,6 +1269,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='wsh'){Chat.closePop();Watch.sheet()}
   else if(a==='wmu'){Chat.closePop();Watch.sheet(true)}
   else if(a==='kick'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Emin misin?';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Çıkar';b.classList.remove('arm')}},3500);return}kick(b.dataset.k)}
+  else if(a==='vtx'){const on=lsg('toplanti:vtx',1)===0;lss('toplanti:vtx',on?1:0);shPaint();toast(on?'📝 Sesli mesajların yazıya dökülecek':'Sesli mesaj dökümü kapalı')}
+  else if(a==='tk'){S.tk=S.tk===false;save();document.documentElement.classList.toggle('tk-off',S.tk===false);shPaint();toast(S.tk!==false?'🙂 Konuşan avatar açık':'Konuşan avatar kapalı')}
   else if(a==='sp3'){S.sp3=!S.sp3;save();applyVol();shPaint();toast(S.sp3?'🎧 360° ses açık — herkesin sesi ekrandaki yerinden gelir (kulaklıkla)':'360° ses kapalı')}
   else if(a==='abt')abTest()
   else if(a==='wstop'){Chat.closePop();Watch.stop()}
@@ -1313,7 +1353,10 @@ function backWatch(code){if(backWatch.code===code)return;backWatch.un?.();backWa
     if(!backWatch.list.length&&C.back&&C.back.c===code&&now-(C.back.at||0)>20e3){C.back=null}backBar()},()=>{backWatch.list=null})}).catch(()=>{});
   clearInterval(backWatch.t);backWatch.t=setInterval(()=>{if(backWatch.code!==code)return clearInterval(backWatch.t);const l=backWatch.list;if(l){backWatch.list=l.filter(x=>Date.now()-x.at<100e3);if(!backWatch.list.length&&C.back&&C.back.c===code&&Date.now()-(C.back.at||0)>20e3){C.back=null;backBar()}}},15e3)}
 addEventListener('hashchange',()=>backBar());
-function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);C.back={c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
+function leave(){const dur=Math.floor((Date.now()-C.t0)/1000),na=C.isl&&C.isl.dm&&!C.isl.grp&&!C.isl.met&&!P.size?{n:C.isl.n||'Arkadaşın',dm:C.isl.dm,u:C.isl.u,v:C.isl.v}:null;C.back={c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
+  if(na){C.na=na;$('#app').innerHTML=`<div class="end na"><div><div class="na-av">${avatar(na.n,na.u,na.u)}</div><h1>${esc(na.n)} cevap vermedi</h1><p>Kısa bir not bırak — müsait olunca görür.</p>
+    <div class="row"><button class="btn pri" data-a="nav">🎙️ Sesli not bırak</button><button class="btn pri" data-a="nav" data-v="1">📹 Görüntülü not bırak</button></div>
+    <div class="row"><button class="btn sec" data-a="nacall">${ic('mic')}Tekrar ara</button><button class="btn sec" data-a="nachat">${ic('chat')}Sohbete git</button><button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`;return}
   $('#app').innerHTML=`<div class="end"><div><h1>Görüşmeden ayrıldın</h1><p>Süre ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</p>
     <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 

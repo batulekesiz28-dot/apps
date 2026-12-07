@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-07 (Hesap A) — NOT: gerçek tarih 7 Aralık; eski notlardaki 8–10 Aralık yanlış yazılmıştı
-**Son commit:** bu commit — Toplantı açılış animasyonu `intro.js` (Origo logosu: çizgiler → yapraklar mor → turkuaz/bakır → yazı → köşe daireleri; tık/tuş geçer). Ekran görüntüleriyle denendi; gerçek cihazda kare hızı ölçülmedi.
+**Son commit:** bu commit — Toplantı: tek kişilik Mayın Tarlası (`mayin.js`, 🎮 Oyunlar → Tek kişilik), cevapsız aramaya sesli/görüntülü not (`Chat.memo`), sesli mesaj yazıya dökülür (`.ch-vtx`), kamera kapalıyken konuşan avatar (`talker`). Playwright ile telefon+PC denendi; gerçek konuşma tanıma ve gerçek cevapsız arama başsız tarayıcıda denenemedi.
 **Önceki commit:** Toplantı animasyonları: yeni mesaj sadece sona eklenince (geçmiş toplu zıplamıyor), tepki/tik sıçraması, yazıyor balonu titremiyor, pencere kapanışı `outAnim`, menüler düğmeden açılır, `@starting-style` girişleri. Yerel sunucu bu oturumda açılamadı → tarayıcıda DENENMEDİ, `audit/run.py` çalışmadı; sıradaki hesap denesin.
 **Önceki commit:** Toplantı: Şikayetler grubu + okuma aracı (tools/sikayet), WhatsApp görüldü, grup bilgisi/ayarları, medya geçmişi, bekleme sesi, doğal stüdyo ses, Rehber, basılı tutma efekti, telefon onboarding düzeltmesi (CLAUDE.md “Toplantı ek 15”)
 **Önceki commit:** (Hesap B) — Kişiselleştir 2: önizleme, hazır stiller, yazı tipi, köşe, düğme, balon; arka planda yazılar buzlu zeminde

@@ -30,8 +30,8 @@ const Games=(()=>{
   /* ── yeni oyun ── */
   function create(code,t,opp){const o=opp||Chat.opponent(code);const g={t,p:[me(),o?.u||''],n:[Chat.myName().slice(0,40),(o?.n||'').slice(0,40)],b:T[t].b,x:0,w:''};if(t==='tkm')g.m={};
     Chat.send(code,`🎮 ${T[t].n} — oynamak için dokun`,null,{k:'game',g});Bil?.play?.('sent')}
-  function picker(anchor,code){const p=Chat.pop(`<div class="gm-pk" role="menu" aria-label="Oyun seç"><div class="gm-pkh">Mini oyunlar</div>${Object.entries(T).map(([k,v])=>`<button role="menuitem" data-gnew="${k}"><span class="gm-pki">${v.ic}</span><span><b>${v.n}</b><small>${v.d}</small></span></button>`).join('')}<p class="gm-pkn">Kim kazanırsa sohbette skora yazılır 🏆</p></div>`,anchor,'gm-pop');
-    p.addEventListener('click',e=>{const b=e.target.closest('[data-gnew]');if(!b)return;Chat.closePop();create(code,b.dataset.gnew)});setTimeout(()=>p.querySelector('[data-gnew]')?.focus(),30);return p}
+  function picker(anchor,code){const p=Chat.pop(`<div class="gm-pk" role="menu" aria-label="Oyun seç"><div class="gm-pkh">Mini oyunlar</div>${Object.entries(T).map(([k,v])=>`<button role="menuitem" data-gnew="${k}"><span class="gm-pki">${v.ic}</span><span><b>${v.n}</b><small>${v.d}</small></span></button>`).join('')}<p class="gm-pkn">Kim kazanırsa sohbette skora yazılır 🏆</p>${typeof Mayin==='object'?`<div class="gm-pkh gm-pks">Tek kişilik</div><button role="menuitem" data-gsolo="mayin"><span class="gm-pki">💣</span><span><b>Mayın Tarlası</b><small>Klasik kurallar · bayrak, akor, rekor süre</small></span></button>`:''}</div>`,anchor,'gm-pop');
+    p.addEventListener('click',e=>{const s=e.target.closest('[data-gsolo]');if(s){Chat.closePop();Mayin.open();return}const b=e.target.closest('[data-gnew]');if(!b)return;Chat.closePop();create(code,b.dataset.gnew)});setTimeout(()=>p.querySelector('[data-gnew]')?.focus(),30);return p}
 
   /* ── hamleler (saf: g → yeni g ya da null) ── */
   const seat=g=>g.p.indexOf(me());

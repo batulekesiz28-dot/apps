@@ -261,3 +261,6 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Tıklama/basılı tutma efekti** yazı, düğme, mesaj balonu ve yazma alanının üstünde ÇALIŞMAZ (kullanıcı şikayeti: yazılara tıklanamıyordu); sadece boş alanda.
 - **Stüdyo ses** “abartılı yayın” yerine doğal: büyük EQ ve parlatıcı yapaylık yapıyordu. Tarayıcıda hazır DeepFilterNet derlemesi bulunamadı (GitHub'da yalnız Python/CLI/LADSPA); mevcut GTCRN/RNNoise kalır.
 - **Medya geçmişi** başlıkta 🖼️ (telefonda ⋯ menüsünde) + profil kartında; **Rehber** Ayarlar'da ayrı sekme.
+- **Mayın Tarlası** kuralları klasik oyunla birebir (ilk tık güvenli, bayrak/?, akor, sayaç, süre, rekor); görünüm ise uygulamanın kendi tasarımı — Windows'taki gülen surat/kırmızı dijital sayaç/gri kabartma kopyalanmadı (özgün tasarım kuralı).
+- **“90 puan olunca katma” kuralı kaldırıldı** — kullanıcı vazgeçti (2026-12-07).
+- **Cevapsız arama notu, sesli mesaj yazısı, konuşan avatar** Firestore kurallarına dokunmadan: yazı mesaj metninde görünmez işaretle (`\u2062`), not normal ses/video dosya mesajı.

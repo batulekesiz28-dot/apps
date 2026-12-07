@@ -2,11 +2,13 @@
    Akış: siyah sahne → sağdan/soldan ince ışık çizgileri gelir, logonun 4 yaprağını çizer → ortada buluşma parlaması →
    yapraklar mor dolar, sola turkuaz / sağa bakır renge döner → “Origo” harf harf yükselir → köşelerdeki büyük daireler
    süzülür → hepsi yumuşakça açılır, uygulama görünür.
-   Her açılışta oynar (sekme arkadayken açıldıysa, hareketi azalt / animasyon kapalıyken oynamaz). Tık, dokunuş ya da tuş geçer.
+   Her açılışta oynar (sekme arkadayken açıldıysa ya da Ayarlar’da animasyon kapalıysa oynamaz; hareketi azalt açıksa sakin sürüm). Tık, dokunuş ya da tuş geçer.
    Bütün hareket WAAPI + transform/opacity (dolgu renkleri ve çizgi çizimi hariç) → 60 kare/sn.
    Test: window.Intro.seek(ms) zaman çizelgesini o ana sarar ve durdurur; Intro.play() yeniden oynatır. */
 (()=>{
-  const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
+  /* OFF = uygulamanın kendi “animasyon kapalı” ayarı → hiç oynamaz. CALM = işletim sisteminde hareketi azalt (Windows'ta
+     “Animasyon efektleri” kapalıyken de bu olur) → sakin sürüm: hazır logo yumuşakça belirir ve söner, uçan çizgi yok */
+  const OFF=()=>document.documentElement.dataset.motion==='off',CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,RM=()=>OFF()||CALM();
   const NS='http://www.w3.org/2000/svg';
   const EO='cubic-bezier(.22,1,.36,1)',EIO='cubic-bezier(.65,0,.35,1)',EIN='cubic-bezier(.55,0,.75,.2)';
   /* renkler: başta mor, sonda solda turkuaz, sağda bakır */
@@ -117,7 +119,8 @@
     try{dispatchEvent(new CustomEvent('intro-done'))}catch{}
     if(!e){return}
     const end=()=>{e.remove();EL=null;AN=[]};
-    if(RM()){end();return}
+    if(OFF()){end();return}
+    if(CALM()){OUT=e.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease',fill:'forwards'});OUT.finished.then(end,end);setTimeout(end,900);return}
     /* çıkış: logo ve yazı hafif büyüyüp bulanıklaşır, daireler dışarı açılır, perde söner; altta uygulama hafifçe yerine oturur */
     const o={fill:'forwards',duration:T.out,easing:EIN};
     e.querySelector('svg').animate([{transform:'none',filter:'blur(0)',opacity:1},{transform:'scale(1.07)',filter:'blur(6px)',opacity:0}],o);
@@ -134,17 +137,19 @@
     const fitVB=()=>{if(!EL)return;const sv=EL.querySelector('svg'),r=innerWidth/Math.max(1,innerHeight);sv.setAttribute('viewBox',r<.8?'-300 -330 600 660':r<1.15?'-390 -320 780 640':'-480 -320 960 640')};
     fitVB();addEventListener('resize',fitVB);
     letters(EL.querySelector('svg'));AN=anims();
+    const calm=CALM(),still=()=>AN.forEach(a=>{a.pause();a.currentTime=T.hold-50});
+    if(calm){still();EL.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease'})}
     /* yazı tipi geç gelirse harfleri yeniden ölç (görünmeden önce) */
-    if(!FONT&&document.fonts)document.fonts.load(font,'Origo').then(()=>{FONT=true;if(!EL||DONE)return;const now=AN[0]?.currentTime||0;if(now<T.word-60){AN.forEach(a=>a.cancel());letters(EL.querySelector('svg'));AN=anims();AN.forEach(a=>a.currentTime=now)}}).catch(()=>{});
+    if(!FONT&&document.fonts)document.fonts.load(font,'Origo').then(()=>{FONT=true;if(!EL||DONE)return;if(calm){AN.forEach(a=>a.cancel());letters(EL.querySelector('svg'));AN=anims();still();return}const now=AN[0]?.currentTime||0;if(now<T.word-60){AN.forEach(a=>a.cancel());letters(EL.querySelector('svg'));AN=anims();AN.forEach(a=>a.currentTime=now)}}).catch(()=>{});
     const skip=e=>{if(e.type==='keydown'&&['Shift','Control','Alt','Meta'].includes(e.key))return;off();finish()},
       off=()=>{removeEventListener('keydown',skip,true);EL?.removeEventListener('pointerdown',skip)};
     addEventListener('keydown',skip,true);EL.addEventListener('pointerdown',skip);
-    clearTimeout(TM);TM=setTimeout(()=>{off();finish()},T.hold)}
+    clearTimeout(TM);TM=setTimeout(()=>{off();finish()},calm?1700:T.hold)}
 
   /* yazı tipi: Outfit (yalnızca O r i g harfleri, küçük dosya) */
   if(!document.getElementById('itFont')){const l=document.createElement('link');l.id='itFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@400&display=block&text=Origo';document.head.append(l)}
 
   window.Intro={play,finish,seek(ms){clearTimeout(TM);AN.forEach(a=>{a.pause();a.currentTime=ms})},get on(){return !!EL&&!DONE}};
-  if(document.visibilityState==='hidden'||RM()){DONE=true;return}
+  if(document.visibilityState==='hidden'||OFF()){DONE=true;return}
   play();
 })();

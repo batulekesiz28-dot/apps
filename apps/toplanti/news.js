@@ -2,6 +2,10 @@
    sonra ana sayfadaki “📰 Yenilikler”, + menüsü ve Ayarlar › Kişiselleştir'den açılır. Yeni sürüm çıkınca LOG'un BAŞINA ekle.
    İlk kez açan (kurulum ekranını gören) kullanıcıya gösterilmez — sadece görüldü sayılır. */
 const News=(()=>{
+  /* daha önce kullanmış mı? (bu dosya yüklenirken bakılır — yepyeni tarayıcıda henüz hiçbir toplanti: kaydı yok; kendiliğinden yazılanlar sayılmaz) */
+  const AUTO=/^toplanti:(uid|back|relay|turnauto|news|onb|tour)$/;
+  let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
+  const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
     {v:'2026.12.10b',d:'10 Aralık 2026',t:'Planla, seç, oyna',items:[
       ['📅','Plan / etkinlik: sohbette “Katılıyorum · Belki · Gelemem” kartı, 10 dakika önce hatırlatma; ana ekranda yaklaşan toplantılar.'],
@@ -46,9 +50,18 @@ const News=(()=>{
     setTimeout(()=>$('[data-nws=ok]',bg)?.focus(),60)}
   /* kendiliğinden: kurulum gösterilmişse (eski kullanıcı) ve bu sürüm görülmediyse; görüşmede/kurulumda bekler */
   function auto(){const s=seen();if(s===LOG[0].v)return;let onb=0;try{onb=JSON.parse(localStorage.getItem('toplanti:onb'))}catch{}
-    if(!onb&&!s){const t=setInterval(()=>{try{if(JSON.parse(localStorage.getItem('toplanti:onb'))){mark();clearInterval(t)}}catch{}},2000);return}/* yepyeni kullanıcı: kurulum bitince görüldü say */
-    const tryOpen=()=>{if(/oda=/.test(location.hash)||typeof C!=='undefined'&&C.in||$('.onb,.sh-bg,.idl')){setTimeout(tryOpen,4000);return}open(false)};setTimeout(tryOpen,1800)}
+    if(!onb&&!s&&!OLD){const t=setInterval(()=>{try{if(JSON.parse(localStorage.getItem('toplanti:onb'))){mark();clearInterval(t)}}catch{}},2000);return}/* yepyeni kullanıcı: kurulum bitince görüldü say */
+    PEND=true;const tryOpen=()=>{if(/oda=/.test(location.hash)||typeof C!=='undefined'&&C.in||$('.onb,.sh-bg,.idl,.tt')){setTimeout(tryOpen,1000);return}PEND=false;open(false)};setTimeout(tryOpen,1200)}
+  /* açık kalan uygulama (tepside / arka sekmede günlerce): yeni sürüm yayınlanınca, 10 dk'dan uzun arkadaysa ve görüşme / yazılmış metin / kayıt yoksa
+     sessizce yenilenir → döndüğünde Yenilikler önünde. Sürüm = news.js'deki ilk v (önbelleksiz okunur). */
+  let hidAt=document.hidden?Date.now():0;
+  const busy=()=>typeof C!=='undefined'&&(C.in||C.isl)||typeof Rec!=='undefined'&&Rec.on||[...document.querySelectorAll('textarea,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=search])')].some(e=>e.value&&e.value.trim()&&!e.readOnly&&e.offsetParent!==null);
+  async function remote(){try{const x=await(await fetch('news.js?nc='+Date.now(),{cache:'no-store'})).text();return(/v:'([^']+)'/.exec(x)||[])[1]||''}catch{return''}}
+  async function check(){if(!document.hidden||!hidAt||Date.now()-hidAt<10*60e3||busy())return;const v=await remote();
+    if(v&&v!==LOG[0].v&&document.hidden&&!busy())location.reload()}
+  document.addEventListener('visibilitychange',()=>{hidAt=document.hidden?Date.now():0;if(document.hidden)setTimeout(check,10*60e3+2e3)});
+  setInterval(check,15*60e3);
   document.addEventListener('click',e=>{if(e.target.closest('[data-news]')){e.preventDefault();open(true)}});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
-  return{open,LOG,get v(){return LOG[0].v}}})();
+  return{open,LOG,get v(){return LOG[0].v},old:OLD,check,remote,get pending(){return PEND}}})();
 window.News=News;

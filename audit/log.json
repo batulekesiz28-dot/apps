@@ -9237,5 +9237,37 @@
     "text": "Gboard’un pano resimleri tarayıcıya verilmiyor (Android kısıtı) — “Panodaki resmi yapıştır” ile çözülüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T07:00:00+03:00",
+  "change": "Toplantı: uygulama açılınca yeni sürüm varsa “Yenilikler” kendiliğinden önüne geliyor. Tepside/arka sekmede açık kalan uygulama da yeni sürümü yakalıyor (boştaysa sessizce yenilenir).",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Daha önce kullanmış ama kurulum ekranını görmemiş kullanıcıya Yenilikler hiç açılmıyordu (yepyeni sanılıyordu).",
+    "fix": "Eski kayıtlar varsa Yenilikler kurulumdan hemen sonra açılıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Başlangıç rehberi Yenilikler’in önüne geçebiliyordu.",
+    "fix": "Sıra: Kişiselleştir → Yenilikler → rehber."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Windows uygulaması tepsideyken sayfanın “arkada” sayılması WebView2’ye bağlı; Windows’ta denenmedi."
+   }
+  ]
  }
 ]

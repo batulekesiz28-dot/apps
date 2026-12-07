@@ -225,3 +225,4 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Gboard pano resimleri** web sayfalarına verilmez (Android kısıtı); yerine “📋 Panodaki resmi yapıştır” (izin isteyen clipboard.read).
 - **İki ilk açılış sırası:** önce Kişiselleştir (look.js), sonra başlangıç rehberi (tour.js) — aynı anda açılmaz.
 - **Araç çubuğu:** 📅 Plan yeni araç, varsayılan gizli (+ menüsünde); görüşme çubuğunun “Diğer”i telefonda sığmayan düğmeleri de listeler.
+- **Yenilikler her açılışta önde (2026-12-10c, kullanıcı: “uygulama ilk açılınca değişiklik olduysa patch çıksın”):** yeni sürüm varsa açılışta kendiliğinden; eskiden kurulum ekranını görmemiş eski kullanıcılar “yepyeni” sayılıp atlanıyordu → artık sadece hiç kaydı olmayan tarayıcı atlanır. Uzun süre arkada açık kalan uygulama, boştaysa sessizce yenilenir (yazı/görüşme/kayıt varken asla).

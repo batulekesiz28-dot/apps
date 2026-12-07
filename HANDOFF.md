@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-10 (Hesap A)
-**Son commit:** bu commit — belgeler; önceki: Toplantı DM listesi paketi (Hesap B'nin grup fotoğrafı/kişiselleştir işiyle birleştirildi)
+**Son commit:** bu commit — Yenilikler açılışta kendiliğinden (eski kullanıcı düzeltmesi + arkadaki uygulama yeni sürümde yenilenir); önceki: Toplantı DM listesi paketi
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.

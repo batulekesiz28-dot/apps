@@ -9738,5 +9738,26 @@
     "text": "Açılış animasyonunun gerçek cihazda kare hızı ölçülmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T00:40:00+03:00",
+  "change": "Toplantı: 6 farklı açılış animasyonu — Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim. Ayarlar › Kişiselleştir › Açılış'tan birini seç (dokununca hemen gösterir), ya da Rastgele / Kapalı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Açılış animasyonu tekti, seçilemiyordu.",
+    "fix": "6 stil + Rastgele/Kapalı seçici eklendi; her biri bilgisayar ve telefon boyutunda kare kare denendi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Işık çizgileri kartının simgesi yazı tipinde olmadığı için boş görünüyordu.",
+    "fix": "Simge ≈ yapıldı."
+   }
+  ]
  }
 ]

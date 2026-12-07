@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07m',d:'7 Aralık 2026',t:'6 farklı açılış',items:[
+      ['🎬','Açılış animasyonunu seçebilirsin: Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim — ya da Rastgele / Kapalı.'],
+      ['👆','Ayarlar › Kişiselleştir › Açılış: birine dokun, seçilir ve hemen gösterilir.']]},
     {v:'2026.12.07l',d:'7 Aralık 2026',t:'Açılış ve düzeltmeler',items:[
       ['✦','Açılıştaki logo artık birebir bizim Origo logomuz. Dört ışık çizgisi iki yandan süzülüp logoyu çiziyor; yazı ve arka plan en son geliyor.'],
       ['🧭','Alçak ekranlı bilgisayarlarda ilk açılış penceresindeki İleri/Geri düğmeleri artık hep görünüyor.'],

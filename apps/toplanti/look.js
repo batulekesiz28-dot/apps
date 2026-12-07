@@ -171,7 +171,11 @@ const Look=(()=>{
   const secLang=()=>`<div class="seg lk-seg"><button type="button" data-lk="lang" data-v="tr" aria-pressed="${cfg.lang!=='en'}">🇹🇷 Türkçe</button><button type="button" data-lk="lang" data-v="en" aria-pressed="${cfg.lang==='en'}">🇬🇧 English</button></div>`;
   function secTb(){const T=typeof Chat!=='undefined'&&Chat.tb;if(!T)return'';const dk=typeof DKT!=='undefined'?DKT:[];
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
-  const NAV=[['st','Stiller'],['rk','Renk'],['yz','Yazı'],['dg','Düğmeler'],['ap','Arka plan'],['dg2','Diğer']];
+  const NAV=[['st','Stiller'],['rk','Renk'],['yz','Yazı'],['dg','Düğmeler'],['ap','Arka plan'],['ac','Açılış'],['dg2','Diğer']];
+  /* açılış animasyonu seçimi (intro.js: Intro.STY, tercih toplanti:intro) — dokununca seçilir ve hemen önizlenir */
+  const IAI={cizgi:'≈',kose:'✦',cekirdek:'✺',tarama:'▮',toz:'✧',murekkep:'✎',rnd:'🎲',off:'⏻'};
+  function secIntro(){const I=window.Intro;if(!I)return '';const v=I.pref(),c=(k,n,d)=>`<button type="button" class="lk-ia" data-lk="intro" data-v="${k}" aria-pressed="${v===k}"><i aria-hidden="true">${IAI[k]||'✦'}</i><b>${n}</b><small>${d}</small></button>`;
+    return `<div class="lk-ias">${I.STY.map(([k,n,d])=>c(k,n,d)).join('')}${c('rnd','Rastgele','Her açılışta başka biri')}${c('off','Kapalı','Uygulama hemen açılır')}</div>`}
   function paintSet(el){fontPreviews();el.innerHTML=`<div class="lk-set">
       <nav class="lk-nav">${NAV.map(([k,n])=>`<button type="button" data-lk="go" data-v="${k}">${n}</button>`).join('')}</nav>
       <section class="lk-s lk-top" id="lk-st"><div class="lk-tp">${secPrev(1)}<div><h3>Hazır stiller <button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma</button></h3>${secPack()}<small class="hint">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra aşağıdan tek tek ayarlayabilirsin.</small></div></div></section>
@@ -183,6 +187,7 @@ const Look=(()=>{
       <section class="lk-s"><h3>Düğme stili</h3>${how('Nerede:','ana düğmeler — Gönder, Katıl, Yeni toplantı, Kaydet.')}${secBtn()}</section>
       <section class="lk-s"><h3>Mesaj balonun</h3>${how('Nerede:','senin gönderdiğin mesajlar (sağdakiler). Karşı tarafınki değişmez.')}${secBub()}</section>
       <section class="lk-s" id="lk-ap"><h3>Hareketli arka plan</h3>${how('Nasıl:','sohbetlerin arkasında akar. Boş bir yere dokun → patlar; <b>basılı tut</b> → enerji dolar, sahne tepki verir (galaksi hızlanır, yağmur fırtınaya döner), bırakınca büyük patlama. Yağmur ve yapraklar mesaj balonlarına çarpar.')}${secAnim(1)}${cfg.anim?mini('Sohbetin arkasında böyle görünür'):''}</section>
+      <section class="lk-s" id="lk-ac"><h3>Açılış animasyonu</h3>${how('Nasıl:','uygulama açılırken oynar. Birine dokun → seçilir ve hemen gösterilir; beklemek istemezsen ekrana dokun, geçer.')}${secIntro()}</section>
       <section class="lk-s" id="lk-dg2"><h3>Parlaklık</h3>${how('Nasıl:','zemini koyulaştırır ya da açar; yazılar hep net kalır. Soldaki kare zar zor görünene kadar kaydır.')}${secBr()}${mini()}</section>
       <section class="lk-s"><h3>Dil · Language</h3>${how('Nerede:','menüler ve düğmeler. Mesajlar çevrilmez.')}${secLang()}</section>
       <section class="lk-s"><h3>Araç çubukları</h3>${how('Nasıl:','tikini kaldırdığın düğme çubuktan kalkar; sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durmaya devam eder.')}${secTb()}</section>
@@ -194,7 +199,7 @@ const Look=(()=>{
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
     else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){$('#lk-'+v)?.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});return}else if(k==='amx')set({amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
-    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
+    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='intro'){const I=window.Intro;if(!I)return;I.setPref(v);t.closest('.lk-ias')?.querySelectorAll('[data-lk=intro]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));if(v!=='off')I.play(v==='rnd'?undefined:v)}else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});
 

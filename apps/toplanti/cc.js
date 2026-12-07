@@ -120,7 +120,7 @@ const CC=(()=>{
   function sheet(){$('.sh-bg.trs')?.remove();const bg=document.createElement('div');bg.className='sh-bg trs';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Toplantı dökümü');
     bg.innerHTML=`<div class="sh"><div class="sh-h"><b>Toplantı dökümü</b><button class="sd-x" data-cc="x" aria-label="Kapat">${ic('x')}</button></div><div class="sh-b trs-b">${trHTML()}</div></div>`;
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
-    const key=e=>{if(e.key==='Escape'){bg.remove();removeEventListener('keydown',key)}};addEventListener('keydown',key);bg.addEventListener('click',e=>{if(e.target===bg){bg.remove();removeEventListener('keydown',key)}})}
+    const key=e=>{if(e.key==='Escape'){outAnim(bg);removeEventListener('keydown',key)}};addEventListener('keydown',key);bg.addEventListener('click',e=>{if(e.target===bg){outAnim(bg);removeEventListener('keydown',key)}})}
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-cc],[data-cclang]');if(!b)return;
     if(b.dataset.cclang){lss('toplanti:cclang',b.dataset.cclang);try{ST.rec?.abort()}catch{}repaint();if(b.closest('.pmp'))Chat.closePop();return}
     const a=b.dataset.cc;if(a==='on')toggle(true);else if(a==='off'){Chat.closePop();toggle(false)}else if(a==='self'){Chat.closePop();setSelf(!self())}else if(a==='tr'){Chat.closePop();if(C.side!=='tr')sideOpen('tr')}else if(a==='sum')summarize();else if(a==='sofar'){if(b.closest('.pmp'))Chat.closePop();sofar()}else if(a==='post')post();else if(a==='notes'){if(b.closest('.pmp'))Chat.closePop();setNotes(b.type==='checkbox'?b.checked:!notesOn())}

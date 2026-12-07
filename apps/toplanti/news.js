@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07i',d:'7 Aralık 2026',t:'Daha akıcı animasyonlar',items:[
+      ['💬','Yeni mesajlar yumuşakça kayarak gelir; geçmiş yüklenince eski mesajlar artık toplu zıplamaz.'],
+      ['❤️','Tepki eklenince zıplar, tik (gönderildi → görüldü) değişince küçük bir sıçrama yapar.'],
+      ['🪟','Pencereler ve menüler kapanırken bir anda kaybolmaz, yavaşça söner; menüler bastığın düğmeden açılır.'],
+      ['✍️','“Yazıyor…” balonu titremez; yanıt/düzenleme çubuğu ve Gönder düğmesi yumuşak girer.']]},
     {v:'2026.12.07h',d:'7 Aralık 2026',t:'Şikayetler grubu, görüldü bilgisi, grup ayarları',items:[
       ['📣','Yeni “Şikayetler ve öneriler” grubu herkesin listesinde en üstte: bir hata ya da fikir varsa yaz, ekran görüntüsü ekle — okunup düzeltilecek.'],
       ['✔️','WhatsApp gibi görüldü: gri çift tik ulaştı, mavi çift tik okundu. Tike dokun → kim ne zaman okudu. Gruplarda okuyanların fotoğrafı mesajın altında.'],

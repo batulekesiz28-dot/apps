@@ -336,9 +336,9 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261207y">
+<link rel="stylesheet" href="chat.css?v=20261211c">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
-<link rel="stylesheet" href="games.css?v=20261210m">
+<link rel="stylesheet" href="games.css?v=20261211a">
 <link rel="stylesheet" href="war.css?v=20261209c">
 <link rel="stylesheet" href="people.css?v=20261207y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
@@ -355,19 +355,19 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="notify.js?v=20261210m"></script>
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261207y"></script>
-<script src="look.js?v=20261207y"></script>
-<script src="news.js?v=20261207y"></script>
+<script src="look.js?v=20261211c"></script>
+<script src="news.js?v=20261211c"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
-<script src="chat.js?v=20261207y"></script>
+<script src="chat.js?v=20261211c"></script>
 <script src="games.js?v=20261210m"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261207y"></script>
+<script src="people.js?v=20261211c"></script>
 <script src="tour.js?v=20261210o"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
 <script src="ink.js?v=20261208n"></script>
-<script src="cc.js?v=20261210m"></script>
-<script src="watch.js?v=20261210a"></script>
+<script src="cc.js?v=20261211a"></script>
+<script src="watch.js?v=20261211a"></script>
 <script src="vox.js?v=20261206u"></script>
 <script src="arena.js?v=20261207b"></script>
 <script src="rehber.js?v=20261207y"></script>
@@ -383,6 +383,12 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
+/* pencere/perde kapanışı: perde solar, içindeki pencere hafif küçülüp kayar, sonra kaldırılır (önceden bir anda yok oluyordu).
+   Bütün dosyalar kullanır: outAnim(bg) — pencere otomatik bulunur; iki kez çağrılırsa ikincisi bir şey yapmaz */
+function outAnim(bg,to){if(!bg||bg._out)return;bg._out=1;if(RM()||!bg.isConnected){bg.remove();return}bg.style.pointerEvents='none';
+  const p=bg.querySelector(':scope>.sh,:scope>.mh,:scope>.pcard,:scope>.rg,:scope>.rc-d')||bg.firstElementChild,done=()=>bg.remove();
+  if(p&&p!==bg)p.animate([{opacity:1,scale:1,translate:'0 0'},{opacity:0,scale:.95,translate:to||'0 10px'}],{duration:170,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  bg.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(done,done);setTimeout(done,450)}
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NT='https://ntfy.sh/',TOP=c=>'appshell-toplanti-v1-'+c.toLowerCase();
 const rid=()=>Math.random().toString(36).slice(2,10),me=rid()+rid().slice(0,4);
 const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
@@ -1096,7 +1102,7 @@ function settings(tab){SH.tab=tab||SH.tab;$('.sh-bg')?.remove();const bg=documen
   document.body.append(bg);bg.addEventListener('click',e=>{if(e.target===bg)shClose()});shPaint();
   if(!RM())$('.sh',bg).animate([{opacity:0,scale:.96,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
   setTimeout(()=>$(`[data-sht="${SH.tab}"]`,bg)?.focus(),30)}
-function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;if(RM()){bg.remove();return}bg.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=()=>bg.remove()}
+function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;outAnim(bg)}
 /* ayarlar sayfası (#ayarlar[/sekme]) — Teams'in Ayarlar'ı gibi sağ bölmede, solda sekmeler; görüşmedeyken aynı ayarlar pencere olarak açılır */
 const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildirimler','bell'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user'],['reh','Rehber','book']];
 function setPage(tab){if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
@@ -1278,8 +1284,8 @@ addEventListener('pagehide',()=>{if(!C.in)return;lss('toplanti:back',{c:C.code,d
 /* ── toast ── */
 let TT=0;
 function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;
-  if(act)$('button',t).onclick=()=>{t.remove();fn?.()};document.body.append(t);if(!RM())t.animate([{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
-  clearTimeout(TT);TT=setTimeout(()=>t.remove(),ms||(act?7000:3600));return t}
+  if(act)$('button',t).onclick=()=>{t.remove();fn?.()};document.body.append(t);if(!RM())t.animate([{opacity:0,translate:'-50% 16px',scale:.92},{opacity:1,translate:'-50% -2px',scale:1.02,offset:.7},{opacity:1,translate:'-50% 0',scale:1}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1)'});
+  clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% 10px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
 function leaveQuiet(){C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
@@ -1346,8 +1352,8 @@ function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: s
     ${win||!ios?`<a class="in-r" href="../../download/Toplanti.exe" download="Toplanti.exe" data-in="exe"><span class="in-ic">${ic('pip')}</span><span><b>Windows uygulaması (.exe)</b><small>Kendi penceresi · oynadığın oyunu kendisi gösterir · uzaktan kontrol ve ekrana çizim · kapatınca tepside kalır, aramalar gelir</small></span></a>`:''}</div>
     <p class="hint" id="inM" role="status"></p></div></div>`;
   document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});
-  bg.addEventListener('click',async e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest('[data-in]');if(!b)return;const a=b.dataset.in,m=$('#inM',bg);
-    if(a==='x')bg.remove();
+  bg.addEventListener('click',async e=>{if(e.target===bg){outAnim(bg);return}const b=e.target.closest('[data-in]');if(!b)return;const a=b.dataset.in,m=$('#inM',bg);
+    if(a==='x')outAnim(bg);
     else if(a==='pwa'){if(window.ASInstall){try{await window.ASInstall.prompt();bg.remove()}catch{m.textContent='Yükleme başlatılamadı.'}}
       else m.innerHTML=ios?'Safari\'de alttaki <b>Paylaş</b> düğmesine dokun → <b>Ana Ekrana Ekle</b>.':sa?'Zaten yüklü.':'Adres çubuğunun sağındaki <b>Yükle</b> simgesine (ekran + ok) tıkla. Görmüyorsan menü ⋮ → <b>Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle</b>.'}
     else if(a==='exe')setTimeout(()=>{m.textContent='İndirildi. Windows “tanınmayan uygulama” derse: Ek bilgi → Yine de çalıştır.'},400)})}

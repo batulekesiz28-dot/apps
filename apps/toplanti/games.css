@@ -73,8 +73,8 @@ html[data-motion=off] .gm-xox button,html[data-motion=off] .gm-c4 i,html[data-mo
 .gm-dab b.h{margin:3px 2px}.gm-dab b.v{margin:2px 3px}
 .gm-dab b.a,.gm-dab .q.a{background:#5B8CFF}.gm-dab b.b,.gm-dab .q.b{background:#F0609E}
 .gm-dab .q{display:grid;place-items:center;margin:3px;border-radius:6px;font-weight:700;font-size:15px;color:#fff}
-.gm-dab .q.a,.gm-dab .q.b{opacity:.85}.gm-dab .nw{animation:gmPop .35s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes gmPop{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+.gm-dab .q.a,.gm-dab .q.b{opacity:.85}.gm-dab .nw{animation:gmDab .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gmDab{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
 .gm-da{color:#8FB0FF;font-weight:600}.gm-db{color:#F590BC;font-weight:600}
 @media (prefers-reduced-motion:reduce){.gm-nim span.gone.nw i,.gm-dab .nw{animation:none}}
 .gm-b.gm-dab button.h,.gm-b.gm-dab button.v{background:none;box-shadow:none;border:0;aspect-ratio:auto;width:auto;height:auto}

@@ -135,7 +135,7 @@ const People=(()=>{
       <form class="gms-f"><input id="gmsIn" maxlength="60" placeholder="Örn. Valorant, Minecraft, CS2" value="${esc(on?cur.n:'')}" autocomplete="off" aria-label="Oyun adı"><button class="btn pri">Kaydet</button></form>
       <div class="gms-q">${['Valorant','Minecraft','CS2','League of Legends','Fortnite','GTA V','Roblox','EA FC'].map(g=>`<button type="button" data-gmq="${g}">${g}</button>`).join('')}</div>
       ${on||ST.me?.gm?'<button class="btn sec gms-c" data-gms="clr">Oyun durumunu kaldır</button>':''}</div></div>`;
-    document.body.append(bg);const inp=$('#gmsIn',bg);setTimeout(()=>inp.focus(),30);const close=()=>bg.remove();
+    document.body.append(bg);const inp=$('#gmsIn',bg);setTimeout(()=>inp.focus(),30);const close=()=>outAnim(bg);
     const save=n=>{n=String(n||'').trim().slice(0,60);if(!n){inp.focus();return}lss('toplanti:gmman',{n,until:Date.now()+4*3600e3});setGame(n,4*3600e3);close();toast('Arkadaşların “🎮 '+n+' oynuyor” görüyor')};
     bg.addEventListener('click',e=>{if(e.target===bg)close();const q=e.target.closest('[data-gmq]');if(q)save(q.dataset.gmq);const g=e.target.closest('[data-gms]');if(!g)return;
       if(g.dataset.gms==='x')close();else{lss('toplanti:gmman',null);setGame('');close();toast('Oyun durumu kaldırıldı')}});
@@ -283,8 +283,8 @@ const People=(()=>{
       if(!hI.value){hI.value=s;check()}})()}else check();
     fi.addEventListener('change',async()=>{const file=fi.files[0];fi.value='';if(!file)return;try{D.ph=await shrink(file);face()}catch(e){err.textContent=e.message}});
     bg.addEventListener('click',e=>{const c=e.target.closest('[data-nc]');if(!c)return;D.nc=c.dataset.nc;$$('[data-nc]',bg).forEach(x=>x.setAttribute('aria-checked',String(x===c)));nI.style.color=D.nc||''});nI.style.color=D.nc||'';
-    bg.addEventListener('click',async e=>{if(e.target===bg&&!first){bg.remove();return}const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
-      if(a==='x'){bg.remove();if(first&&!ST.me)toast('Profilini sonra Arkadaşlar sekmesinden tamamlayabilirsin.')}
+    bg.addEventListener('click',async e=>{if(e.target===bg&&!first){outAnim(bg);return}const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
+      if(a==='x'){outAnim(bg);if(first&&!ST.me)toast('Profilini sonra Arkadaşlar sekmesinden tamamlayabilirsin.')}
       else if(a==='pick')fi.click();else if(a==='rm'){D.ph='';face()}else if(a==='out')signOut();
       else if(a==='save'){err.textContent='';const n=nI.value.trim().slice(0,40),h=hI.value.trim().toLowerCase(),hd=hI.value.trim();
         if(!n){err.textContent='Adını yaz.';nI.focus();return}if(!HRX.test(h)){err.textContent='Kullanıcı adı 3–20 karakter olmalı.';hI.focus();return}
@@ -298,7 +298,7 @@ const People=(()=>{
           /* sunucudaki kural nc/bd'yi henüz tanımıyorsa (docs/firestore.rules yayınlanmadıysa) izin hatası gelir → onlarsız kaydet, renk/doğum günü bu cihazda kalsın */
           try{await commit({...base,...nb})}catch(e1){if(e1.code!=='permission-denied')throw e1;await commit(base);local=!!(nb.nc||nb.bd)}
           lss('toplanti:mynb',local?nb:null);if(ST.me)Object.assign(ST.me,nb);Chat.refresh?.();
-          C.name=n;lss('toplanti:name',n);bg.remove();toast(first?`Hoş geldin ${n}! Arkadaşlarını kullanıcı adıyla ekle.`:local?'Profil kaydedildi · ad rengi ve doğum günü şimdilik sadece bu cihazda':'Profil kaydedildi');if(first){ST.tab='friends';lss('toplanti:tab','friends');paint()}}
+          C.name=n;lss('toplanti:name',n);outAnim(bg);toast(first?`Hoş geldin ${n}! Arkadaşlarını kullanıcı adıyla ekle.`:local?'Profil kaydedildi · ad rengi ve doğum günü şimdilik sadece bu cihazda':'Profil kaydedildi');if(first){ST.tab='friends';lss('toplanti:tab','friends');paint()}}
         catch(er){console.warn(er);b.disabled=false;b.textContent=first?'Başla':'Kaydet';err.textContent=er.code==='permission-denied'?(h!==(ST.me?.h||'')&&!D.ok?`@${h} alınmış. Başka bir kullanıcı adı dene.`:'Sunucu kaydı kabul etmedi. Biraz sonra tekrar dene.'):'Kaydedilemedi. İnternetini kontrol et.'}}});
     hI.addEventListener('keydown',e=>{if(e.key==='Enter')$('[data-pf=save]',bg).click()});nI.addEventListener('keydown',e=>{if(e.key==='Enter')hI.focus()});
     setTimeout(()=>(m.n?hI:nI).focus(),60)}
@@ -313,9 +313,9 @@ const People=(()=>{
           :`<p class="note">${ST.user?'Henüz arkadaşın yok. Grubu kurduktan sonra bağlantısını da gönderebilirsin.':'Grubu kurup bağlantısını gönder; bağlantıyı bilen herkes katılabilir. Arkadaşlarını doğrudan eklemek için giriş yap.'}</p>`}
         <button class="btn pri pf-go" data-gp="go"${add&&!fl.length?' disabled':''}>${add?'Davet et':'Grubu kur'}</button></div></div>`;
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,scale:.96,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
-    bg.addEventListener('click',e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest('[data-gp]');if(!b)return;if(b.dataset.gp==='x'){bg.remove();return}
+    bg.addEventListener('click',e=>{if(e.target===bg){outAnim(bg);return}const b=e.target.closest('[data-gp]');if(!b)return;if(b.dataset.gp==='x'){outAnim(bg);return}
       const sel=$$('.gp-r input:checked',bg).map(x=>x.value);
-      if(add){if(!sel.length){toast('En az bir arkadaş seç');return}const t=Chat.titleOf(code);sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+t,null,{k:'inv',c:code}));bg.remove();toast(sel.length>1?`${sel.length} arkadaşına davet gönderildi`:`${nameOf(sel[0])} davet edildi`);return}
+      if(add){if(!sel.length){toast('En az bir arkadaş seç');return}const t=Chat.titleOf(code);sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+t,null,{k:'inv',c:code}));outAnim(bg);toast(sel.length>1?`${sel.length} arkadaşına davet gönderildi`:`${nameOf(sel[0])} davet edildi`);return}
       if(b.dataset.gp==='em'){const L=['👥','🎮','📚','⚽','🎵','💼','🍕','🔥','💀','🚀','🏠','❤️'];b.textContent=L[(L.indexOf(b.textContent)+1)%L.length];return}
       const c=newCode(),em=$('[data-gp=em]',bg)?.textContent||'👥',n0=($('#gpN',bg)?.value||'').trim(),n=(n0||(sel.length?sel.slice(0,3).map(u=>(nameOf(u)||'').split(' ')[0]).filter(Boolean).join(', ')+(sel.length>3?' +'+(sel.length-3):''):'')).slice(0,57);
       const nm=n?(em!=='👥'&&!bg._pic?em+' ':'')+n:'';Chat.track(c);if(nm)Chat.setName(c,nm);if(bg._pic)Chat.setPic(c,bg._pic);

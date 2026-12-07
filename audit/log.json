@@ -9580,5 +9580,53 @@
     "text": "Görüldü/iletildi ve grup açıklaması gerçek Firebase ile bu ortamda denenemedi (sandbox gstatic'i engelliyor)."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:30:00+03:00",
+  "change": "Toplantı: animasyonlar düzeltildi ve zenginleştirildi — yeni mesaj, tepki, tik, yazıyor balonu, açılır menüler, pencere kapanışları.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Geçmiş yüklenince eski mesajlar da 'yeni mesaj' animasyonuyla toplu oynuyordu.",
+    "fix": "chat.js paint(): sadece sona eklenen (V.lastAt sonrası) en fazla 8 mesaj, sırayla."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "'Yazıyor…' balonu her çizimde silinip yeniden ekleniyor, noktalar baştan başlıyordu.",
+    "fix": "Balon varsa yerinde kalır, sadece etiketi güncellenir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ayarlar, medya, grup, profil, kurulum, altyazı, birlikte izle pencereleri ve bildirim kutusu kapanırken bir anda yok oluyordu (ayarlarda tek kare yanıp sönme).",
+    "fix": "index.html outAnim(bg): perde solar, pencere küçülüp kayar; toast da söner."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "look.js animasyon kapalı ayarını (data-motion=off) yok sayıyordu.",
+    "fix": "RM() artık ayara da bakıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "games.css'te iki ayrı gmPop keyframe'i çakışıyordu.",
+    "fix": "Noktalar ve kutular oyunu gmDab kullanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Yerel sunucu bu oturumda açılamadı; audit/run.py çalıştırılmadı, değişiklikler tarayıcıda denenmedi."
+   }
+  ]
  }
 ]

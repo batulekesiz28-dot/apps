@@ -275,7 +275,7 @@ const Chat=(()=>{
     bg.innerHTML=`<div class="mh"><div class="mh-h"><button class="sd-x" data-mhx aria-label="Kapat">${ti('x')}</button><b>Mesaj bilgisi</b></div><div class="mh-b"></div></div>`;
     document.body.append(bg);paintI();const iv=setInterval(()=>{if(!bg.isConnected){clearInterval(iv);return}paintI()},3000);
     if(!RM()){$('.mh',bg).animate([{opacity:0,translate:MOBILE?'0 24px':'24px 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
-    const close=()=>{document.removeEventListener('keydown',kd,true);clearInterval(iv);bg.remove()},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+    const close=()=>{document.removeEventListener('keydown',kd,true);clearInterval(iv);outAnim(bg,MOBILE?'0 24px':'24px 0')},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
     bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-mhx]'))close()});setTimeout(()=>$('[data-mhx]',bg)?.focus(),40)}
   /* kart: görüntülü arama / gruba davet */
   function cardHTML(m,me){if(m.k==='call'){const live=Date.now()-m.at<2*3600e3,v=/^Sesli/.test(m.t);
@@ -474,13 +474,26 @@ const Chat=(()=>{
     const tyk=[...s.ty].filter(([k,t])=>Date.now()-t<6000).map(([k])=>k),tys=tyk.map(k=>P()?.nameOf?.(k)||s.seen.get(k)?.n||'Biri'),tyKey=tyk.join(',');
     const ph=-(Date.now()%1200);let tyh='';if(tyk.length)tyh=`<div class="ch-m ot first last ch-tyb" data-k="${esc(tyKey)}"><div class="ch-av ch-tya">${tyk.slice(0,3).map((k,i)=>avatar(tys[i],k,k)).join('')}</div><div class="ch-bw">${!dm?`<div class="ch-n ch-tyn" style="color:${nameCol(tyk[0])}">${esc(tys.length>2?tys.slice(0,2).join(', ')+` +${tys.length-2}`:tys.join(', '))}</div>`:''}<div class="ch-b"><span class="ch-dots" aria-label="${esc(tys.join(', '))} yazıyor" style="--ph:${ph}ms"><i></i><i></i><i></i></span></div></div></div>`;
     const before=L.scrollTop,same=l.length&&h===V.lastH&&L.firstElementChild,oty=$('.ch-tyb',L);
+    /* hareket: yeniden çizimden önceki tepki/durum/görüldü/yazıyor hâli — sonra sadece değişen parça oynar */
+    const mo=!RM(),hadTy=!!$('.ch-tyb',L),preSn=$('.ch-sn',L)?.textContent||'',pre=new Map();
+    if(mo&&!same)$$('.ch-m[data-id]',L).forEach(e=>pre.set(e.dataset.id,{re:new Set($$('.ch-re button',e).map(b=>b.dataset.e+'|'+b.textContent)),st:$('.ch-st',e)?.outerHTML||''}));
     if(same){if(oty&&oty.dataset.k===tyKey&&tyk.length){}else{oty?.remove();if(tyh)L.insertAdjacentHTML('beforeend',tyh)}}
     else{const pk=lkPark();V.lastH=l.length?h:'';const keep=oty&&tyk.length&&oty.dataset.k===tyKey?oty:null;
       L.innerHTML=l.length?h+(keep?'':tyh):(s.loaded||!navigator.onLine?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
     if(V.sel)$$('.ch-m[data-id]',L).forEach(e=>e.classList.toggle('sel',V.sel.has(e.dataset.id)));
     if(window.War)War.decorate(s.code,L);
-    if(!RM()&&V.seenIds.size)$$('.ch-m[data-id]',L).forEach(e=>{if(!V.seenIds.has(e.dataset.id))e.animate([{opacity:0,translate:e.classList.contains('me')?'12px 6px':'-12px 6px',scale:.97},{opacity:1,translate:'0 0',scale:1}],{duration:260,easing:'cubic-bezier(.2,1.1,.3,1)'})});
-    V.seenIds=new Set(l.map(m=>m.id));
+    if(mo){
+      /* yeni mesaj: sadece sona eklenenler (geçmiş yüklenince eski mesajlar toplu oynamasın); aynı anda çok gelirse sırayla */
+      const nw=V.seenIds.size?l.filter(m=>!V.seenIds.has(m.id)&&m.at>=V.lastAt-2000):[];
+      if(nw.length&&nw.length<=8)nw.forEach((m,i)=>{const e=L.querySelector(`.ch-m[data-id="${CSS.escape(m.id)}"]`);if(!e)return;const r=e.classList.contains('me');
+        e.animate([{opacity:0,translate:r?'14px 10px':'-14px 10px',scale:.94},{opacity:1,translate:r?'-1px -1px':'1px -1px',scale:1.01,offset:.65},{opacity:1,translate:'0 0',scale:1}],{duration:380,delay:i*45,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'})});
+      /* yeni tepki zıplar, tik değişince (gönderildi → iletildi → görüldü) küçük sıçrama */
+      pre.forEach((p,id)=>{const e=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(!e)return;
+        $$('.ch-re button',e).forEach(b=>{if(!p.re.has(b.dataset.e+'|'+b.textContent))b.animate([{scale:.3,opacity:0},{scale:1.25,opacity:1,offset:.55},{scale:.95,offset:.8},{scale:1}],{duration:420,easing:'ease-out'})});
+        const st=$('.ch-st',e);if(st&&p.st&&st.outerHTML!==p.st)st.animate([{scale:.5,opacity:.3},{scale:1.25,opacity:1,offset:.6},{scale:1}],{duration:340,easing:'ease-out'})});
+      const sn=$('.ch-sn',L);if(sn&&sn.textContent!==preSn)sn.animate([{opacity:0,translate:'0 -4px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
+      const ty=$('.ch-tyb',L);if(ty&&!hadTy)ty.animate([{opacity:0,scale:.6,translate:'-8px 6px'},{opacity:1,scale:1,translate:'0 0'}],{duration:300,easing:'cubic-bezier(.2,1.3,.3,1)'})}
+    V.seenIds=new Set(l.map(m=>m.id));V.lastAt=l.reduce((a,m)=>Math.max(a,m.at||0),0);
     if(atEnd||force)L.scrollTop=L.scrollHeight;else L.scrollTop=before;
     V.el.down.hidden=L.scrollHeight-L.scrollTop-L.clientHeight<120;
     const u=unread(V.code);V.el.down.querySelector('i').textContent=u?u:'';
@@ -578,7 +591,9 @@ const Chat=(()=>{
     const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
     let x=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),y=above?r.top-h-8:r.bottom+8;if(y<8)y=Math.min(vh-h-8,r.bottom+8);if(y+h>vh-8)y=Math.max(8,r.top-h-8);p.style.left=x+'px';p.style.top=y+'px'}
   function pop(html,anchor,cls,above=true){closePop();const p=document.createElement('div');p.className='ch-pop '+cls;p.setAttribute('data-popover','');p.innerHTML=html;document.body.append(p);place(p,anchor,above);POP=p;
-    if(!RM())p.animate([{opacity:0,scale:.94,translate:'0 6px'},{opacity:1,scale:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,1.2,.3,1)'});return p}
+    /* panel tıklanan düğmeden büyüsün (ortadan değil) */
+    if(!RM()){const a=anchor.getBoundingClientRect(),q=p.getBoundingClientRect(),up=q.top<a.top;p.style.transformOrigin=`${Math.round(Math.min(Math.max(a.left+a.width/2-q.left,12),q.width-12))}px ${up?'100%':'0'}`;
+      p.animate([{opacity:0,scale:.86,translate:`0 ${up?8:-8}px`},{opacity:1,scale:1.015,translate:'0 0',offset:.7},{opacity:1,scale:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}return p}
   /* emoji arama (WhatsApp gibi): sözlük emoji-tr.js ilk aramada yüklenir (Türkçe + İngilizce, ~1900 emoji) */
   let EMOQ=null;const emoDict=()=>EMOQ||(EMOQ=window.EMOTR?Promise.resolve(window.EMOTR):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='emoji-tr.js?v=20261209a';sc.onload=()=>res(window.EMOTR||{});sc.onerror=()=>{EMOQ=null;rej(new Error('net'))};document.head.append(sc)}));
   function emoFind(D,q){const ts=low(q).split(/\s+/).filter(Boolean);if(!ts.length)return[];const sc=[];
@@ -854,7 +869,7 @@ const Chat=(()=>{
       <div class="mh-tb" role="tablist">${Object.entries(T).map(([k,[n,c]])=>`<button role="tab" data-mht="${k}" aria-selected="${k===cur}">${n}<i>${c}</i></button>`).join('')}</div><div class="mh-b"></div></div>`;
     document.body.append(bg);const B=$('.mh-b',bg),show=k=>{cur=k;$$('[data-mht]',bg).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mht===k)));B.innerHTML=body(k);B.scrollTop=0};show(cur);
     if(!RM()){$('.mh',bg).animate([{opacity:0,translate:MOBILE?'0 24px':'24px 0'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
-    const close=()=>{document.removeEventListener('keydown',kd,true);bg.remove()},kd=e=>{if(e.key==='Escape'&&!document.querySelector('.ch-vw')){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+    const close=()=>{document.removeEventListener('keydown',kd,true);outAnim(bg,MOBILE?'0 24px':'24px 0')},kd=e=>{if(e.key==='Escape'&&!document.querySelector('.ch-vw')){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
     bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-mhx]')){close();return}const t=e.target.closest('[data-mht]');if(t){show(t.dataset.mht);return}
       const v=e.target.closest('[data-mh]');if(v){const m=s.msgs.get(v.dataset.mh);if(m)viewer(code,m,m.f?undefined:m.t.trim());return}
       const d=e.target.closest('[data-mhd]');if(d){const m=s.msgs.get(d.dataset.mhd);if(m?.f){if(isVm(m.f)){close();jumpTo(m.id);setTimeout(()=>vmPlay(code,m.id),300)}else download(code,m.f)}return}

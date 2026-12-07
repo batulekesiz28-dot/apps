@@ -91,7 +91,7 @@ const Watch=(()=>{
       <div class="wt-o"><b>Başka bir site mi? (Netflix, Disney+, herhangi bir sayfa)</b><p>Başka sitelerin oynatıcısı tarayıcı kuralları yüzünden eşitlenemez. Onun yerine o sayfayı açıp <b>sekmeyi sesiyle paylaşırsın</b>: herkes seninle aynı anda görür ve duyar. Bazı ücretli platformlar (DRM) paylaşımda siyah görünebilir.</p>
         ${canShare?'<button class="btn sec" data-w="tab">Sekmeyi sesli paylaş</button>':'<p class="wt-w">Telefon ve tablette ekran paylaşılamıyor — bunun için bilgisayardan katıl.</p>'}</div></div></div>`;
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
-    const close=()=>{bg.remove();removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};addEventListener('keydown',key);
+    const close=()=>{outAnim(bg);removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};addEventListener('keydown',key);
     const inp=$('#wtu',bg),msg=$('#wtm',bg);setTimeout(()=>inp.focus(),60);navigator.clipboard?.readText?.().then(t=>{const v=parse(t);if(v&&v.k!=='site'&&!inp.value)inp.value=t.trim()}).catch(()=>{});
     $('.wt-f',bg).addEventListener('submit',e=>{e.preventDefault();const v=parse(inp.value);
       if(!v){msg.textContent='Geçerli bir bağlantı yapıştır.';msg.className='msg err';return}
@@ -108,7 +108,7 @@ const Watch=(()=>{
       <p class="msg" id="wtm" role="status" aria-live="polite"></p>
       <p class="wt-d" style="margin-top:12px">Spotify bağlantısı eşitlenemez (Spotify başka sitelerde tam şarkı çaldırmıyor) — aynı şarkıyı YouTube Music'te aç, bağlantısını kopyala.</p></div></div>`;
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
-    const close=()=>{bg.remove();removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};addEventListener('keydown',key);
+    const close=()=>{outAnim(bg);removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};addEventListener('keydown',key);
     const inp=$('#wtu',bg),msg=$('#wtm',bg);setTimeout(()=>inp.focus(),60);navigator.clipboard?.readText?.().then(t=>{const v=parse(t);if(v&&['yt','aud'].includes(v.k)&&!inp.value)inp.value=t.trim()}).catch(()=>{});
     $('.wt-f',bg).addEventListener('submit',e=>{e.preventDefault();const v=parse(inp.value);
       if(!v||!['yt','aud','vid'].includes(v.k)){msg.textContent=/spotify/i.test(inp.value)?'Spotify eşitlenemez — YouTube Music bağlantısı yapıştır.':'YouTube, YouTube Music ya da ses dosyası bağlantısı yapıştır.';msg.className='msg err';return}

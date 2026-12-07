@@ -3,10 +3,13 @@
    İlk kez açan (kurulum ekranını gören) kullanıcıya gösterilmez — sadece görüldü sayılır. */
 const News=(()=>{
   /* daha önce kullanmış mı? (bu dosya yüklenirken bakılır — yepyeni tarayıcıda henüz hiçbir toplanti: kaydı yok; kendiliğinden yazılanlar sayılmaz) */
-  const AUTO=/^toplanti:(uid|back|relay|turnauto|news|onb|tour)$/;
+  const AUTO=/^toplanti:(uid|back|relay|turnauto|news|onb|tour|intro|intro:last|trailer|trlsnd|theme)$/; /* intro:last (intro.js) ve theme (look.js) bu dosyadan ÖNCE kendiliğinden yazılır — sayılsaydı herkes “eski kullanıcı” olurdu */
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08a',d:'8 Aralık 2026',t:'Tanıtım filmi',items:[
+      ['🎬','Toplantı’yı 78 saniyede anlatan bir tanıtım filmi: görüşme, ses, sohbet, oyunlar, birlikte izleme, altyazı, çizim, kişiselleştirme — müziğiyle.'],
+      ['▶️','Ana ekranda “Tanıtımı izle”ye dokun. Bölümlere atla, sar, sesi kapat ya da tam ekran izle.']]},
     {v:'2026.12.07n',d:'7 Aralık 2026',t:'Widget’lar, yedekleme, yeni kurulum, görüşme türleri',items:[
       ['🧩','Widget’lar: ana ekranda “Widget ekle” → saat, takvim, not, yaklaşan toplantılar, hava durumu, Mayın Tarlası. Tutup istediğin yere sürükle, yeri hatırlanır.'],
       ['🗄️','Ayarlar → Yedekleme: mesajlarını tek dosyaya indir, istediğin zaman geri yükle (birleştirir, hiçbir şey silmez).'],
@@ -19,7 +22,7 @@ const News=(()=>{
       ['🟢','WhatsApp sohbetini aktar: WhatsApp’ta sohbeti dışa aktar (medyasız) → Ayarlar → Yedekleme → Dosya seç. Arşivde ara, altından WhatsApp grubuna hızlıca yaz.'],
       ['🔔','Üstteki bildirimler artık altındaki düğmelere tıklamayı engellemiyor. Oynadığın oyun sol üstte adının altında da görünüyor. Takımyıldız ağında fare yine sahneyi oynatıyor.']]},
     {v:'2026.12.07m',d:'7 Aralık 2026',t:'6 farklı açılış',items:[
-      ['🎬','Açılış animasyonunu seçebilirsin: Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim Her açılışta rastgele biri gelir; istersen birini sabitle ya da Kapalı yap.'],
+      ['🎬','Açılış animasyonunu seçebilirsin: Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim. Her açılışta rastgele biri gelir; istersen birini sabitle ya da Kapalı yap.'],
       ['👆','Ayarlar › Kişiselleştir › Açılış: birine dokun, seçilir ve hemen gösterilir.']]},
     {v:'2026.12.07l',d:'7 Aralık 2026',t:'Açılış ve düzeltmeler',items:[
       ['✦','Açılıştaki logo artık birebir bizim Origo logomuz. Dört ışık çizgisi iki yandan süzülüp logoyu çiziyor; yazı ve arka plan en son geliyor.'],

@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-07 (Hesap A) — NOT: gerçek tarih 7 Aralık; eski notlardaki 8–10 Aralık yanlış yazılmıştı
-**Son commit:** bu commit — Toplantı: sonradan gelen 5 şikayet — mesaj iletme (`fwdPicker`), WhatsApp sohbetini içe aktarma + “WhatsApp'ta gönder” (`wa.js`), bildirim tıklamayı engellemiyor, takımyıldızında fare varsayılan açık, kendi oyun durumun sol üstte. Playwright ile telefon+PC denendi.
+**Son güncelleme:** 2026-12-08 (Hesap A)
+**Son commit:** bu commit — Toplantı onaylı kayıt (yeni hesap → yönetici onayı; Şikayetler sadece onaylılara) + firestore kuralları YAYINLANDI (docs/firestore.rules = canlı). Mevcut 3 hesap `toplanti_ok`'a yazıldı. Gerçek yeni hesapla uçtan uca DENENMEDİ.
+**Önceki commit:** Toplantı tanıtım filmi `trailer.js`+`trailer.css` (78 sn, WAAPI zaman çizelgesi + WebAudio müzik; yeni kullanıcıya bir kez, sonra kurulum ekranı; ana ekran “Tanıtımı izle”, Ayarlar › Rehber). Başsız Chrome'da PC+telefon kare kare ve Toplantı Denetçisi “Tanıtım filmi” adımıyla denendi.
+**Önceki commit:** Toplantı — Toplantı: sonradan gelen 5 şikayet — mesaj iletme (`fwdPicker`), WhatsApp sohbetini içe aktarma + “WhatsApp'ta gönder” (`wa.js`), bildirim tıklamayı engellemiyor, takımyıldızında fare varsayılan açık, kendi oyun durumun sol üstte. Playwright ile telefon+PC denendi.
 **Önceki commit:** bu commit — Toplantı şikayet turu 2 (16 madde): sürüklenebilir widget'lar (`widgets.js`), Ayarlar → Yedekleme (`backup.js`), biri çıkınca biten arama / açık oda, sesli mesajı göndermeden dinleme, ek önizleme büyütme, toast üstte, spoiler/+18 ayrı, sağ tık menüsü, sekmeli Kişiselleştir + sol alt parlaklık, retro güneşi boş alana kayar, yeni kurulum, animasyon cilası, çözülen şikayetler gruptan kalkar (`oku.js --bitti`). Playwright ile telefon+PC denendi.
 **Önceki commit:** bu commit — Toplantı açılışı varsayılan Rastgele (`intro.js` `pref` → 'rnd'); kapatmak Ayarlar › Kişiselleştir › Açılış › Kapalı.
 **Önceki commit:** Toplantı: 6 açılış stili (`intro.js` `STY`: cizgi, kose, cekirdek, tarama, toz, murekkep) + seçici Ayarlar › Kişiselleştir › Açılış (`toplanti:intro`, Rastgele/Kapalı). Yenilikler 2026.12.07m. Hepsi başsız Chrome'da kare kare denendi.

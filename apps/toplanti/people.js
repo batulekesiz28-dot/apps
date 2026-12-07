@@ -67,9 +67,51 @@ const People=(()=>{
     toast('Mesaj ve aramalar ekranında bildirim olarak çıksın mı?','İzin ver',async()=>{const r=await Bil.ask();if(r!=='granted'){toast('İzin verilmedi — Ayarlar › Bildirimler’den açabilirsin');return}
       let ok=true;if(Bil.pushCan())try{ok=(await Bil.pushOn())?.ok!==false}catch{ok=false}
       toast(ok?'Bildirimler açık ✓ Toplantı kapalıyken de gelir':'Bildirimler açık ✓');Bil.play?.('notify')},14000)}
-  function onUser(u){stopAll();ST.user=u||null;ST.ready=true;ST.me=null;
+  /* ── Onaylı kayıt (2026-12-08, kullanıcı: “siteye yeni kayıt olan her kullanıcı önce bana istek gelsin, onaylarsam devam etsin; yönetici sadece ben”).
+     toplanti_ok/<uid> = onaylı hesap (sadece yönetici yazar), toplanti_req/<uid> = bekleyen istek {n,e,ph,at; s:'no' = reddedildi}.
+     Onaysız hesap uygulamayı göremez (.apg perdesi), istek kendiliğinden gider + yöneticinin telefonuna bildirim; onaylanınca perde kendiliğinden kalkar.
+     Kurallar (docs/firestore.rules okd()) profil, arkadaş, özel mesaj ve 📣 Şikayetler'i onaysız hesaba kapatır. Hesapsız (misafir) toplantı aynen sürer. */
+  const ADM='dRjhSBDffhR8NsPgEnqcB2NVtL83';
+  const AP={ok:null,reqs:[],boot:false,un:[],rq:false,sent:false};
+  const isAdm=()=>ST.user?.uid===ADM;
+  function apStop(){AP.un.forEach(f=>{try{f()}catch{}});AP.un=[];AP.reqs=[];AP.boot=false;AP.rq=false;AP.sent=false}
+  function onUser(u){stopAll();apStop();$('.apg')?.remove();ST.user=u||null;ST.ready=true;ST.me=null;AP.ok=null;
     if(!u){Chat.setMe(null);paint();return}
-    Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
+    if(u.uid===ADM){AP.ok=true;startUser(u);apAdmin();return}
+    Chat.setMe(null);paint();let started=false;
+    Chat.db().then(f=>{AP.un.push(f.collection('toplanti_ok').doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;
+      if(d.exists){AP.ok=true;const g=$('.apg');if(g){g.classList.add('out');setTimeout(()=>g.remove(),RM()?0:380);toast('Hesabın onaylandı — hoş geldin ✓')}if(!started){started=true;startUser(u)}}
+      else{AP.ok=false;if(started){location.reload();return}apGate(f,u)}},e=>{console.warn('onay',e);AP.ok=false;apGate(f,u,true)}))}).catch(()=>apPaint('err'))}
+  function apGate(f,u,err){apPaint(err?'err':'wait');if(err||AP.rq)return;AP.rq=true;
+    AP.un.push(f.collection('toplanti_req').doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;const x=d.exists?d.data():null;
+      if(!x){if(!AP.sent)apSend(f,u);apPaint('wait');return}apPaint(x.s==='no'?'no':'wait')},e=>{console.warn('istek',e);apPaint('err')}))}
+  async function apSend(f,u){AP.sent=true;const ph=/^https:\/\/[^\s"<>]{1,590}$/.test(u.photoURL||'')?u.photoURL:'',n=String(u.displayName||u.email?.split('@')[0]||'İsimsiz').slice(0,60);
+    try{await f.collection('toplanti_req').doc(u.uid).set({n,e:u.email||'',ph,at:FSV().serverTimestamp()})}catch(e){console.warn('istek gönderilemedi',e);AP.sent=false;apPaint('err');return}
+    /* yöneticinin telefonuna/masaüstüne bildirim (profilindeki bildirim konusu) */
+    try{const a=await users(f).doc(ADM).get(),nt=a.data()?.nt;if(nt&&typeof Bil!=='undefined')Bil.ping(nt,{title:'🔐 Yeni katılma isteği',body:`${n} Toplantı’ya katılmak istiyor — onayla ya da reddet`,url:location.origin+location.pathname+'#',prio:4,key:'apreq',gap:0})}catch{}}
+  function apPaint(k){if(isAdm()||AP.ok)return;let g=$('.apg');if(!g){g=document.createElement('div');g.className='apg';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','apgT');document.body.append(g)}
+    if(g.dataset.k===k)return;g.dataset.k=k;const u=ST.user||{},nm=esc(u.displayName||''),em=esc(u.email||'');
+    const T={wait:['⏳','Onay bekleniyor','Toplantı’ya yeni katılan her hesap önce yönetici tarafından onaylanıyor. İsteğin gönderildi — onaylanınca bu ekran kendiliğinden açılır, sayfayı açık tutman gerekmez.'],
+      no:['✋','İsteğin onaylanmadı','Yönetici bu hesabı onaylamadı. Başka bir hesapla giriş yapabilirsin.'],
+      err:['⚠️','İstek gönderilemedi','Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.']}[k];
+    g.innerHTML=`<div class="apg-c"><div class="apg-ic" aria-hidden="true">${T[0]}</div><h2 id="apgT">${T[1]}</h2><p>${T[2]}</p>
+      ${nm||em?`<div class="apg-me">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span><b>${nm}</b><small>${em}</small></span></div>`:''}
+      <div class="apg-f"><button type="button" class="btn sec" data-p="apout">Çıkış yap</button>${k==='err'?'<button type="button" class="btn pri" data-p="apre">Tekrar dene</button>':''}</div></div>`;
+    setTimeout(()=>g.querySelector('.btn.pri,.btn')?.focus({preventScroll:true}),60)}
+  /* yönetici: bekleyen istekler canlı → ana ekranda “Onay bekleyenler”, yeni gelende bildirim */
+  function apAdmin(){Chat.db().then(f=>{AP.un.push(f.collection('toplanti_req').onSnapshot(s=>{const prev=new Set(AP.reqs.map(r=>r.u));AP.reqs=[];
+      s.forEach(d=>{const x=d.data();if(x.s!=='no')AP.reqs.push({u:d.id,n:String(x.n||''),e:String(x.e||''),ph:String(x.ph||''),at:x.at?.toMillis?.()||Date.now()})});AP.reqs.sort((a,b)=>a.at-b.at);
+      if(AP.boot)AP.reqs.filter(r=>!prev.has(r.u)).forEach(r=>{toast(`🔐 ${r.n} Toplantı’ya katılmak istiyor`,'Gör',()=>go(''),12000);
+        try{if(document.visibilityState!=='visible'&&typeof Bil!=='undefined')Bil.show?.({title:'🔐 Yeni katılma isteği',body:`${r.n} Toplantı’ya katılmak istiyor`,tag:'apreq-'+r.u})}catch{}});
+      AP.boot=true;apHome()},e=>console.warn('istekler',e)))}).catch(()=>{})}
+  function apHTML(){if(!isAdm()||!AP.reqs.length)return'<div id="aph"></div>';const tm=t=>new Date(t).toLocaleString('tr',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    return`<div id="aph" class="aph"><h2 class="hm-h">Onay bekleyenler <span class="aph-n">${AP.reqs.length}</span></h2>${AP.reqs.map(r=>`<div class="aph-r"><span class="aph-av" aria-hidden="true">${r.ph?`<img src="${esc(r.ph)}" alt="" referrerpolicy="no-referrer">`:esc((r.n[0]||'?').toLocaleUpperCase('tr'))}</span>
+      <span class="aph-t"><b>${esc(r.n)}</b><small>${esc(r.e)} · ${tm(r.at)}</small></span><button type="button" class="btn sec" data-p="apno" data-u="${esc(r.u)}" aria-label="${esc(r.n)} — reddet">Reddet</button><button type="button" class="btn pri" data-p="apok" data-u="${esc(r.u)}" aria-label="${esc(r.n)} — onayla">Onayla</button></div>`).join('')}</div>`}
+  function apHome(){const h=$('#aph');if(h)h.outerHTML=apHTML();paint()}
+  async function apDo(u,ok,b){const r=AP.reqs.find(x=>x.u===u);if(b)b.disabled=true;try{const f=await Chat.db();
+      if(ok){const bt=f.batch();bt.set(f.collection('toplanti_ok').doc(u),{n:(r?.n||'').slice(0,60),at:FSV().serverTimestamp()});bt.delete(f.collection('toplanti_req').doc(u));await bt.commit();toast(`${r?.n||'Hesap'} onaylandı ✓`)}
+      else{await f.collection('toplanti_req').doc(u).update({s:'no'});toast(`${r?.n||'Hesap'} reddedildi`)}}catch(e){if(b)b.disabled=false;toast('Yapılamadı: '+(e.code||e.message))}}
+  function startUser(u){Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{
       ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
@@ -366,9 +408,9 @@ const People=(()=>{
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
             ${ST.user?`<input type="hidden" id="wjn" value="${esc(nm)}">`:`<input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Görüneceğin ad" value="${esc(nm)}">`}<button class="btn sec go">Katıl</button></form></div>
         <p class="msg" id="wjm" role="status" aria-live="polite"></p>
-        <div class="hm-more"><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-plh>📅 Toplantı planla</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button><button class="lnk" data-wadd>🧩 Widget ekle</button><button class="lnk" data-news="1"><span aria-hidden="true">📰</span>Yenilikler</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">${ic('dl')}Windows uygulamasını indir</button>`:''}</div>
+        <div class="hm-more"><button class="lnk" data-trailer><span aria-hidden="true">🎬</span>Tanıtımı izle</button><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-plh>📅 Toplantı planla</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button><button class="lnk" data-wadd>🧩 Widget ekle</button><button class="lnk" data-news="1"><span aria-hidden="true">📰</span>Yenilikler</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">${ic('dl')}Windows uygulamasını indir</button>`:''}</div>
         <div class="wi-l" id="wil" hidden></div></section>
-        <section class="hm-s hm-x">${upHTML()}<h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div>${bdayHTML()}${onlineHTML()}</section></div></div>`;
+        <section class="hm-s hm-x">${apHTML()}${upHTML()}<h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div>${bdayHTML()}${onlineHTML()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});
     if(ST.inv)invPaint();
     if(typeof Wid!=='undefined')Wid.mount();
@@ -444,7 +486,7 @@ const People=(()=>{
         <footer class="sb-ft"><button class="sb-ib sb-bri" data-p="bri" aria-label="Parlaklık" data-tip="Parlaklık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><span class="sb-ftg"></span><button class="sb-ib" data-p="set" data-t="kis" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button></footer>`}
     if(typeof Wid!=='undefined')Wid.side(sb,tab);
     const bd=$('.sb-bd',sb);if(bd){bd.hidden=!nreq;bd.textContent=nreq}
-    const l=$('#sbl',sb);if(l){const h=tab==='friends'?listFriends():tab==='groups'?listGroups():(matchMedia('(max-width:640px)').matches?((u=>u?`<div class="sb-up">${u}</div>`:'')(upHTML())):'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;l.innerHTML=h;if(first&&!RM())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}}
+    const l=$('#sbl',sb);if(l){const h=tab==='friends'?listFriends():tab==='groups'?listGroups():(matchMedia('(max-width:640px)').matches?(isAdm()&&AP.reqs.length?`<div class="sb-up sb-ap">${apHTML().replace(' id="aph"','')}</div>`:'')+((u=>u?`<div class="sb-up">${u}</div>`:'')(upHTML())):'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;l.innerHTML=h;if(first&&!RM())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}}
 
   /* olaylar */
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('div[role=button][data-p]')){e.preventDefault();e.target.click()}});
@@ -465,6 +507,7 @@ const People=(()=>{
     else if(a==='decline')drop(u,'İstek silindi');
     else if(a==='cancel')drop(u,'İstek geri alındı');
     else if(a==='signin')signIn();
+    else if(a==='apout')signOut();else if(a==='apre')location.reload();else if(a==='apok'||a==='apno')apDo(u,a==='apok',b);
     else if(a==='prof'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else location.hash='#ayarlar/hes'}
     else if(a==='me'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else stMenu(b)}
     else if(a==='st')setSt(b.dataset.s||'');
@@ -507,6 +550,7 @@ const People=(()=>{
   Chat.onChange=paint;
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
+  if(window.TP_DENETIM||location.hostname==='localhost')window.__ap={gate:k=>apPaint(k),admin:l=>{ST.user={uid:ADM};AP.reqs=l;home();apHome()},AP};
   return{colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
     friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,leave,seenTxt:u=>{try{return seenTxt(u)}catch{return''}},handle:u=>ST.prof.get(u)?.hd||ST.prof.get(u)?.h||'',get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

@@ -239,7 +239,8 @@ const Look=(()=>{
     for(let i=0;i<38;i++){const e=document.createElement('i');e.className='onb-cf';e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${C[i%C.length]};${i%3?'':'border-radius:50%;'}`;document.body.append(e);
       const a=Math.random()*Math.PI*2,v=120+Math.random()*220,x=Math.cos(a)*v,y=Math.sin(a)*v-120;
       e.animate([{translate:'0 0',rotate:'0deg',opacity:1},{translate:`${x}px ${y+260}px`,rotate:`${(Math.random()-.5)*900}deg`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.15,.6,.4,1)',fill:'forwards'}).finished.then(()=>e.remove())}}
-  function onboard(force){if($('.onb'))return;if(!force&&get('toplanti:onb',0))return;OB.i=0;
+  function onboard(force){if($('.onb'))return;if(!force&&get('toplanti:onb',0))return;
+    if(!force&&typeof Trailer!=='undefined'&&(Trailer.pending||Trailer.on)){setTimeout(()=>onboard(),1200);return} /* yeni kullanıcı: önce tanıtım filmi */OB.i=0;
     OB.noName=!force&&typeof People!=='undefined'&&!!People.me?.n;OB.d=1;
     const bg=document.createElement('div');bg.className='onb';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Kişiselleştir');
     bg.innerHTML='<div class="onb-c"></div>';document.body.append(bg);onbPaint();

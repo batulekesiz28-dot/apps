@@ -32,7 +32,7 @@ const TpTour=(()=>{
     document.addEventListener('keydown',kd,true);addEventListener('resize',draw);draw();if(!RM())el.animate([{opacity:0},{opacity:1}],{duration:220})}
   /* ilk açılış: ana ekrandayken, görüşmede/açık pencere yokken */
   function maybe(){try{if(localStorage.getItem('toplanti:tour'))return}catch{return}
-    if(document.querySelector('.onb,.nws')||window.News?.pending){setTimeout(maybe,1500);return} /* önce Kişiselleştir'in ilk açılış penceresi (look.js) ve Yenilikler biter, rehber sonra */
+    if(document.querySelector('.onb,.nws,.trl')||window.News?.pending||(typeof Trailer!=='undefined'&&Trailer.pending)){setTimeout(maybe,1500);return} /* önce Kişiselleştir'in ilk açılış penceresi (look.js) ve Yenilikler biter, rehber sonra */
     if(location.hash.replace(/^#/,'')||!vis('.hm-new,.sb-acts [data-a=new]')||document.querySelector('.sh-bg,.pcard-bg,.ch-vw,.rg-bg')||(typeof C!=='undefined'&&C.in))return;start()}
   setTimeout(maybe,1800);
   return{start,close,maybe,get on(){return!!el}}})();

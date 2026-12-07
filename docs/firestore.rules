@@ -10,6 +10,10 @@ service cloud.firestore {
     // ── Toplantı ─────────────────────────────────────────────────────────────
     function signed() { return request.auth != null; }
     function d() { return request.resource.data; }
+    // Onaylı kayıt (2026-12-08): yeni hesap önce yöneticiye istek bırakır (toplanti_req), yönetici onaylayınca toplanti_ok/<uid> yazılır.
+    // Yönetici TEK kişi: site sahibinin hesabı. Onaysız hesap profil kuramaz, arkadaş/özel mesaj/Şikayetler kullanamaz.
+    function admin() { return signed() && request.auth.uid == 'dRjhSBDffhR8NsPgEnqcB2NVtL83'; }
+    function okd() { return signed() && (admin() || exists(/databases/$(database)/documents/toplanti_ok/$(request.auth.uid))); }
     // mesaj biçimi (grup ve özel mesaj aynı): u yazan, n ad, t metin, at sunucu zamanı, re tepkiler (ilk yazışta boş), rp yanıt, k/c kart (arama / gruba davet)
     function msgOK(id) {
       return id.matches('^[a-z0-9]{12,32}$')
@@ -86,10 +90,12 @@ service cloud.firestore {
     // Grup / toplantı sohbeti: bağlantıyla gelen misafirler de yazar. Oda kodu = anahtar.
     // Odalar listelenemez (üst koleksiyon ve koleksiyon grubu sorgusu kapalı); mesaj silinemez.
     match /toplanti/{room} {
-      function roomOK() { return room.matches('^[A-Z0-9]{6}$'); }
+      // SIKAYT (📣 Şikayetler ve öneriler): sadece onaylı hesaplar okur/yazar, yazan kendi hesabıyla yazar
+      function roomOK() { return room.matches('^[A-Z0-9]{6}$') && (room != 'SIKAYT' || okd()); }
+      function selfOK(u) { return room != 'SIKAYT' || u == request.auth.uid; }
       match /msgs/{id} {
         allow get, list: if roomOK();
-        allow create: if roomOK() && msgOK(id) && whoOK(d().u);
+        allow create: if roomOK() && msgOK(id) && whoOK(d().u) && selfOK(d().u);
         allow update: if roomOK() && (reOnly() || gameUp() || (delOK() && whoOK(resource.data.u)));
       }
       match /files/{pid} {
@@ -98,7 +104,7 @@ service cloud.firestore {
       }
       match /seen/{uid} {
         allow get, list: if roomOK();
-        allow create, update: if roomOK() && whoOK(uid) && seenOK();
+        allow create, update: if roomOK() && whoOK(uid) && selfOK(uid) && seenOK();
       }
       // eşleşme mesajları (WebRTC teklif/cevap, merhaba/hoşça kal): kısa ömürlü; f gönderen, to alıcı ('' = herkes), z sıkıştırılmış yük
       match /sig/{id} {
@@ -122,7 +128,7 @@ service cloud.firestore {
     // Kullanıcı adı tekil: toplanti_handles/<ad> belgesi sahibini gösterir; profil sadece kendi adını taşıyabilir.
     match /toplanti_users/{u} {
       allow get: if signed();
-      allow create, update: if signed() && request.auth.uid == u
+      allow create, update: if signed() && request.auth.uid == u && okd()
         && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'gx', 'aw', 'hd', 'nc', 'bd'])
         && d().n is string && d().n.size() > 0 && d().n.size() <= 40
         && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
@@ -152,9 +158,9 @@ service cloud.firestore {
         function fOK() { return d().keys().hasOnly(['s', 'at']) && d().at == request.time; }
         allow get: if signed() && (request.auth.uid == u || request.auth.uid == f);
         allow list: if signed() && request.auth.uid == u;
-        allow create, update: if signed() && request.auth.uid == u && f != u && fOK()
+        allow create, update: if signed() && request.auth.uid == u && f != u && fOK() && okd()
           && (d().s == 'out' || (d().s == 'ok' && resource != null && resource.data.s in ['in', 'ok']));
-        allow create: if signed() && request.auth.uid == f && f != u && fOK() && d().s == 'in'
+        allow create: if signed() && request.auth.uid == f && f != u && fOK() && okd() && d().s == 'in'
           && exists(/databases/$(database)/documents/toplanti_users/$(u));
         allow update: if signed() && request.auth.uid == f && fOK()
           && ((resource.data.s == 'out' && d().s == 'ok') || (resource.data.s == 'in' && d().s == 'in'));
@@ -163,14 +169,33 @@ service cloud.firestore {
       // grup listesi cihazlar arası (sadece sahibi)
       match /rooms/{code} {
         allow read, delete: if signed() && request.auth.uid == u;
-        allow create, update: if signed() && request.auth.uid == u && code.matches('^[A-Z0-9]{6}$')
+        allow create, update: if signed() && request.auth.uid == u && okd() && code.matches('^[A-Z0-9]{6}$')
           && d().keys().hasOnly(['at']) && d().at == request.time;
       }
     }
     match /toplanti_handles/{h} {
       allow get: if signed();
-      allow create: if signed() && h.matches('^[a-z0-9_.]{3,20}$') && d().keys().hasOnly(['u']) && d().u == request.auth.uid;
+      allow create: if okd() && h.matches('^[a-z0-9_.]{3,20}$') && d().keys().hasOnly(['u']) && d().u == request.auth.uid;
       allow delete: if signed() && resource.data.u == request.auth.uid;
+    }
+
+    // Onaylı hesaplar: kişi kendi onayını okuyabilir; sadece yönetici yazar/siler/listeler
+    match /toplanti_ok/{u} {
+      allow get: if signed() && (request.auth.uid == u || admin());
+      allow list, delete: if admin();
+      allow create, update: if admin() && d().keys().hasOnly(['n', 'at']) && d().n is string && d().n.size() <= 60 && d().at == request.time;
+    }
+    // Katılma isteği: hesap kendi isteğini bırakır (ad, e-posta, fotoğraf); yönetici görür, reddeder (s: 'no') ya da onaylayınca siler
+    match /toplanti_req/{u} {
+      allow get: if signed() && (request.auth.uid == u || admin());
+      allow list, delete: if admin();
+      allow create: if signed() && request.auth.uid == u
+        && d().keys().hasOnly(['n', 'e', 'ph', 'at'])
+        && d().n is string && d().n.size() > 0 && d().n.size() <= 60
+        && d().e == request.auth.token.email
+        && d().ph is string && d().ph.size() <= 600 && (d().ph == '' || d().ph.matches('^https://[^\\s"<>]*$'))
+        && d().at == request.time;
+      allow update: if admin() && d().diff(resource.data).affectedKeys().hasOnly(['s']) && d().s == 'no';
     }
 
     // Özel mesaj: sadece iki kişi okur/yazar; yazmak için arkadaş olmak gerekir. Belge: <küçük uid>_<büyük uid>
@@ -181,12 +206,12 @@ service cloud.firestore {
       function friends() { return get(/databases/$(database)/documents/toplanti_users/$(request.auth.uid)/friends/$(other())).data.s == 'ok'; }
       match /msgs/{id} {
         allow get, list: if inPair();
-        allow create: if inPair() && msgOK(id) && d().u == request.auth.uid && friends();
+        allow create: if inPair() && okd() && msgOK(id) && d().u == request.auth.uid && friends();
         allow update: if inPair() && (reOnly() || gameUp() || (delOK() && resource.data.u == request.auth.uid));
       }
       match /files/{pid} {
         allow get: if inPair();
-        allow create: if inPair() && partOK(pid) && friends();
+        allow create: if inPair() && okd() && partOK(pid) && friends();
       }
       match /seen/{uid} {
         allow get, list: if inPair();

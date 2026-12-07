@@ -135,6 +135,13 @@
         D.expect(!D.vis(D.q('.tt')),'Başlangıç rehberi “İleri” ile bitirilemiyor','',D.q('.tt'));continue}
       await D.key('Escape');await sleep(300);
       if(D.modal()===m){const x=[...m.querySelectorAll('[aria-label=Kapat],[data-tt=x],[data-tt=skip],.sd-x,.nws-x')].find(D.vis);if(x)await D.click(x,{force:true});if(D.modal()===m){D.add('esc','w','Açılan pencere Esc ile kapanmıyor','',m);m.remove()}}}}},
+    {ad:'Tanıtım filmi',run:async D=>{await D.go('');await D.closeAll();let b=D.v('[data-trailer]');if(!b){await D.go('ayarlar/reh');b=await until(()=>D.v('[data-trailer]'),2500)}D.expect(b,'“Tanıtımı izle” düğmesi ne ana ekranda ne Ayarlar › Rehber’de görünüyor');
+      if(b)await D.click(b,{wait:900});else if(D.win.Trailer)D.win.Trailer.open();const t=await until(()=>D.vis(D.q('.trl'))&&D.q('.trl'),3000);if(!D.expect(t,'Tanıtım filmi açılmadı'))return;
+      for(const s of [3,12,27,36,44,56,62,70,76]){D.win.Trailer.seek(s);await sleep(220);
+        const out=[...t.querySelectorAll('button')].filter(x=>{if(!D.vis(x))return false;const r=x.getBoundingClientRect();return r.right>D.win.innerWidth+2||r.bottom>D.win.innerHeight+2||r.left<-2||r.top<-2});
+        if(out.length)D.add('ekrandisi','w','Tanıtım filminde düğme ekrandan taşıyor',`${s}. saniye: ${out.map(x=>x.textContent.trim()).join(', ')}`,out[0])}
+      const sk=D.v('.trl-skip');if(!D.expect(sk,'Filmde “Geç” düğmesi görünmüyor'))return;await D.click(sk,{wait:700});
+      D.expect(!D.q('.trl'),'Tanıtım filmi “Geç” ile kapanmıyor','',D.q('.trl'));if(D.q('.trl')){await D.key('Escape');await sleep(500);D.q('.trl')?.remove()}await D.closeAll()}},
     {ad:'Ana ekran ve katılma formu',run:async D=>{await D.go('');const nw=D.v('[data-a=new]');D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor');
       let c=D.v('#wjc');if(!c&&D.m){const j=D.v('[data-p=join]');if(j){await D.click(j);c=D.v('#jc')}}
       if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda “Katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});

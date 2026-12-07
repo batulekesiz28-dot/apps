@@ -9875,5 +9875,90 @@
     "fix": "Dışa aktarılan sohbet arşiv olarak içe alınır; wa.me ile hızlı yazma."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T21:10:00Z",
+  "change": "Toplantı: 78 saniyelik tanıtım filmi (fragman tarzı, müzikli). Yeni gelene bir kez kendiliğinden açılır; ana ekranda “Tanıtımı izle”, Ayarlar › Rehber’de tekrar izlenir.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Yeni kullanıcıya uygulamayı anlatan bir tanıtım yoktu.",
+    "fix": "11 bölümlük film: görüşme, ses, sohbet, oyunlar, birlikte izle, altyazı, çizim, kişiselleştir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Yeni kullanıcılar “eski kullanıcı” sayılıyordu (açılış ve tema ayarı Yenilikler’den önce yazılıyordu), bu yüzden rehber yerine Yenilikler açılıyordu.",
+    "fix": "Bu iki kayıt yeni kullanıcı sayımında yok sayılıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Filmde açık temada alt yazı beyaz kalıyordu; telefonda Gladyatör sahnesinde avatar kenardan taşıyordu.",
+    "fix": "Renk temaya göre değişiyor, avatarlar içeri alındı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Film gerçek telefonda kare hızı ölçülmedi; müzik sadece başsız tarayıcıda (hatasız) denendi, kulakla dinlenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-08T00:20:00Z",
+  "change": "Toplantı: yeni kayıt olan her hesap önce yöneticinin (site sahibi) onayını bekler; Şikayetler ve öneriler grubu sadece onaylı hesaplara açık.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Siteye herkes onaysız kayıt olabiliyordu.",
+    "fix": "Yeni hesap “Onay bekleniyor” ekranında kalır; yönetici ana ekrandaki “Onay bekleyenler”den Onayla/Reddet der, telefona da bildirim gider."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Şikayetler grubunu bağlantıyı bilen herkes (hesapsız da) okuyup yazabiliyordu.",
+    "fix": "Sadece onaylı hesaplar; mevcut 3 hesap onaylı sayıldı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Hesapsız (misafir) toplantıya katılma hâlâ açık; onay sadece hesap açanlar için."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek yeni bir Google hesabıyla uçtan uca denenmedi (kurallar test servisinde, ekranlar tarayıcıda denendi)."
+   }
+  ]
  }
 ]

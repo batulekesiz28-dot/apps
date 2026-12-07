@@ -9382,5 +9382,25 @@
   "change": "Toplantı: yazma kutusunda yazı seçince üstünde biçim çubuğu çıkıyor (kalın, vurgu, üstü çizili, kod); tekrar basınca geri alıyor.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-07T16:00:00+03:00",
+  "change": "Toplantı: sohbetteki videolar artık Notlar'daki oynatıcıyla oynuyor (kendi düğmeleri, ses, tam ekran, ayrı pencere; pencere sürüklenir, köşeden büyütülüp küçültülür). Silinen gruplar başka cihazdan ya da buluttan geri gelmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Silinen gruplar tekrar listeye geliyordu (bulut eşitlemesi geri yüklüyordu).",
+    "fix": "Mezar taşı (toplanti:gone) + bulutta görülmüş kodlar (toplanti:cseen)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Bu sürümden önce silinip başka cihazda kalan gruplar bir kez daha silinmeli."
+   }
+  ]
  }
 ]

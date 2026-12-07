@@ -48,7 +48,7 @@ const People=(()=>{
 
   /* ── giriş ── */
   const watchList=()=>Chat.rooms().filter(r=>!r.c.startsWith('dm:')).slice(0,15).forEach(r=>Chat.watch(r.c,25));
-  async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=cloudTrack;watchList();
+  async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=c=>{ungone(c);cloudTrack(c)};watchList();
     try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();
       ST.auth.getRedirectResult().catch(authErr);ST.auth.onAuthStateChanged(onUser)}
     catch(e){console.warn('giriş',e);ST.ready=true;paint()}}
@@ -82,8 +82,16 @@ const People=(()=>{
         ST.fsBoot=true;paint()},e=>console.warn('arkadaşlar',e)));
       /* grup listesi cihazlar arası: buluttakiler bu cihazda yoksa eklenir */
       users(f).doc(u.uid).collection('rooms').orderBy('at','desc').limit(60).get().then(s=>{const have=new Set(Chat.rooms().map(r=>r.c));ST.sync=true;
-        s.forEach(d=>{if(!have.has(d.id)&&/^[A-Z0-9]{6}$/.test(d.id)){Chat.track(d.id,{at:d.data().at?.toMillis?.()||0,read:Date.now()});Chat.watch(d.id,25)}});ST.sync=false;
-        const cloud=new Set(s.docs.map(d=>d.id));Chat.rooms().filter(r=>/^[A-Z0-9]{6}$/.test(r.c)&&!cloud.has(r.c)).slice(0,30).forEach(r=>cloudTrack(r.c));watchList();paint()}).catch(()=>{});
+        /* silinenler geri gelmesin: bu cihazda silinen (gone, mezar taşı) buluttan yine gelirse eklenmez, buluttan bir daha silinir —
+           ancak silindikten SONRA başka cihazda yeniden açıldıysa (bulut at > silme anı) geri gelir */
+        const G=gone(),cloud=new Set();
+        s.forEach(d=>{const c=d.id;if(!/^[A-Z0-9]{6}$/.test(c))return;const at=d.data().at?.toMillis?.()||0;
+          if(G[c]&&at<=G[c]+5000){cloudForget(c);return}if(G[c])ungone(c);cloud.add(c);
+          if(!have.has(c)){Chat.track(c,{at,read:Date.now()});Chat.watch(c,25)}});ST.sync=false;
+        /* bulutta olmayan yerel gruplar: daha önce bulutta görülmüşse başka cihazda silinmiştir → burada da kaldır; hiç görülmemişse buluta yükle */
+        const seen=new Set(lsg('toplanti:cseen',[])||[]);
+        Chat.rooms().filter(r=>/^[A-Z0-9]{6}$/.test(r.c)&&!cloud.has(r.c)).forEach(r=>{if(seen.has(r.c)){if(ST.open!==r.c)Chat.forget(r.c)}else if(cloud.size<60){cloudTrack(r.c);cloud.add(r.c)}});
+        lss('toplanti:cseen',[...cloud].slice(0,200));watchList();paint()}).catch(()=>{});
       if(ST.pendAdd)resolveAdd()});
     presence();ST.pt=setInterval(presence,60e3)}
   /* aw = Dışarıda: elle seçilmiş (toplanti:away), 3 dk hareketsiz (IDLE.on) ya da sekme arkada. Sayfa açık kaldıkça on tazelenir → arkadaşlar sarı ay görür;
@@ -151,6 +159,10 @@ const People=(()=>{
     Chat.db().then(f=>users(f).doc(me()).update({st:k})).catch(()=>{ST.me.st=old;ST.skel='';paint();toast('Durum kaydedilemedi.')})}
   document.addEventListener('visibilitychange',presence);
   function cloudTrack(code){if(!ST.user||ST.sync||!/^[A-Z0-9]{6}$/.test(code))return;Chat.db().then(f=>users(f).doc(me()).collection('rooms').doc(code).set({at:FSV().serverTimestamp()})).catch(()=>{})}
+  /* mezar taşı: silinen grup kodu → silme anı (60 gün) */
+  const gone=()=>{const g=lsg('toplanti:gone',{})||{},now=Date.now(),o={};for(const[k,v]of Object.entries(g))if(now-v<60*864e5)o[k]=v;return o};
+  function ungone(code){const g=gone();if(!g[code])return;delete g[code];lss('toplanti:gone',g)}
+  function bury(code){const g=gone();g[code]=Date.now();lss('toplanti:gone',Object.fromEntries(Object.entries(g).slice(-200)))}
   function cloudForget(code){if(!ST.user)return;Chat.db().then(f=>users(f).doc(me()).collection('rooms').doc(code).delete()).catch(()=>{})}
 
   /* ── profiller (arkadaşlar canlı, gruptaki diğer girişli kişiler bir kez) ── */
@@ -466,7 +478,7 @@ const People=(()=>{
       if(n){C.name=n;lss('toplanti:name',n)}const ch=/sohbet=/i.test(v);if(!ch)C.direct={c:k};location.hash=(ch?'sohbet=':'oda=')+k}});
   /* sağ tık: grubu listeden kaldır · arkadaşlıktan çıkar */
   document.addEventListener('contextmenu',e=>{const r=e.target.closest('.sb-r');if(!r)return;const k=r.dataset.k,fu=r.dataset.fu;
-    if(k&&!k.startsWith('dm:')){e.preventDefault();const x=Chat.forget(k);cloudForget(k);if(ST.open===k)location.hash='';toast('Sohbet listeden kaldırıldı','Geri al',()=>{Chat.restore(x);cloudTrack(k)})}
+    if(k&&!k.startsWith('dm:')){e.preventDefault();const x=Chat.forget(k);bury(k);cloudForget(k);if(ST.open===k)location.hash='';toast('Sohbet listeden kaldırıldı','Geri al',()=>{ungone(k);Chat.restore(x);cloudTrack(k)})}
     else if(fu&&r.dataset.fs==='ok'){e.preventDefault();const p=Chat.pop(`<div class="pm"><button data-p="dm" data-u="${esc(fu)}">${pi('msg')}Mesaj yaz</button><button class="dan" data-unf="${esc(fu)}">${ic('x')}Arkadaşlıktan çıkar</button></div>`,r,'pmp',false);
       $('[data-unf]',p).addEventListener('click',()=>{Chat.closePop();const n=nameOf(fu)||'Bu kişi';if(confirm(`${n} arkadaş listenden çıkarılsın mı? Özel mesajlarınız silinmez.`))drop(fu,`${n} arkadaşlıktan çıkarıldı`)})}});
   /* çevrimiçi göstergesi kendiliğinden eskisin */

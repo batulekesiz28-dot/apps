@@ -602,3 +602,6 @@
 .ch-fmb button{min-width:36px;height:32px;padding:0 8px;border-radius:8px;display:grid;place-items:center;font-size:15px;color:var(--ink2)}
 .ch-fmb button:hover,.ch-fmb button:focus-visible{background:var(--sf);color:var(--ink)}.ch-fmb button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink)}
 .ch-fmb b{font-weight:800}.ch-fmb mark{background:color-mix(in srgb,var(--warn) 45%,transparent);color:inherit;border-radius:3px;padding:0 4px;font-weight:700}.ch-fmb s{font-weight:600}.ch-fmb code{font:600 12px ui-monospace,Consolas,monospace}
+/* Notlar oynatıcısı (VP) sohbette (2026-12-07) */
+.ch-lvf.vp{display:block}.ch-lpm.yt.on{aspect-ratio:16/9;cursor:default}.ch-lpm.yt.on>.vp{position:absolute;inset:0;height:100%}
+.ch-vwi .vp.ch-vwv{position:absolute;inset:0;margin:auto;width:min(calc(100% - 32px),calc((100% - 24px) * 16 / 9));height:auto;max-height:calc(100% - 24px);border-radius:8px}

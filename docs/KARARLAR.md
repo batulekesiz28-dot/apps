@@ -244,3 +244,7 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 ## Toplantı: seçili yazının üstünde biçim çubuğu (2026-12-07)
 - Discord/Notion gibi: yazma kutusunda yazı seçince üstte B · V(urgu) · S(çizili) · </> çıkar; ikinci basış geri alır. Spoiler konmadı — satır içi ||…|| desteklenmiyor (spoiler tüm mesaj için 🙈).
 
+## Toplantı: Notlar oynatıcısı + silinen sohbetler geri gelmesin (2026-12-07)
+- Kullanıcı sohbetteki video önizlemesini beğenmedi, Notlar Medya'daki gibi “birebir, büyütme küçültmesine kadar” istedi → Notlar `player.js` kopyalandı (ortak dosya yapılmadı: uygulamalar bağımsız yüklenir; Notlar'da değişirse buraya da kopyala). Mini pencere Notlar `pip` ile aynı.
+- Silinen grup geri geliyordu: eşitleme “yerelde var, bulutta yok” olanı buluta geri yüklüyordu; başka cihaz/sekme silineni diriltiyordu. Kural değişmeden (rooms belgesi sadece {at}) mezar taşı yerelde tutulur; “bulutta görülmüştü, artık yok” = başka yerde silindi.
+

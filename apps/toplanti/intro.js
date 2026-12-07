@@ -7,7 +7,7 @@
      tarama   Işık perdesi — dikey ışık şeridi soldan sağa geçip logoyu ortaya çıkarır
      toz      Yıldız tozu — dağınık tanecikler toplanıp logonun ve yazının kenarlarını oluşturur, sonra dolar
      murekkep Kalemle çizim — yapraklar ve harfler ince kalemle çizilip boyanır
-   Seçim `toplanti:intro` = stil | 'rnd' (her açılışta farklı, son oynayan `toplanti:intro:last`) | 'off'; ayar ekranı look.js “Açılış”.
+   Seçim `toplanti:intro` = stil | 'rnd' (VARSAYILAN — her açılışta farklı, son oynayan `toplanti:intro:last`) | 'off'; ayar ekranı look.js “Açılış”.
    Her açılışta oynar (sekme arkadayken açıldıysa ya da Ayarlar’da animasyon kapalıysa oynamaz; hareketi azalt açıksa sakin sürüm). Tık, dokunuş ya da tuş geçer.
    Bütün hareket WAAPI + transform/opacity (dolgu renkleri, çizgi çizimi, kırpma hariç) → 60 kare/sn.
    API: Intro.play(stil?) (önizleme), Intro.STY [[kimlik,ad,açıklama]], Intro.pref()/setPref(v), Intro.seek(ms) (test: o ana sarar, durdurur). */
@@ -152,7 +152,7 @@ ${st==='toz'?'<g class="it-pt" fill="#E4D8FF" filter="url(#itGl)"></g>':''}
 
   /* tercih: stil | 'rnd' | 'off' */
   const PK='toplanti:intro';
-  const pref=()=>{try{const v=localStorage.getItem(PK)||'cizgi';return v==='rnd'||v==='off'||STY[v]?v:'cizgi'}catch{return 'cizgi'}};
+  const pref=()=>{try{const v=localStorage.getItem(PK)||'rnd';return v==='rnd'||v==='off'||STY[v]?v:'rnd'}catch{return 'rnd'}};
   function choose(){const u=(location.search.match(/[?&]intro=(\w+)/)||[])[1];if(STY[u])return u; /* test: ?intro=<stil> */
     const v=pref();if(v!=='rnd')return v;let last='';try{last=localStorage.getItem(PK+':last')||''}catch{}
     const k=KEYS.filter(x=>x!==last),r=k[Math.floor(Math.random()*k.length)];try{localStorage.setItem(PK+':last',r)}catch{}return r}

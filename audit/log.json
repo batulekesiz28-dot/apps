@@ -9759,5 +9759,19 @@
     "fix": "Simge ≈ yapıldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T01:05:00+03:00",
+  "change": "Toplantı: açılış animasyonu artık herkeste her açılışta rastgele seçiliyor. İstemeyen Ayarlar › Kişiselleştir › Açılış'tan birini sabitleyebilir ya da Kapalı yapabilir.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Açılış hep aynı stille başlıyordu.",
+    "fix": "Varsayılan Rastgele yapıldı (seçim yapmış olanınki korunur)."
+   }
+  ]
  }
 ]

@@ -15,7 +15,8 @@ const News=(()=>{
       ['🔤','12 yazı tipi: Inter, Geist, Manrope, Outfit, Poppins, Nunito, Quicksand, Space Grotesk, Lora, Playfair, JetBrains Mono ya da sistem yazısı.'],
       ['🔘','Köşeler (keskin → yuvarlak), düğme stili (dolu, yumuşak, çizgili, gradyan, cam, kabarık) ve mesaj balonunun stili ayrı ayrı seçilir.'],
       ['👓','Hareketli arka planda yazılar buzlu bir zeminin üstünde; “Yazı zemini” ile ayarlanır. Galaksi yazıların altında kalmasın diye sağa kaydı.'],
-      ['🖱','İmleç takibi kapalı geliyor; boş bir yere tıklayınca sahne tepki verir.']]},
+      ['🖱','İmleç takibi kapalı geliyor; boş bir yere tıklayınca sahne tepki verir.'],
+      ['🗑️','Silinen sohbetler artık geri gelmiyor: silinen gruba mesaj gelince liste onu kendiliğinden geri ekliyordu (asıl hata buydu).']]},
     {v:'2026.12.07e',d:'7 Aralık 2026',t:'Dokun, oynasın',items:[
       ['👆','Arka plana dokununca sahne tepki veriyor: galaksi hızlanıp döner, ışık hızında atılırsın, ağa yeni yıldızlar eklenir, sakura yaprakları savrulur, yağmurda şimşek çakar.'],
       ['🔢','Canlı sahneler en iyiden sıralı; daha azı “Daha fazla göster”de. Yoğunluk ve bulanıklık her arka planda ayarlanıyor (kar, kabarcık dahil).'],

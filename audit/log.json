@@ -9505,5 +9505,25 @@
     "text": "Bilgisayarda bir ağır dosya uyarısı (sayfa dosyası büyük)."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:00:00+03:00",
+  "change": "Toplantı: silinen sohbetlerin geri gelmesinin asıl sebebi bulundu ve düzeltildi — silinen grubun dinleyicisi açık kalıyordu, gelen her mesaj grubu listeye ve buluta geri ekliyordu.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Silinen grup sohbetleri habire geri geliyordu.",
+    "fix": "chat.js save() artık listede olmayan grubu eklemez; forget() dinleyicileri kapatır; bir kerelik bulut temizliği (gonefix3)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Eski sürümle açık kalan sekme/uygulama yenilenene kadar grubu geri ekleyebilir."
+   }
+  ]
  }
 ]

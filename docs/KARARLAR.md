@@ -252,3 +252,4 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Toplantı grup listesi (2026-12-07):** bulut listesi (`toplanti_users/<uid>/rooms`) tek doğru; bir cihaz listesindeki grubu buluta KENDİLİĞİNDEN geri yüklemez (silineni diriltiyordu). Sadece gerçek katılım buluta yazılır.
 - **Canlı arka planlar sıralı (2026-12-07):** en iyiden zayıfa; ilk 8 görünür, gerisi “Daha fazla göster”de.
 - **Toplantı hareketli arka plan etkileşimi (2026-12-07):** imleç takibi varsayılan KAPALI; etkileşim tıklamayla (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”). Arka plan açıkken yazılar buzlu zeminde.
+- **Toplantı sohbet listesi (2026-12-07):** bir sohbet listeye SADECE açıkça eklenir (açmak, mesaj göndermek, bulut listesi, grup kurmak); gelen mesaj, okundu bilgisi ya da arka plan dinleyicisi listeye EKLEMEZ.

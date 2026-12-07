@@ -24,6 +24,8 @@ const R=[
   ['Eki büyütmek','Göndermeden önce yazı alanının üstündeki resme/videoya dokun: büyük açılır (resmi büyütüp kaydırabilirsin), Esc ile kapanır.'],
   ['Sağ tık menüsü','Sohbetin boş yerine sağ tık = ⋯ sohbet menüsü. Ana ekranda boş yere sağ tık: yeni toplantı, grup, widget ekle, kişiselleştir, ayarlar.'],
   ['Mesaj yedekleme','Ayarlar → Yedekleme: “İndir” ile bu cihazdaki tüm sohbetleri tek dosyaya al; “Dosya seç” ile geri yükle. Mesajlar birleştirilir, hiçbir şey silinmez. Gizli anahtarlar dosyaya yazılmaz.'],
+  ['Mesaj iletme','Mesaja sağ tık (telefonda basılı tut) → İlet; ya da Seç ile birkaç mesaj seç → İlet. En çok 5 sohbet seçilir, fotoğraf/dosya her sohbete yeniden yüklenir. Arama ve davet kartları iletilmez.'],
+  ['WhatsApp sohbetlerini aktarma','WhatsApp’ta sohbeti aç → ⋮ → Diğer → Sohbeti dışa aktar → “Medya olmadan”. Çıkan .txt’yi Ayarlar → Yedekleme → “WhatsApp sohbetini aktar”la seç. Sohbet bu cihazda arşiv olur: ara, “Sen” ile kendi mesajlarını sağa al. Alttaki “WhatsApp’ta gönder” WhatsApp’ı yazdığınla açar, grubu orada seçersin. Canlı senkron yok: WhatsApp buna izin vermiyor.'],
   ['Mesaj yazma ve gönderme','Enter gönderir, Shift+Enter yeni satır. **kalın**, _eğik_ gibi biçimler çalışır. “/” yazınca komut listesi açılır.'],
   ['Yanıtlama, tepki, düzenleme','Mesaja basılı tut (telefonda) ya da üstüne gel: yanıtla, emoji tepkisi, kopyala, yıldızla, sabitle, düzenle, sil.'],
   ['Fotoğraf, ses kaydı, GIF','Yazma çubuğundaki + menüsü: fotoğraf/dosya, GIF, anket, plan, oyun. Mikrofona basılı tutarak sesli mesaj kaydedersin.'],

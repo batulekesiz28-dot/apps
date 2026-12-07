@@ -4,7 +4,7 @@
    Gizli anahtarlar (GIPHY anahtarı, bildirim belirteci vb.) dosyaya asla yazılmaz. */
 const Yedek=(()=>{
   const P='toplanti:',SECRET=/giphy|push|token|key|secret|cred|fcm/i;
-  const CHAT=/^toplanti:(msgs|rooms|gname|gdesc|gpic|pins|star|hid|sh|mute|lvc)(:|$)/;
+  const CHAT=/^toplanti:(msgs|rooms|gname|gdesc|gpic|pins|star|hid|sh|mute|lvc|wa|walist)(:|$)/;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const keys=()=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P)&&!SECRET.test(k))o.push(k)}return o.sort()};
   const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
@@ -27,9 +27,11 @@ const Yedek=(()=>{
       <div class="opt"><div><b>Mesajlarımı yedekle</b><small>Bu cihazdaki tüm sohbetler, sabitlenen ve yıldızlı mesajlar, grup adları ve fotoğrafları tek dosyaya iner. Telefon değiştirirken ya da tarayıcıyı temizlemeden önce al.</small></div><button class="btn sm pri" data-bk="ex">İndir</button></div>
       <div class="opt"><div><b>Ayarlarla birlikte yedekle</b><small>Mesajlara ek olarak görünüm, araç çubuğu, widget'lar, notlar ve diğer tercihler. Gizli anahtarlar (GIPHY vb.) dosyaya yazılmaz.</small></div><button class="btn sm sec" data-bk="exa">İndir</button></div>
       <div class="opt bk-drop" data-bk="drop"><div><b>Yedeği geri yükle</b><small>Yedek dosyasını seç ya da buraya sürükle. Mesajlar mevcutlarla birleştirilir — hiçbir şey silinmez, aynı mesaj iki kez olmaz.</small></div><button class="btn sm sec" data-bk="im">Dosya seç</button><input type="file" accept=".json,application/json" hidden id="bkF"></div>
+      <div class="wa-sec"></div>
       <p class="msg" id="bkM" role="status" aria-live="polite"></p>
       <p class="note">Grup sohbetleri zaten bulutta da durur; bu yedek senin cihazındaki kopyadır. Dosyada mesajlarının hepsi açık yazıyla bulunur — kimseyle paylaşma.</p>`;
     const msg=(t,ok)=>{const e=b.querySelector('#bkM');e.className='msg'+(ok?' ok':' err');e.textContent=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.animate([{opacity:0,translate:'0 -4px'},{opacity:1,translate:'0 0'}],{duration:240})};
+    const wsec=b.querySelector('.wa-sec'),wpaint=()=>{if(typeof WaArsiv==='undefined'){wsec.remove();return}wsec.innerHTML=WaArsiv.section();WaArsiv.wire(wsec,msg,wpaint)};wpaint();
     const inp=b.querySelector('#bkF');
     const load=async file=>{if(!file)return;try{const r=importText(await file.text());msg(`✓ ${r.m} yeni mesaj eklendi (${r.n} kayıt). Sayfa yenileniyor…`,1);setTimeout(()=>location.reload(),900)}catch(e){msg(e.message)}};
     inp.addEventListener('change',()=>load(inp.files[0]));

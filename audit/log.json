@@ -9824,5 +9824,56 @@
     "fix": "Satır sohbeti açar; toast üstte."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T01:10:00+03:00",
+  "change": "Toplantı: mesaj iletme, WhatsApp sohbet arşivi + WhatsApp'ta gönder, bildirim tıklamayı engellemiyor, takımyıldız imleç takibi, kendi oyun durumu.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Üstteki bildirim çıkınca altındaki düğmelere tıklanamıyordu.",
+    "fix": "Bildirim tıklamayı geçirir, sadece kendi düğmesi tıklanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Takımyıldız ağında fare sahneyi etkilemiyordu (imleç takibi varsayılan kapalıydı).",
+    "fix": "Bu sahnede varsayılan açık, ayrı anahtarla kapanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Oynadığın oyun kendi profil başlığında görünmüyordu.",
+    "fix": "Sol üstte adının altında 🎮 … oynuyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Mesaj iletme yoktu.",
+    "fix": "Tek mesaj ya da seçili mesajlar 5 sohbete kadar iletilir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "WhatsApp canlı senkron yapılamıyor (WhatsApp API vermiyor).",
+    "fix": "Dışa aktarılan sohbet arşiv olarak içe alınır; wa.me ile hızlı yazma."
+   }
+  ]
  }
 ]

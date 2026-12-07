@@ -40,7 +40,7 @@ const Chat=(()=>{
     const n=SEG?[...SEG.segment(t.replace(/\s/g,''))].length:[...t.replace(/\s/g,'')].length;return n<=3?n:0};
   const TICK={one:'<path d="M5 12.5l4 4L19 7"/>',two:'<path d="M2.5 12.5l4 4L16 7M10.5 15.5l1 1L21.5 7"/>',clock:'<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.5l3 1.5"/>',err:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.5"/>',
     smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9.3" cy="10" r=".6" fill="currentColor"/><circle cx="14.7" cy="10" r=".6" fill="currentColor"/>',
-    reply:'<path d="M10 7L5 12l5 5M5.5 12H14a5 5 0 0 1 5 5v1"/>',more:'<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
+    reply:'<path d="M10 7L5 12l5 5M5.5 12H14a5 5 0 0 1 5 5v1"/>',fwd:'<path d="M14 7l5 5-5 5M18.5 12H10a5 5 0 0 0-5 5v1"/>',more:'<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
     down:'<path d="M6.5 9.5L12 15l5.5-5.5"/>',plus:'<path d="M12 6v12M6 12h12"/>',add:'<circle cx="9.5" cy="8.5" r="3.3"/><path d="M3.5 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M18.5 8v6M15.5 11h6"/>',
     clip:'<path d="M16.5 7.5l-7.6 7.6a2 2 0 0 0 2.8 2.8l7.8-7.8a4 4 0 0 0-5.7-5.7l-8 8a6 6 0 0 0 8.5 8.5l6.2-6.2"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
     file:'<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13 3.5V8h5"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',up:'<path d="M6.5 14.5L12 9l5.5 5.5"/>',x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
@@ -510,7 +510,7 @@ const Chat=(()=>{
     if(ha.dataset.k!==key){ha.dataset.k=key;ha.innerHTML=i?.u?avatar(i.title,i.u,i.u):gp||V.code===SIK?gpAv(V.code,''):pp.length?pp.slice(0,2).map(([k,x])=>avatar(x,k,k)).join(''):avatar('#',s.code);ha.classList.toggle('two',!i?.u&&!gp&&pp.length>1);
       if(!isDM(V.code)&&!i?.u){ha.dataset.ch='gpic';ha.dataset.tip=gp?'Grup fotoğrafı':'Grup fotoğrafı koy'}}}
   function composer(){return`<div class="ch-selb" hidden role="toolbar" aria-label="Seçili mesajlar"><button type="button" class="ch-slx" data-sl="x" aria-label="Seçimden çık" data-tip="Seçimden çık (Esc)">${ti('x')}</button><b class="ch-sln" aria-live="polite"></b>
-      <button type="button" data-sl="reply" aria-label="Yanıtla" data-tip="Yanıtla">${ti('reply')}<span>Yanıtla</span></button><button type="button" data-sl="copy" aria-label="Kopyala" data-tip="Kopyala">${ic('copy')}<span>Kopyala</span></button><button type="button" data-sl="star" aria-label="Yıldızla" data-tip="Yıldızla">${ti('star')}<span>Yıldızla</span></button><button type="button" data-sl="del" class="ch-sld" aria-label="Sil" data-tip="Sil">${ti('del')}<span>Sil</span></button></div>
+      <button type="button" data-sl="reply" aria-label="Yanıtla" data-tip="Yanıtla">${ti('reply')}<span>Yanıtla</span></button><button type="button" data-sl="copy" aria-label="Kopyala" data-tip="Kopyala">${ic('copy')}<span>Kopyala</span></button><button type="button" data-sl="fw" aria-label="İlet" data-tip="İlet">${ti('fwd')}<span>İlet</span></button><button type="button" data-sl="star" aria-label="Yıldızla" data-tip="Yıldızla">${ti('star')}<span>Yıldızla</span></button><button type="button" data-sl="del" class="ch-sld" aria-label="Sil" data-tip="Sil">${ti('del')}<span>Sil</span></button></div>
     <div class="ch-err" hidden><span></span><button class="lnk" data-ch="reconnect">Tekrar dene</button></div>
     <div class="ch-tray" hidden></div><div class="ch-ac" hidden></div>
     <div class="ch-edb" hidden><div><b>✏️ Mesajı düzenliyorsun</b><span></span></div><button type="button" data-ch="edx" aria-label="Düzenlemeyi iptal et">${ic('x')}</button></div>
@@ -776,7 +776,7 @@ const Chat=(()=>{
       p.addEventListener('click',e=>{const k=e.target.closest('[data-qa]')?.dataset.qa;if(!k)return;closePop();if(k==='hide')hideMsg(V.code,id);else selStart(id)});setTimeout(()=>$('[data-qa]',p)?.focus(),30);return}
     const own=mine(m.u)&&!m.dc,canEd=own&&!m.k&&!isGif(m.t),selT=String(getSelection()||'').trim(),pin=pinsOf(s).get(m.id)?.on,st=starred(V.code,m.id);
     const p=pop(`<div class="ch-qrr" role="group" aria-label="Tepki ver">${QUICK.map(e=>`<button data-qe="${e}" class="${cur===e?'on':''}" aria-label="${e}${cur===e?' (tepkini kaldır)':''}">${e}</button>`).join('')}<button data-qe="+" class="ch-qp" aria-label="Başka emoji">${ti('plus')}</button></div>
-      <div class="ch-qm" role="menu">${it('reply',ti('reply'),'Yanıtla')}${it('copy',ic('copy'),selT?'Seçileni kopyala':'Kopyala')}${isGif(m.t)?it('gsave',ti('star'),gsvHas(m.t.trim())?'GIF’i kayıtlılardan çıkar':'GIF’i kaydet'):''}${canEd?it('edit',ti('edit'),'Düzenle'):''}
+      <div class="ch-qm" role="menu">${it('reply',ti('reply'),'Yanıtla')}${it('copy',ic('copy'),selT?'Seçileni kopyala':'Kopyala')}${m.k&&m.k!=='game'?'':it('fw',ti('fwd'),'İlet')}${isGif(m.t)?it('gsave',ti('star'),gsvHas(m.t.trim())?'GIF’i kayıtlılardan çıkar':'GIF’i kaydet'):''}${canEd?it('edit',ti('edit'),'Düzenle'):''}
         ${it('pin',ti('pin'),pin?'Sabitlemeyi kaldır':'Sabitle')}${it('star',ti('star'),st?'Yıldızı kaldır':'Yıldızla')}${it('sel',ti('sel'),'Seç')}${own?it('info',ti('two'),'Bilgi · kim gördü'):''}<i class="ch-qsep" aria-hidden="true"></i>
         ${it('hide',ti('hide'),'Benden sil')}${own?it('del',ti('del'),'Herkesten sil','ch-qd'):''}</div>`,anchor,'ch-qr');hl(p);
     p.addEventListener('click',e=>{const q=e.target.closest('[data-qe]');if(q){if(q.dataset.qe==='+'){emojiPicker(anchor,x=>{react(V.code,id,x);closePop()});return}react(V.code,id,q.dataset.qe);closePop();return}
@@ -785,8 +785,29 @@ const Chat=(()=>{
       if(k==='del'){if(!a.classList.contains('arm')){a.classList.add('arm');a.querySelector('span').textContent='Emin misin? Herkesten silinecek';clearTimeout(a._t);a._t=setTimeout(()=>{a.classList.remove('arm');const sp=a.querySelector('span');if(sp)sp.textContent='Herkesten sil'},4000);return}closePop();delMsg(V.code,id);return}
       closePop();if(k==='edit')editStart(m);else if(k==='pin')pinToggle(V.code,m);else if(k==='star')starToggle(V.code,m);else if(k==='sel')selStart(id);
       else if(k==='copy')copyText(selT||(m.f?cap(m)||m.f.nm:m.t),selT?'Seçilen kısım kopyalandı':'Mesaj kopyalandı');
-      else if(k==='info')msgInfo(V.code,id);else if(k==='gsave')gsvToggle({u:m.t.trim(),p:m.t.trim()});else if(k==='hide')hideMsg(V.code,id);else if(k==='reply')setReply(m)});
+      else if(k==='fw')fwdPicker(V.code,[m],anchor);else if(k==='info')msgInfo(V.code,id);else if(k==='gsave')gsvToggle({u:m.t.trim(),p:m.t.trim()});else if(k==='hide')hideMsg(V.code,id);else if(k==='reply')setReply(m)});
     setTimeout(()=>$('[data-qe]',p)?.focus(),30)}
+  /* ilet (WhatsApp gibi): bir ya da birden çok mesajı en çok 5 sohbete gönder. Dosyalar her sohbete yeniden yüklenir (dosya parçaları sohbete bağlı).
+     Kurallar yeni alan almadığı için “iletildi” etiketi yok — içerik aynen gider. Arama/davet kartları iletilmez. */
+  function fwdPicker(from,msgs,anchor){msgs=msgs.filter(m=>m&&!m.x).sort((a,b)=>a.at-b.at);if(!msgs.length)return;const sel=new Set();let q='';
+    const all=rooms().filter(r=>r.c!==SIK).map(r=>{let t='';try{t=titleOf(room(r.c))}catch{}return{c:r.c,t:t||'Sohbet'}});
+    const av=c=>{const i=info(c);return i?.u?avatar(i.title,i.u,i.u):gpAv(c,avatar(titleOf(room(c)),c))};
+    const row=r=>`<button type="button" role="checkbox" aria-checked="${sel.has(r.c)}" data-fwk="${esc(r.c)}"><span class="ch-fwa">${av(r.c)}</span><span class="ch-fwt">${esc(r.t)}${r.c===from?' <small>(bu sohbet)</small>':''}</span><i class="ch-fwc" aria-hidden="true"></i></button>`;
+    const p=pop(`<div class="ch-fw" role="dialog" aria-label="Mesajı ilet"><div class="ch-fwh"><b>${msgs.length>1?msgs.length+' mesajı ilet':'Mesajı ilet'}</b><small>${esc(preview(msgs[0]).slice(0,60))}${msgs.length>1?' …':''}</small></div>
+      <input class="in ch-fws" placeholder="Sohbet ara" aria-label="Sohbet ara" autocomplete="off"><div class="ch-fwl" role="group"></div>
+      <div class="ch-fwf"><span class="ch-fwn">Sohbet seç (en çok 5)</span><button type="button" class="btn pri sm" data-fwgo disabled>${ti('fwd')}Gönder</button></div></div>`,anchor,'ch-fwp',false);
+    const L=$('.ch-fwl',p),go=$('[data-fwgo]',p),n=$('.ch-fwn',p);
+    const paint=()=>{const f=all.filter(r=>!q||r.t.toLocaleLowerCase('tr').includes(q));L.innerHTML=f.length?f.map(row).join(''):'<p class="ch-fwe">Sohbet bulunamadı</p>';go.disabled=!sel.size;n.textContent=sel.size?`${sel.size} sohbet seçildi`:'Sohbet seç (en çok 5)'};paint();
+    $('.ch-fws',p).addEventListener('input',e=>{q=e.target.value.trim().toLocaleLowerCase('tr');paint()});setTimeout(()=>$('.ch-fws',p)?.focus(),40);
+    p.addEventListener('click',async e=>{const b=e.target.closest('[data-fwk]');if(b){const k=b.dataset.fwk;if(sel.has(k))sel.delete(k);else if(sel.size<5)sel.add(k);else{toast('En çok 5 sohbete iletebilirsin');return}
+        b.setAttribute('aria-checked',String(sel.has(k)));go.disabled=!sel.size;n.textContent=sel.size?`${sel.size} sohbet seçildi`:'Sohbet seç (en çok 5)';if(!RM())b.querySelector('.ch-fwc').animate([{scale:.5},{scale:1.2},{scale:1}],{duration:260});return}
+      if(!e.target.closest('[data-fwgo]')||!sel.size)return;const to=[...sel];closePop();selEnd?.();let ok=0;
+      for(const k of to)for(const m of msgs){try{await fwdOne(from,k,m);ok++}catch(err){console.warn('ilet',err)}}
+      toast(ok?`↪ ${msgs.length>1?msgs.length+' mesaj':'Mesaj'} ${to.length>1?to.length+' sohbete':'“'+(all.find(r=>r.c===to[0])?.t||'sohbet')+'” sohbetine'} iletildi`:'İletilemedi — internetini kontrol et',to.length===1&&to[0]!==from?'Sohbete git':'',()=>{location.hash=to[0].startsWith('dm:')?'dm='+(opponentOf(to[0])||''):'sohbet='+to[0]})})}
+  const opponentOf=k=>k.slice(3).split('_').find(x=>x!==uid);
+  async function fwdOne(from,to,m){if(m.f){const u=await blobOf(from,m.f),blob=await(await fetch(u)).blob();const f={nm:m.f.nm,ty:m.f.ty,w:m.f.w|0,h:m.f.h|0,th:m.f.th||'',sz:blob.size};
+      if(V.code===to)setReply(null);sendBlob(to,f,blob,cap(m)||txOf(m)&&TXM+txOf(m)||'',m.sp|0);return}
+    const t=String(m.t||'');if(t.trim())send(to,t,null,{sp:m.sp|0})}
   function copyText(t,msg){(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast(msg),()=>{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();try{document.execCommand('copy');toast(msg)}catch{}x.remove()})}
 
   /* ── çoklu seçim (WhatsApp gibi): menüden “Seç” → mesajlara dokunarak ekle/çıkar; altta Yanıtla · Kopyala · Yıldızla · Sil.
@@ -797,12 +818,13 @@ const Chat=(()=>{
     V.el.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`)?.classList.toggle('sel',S.has(id));if(!S.size){selEnd();return}navigator.vibrate?.(6);selPaint()}
   const selMsgs=()=>{const s=room(V.code);return[...(V.sel||[])].map(i=>s.msgs.get(i)).filter(Boolean).sort((a,b)=>a.at-b.at)};
   function selPaint(){const b=V.el.selb;if(!b||!V.sel)return;const l=selMsgs(),live=l.filter(m=>!m.x);b.hidden=false;$('.ch-sln',b).textContent=l.length+' mesaj seçildi';
-    $('[data-sl=reply]',b).hidden=!(l.length===1&&live.length===1);$('[data-sl=copy]',b).hidden=$('[data-sl=star]',b).hidden=!live.length;
+    $('[data-sl=reply]',b).hidden=!(l.length===1&&live.length===1);$('[data-sl=copy]',b).hidden=$('[data-sl=star]',b).hidden=$('[data-sl=fw]',b).hidden=!live.length;
     $('[data-sl=star] span',b).textContent=live.length&&live.every(m=>starred(V.code,m.id))?'Yıldızı kaldır':'Yıldızla'}
   function selAct(k,btn){const code=V.code,l=selMsgs(),live=l.filter(m=>!m.x);if(!l.length)return;
     if(k==='x'){selEnd();return}
     if(k==='reply'){const m=live[0];selEnd();if(m)setReply(m);V.el.ta?.focus();return}
     if(k==='copy'){const one=live.length===1;copyText(live.map(m=>{const t=m.f?cap(m)||m.f.nm:m.t;return one?t:`[${hm(m.at)}] ${mine(m.u)?myName():nameOf(m)}: ${t}`}).join('\n'),live.length>1?live.length+' mesaj kopyalandı':'Mesaj kopyalandı');selEnd();return}
+    if(k==='fw'){const L=live.filter(m=>!m.k||m.k==='game');if(!L.length){toast('Bu mesajlar iletilemez');return}fwdPicker(code,L,btn);return}
     if(k==='star'){const off=live.every(m=>starred(code,m.id)),ids=new Set(live.map(m=>m.id));let L0=stars().filter(x=>!(x.c===code&&ids.has(x.i)));
       if(!off)L0=[...live.map(m=>({c:code,i:m.id,n:nameOf(m),t:preview(m).slice(0,300),at:m.at})),...L0].slice(0,300);STAR=L0;put('toplanti:star',STAR);toast(off?'Yıldızlar kaldırıldı':`⭐ ${live.length} mesaj yıldızlandı`);selEnd();sched(code);return}
     if(k==='del'){const all=live.length===l.length&&l.every(m=>mine(m.u)&&!m.dc);

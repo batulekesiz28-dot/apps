@@ -74,7 +74,9 @@ const Look=(()=>{
     for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
-  let FXH=null;const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:cfg.amx===true});
+  let FXH=null;/* imleç takibi: genelde kapalı (kullanıcı tercihi); takımyıldız ağında fare sahnenin kendisi (bir yıldız olur, noktaları iter) → orada varsayılan açık, ayrı anahtarla kapanır (şikayet: “takımyıldızında mouse arka planı hareket ettirmiyor”) */
+  const MXD={ag:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
+  const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn()});
   function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
     if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;
@@ -149,7 +151,7 @@ const Look=(()=>{
       <label><span>Bulanıklık</span><input type="range" data-lk="ab" min="0" max="24" step="1" value="${cfg.ab??0}" aria-label="Arka planın bulanıklığı"></label>
       <label><span>Yoğunluk</span><input type="range" data-lk="ad" min="0.3" max="2" step="0.05" value="${cfg.ad??1}" aria-label="Arka planın yoğunluğu"></label>
       ${isFx(cfg.anim)||cfg.anim==='kar'||cfg.anim==='kabarcik'?`<label><span>Hız</span><input type="range" data-lk="as" min="0.2" max="2.5" step="0.05" value="${cfg.as??1}" aria-label="Arka planın hızı"></label>`:''}
-      ${isFx(cfg.anim)?`<div class="lk-tg"><span>İmleci takip etsin<small>Tıklama her zaman çalışır: boş bir yere tıkla, sahne tepki versin</small></span><button type="button" class="sw" role="switch" data-lk="amx" aria-checked="${cfg.amx===true}" aria-label="İmleci takip etsin"></button></div>`:''}
+      ${isFx(cfg.anim)?`<div class="lk-tg"><span>İmleci takip etsin<small>Tıklama her zaman çalışır: boş bir yere tıkla, sahne tepki versin</small></span><button type="button" class="sw" role="switch" data-lk="amx" aria-checked="${mxOn()}" aria-label="İmleci takip etsin"></button></div>`:''}
       <button type="button" class="lnk" data-lk="a0">Varsayılana dön</button></div>`:''}`;
   function thumbs(el){if(!window.LookFX)return;const io=window.IntersectionObserver?new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting&&!c._h)c._h=LookFX.mount(c,c.dataset.fx,{thumb:1,sp:1,dn:1});else if(!e.isIntersecting&&c._h){c._h.stop();c._h=null}}}):null;
     $$('canvas[data-fx]',el).forEach(c=>io?io.observe(c):c._h=LookFX.mount(c,c.dataset.fx,{thumb:1}))}
@@ -201,7 +203,7 @@ const Look=(()=>{
     if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();return}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set({amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
+    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
     else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='intro'){const I=window.Intro;if(!I)return;I.setPref(v);t.closest('.lk-ias')?.querySelectorAll('[data-lk=intro]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));if(v!=='off')I.play(v==='rnd'?undefined:v)}else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});

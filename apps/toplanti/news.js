@@ -14,7 +14,10 @@ const News=(()=>{
       ['🎙️','Sesli mesajı göndermeden dinle: ■ ile durdur, ▶ ile dinle, beğenirsen gönder. Göndermeden önce eke dokun → büyük önizleme.'],
       ['🙈','Spoiler ve +18 artık ayrı düğmeler. Bildirimler üstte çıkıyor. Boş yere sağ tık = hızlı menü. Son toplantılar satırına tıkla → sohbet açılır.'],
       ['☀️','Sol altta parlaklık düğmesi; Kişiselleştir sekmelere ayrıldı; retro sahnenin güneşi panellerin altındaki boş alana kayar.'],
-      ['✨','Yeni kurulum ekranı (hoş geldin, stil seçimi, konfetili bitiş), daha çok animasyon, çözülen şikayetler gruptan kendiliğinden kalkar.']]},
+      ['✨','Yeni kurulum ekranı (hoş geldin, stil seçimi, konfetili bitiş), daha çok animasyon, çözülen şikayetler gruptan kendiliğinden kalkar.'],
+      ['↪️','Mesaj iletme: mesaja sağ tık (telefonda basılı tut) → İlet, ya da birkaçını seç → İlet. En çok 5 sohbete birden; fotoğraf ve dosyalar da gider.'],
+      ['🟢','WhatsApp sohbetini aktar: WhatsApp’ta sohbeti dışa aktar (medyasız) → Ayarlar → Yedekleme → Dosya seç. Arşivde ara, altından WhatsApp grubuna hızlıca yaz.'],
+      ['🔔','Üstteki bildirimler artık altındaki düğmelere tıklamayı engellemiyor. Oynadığın oyun sol üstte adının altında da görünüyor. Takımyıldız ağında fare yine sahneyi oynatıyor.']]},
     {v:'2026.12.07m',d:'7 Aralık 2026',t:'6 farklı açılış',items:[
       ['🎬','Açılış animasyonunu seçebilirsin: Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim Her açılışta rastgele biri gelir; istersen birini sabitle ya da Kapalı yap.'],
       ['👆','Ayarlar › Kişiselleştir › Açılış: birine dokun, seçilir ve hemen gösterilir.']]},

@@ -359,6 +359,8 @@ html[data-motion=off] .end::before,html[data-motion=off] .end>div>*,html[data-mo
 /* bildirim */
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 18px);translate:-50% 0;z-index:80;max-width:min(520px,calc(100% - 32px));padding:11px 16px;border-radius:14px;background:#22232B;box-shadow:0 14px 40px -12px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);font-size:14px;display:flex;align-items:center;gap:12px}
 body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cback .toast{top:calc(env(safe-area-inset-top,0px) + 70px)}
+/* bildirim üstte: etrafındaki (ve altındaki) düğmelere tıklamayı engellemez — sadece kendi düğmesi tıklanır (şikayet: “bildirim gelince tıklayamıyorum”) */
+.toast{pointer-events:none}.toast button{pointer-events:auto}
 .toast button{height:32px;padding:0 10px;border-radius:9px;color:var(--acc);font-weight:600;white-space:nowrap}.toast button:hover{background:var(--sf)}
 
 @media (max-width:900px){.call:has(.side:not([hidden])) :is(.stage,.dock){visibility:hidden}.lw{grid-template-columns:1fr;gap:24px}.lobby{place-items:start center}.side{position:absolute;inset:56px 0 0;width:auto;z-index:30;border-radius:18px 18px 0 0}}
@@ -380,12 +382,12 @@ body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cbac
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261212a">
+<link rel="stylesheet" href="chat.css?v=20261212b">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261212a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261212a">
+<link rel="stylesheet" href="people.css?v=20261212b">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261210m">
 <link rel="stylesheet" href="watch.css?v=20261210a">
@@ -405,16 +407,17 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="notify.js?v=20261210m"></script>
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261212a"></script>
-<script src="look.js?v=20261212a"></script>
-<script src="news.js?v=20261212a"></script>
+<script src="look.js?v=20261212b"></script>
+<script src="news.js?v=20261212b"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
-<script src="chat.js?v=20261212a"></script>
+<script src="chat.js?v=20261212b"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261212a"></script>
-<script src="backup.js?v=20261212a"></script>
+<script src="backup.js?v=20261212b"></script>
+<script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261212a"></script>
+<script src="people.js?v=20261212b"></script>
 <script src="tour.js?v=20261210o"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -423,7 +426,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="watch.js?v=20261211a"></script>
 <script src="vox.js?v=20261206u"></script>
 <script src="arena.js?v=20261207b"></script>
-<script src="rehber.js?v=20261212a"></script>
+<script src="rehber.js?v=20261212b"></script>
 <script>
 /* Toplantı — görüntülü toplantı (Teams/Meet/Zoom benzeri, kendi tasarımımız).
    Görüntü ve ses WebRTC ile kişiden kişiye DOĞRUDAN gider (her katılımcı çifti arasında bir bağlantı = mesh; 2–6 kişi için ideal).
@@ -1368,6 +1371,8 @@ addEventListener('pagehide',()=>{if(!C.in)return;lss('toplanti:back',{c:C.code,d
 let TT=0;
 function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;
   if(act)$('button',t).onclick=()=>{t.remove();fn?.()};document.body.append(t);if(!RM())t.animate([{opacity:0,translate:'-50% -18px',scale:.92},{opacity:1,translate:'-50% 2px',scale:1.02,offset:.7},{opacity:1,translate:'-50% 0',scale:1}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1)'});
+  /* bildirim üstündeyken bir yere basılırsa yolu açmak için hemen silikleşir */
+  const near=e=>{if(!t.isConnected){removeEventListener('pointerdown',near,true);return}if(e.target.closest?.('.toast button'))return;const r=t.getBoundingClientRect();if(e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8){t.style.transition='opacity .15s';t.style.opacity='.12';setTimeout(()=>{if(t.isConnected)t.style.opacity=''},1600)}};addEventListener('pointerdown',near,true);
   clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% -12px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */

@@ -241,3 +241,6 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - Ayarlar düğmesi masaüstünde görünmüyordu (üstteki ⚙️ sadece telefonda) → Discord gibi kenar çubuğu altına “ben + ⚙️” şeridi.
 - “Araç çubuğunu seçince uygulama çöküyor”: burada yeniden üretilemedi; bulunan tek sorun her ayar değişikliğinde biriken `change` dinleyicileriydi (düzeltildi). Sürerse kullanıcıdan ne olduğunu (beyaz ekran / donma / hata) sor.
 
+## Toplantı: seçili yazının üstünde biçim çubuğu (2026-12-07)
+- Discord/Notion gibi: yazma kutusunda yazı seçince üstte B · V(urgu) · S(çizili) · </> çıkar; ikinci basış geri alır. Spoiler konmadı — satır içi ||…|| desteklenmiyor (spoiler tüm mesaj için 🙈).
+

@@ -491,7 +491,7 @@ const Chat=(()=>{
   function trayPaint(){const w=V.el.tray;if(!w)return;const l=V.att||[];w.hidden=!l.length;V.el.f?.classList.toggle('has',!!l.length||!!V.el.ta?.value.trim());
     w.innerHTML=l.map((x,i)=>`<div class="ch-tri${x.u?' im':''}${x.v?' vd':''}">${x.v?`<video src="${x.u}#t=0.4" muted playsinline preload="metadata" aria-hidden="true"></video><i class="ch-trv" aria-hidden="true"></i><small class="ch-trd"></small>`:x.u?`<img src="${x.u}" alt="">`:`<span class="ch-fi">${ti('file')}<em>${esc((x.f.name.match(/\.([a-z0-9]{1,5})$/i)||[,''])[1].toUpperCase())}</em></span>`}<span class="ch-trn"><b>${esc(x.f.name||'Dosya')}</b><small>${kb(x.f.size)}</small></span><button type="button" data-ch="attx" data-i="${i}" aria-label="${esc(x.f.name||'Dosya')} kaldır">${ti('x')}</button></div>`).join('')+(l.length?`<small class="ch-trh">${l.length>1?l.length+' dosya · ':''}açıklama yazıp Enter'a bas</small>`:'');
     $$('video',w).forEach(v=>v.addEventListener('loadedmetadata',()=>{const d=v.parentNode.querySelector('.ch-trd');if(d&&isFinite(v.duration))d.textContent=dur(v.duration)},{once:true}))}
-  function unmount(){closePop();V.sel=null;LKO.forEach(el=>el.remove());LKO.clear();if(REC.on)recStop(false);V.vcUn?.();V.vcUn=null;clearInterval(V.vcT);(V.att||[]).forEach(x=>x.u&&URL.revokeObjectURL(x.u));V.att=[];V.edit=null;acHide();V.code='';V.host=null;V.el={}}
+  function unmount(){closePop();fmbHide();V.sel=null;LKO.forEach(el=>el.remove());LKO.clear();if(REC.on)recStop(false);V.vcUn?.();V.vcUn=null;clearInterval(V.vcT);(V.att||[]).forEach(x=>x.u&&URL.revokeObjectURL(x.u));V.att=[];V.edit=null;acHide();V.code='';V.host=null;V.el={}}
   function setReply(m){if(m&&V.edit)editEnd();V.rp=m;const b=V.el.rpb;if(!b)return;b.hidden=!m;if(m){$('b',b).textContent=mine(m.u)?'Sen':nameOf(m);$('b',b).style.color=mine(m.u)?'var(--acc)':nameCol(m.u);$('span',b).textContent=preview(m);V.el.ta.focus()}}
   /* grup adı (herkes değiştirebilir — WhatsApp grubundaki gibi) */
   function rename(anchor){const s=room(V.code),code=V.code;
@@ -791,7 +791,39 @@ const Chat=(()=>{
   function tbWire(root){if(root._tbw)return;root._tbw=1;root.addEventListener('change',e=>{const x=e.target.closest('[data-tbk]');if(!x)return;const k=x.dataset.tbk,hid=$$(`[data-tbk="${k}"]`,root).filter(i=>!i.checked).map(i=>i.value);tbSet(k,hid)})}
   function tbEdit(anchor){const p=pop(`<div class="tb-ed"><b class="ch-lsh">Araç çubuğu</b><small class="ch-lkh">Yazma çubuğunda görünenler</small>${tbRows('c',TBC)}<small class="ch-lkh">Sohbetin üst çubuğu</small>${tbRows('h',TBH)}<small class="tb-n">Kapattıkların + ve ⋯ menüsünde durur. Görüşme çubuğu: Ayarlar → Kişiselleştir.</small></div>`,anchor,'ch-tbp');tbWire(p)}
   /* hızlı biçim: seçili yazıyı sar */
-  function wrapSel(m){const ta=V.el.ta;if(!ta)return;const a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b)||'yazı';ta.value=v.slice(0,a)+m+sel+m+v.slice(b);ta.setSelectionRange(a+m.length,a+m.length+sel.length);ta.focus();ta.dispatchEvent(new Event('input'))}
+  /* biçim: seçili yazıyı işaretle sar — zaten sarılıysa geri alır; kenardaki boşluklar dışarıda kalır (**a ** biçimlenmez);
+     execCommand('insertText') → Ctrl+Z ile geri alınabilir */
+  function wrapSel(m){const ta=V.el.ta;if(!ta)return;ta.focus();const v=ta.value,L=m.length;let a=ta.selectionStart,b=ta.selectionEnd;
+    const put=(s0,e0,txt,ns,ne)=>{ta.setSelectionRange(s0,e0);let ok=false;try{ok=document.execCommand('insertText',false,txt)}catch{}if(!ok||ta.value.slice(s0,s0+txt.length)!==txt){ta.value=v.slice(0,s0)+txt+v.slice(e0);ta.dispatchEvent(new Event('input'))}ta.setSelectionRange(ns,ne)};
+    if(a===b){put(a,b,m+'yazı'+m,a+L,a+L+4);fmbPaint();return}
+    const sh=shell(v,a,b,m);if(sh){const{ls,rs,li,ri}=sh;put(ls,b+rs.length,(v.slice(ls,a).slice(0,li)+v.slice(ls,a).slice(li+L))+v.slice(a,b)+(rs.slice(0,ri)+rs.slice(ri+L)),a-L,b-L)}
+    else if(b-a>2*L&&v.slice(a,a+L)===m&&v.slice(b-L,b)===m){put(a,b,v.slice(a+L,b-L),a,b-2*L)}
+    else{while(a<b&&/\s/.test(v[a]))a++;while(b>a&&/\s/.test(v[b-1]))b--;if(a===b)return;put(a,b,m+v.slice(a,b)+m,a+L,b+L)}fmbPaint()}
+  const FMB=[['**','<b>B</b>','Kalın (Ctrl+B)'],['==','<mark>V</mark>','Vurgula (Ctrl+Shift+E)'],['~~','<s>S</s>','Üstü çizili (Ctrl+Shift+X)'],['`','<code>&lt;/&gt;</code>','Kod']];
+  /* seçimin hemen çevresindeki işaret yığını (==**seç**==): m iki yanda da varsa konumları */
+  function shell(v,a,b,m){let ls=a,re=b;while(ls>0&&'*=~`'.includes(v[ls-1]))ls--;while(re<v.length&&'*=~`'.includes(v[re]))re++;const lw=v.slice(ls,a),rs=v.slice(b,re),li=lw.lastIndexOf(m),ri=rs.indexOf(m);return li>=0&&ri>=0?{ls,rs,li,ri}:null}
+  const isWrapped=(m)=>{const ta=V.el.ta,v=ta.value,a=ta.selectionStart,b=ta.selectionEnd,L=m.length;return!!shell(v,a,b,m)||(b-a>2*L&&v.slice(a,a+L)===m&&v.slice(b-L,b)===m)};
+  function caretXY(ta,pos){const cs=getComputedStyle(ta),d=document.createElement('div');
+    for(const k of['boxSizing','width','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','lineHeight','textTransform','wordSpacing','tabSize'])d.style[k]=cs[k];
+    Object.assign(d.style,{position:'absolute',visibility:'hidden',top:'0',left:'-9999px',whiteSpace:'pre-wrap',overflowWrap:'break-word',wordBreak:'break-word'});
+    d.textContent=ta.value.slice(0,pos);const sp=document.createElement('span');sp.textContent=ta.value.slice(pos,pos+1)||'.';d.append(sp);document.body.append(d);const r={x:sp.offsetLeft,y:sp.offsetTop};d.remove();return r}
+  let FBX=null;
+  function fmbHide(){FBX?.remove();FBX=null}
+  function fmbPaint(){const ta=V.el.ta;if(!ta||!ta.isConnected||document.activeElement!==ta||ta.selectionStart===ta.selectionEnd||V.sel){fmbHide();return}
+    if(!FBX){FBX=document.createElement('div');FBX.className='ch-fmb';FBX.setAttribute('role','toolbar');FBX.setAttribute('aria-label','Biçim');
+      FBX.innerHTML=FMB.map(([m,h,t])=>`<button type="button" data-fm="${m}" aria-label="${t}" data-tip="${t}">${h}</button>`).join('');
+      FBX.addEventListener('mousedown',e=>e.preventDefault());FBX.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')e.preventDefault()});
+      FBX.addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(b)wrapSel(b.dataset.fm)});document.body.append(FBX);
+      if(!RM())FBX.animate([{opacity:0,scale:.9,translate:'0 4px'},{opacity:1,scale:1,translate:'0 0'}],{duration:140,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    FBX.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',isWrapped(b.dataset.fm)));
+    const r=ta.getBoundingClientRect(),a=caretXY(ta,ta.selectionStart),z=caretXY(ta,ta.selectionEnd),w=FBX.offsetWidth||220,h=FBX.offsetHeight||40;
+    const y1=a.y-ta.scrollTop,x=a.y===z.y?(a.x+z.x)/2:a.x+40;let top=r.top+Math.max(0,y1)-h-8;if(top<8)top=r.bottom+8;
+    FBX.style.left=Math.round(Math.min(innerWidth-w-8,Math.max(8,r.left+x-w/2)))+'px';FBX.style.top=Math.round(top)+'px'}
+  let fmbT=0;const fmbSoon=()=>{cancelAnimationFrame(fmbT);fmbT=requestAnimationFrame(fmbPaint)};
+  document.addEventListener('selectionchange',()=>{if(V.el.ta&&(document.activeElement===V.el.ta||FBX))fmbSoon()});
+  ['mouseup','keyup','touchend','select'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target===V.el.ta)setTimeout(fmbSoon,ev==='touchend'?60:0)},true));
+  document.addEventListener('focusout',e=>{if(e.target===V.el.ta)setTimeout(()=>{if(document.activeElement!==V.el.ta)fmbHide()},80)},true);
+  document.addEventListener('scroll',e=>{if(FBX&&e.target===V.el.ta)fmbSoon()},true);addEventListener('resize',()=>{if(FBX)fmbSoon()});
   function plusMenu(anchor){const t=tbGet(),hid=TBC.filter(([k])=>t.c.includes(k));
     const p=pop(`<div class="ch-qa ch-qa1 ch-mm ch-plm">${hid.map(([k,n,e])=>`<button data-pl="${k}">${e} ${n}</button>`).join('')}${hid.length?'<hr>':''}
       <button data-pl="f:**"><b>B</b> Kalın <kbd>Ctrl+B</kbd></button><button data-pl="f:=="><mark class="ch-hl">V</mark> Vurgula <kbd>Ctrl+⇧+E</kbd></button><button data-pl="f:~~"><s>S</s> Üstü çizili</button><button data-pl="f:\`"><code class="ch-cd">{}</code> Kod</button>

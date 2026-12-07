@@ -9376,5 +9376,11 @@
     "text": "Araç çubuğu seçeneklerini değiştirince uygulama çöküyor (kullanıcı). Playwright'ta yeniden üretilemedi; biriken dinleyiciler düzeltildi, sürerse ayrıntı gerekiyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T15:30:00+03:00",
+  "change": "Toplantı: yazma kutusunda yazı seçince üstünde biçim çubuğu çıkıyor (kalın, vurgu, üstü çizili, kod); tekrar basınca geri alıyor.",
+  "scores": {},
+  "items": []
  }
 ]

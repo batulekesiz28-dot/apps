@@ -6,8 +6,9 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-07 (Hesap A) — NOT: gerçek tarih 7 Aralık; eski notlardaki 8–10 Aralık yanlış yazılmıştı
+**Son commit:** bu commit (Hesap B) — yazı seçince üstünde biçim çubuğu (kalın, vurgu, çizili, kod)
 **Önceki commit (Hesap A):** arayüz taraması (+ menüsü şeffaftı, emoji/GIF yana kayıyordu, görünüm menüsü sınıf çakışması, açık tema menüleri) + Yenilikler/günlük tarihleri düzeltildi; önceki: gönderilemeyen mesaj nedenini söylüyor + geçici hatada kendiliğinden yeniden deniyor (kullanıcı “mesajlar gitmiyor/gecikiyor” dedi; neden henüz bilinmiyor — kullanıcının göreceği uyarıyı sor)
-**Son commit:** bu commit (Hesap B) — hizada çift tık = yanıtla, kenar çubuğu altına ⚙️ şeridi, araç çubuğu ayarında biriken dinleyiciler (çökme şikâyeti — yeniden üretilemedi, sürerse ayrıntı sor)
+**Önceki commit (Hesap B):** hizada çift tık = yanıtla, kenar çubuğu altına ⚙️ şeridi, araç çubuğu ayarında biriken dinleyiciler (çökme şikâyeti — yeniden üretilemedi, sürerse ayrıntı sor)
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.

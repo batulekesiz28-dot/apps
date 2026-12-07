@@ -491,5 +491,5 @@ const People=(()=>{
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
   return{colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
-    friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
+    friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

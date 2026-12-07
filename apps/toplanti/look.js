@@ -28,8 +28,12 @@ const Look=(()=>{
   const gf=(fs,extra='')=>'https://fonts.googleapis.com/css2?'+fs.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+(extra?'':':wght@400;500;600;700')).join('&')+extra+'&display=swap';
   function fontLink(id,href){let l=document.getElementById(id);if(!href){l?.remove();return}if(!l){l=document.createElement('link');l.id=id;l.rel='stylesheet';document.head.append(l)}if(l.href!==href)l.href=href}
   /* ayar ekranındaki örnekler: sadece adların harfleri iner (text=) */
-  function fontPreviews(){const fs=FONTS.filter(f=>f[2]).map(f=>f[2]),tx=[...new Set((FONTS.map(f=>f[1]).join('')+PACKS.map(p=>p[1]).join('')+'Aa Merhaba!ğüşıöçİ').split(''))].join('');
-    fontLink('lkfpv',gf(fs,'&text='+encodeURIComponent(tx)))}
+  /* ayar ekranındaki örnekler: sadece adların harfleri iner (text=) — AYRI adla ("lkpv X"): aynı adla yüklenince
+     seçili yazı tipinin tam hâlinin yerine geçip yazıları bozuyordu (bulanık/karışık görünüm) */
+  let FPV=0;function fontPreviews(){if(FPV)return;FPV=1;const fs=FONTS.filter(f=>f[2]).map(f=>f[2]),tx=[...new Set((FONTS.map(f=>f[1]).join('')+PACKS.map(p=>p[1]).join('')+'Aa Merhaba!ğüşıöçİ').split(''))].join('');
+    fetch(gf(fs,'&text='+encodeURIComponent(tx))).then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkfpv';
+      st.textContent=css.replace(/font-family:\s*'([^']+)'/g,(m,f)=>`font-family:'lkpv ${f}'`);document.head.append(st)}).catch(()=>{FPV=0})}
+  const pvf=f=>f?`'lkpv ${f}','${f}',`:'';
   const TOP=8,SADE_TOP=['','aurora','dalga'];let MORE=false;
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
@@ -56,13 +60,15 @@ const Look=(()=>{
   function dayF(){if(cfg.mode==='light')return 1;if(cfg.mode==='dark')return 0;if(cfg.mode==='sys')return matchMedia('(prefers-color-scheme: light)').matches?1:0;
     const w=where(),e=sunEl(new Date(),w.la,w.lo);const x=Math.max(0,Math.min(1,(e+6)/12));return x*x*(3-2*x)}
   function apply(){const P=pre(),acc=cfg.acc||P[3],f=dayF(),root=document.documentElement,st=root.style;
-    const bgD=P[2],bgL=mix('#F4F5F9',acc,.07),bg=mix(bgD,bgL,f),bg2=mix(mix(bgD,'#ffffff',.04),'#FFFFFF',f),ink=mix('#F3F4F8','#14161B',f);
+    /* parlaklık: yazıya filtre KOYMADAN (html'e filter yazıları bulanıklaştırıyordu) — zemin renkleri + hareketli katman */
+    const B=Math.max(.7,Math.min(1.3,cfg.br||1)),bri=h=>Math.abs(B-1)<.01?h:mix(h,B<1?'#000000':'#FFFFFF',B<1?(1-B)*1.4:(B-1)*.9);
+    const bgD=P[2],bgL=mix('#F4F5F9',acc,.07),bg=bri(mix(bgD,bgL,f)),bg2=bri(mix(mix(bgD,'#ffffff',.04),'#FFFFFF',f)),ink=B<.99?mix(mix('#F3F4F8','#14161B',f),'#000000',(1-B)*.5):mix('#F3F4F8','#14161B',f);
     const accL=lum(acc)>.35?mix(acc,'#000000',.32):acc,ac=mix(acc,accL,f),[r,g,b]=rgb(ink);
     const a=x=>`rgba(${r},${g},${b},${x})`;
     const V={'--bg':bg,'--bg2':bg2,'--ink':ink,'--ink2':a(.76),'--ink3':a(.6),'--sf':a(.06+f*.0),'--sf2':a(.1),'--sf3':a(.15),'--line':a(.09+f*.03),'--line2':a(.17),'--acc':ac,'--acc-ink':lum(ac)>.18?'#0B0C10':'#FFFFFF'};
     for(const k in V)st.setProperty(k,V[k],'important');st.colorScheme=f>.5?'light':'dark';root.dataset.theme=f>.5?'light':'dark';root.classList.toggle('lk-light',f>.5);
     let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=bg;
-    st.filter=cfg.br&&Math.abs(cfg.br-1)>.01?`brightness(${cfg.br})`:'';
+    st.filter='';st.setProperty('--lk-br',cfg.br&&Math.abs(cfg.br-1)>.01?cfg.br:1);
     try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-rp',cfg.rp??.72);st.setProperty('--lk-bl',(cfg.ab??0)+'px');
     const F=fam(cfg.ff);fontLink('lkfont',F?gf([F]):'');if(F)st.setProperty('--fontT',`"${F}",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`,'important');else st.removeProperty('--fontT');
     for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];
@@ -116,12 +122,12 @@ const Look=(()=>{
   function thumbs(el){if(!window.LookFX)return;const io=window.IntersectionObserver?new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting&&!c._h)c._h=LookFX.mount(c,c.dataset.fx,{thumb:1,sp:1,dn:1});else if(!e.isIntersecting&&c._h){c._h.stop();c._h=null}}}):null;
     $$('canvas[data-fx]',el).forEach(c=>io?io.observe(c):c._h=LookFX.mount(c,c.dataset.fx,{thumb:1}))}
   const secPack=()=>`<div class="lk-pk">${PACKS.map(([k,n,o])=>{const P=PRE.find(x=>x[0]===(o.p||cfg.p))||pre(),on=['ff','rd','bs','bb'].every(x=>(cfg[x]||'')===(o[x]||''))&&(!o.anim||cfg.anim===o.anim);
-      return`<button type="button" class="lk-pc${on?' on':''}" data-lk="pack" data-v="${k}" aria-pressed="${on}" style="--tb:${P[2]};--ta:${P[3]};font-family:'${fam(o.ff)}',var(--fontT)" data-rd="${o.rd||''}" data-bs="${o.bs||''}"><i><b>Aa</b><em></em></i><span>${n}</span></button>`}).join('')}</div>`;
+      return`<button type="button" class="lk-pc${on?' on':''}" data-lk="pack" data-v="${k}" aria-pressed="${on}" style="--tb:${P[2]};--ta:${P[3]};font-family:${pvf(fam(o.ff))}var(--fontT)" data-rd="${o.rd||''}" data-bs="${o.bs||''}"><i><b>Aa</b><em></em></i><span>${n}</span></button>`}).join('')}</div>`;
   const secPrev=()=>`<div class="lk-pv" aria-hidden="true"><div class="lk-pvh"><span class="lk-pva">A</span><b>Ayşe</b><small>çevrimiçi</small></div>
     <div class="lk-pvl"><p class="lk-pvb">Akşam görüşelim mi? 🎮</p><p class="lk-pvb me">Olur, 9'da arıyorum!</p></div>
     <div class="lk-pvf"><span class="in lk-pvi">Mesaj</span><span class="lk-pvs">➤</span></div><div class="lk-pvc"><span class="btn pri sm">Katıl</span><span class="btn sec sm">Sonra</span></div></div>`;
   const segOf=(k,L)=>`<div class="seg lk-seg lk-sg-${k}">${L.map(([v,n])=>`<button type="button" data-lk="${k}" data-v="${v}" aria-pressed="${(cfg[k]||'')===v}"${k==='rd'?` data-rd="${v}"`:''}>${n}</button>`).join('')}</div>`;
-  const secFont=()=>`<div class="lk-ff">${FONTS.map(([k,n,f])=>`<button type="button" class="lk-f${(cfg.ff||'')===k?' on':''}" data-lk="ff" data-v="${k}" aria-pressed="${(cfg.ff||'')===k}" style="font-family:${f?`'${f}',`:''}var(--fontT)"><b>Aa</b><span>${n}</span></button>`).join('')}</div>`;
+  const secFont=()=>`<div class="lk-ff">${FONTS.map(([k,n,f])=>`<button type="button" class="lk-f${(cfg.ff||'')===k?' on':''}" data-lk="ff" data-v="${k}" aria-pressed="${(cfg.ff||'')===k}" style="font-family:${pvf(f)}var(--fontT)"><b>Aa</b><span>${n}</span></button>`).join('')}</div>`;
   const secBtn=()=>`<div class="lk-bs">${BSS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.bs||'')===v?' on':''}" data-lk="bs" data-v="${v}" aria-pressed="${(cfg.bs||'')===v}"><span class="btn pri sm" data-bs="${v}">${n}</span></button>`).join('')}</div>`;
   const secBub=()=>`<div class="lk-bs">${BBS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.bb||'')===v?' on':''}" data-lk="bb" data-v="${v}" aria-pressed="${(cfg.bb||'')===v}"><p class="lk-pvb me" data-bb="${v}">${n}</p></button>`).join('')}</div>`;
   const secSize=()=>`<div class="seg lk-seg">${FZ.map(([v,n])=>`<button type="button" data-lk="fz" data-v="${v}" aria-pressed="${(cfg.fz||1)===v}" style="font-size:${Math.round(13*v)}px">${n}</button>`).join('')}</div>`;

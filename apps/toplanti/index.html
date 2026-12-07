@@ -135,6 +135,9 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 .pv{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
 .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:-1 1}
 .pv .av{position:absolute;inset:0;display:grid;place-items:center}
+.pv .av .ava{scale:calc(1 + var(--vl,0) * .14);box-shadow:0 0 0 calc(var(--vl,0) * 16px) color-mix(in srgb,var(--acc) 30%,transparent),0 0 0 calc(var(--vl,0) * 34px) color-mix(in srgb,var(--acc) 10%,transparent);transition:scale .09s linear,box-shadow .09s linear}
+.pv{box-shadow:inset 0 0 0 1px var(--line),0 0 0 calc(var(--vl,0) * 3px) color-mix(in srgb,var(--ok) 50%,transparent)}
+.pv .rb[data-a=mic]{box-shadow:0 0 0 calc(var(--vl,0) * 6px) color-mix(in srgb,var(--ok) 40%,transparent)}
 .pv-c{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .pv-m{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px}
 .pv-m .meter{width:70px}
@@ -229,7 +232,16 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 .cb svg.i{transition:translate .25s var(--spring)}.cb:hover svg.i{translate:0 -2px}
 .tile::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ok);opacity:0;pointer-events:none}.tile.hi::after{animation:tHi 1.6s ease}
 @keyframes tHi{20%{opacity:1}60%{opacity:1}}
-.tile.talk .ava{animation:avT .9s ease-in-out infinite alternate}@keyframes avT{to{scale:1.05}}
+/* sesle nefes alan arayüz: --tl (kutucuk), --vl (senin sesin), --vr (konuşanların sesi) */
+.tile .ava{scale:calc(1 + var(--tl,0) * .16);box-shadow:0 0 0 calc(var(--tl,0) * 14px) color-mix(in srgb,var(--acc) 34%,transparent),0 0 0 calc(var(--tl,0) * 30px) color-mix(in srgb,var(--acc) 12%,transparent)!important;transition:scale .09s linear,box-shadow .09s linear}
+.tile.talk{box-shadow:inset 0 0 0 calc(2px + var(--tl,0) * 3px) var(--acc),0 0 calc(var(--tl,0) * 26px) color-mix(in srgb,var(--acc) 45%,transparent)}
+.ci-av::after{inset:calc(-3px - var(--vr,0) * 5px);box-shadow:0 0 0 2px var(--ok),0 0 calc(var(--vr,0) * 16px) color-mix(in srgb,var(--ok) 60%,transparent)}
+.cisl{box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 calc(var(--vl,0) * 3px) color-mix(in srgb,var(--ok) 55%,transparent),0 0 calc(var(--vr,0) * 22px) color-mix(in srgb,var(--ok) 35%,transparent);transition:box-shadow .09s linear}
+.cb[data-a=mic]:not(.off) svg.i{scale:calc(1 + var(--vl,0) * .22);filter:drop-shadow(0 0 calc(var(--vl,0) * 8px) var(--ok));transition:scale .09s linear}
+.cb[data-a=mic] .lv{scale:calc(.85 + var(--vl,0) * .7)!important;box-shadow:0 0 0 2px var(--ok),0 0 calc(var(--vl,0) * 18px) var(--ok)}
+.cb.leave{box-shadow:0 0 0 calc(var(--vr,0) * 4px) rgba(229,72,77,.25)}
+.vlx{transition:box-shadow .09s linear,scale .09s linear;box-shadow:0 0 0 calc(var(--vl,0) * 6px) color-mix(in srgb,var(--acc) 35%,transparent)}
+@media (prefers-reduced-motion:reduce){.tile .ava,.cb[data-a=mic] svg.i{scale:none}}
 .cb .lb{display:block;margin:0;font-size:12px;font-weight:500;color:inherit;white-space:nowrap}
 .cb[aria-pressed=true]{color:var(--ink);background:var(--sf2)}
 .cb.off{color:var(--err)}.cb.off:hover{background:rgba(229,72,77,.12)}
@@ -324,7 +336,7 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261207t">
+<link rel="stylesheet" href="chat.css?v=20261207x">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261210m">
 <link rel="stylesheet" href="war.css?v=20261209c">
@@ -333,7 +345,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="cc.css?v=20261210m">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
-<link rel="stylesheet" href="look.css?v=20261207f">
+<link rel="stylesheet" href="look.css?v=20261207x">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script src="../../shared/skin.js?v=20261206a"></script>
 </head>
@@ -343,13 +355,13 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <script src="notify.js?v=20261210m"></script>
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261207f"></script>
-<script src="look.js?v=20261207f"></script>
+<script src="look.js?v=20261207x"></script>
 <script src="news.js?v=20261207h"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
-<script src="chat.js?v=20261207w"></script>
+<script src="chat.js?v=20261207x"></script>
 <script src="games.js?v=20261210m"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261207w"></script>
+<script src="people.js?v=20261207x"></script>
 <script src="tour.js?v=20261210o"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -888,11 +900,15 @@ function netPaint(){const all=[...P.values()].filter(p=>p.pc.connectionState==='
 setInterval(netTick,2000);
 /* konuşan vurgusu + "mikrofonun kapalı" uyarısı + düğmedeki ses halkası */
 let hot=0,lastWarn=0;
-setInterval(()=>{if(!C.in&&!$('.pv')&&!$('#shMeter'))return;
-  TL.forEach(t=>{const v=t.lvl?t.lvl():0;t.el.classList.toggle('talk',v>.08)});
-  const lv=level(L.an),ring=$('[data-a=mic] .lv');if(ring){ring.style.opacity=L.micOn&&lv>.06?1:0;ring.style.scale=String(.8+Math.min(.5,lv))}
+setInterval(()=>{if(!C.in&&!$('.pv')&&!$('#shMeter')){const R=document.documentElement;if(R.style.getPropertyValue('--vl')){R.style.removeProperty('--vl');R.style.removeProperty('--vr')}return}
+  /* ses seviyesi her yere: --tl kutucuk başına, html'de --vl (sen) / --vr (en yüksek konuşan) → avatarlar, ada, düğmeler sesle nefes alır */
+  const SM=(o,k,v)=>{const x=+(o.style.getPropertyValue(k)||0);o.style.setProperty(k,(v>x?v:x*.6+v*.4).toFixed(3))};
+  let vr=0;TL.forEach(t=>{const v=t.lvl?t.lvl():0;t.el.classList.toggle('talk',v>.08);SM(t.el,'--tl',v<.03?0:Math.min(1,v));if(!t.me)vr=Math.max(vr,v)});
+  if(!C.in)P.forEach(p=>vr=Math.max(vr,level(p.an)));
+  const lv=level(L.an),R=document.documentElement;SM(R,'--vl',L.micOn&&lv>.03?Math.min(1,lv):0);SM(R,'--vr',vr>.03?Math.min(1,vr):0);
+  const ring=$('[data-a=mic] .lv');if(ring){ring.style.opacity=L.micOn&&lv>.06?1:0;ring.style.scale=String(.8+Math.min(.5,lv))}
   const pm=$('#pvMeter');if(pm)pm.style.scale=`${L.micOn?Math.min(1,lv*1.4):0} 1`;const sm=$('#shMeter');if(sm)sm.style.scale=`${Math.min(1,lv*1.4)} 1`;
-  if(C.in&&!L.micOn&&L.raw){hot=lv>.12?hot+1:Math.max(0,hot-1);if(hot>10&&Date.now()-lastWarn>30000){lastWarn=Date.now();hot=0;toast('Konuşuyorsun ama mikrofonun kapalı.','Aç',()=>micSet(true))}}},100);
+  if(C.in&&!L.micOn&&L.raw){hot=lv>.12?hot+1:Math.max(0,hot-1);if(hot>10&&Date.now()-lastWarn>30000){lastWarn=Date.now();hot=0;toast('Konuşuyorsun ama mikrofonun kapalı.','Aç',()=>micSet(true))}}},70);
 
 /* ── ekranlar ── */
 /* ana sayfa = sohbet listesi + karşılama (people.js) */
@@ -1246,7 +1262,7 @@ addEventListener('keydown',e=>{const typing=e.target.closest?.('input,textarea,s
 addEventListener('keyup',e=>{if(ptt&&e.code==='Space'){ptt=false;L.micOn=false;L.proc.enabled=false;paintDock();bcast()}});
 document.addEventListener('pointerdown',()=>{if(L.ctx?.state==='suspended')L.ctx.resume().catch(()=>{})},{passive:true});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&C.in&&(!C.lock||C.lock.released))try{C.lock=await navigator.wakeLock?.request('screen')}catch{}});
-addEventListener('pagehide',()=>{if(!C.in)return;lss('toplanti:back',{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+180e3});P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});if(C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
+addEventListener('pagehide',()=>{if(!C.in)return;lss('toplanti:back',{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()});P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});if(C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
 
 /* ── toast ── */
 let TT=0;
@@ -1263,13 +1279,23 @@ function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;
 /* ayrıldıktan sonra 3 dakika üstte “Görüşmeye dön” hapı (yanlışlıkla çıktıysan tek dokunuşla geri) */
 /* C.back localStorage'da da durur (toplanti:back): sayfa yenilense / sekme ya da AppShell'deki uygulama kapansa da 3 dk içinde dönülebilir */
 function backBar(){lss('toplanti:back',!C.in&&C.back&&Date.now()<C.back.until?C.back:null);let b=$('#cback');const on=!C.in&&C.back&&Date.now()<C.back.until&&!/^#bitti/.test(location.hash);document.body.classList.toggle('has-cback',!!on);
-  if(!on){if(b){b.classList.add('out');setTimeout(()=>b.remove(),RM()?0:220)}clearInterval(backBar.t);backBar.t=0;if(C.back&&!C.in&&Date.now()>=C.back.until)C.back=null;return}
+  if(!on){if(b){b.classList.add('out');setTimeout(()=>b.remove(),RM()?0:220)}clearInterval(backBar.t);backBar.t=0;if(!C.back||C.in){backWatch.un?.();backWatch.un=null;backWatch.code='';clearInterval(backWatch.t)}if(C.back&&!C.in&&Date.now()>=C.back.until)C.back=null;return}
   if(!b||b.classList.contains('out')){b?.remove();b=document.createElement('div');b.id='cback';b.className='cback';b.setAttribute('role','region');b.setAttribute('aria-label','Görüşmeye dön');
     b.innerHTML=`<button class="cb-go" data-a="cback">${ic('video')}<span><b>Görüşmeye dön</b><small></small></span></button><button class="cb-x" data-a="cbackx" aria-label="Kapat">${ic('x')}</button>`;document.body.prepend(b)}
-  const s=Math.max(0,Math.ceil((C.back.until-Date.now())/1000));$('small',b).textContent=(C.back.n?C.back.n+' · ':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  if(!backBar.t)backBar.t=setInterval(backBar,1000)}
+  /* geri sayım YOK (kullanıcı: “3 dk'dan geri sayıyor”): içeride biri olduğu sürece durur — kişiler sohbetteki sesli oda nabzından (~vc) */
+  backWatch(C.back.c);const W=backWatch.list,k=W?W.length:-1;
+  $('small',b).textContent=k>0?(W.slice(0,2).map(x=>x.n).join(', ')+(k>2?` +${k-2}`:'')+' · görüşme sürüyor'):(C.back.n?C.back.n+' · ':'')+'görüşme sürüyor';
+  if(!backBar.t)backBar.t=setInterval(backBar,2000)}
+const BACKMS=2*3600e3;
+function backWatch(code){if(backWatch.code===code)return;backWatch.un?.();backWatch.un=null;backWatch.code=code;backWatch.list=null;
+  Chat.db().then(f=>{if(backWatch.code!==code)return;backWatch.un=sigCol(f,code).orderBy('at','desc').limit(60).onSnapshot(sn=>{const now=Date.now(),m=new Map(),myId=Chat.myId?.()||'';
+    sn.docs.forEach(d=>{const x=d.data();if(x.to!=='~vc')return;const at=x.at?.toMillis?.()||now;if(now-at>100e3)return;let j={};try{j=JSON.parse(x.z)}catch{}if(x.f===me)return;const u=String(j.u||x.f);if(u&&u===myId)return;if(!m.has(u))m.set(u,{n:String(j.n||'Biri').slice(0,40),at})});
+    backWatch.list=[...m.values()];
+    /* ayrıldıktan 20 sn sonra içeride kimse yoksa görüşme bitmiştir → hap kalkar */
+    if(!backWatch.list.length&&C.back&&C.back.c===code&&now-(C.back.at||0)>20e3){C.back=null}backBar()},()=>{backWatch.list=null})}).catch(()=>{});
+  clearInterval(backWatch.t);backWatch.t=setInterval(()=>{if(backWatch.code!==code)return clearInterval(backWatch.t);const l=backWatch.list;if(l){backWatch.list=l.filter(x=>Date.now()-x.at<100e3);if(!backWatch.list.length&&C.back&&C.back.c===code&&Date.now()-(C.back.at||0)>20e3){C.back=null;backBar()}}},15e3)}
 addEventListener('hashchange',()=>backBar());
-function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);C.back={c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+180e3};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
+function leave(){const dur=Math.floor((Date.now()-C.t0)/1000);C.back={c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
   $('#app').innerHTML=`<div class="end"><div><h1>Görüşmeden ayrıldın</h1><p>Süre ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</p>
     <div class="row"><button class="btn pri" data-a="rejoin">Yeniden katıl</button><button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 
@@ -1343,7 +1369,7 @@ document.addEventListener('pointerdown',e=>{const is=$('#cisl');if(is?.classList
 document.addEventListener('click',e=>{const x=e.target.closest('#cisl .ci-xr button');if(x)setTimeout(()=>{$('#cisl')?.classList.remove('open');x.blur()},150)});
 addEventListener('hashchange',route);
 People.start();
-{const bk=lsg('toplanti:back',null);if(bk&&typeof bk.c==='string'&&/^[A-Z0-9]{6}$/.test(bk.c)&&+bk.until>Date.now())C.back={c:bk.c,dm:String(bk.dm||''),v:!!bk.v,n:String(bk.n||'').slice(0,60),until:Math.min(+bk.until,Date.now()+180e3)}}
+{const bk=lsg('toplanti:back',null);if(bk&&typeof bk.c==='string'&&/^[A-Z0-9]{6}$/.test(bk.c)&&+bk.until>Date.now())C.back={c:bk.c,dm:String(bk.dm||''),v:!!bk.v,n:String(bk.n||'').slice(0,60),until:Math.min(+bk.until,Date.now()+BACKMS),at:+bk.at||Date.now()}}
 route();setTimeout(backBar,600);
 /* Geri tuşu / geri hareketi (telefon) ve tarayıcının Geri'si: açık pencere (ayarlar, profil, profil kartı, fotoğraf görüntüleyici, efekt paneli…)
    varken SAYFADAN ÇIKMAZ, önce o pencereyi kapatır. Pencere açılınca geçmişe bir adım eklenir; X ile kapanınca o adım geri alınır. */

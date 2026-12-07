@@ -5,8 +5,9 @@
    Ana betiğin yardımcılarını (C, L, P, $, $$, esc, ic, toast, lsg, lss, ensureCtx, send, TL, RM) çalışırken kullanır. */
 const Sfx=(()=>{
   const SR=48000,K='toplanti:sfx';
-  const BUILT=[['tada','Tada','🎉'],['clap','Alkış','👏'],['drum','Ba dum tss','🥁'],['womp','Olmadı','😬'],['ding','Doğru','✅'],['buzz','Yanlış','❌'],['whoosh','Vuuş','💨'],['horn','Korna','📯'],['pop','Pop','🫧']].map(([id,n,e])=>({id,n,e}));
-  const DEFKEYS={tada:'1',clap:'2',drum:'3',womp:'4',ding:'5',buzz:'6',whoosh:'7',horn:'8',pop:'9'};
+  const BUILT=[['tada','Tada','🎉'],['clap','Alkış','👏'],['drum','Ba dum tss','🥁'],['womp','Olmadı','😬'],['ding','Doğru','✅'],['buzz','Yanlış','❌'],['whoosh','Vuuş','💨'],['horn','Korna','📯'],['pop','Pop','🫧'],
+    ['hurda','Hurdacı geliyeeh','📢'],['air','Hava kornası','📣'],['boom','Vine boom','💥'],['pipe','Metal boru','🔩'],['bruh','Bruh','🗿'],['cricket','Cırcır (sessizlik)','🦗'],['dun','Dun dun duuun','🎺']].map(([id,n,e])=>({id,n,e}));
+  const DEFKEYS={tada:'1',clap:'2',drum:'3',womp:'4',ding:'5',buzz:'6',whoosh:'7',horn:'8',pop:'9',hurda:'0'};
   const BAN=new Set([' ','enter','tab','escape','backspace','delete','shift','control','alt','meta','capslock','contextmenu']);
   let cf0=null;/* ana betikteki lsg/lss bu dosyadan SONRA tanımlanır → ilk kullanımda oku */
   const CF=()=>{if(!cf0){cf0=Object.assign({vol:.7,keys:null},lsg(K,{}));if(!cf0.keys)cf0.keys={...DEFKEYS}}return cf0};
@@ -23,7 +24,28 @@ const Sfx=(()=>{
   function tone(x,t0,dur,f,{h=6,roll=1,at=.01,dec=3,vib=0,glide=0,amp=1}={}){const s=t0*SR|0,n=dur*SR|0;let ph=0;
     for(let i=0;i<n&&s+i<x.length;i++){const t=i/SR,fr=f*(1+glide*t/dur)*(1+vib*Math.sin(2*Math.PI*5.5*t));ph+=2*Math.PI*fr/SR;let v=0;for(let k=1;k<=h;k++)v+=Math.sin(k*ph)/Math.pow(k,roll);
       const e=Math.min(1,t/at)*Math.exp(-dec*t)*Math.min(1,(dur-t)/.03);x[s+i]+=v*e*amp}}
+  /* ── küçük formant sentezi (troll sesleri; gerçek kimsenin sesi değil): testere dişi gırtlak + 3 formant süzgeci, ünsüzler gürültü patlaması ── */
+  const VOW={a:[800,1200,2500],e:[500,1750,2500],i:[300,2250,3000],ı:[420,1550,2450],o:[500,900,2400],u:[350,800,2300]};
+  function sing(x,t0,syl){let t=t0;for(const [c,v,f0,d,f1] of syl){
+      if(c){const n=(c==='h'?.07:c==='r'?0:.03)*SR|0,s0=t*SR|0;for(let i=0;i<n&&s0+i<x.length;i++)x[s0+i]+=rnd()*(c==='h'?.25:.5)*Math.exp(-i/(SR*.02));t+=n/SR}
+      const n=d*SR|0,s0=t*SR|0,g=new Float32Array(n);let ph=0;for(let i=0;i<n;i++){const u=i/SR,fr=(f0+((f1??f0)-f0)*Math.min(1,u/d))*(1+.012*Math.sin(2*Math.PI*5.2*u))*(c==='r'&&u<.08?1+.06*Math.sin(2*Math.PI*28*u):1);ph+=fr/SR;g[i]=((ph%1)*2-1)}
+      const F=VOW[v]||VOW.a,out=new Float32Array(n);F.forEach((f,k)=>{const b=bq(g.slice(),'bp',f,k?9:6);for(let i=0;i<n;i++)out[i]+=b[i]*[1,.6,.35][k]});
+      for(let i=0;i<n&&s0+i<x.length;i++){const u=i/SR;x[s0+i]+=out[i]*Math.min(1,u/.03)*Math.min(1,(d-u)/.06)}t+=d}return t}
+  /* megafon: bant geçiren + sert doyurma + sokak yankısı */
+  function megaphone(x){bq(x,'hp',420,.8);bq(x,'lp',3300,.8);norm(x,1);for(let i=0;i<x.length;i++)x[i]=Math.tanh(x[i]*3.2);const y=new Float32Array(x.length+SR*.6|0);
+    for(let i=0;i<x.length;i++){y[i]+=x[i];const a=i+(SR*.19|0),b=i+(SR*.37|0);if(a<y.length)y[a]+=x[i]*.32;if(b<y.length)y[b]+=x[i]*.14}return y}
   const SYN={
+    hurda(){const x=arr(4.6);let t=.05;/* “Hurdacııı geliyoor, hurdalar alıyoruum” — seyyar satıcı tonlaması */
+      t=sing(x,t,[['h','u',196,.18],['d','a',220,.16],['c','ı',247,.75,233]]);t+=.12;t=sing(x,t,[['g','e',220,.14],['l','i',247,.14],['y','o',262,.8,247]]);t+=.18;
+      t=sing(x,t,[['h','u',196,.16],['d','a',220,.14],['l','a',247,.36],['a','ı',220,.14],['l','ı',220,.14],['y','o',247,.14],['r','u',220,.85,196]]);return megaphone(x)},
+    air(){const x=arr(2.2);[[0,.32],[.42,.32],[.84,1.1]].forEach(([t0,d])=>{const s0=t0*SR|0,n=d*SR|0;for(let i=0;i<n&&s0+i<x.length;i++){const u=i/SR;let v=0;for(const f of [349,440,523,527])v+=((u*f*(1+.004*Math.sin(2*Math.PI*6*u)))%1)*2-1;x[s0+i]+=Math.tanh(v*.9)*Math.min(1,u/.01)*Math.min(1,(d-u)/.03)}});return bq(x,'lp',5200,.7)},
+    boom(){const x=arr(2.4);let ph=0;for(let i=0;i<x.length;i++){const t=i/SR;ph+=2*Math.PI*(48+70*Math.exp(-t*9))/SR;x[i]=Math.tanh((Math.sin(ph)+.5*Math.sin(2*ph)*Math.exp(-t*3))*2.4*Math.exp(-t*1.6))+rnd()*.25*Math.exp(-t*40)}
+      const y=new Float32Array(x.length);for(let i=0;i<x.length;i++){y[i]=x[i];for(const [dl,g] of [[.061,.3],[.113,.22],[.171,.15]]){const j=i-(dl*SR|0);if(j>=0)y[i]+=y[j]*g}}return bq(y,'lp',900,.7)},
+    pipe(){const x=arr(3);const hit=(t0,a)=>{const s0=t0*SR|0;[[523,1],[1342,.7],[2580,.55],[3954,.4],[5203,.3],[7110,.2]].forEach(([f,g])=>{for(let i=0;i<SR*2.4&&s0+i<x.length;i++){const u=i/SR;x[s0+i]+=Math.sin(2*Math.PI*f*u)*g*a*Math.exp(-u*(1.4+f/3000))*Math.min(1,u/.0008)}});for(let i=0;i<SR*.02;i++)if(s0+i<x.length)x[s0+i]+=rnd()*a*.9};
+      hit(0,1);hit(.34,.45);hit(.52,.22);hit(.63,.1);return x},
+    bruh(){const x=arr(1.1);sing(x,.03,[['b','u',98,.55,82]]);bq(x,'lp',2600,.7);for(let i=0;i<x.length;i++)x[i]=Math.tanh(x[i]*2);return x},
+    cricket(){const x=arr(3.2);for(let k=0;k<7;k++){const s0=(.25+k*.42)*SR|0;for(let c=0;c<3;c++){const b=s0+(c*.045*SR|0);for(let i=0;i<SR*.03&&b+i<x.length;i++){const u=i/SR;x[b+i]+=Math.sin(2*Math.PI*4600*u)*Math.sin(Math.PI*u/.03)*.6}}}return x},
+    dun(){const x=arr(3.4);[[0,.32,[196,233,294]],[.42,.32,[185,220,277]],[.84,2.3,[175,208,262]]].forEach(([t,d,ch])=>ch.forEach(f=>tone(x,t,d,f,{h:14,roll:.85,at:.02,dec:t>.8?.7:2,vib:t>.8?.01:0,amp:.6})));return bq(x,'lp',3800,.7)},
     tada(){const x=arr(1.6);tone(x,0,.13,523,{h:7,roll:1.1,dec:4});[523,659,784,1047].forEach(f=>tone(x,.17,1.4,f,{h:7,roll:1.15,dec:2.2,vib:.006}));return x},
     clap(){const x=arr(2.4);for(let k=0;k<110;k++){const t=Math.pow(Math.random(),.8)*2.1,s=t*SR|0,a=(1-t/2.4)*(.6+Math.random()*.4),b=new Float32Array(900);
         for(let i=0;i<b.length;i++)b[i]=rnd()*Math.exp(-i/(SR*.011));bq(b,'bp',1000+Math.random()*1400,1.4);for(let i=0;i<b.length&&s+i<x.length;i++)x[s+i]+=b[i]*a}return x},
@@ -114,4 +136,9 @@ const Sfx=(()=>{
   addEventListener('resize',()=>{if(ST.pop)place()});
 
   loadOwn();
-  return{open,close,play,incoming,isOpen:()=>!!ST.pop,stopAll:()=>{ST.play.forEach(s=>{try{s.stop()}catch{}});close(true)},__t:ST}})();
+  /* /efekt [ad] — görüşmede herkese çalar; görüşme dışında sadece sana (önizleme). Ad yoksa rastgele troll sesi. */
+  const TROLL=['hurda','air','boom','pipe','bruh','cricket','dun','womp','horn'];
+  async function troll(a){const q=String(a||'').toLocaleLowerCase('tr').trim();const id=q?(all().find(x=>x.id===q||x.n.toLocaleLowerCase('tr').includes(q))?.id||TROLL.find(k=>k.startsWith(q))):TROLL[Math.random()*TROLL.length|0];
+    if(!id){toast('Böyle bir efekt yok — hurda, air, boom, pipe, bruh, cricket, dun');return}
+    if(C.in){play(id);return}const ctx=ensureCtx();if(ctx.state==='suspended')await ctx.resume().catch(()=>{});const b=await bufOf(id);if(!b)return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=CF().vol;s.connect(g).connect(ctx.destination);s.start();toast(byId(id).e+' '+byId(id).n+' — görüşmede herkes duyar')}
+  return{open,close,play,incoming,troll,TROLL,isOpen:()=>!!ST.pop,stopAll:()=>{ST.play.forEach(s=>{try{s.stop()}catch{}});close(true)},__t:ST}})();

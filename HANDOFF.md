@@ -5,11 +5,22 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-09 (Hesap B)
-**Son commit:** bu commit — Twemoji her yerde, Mesaj Savaşı modu, video önizlemesi, yazarken kaybolan düğme
+**Son güncelleme:** 2026-12-10 (Hesap B)
+**Son commit:** bu commit — Toplantı büyük paket (kişiselleştir, gruplar, sade sohbet, herkese müzik, 360° ses, stüdyo ses, Dışarıda, Yenilikler, İngilizce, bağlantı önizlemesi, troll efektleri)
 
 ## Şu an üzerinde çalışılan
-**Toplantı** (`apps/toplanti`) — Teams/Zoom benzeri görüntülü görüşme + sohbet uygulaması. Hata düzeltme aşaması.
+**Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.
+
+## Son biten işler (Hesap B, 10 Aralık)
+- Yeni dosyalar: `look.js/css` (Kişiselleştir + ilk açılış), `news.js` (Yenilikler — yeni sürümde `LOG` başına ekle), `i18n.js` (İngilizce sözlük), `vendor/ns/studio-worklet.js` (stüdyo ses). Ayrıntı CLAUDE.md “Toplantı ek 4”, kararlar KARARLAR “2026-12-10”.
+- Sohbet: Gruplar sekmesi, + menüsü, araç çubuğu düzenleme, / komutları, **kalın** ==vurgu==, bağlantı kartları, GIF ruh hali çipleri, kara mizah emojileri (Hitler/Nazi istendi, eklenmedi).
+- Görüşme: herkese müzik (alt çubuk), 360° ses, başlatan atar, stüdyo ses + önce/sonra, arama düğmeleri yeşil+çalma animasyonu, “Diğer” ile çubuk düzenleme, troll efektleri (hurdacı…).
+- Durum: Dışarıda (sarı ay, `aw` alanıyla — kural değişmedi) + 3 dk hareketsiz uyku ekranı.
+- Kullanıcıya anlatıldı: WhatsApp anahtarsız bildirimi kendi sunucusu + FCM/APNs ile yapar; bizdeki karşılığı `tools/push-relay`.
+
+## Sıradaki adaylar
+- İngilizce sözlüğe uzun açıklamaları ekle. Troll seslerini kullanıcıya dinlet (sentez; “hurdacı” megafonlu formant).
+- Gerçek görüşmede stüdyo/360/müzik/atma denemesi.
 
 ## Son biten işler (Hesap B, 9 Aralık)
 - Emojiler artık her cihazda Twemoji (Discord/Twitter görünümü).

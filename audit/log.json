@@ -9131,5 +9131,43 @@
     "fix": "“Yazıyor” balonu ayrı güncelleniyor, basılıyken çizim bekliyor; 🙈 hep görünür."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T02:00:00+03:00",
+  "change": "Toplantı büyük paket: Gruplar sekmesi ve kolay grup kurma; sohbet sadeleşti (tek + menüsü, araç çubuğunu kendin düzenle, / komutları, kalın/vurgu); Kişiselleştir (8 tema, kendi rengin, gece/gündüz, dünyayla eş, parlaklık, hareketli arka plan, ilk açılış kurulumu); görüşmede herkese müzik, 360° ses, yenilenen stüdyo ses + önce/sonra dinle, başlatan birini çıkarabilir, arama düğmeleri yeşil ve çalıyor gibi; Dışarıda durumu + 3 dk hareketsizlikte uyku ekranı; Yenilikler ekranı; İngilizce; bağlantı önizlemesi; GIF ruh hali etiketleri; yeni troll efektleri (hurdacı, vine boom, metal boru…).",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Denetim betiği (audit/run.py) bu oturumda çalıştırılamadı (yerel sunucu izni yok); yerine Playwright ile telefon ve bilgisayar ekran görüntüleri alındı, konsol hatası yok."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Stüdyo ses, 360° ses, herkese müzik ve aramadan atma iki gerçek kişiyle denenmedi; stüdyo işlemcisi ayrıca sayısal olarak denendi (konuşma aynen geçiyor, sessizlikte oda yankısı ~−7…−20 dB kısılıyor)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "İngilizce: başlıklar, düğmeler, menüler çevrili; bazı uzun açıklamalar hâlâ Türkçe."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Hitler/Nazi temalı emoji eklenmedi; kara mizah emojileri genişletildi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Bağlantı kartı 48 px'e kırpılıyordu (genel .in sınıfıyla çakışma).",
+    "fix": "Sınıf adı .lpin yapıldı."
+   }
+  ]
  }
 ]

@@ -247,4 +247,5 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 ## Toplantı: Notlar oynatıcısı + silinen sohbetler geri gelmesin (2026-12-07)
 - Kullanıcı sohbetteki video önizlemesini beğenmedi, Notlar Medya'daki gibi “birebir, büyütme küçültmesine kadar” istedi → Notlar `player.js` kopyalandı (ortak dosya yapılmadı: uygulamalar bağımsız yüklenir; Notlar'da değişirse buraya da kopyala). Mini pencere Notlar `pip` ile aynı.
 - Silinen grup geri geliyordu: eşitleme “yerelde var, bulutta yok” olanı buluta geri yüklüyordu; başka cihaz/sekme silineni diriltiyordu. Kural değişmeden (rooms belgesi sadece {at}) mezar taşı yerelde tutulur; “bulutta görülmüştü, artık yok” = başka yerde silindi.
-
+- **Toplantı kenar çubuğu altı (2026-12-07):** sadece ⚙️ Ayarlar düğmesi; profil/durum satırı EKLENMEZ (kullanıcı: “ayar kısmı kalacak, soldakini ekle demedim”).
+- **Toplantı hareketli arka planlar (2026-12-07):** çizimli sahneler `lookfx.js`'te, CSS olanlar “Sade” grubunda kalır; her sahne tema vurgusundan renk alır, hareketi azalt ayarına uyar.

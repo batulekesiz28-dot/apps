@@ -10,8 +10,13 @@ const Look=(()=>{
   const PRE=[['gece','Gece','#0B0C10','#7AA2FF'],['okyanus','Okyanus','#06121C','#4FC3F7'],['orman','Orman','#07130D','#3DDC84'],['lav','Lav','#170B08','#FF7A59'],
     ['mor','Mor','#0F0A1A','#B794FF'],['gul','Gül','#170A12','#FF7EB6'],['altin','Altın','#13100A','#F5C451'],['amoled','Simsiyah','#000000','#E9E9EE']];
   const ANIM=[['','Sade'],['aurora','Kutup ışığı'],['yildiz','Yıldızlar'],['dalga','Dalga'],['kabarcik','Kabarcık'],['akis','Renk akışı'],['kar','Kar']];
+  /* çizimli (canvas) arka planlar — lookfx.js; fareyle etkileşenler 🖱 */
+  const FX=[['galaksi','Galaksi'],['warp','Işık hızı'],['bocek','Ateş böcekleri'],['ag','Takımyıldız ağı'],['akiskan','Akışkan renk'],['ipek','İpek dalgalar'],
+    ['akim','Rüzgâr akımı'],['bokeh','Bokeh'],['sakura','Sakura'],['yagmur','Yağmur'],['retro','Retro ufuk'],['matrix','Matrix']];
+  const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
+  const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
-  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr'};
+  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,amx:true,fz:1};
   let cfg={...D,...(get('toplanti:theme',{})||{})};
   const save=()=>put('toplanti:theme',cfg);
   /* renk yardımcıları */
@@ -38,9 +43,18 @@ const Look=(()=>{
     for(const k in V)st.setProperty(k,V[k],'important');st.colorScheme=f>.5?'light':'dark';root.dataset.theme=f>.5?'light':'dark';root.classList.toggle('lk-light',f>.5);
     let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=bg;
     st.filter=cfg.br&&Math.abs(cfg.br-1)>.01?`brightness(${cfg.br})`:'';
+    try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);
+    const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
-  function bgLayer(){let l=$('#lkbg');if(!cfg.anim){l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
-    if(l.dataset.a!==cfg.anim){l.dataset.a=cfg.anim;l.className='lkbg a-'+cfg.anim;l.innerHTML=cfg.anim==='kabarcik'||cfg.anim==='kar'?'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>':''}}
+  let FXH=null;const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:cfg.amx!==false});
+  function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
+    const mo=document.documentElement.dataset.motion||'',key=cfg.anim+'|'+mo;
+    if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;
+      if(isFx(cfg.anim)){l.className='lkbg a-fx';l.innerHTML='<canvas></canvas>';const cv=l.firstChild;cv.style.setProperty('--o-fx',LookFX.op(cfg.anim));FXH=LookFX.mount(cv,cfg.anim,fxo())}
+      else{l.className='lkbg a-'+cfg.anim;l.innerHTML=cfg.anim==='kabarcik'||cfg.anim==='kar'?'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>':''}}
+    else if(FXH){FXH.set(fxo());LookFX.kick()}}
+  /* Görünüm › Hareket değişince çizimli arka plan yeniden başlasın/dursun */
+  new MutationObserver(()=>{if(cfg.anim&&document.body)bgLayer()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
   function set(p){Object.assign(cfg,p);save();apply();if($('.lk-set'))paintSet($('.lk-set'));if($('.onb'))onbPaint()}
   /* dünyayla eş: dakikada bir yeniden hesapla */
   setInterval(()=>{if(cfg.mode==='sun'||cfg.mode==='sys')apply()},60e3);matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>cfg.mode==='sys'&&apply());
@@ -57,7 +71,17 @@ const Look=(()=>{
     ${cfg.mode==='sun'?`<div class="lk-sun"><span>${esc(sunTxt())}</span><button type="button" class="btn sm sec" data-lk="loc">📍 ${cfg.loc?'Konumu yenile':'Konumumu kullan'}</button></div><small class="hint">Bulunduğun yerde güneş batmaya başlayınca ekran yavaş yavaş kararır, doğunca aydınlanır.</small>`:''}`;
   const secBr=()=>`<div class="lk-cal" aria-hidden="true"><i style="--l:.06"></i><i style="--l:.12"></i><i style="--l:.2"></i><span>Soldaki kare zar zor görünene kadar ayarla</span></div>
     <input type="range" class="lk-br" data-lk="br" min="0.7" max="1.3" step="0.02" value="${cfg.br}" aria-label="Parlaklık"><div class="lk-brl"><small>Daha koyu</small><button type="button" class="lnk" data-lk="br0">Sıfırla</button><small>Daha parlak</small></div>`;
-  const secAnim=()=>`<div class="lk-an">${ANIM.map(([k,n])=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}"><i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i><span>${n}</span></button>`).join('')}</div>`;
+  const aBtn=([k,n],fx)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
+  const secAnim=(full)=>`${window.LookFX?`<b class="lk-sub">Canlı sahneler</b><div class="lk-an">${FX.map(x=>aBtn(x,1)).join('')}</div><b class="lk-sub">Sade</b>`:''}<div class="lk-an">${ANIM.map(x=>aBtn(x,0)).join('')}</div>
+    ${full&&cfg.anim?`<div class="lk-ctl">
+      <label><span>Belirginlik</span><input type="range" data-lk="ao" min="0.2" max="1" step="0.05" value="${cfg.ao??1}" aria-label="Arka planın belirginliği"></label>
+      ${isFx(cfg.anim)?`<label><span>Hız</span><input type="range" data-lk="as" min="0.2" max="2.5" step="0.05" value="${cfg.as??1}" aria-label="Arka planın hızı"></label>
+      <label><span>Yoğunluk</span><input type="range" data-lk="ad" min="0.3" max="1.8" step="0.05" value="${cfg.ad??1}" aria-label="Arka planın yoğunluğu"></label>
+      <div class="lk-tg"><span>Fareyle etkileşim<small>İmleci izler, iter ya da çeker</small></span><button type="button" class="sw" role="switch" data-lk="amx" aria-checked="${cfg.amx!==false}" aria-label="Fareyle etkileşim"></button></div>`:''}
+      <button type="button" class="lnk" data-lk="a0">Varsayılana dön</button></div>`:''}`;
+  function thumbs(el){if(!window.LookFX)return;const io=window.IntersectionObserver?new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting&&!c._h)c._h=LookFX.mount(c,c.dataset.fx,{thumb:1,sp:1,dn:1});else if(!e.isIntersecting&&c._h){c._h.stop();c._h=null}}}):null;
+    $$('canvas[data-fx]',el).forEach(c=>io?io.observe(c):c._h=LookFX.mount(c,c.dataset.fx,{thumb:1}))}
+  const secSize=()=>`<div class="seg lk-seg">${FZ.map(([v,n])=>`<button type="button" data-lk="fz" data-v="${v}" aria-pressed="${(cfg.fz||1)===v}" style="font-size:${Math.round(13*v)}px">${n}</button>`).join('')}</div>`;
   const secLang=()=>`<div class="seg lk-seg"><button type="button" data-lk="lang" data-v="tr" aria-pressed="${cfg.lang!=='en'}">🇹🇷 Türkçe</button><button type="button" data-lk="lang" data-v="en" aria-pressed="${cfg.lang==='en'}">🇬🇧 English</button></div>`;
   function secTb(){const T=typeof Chat!=='undefined'&&Chat.tb;if(!T)return'';const dk=typeof DKT!=='undefined'?DKT:[];
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
@@ -65,16 +89,19 @@ const Look=(()=>{
       <section class="lk-s"><h3>Tema</h3>${secTheme()}</section>
       <section class="lk-s"><h3>Gece / gündüz</h3>${secMode()}</section>
       <section class="lk-s"><h3>Parlaklık</h3>${secBr()}</section>
-      <section class="lk-s"><h3>Hareketli arka plan</h3>${secAnim()}</section>
+      <section class="lk-s"><h3>Hareketli arka plan <button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma</button></h3>${secAnim(1)}</section>
+      <section class="lk-s"><h3>Yazı boyutu</h3>${secSize()}</section>
       <section class="lk-s"><h3>Dil · Language</h3>${secLang()}</section>
       <section class="lk-s"><h3>Araç çubukları</h3>${secTb()}</section>
       <section class="lk-s"><button type="button" class="btn sec" data-lk="onb">✨ Kurulumu yeniden göster</button> <button type="button" class="btn sec" data-lk="news">📰 Yenilikler</button></section></div>`;
-    try{Chat.tb.wire(el)}catch{}}
+    try{Chat.tb.wire(el)}catch{}thumbs(el)}
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
-    if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();return}}
+    if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();return}
+    if(k==='ao'||k==='as'||k==='ad'){cfg[k]=+t.value;save();apply();return}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
+    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='amx')set({amx:cfg.amx===false});else if(k==='a0')set({as:1,ad:1,ao:1,amx:true});
+    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});
 
@@ -86,7 +113,7 @@ const Look=(()=>{
     const body=k==='name'?`<input class="in onb-in" maxlength="40" placeholder="Adın" aria-label="Adın" value="${esc(nm)}" autocomplete="name">`:k==='theme'?secTheme():k==='mode'?secMode():k==='anim'?secAnim():secBr();
     $('.onb-c',bg).innerHTML=`<div class="onb-dots">${STEPS.map((_,i)=>`<i class="${i===OB.i?'on':i<OB.i?'ok':''}"></i>`).join('')}</div><h2>${t}</h2><p>${d}</p><div class="onb-b">${body}</div>
       <div class="onb-f"><button type="button" class="lnk" data-ob="skip">Atla</button><span></span>${OB.i?'<button type="button" class="btn sec" data-ob="back">Geri</button>':''}<button type="button" class="btn pri" data-ob="next">${OB.i===STEPS.length-1?'Başla':'İleri'}</button></div>`;
-    const inp=$('.onb-in',bg);if(inp){setTimeout(()=>inp.focus(),60);inp.onkeydown=e=>{if(e.key==='Enter')$('[data-ob=next]',bg).click()}}}
+    thumbs(bg);const inp=$('.onb-in',bg);if(inp){setTimeout(()=>inp.focus(),60);inp.onkeydown=e=>{if(e.key==='Enter')$('[data-ob=next]',bg).click()}}}
   function onboard(force){if($('.onb'))return;if(!force&&get('toplanti:onb',0))return;OB.i=0;
     if(!force&&typeof People!=='undefined'&&People.me?.n)OB.i=1;
     const bg=document.createElement('div');bg.className='onb';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Kişiselleştir');

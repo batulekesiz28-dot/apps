@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07d',d:'7 Aralık 2026',t:'Canlı arka planlar',items:[
+      ['🌌','12 yeni hareketli arka plan: Galaksi, Işık hızı, Ateş böcekleri, Takımyıldız ağı, Akışkan renk, İpek dalgalar, Rüzgâr akımı, Bokeh, Sakura, Yağmur, Retro ufuk, Matrix.'],
+      ['🖱','Çoğu fareni izler: böcekler yaklaşır, yapraklar savrulur, ağ imlece bağlanır. Ayarlar › Kişiselleştir’den kapatabilirsin.'],
+      ['🎚','Arka planın hızı, yoğunluğu ve belirginliği ayarlanır; 🎲 Şansıma rastgele tema + arka plan seçer; yazı boyutu da seçilebiliyor.']]},
     {v:'2026.12.07c',d:'7 Aralık 2026',t:'Planla, seç, oyna',items:[
       ['🧹','Menüler toparlandı: + menüsü düzgün açılıyor, emoji ve GIF panelleri yana kaydırmadan sığıyor, açık temada menüler okunuyor.'],
       ['📅','Plan / etkinlik: sohbette “Katılıyorum · Belki · Gelemem” kartı, 10 dakika önce hatırlatma; ana ekranda yaklaşan toplantılar.'],

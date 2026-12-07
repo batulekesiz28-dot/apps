@@ -9402,5 +9402,25 @@
     "text": "Bu sürümden önce silinip başka cihazda kalan gruplar bir kez daha silinmeli."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T20:00:00+03:00",
+  "change": "Toplantı › Kişiselleştir: 12 yeni canlı (çizimli) hareketli arka plan, hız/yoğunluk/belirginlik ayarı, fareyle etkileşim anahtarı, 🎲 Şansıma, yazı boyutu. Kenar çubuğunun altındaki profil kısmı kaldırıldı, sadece ⚙️ kaldı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Arka planlar sekme arkadayken durur, “hareketi azalt” açıksa tek kare çizilir; 1366px'te hepsi 60 kare/sn ölçüldü."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Kenar çubuğu altında istenmeyen profil/durum satırı vardı.",
+    "fix": "Sadece Ayarlar düğmesi bırakıldı."
+   }
+  ]
  }
 ]

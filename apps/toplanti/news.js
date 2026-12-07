@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07j',d:'7 Aralık 2026',t:'Yeni açılış',items:[
+      ['✦','Uygulama açılırken ince ışık çizgileri iki yandan gelip Origo logosunu çiziyor; renk mordan turkuaz ve bakıra dönüyor.'],
+      ['👆','Beklemek istemezsen ekrana dokun ya da bir tuşa bas, hemen geçer.']]},
     {v:'2026.12.07i',d:'7 Aralık 2026',t:'Daha akıcı animasyonlar',items:[
       ['💬','Yeni mesajlar yumuşakça kayarak gelir; geçmiş yüklenince eski mesajlar artık toplu zıplamaz.'],
       ['❤️','Tepki eklenince zıplar, tik (gönderildi → görüldü) değişince küçük bir sıçrama yapar.'],

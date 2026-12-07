@@ -9628,5 +9628,25 @@
     "text": "Yerel sunucu bu oturumda açılamadı; audit/run.py çalıştırılmadı, değişiklikler tarayıcıda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:59:00+03:00",
+  "change": "Toplantı: açılışta Origo logosu animasyonu — çizgiler iki yandan gelip logoyu çiziyor, mordan turkuaz/bakıra dönüyor, sonra yazı ve köşe daireleri; dokununca geçer.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Açılış animasyonu eklendi; telefonda ve bilgisayarda ekran görüntüsüyle denendi, sonunda kendini kaldırıyor.",
+    "fix": "intro.js"
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Kare hızı ölçülemedi (önizleme penceresi arka plandaydı); gerçek cihazda akıcılık denenmeli. audit/run.py Windows'ta çalışmıyor (Linux Chrome yolu)."
+   }
+  ]
  }
 ]

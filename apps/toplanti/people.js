@@ -48,7 +48,7 @@ const People=(()=>{
 
   /* ── giriş ── */
   const watchList=()=>Chat.rooms().filter(r=>!r.c.startsWith('dm:')).slice(0,15).forEach(r=>Chat.watch(r.c,25));
-  async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=c=>{ungone(c);cloudTrack(c)};watchList();
+  async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=c=>{ungone(c);(ST.tk||(ST.tk={}))[c]=Date.now();if(ST.user)cloudTrack(c);else if(/^[A-Z0-9]{6}$/.test(c)){const p=lsg('toplanti:cpend',[])||[];if(!p.includes(c))lss('toplanti:cpend',[c,...p].slice(0,40))}};watchList();
     try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();
       ST.auth.getRedirectResult().catch(authErr);ST.auth.onAuthStateChanged(onUser)}
     catch(e){console.warn('giriş',e);ST.ready=true;paint()}}
@@ -58,7 +58,7 @@ const People=(()=>{
     try{await ST.auth.signInWithPopup(pr)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))return ST.auth.signInWithRedirect(pr).catch(authErr);authErr(e)}}
   function signOut(){$('.sh-bg')?.remove();try{Chat.db().then(f=>users(f).doc(me()).update({on:firebase.firestore.Timestamp.fromMillis(Date.now()-3e5)})).catch(()=>{})}catch{}
     setTimeout(()=>ST.auth?.signOut(),150);toast('Çıkış yaptın')}
-  function stopAll(){ST.un.forEach(f=>{try{f()}catch{}});ST.un=[];ST.pun.forEach(f=>{try{f()}catch{}});ST.pun.clear();ST.friends=new Map();ST.fsBoot=false;ST.meOk=false;clearInterval(ST.pt)}
+  function stopAll(){try{ST.roomsOff?.()}catch{}ST.roomsOff=null;ST.un.forEach(f=>{try{f()}catch{}});ST.un=[];ST.pun.forEach(f=>{try{f()}catch{}});ST.pun.clear();ST.friends=new Map();ST.fsBoot=false;ST.meOk=false;clearInterval(ST.pt)}
   /* bildirim izni yoksa hiçbir masaüstü/telefon bildirimi çıkamaz → girişten sonra bir kez (3 günde bir) sor; izin gelince
      “Toplantı kapalıyken de” (web push) kendiliğinden açılır */
   function askPerm(){if(typeof Bil==='undefined'||!Bil.can()||Bil.perm()!=='default'||C.in||!ST.user)return;if(Date.now()-(+lsg('toplanti:permAsk',0)||0)<3*864e5)return;
@@ -81,17 +81,21 @@ const People=(()=>{
           if(ST.fsBoot&&v.s==='ok'&&prev.get(k)?.s==='out')setTimeout(()=>toast(`${nameOf(k)||'Biri'} arkadaşlık isteğini kabul etti`,'Mesaj yaz',()=>openDM(k)),400)}
         ST.fsBoot=true;paint()},e=>console.warn('arkadaşlar',e)));
       /* grup listesi cihazlar arası: buluttakiler bu cihazda yoksa eklenir */
-      users(f).doc(u.uid).collection('rooms').orderBy('at','desc').limit(60).get().then(s=>{const have=new Set(Chat.rooms().map(r=>r.c));ST.sync=true;
-        /* silinenler geri gelmesin: bu cihazda silinen (gone, mezar taşı) buluttan yine gelirse eklenmez, buluttan bir daha silinir —
-           ancak silindikten SONRA başka cihazda yeniden açıldıysa (bulut at > silme anı) geri gelir */
-        const G=gone(),cloud=new Set();
-        s.forEach(d=>{const c=d.id;if(!/^[A-Z0-9]{6}$/.test(c))return;const at=d.data().at?.toMillis?.()||0;
-          if(G[c]&&at<=G[c]+5000){cloudForget(c);return}if(G[c])ungone(c);cloud.add(c);
+      /* grup listesi cihazlar arası — CANLI (onSnapshot). Bulut listesi tek doğru:
+         • bu cihazda silinen (gone) buluttan yine gelirse eklenmez, buluttan bir daha silinir (silindikten SONRA biri gerçekten yeniden açtıysa gelir)
+         • bulutta olmayan yerel grup = başka cihazda silinmiş → burada da kaldırılır. Buluta SADECE gerçekten katılınan/açılan grup yazılır (onTrack);
+           eskiden “bulutta yok, hiç görülmemiş” gruplar buluta geri yükleniyordu → telefon silineni diriltiyordu (asıl hata). */
+      ST.roomsOff?.();ST.roomsOff=users(f).doc(u.uid).collection('rooms').orderBy('at','desc').limit(80).onSnapshot(s=>{
+        const have=new Set(Chat.rooms().map(r=>r.c)),G=gone(),cloud=new Set(),fix=!lsg('toplanti:gonefix2',0),first=!lsg('toplanti:csync',0)&&!lsg('toplanti:cseen',null),pend=lsg('toplanti:cpend',[])||[];ST.sync=true;
+        s.forEach(d=>{const c=d.id;if(!/^[A-Z0-9]{6}$/.test(c))return;const at=d.data().at?.toMillis?.()||Date.now();
+          if(G[c]&&(fix||at<=G[c]+5000)){cloudForget(c);return}if(G[c])ungone(c);cloud.add(c);
           if(!have.has(c)){Chat.track(c,{at,read:Date.now()});Chat.watch(c,25)}});ST.sync=false;
-        /* bulutta olmayan yerel gruplar: daha önce bulutta görülmüşse başka cihazda silinmiştir → burada da kaldır; hiç görülmemişse buluta yükle */
-        const seen=new Set(lsg('toplanti:cseen',[])||[]);
-        Chat.rooms().filter(r=>/^[A-Z0-9]{6}$/.test(r.c)&&!cloud.has(r.c)).forEach(r=>{if(seen.has(r.c)){if(ST.open!==r.c)Chat.forget(r.c)}else if(cloud.size<60){cloudTrack(r.c);cloud.add(r.c)}});
-        lss('toplanti:cseen',[...cloud].slice(0,200));watchList();paint()}).catch(()=>{});
+        if(!s.metadata.fromCache){
+          Chat.rooms().filter(r=>/^[A-Z0-9]{6}$/.test(r.c)&&!cloud.has(r.c)&&!G[r.c]).forEach(r=>{
+            /* bu cihazın ilk eşitlemesi: eski yerel gruplar buluta taşınır; sonrası: başka cihazda silinmiş → kaldır (az önce açılan hariç) */
+            if(first||pend.includes(r.c))cloudTrack(r.c);else if(ST.open!==r.c&&Date.now()-(ST.tk?.[r.c]||0)>15000)Chat.forget(r.c)});
+          lss('toplanti:csync',Date.now());if(pend.length)lss('toplanti:cpend',[]);if(fix)lss('toplanti:gonefix2',1)}
+        watchList();paint()},e=>console.warn('gruplar',e));
       if(ST.pendAdd)resolveAdd()});
     presence();ST.pt=setInterval(presence,60e3)}
   /* aw = Dışarıda: elle seçilmiş (toplanti:away), 3 dk hareketsiz (IDLE.on) ya da sekme arkada. Sayfa açık kaldıkça on tazelenir → arkadaşlar sarı ay görür;

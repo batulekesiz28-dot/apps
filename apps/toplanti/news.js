@@ -7,6 +7,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07e',d:'7 Aralık 2026',t:'Dokun, oynasın',items:[
+      ['👆','Arka plana dokununca sahne tepki veriyor: galaksi hızlanıp döner, ışık hızında atılırsın, ağa yeni yıldızlar eklenir, sakura yaprakları savrulur, yağmurda şimşek çakar.'],
+      ['🔢','Canlı sahneler en iyiden sıralı; daha azı “Daha fazla göster”de. Yoğunluk ve bulanıklık her arka planda ayarlanıyor (kar, kabarcık dahil).'],
+      ['👓','Arka plan biraz bulanık ve hafif perdeli: üstündeki yazılar rahat okunuyor.'],
+      ['📎','Telefonda ataç düğmesi menüyü açar açmaz kapatıyordu — düzeldi.'],
+      ['🗑️','Bilgisayarda sildiğin grup telefonda geri gelmiyor: liste artık bulutla canlı eşitleniyor.']]},
     {v:'2026.12.07d',d:'7 Aralık 2026',t:'Canlı arka planlar',items:[
       ['🌌','12 yeni hareketli arka plan: Galaksi, Işık hızı, Ateş böcekleri, Takımyıldız ağı, Akışkan renk, İpek dalgalar, Rüzgâr akımı, Bokeh, Sakura, Yağmur, Retro ufuk, Matrix.'],
       ['🖱','Çoğu fareni izler: böcekler yaklaşır, yapraklar savrulur, ağ imlece bağlanır. Ayarlar › Kişiselleştir’den kapatabilirsin.'],

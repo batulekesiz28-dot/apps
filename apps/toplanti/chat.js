@@ -975,7 +975,7 @@ const Chat=(()=>{
   addEventListener('popstate',()=>{if(V.sel)selEnd(true)});
   document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-aci]');if(b){e.preventDefault();acPick(+b.dataset.aci)}},true);
   /* olaylar (görünüm içi) */
-  document.addEventListener('click',async e=>{if(POP&&!e.target.closest('.ch-pop')&&!e.target.closest('[data-ch=emoji],[data-ch=qr],[data-ch=rename],[data-ch=gif],[data-ch=game],[data-ch=more],[data-ch=gpic],[data-ch=pins],[data-ch=poll],[data-ch=plus],[data-ch=plan]')&&!(POP.matches('.ch-gp,.ch-ep')&&e.target.closest('.ch-f')))closePop();
+  document.addEventListener('click',async e=>{if(POP&&!e.target.closest('.ch-pop')&&!e.target.closest('[data-ch=emoji],[data-ch=qr],[data-ch=rename],[data-ch=gif],[data-ch=game],[data-ch=more],[data-ch=gpic],[data-ch=pins],[data-ch=poll],[data-ch=plus],[data-ch=plan],.ch-at')&&!(POP.matches('.ch-gp,.ch-ep')&&e.target.closest('.ch-f')))closePop();
     const b=e.target.closest('[data-ch]');if(!b)return;const a=b.dataset.ch,id=b.dataset.id;
     if(a==='gpic'){if(e.target.closest('.ava[data-u]'))return;if(POP?.querySelector('.ch-gpv')){closePop();return}picMenu(b);return}
     if(a==='lv'){const s=lvc(),c=b.dataset.c;s.has(c)?s.delete(c):s.add(c);put('toplanti:lvc',[...s].slice(-60));paint(true);return}

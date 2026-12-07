@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-07 (Hesap A) — NOT: gerçek tarih 7 Aralık; eski notlardaki 8–10 Aralık yanlış yazılmıştı
-**Son commit:** bu commit (Hesap B) — Kişiselleştir'e 12 canlı arka plan (lookfx.js) + hız/yoğunluk/belirginlik/fare/yazı boyutu; kenar çubuğu altında sadece ⚙️
+**Son commit:** bu commit (Hesap B) — silinen grup başka cihazda geri gelmiyor (canlı bulut listesi), telefonda ataç, arka plan okunurluğu/tıklama/sıralama
+**Önceki commit (Hesap B):** Kişiselleştir'e 12 canlı arka plan (lookfx.js) + hız/yoğunluk/belirginlik/fare/yazı boyutu; kenar çubuğu altında sadece ⚙️
 **Önceki commit (Hesap B):** sohbette Notlar'ın video oynatıcısı (ayrı pencere, köşeden boyut) + silinen gruplar geri gelmiyor
 **Önceki commit (Hesap B):** yazı seçince üstünde biçim çubuğu (kalın, vurgu, çizili, kod)
 **Önceki commit (Hesap A):** arayüz taraması (+ menüsü şeffaftı, emoji/GIF yana kayıyordu, görünüm menüsü sınıf çakışması, açık tema menüleri) + Yenilikler/günlük tarihleri düzeltildi; önceki: gönderilemeyen mesaj nedenini söylüyor + geçici hatada kendiliğinden yeniden deniyor (kullanıcı “mesajlar gitmiyor/gecikiyor” dedi; neden henüz bilinmiyor — kullanıcının göreceği uyarıyı sor)

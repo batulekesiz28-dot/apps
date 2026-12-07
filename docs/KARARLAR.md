@@ -249,3 +249,5 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - Silinen grup geri geliyordu: eşitleme “yerelde var, bulutta yok” olanı buluta geri yüklüyordu; başka cihaz/sekme silineni diriltiyordu. Kural değişmeden (rooms belgesi sadece {at}) mezar taşı yerelde tutulur; “bulutta görülmüştü, artık yok” = başka yerde silindi.
 - **Toplantı kenar çubuğu altı (2026-12-07):** sadece ⚙️ Ayarlar düğmesi; profil/durum satırı EKLENMEZ (kullanıcı: “ayar kısmı kalacak, soldakini ekle demedim”).
 - **Toplantı hareketli arka planlar (2026-12-07):** çizimli sahneler `lookfx.js`'te, CSS olanlar “Sade” grubunda kalır; her sahne tema vurgusundan renk alır, hareketi azalt ayarına uyar.
+- **Toplantı grup listesi (2026-12-07):** bulut listesi (`toplanti_users/<uid>/rooms`) tek doğru; bir cihaz listesindeki grubu buluta KENDİLİĞİNDEN geri yüklemez (silineni diriltiyordu). Sadece gerçek katılım buluta yazılır.
+- **Canlı arka planlar sıralı (2026-12-07):** en iyiden zayıfa; ilk 8 görünür, gerisi “Daha fazla göster”de.

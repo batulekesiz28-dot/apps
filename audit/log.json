@@ -9422,5 +9422,39 @@
     "fix": "Sadece Ayarlar düğmesi bırakıldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T21:30:00+03:00",
+  "change": "Toplantı: silinen grup başka cihazda geri gelmiyor (bulut listesi canlı ve tek doğru), telefonda ataç menüsü düzeldi, arka plan bulanık + perdeli, yoğunluk/bulanıklık her arka planda, tıklayınca sahne tepkisi, sahneler en iyiden sıralı + “Daha fazla göster”, kurulumda arka plan önizlemesi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "PC'de silinen grup telefonda yine çıkıyordu: telefon kendi listesindeki grubu buluta geri yüklüyordu.",
+    "fix": "Buluta sadece gerçekten katılınan grup yazılır; liste onSnapshot ile canlı; bir kerelik temizlik (gonefix2)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Telefonda ataç menüsü açılır açılmaz kapanıyordu.",
+    "fix": "Belge tıklama kapatıcısı .ch-at'ı da hariç tutuyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Hareketli arka plan yazıların okunmasını zorlaştırıyordu.",
+    "fix": "Bulanıklık (varsayılan 3 px) + zemin renginde %34 perde."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Silme eşitlemesi gerçek iki cihazla denenmedi (buradan Firebase'e bağlanılamıyor)."
+   }
+  ]
  }
 ]

@@ -14,12 +14,30 @@ const Look=(()=>{
   /* en iyiden zayıfa sıralı (kullanıcı: “galaksi, ışık hızı, takımyıldızı çok iyi, ateş böceği meh”); ilk TOP tanesi görünür, gerisi “Daha fazla göster”de */
   const FX=[['galaksi','Galaksi'],['warp','Işık hızı'],['ag','Takımyıldız ağı'],['akim','Rüzgâr akımı'],['ipek','İpek dalgalar'],['retro','Retro ufuk'],
     ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['bocek','Ateş böcekleri']];
+  /* yazı tipi, köşeler, düğme ve balon stili (2026-12-07) — yazı tipleri Google Fonts'tan sadece seçilince iner (Türkçe harfli olanlar) */
+  const FONTS=[['','Sistem',''],['inter','Inter','Inter'],['geist','Geist','Geist'],['manrope','Manrope','Manrope'],['outfit','Outfit','Outfit'],['poppins','Poppins','Poppins'],
+    ['nunito','Nunito','Nunito'],['quick','Quicksand','Quicksand'],['grotesk','Space Grotesk','Space Grotesk'],['lora','Lora','Lora'],['playfair','Playfair','Playfair Display'],['mono','JetBrains Mono','JetBrains Mono']];
+  const RDS=[['sharp','Keskin'],['soft','Hafif'],['','Normal'],['round','Yuvarlak']];
+  const BSS=[['','Dolu'],['soft','Yumuşak'],['line','Çizgili'],['grad','Gradyan'],['glass','Cam'],['3d','Kabarık']];
+  const BBS=[['','Varsayılan'],['acc','Vurgu rengi'],['grad','Gradyan'],['line','Çizgili'],['glass','Cam']];
+  const PACKS=[['modern','Modern',{ff:'inter',rd:'',bs:'',bb:''}],['uzay','Uzay',{ff:'geist',rd:'',bs:'grad',bb:'grad',anim:'galaksi',p:'gece',acc:''}],
+    ['yumusak','Yumuşak',{ff:'nunito',rd:'round',bs:'soft',bb:'acc',p:'gul',acc:''}],['keskin','Keskin',{ff:'grotesk',rd:'sharp',bs:'line',bb:'line'}],
+    ['zarif','Zarif',{ff:'playfair',rd:'soft',bs:'glass',bb:'glass',p:'altin',acc:''}],['neon','Neon',{ff:'outfit',rd:'round',bs:'grad',bb:'grad',anim:'retro',p:'mor',acc:''}],
+    ['kod','Kodcu',{ff:'mono',rd:'sharp',bs:'line',bb:'line',anim:'matrix',p:'orman',acc:''}],['sakin','Sakin',{ff:'manrope',rd:'soft',bs:'soft',bb:'',anim:'ipek',p:'okyanus',acc:''}]];
+  const fam=k=>(FONTS.find(f=>f[0]===k)||FONTS[0])[2];
+  const gf=(fs,extra='')=>'https://fonts.googleapis.com/css2?'+fs.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+(extra?'':':wght@400;500;600;700')).join('&')+extra+'&display=swap';
+  function fontLink(id,href){let l=document.getElementById(id);if(!href){l?.remove();return}if(!l){l=document.createElement('link');l.id=id;l.rel='stylesheet';document.head.append(l)}if(l.href!==href)l.href=href}
+  /* ayar ekranındaki örnekler: sadece adların harfleri iner (text=) */
+  function fontPreviews(){const fs=FONTS.filter(f=>f[2]).map(f=>f[2]),tx=[...new Set((FONTS.map(f=>f[1]).join('')+PACKS.map(p=>p[1]).join('')+'Aa Merhaba!ğüşıöçİ').split(''))].join('');
+    fontLink('lkfpv',gf(fs,'&text='+encodeURIComponent(tx)))}
   const TOP=8,SADE_TOP=['','aurora','dalga'];let MORE=false;
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
-  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:3,amx:true,fz:1};
+  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.72,fz:1,ff:'',rd:'',bs:'',bb:''};
   let cfg={...D,...(get('toplanti:theme',{})||{})};
+  /* v2: imleç takibi varsayılan KAPALI (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”) */
+  if(!(cfg.v>=2)){cfg.amx=false;cfg.v=2}if(cfg.v<3){if(cfg.ab===3||cfg.ab==null)cfg.ab=0;cfg.v=3;put('toplanti:theme',cfg)}
   const save=()=>put('toplanti:theme',cfg);
   /* renk yardımcıları */
   const rgb=h=>{h=String(h||'').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16)||0;return[n>>16&255,n>>8&255,n&255]};
@@ -45,10 +63,12 @@ const Look=(()=>{
     for(const k in V)st.setProperty(k,V[k],'important');st.colorScheme=f>.5?'light':'dark';root.dataset.theme=f>.5?'light':'dark';root.classList.toggle('lk-light',f>.5);
     let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=bg;
     st.filter=cfg.br&&Math.abs(cfg.br-1)>.01?`brightness(${cfg.br})`:'';
-    try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-bl',(cfg.ab??3)+'px');
+    try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-rp',cfg.rp??.72);st.setProperty('--lk-bl',(cfg.ab??0)+'px');
+    const F=fam(cfg.ff);fontLink('lkfont',F?gf([F]):'');if(F)st.setProperty('--fontT',`"${F}",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`,'important');else st.removeProperty('--fontT');
+    for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
-  let FXH=null;const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:cfg.amx!==false});
+  let FXH=null;const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:cfg.amx===true});
   function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
     if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;
@@ -87,33 +107,50 @@ const Look=(()=>{
     <button type="button" class="lnk lk-more" data-lk="more" aria-expanded="${MORE}">${MORE?'Daha az göster':'Daha fazla göster'}</button></div>
     ${full&&cfg.anim?`<div class="lk-ctl">
       <label><span>Belirginlik</span><input type="range" data-lk="ao" min="0.2" max="1" step="0.05" value="${cfg.ao??1}" aria-label="Arka planın belirginliği"></label>
-      <label><span>Bulanıklık</span><input type="range" data-lk="ab" min="0" max="24" step="1" value="${cfg.ab??3}" aria-label="Arka planın bulanıklığı"></label>
+      <label><span>Yazı zemini</span><input type="range" data-lk="rp" min="0" max="1" step="0.02" value="${cfg.rp??.72}" aria-label="Yazıların arkasındaki buzlu zemin"></label>
+      <label><span>Bulanıklık</span><input type="range" data-lk="ab" min="0" max="24" step="1" value="${cfg.ab??0}" aria-label="Arka planın bulanıklığı"></label>
       <label><span>Yoğunluk</span><input type="range" data-lk="ad" min="0.3" max="2" step="0.05" value="${cfg.ad??1}" aria-label="Arka planın yoğunluğu"></label>
       ${isFx(cfg.anim)||cfg.anim==='kar'||cfg.anim==='kabarcik'?`<label><span>Hız</span><input type="range" data-lk="as" min="0.2" max="2.5" step="0.05" value="${cfg.as??1}" aria-label="Arka planın hızı"></label>`:''}
-      ${isFx(cfg.anim)?`<div class="lk-tg"><span>Fareyle etkileşim<small>İmleci izler, iter ya da çeker</small></span><button type="button" class="sw" role="switch" data-lk="amx" aria-checked="${cfg.amx!==false}" aria-label="Fareyle etkileşim"></button></div>`:''}
+      ${isFx(cfg.anim)?`<div class="lk-tg"><span>İmleci takip etsin<small>Tıklama her zaman çalışır: boş bir yere tıkla, sahne tepki versin</small></span><button type="button" class="sw" role="switch" data-lk="amx" aria-checked="${cfg.amx===true}" aria-label="İmleci takip etsin"></button></div>`:''}
       <button type="button" class="lnk" data-lk="a0">Varsayılana dön</button></div>`:''}`;
   function thumbs(el){if(!window.LookFX)return;const io=window.IntersectionObserver?new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting&&!c._h)c._h=LookFX.mount(c,c.dataset.fx,{thumb:1,sp:1,dn:1});else if(!e.isIntersecting&&c._h){c._h.stop();c._h=null}}}):null;
     $$('canvas[data-fx]',el).forEach(c=>io?io.observe(c):c._h=LookFX.mount(c,c.dataset.fx,{thumb:1}))}
+  const secPack=()=>`<div class="lk-pk">${PACKS.map(([k,n,o])=>{const P=PRE.find(x=>x[0]===(o.p||cfg.p))||pre(),on=['ff','rd','bs','bb'].every(x=>(cfg[x]||'')===(o[x]||''))&&(!o.anim||cfg.anim===o.anim);
+      return`<button type="button" class="lk-pc${on?' on':''}" data-lk="pack" data-v="${k}" aria-pressed="${on}" style="--tb:${P[2]};--ta:${P[3]};font-family:'${fam(o.ff)}',var(--fontT)" data-rd="${o.rd||''}" data-bs="${o.bs||''}"><i><b>Aa</b><em></em></i><span>${n}</span></button>`}).join('')}</div>`;
+  const secPrev=()=>`<div class="lk-pv" aria-hidden="true"><div class="lk-pvh"><span class="lk-pva">A</span><b>Ayşe</b><small>çevrimiçi</small></div>
+    <div class="lk-pvl"><p class="lk-pvb">Akşam görüşelim mi? 🎮</p><p class="lk-pvb me">Olur, 9'da arıyorum!</p></div>
+    <div class="lk-pvf"><span class="in lk-pvi">Mesaj</span><span class="lk-pvs">➤</span></div><div class="lk-pvc"><span class="btn pri sm">Katıl</span><span class="btn sec sm">Sonra</span></div></div>`;
+  const segOf=(k,L)=>`<div class="seg lk-seg lk-sg-${k}">${L.map(([v,n])=>`<button type="button" data-lk="${k}" data-v="${v}" aria-pressed="${(cfg[k]||'')===v}"${k==='rd'?` data-rd="${v}"`:''}>${n}</button>`).join('')}</div>`;
+  const secFont=()=>`<div class="lk-ff">${FONTS.map(([k,n,f])=>`<button type="button" class="lk-f${(cfg.ff||'')===k?' on':''}" data-lk="ff" data-v="${k}" aria-pressed="${(cfg.ff||'')===k}" style="font-family:${f?`'${f}',`:''}var(--fontT)"><b>Aa</b><span>${n}</span></button>`).join('')}</div>`;
+  const secBtn=()=>`<div class="lk-bs">${BSS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.bs||'')===v?' on':''}" data-lk="bs" data-v="${v}" aria-pressed="${(cfg.bs||'')===v}"><span class="btn pri sm" data-bs="${v}">${n}</span></button>`).join('')}</div>`;
+  const secBub=()=>`<div class="lk-bs">${BBS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.bb||'')===v?' on':''}" data-lk="bb" data-v="${v}" aria-pressed="${(cfg.bb||'')===v}"><p class="lk-pvb me" data-bb="${v}">${n}</p></button>`).join('')}</div>`;
   const secSize=()=>`<div class="seg lk-seg">${FZ.map(([v,n])=>`<button type="button" data-lk="fz" data-v="${v}" aria-pressed="${(cfg.fz||1)===v}" style="font-size:${Math.round(13*v)}px">${n}</button>`).join('')}</div>`;
   const secLang=()=>`<div class="seg lk-seg"><button type="button" data-lk="lang" data-v="tr" aria-pressed="${cfg.lang!=='en'}">🇹🇷 Türkçe</button><button type="button" data-lk="lang" data-v="en" aria-pressed="${cfg.lang==='en'}">🇬🇧 English</button></div>`;
   function secTb(){const T=typeof Chat!=='undefined'&&Chat.tb;if(!T)return'';const dk=typeof DKT!=='undefined'?DKT:[];
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
-  function paintSet(el){el.innerHTML=`<div class="lk-set">
-      <section class="lk-s"><h3>Tema</h3>${secTheme()}</section>
+  const NAV=[['st','Stiller'],['rk','Renk'],['yz','Yazı'],['dg','Düğmeler'],['ap','Arka plan'],['dg2','Diğer']];
+  function paintSet(el){fontPreviews();el.innerHTML=`<div class="lk-set">
+      <nav class="lk-nav">${NAV.map(([k,n])=>`<button type="button" data-lk="go" data-v="${k}">${n}</button>`).join('')}</nav>
+      <section class="lk-s lk-top" id="lk-st"><div class="lk-tp">${secPrev()}<div><h3>Hazır stiller <button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma</button></h3>${secPack()}<small class="hint">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra aşağıdan tek tek ayarlayabilirsin.</small></div></div></section>
+      <section class="lk-s" id="lk-rk"><h3>Tema</h3>${secTheme()}</section>
       <section class="lk-s"><h3>Gece / gündüz</h3>${secMode()}</section>
-      <section class="lk-s"><h3>Parlaklık</h3>${secBr()}</section>
-      <section class="lk-s"><h3>Hareketli arka plan <button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma</button></h3>${secAnim(1)}</section>
+      <section class="lk-s" id="lk-yz"><h3>Yazı tipi</h3>${secFont()}</section>
       <section class="lk-s"><h3>Yazı boyutu</h3>${secSize()}</section>
+      <section class="lk-s" id="lk-dg"><h3>Köşeler</h3>${segOf('rd',RDS)}</section>
+      <section class="lk-s"><h3>Düğme stili</h3>${secBtn()}</section>
+      <section class="lk-s"><h3>Mesaj balonun</h3>${secBub()}</section>
+      <section class="lk-s" id="lk-ap"><h3>Hareketli arka plan</h3>${secAnim(1)}</section>
+      <section class="lk-s" id="lk-dg2"><h3>Parlaklık</h3>${secBr()}</section>
       <section class="lk-s"><h3>Dil · Language</h3>${secLang()}</section>
       <section class="lk-s"><h3>Araç çubukları</h3>${secTb()}</section>
       <section class="lk-s"><button type="button" class="btn sec" data-lk="onb">✨ Kurulumu yeniden göster</button> <button type="button" class="btn sec" data-lk="news">📰 Yenilikler</button></section></div>`;
     try{Chat.tb.wire(el)}catch{}thumbs(el)}
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
     if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();return}
-    if(k==='ao'||k==='as'||k==='ad'||k==='ab'){cfg[k]=+t.value;save();apply();return}}
+    if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();return}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='amx')set({amx:cfg.amx===false});else if(k==='a0')set({as:1,ad:1,ao:1,ab:3,amx:true});
+    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){$('#lk-'+v)?.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});return}else if(k==='amx')set({amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
     else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});

@@ -251,3 +251,4 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Toplantı hareketli arka planlar (2026-12-07):** çizimli sahneler `lookfx.js`'te, CSS olanlar “Sade” grubunda kalır; her sahne tema vurgusundan renk alır, hareketi azalt ayarına uyar.
 - **Toplantı grup listesi (2026-12-07):** bulut listesi (`toplanti_users/<uid>/rooms`) tek doğru; bir cihaz listesindeki grubu buluta KENDİLİĞİNDEN geri yüklemez (silineni diriltiyordu). Sadece gerçek katılım buluta yazılır.
 - **Canlı arka planlar sıralı (2026-12-07):** en iyiden zayıfa; ilk 8 görünür, gerisi “Daha fazla göster”de.
+- **Toplantı hareketli arka plan etkileşimi (2026-12-07):** imleç takibi varsayılan KAPALI; etkileşim tıklamayla (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”). Arka plan açıkken yazılar buzlu zeminde.

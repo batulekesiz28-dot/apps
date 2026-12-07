@@ -31,7 +31,7 @@ const LookFX=(()=>{
     /* Galaksi: üç kollu sarmal, merkez yavaş döner; dış kollar daha yavaş (gerçek galaksi gibi) */
     galaksi:{op:.95,click(S){S.kv=(S.kv||0)+2.2},init(S){const n=cnt(S,1600,250);S.st=Array.from({length:n},()=>{const r=Math.pow(R(),1.7),arm=Math.floor(R()*3);return{r,a:arm*TAU/3+r*5.2+(R()-.5)*(.9-r*.5),z:R(),s:R()*1.3+.3}});
         S.bgst=Array.from({length:cnt(S,140,20)},()=>({x:R(),y:R(),s:R()*1.2+.2,p:R()*TAU}))},
-      frame(S,dt,t){const c=S.c,{w,h}=S,cx=w/2+S.mx*w*.04,cy=h/2+S.my*h*.04,rad=Math.min(w,h)*.62;c.clearRect(0,0,w,h);
+      frame(S,dt,t){const c=S.c,{w,h}=S,wide=!S.thumb&&w>1000,cx=w*(wide?.76:.5)+S.mx*w*.04,cy=h*(wide?.6:.5)+S.my*h*.04,rad=Math.min(w,h)*(wide?.7:.62);c.clearRect(0,0,w,h);
         for(const b of S.bgst){c.fillStyle=css(P.ink,.25+.25*Math.sin(t*1.5+b.p));c.fillRect(b.x*w,b.y*h,b.s,b.s)}
         c.save();c.translate(cx,cy);c.rotate(-.35);c.scale(1,.5);const core=c.createRadialGradient(0,0,0,0,0,rad*.7);core.addColorStop(0,css(mixc(P.warm,[255,255,255],.4),.6));core.addColorStop(.12,css(P.warm,.3));core.addColorStop(.45,css(P.c2,.1));core.addColorStop(1,css(P.acc,0));c.fillStyle=core;c.fillRect(-rad,-rad*2,rad*2,rad*4);c.restore();
         c.globalCompositeOperation='lighter';S.sx=(S.sx||0)+(S.kv||0)*dt;S.kv=(S.kv||0)*Math.pow(.3,dt);const rot=t*.05*S.sp+S.sx,cs=Math.cos(-.35),sn=Math.sin(-.35);

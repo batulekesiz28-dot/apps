@@ -9456,5 +9456,25 @@
     "text": "Silme eşitlemesi gerçek iki cihazla denenmedi (buradan Firebase'e bağlanılamıyor)."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T22:30:00+03:00",
+  "change": "Toplantı › Kişiselleştir: canlı önizleme, 8 hazır stil, 12 yazı tipi, köşeler, düğme stili, mesaj balonu stili, bölüm gezinmesi. Hareketli arka planda yazılar buzlu zeminde (Yazı zemini ayarı), galaksi sağa kaydı, imleç takibi varsayılan kapalı (tıklama tepkisi kalır), bulanıklık varsayılan 0.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Hareketli arka plan yazıları okunmaz yapıyordu, galaksi içeriğin altında kalıyordu.",
+    "fix": "Ana sayfa ve ayarlar içeriği buzlu cam zeminde; galaksi geniş ekranda sağ alta."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Yazı tipleri Google Fonts'tan iniyor; burada denenemedi (ağ kapalı), sistem yazısına düşüyor."
+   }
+  ]
  }
 ]

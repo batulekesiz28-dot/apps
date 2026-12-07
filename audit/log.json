@@ -9363,5 +9363,18 @@
     "fix": "Renkler küçük harfle kaydediliyor; eski kayıtlar da okunuyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T15:10:00+03:00",
+  "change": "Toplantı: mesajın hizasına çift tık artık yanıtlıyor; sol kenar çubuğunun altına profil + ⚙️ Ayarlar şeridi; araç çubuğu ayarında her değişiklikte biriken dinleyiciler giderildi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "open",
+    "text": "Araç çubuğu seçeneklerini değiştirince uygulama çöküyor (kullanıcı). Playwright'ta yeniden üretilemedi; biriken dinleyiciler düzeltildi, sürerse ayrıntı gerekiyor."
+   }
+  ]
  }
 ]

@@ -788,7 +788,7 @@ const Chat=(()=>{
   function tbSet(k,arr){const t=tbGet();t[k]=arr;put('toplanti:tb',t);tbApply();try{window.tbDock?.()}catch{}}
   function tbApply(){const t=tbGet();if(V.el.f)$$('[data-tb]',V.el.f).forEach(b=>b.classList.toggle('tb-h',t.c.includes(b.dataset.tb)));if(V.el.head)$$('[data-tbh]',V.el.head).forEach(b=>b.classList.toggle('tb-h',t.h.includes(b.dataset.tbh)))}
   function tbRows(k,L){const t=tbGet()[k];return L.map(([key,n,e])=>`<label class="tb-r"><span>${e}</span><b>${n}</b><input type="checkbox" data-tbk="${k}" value="${key}"${t.includes(key)?'':' checked'}><i></i></label>`).join('')}
-  function tbWire(root){root.addEventListener('change',e=>{const x=e.target.closest('[data-tbk]');if(!x)return;const k=x.dataset.tbk,hid=$$(`[data-tbk="${k}"]`,root).filter(i=>!i.checked).map(i=>i.value);tbSet(k,hid)})}
+  function tbWire(root){if(root._tbw)return;root._tbw=1;root.addEventListener('change',e=>{const x=e.target.closest('[data-tbk]');if(!x)return;const k=x.dataset.tbk,hid=$$(`[data-tbk="${k}"]`,root).filter(i=>!i.checked).map(i=>i.value);tbSet(k,hid)})}
   function tbEdit(anchor){const p=pop(`<div class="tb-ed"><b class="ch-lsh">Araç çubuğu</b><small class="ch-lkh">Yazma çubuğunda görünenler</small>${tbRows('c',TBC)}<small class="ch-lkh">Sohbetin üst çubuğu</small>${tbRows('h',TBH)}<small class="tb-n">Kapattıkların + ve ⋯ menüsünde durur. Görüşme çubuğu: Ayarlar → Kişiselleştir.</small></div>`,anchor,'ch-tbp');tbWire(p)}
   /* hızlı biçim: seçili yazıyı sar */
   function wrapSel(m){const ta=V.el.ta;if(!ta)return;const a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b)||'yazı';ta.value=v.slice(0,a)+m+sel+m+v.slice(b);ta.setSelectionRange(a+m.length,a+m.length+sel.length);ta.focus();ta.dispatchEvent(new Event('input'))}
@@ -911,11 +911,11 @@ const Chat=(()=>{
   document.addEventListener('selectionchange',()=>{if(V.selWait&&getSelection()?.isCollapsed){V.selWait=0;sched(V.code)}});
   document.addEventListener('click',e=>{const sb=e.target.closest('.ch-selb [data-sl]');if(sb){e.preventDefault();e.stopPropagation();selAct(sb.dataset.sl,sb);return}
     if(!V.sel||!V.el.list?.contains(e.target))return;e.preventDefault();e.stopPropagation();if(Date.now()-lpAt<700)return;const r=e.target.closest('.ch-m[data-id]');if(r&&!r.classList.contains('ch-tyb'))selToggle(r.dataset.id)},true);
-  /* WhatsApp gibi: mesajın hizasında (balonun dışında, solda/sağda boş yer, avatar) çift tık / çift dokunuş → o mesajla seçim başlar */
+  /* mesajın hizasında (balonun dışında, solda/sağda boş yer, avatar) çift tık / çift dokunuş → o mesajı YANITLA (kullanıcı isteği; seçim: basılı tut / sağ tık menüsü › Seç) */
   let dt0={id:'',t:0,x:0,y:0};
   document.addEventListener('click',e=>{if(V.sel)return;const r=e.target.closest('.ch-list .ch-m[data-id]');if(!r||r.classList.contains('ch-tyb'))return;
     if(e.target.closest('.ch-b,.ch-n,.ch-act,a,button,input,textarea,label,video,audio,iframe,img'))return;const id=r.dataset.id,t=Date.now();
-    if(dt0.id===id&&t-dt0.t<450&&Math.hypot(e.clientX-dt0.x,e.clientY-dt0.y)<36){dt0.id='';e.preventDefault();getSelection()?.removeAllRanges();selStart(id);return}dt0={id,t,x:e.clientX,y:e.clientY}},true);
+    if(dt0.id===id&&t-dt0.t<450&&Math.hypot(e.clientX-dt0.x,e.clientY-dt0.y)<36){dt0.id='';e.preventDefault();getSelection()?.removeAllRanges();const m=room(V.code).msgs.get(id);if(m&&!m.x){setReply(m);V.el.ta?.focus();const bw=r.querySelector('.ch-b');if(bw&&!RM())bw.animate([{translate:'0 0'},{translate:(r.classList.contains('me')?'-':'')+'14px 0'},{translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}return}dt0={id,t,x:e.clientX,y:e.clientY}},true);
   addEventListener('popstate',()=>{if(V.sel)selEnd(true)});
   document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-aci]');if(b){e.preventDefault();acPick(+b.dataset.aci)}},true);
   /* olaylar (görünüm içi) */

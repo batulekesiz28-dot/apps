@@ -236,3 +236,8 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Tarihler gerçek tarih (2026-12-07, kullanıcı: “update logda tarihler yanlış”):** Yenilikler (`news.js` `d`/`v`) ve `audit/log.json` `at` alanına bugünün GERÇEK tarihini yaz (sistem saati / commit zamanı) — ileri tarih uydurma.
 - **Yana kaydırma yok (2026-12-07):** emoji/GIF panellerinde yatay kaydırma istenmiyor; satırlar sarar ya da sığar.
 - **Mesaj gitmiyor araştırması için not (2026-12-07):** canlı kural nim/dab/nc/bd'yi TANIYOR (kontrol edildi). Ad rengi büyük harfle yazılıyordu → kural reddediyordu (profilde yedek yol vardı, mesajları etkilemez); düzeltildi.
+## Toplantı: hizada çift tık = yanıtla (2026-12-10)
+- Kullanıcı netleştirdi: mesajın hizasına çift tık **yanıt** olsun, seçim değil. Seçim basılı tut / sağ tık menüsünde “Seç”.
+- Ayarlar düğmesi masaüstünde görünmüyordu (üstteki ⚙️ sadece telefonda) → Discord gibi kenar çubuğu altına “ben + ⚙️” şeridi.
+- “Araç çubuğunu seçince uygulama çöküyor”: burada yeniden üretilemedi; bulunan tek sorun her ayar değişikliğinde biriken `change` dinleyicileriydi (düzeltildi). Sürerse kullanıcıdan ne olduğunu (beyaz ekran / donma / hata) sor.
+

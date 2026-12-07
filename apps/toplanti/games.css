@@ -49,3 +49,36 @@
 .ch-gmb{font-size:17px}
 @media (prefers-reduced-motion:reduce){.gm-xox button,.gm-c4 i,.gm-tr i{animation:none!important}}
 html[data-motion=off] .gm-xox button,html[data-motion=off] .gm-c4 i,html[data-motion=off] .gm-tr i{animation:none!important}
+
+/* Kibrit (Nim) */
+.gm-nim{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 2px}
+.gm-nr{display:flex;gap:4px;justify-content:center;min-height:52px}
+.gm-nim button,.gm-nim span{width:22px;height:52px;display:grid;place-items:end center;border-radius:6px;padding:0 0 2px}
+.gm-nim i{position:relative;display:block;width:5px;height:42px;border-radius:2px;background:linear-gradient(#e9c98f,#c99a55)}
+.gm-nim i::before{content:"";position:absolute;left:50%;top:-5px;translate:-50% 0;width:9px;height:12px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 40% 35%,#ff7a6b,#c8281c)}
+.gm-nim button:not(:disabled){cursor:pointer}.gm-nim button:not(:disabled):hover{background:rgba(255,255,255,.06)}
+.gm-nim .gm-nr button:not(:disabled):hover i,.gm-nim .gm-nr button:not(:disabled):hover~button i{opacity:.28;translate:0 -4px;transition:opacity .12s,translate .15s}
+.gm-nim span.gone i{opacity:.08}.gm-nim span.gone.nw i{animation:gmTake .45s ease-out both}
+@keyframes gmTake{from{opacity:1;translate:0 0}to{opacity:.08;translate:0 -14px;rotate:18deg}}
+.gm-nl{margin:4px 0 0;text-align:center;font-size:12.5px;color:var(--ink2)}
+/* Kutu Kapmaca */
+.gm-dab{display:grid;grid-template-columns:10px 1fr 10px 1fr 10px 1fr 10px;grid-template-rows:10px 1fr 10px 1fr 10px 1fr 10px;width:min(230px,100%);aspect-ratio:1;margin:6px auto 0}
+.gm-dab .d{width:10px;height:10px;border-radius:50%;background:var(--ink2)}
+.gm-dab .h,.gm-dab .v{display:block;border-radius:4px;padding:0;min-width:0;min-height:0}
+.gm-dab button.h,.gm-dab button.v{position:relative;background:none}
+.gm-dab button.h::after,.gm-dab button.v::after{content:"";position:absolute;border-radius:3px;background:rgba(255,255,255,.08);transition:background .12s}
+.gm-dab button.h::after{left:2px;right:2px;top:3px;bottom:3px}.gm-dab button.v::after{top:2px;bottom:2px;left:3px;right:3px}
+.gm-dab button.h{margin:-8px 0;padding:8px 0}.gm-dab button.v{margin:0 -8px;padding:0 8px}
+.gm-dab button:not(:disabled):hover::after{background:var(--acc)}.gm-dab button:not(:disabled){cursor:pointer}
+.gm-dab b.h{margin:3px 2px}.gm-dab b.v{margin:2px 3px}
+.gm-dab b.a,.gm-dab .q.a{background:#5B8CFF}.gm-dab b.b,.gm-dab .q.b{background:#F0609E}
+.gm-dab .q{display:grid;place-items:center;margin:3px;border-radius:6px;font-weight:700;font-size:15px;color:#fff}
+.gm-dab .q.a,.gm-dab .q.b{opacity:.85}.gm-dab .nw{animation:gmPop .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gmPop{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+.gm-da{color:#8FB0FF;font-weight:600}.gm-db{color:#F590BC;font-weight:600}
+@media (prefers-reduced-motion:reduce){.gm-nim span.gone.nw i,.gm-dab .nw{animation:none}}
+.gm-b.gm-dab button.h,.gm-b.gm-dab button.v{background:none;box-shadow:none;border:0;aspect-ratio:auto;width:auto;height:auto}
+.gm-b.gm-dab button:disabled::after{background:rgba(255,255,255,.05)}
+.gm-nim span.gone i{opacity:.05}
+.gm-dab button.h::after{left:4px;right:4px;top:50%;bottom:auto;height:4px;translate:0 -50%}.gm-dab button.v::after{top:4px;bottom:4px;left:50%;right:auto;width:4px;translate:-50% 0}
+.gm-dab button:not(:disabled):hover::after{height:6px}.gm-dab button.v:not(:disabled):hover::after{width:6px;height:auto}

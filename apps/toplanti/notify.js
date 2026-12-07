@@ -74,6 +74,9 @@ const Bil=(()=>{
   /* aralık içinde gelenler YUTULMAZ: aralık bitince en sonuncusu (birden çoksa “N yeni mesaj”) gönderilir — eskiden art arda yazılan
      mesajlarda sadece ilki bildirim oluyordu */
   const PEND=new Map();
+  /* ileri tarihli bildirim (aktarıcı dakikada bir gönderir; uygulama kapalıyken de gelir). cancel → iptal */
+  async function later(topic,at,o){if(!/^tp[a-z0-9]{18,40}$/.test(topic||''))return false;const R=await relay();if(!R)return false;
+    try{const r=await jpost(R.url+'/later',{topic,at,key:String(o.key||'').slice(0,80),cancel:!!o.cancel,title:String(o.title||'Toplantı').slice(0,80),message:String(o.body||'').slice(0,300),priority:o.prio||4,click:o.url||''});return r.ok}catch{return false}}
   async function ping(topic,o){if(!/^tp[a-z0-9]{18,40}$/.test(topic||''))return false;const key=topic+'|'+(o.key||'');const gap=o.gap??30e3,since=Date.now()-(last.get(key)||0);
     if(since<gap){const p=PEND.get(key)||{n:0};p.n++;p.o=o;if(!p.t)p.t=setTimeout(()=>{PEND.delete(key);last.delete(key);ping(topic,{...p.o,gap:0,body:p.n>1?`${p.n} yeni mesaj · ${p.o.body||''}`:p.o.body})},gap-since+50);PEND.set(key,p);return true}
     last.set(key,Date.now());
@@ -106,15 +109,17 @@ const Bil=(()=>{
       if(!res.ok)return{ok:false,why:'Bildirim sunucusu kaydı almadı ('+res.status+'). Biraz sonra tekrar dene.'};
       put('toplanti:push',{on:true,at:Date.now(),ep:j.endpoint,tp:p.topic,via:R?R.url:'ntfy'});try{People.syncNt?.()}catch{}return{ok:true}}
     catch(e){return{ok:false,why:'Açılamadı: '+(e?.message||e)}}}
-  async function pushOff(){const c=pushCfg();put('toplanti:push',{on:false,at:0});
+  async function pushOff(){const c=pushCfg();put('toplanti:push',{on:false,at:0,off:true}); /* off: kullanıcı kendisi kapattı → kendiliğinden açılmaz */
     try{const r=await navigator.serviceWorker.getRegistration(swScope.href),s=await r?.pushManager.getSubscription();
       if(s){const R=await relay();if(R)await jpost(R.url+'/unsub',{topic:ph().topic,endpoint:s.endpoint}).catch(()=>{});
         await fetch('https://ntfy.sh/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});await s.unsubscribe()}}catch{}return c}
   /* kayıt ntfy'da 60 gün, aktarıcıda 90 gün: günde bir yenile; konu değiştiyse (başka cihazın konusunu benimsedik) ya da aktarıcı yeni
      kurulduysa (via değişti → yeni anahtarla yeniden abone) hemen */
-  async function pushKeep(force){const c=pushCfg();if(!c.on||!pushCan()||perm()!=='granted')return;const R=await relay();
+  async function pushKeep(force){const c=pushCfg();if(!pushCan()||perm()!=='granted')return;
+    /* kurulumsuz: izin zaten verilmişse ve kullanıcı kapatmadıysa arka plan bildirimi kendiliğinden açılır (uygulama kapalıyken de arama çalar) */
+    if(!c.on){if(c.off)return;return pushOn()}const R=await relay();
     if(!force&&Date.now()-c.at<20*3600e3&&c.tp===ph().topic&&(c.via||'ntfy')===(R?R.url:'ntfy'))return;await pushOn()}
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

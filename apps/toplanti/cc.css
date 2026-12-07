@@ -32,3 +32,8 @@ html[data-motion=off] .cc-r,html[data-motion=off] .cc-r.out{animation:none}
 .tr-lg{align-self:flex-start;display:inline-flex;width:auto}.tr-lg button{flex:none;padding:0 16px;white-space:nowrap}
 .trs .sh-b{padding-top:12px}.trs .sh-h b{flex:1;font-size:19px;font-weight:650}
 @media (max-width:700px){.cc-x{font-size:15.5px}.cc-r>b{font-size:13px;min-width:0}.ccap{padding:8px 12px}.stage.focus .ccap{width:calc(100% - 20px);translate:-50% 0;bottom:110px}}
+/* benim için not al */
+.tr-nt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--sf);font-size:13.5px;cursor:pointer}
+.tr-nt input{margin-top:2px;width:18px;height:18px;accent-color:var(--acc);flex:none}.tr-nt small{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
+.tr-far{border-left:3px solid var(--acc)}
+.tr-a .btn{white-space:nowrap}

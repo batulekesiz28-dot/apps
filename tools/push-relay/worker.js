@@ -3,6 +3,11 @@
    - POST /sub   {topic, sub:{endpoint,keys:{p256dh,auth}}}  → konunun cihaz listesine ekle (KV, en çok 12 cihaz)
    - POST /unsub {topic, endpoint}                            → listeden çıkar
    - POST /send  {topic, title, message, priority, click, icon} → o konudaki bütün cihazlara Web Push (RFC 8291 aes128gcm + VAPID)
+   - POST /later {topic, at (ms), key, title, message, priority, click} → o dakikada gönder (planlı toplantı/etkinlik hatırlatması);
+                 {topic, at, key, cancel:true} → iptal. Kova KV 'q:<dakika>'; zamanlayıcı (cron, dakikada bir) şimdiki + son 2 dakikanın kovasını gönderip siler.
+   - GET  /turn  → Cloudflare TURN (Realtime) geçici kimlik bilgileri {iceServers, ttl} — sadece izinli sitelerden.
+                 Gizliler (depoya YAZILMAZ): TURN_KEY_ID, TURN_KEY_TOKEN (Cloudflare panosu → Realtime → TURN Server → Create).
+                 Yoksa {none:true} → uygulama sadece STUN ile dener (çoğu ağda yeter; okul/şirket ağlarında TURN gerekir).
    - GET  /key   → VAPID açık anahtarı
    Push içeriği ntfy biçimindedir ({event:'message',message:{…}}) → sw.js (tpPush) değişmeden gösterir.
    Konu (tp + 18–40 harf) şifre gibidir: bilen bildirim atabilir; profildeki “nt” alanı sadece arkadaşlara açıktır.
@@ -47,12 +52,30 @@ export async function push(sub,payload,privJwk,o={}){const body=await encrypt(su
 const subOK=s=>s&&typeof s.endpoint==='string'&&/^https:\/\//.test(s.endpoint)&&s.endpoint.length<1200&&s.keys&&typeof s.keys.p256dh==='string'&&s.keys.p256dh.length<200&&typeof s.keys.auth==='string'&&s.keys.auth.length<60;
 const str=(v,n)=>String(v??'').slice(0,n);
 
-export default{async fetch(req,env){const o=req.headers.get('Origin')||'';const okO=ORIGINS.some(r=>r.test(o));
+/* bir konunun bütün cihazlarına gönder; ölü abonelikleri temizle */
+async function sendTopic(env,priv,topic,d){const kk='sub:'+topic;let list=[];try{list=JSON.parse(await env.SUBS.get(kk)||'[]')}catch{}
+  if(!list.length)return{ok:true,sent:0,none:true};const pr=Math.min(5,Math.max(1,d.priority|0||3));
+  const payload=JSON.stringify({event:'message',message:{title:str(d.title,80)||'Toplantı',message:str(d.message,300)||' ',priority:pr,click:/^https?:\/\//.test(d.click||'')?str(d.click,500):undefined,icon:/^https:\/\//.test(d.icon||'')?str(d.icon,500):undefined}});
+  const res=await Promise.all(list.map(s=>push(s,payload,priv,{urgent:pr>=4,ttl:pr>=5?60:86400}).then(r=>r.status).catch(()=>0)));
+  const dead=list.filter((s,i)=>res[i]===404||res[i]===410);
+  if(dead.length){list=list.filter(s=>!dead.includes(s));await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400})}
+  return{ok:res.some(s=>s>=200&&s<300),sent:res.filter(s=>s>=200&&s<300).length,res}}
+/* zamanlanmış gönderimler: şimdiki + kaçırılmış son 2 dakika */
+async function runDue(env){const priv=JSON.parse(env.VAPID_PRIV),m0=Math.floor(Date.now()/60000);let n=0;
+  for(let m=m0-2;m<=m0;m++){const k='q:'+m,raw=await env.SUBS.get(k);if(!raw)continue;await env.SUBS.delete(k);let l=[];try{l=JSON.parse(raw)}catch{}
+    for(const x of l){try{const r=await sendTopic(env,priv,x.topic,x);n+=r.sent||0}catch{}}}
+  return n}
+export default{async scheduled(ev,env,ctx){ctx.waitUntil(runDue(env))},
+  async fetch(req,env){const o=req.headers.get('Origin')||'';const okO=ORIGINS.some(r=>r.test(o));
   const H={'Access-Control-Allow-Origin':okO?o:'https://batulekesiz28-dot.github.io','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400','Vary':'Origin','Content-Type':'application/json'};
   const J=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:H});
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:H});
   const u=new URL(req.url),priv=JSON.parse(env.VAPID_PRIV);
   if(u.pathname==='/key')return J({key:b64u(cat(new Uint8Array([4]),ub64(priv.x),ub64(priv.y)))});
+  if(u.pathname==='/turn'){if(!okO)return J({err:'origin'},403);if(!env.TURN_KEY_ID||!env.TURN_KEY_TOKEN)return J({none:true});
+    try{const r=await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,{method:'POST',headers:{Authorization:'Bearer '+env.TURN_KEY_TOKEN,'content-type':'application/json'},body:JSON.stringify({ttl:43200})});
+      const j=await r.json().catch(()=>({}));const s=Array.isArray(j.iceServers)?j.iceServers:j.iceServers?[j.iceServers]:[];
+      return s.length?J({iceServers:s,ttl:43200}):J({err:'turn',st:r.status},502)}catch{return J({err:'turn'},502)}}
   if(req.method!=='POST')return J({ok:true,name:'toplanti-push'});
   if(!okO)return J({err:'origin'},403);
   let d;try{d=await req.json()}catch{return J({err:'json'},400)}
@@ -62,11 +85,11 @@ export default{async fetch(req,env){const o=req.headers.get('Origin')||'';const 
     list=list.filter(x=>x.endpoint!==d.sub.endpoint);list.push({endpoint:d.sub.endpoint,keys:{p256dh:d.sub.keys.p256dh,auth:d.sub.keys.auth},at:Date.now()});
     list=list.slice(-12);await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400});return J({ok:true,n:list.length})}
   if(u.pathname==='/unsub'){const n=list.length;list=list.filter(x=>x.endpoint!==d.endpoint);if(list.length!==n)await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400});return J({ok:true})}
-  if(u.pathname==='/send'){if(!list.length)return J({ok:true,sent:0,none:true});
-    const pr=Math.min(5,Math.max(1,d.priority|0||3));
-    const payload=JSON.stringify({event:'message',message:{title:str(d.title,80)||'Toplantı',message:str(d.message,300)||' ',priority:pr,click:/^https?:\/\//.test(d.click||'')?str(d.click,500):undefined,icon:/^https:\/\//.test(d.icon||'')?str(d.icon,500):undefined}});
-    const res=await Promise.all(list.map(s=>push(s,payload,priv,{urgent:pr>=4,ttl:pr>=5?60:86400}).then(r=>r.status).catch(()=>0)));
-    const dead=list.filter((s,i)=>res[i]===404||res[i]===410);
-    if(dead.length){list=list.filter(s=>!dead.includes(s));await env.SUBS.put(kk,JSON.stringify(list),{expirationTtl:90*86400})}
-    return J({ok:res.some(s=>s>=200&&s<300),sent:res.filter(s=>s>=200&&s<300).length,res})}
+  if(u.pathname==='/send')return J(await sendTopic(env,priv,d.topic,d));
+  if(u.pathname==='/later'){const at=+d.at,key=str(d.key,80);if(!key||!(at>Date.now()-60e3)||at>Date.now()+40*86400e3)return J({err:'at'},400);
+    const qk='q:'+Math.floor(at/60000);let q=[];try{q=JSON.parse(await env.SUBS.get(qk)||'[]')}catch{}
+    q=q.filter(x=>!(x.topic===d.topic&&x.key===key));
+    if(!d.cancel){if(q.length>=300)return J({err:'full'},429);q.push({topic:d.topic,key,title:str(d.title,80),message:str(d.message,300),priority:Math.min(5,Math.max(1,d.priority|0||4)),click:/^https?:\/\//.test(d.click||'')?str(d.click,500):''})}
+    if(q.length)await env.SUBS.put(qk,JSON.stringify(q),{expirationTtl:Math.max(3600,Math.ceil((at-Date.now())/1000)+86400)});else await env.SUBS.delete(qk);
+    return J({ok:true,n:q.length})}
   return J({err:'path'},404)}};

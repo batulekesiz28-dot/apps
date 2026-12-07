@@ -104,3 +104,6 @@ html.lk-light .lk-cal{background:#fff}
 .nws-f{padding:14px 28px 22px;display:flex;justify-content:flex-end}
 @media (max-width:560px){.nws-c{border-radius:24px 24px 0 0;max-height:90dvh}.nws-hd{padding:24px 20px 6px}.nws-b{padding:6px 20px 10px}.nws-f{padding:12px 20px calc(16px + env(safe-area-inset-bottom))}.nws-f .btn{flex:1}}
 @media (prefers-reduced-motion:reduce){.nws-c,.nws-s li{animation:none}}
+
+/* Atla da parmakla rahat basılsın (telefon ≥40px) */
+.onb-f [data-ob=skip]{min-height:40px;padding:0 8px}

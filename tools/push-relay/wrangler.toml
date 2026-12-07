@@ -7,3 +7,7 @@ workers_dev = true
 [[kv_namespaces]]
 binding = "SUBS"
 id = "3c3202ca20be400aac6feb9b578612c1"
+
+# planlı hatırlatmalar: dakikada bir (KV q:<dakika> kovası)
+[triggers]
+crons = ["* * * * *"]

@@ -1,10 +1,16 @@
-/* Toplantı — sohbette mini oyunlar (Games): XOX, Dört Bağla, Taş Kağıt Makas.
+/* Toplantı — sohbette mini oyunlar (Games): XOX, Dört Bağla, Taş Kağıt Makas, Kibrit (Nim), Kutu Kapmaca.
+   Kibrit: b = 4 sıranın kalan kibrit sayısı ("1357"); bir sıradan istediğin kadar al; SON kibriti alan kaybeder.
+   Kutu Kapmaca: 4×4 nokta; b = 24 çizgi (0–11 yatay r*3+c, 12–23 dikey 12+r*4+c; '.' boş, '0'/'1' çizen) + 9 kare (sahibi);
+   kareyi kapatan bir daha oynar, çok kare alan kazanır (9 kare → berabere olmaz).
    Oyun bir mesajdır: k:'game', g:{t tür, p:[uidA,uidB], n:[adA,adB], b tahta, x sıra (0|1), w kazanan uid | 'd' berabere | '', sc skor, m seçimler (TKM)}.
    Hamle = aynı mesajın g alanını Firestore işlemiyle (transaction) güncellemek → iki tarafta da anında görünür (Chat.gameTx).
    Grupta ikinci oyuncu “Katıl”a basan ilk kişi olur. Bitince kazanan kartta kalır; sohbetin skoru = en son biten oyunun sc'si
    (her sonuç bir öncekinin üstüne eklenir: {uid: galibiyet, d: berabere}). Global const (window'a yazılmaz); chat.js'ten sonra yüklenir. */
 const Games=(()=>{
-  const T={xox:{n:'XOX',d:'Üç taşı yan yana diz',ic:'⭕',b:'.........'},c4:{n:'Dört Bağla',d:'Dört taşı hizala',ic:'🔴',b:'.'.repeat(42)},tkm:{n:'Taş Kağıt Makas',d:'İkiniz aynı anda seçin',ic:'✊',b:''}};
+  const T={xox:{n:'XOX',d:'Üç taşı yan yana diz',ic:'⭕',b:'.........'},c4:{n:'Dört Bağla',d:'Dört taşı hizala',ic:'🔴',b:'.'.repeat(42)},tkm:{n:'Taş Kağıt Makas',d:'İkiniz aynı anda seçin',ic:'✊',b:''},
+    nim:{n:'Kibrit',d:'Sırayla kibrit al — sonuncuyu alan kaybeder',ic:'🔥',b:'1357'},dab:{n:'Kutu Kapmaca',d:'Çizgi çek, kareyi kapatan alır',ic:'🟦',b:'.'.repeat(33)}};
+  /* kutu kapmaca: karenin 4 kenarı */
+  const DAB=[0,1,2,3,4,5,6,7,8].map(k=>{const r=Math.floor(k/3),c=k%3;return[r*3+c,(r+1)*3+c,12+r*4+c,12+r*4+c+1]});
   const K={r:['✊','Taş'],p:['✋','Kağıt'],s:['✌️','Makas']},BEAT={r:'s',p:'r',s:'p'};
   const L3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -33,6 +39,12 @@ const Games=(()=>{
   function move(code,id,g,i){const s=seat(g);if(g.w||s<0||!g.p[1]||g.x!==s)return null;
     if(g.t==='xox'){if(g.b[i]!=='.')return null;g.b=g.b.slice(0,i)+mark('xox',s)+g.b.slice(i+1);const r=xoxWin(g.b);if(r)return finish(code,id,g,r[0]==='d'?'d':g.p['XO'.indexOf(r[0])])}
     else if(g.t==='c4'){let r=-1;for(let y=5;y>=0;y--)if(g.b[y*7+i]==='.'){r=y;break}if(r<0)return null;const k=r*7+i;g.b=g.b.slice(0,k)+mark('c4',s)+g.b.slice(k+1);const w=c4Win(g.b);if(w)return finish(code,id,g,w[0]==='d'?'d':g.p['RY'.indexOf(w[0])])}
+    else if(g.t==='nim'){const r=Math.floor(i/8),j=i%8,n=+g.b[r];if(!(r>=0&&r<4)||!(j>=0&&j<n))return null;g.b=g.b.slice(0,r)+j+g.b.slice(r+1);
+      if(/^0+$/.test(g.b))return finish(code,id,g,g.p[1-s])} /* sonuncuyu alan kaybeder */
+    else if(g.t==='dab'){if(!(i>=0&&i<24)||g.b[i]!=='.')return null;const ch=String(s);let b=g.b.slice(0,i)+ch+g.b.slice(i+1),got=0;
+      DAB.forEach((e,k)=>{if(b[24+k]==='.'&&e.every(x=>b[x]!=='.')){b=b.slice(0,24+k)+ch+b.slice(25+k);got++}});g.b=b;
+      if(!b.slice(0,24).includes('.')){const a=[...b.slice(24)].filter(x=>x==='0').length;return finish(code,id,g,a>4?g.p[0]:g.p[1])}
+      if(got)return g} /* kare kapattı → sıra yine onda */
     else return null;
     g.x=1-s;return g}
   function pick(code,id,g,v){const s=seat(g);if(g.w||s<0||!g.p[1]||!K[v])return null;g.m={...(g.m||{})};if(g.m[me()])return null;g.m[me()]=v;
@@ -56,6 +68,16 @@ const Games=(()=>{
     else if(g.t==='c4'){const r=c4Win(g.b),win=new Set(r?.[1]||[]);
       /* her sütun tek düğme (büyük dokunma alanı), içinde 6 taş */
       board=`<div class="gm-b gm-c4" aria-label="Dört Bağla tahtası">${[0,1,2,3,4,5,6].map(c=>`<button data-gm="mv" data-i="${c}" ${myTurn&&g.b[c]==='.'?'':'disabled'} aria-label="Sütun ${c+1}">${[0,1,2,3,4,5].map(r=>{const k=r*7+c,v=g.b[k];return`<i class="${v==='R'?'r':v==='Y'?'y':''}${v!=='.'?nw(k):''}${win.has(k)?' w':''}"></i>`}).join('')}</button>`).join('')}</div>`}
+    else if(g.t==='nim'){const left=[...g.b].reduce((a,x)=>a+ +x,0);
+      board=`<div class="gm-b gm-nim" aria-label="Kibrit: ${left} kibrit kaldı">${[1,3,5,7].map((mx,r)=>`<div class="gm-nr">${Array.from({length:mx},(_,j)=>{const on=j<+g.b[r],was=pv&&j<+pv.b[r];
+          return on?`<button data-gm="mv" data-i="${r*8+j}" ${myTurn?'':'disabled'} aria-label="${r+1}. sıradan ${+g.b[r]-j} kibrit al"><i></i></button>`:`<span class="gone${was?' nw':''}"><i></i></span>`}).join('')}</div>`).join('')}<p class="gm-nl">${left} kibrit kaldı · son kibriti alan kaybeder</p></div>`}
+    else if(g.t==='dab'){const cls=v=>v==='0'?' a':v==='1'?' b':'',cnt=k=>[...g.b.slice(24)].filter(x=>x===k).length;let cells='';
+      for(let y=0;y<7;y++)for(let x=0;x<7;x++){const ev=y%2===0,ex=x%2===0;
+        if(ev&&ex)cells+='<i class="d"></i>';
+        else if(ev){const k=(y/2)*3+(x-1)/2,v=g.b[k];cells+=v==='.'?`<button class="h" data-gm="mv" data-i="${k}" ${myTurn?'':'disabled'} aria-label="Yatay çizgi ${k+1}"></button>`:`<b class="h${cls(v)}${nw(k)}"></b>`}
+        else if(ex){const k=12+((y-1)/2)*4+x/2,v=g.b[k];cells+=v==='.'?`<button class="v" data-gm="mv" data-i="${k}" ${myTurn?'':'disabled'} aria-label="Dikey çizgi ${k-11}"></button>`:`<b class="v${cls(v)}${nw(k)}"></b>`}
+        else{const k=24+((y-1)/2)*3+(x-1)/2,v=g.b[k];cells+=`<span class="q${cls(v)}${v!=='.'?nw(k):''}">${v==='.'?'':esc((g.n[+v]||'?').trim().charAt(0).toUpperCase())}</span>`}}
+      board=`<div class="gm-b gm-dab" aria-label="Kutu Kapmaca">${cells}</div><p class="gm-nl"><span class="gm-da">${nm(0)} ${cnt('0')}</span> · <span class="gm-db">${nm(1)} ${cnt('1')}</span></p>`}
     else{const a=g.m?.[g.p[0]],b=g.m?.[g.p[1]];
       board=done?`<div class="gm-tr${pv&&!pv.w?' nw':''}"><span><i>${K[a]?.[0]||'?'}</i><small>${nm(0)}</small></span><b>vs</b><span><i>${K[b]?.[0]||'?'}</i><small>${nm(1)}</small></span></div>`
         :`<div class="gm-tk">${Object.entries(K).map(([k,[e,n]])=>`<button data-gm="pk" data-v="${k}" class="${g.m?.[me()]===k?'on':''}" ${you&&!wait&&!g.m?.[me()]?'':'disabled'} aria-label="${n}"><i>${e}</i><small>${n}</small></button>`).join('')}</div>`}

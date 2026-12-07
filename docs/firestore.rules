@@ -49,7 +49,7 @@ service cloud.firestore {
     // mini oyun (games.js): t tür, p iki oyuncu, n adlar, b tahta, x sıra, w kazanan, sc skor, m taş-kağıt-makas seçimleri
     function gameOK(g) {
       return g is map && g.keys().hasOnly(['t', 'p', 'n', 'b', 'x', 'w', 'sc', 'm'])
-        && g.t in ['xox', 'c4', 'tkm']
+        && g.t in ['xox', 'c4', 'tkm', 'nim', 'dab']
         && g.p is list && g.p.size() == 2 && g.n is list && g.n.size() == 2
         && g.b is string && g.b.size() <= 64
         && g.x is int && g.x >= 0 && g.x <= 1
@@ -123,7 +123,7 @@ service cloud.firestore {
     match /toplanti_users/{u} {
       allow get: if signed();
       allow create, update: if signed() && request.auth.uid == u
-        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'gx', 'aw', 'hd'])
+        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'gx', 'aw', 'hd', 'nc', 'bd'])
         && d().n is string && d().n.size() > 0 && d().n.size() <= 40
         && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
         && getAfter(/databases/$(database)/documents/toplanti_handles/$(d().h)).data.u == u
@@ -141,7 +141,10 @@ service cloud.firestore {
         && (!('gx' in d()) || (d().gx is timestamp && d().gx < request.time + duration.value(5, 'h')))
         && (!('aw' in d()) || d().aw is bool)
         // hd: kullanıcı adının görünen yazılışı (büyük harfli olabilir; küçük hali h ile aynı)
-        && (!('hd' in d()) || (d().hd is string && d().hd.lower() == d().h));
+        && (!('hd' in d()) || (d().hd is string && d().hd.lower() == d().h))
+        // nc: sohbette adının rengi (#rrggbb ya da boş = otomatik), bd: doğum günü AA-GG (ya da boş)
+        && (!('nc' in d()) || (d().nc is string && (d().nc == '' || d().nc.matches('^#[0-9a-f]{6}$'))))
+        && (!('bd' in d()) || (d().bd is string && (d().bd == '' || d().bd.matches('^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'))));
 
       // Arkadaşlık: iki tarafa birlikte yazılır. Kendi listene: istek gönder (out), sana gelen isteği kabul et (ok).
       // Karşı tarafın listesine: istek bırak (in, sadece yoksa), onun isteğini kabul et (out → ok). Her iki taraf da silebilir.

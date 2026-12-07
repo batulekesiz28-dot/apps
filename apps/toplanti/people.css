@@ -76,7 +76,7 @@ svg.i.gg{stroke:none;width:20px;height:20px}
 .hm-s.hm-x{margin-top:44px}
 .hm-w>.msg{min-height:18px;margin:6px 2px 0}
 .hm-h{margin:0 0 6px;padding:0;font-size:13px;font-weight:600;color:var(--ink2)}.hm-h.mt{margin-top:28px}
-.hm-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px;margin:0 -6px;border-radius:14px;transition:background .15s}.hm-r:hover{background:var(--sf)}
+.hm-r[data-p]{cursor:pointer}.hm-r[data-p]:active{scale:.99}.hm-r[data-p]:focus-visible{outline:2px solid var(--acc);outline-offset:1px}.hm-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px;margin:0 -6px;border-radius:14px;transition:background .15s}.hm-r:hover{background:var(--sf)}
 .hm-r .sb-av{position:relative;flex:none}.hm-r .btn.sm{flex:none}
 .hm-rt{flex:1;min-width:0;display:grid}.hm-rt b,.hm-rt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-rt b{font-size:14.5px;font-weight:600}.hm-rt small{font-size:12.5px;color:var(--ink2)}
 .hm-e{margin:4px 0;font-size:14px;line-height:1.55;color:var(--ink2)}.hm-e b{color:var(--ink);font-weight:600}
@@ -266,7 +266,26 @@ html[data-motion=off] .tt-h{transition:none}
 .sb-up .hm-r{padding:8px}
 .tt .tt-n{font-size:12px}
 /* kenar çubuğu alt şeridi (Discord gibi): ben + ayarlar (2026-12-10) */
-.sb-ft{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2,var(--bg))}
-.sb-ft .sb-ib{flex:none}
+.sb-ft{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2,var(--bg))}
+.sb-ft .sb-ib{flex:none}.sb-ftg{flex:1}.sb-bri svg{width:19px;height:19px}.sb-bri:hover svg{rotate:45deg;transition:rotate .4s cubic-bezier(.2,1.4,.4,1)}
+.bri-p{min-width:250px;padding:12px 14px!important}.bri-r{display:flex;align-items:center;gap:10px;margin:8px 0 6px}.bri-r input{flex:1;accent-color:var(--acc)}.bri-r span{color:var(--ink2);font-size:15px}.bri-f{display:flex;justify-content:space-between;font-size:13px}
 @media (max-width:760px){.sb-ft{display:none}}
 .sb-rb{display:flex;align-items:center;gap:4px;min-height:21px}.sb-mu{font-style:normal;font-size:12px;opacity:.7}.sb-rm i.mu{background:var(--sf3);color:var(--ink2)}
+
+/* hareket cilası (şikayet: “animasyonu olmayan yerleri bul, bol animasyon ekle”) */
+.sb-r{transition:background .15s,translate .25s var(--spring),scale .2s var(--spring)}
+.sb-r:hover{translate:3px 0}.sb-r:active{scale:.98}
+.st-n button{transition:background .15s,color .15s,translate .25s var(--spring)}
+.st-n button:hover{translate:3px 0}
+.st-n button[aria-pressed=true] svg.i{animation:stIc .5s var(--spring)}
+@keyframes stIc{from{scale:.5;rotate:-30deg}}
+.btn.pri{transition:transform .2s var(--spring),background .15s,opacity .15s,box-shadow .25s,translate .2s var(--spring)}
+.btn.pri:not(:disabled):hover{box-shadow:0 10px 24px -12px var(--acc);translate:0 -1px}
+.btn.sec{transition:transform .2s var(--spring),background .15s,opacity .15s,translate .2s var(--spring)}.btn.sec:not(:disabled):hover{translate:0 -1px}
+:is(.hm-ib,.sb-ib)[data-p=set] svg{transition:rotate .5s var(--spring)}:is(.hm-ib,.sb-ib)[data-p=set]:hover svg{rotate:75deg}
+.sb-bri svg{transition:rotate .6s var(--spring)}.sb-bri:hover svg{rotate:90deg}
+.sw::after{transition:translate .25s var(--spring),width .2s var(--spring)}.sw:active::after{width:28px}
+.opt{transition:background .2s}
+.hm-r{transition:background .15s,translate .25s var(--spring)}.hm-r[data-p]:hover{translate:3px 0}
+@media (prefers-reduced-motion:reduce){.sb-r:hover,.st-n button:hover,.btn:hover,.hm-r:hover{translate:none!important}.st-n button[aria-pressed=true] svg.i{animation:none}}
+html[data-motion=off] :is(.sb-r,.st-n button,.btn,.hm-r):hover{translate:none!important}

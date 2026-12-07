@@ -5,8 +5,9 @@ const R=[
   ['Toplantı nedir?','Tarayıcıda çalışan sesli/görüntülü görüşme ve sohbet uygulaması. Kurulum gerekmez; istersen “Uygulamayı yükle” ile ana ekrana eklenir.'],
   ['Hesap açmalı mıyım?','Hayır. Toplantılara ve gruplara hesapsız katılabilirsin. Arkadaş eklemek, özel mesaj (DM) ve profil fotoğrafı için Google ile giriş yap.'],
   ['Profil ayarları nerede?','Sol üstte adına dokun → Ayarlar → Hesap açılır. Fotoğrafına dokunursan durumunu (Müsait, Dışarıda, Meşgul, Rahatsız etmeyin) seçersin.'],
-  ['İlk açılıştaki kişiselleştirme','Adını, temanı, gece/gündüz modunu ve arka planı seçtirir. Hepsini sonradan Ayarlar → Kişiselleştir’den değiştirebilirsin.']]],
+  ['İlk açılıştaki kişiselleştirme','Hoş geldin ekranından sonra adını, hazır stilini, rengini, gece/gündüz modunu, arka planı ve parlaklığı seçtirir (adım sayacı üstte, istediğinde Atla). Hepsini sonradan Ayarlar → Kişiselleştir’den değiştirebilirsin.']]],
  ['📞','Görüşmeler',[
+  ['Görüşme türleri','İki kişilik aramalar biri kapatınca biter (“Görüşme bitti” ekranı: tekrar ara / sohbete git). Toplantı bağlantıları açık odadır: biri çıksa da devam eder. Görüşmede ⋯ Diğer → “Açık odaya çevir” ya da “Biri çıkınca bitsin” ile değiştirirsin; herkeste değişir.'],
   ['Görüşme başlatma','Ana ekranda “Yeni toplantı”ya bas; çıkan bağlantıyı gönder. Kod ile katılmak için kodu yazman yeter.'],
   ['Arkadaşını arama','Sohbet başlığındaki 📞 (sesli) ya da 📹 (görüntülü) düğmesi. Karşı taraf açana kadar “dııt… dııt” bekleme sesi çalar (en fazla 45 sn); açınca ya da aramayı kapatınca susar.'],
   ['Görüşmeden çıkmadan gezinme','Sol üstteki ← ile ana menüye dön; görüşme sürer. Üstte/altta çıkan “Görüşmeye dön” çubuğuna basınca geri girersin. Görüşmede başka kimse kalmazsa çubuk kendiliğinden kalkar.'],
@@ -18,6 +19,11 @@ const R=[
   ['Konuşan avatar','Kamera kapalıyken kutucukta çizgi film gibi bir avatar durur; konuştukça ağzı oynar, göz kırpar. Kapatmak için Ayarlar → Görüntü → “Konuşan avatar”.'],
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],
  ['💬','Sohbet',[
+  ['Spoiler ve +18','Yazı alanındaki göz düğmesi (spoiler): mesaj dokununca açılır. Ayrı “18+” düğmesi: mesaj bulanık gider, açmadan önce uyarı çıkar. İkisi aynı anda seçilemez.'],
+  ['Sesli mesajı göndermeden dinle','Kaydı ■ ile durdur: dalga çubuğu açılır, ▶ ile dinle, dalgaya dokunarak ileri sar. Beğenmezsen 🗑, beğenirsen Gönder.'],
+  ['Eki büyütmek','Göndermeden önce yazı alanının üstündeki resme/videoya dokun: büyük açılır (resmi büyütüp kaydırabilirsin), Esc ile kapanır.'],
+  ['Sağ tık menüsü','Sohbetin boş yerine sağ tık = ⋯ sohbet menüsü. Ana ekranda boş yere sağ tık: yeni toplantı, grup, widget ekle, kişiselleştir, ayarlar.'],
+  ['Mesaj yedekleme','Ayarlar → Yedekleme: “İndir” ile bu cihazdaki tüm sohbetleri tek dosyaya al; “Dosya seç” ile geri yükle. Mesajlar birleştirilir, hiçbir şey silinmez. Gizli anahtarlar dosyaya yazılmaz.'],
   ['Mesaj yazma ve gönderme','Enter gönderir, Shift+Enter yeni satır. **kalın**, _eğik_ gibi biçimler çalışır. “/” yazınca komut listesi açılır.'],
   ['Yanıtlama, tepki, düzenleme','Mesaja basılı tut (telefonda) ya da üstüne gel: yanıtla, emoji tepkisi, kopyala, yıldızla, sabitle, düzenle, sil.'],
   ['Fotoğraf, ses kaydı, GIF','Yazma çubuğundaki + menüsü: fotoğraf/dosya, GIF, anket, plan, oyun. Mikrofona basılı tutarak sesli mesaj kaydedersin.'],
@@ -36,10 +42,14 @@ const R=[
   ['Sessize alma','Grup bilgisi → Sessize al: 8 saat, 1 hafta ya da her zaman. Sessizdeki sohbetten bildirim gelmez; listede 🔕 görünür.'],
   ['Gruptan çıkma','Grup bilgisinin en altındaki “Gruptan çık” (iki kez onaylanır) ya da listede sohbete sağ tık (listeden kaldırır). Hemen ardından “Geri al” ile vazgeçebilirsin.']]],
  ['📣','Şikayetler ve öneriler',[
+  ['Çözülen şikayetler','Bir şikayet çözülünce grupta herkesten gizlenir; senin yazdığın mesaj uygulaman açıldığında kendiliğinden silinir. Liste böylece hep güncel kalır.'],
   ['Bu grup ne?','Herkesin listesinde en üstte duran ortak grup. Bir hata gördüysen ya da bir fikrin varsa buraya yaz; ekran görüntüsü de ekleyebilirsin.'],
   ['Nasıl iyi bir şikayet yazılır?','Ne yaptın, ne bekledin, ne oldu? Telefon mu bilgisayar mı? Ekran görüntüsü çok yardımcı olur. Yazılanlar okunup düzeltmeler yapılır, “Yenilikler” ekranında duyurulur.'],
   ['Silebilir miyim?','Bu grup herkesin listesinde sabit durur, silinemez. İstersen grup bilgisinden sessize alabilirsin.']]],
  ['🎨','Görünüm ve kişiselleştirme',[
+  ['Kişiselleştir sekmeleri','Ayarlar → Kişiselleştir artık sekmeli: Stiller, Renk, Yazı, Şekil, Arka plan, Açılış, Diğer. Solda canlı önizleme, 🎲 “Şansıma bırak”.'],
+  ['Parlaklık','Sol alttaki ☀ düğmesi: kaydırarak hızlıca ayarla. Kişiselleştir → Diğer → Parlaklık’taki kareler de artık parlaklıkla değişir.'],
+  ['Widget’lar','Ana ekranda “🧩 Widget ekle”: saat, takvim, not, yaklaşan toplantılar, hava durumu, Mayın Tarlası. Bilgisayarda tutup istediğin yere sürükle — yeri hatırlanır; telefonda sohbet listesinin üstünde kayan sıra. Kaldırmak için ✕.'],
   ['Tema, renk, yazı tipi','Ayarlar → Kişiselleştir. Her bölümün üstünde ne işe yaradığı ve küçük bir önizleme var; seçtiğin anda tüm uygulama değişir.'],
   ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir.'],
   ['Basılı tutma efekti','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],

@@ -4,7 +4,9 @@
    - Firestore REST (giriş gerekmez; oda kodu SIKAYT herkese açık sohbet).
    - Sadece son işlenen zamandan (tools/sikayet/son.txt) SONRAKİ mesajları yazar; --hepsi → hepsi.
    - Fotoğraflı mesajların resimleri <çıktı>/ klasörüne iner (tam boy parçalardan, olmazsa küçük resim) → Read ile bakılır.
-   - İşlenince: node tools/sikayet/oku.js --bitti  (son.txt'ye şimdiki son mesaj zamanını yazar). */
+   - İşlenince: node tools/sikayet/oku.js --bitti  (son.txt'ye şimdiki son mesaj zamanını yazar
+     VE işlenen mesajları “çözüldü” diye işaretler: gruba tek bir görünmez kontrol mesajı (⁣X⁣<kimlik>⁣id1,id2,…) gider →
+     uygulama o mesajları herkeste gizler, mesajın sahibinin uygulaması da gerçekten siler. --silme ile işaretlemeden sadece son.txt yazılır). */
 const fs=require('fs'),path=require('path');
 const P='apps-f1cfd',KOD='SIKAYT',B=`https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents/toplanti/${KOD}`;
 const A=process.argv.slice(2),ALL=A.includes('--hepsi'),DONE=A.includes('--bitti'),OUT=A.includes('--cikti')?A[A.indexOf('--cikti')+1]:path.join(require('os').tmpdir(),'sikayet');
@@ -14,7 +16,16 @@ const obj=f=>Object.fromEntries(Object.entries(f).map(([k,v])=>[k,val(v)]));
 async function all(col){let out=[],tok='';do{const r=await fetch(`${B}/${col}?pageSize=300${tok?'&pageToken='+encodeURIComponent(tok):''}`);if(!r.ok)throw new Error(col+' '+r.status+' '+(await r.text()).slice(0,200));const j=await r.json();
   for(const d of j.documents||[])out.push({id:d.name.split('/').pop(),...obj(d.fields||{})});tok=j.nextPageToken||''}while(tok);return out}
 (async()=>{const ms=(await all('msgs')).filter(m=>typeof m.t==='string'&&!m.t.startsWith('⁣')&&!m.x).sort((a,b)=>(a.at||0)-(b.at||0));
-  if(DONE){const last=ms.length?ms[ms.length-1].at:Date.now();fs.writeFileSync(SON,String(last)+'\n');console.log('son işlenen:',new Date(last).toISOString());return}
+  if(DONE){const last=ms.length?ms[ms.length-1].at:Date.now();
+    if(!A.includes('--silme')){const raw=await all('msgs'),done=new Set();for(const m of raw){const r=/^⁣X⁣[a-z0-9]{8,40}⁣([a-z0-9,]*)$/.exec(m.t||'');if(r)r[1].split(',').forEach(x=>done.add(x))}
+      const ids=ms.filter(m=>(m.at||0)<=last&&!done.has(m.id)&&/^[a-z0-9]{12,32}$/.test(m.id)).map(m=>m.id);
+      for(let i=0;i<ids.length;i+=150){const part=ids.slice(i,i+150),id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+        const f={u:{stringValue:'sikayetbot00001'},n:{stringValue:'Toplantı'},t:{stringValue:'⁣X⁣'+id+'⁣'+part.join(',')},re:{mapValue:{fields:{}}}};
+        const r=await fetch(`https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents:commit`,{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({writes:[{update:{name:`projects/${P}/databases/(default)/documents/toplanti/${KOD}/msgs/${id}`,fields:f},currentDocument:{exists:false},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]}]})});
+        if(!r.ok)throw new Error('çözüldü işareti gönderilemedi: '+r.status+' '+(await r.text()).slice(0,200));}
+      console.log(ids.length?`✅ ${ids.length} mesaj çözüldü olarak işaretlendi (uygulamada herkesten gizlenir).`:'İşaretlenecek yeni mesaj yok.')}
+    fs.writeFileSync(SON,String(last)+'\n');console.log('son işlenen:',new Date(last).toISOString());return}
   const since=ALL?0:+(fs.existsSync(SON)?fs.readFileSync(SON,'utf8').trim():0)||0,yeni=ms.filter(m=>(m.at||0)>since);
   console.log(`Toplam ${ms.length} mesaj, ${since?new Date(since).toLocaleString('tr')+' sonrası ':''}${yeni.length} yeni.\n`);fs.mkdirSync(OUT,{recursive:true});
   for(const m of yeni){const when=new Date(m.at||0).toLocaleString('tr',{timeZone:'Europe/Istanbul'});let line=`[${when}] ${m.n||'?'} (${m.id}): ${m.t||''}`;

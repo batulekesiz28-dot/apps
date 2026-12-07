@@ -336,7 +336,7 @@ const People=(()=>{
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
   function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')&&r.c!==Chat.SIK).slice(0,6);
     if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Yeni toplantı</b> ile ilkini aç, bağlantısını gönder — katılanlar burada listelenir.</p>`;
-    return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r"><span class="sb-av">${Chat.gpAv(r.c,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c))}</span>
+    return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r" data-p="open" data-k="${esc(r.c)}" role="button" tabindex="0" title="Sohbeti aç"><span class="sb-av">${Chat.gpAv(r.c,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c))}</span>
       <span class="hm-rt"><b>${esc(x.title)}</b><small>${esc([fmtCode(r.c),x.at?Chat.when(x.at):''].filter(Boolean).join(' · '))}</small></span>
       <button class="hm-ib" data-p="open" data-k="${esc(r.c)}" aria-label="${esc(x.title)} sohbetini aç" data-tip="Sohbet">${pi('msg')}</button><button class="btn sm sec" data-p="rjoin" data-k="${esc(r.c)}" aria-label="${esc(x.title)} toplantısına katıl">Katıl</button></div>`}).join('')}
   function upHTML(){const l=Chat.upcoming?.()||[];if(!l.length)return'';const now=Date.now();
@@ -366,11 +366,12 @@ const People=(()=>{
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
             ${ST.user?`<input type="hidden" id="wjn" value="${esc(nm)}">`:`<input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Görüneceğin ad" value="${esc(nm)}">`}<button class="btn sec go">Katıl</button></form></div>
         <p class="msg" id="wjm" role="status" aria-live="polite"></p>
-        <div class="hm-more"><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-plh>📅 Toplantı planla</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button><button class="lnk" data-news="1"><span aria-hidden="true">📰</span>Yenilikler</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">${ic('dl')}Windows uygulamasını indir</button>`:''}</div>
+        <div class="hm-more"><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-plh>📅 Toplantı planla</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button><button class="lnk" data-wadd>🧩 Widget ekle</button><button class="lnk" data-news="1"><span aria-hidden="true">📰</span>Yenilikler</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">${ic('dl')}Windows uygulamasını indir</button>`:''}</div>
         <div class="wi-l" id="wil" hidden></div></section>
         <section class="hm-s hm-x">${upHTML()}<h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div>${bdayHTML()}${onlineHTML()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});
     if(ST.inv)invPaint();
+    if(typeof Wid!=='undefined')Wid.mount();
     if(!RM())[...$('#pane .hm-b').children].forEach((e,i)=>e.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:440,delay:40+i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
     paint()}
   /* sağ bölmede sayfa (ayarlar): telefonda da görünür (open) */
@@ -440,16 +441,20 @@ const People=(()=>{
         ${tab==='friends'&&ST.user&&m?`<form class="sb-add"><input class="in" id="faq" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Kullanıcı adı ile ekle (@ali)" aria-label="Arkadaşının kullanıcı adı"><button class="btn pri" aria-label="Arkadaş ekle">${pi('add')}</button></form>
           <p class="msg" id="fam" role="status" aria-live="polite"></p><button class="lnk sb-share" data-p="share">${ic('copy')}Profil bağlantımı kopyala</button>`:''}
         <div class="sb-l" id="sbl"></div>
-        <footer class="sb-ft"><button class="sb-ib" data-p="set" data-t="kis" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button></footer>`}
+        <footer class="sb-ft"><button class="sb-ib sb-bri" data-p="bri" aria-label="Parlaklık" data-tip="Parlaklık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><span class="sb-ftg"></span><button class="sb-ib" data-p="set" data-t="kis" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button></footer>`}
+    if(typeof Wid!=='undefined')Wid.side(sb,tab);
     const bd=$('.sb-bd',sb);if(bd){bd.hidden=!nreq;bd.textContent=nreq}
     const l=$('#sbl',sb);if(l){const h=tab==='friends'?listFriends():tab==='groups'?listGroups():(matchMedia('(max-width:640px)').matches?((u=>u?`<div class="sb-up">${u}</div>`:'')(upHTML())):'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;l.innerHTML=h;if(first&&!RM())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}}
 
   /* olaylar */
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('div[role=button][data-p]')){e.preventDefault();e.target.click()}});
   document.addEventListener('click',async e=>{if(e.target.closest('.pmp button'))setTimeout(()=>Chat.closePop());const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const a=b.dataset.p,u=b.dataset.u;
     if(a==='tab'){ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();if(MOBILE===false)$('#faq')?.focus()}
     else if(a==='open'){const k=b.dataset.k;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k)}
     else if(a==='dm')openDM(u);
     else if(a==='sbt')sbToggle();
+    else if(a==='bri'){const L=window.Look;if(!L)return;const v=L.cfg.br||1;const p=Chat.pop(`<div class="pm bri-p"><b class="pm-h">Parlaklık</b><div class="bri-r"><span aria-hidden="true">☾</span><input type="range" min="0.7" max="1.3" step="0.02" value="${v}" aria-label="Parlaklık"><span aria-hidden="true">☀</span></div><div class="bri-f"><button type="button" class="lnk" data-bri="0">Sıfırla</button><button type="button" class="lnk" data-p="set" data-t="kis">Daha fazla ayar</button></div></div>`,b,'pmp bri-pop',true);
+      const r=p.querySelector('input');r.addEventListener('input',()=>{L.cfg.br=+r.value;L.set({br:+r.value})});p.querySelector('[data-bri]').addEventListener('click',()=>{r.value=1;L.set({br:1})});setTimeout(()=>r.focus(),30)}
     else if(a==='set')location.hash='ayarlar'+(b.dataset.t?'/'+b.dataset.t:'');
     else if(a==='home')go('');
     else if(a==='rjoin')location.hash='oda='+b.dataset.k;
@@ -466,7 +471,7 @@ const People=(()=>{
     else if(a==='gms')gameSheet();
     else if(a==='prof'){Chat.closePop?.();profileSheet(false)}
     else if(a==='group')groupSheet();
-    else if(a==='new'){Chat.pop(`<div class="pm"><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-a="new">${ic('video')}Yeni toplantı</button><hr><button data-news="1"><span class="pm-e" aria-hidden="true">📰</span>Yenilikler</button><button data-p="set" data-t="kis"><span class="pm-e" aria-hidden="true">🎨</span>Kişiselleştir</button></div>`,b,'pmp',false)}
+    else if(a==='new'){Chat.pop(`<div class="pm"><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-a="new">${ic('video')}Yeni toplantı</button><hr><button data-wadd><span class="pm-e" aria-hidden="true">🧩</span>Widget ekle</button><button data-news="1"><span class="pm-e" aria-hidden="true">📰</span>Yenilikler</button><button data-p="set" data-t="kis"><span class="pm-e" aria-hidden="true">🎨</span>Kişiselleştir</button></div>`,b,'pmp',false)}
     else if(a==='addf'){Chat.closePop();if(!ST.user){ST.tab='friends';lss('toplanti:tab','friends');if(location.hash)location.hash='';else paint();return}ST.tab='friends';lss('toplanti:tab','friends');if(location.hash&&innerWidth<=760)location.hash='';paint();setTimeout(()=>$('#faq')?.focus(),40)}
     else if(a==='gjoin'){const p=Chat.pop(`<form class="pm sb-gj"><input class="in mono" maxlength="200" placeholder="Kod ya da bağlantı" aria-label="Grup kodu ya da bağlantısı" spellcheck="false" autocomplete="off"><button class="btn pri">Katıl</button></form>`,b,'pmp',false),f=p.querySelector('form'),i=f.querySelector('input');setTimeout(()=>i.focus(),30);
       f.addEventListener('submit',ev=>{ev.preventDefault();const k=parseCode(i.value);if(!k){i.focus();toast('6 harfli kodu ya da bağlantıyı yapıştır');return}Chat.closePop();go('sohbet='+k)})}
@@ -486,6 +491,13 @@ const People=(()=>{
       if(!k){m.textContent=v.trim()?'Bu bir toplantı bağlantısı ya da 6 haneli kod değil.':'Önce bağlantıyı ya da kodu yapıştır.';m.className='msg err';$('#wjc').focus();return}
       if(n){C.name=n;lss('toplanti:name',n)}const ch=/sohbet=/i.test(v);if(!ch)C.direct={c:k};location.hash=(ch?'sohbet=':'oda=')+k}});
   /* sağ tık: grubu listeden kaldır · arkadaşlıktan çıkar */
+  /* boş yere sağ tık = ⋯ menüsü (kullanıcı isteği): sohbette sohbetin ⋯ menüsü, başka yerde kısa genel menü. Yazı, bağlantı, görsel, mesaj ve kendi menüsü olan yerler tarayıcıya/kendi menüsüne kalır */
+  const NOCM='input,textarea,select,a,img,video,audio,canvas,iframe,[contenteditable],.ch-b,.ch-m .ch-bw,.sb-r,.ch-pop,.sh-bg,.pcard-bg,.ch-vw,.ms-bg,.memo-bg,.stage,.dock,.cisl,.tile,pre,code,.ch-tx';
+  document.addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.shiftKey||e.target.closest(NOCM))return;const sel=String(getSelection?.()||'');if(sel.trim())return;
+    if(document.querySelector('.stage')&&!e.target.closest('#sdc'))return;
+    const host=e.target.closest('.ch-host,#sdc');e.preventDefault();
+    if(host&&Chat.moreAt){Chat.moreAt(e.clientX,e.clientY);return}
+    Chat.pop(`<div class="pm" role="menu"><button data-a="new">${ic('video')}Yeni toplantı</button><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-wadd><span class="pm-e" aria-hidden="true">🧩</span>Widget ekle</button><hr><button data-p="set" data-t="kis"><span class="pm-e" aria-hidden="true">🎨</span>Kişiselleştir</button><button data-p="set" data-t="ses"><span class="pm-e" aria-hidden="true">⚙️</span>Ayarlar</button><button data-p="set" data-t="reh"><span class="pm-e" aria-hidden="true">📖</span>Rehber</button><button data-news="1"><span class="pm-e" aria-hidden="true">📰</span>Yenilikler</button></div>`,Chat.ptAt(e.clientX,e.clientY),'pmp',false)});
   document.addEventListener('contextmenu',e=>{const r=e.target.closest('.sb-r');if(!r)return;const k=r.dataset.k,fu=r.dataset.fu;
     if(k&&!k.startsWith('dm:')){e.preventDefault();leave(k,'Sohbet listeden kaldırıldı')}
     else if(fu&&r.dataset.fs==='ok'){e.preventDefault();const p=Chat.pop(`<div class="pm"><button data-p="dm" data-u="${esc(fu)}">${pi('msg')}Mesaj yaz</button><button class="dan" data-unf="${esc(fu)}">${ic('x')}Arkadaşlıktan çıkar</button></div>`,r,'pmp',false);

@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-07 (Hesap A) — NOT: gerçek tarih 7 Aralık; eski notlardaki 8–10 Aralık yanlış yazılmıştı
-**Son commit:** bu commit — Toplantı açılışı varsayılan Rastgele (`intro.js` `pref` → 'rnd'); kapatmak Ayarlar › Kişiselleştir › Açılış › Kapalı.
+**Son commit:** bu commit — Toplantı şikayet turu 2 (16 madde): sürüklenebilir widget'lar (`widgets.js`), Ayarlar → Yedekleme (`backup.js`), biri çıkınca biten arama / açık oda, sesli mesajı göndermeden dinleme, ek önizleme büyütme, toast üstte, spoiler/+18 ayrı, sağ tık menüsü, sekmeli Kişiselleştir + sol alt parlaklık, retro güneşi boş alana kayar, yeni kurulum, animasyon cilası, çözülen şikayetler gruptan kalkar (`oku.js --bitti`). Playwright ile telefon+PC denendi.
+**Önceki commit:** bu commit — Toplantı açılışı varsayılan Rastgele (`intro.js` `pref` → 'rnd'); kapatmak Ayarlar › Kişiselleştir › Açılış › Kapalı.
 **Önceki commit:** Toplantı: 6 açılış stili (`intro.js` `STY`: cizgi, kose, cekirdek, tarama, toz, murekkep) + seçici Ayarlar › Kişiselleştir › Açılış (`toplanti:intro`, Rastgele/Kapalı). Yenilikler 2026.12.07m. Hepsi başsız Chrome'da kare kare denendi.
 **Önceki commit:** Toplantı açılış animasyonu `intro.js` (Origo logosu: çizgiler → yapraklar mor → turkuaz/bakır → yazı → köşe daireleri; tık/tuş geçer). Ekran görüntüleriyle denendi; gerçek cihazda kare hızı ölçülmedi.
 **Önceki commit:** Toplantı animasyonları: yeni mesaj sadece sona eklenince (geçmiş toplu zıplamıyor), tepki/tik sıçraması, yazıyor balonu titremiyor, pencere kapanışı `outAnim`, menüler düğmeden açılır, `@starting-style` girişleri. Yerel sunucu bu oturumda açılamadı → tarayıcıda DENENMEDİ, `audit/run.py` çalışmadı; sıradaki hesap denesin.

@@ -9773,5 +9773,56 @@
     "fix": "Varsayılan Rastgele yapıldı (seçim yapmış olanınki korunur)."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T00:30:00+03:00",
+  "change": "Toplantı şikayet turu 2: widget'lar, mesaj yedekleme, görüşme türleri, sesli mesaj önizleme, ek büyütme, toast üstte, spoiler/+18 ayrı, sağ tık menüsü, sekmeli Kişiselleştir + parlaklık düğmesi, retro sahne boş alana, yeni kurulum, animasyon cilası, çözülen şikayetler otomatik gizlenir/silinir.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Parlaklık kalibrasyon kareleri parlaklık değişince hep aynı renkte kalıyordu.",
+    "fix": ".lk-cal parlaklık filtresiyle çiziliyor; sol altta hızlı ☀ düğmesi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Retro sahnenin güneşi açık panellerin arkasında kalıyordu.",
+    "fix": "Ufuk, güneş konumu ve boyu boş alana (FOC) yumuşakça kayıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Widget'lar yenilemeden sonra görünmüyordu (const global window'da yok).",
+    "fix": "typeof kontrolü; telefonda kenar çubuğuna yerleşiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Kişiselleştir menüsü çok uzun/karmaşıktı.",
+    "fix": "6 sekmeye ayrıldı, solda sabit canlı önizleme."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Son toplantılar satırına tıklayınca bir şey olmuyordu; bildirimler altta kalıyordu.",
+    "fix": "Satır sohbeti açar; toast üstte."
+   }
+  ]
  }
 ]

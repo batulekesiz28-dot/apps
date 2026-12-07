@@ -1,0 +1,61 @@
+/* Toplantı — ana ekran widget'ları (widgets.js). Bilgisayarda ana ekranın üstünde serbest yüzen cam kartlar; telefonda altta yatay kayan sıra. */
+.hm{position:relative}
+.wd-l{position:absolute;left:0;right:0;top:60px;bottom:0;pointer-events:none;z-index:3}
+.wd-l.dragging{cursor:grabbing}
+.wd{--ww:220px;position:absolute;width:var(--ww);pointer-events:auto;padding:14px 16px;border-radius:20px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:color-mix(in srgb,var(--bg2) 72%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:box-shadow .25s var(--ease),scale .25s var(--spring)}
+.wd::before{content:"";position:absolute;left:50%;top:5px;width:26px;height:4px;margin-left:-13px;border-radius:3px;background:var(--line2);opacity:0;transition:opacity .2s}
+.wd:hover::before{opacity:1}
+.wd:hover{box-shadow:0 22px 46px -18px rgba(0,0,0,.75),inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,var(--line2)),inset 0 1px 0 rgba(255,255,255,.08)}
+.wd.drag{cursor:grabbing;scale:1.04;z-index:5;box-shadow:0 34px 60px -20px rgba(0,0,0,.85),inset 0 0 0 1px color-mix(in srgb,var(--acc) 60%,transparent);transition:box-shadow .2s,scale .2s var(--spring)}
+.wd-x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--ink);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line2),0 4px 10px rgba(0,0,0,.4);
+  opacity:0;scale:.6;transition:opacity .15s,scale .2s var(--spring),background .15s}
+.wd:hover .wd-x,.wd:focus-within .wd-x{opacity:1;scale:1}.wd-x:hover{background:var(--red);color:#fff}
+.wd b{display:block;font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+/* saat */
+.wd-clk{display:flex;flex-direction:column;align-items:flex-start}
+.wd-clk .wd-tm{font-size:46px;line-height:1;font-weight:650;letter-spacing:-.04em;color:var(--ink);text-transform:none;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.wd-tm i{font-style:normal;animation:wdBl 1s steps(1) infinite;color:var(--acc)}
+@keyframes wdBl{50%{opacity:.25}}
+.wd-dt{font-size:13.5px;color:var(--ink2)}
+.wd-saat::after{content:"";position:absolute;left:16px;right:16px;bottom:8px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc) calc(var(--sec,0)*100%),var(--sf2) 0);opacity:.7}
+/* takvim */
+.wd-cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px}
+.wd-cg u{text-decoration:none;color:var(--ink3);font-size:10.5px;padding-bottom:2px}
+.wd-cg i{font-style:normal;height:24px;display:grid;place-items:center;border-radius:8px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.wd-cg i.on{background:var(--acc);color:var(--acc-ink);font-weight:700;box-shadow:0 4px 14px -4px var(--acc)}
+/* not */
+.wd-note textarea{display:block;width:100%;min-height:96px;resize:vertical;border:0;outline:0;background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:12px;padding:10px 12px;font:14px/1.45 var(--font);color:var(--ink);cursor:text;user-select:text}
+.wd-note textarea:focus{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--warn) 60%,transparent)}
+.wd-note textarea::placeholder{color:var(--ink3)}
+/* yaklaşan */
+.wd-e{margin:0 0 6px;font-size:13.5px;color:var(--ink2)}
+.wd-ur{display:flex;align-items:center;gap:10px;width:100%;padding:6px;margin:0 -6px;width:calc(100% + 12px);border-radius:12px;text-align:left;transition:background .15s}
+.wd-ur:hover{background:var(--sf2)}
+.wd-ud{flex:none;width:52px;padding:4px 0;border-radius:10px;background:var(--sf2);text-align:center;font-size:12px;font-weight:600;line-height:1.2}
+.wd-ud small{display:block;font-weight:500;color:var(--acc)}
+.wd-ut{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* hava */
+.wd-wx{display:flex;align-items:center;gap:14px}
+.wd-wi{font-size:40px;line-height:1;font-family:var(--emo);animation:wdFl 4s ease-in-out infinite}
+@keyframes wdFl{50%{translate:0 -3px}}
+.wd-wx .wd-wt{font-size:32px;line-height:1;font-weight:650;letter-spacing:-.03em;color:var(--ink);text-transform:none;margin:0 0 4px}
+.wd-wd{font-size:13px;color:var(--ink2)}
+/* oyun */
+.wd-gm small{display:block;font-size:12.5px;color:var(--ink2);margin:-2px 0 10px}
+.wd-gm b{font-size:13px;color:var(--ink);text-transform:none;letter-spacing:0}
+.wd-hv{font-style:normal;font-size:11px;font-weight:600;color:var(--ok);margin-left:4px}
+/* açık tema */
+html.lk-light .wd{background:color-mix(in srgb,#fff 70%,transparent);box-shadow:0 18px 40px -20px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.08)}
+html.lk-light .wd-x{background:#fff}
+/* telefon: kenar çubuğunda sohbet listesinin üstünde yatay kayan sıra (sürükleme yok) */
+.wd-l.row{position:static;flex:none;display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 14px 12px;margin:0;scroll-padding-inline:14px;pointer-events:auto;scrollbar-width:none}
+.wd-l.row::-webkit-scrollbar{display:none}
+.wd-l.row .wd{position:relative;flex:none;width:min(var(--ww),72vw);padding:12px 14px;scroll-snap-align:start;cursor:default;touch-action:auto}
+.wd-l.row .wd-x{opacity:1;scale:1;top:6px;right:6px;width:24px;height:24px;background:var(--sf2);box-shadow:none}
+.wd-l.row .wd::before{display:none}
+@media (prefers-reduced-motion:reduce){.wd-tm i,.wd-wi{animation:none}}
+html[data-motion=off] .wd-tm i,html[data-motion=off] .wd-wi{animation:none}
+.wd-l.row .wd-note textarea{min-height:64px}.wd-l.row .wd-clk .wd-tm{font-size:38px}

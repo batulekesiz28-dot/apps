@@ -7,6 +7,14 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07n',d:'7 Aralık 2026',t:'Widget’lar, yedekleme, yeni kurulum, görüşme türleri',items:[
+      ['🧩','Widget’lar: ana ekranda “Widget ekle” → saat, takvim, not, yaklaşan toplantılar, hava durumu, Mayın Tarlası. Tutup istediğin yere sürükle, yeri hatırlanır.'],
+      ['🗄️','Ayarlar → Yedekleme: mesajlarını tek dosyaya indir, istediğin zaman geri yükle (birleştirir, hiçbir şey silmez).'],
+      ['📞','İki kişilik aramalar biri kapatınca biter; toplantılar açık oda olarak devam eder. ⋯ Diğer’den değiştirilebilir.'],
+      ['🎙️','Sesli mesajı göndermeden dinle: ■ ile durdur, ▶ ile dinle, beğenirsen gönder. Göndermeden önce eke dokun → büyük önizleme.'],
+      ['🙈','Spoiler ve +18 artık ayrı düğmeler. Bildirimler üstte çıkıyor. Boş yere sağ tık = hızlı menü. Son toplantılar satırına tıkla → sohbet açılır.'],
+      ['☀️','Sol altta parlaklık düğmesi; Kişiselleştir sekmelere ayrıldı; retro sahnenin güneşi panellerin altındaki boş alana kayar.'],
+      ['✨','Yeni kurulum ekranı (hoş geldin, stil seçimi, konfetili bitiş), daha çok animasyon, çözülen şikayetler gruptan kendiliğinden kalkar.']]},
     {v:'2026.12.07m',d:'7 Aralık 2026',t:'6 farklı açılış',items:[
       ['🎬','Açılış animasyonunu seçebilirsin: Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim Her açılışta rastgele biri gelir; istersen birini sabitle ya da Kapalı yap.'],
       ['👆','Ayarlar › Kişiselleştir › Açılış: birine dokun, seçilir ve hemen gösterilir.']]},

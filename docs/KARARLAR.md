@@ -264,3 +264,8 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Mayın Tarlası** kuralları klasik oyunla birebir (ilk tık güvenli, bayrak/?, akor, sayaç, süre, rekor); görünüm ise uygulamanın kendi tasarımı — Windows'taki gülen surat/kırmızı dijital sayaç/gri kabartma kopyalanmadı (özgün tasarım kuralı).
 - **“90 puan olunca katma” kuralı kaldırıldı** — kullanıcı vazgeçti (2026-12-07).
 - **Cevapsız arama notu, sesli mesaj yazısı, konuşan avatar** Firestore kurallarına dokunmadan: yazı mesaj metninde görünmez işaretle (`\u2062`), not normal ses/video dosya mesajı.
+- **Widget'lar** bilgisayarda serbest sürüklenir ve yer oranla (0..1) saklanır — pencere boyu değişince orantılı kalır; telefonda ekran dar olduğu için sürükleme yok, kenar çubuğunda yatay sıra. Hava durumu anahtarsız Open-Meteo; konum izni istenmez (Kişiselleştir'de verilmişse o, yoksa IP'den kaba şehir).
+- **Mesaj yedeği** sadece bu cihazdaki kopya; geri yükleme hiçbir şeyi silmez, birleştirir. Gizli anahtarlar (GIPHY, bildirim) dosyaya asla yazılmaz.
+- **Görüşme türü:** iki kişilik (DM) arama biri çıkınca biter; bağlantılı toplantı açık oda. Görüşmede ⋯ Diğer'den değiştirilir, herkese yayılır.
+- **Çözülen şikayetlerin silinmesi:** Firestore'da başkasının mesajını silmek kurallarla yasak (ve kurallar değiştirilemez) → `oku.js --bitti` tek bir kontrol mesajıyla “çözüldü” listesi gönderir; uygulama bunları herkeste gizler, mesajın sahibinin uygulaması gerçekten siler. Grup herkese açık olduğundan bu liste sahte gönderilebilir — en kötü ihtimal şikayetin başkalarından gizlenmesi; oku.js her şeyi yine okur.
+- **Kurulum** hoş geldin + bitiş adımı eklendi (8 adım ama her adım tek dokunuş, “Atla” her zaman var); hazır stil seçimi kurulumda.

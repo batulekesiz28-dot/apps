@@ -265,7 +265,8 @@
 .ch-spb[hidden]{display:none}
 .ch-spb span{flex:1;min-width:0}
 .ch-spb button{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink2)}
-.ch-spk[aria-pressed=true]{background:var(--sf2)}
+.ch-spk[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,var(--sf2));color:var(--acc)}.ch-n18[aria-pressed=true]{background:color-mix(in srgb,#ff4d5e 22%,var(--sf2));color:#ff6b78}
+.ch-spi{width:21px;height:21px;display:block}.ch-18{display:inline-grid;place-items:center;min-width:24px;height:18px;padding:0 3px;border-radius:5px;border:1.7px solid currentColor;font:800 10px/1 system-ui,sans-serif;letter-spacing:-.02em}.tb-r .ch-spi,.ch-plm .ch-spi{width:18px;height:18px;display:inline-block;vertical-align:-4px}
 /* kayıtlı GIF yıldızı (GIF panelinde) */
 .ch-gpg button{position:relative}
 .ch-gst{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;background:rgb(0 0 0/.55);color:#fff;opacity:0;transition:opacity .15s,scale .15s}
@@ -705,3 +706,28 @@ button.gi-av:hover .gi-cam{scale:1.08}
 .memo-r i{width:10px;height:10px;border-radius:50%;background:#FF5A6E;display:inline-block;margin-right:6px;box-shadow:0 0 0 calc(var(--rl,0) * 6px) rgba(255,90,110,.35)}
 .memo-bg.rec .memo-v{box-shadow:inset 0 0 0 2px #FF5A6E}
 @media (prefers-reduced-motion:reduce){.memo-dot{animation:none}}
+/* sesli mesaj: durdur ve göndermeden dinle */
+.ch-recp{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;color:#FF6B6B;background:color-mix(in srgb,#FF4D4D 14%,transparent);transition:background .15s,scale .15s}
+.ch-recp:hover{background:color-mix(in srgb,#FF4D4D 24%,transparent)}.ch-recp:active{scale:.9}.ch-recp svg{width:18px;height:18px}
+.ch-rv{padding-left:4px}
+.ch-rvp{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--ink);transition:background .15s,scale .15s}
+.ch-rvp:hover{background:color-mix(in srgb,var(--acc) 22%,var(--sf2))}.ch-rvp:active{scale:.9}.ch-rvp svg{width:20px;height:20px}
+.ch-rvp .pa,.ch-rv.on .ch-rvp .pl{display:none}.ch-rv.on .ch-rvp .pa{display:inline}
+.ch-rvw{position:relative;flex:1;min-width:0;height:30px;cursor:pointer;border-radius:8px;overflow:hidden}
+.ch-rvw img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:.45;filter:saturate(0) brightness(1.6)}
+.ch-rvw i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--acc) 30%,transparent);border-right:2px solid var(--acc);transition:width .08s linear}
+html.lk-light .ch-rvw img{filter:saturate(0) brightness(.4)}
+.ch-tri[data-ch=trv]{cursor:zoom-in;transition:box-shadow .15s,translate .15s}.ch-tri[data-ch=trv]:hover{translate:0 -1px;box-shadow:inset 0 0 0 1px var(--acc),0 6px 16px -8px rgba(0,0,0,.5)}
+.ch-tri[data-ch=trv]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* cila: not bırak penceresi, sesli mesaj dökümü (şikayet: yeni özellikler sade duruyordu) */
+.memo-bg{animation:memoFade .25s var(--ease) both}
+.memo{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 9%,var(--bg2)),var(--bg2) 55%);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line2),inset 0 1px 0 rgba(255,255,255,.06);animation:memoCard .5s var(--spring) both}
+.memo>*{animation:memoUp .45s var(--ease) backwards}.memo>:nth-child(2){animation-delay:.05s}.memo>:nth-child(3){animation-delay:.1s}.memo>:nth-child(4){animation-delay:.15s}.memo>:nth-child(5){animation-delay:.2s}.memo>:nth-child(6){animation-delay:.25s}
+.memo-v{box-shadow:inset 0 0 0 1px var(--line)}
+.memo-mic{animation:memoBr 2.6s ease-in-out infinite}
+@keyframes memoFade{from{opacity:0}}@keyframes memoCard{from{opacity:0;scale:.9;translate:0 24px}}@keyframes memoUp{from{opacity:0;translate:0 8px}}@keyframes memoBr{50%{filter:brightness(1.15)}}
+.ch-vtx{border-left:2px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:4px 10px 10px 4px;transition:background .2s;animation:memoUp .35s var(--ease) backwards}
+.ch-vtx:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.ch-vtx.open span{animation:memoUp .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx.open span{animation:none!important}}
+html[data-motion=off] :is(.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx.open span){animation:none!important}

@@ -8944,7 +8944,7 @@
   ]
  },
  {
-  "at": "2026-12-06T21:08:31.000Z",
+  "at": "2026-12-06T21:08:00+03:00",
   "change": "Toplantı: oyunlar artık kendiliğinden baştan başlıyor gibi görünmüyor; art arda gelen mesajların hepsi bildirim oluyor ve bildirimde alt alta birikiyor; telefonda geri tuşu açık pencereyi kapatıyor, profil kartına kapatma düğmesi geldi",
   "scores": {},
   "items": [
@@ -8992,7 +8992,7 @@
   ]
  },
  {
-  "at": "2026-12-06T21:18:12.000Z",
+  "at": "2026-12-06T21:18:00+03:00",
   "change": "Toplantı: ana ekran sadeleşti — tek “Yeni toplantı” düğmesi, tek katıl satırı ve son toplantılar; kalabalık kartlar ve cihaz listesi kaldırıldı",
   "scores": {},
   "items": [
@@ -9006,7 +9006,7 @@
   ]
  },
  {
-  "at": "2026-12-08T22:00:00+03:00",
+  "at": "2026-12-06T21:43:00+03:00",
   "change": "Toplantı artık gerçek bir Windows uygulaması (Toplanti.exe): kendi penceresi, kapatınca tepside kalır. Oynadığın oyunu kendisi bulur, izin verdiğin kişiye uzaktan kontrol verir, her yerde ekrana çizer (Ctrl+Alt+D) — Jarvis gerekmez.",
   "scores": {},
   "items": [
@@ -9031,7 +9031,7 @@
   ]
  },
  {
-  "at": "2026-12-08T22:30:00+03:00",
+  "at": "2026-12-06T21:53:00+03:00",
   "change": "Toplantı: açılan resimlerde çift tıkla yakınlaştır (tekerlek, iki parmak, sürükle de çalışır); GIF'ler de aynı ekranda açılıyor. Windows uygulaması ilk açılışta “Masaüstüne simge eklensin mi?” diye soruyor.",
   "scores": {},
   "items": [
@@ -9044,7 +9044,7 @@
   ]
  },
  {
-  "at": "2026-12-09T00:30:00+03:00",
+  "at": "2026-12-06T22:08:00+03:00",
   "change": "Toplantı: GIF arama artık anahtarsız (Reddit, Türkçe yazınca da bulur); GIF'ler ☆ ile kaydediliyor (GIF ve emoji panelinde ⭐ sekmesi); emoji arama (WhatsApp gibi, Türkçe/İngilizce); Discord gibi spoiler ve +18 işaretleme (atılan şey bulanık, dokununca açılır; ||metin|| satır içi spoiler). Windows 10: yeni emojiler kare görünmesin diye Noto Color Emoji, exe'de koyu başlık çubuğu, WebView2 yoksa kendisi kurar. Rakip karşılaştırması docs/RAKIP-ANALIZI.md.",
   "scores": {},
   "items": [
@@ -9069,7 +9069,7 @@
   ]
  },
  {
-  "at": "2026-12-09T02:00:00+03:00",
+  "at": "2026-12-06T22:21:00+03:00",
   "change": "Toplantı sohbeti: dosya/fotoğraf yapıştırınca hemen gitmiyor, önce yazma alanının üstünde önizleme (Claude gibi); yazı seçip kopyalama artık kaybolmuyor (çift tık kelime seçer, seçerken liste yenilenmez, seçiliyken sağ tık tarayıcının Kopyala menüsü); mesaj düzenleme (↑ ile son mesaj), sabitleme (üstte çubuk), yıldızlama, :emoji önerisi (Steam gibi, :fire: → 🔥), @bahsetme (rahatsız etmede de bildirim), sesli mesaj, anket (oylar tepki alanında), sohbet arka planı + yazı tipi + boyutu, kalıcı sesli oda (Discord gibi, grup başlığında 🔊 kim içeride). GIF aramaya yedekler: aracı servislerle Reddit, olmazsa Wikimedia Commons.",
   "scores": {},
   "items": [
@@ -9094,7 +9094,7 @@
   ]
  },
  {
-  "at": "2026-12-09T23:00:00+03:00",
+  "at": "2026-12-06T22:42:00+03:00",
   "change": "Toplantı sohbeti: emojiler her cihazda Discord/Twitter (Twemoji) görünümünde; isteğe bağlı Mesaj Savaşı modu (⋯ menüsü → sağda Asker/Tank/Topçu/Uçak seç, kendi mesajlarına yerleştir, sırayla ateş et, rakibin balonlarını kır; kapatınca sohbet eski hâline döner); video gönderirken önizleme; yazarken basılan düğmenin kaybolması düzeldi.",
   "scores": {},
   "items": [
@@ -9133,7 +9133,7 @@
   ]
  },
  {
-  "at": "2026-12-10T02:00:00+03:00",
+  "at": "2026-12-07T14:11:00+03:00",
   "change": "Toplantı büyük paket: Gruplar sekmesi ve kolay grup kurma; sohbet sadeleşti (tek + menüsü, araç çubuğunu kendin düzenle, / komutları, kalın/vurgu); Kişiselleştir (8 tema, kendi rengin, gece/gündüz, dünyayla eş, parlaklık, hareketli arka plan, ilk açılış kurulumu); görüşmede herkese müzik, 360° ses, yenilenen stüdyo ses + önce/sonra dinle, başlatan birini çıkarabilir, arama düğmeleri yeşil ve çalıyor gibi; Dışarıda durumu + 3 dk hareketsizlikte uyku ekranı; Yenilikler ekranı; İngilizce; bağlantı önizlemesi; GIF ruh hali etiketleri; yeni troll efektleri (hurdacı, vine boom, metal boru…).",
   "scores": {},
   "items": [
@@ -9171,7 +9171,7 @@
   ]
  },
  {
-  "at": "2026-12-10T03:00:00+03:00",
+  "at": "2026-12-07T14:16:00+03:00",
   "change": "Toplantı: gruba fotoğraf (pp) koyma — sohbetin üstündeki grup resmine dokun ya da ⋯ › Grup fotoğrafı; grup kurarken de seçilebilir. Küçük kare resim gizli işlem mesajıyla gider, Firestore kuralı değişmedi.",
   "scores": {},
   "items": [
@@ -9184,7 +9184,7 @@
   ]
  },
  {
-  "at": "2026-12-10T06:00:00+03:00",
+  "at": "2026-12-07T17:26:00+03:00",
   "change": "Toplantı: DM’de istenen 24 madde — çoklu seçim, modern mesaj menüsü, medya geçmişi, bağlantıdaki video sohbette oynar, plan/etkinlik (katılıyorum/belki/gelemem + 10 dk önce hatırlatma), yaklaşan toplantılar, Meet gibi düzen (yan/alt/gizli/ızgara), aynı odada iki cihaz uyarısı, otomatik TURN, toplantı notları ve özeti, emoji karıştır, iki yeni oyun (Kibrit, Kutu Kapmaca), ad rengi + doğum günü, başlangıç rehberi, kurulumsuz bildirim. Öbür hesabın aynı günkü işiyle birleştirildi.",
   "scores": {
    "toplanti telefon": {
@@ -9239,7 +9239,7 @@
   ]
  },
  {
-  "at": "2026-12-10T07:00:00+03:00",
+  "at": "2026-12-07T17:42:00+03:00",
   "change": "Toplantı: uygulama açılınca yeni sürüm varsa “Yenilikler” kendiliğinden önüne geliyor. Tepside/arka sekmede açık kalan uygulama da yeni sürümü yakalıyor (boştaysa sessizce yenilenir).",
   "scores": {
    "toplanti telefon": {
@@ -9271,7 +9271,7 @@
   ]
  },
  {
-  "at": "2026-12-10T05:00:00+03:00",
+  "at": "2026-12-07T14:43:00+03:00",
   "change": "Toplantı: profil kaydederken kendi kullanıcı adın için “alınmış” hatası çıkıyordu (asıl sebep: sunucu kuralı ad rengi/doğum günü alanlarını henüz tanımıyor) — artık onlarsız kaydediliyor, doğru mesaj gösteriliyor. Mesajın hizasında çift tık/çift dokunuş seçim başlatıyor (WhatsApp gibi).",
   "scores": {},
   "items": [
@@ -9291,7 +9291,7 @@
   ]
  },
  {
-  "at": "2026-12-10T06:00:00+03:00",
+  "at": "2026-12-07T17:49:00+03:00",
   "change": "Toplantı: mesaj gönderilemezse nedeni yazıyor (izin, kota, bağlantı) ve geçici hatalarda kendiliğinden yeniden deniyor; internet gelince / uygulamaya dönünce takılanlar tekrar gönderiliyor.",
   "scores": {},
   "items": [
@@ -9300,6 +9300,53 @@
     "sev": "hata",
     "status": "open",
     "text": "Kullanıcı: sunucuda mesajlar gitmiyor ya da gecikiyor (kırmızı ⓘ). Asıl neden henüz bilinmiyor; uygulama artık nedeni gösteriyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-07T18:05:00+03:00",
+  "change": "Toplantı arayüz taraması: + menüsü ve grup fotoğrafı menüsü artık dolu panel (şeffaftı, yazılar sohbetin üstünde yüzüyordu); emoji paneli ve GIF paneli yana kaydırmadan sığıyor; “Sohbet görünümü” menüsü ekran dışına düşüyordu; açık temada menüler okunuyor. Yenilikler ve değişiklik günlüğündeki ileri tarihler düzeltildi.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "+ menüsü şeffaf açılıyordu, yazılar sohbetin üstüne biniyordu.",
+    "fix": "Menü kabı modern menüyle aynı dolu panel."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "“Sohbet görünümü” menüsü görünmüyordu (video oynatıcının sınıf adıyla çakışıp ekranın altına düşüyordu); yazı tipi satırı da bozuluyordu.",
+    "fix": "Video oynatıcının sınıfları yeniden adlandırıldı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Açık temada menüler koyu zemin + koyu yazı (okunmuyordu).",
+    "fix": "Açık temada menüler, pencereler, medya paneli açık zemin."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Emoji paneli ve GIF türleri/ruh halleri yana kaydırma istiyordu.",
+    "fix": "Emoji sütunları sabit 8, GIF türleri alt satıra geçer, ruh halleri sadece emoji (iki satır)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Yenilikler ve değişiklik günlüğünde gelecekteki tarihler (8–10 Aralık) yazıyordu.",
+    "fix": "Gerçek yayın tarihleri (6–7 Aralık)."
    }
   ]
  }

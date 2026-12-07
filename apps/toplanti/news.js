@@ -7,7 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.10b',d:'10 Aralık 2026',t:'Planla, seç, oyna',items:[
+    {v:'2026.12.07c',d:'7 Aralık 2026',t:'Planla, seç, oyna',items:[
+      ['🧹','Menüler toparlandı: + menüsü düzgün açılıyor, emoji ve GIF panelleri yana kaydırmadan sığıyor, açık temada menüler okunuyor.'],
       ['📅','Plan / etkinlik: sohbette “Katılıyorum · Belki · Gelemem” kartı, 10 dakika önce hatırlatma; ana ekranda yaklaşan toplantılar.'],
       ['☑️','Birden çok mesajı seç: basılı tut › Seç — hepsini birden yanıtla, kopyala, yıldızla ya da sil.'],
       ['🖼️','⋯ › Medya, bağlantılar, dosyalar: sohbette paylaşılan her şey tek yerde.'],
@@ -17,7 +18,7 @@ const News=(()=>{
       ['✨','Emoji karıştır: iki emojiyi birleştiren çıkartmalar (emoji paneli › ✨).'],
       ['🔥','Yeni oyunlar: Kibrit ve Kutu Kapmaca.'],
       ['🎂','Profilinde adının rengi ve doğum günün; aynı odada iki cihaz varsa yankı uyarısı.']]},
-    {v:'2026.12.10',d:'10 Aralık 2026',t:'Kendi Toplantı\'n',items:[
+    {v:'2026.12.07',d:'7 Aralık 2026',t:'Kendi Toplantı\'n',items:[
       ['🎨','Kişiselleştir: 8 tema, kendi rengin, gece/gündüz, parlaklık ayarı ve hareketli arka planlar (kutup ışığı, yıldızlar, dalga, kar…). Ayarlar › Kişiselleştir.'],
       ['🌍','“Dünyayla eş”: bulunduğun yerde güneş batarken ekran yavaş yavaş kararır, doğunca aydınlanır.'],
       ['📷','Grup fotoğrafı: sohbetin üstündeki grup resmine dokun (ya da ⋯ › Grup fotoğrafı) — grubu kurarken de seçebilirsin.'],
@@ -32,7 +33,7 @@ const News=(()=>{
       ['🔗','Sohbette bağlantı önizlemesi: kapak, başlık, açıklama; YouTube içinde oynar.'],
       ['📯','Yeni troll efektleri: hurdacı, korna, hüzünlü trompet, vine boom… (/efekt ya da Efektler).'],
       ['🇬🇧','English: Ayarlar › Kişiselleştir › Dil.']]},
-    {v:'2026.12.09',d:'9 Aralık 2026',t:'Sohbet büyüdü',items:[
+    {v:'2026.12.06',d:'6 Aralık 2026',t:'Sohbet büyüdü',items:[
       ['😀','Twemoji: her cihazda aynı emojiler.'],['⚔️','Mesaj Savaşı modu.'],['🙈','Spoiler ve +18 bulanıklaştırma.'],['🎙️','Sesli mesaj, anket, düzenleme, sabitleme, yıldız.']]}
   ];
   const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

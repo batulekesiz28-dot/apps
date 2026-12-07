@@ -504,13 +504,13 @@
 @media (max-width:640px){.ch-selb{padding:6px 6px calc(8px + env(safe-area-inset-bottom))}.ch-selb button{padding:0;width:44px;justify-content:center}.ch-selb button span{display:none}}
 /* ── bağlantıdaki video ── */
 .ch-lkv{position:relative;display:block;margin:6px 0 2px}
-.ch-lkp,.ch-lkf{display:block;width:min(360px,66vw);aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#000}
-.ch-lkv.vt :is(.ch-lkp,.ch-lkf){width:min(240px,56vw);aspect-ratio:9/16}
-.ch-lkp{position:relative;cursor:pointer}.ch-lkp img,.ch-lkp video{width:100%;height:100%;object-fit:cover;display:block;transition:scale .3s var(--spring),filter .2s}
-.ch-lkp:hover img,.ch-lkp:hover video{scale:1.03;filter:brightness(.9)}
+.ch-lvp,.ch-lvf{display:block;width:min(360px,66vw);aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#000}
+.ch-lkv.vt :is(.ch-lvp,.ch-lvf){width:min(240px,56vw);aspect-ratio:9/16}
+.ch-lvp{position:relative;cursor:pointer}.ch-lvp img,.ch-lvp video{width:100%;height:100%;object-fit:cover;display:block;transition:scale .3s var(--spring),filter .2s}
+.ch-lvp:hover img,.ch-lvp:hover video{scale:1.03;filter:brightness(.9)}
 .ch-lki{position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;transition:scale .2s var(--spring)}
-.ch-lki svg.i{width:28px;height:28px;margin-left:3px}.ch-lkp:hover .ch-lki{scale:1.08}
-.ch-lkp b{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:600}
+.ch-lki svg.i{width:28px;height:28px;margin-left:3px}.ch-lvp:hover .ch-lki{scale:1.08}
+.ch-lvp b{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:600}
 .ch-lkx{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff}.ch-lkx:hover{background:rgba(0,0,0,.85)}.ch-lkx svg.i{width:16px;height:16px}
 
 /* ── medya geçmişi ── */
@@ -581,3 +581,19 @@
 .ch-eps .ch-ekb:not([hidden]),.ch-eps .ch-ekr:not([hidden]){display:block}.ch-eps .ch-ekt{display:flex}
 .ch-eps .ch-ekt button{aspect-ratio:auto;width:auto;font-size:13.5px;display:inline-flex;align-items:center;padding:0 8px;line-height:1}
 .ch-b:has(.ch-gw[href*="emojikitchen"]){background:none!important;box-shadow:none!important;border:0!important}
+
+/* ── arayüz taraması (2026-12-07) ── */
+/* eski tip menüler (+, grup fotoğrafı, görüşmedeki Diğer) modern menü kabının içinde de dolu panel — kap şeffaf, panel olmadan yazılar sohbetin üstünde yüzüyordu */
+.ch-pop.ch-qr>.ch-qa{min-width:236px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 24px);overflow:auto;padding:6px;border-radius:16px;background:#262732;box-shadow:0 22px 54px -16px rgba(0,0,0,.9),inset 0 0 0 1px var(--line2)}
+.ch-pop.ch-qr>.ch-qa>button{justify-content:flex-start;gap:10px;height:42px;padding:0 12px;color:var(--ink);font-size:14.5px}
+.ch-pop.ch-qr>.ch-qa>button:hover{background:var(--sf2)}
+/* emoji ızgarası: sütunlar en geniş emojiye göre genişlemesin → yana kaydırma yok */
+.ch-eps div,.ch-eps .ch-ekb>div{grid-template-columns:repeat(8,minmax(0,1fr))}
+.ch-eps button{min-width:0;padding:0}
+.ch-eps .ch-epgf{grid-template-columns:repeat(3,minmax(0,1fr))}.ch-eps .ch-aiv{grid-template-columns:repeat(4,minmax(0,1fr))}.ch-eps .ch-ekr .ch-aiv{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ch-epg{overflow-x:hidden}
+/* GIF: türler alt satıra geçer, ruh halleri sadece emoji (adı üstüne gelince / aramada) → yana kaydırma yok */
+.ch-gpt{flex-wrap:wrap;overflow:visible}
+.ch-gtg{flex-wrap:wrap;overflow:visible;gap:2px;justify-content:space-between;padding:2px 8px 8px}
+.ch-gtg button{width:34px;height:34px;padding:0;font-size:19px;border-radius:10px;background:none;box-shadow:none;display:grid;place-items:center}
+.ch-gtg button:hover{background:var(--sf2)}.ch-gtg button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 26%,transparent);box-shadow:inset 0 0 0 1.5px var(--acc)}

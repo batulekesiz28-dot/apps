@@ -107,3 +107,8 @@ html.lk-light .lk-cal{background:#fff}
 
 /* Atla da parmakla rahat basılsın (telefon ≥40px) */
 .onb-f [data-ob=skip]{min-height:40px;padding:0 8px}
+
+/* açık tema: sabit koyu zeminli yüzeyler (menüler, pencereler, tepkiler) açık zemine — koyu zemin + koyu yazı okunmuyordu */
+html.lk-light :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-qr .ch-qrr,.ch-pop.ch-qr>.ch-qa,.sh,.tt-c,.rc-d,.mh){background:color-mix(in srgb,var(--bg2) 55%,#fff);box-shadow:0 20px 50px -16px rgba(20,24,40,.32),inset 0 0 0 1px rgba(0,0,0,.08)}
+html.lk-light :is(.ch-re button,.ch-down){background:color-mix(in srgb,var(--bg2) 70%,#dfe3ec)}
+html.lk-light :is(.ch-re button.on,.ch-qrr button.on){background:color-mix(in srgb,var(--acc) 22%,#fff)}

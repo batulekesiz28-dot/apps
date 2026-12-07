@@ -233,3 +233,5 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 ## Toplantı: mesaj gitmiyor / gecikiyor (2026-12-10)
 - Kullanıcı kırmızı ⓘ gördü; nedeni buradan görülemiyor (Firebase konsoluna erişim yok, sunucu okuma isteğine yanıt veriyor). Olası nedenler: (1) canlı kural yeni alanları/oyun türlerini (nim, dab, nc, bd) tanımıyor → izin hatası, (2) Spark günlük kotası (20 bin yazma / 50 bin okuma; her açılışta 15 grup + her arkadaş × 25 mesaj dinleniyor) → `resource-exhausted`, (3) ağ. Karar: hatayı adıyla göster + geçicileri kendiliğinden yeniden dene; kullanıcı ⓘ'nin üstüne gelince/uyarıda nedeni görür, ona göre kesin düzeltme yapılır.
 
+- **Tarihler gerçek tarih (2026-12-07, kullanıcı: “update logda tarihler yanlış”):** Yenilikler (`news.js` `d`/`v`) ve `audit/log.json` `at` alanına bugünün GERÇEK tarihini yaz (sistem saati / commit zamanı) — ileri tarih uydurma.
+- **Yana kaydırma yok (2026-12-07):** emoji/GIF panellerinde yatay kaydırma istenmiyor; satırlar sarar ya da sığar.

@@ -9349,5 +9349,19 @@
     "fix": "Gerçek yayın tarihleri (6–7 Aralık)."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T18:15:00+03:00",
+  "change": "Toplantı: adının rengi artık gerçekten kaydediliyor ve arkadaşlarında görünüyor (renk büyük harfle gidiyordu, sunucu küçük harf istiyordu → sadece bu cihazda kalıyordu).",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ad rengi sunucuya kaydedilemiyordu (biçim uyuşmazlığı).",
+    "fix": "Renkler küçük harfle kaydediliyor; eski kayıtlar da okunuyor."
+   }
+  ]
  }
 ]

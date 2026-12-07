@@ -19,9 +19,9 @@ const People=(()=>{
   const otherOf=k=>String(k).slice(3).split('_').find(x=>x!==me())||'';
   /* adres aynıysa hashchange olmaz → sayfa değişmezdi (ör. ana ekrandan aynı DM'ye dönüş, bildirimden açış): o zaman yönlendirmeyi elle çalıştır */
   const go=h=>{h=String(h).replace(/^#/,'');if(location.hash.replace(/^#/,'')===h){if(typeof route==='function')route()}else location.hash=h};
-  const norm=d=>({n:String(d?.n||'').slice(0,40),h:String(d?.h||''),hd:d?.hd&&String(d.hd).toLowerCase()===String(d?.h||'')?String(d.hd):String(d?.h||''),ph:/^(data:image\/|https:\/\/)/.test(d?.ph||'')?String(d.ph):'',on:d?.on?.toMillis?.()||0,st:['busy','dnd'].includes(d?.st)?d.st:'',cl:d?.cl?.toMillis?.()||0,nt:/^tp[a-z0-9]{18,40}$/.test(d?.nt||'')?d.nt:'',gm:String(d?.gm||'').slice(0,60),ga:d?.ga?.toMillis?.()||0,gx:d?.gx?.toMillis?.()||0,aw:d?.aw===true,nc:/^#[0-9a-f]{6}$/.test(d?.nc||'')?d.nc:'',bd:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d?.bd||'')?d.bd:''});
+  const norm=d=>({n:String(d?.n||'').slice(0,40),h:String(d?.h||''),hd:d?.hd&&String(d.hd).toLowerCase()===String(d?.h||'')?String(d.hd):String(d?.h||''),ph:/^(data:image\/|https:\/\/)/.test(d?.ph||'')?String(d.ph):'',on:d?.on?.toMillis?.()||0,st:['busy','dnd'].includes(d?.st)?d.st:'',cl:d?.cl?.toMillis?.()||0,nt:/^tp[a-z0-9]{18,40}$/.test(d?.nt||'')?d.nt:'',gm:String(d?.gm||'').slice(0,60),ga:d?.ga?.toMillis?.()||0,gx:d?.gx?.toMillis?.()||0,aw:d?.aw===true,nc:/^#[0-9a-f]{6}$/i.test(d?.nc||'')?d.nc.toLowerCase():'',bd:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d?.bd||'')?d.bd:''});
   /* adının rengi (WhatsApp grubundaki gibi, koyu zeminde okunur) + doğum günü */
-  const NCOL=['#FF6B6B','#FF9F43','#FECA57','#7BED9F','#1DD1A1','#48DBFB','#54A0FF','#A29BFE','#D6A2E8','#FF9FF3','#F8A5C2','#C8D6E5'];
+  const NCOL=['#ff6b6b','#ff9f43','#feca57','#7bed9f','#1dd1a1','#48dbfb','#54a0ff','#a29bfe','#d6a2e8','#ff9ff3','#f8a5c2','#c8d6e5']; /* küçük harf: Firestore kuralı ^#[0-9a-f]{6}$ */
   const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const profOf=u=>u===me()?ST.me:ST.prof.get(u);
   const colOf=u=>profOf(u)?.nc||'',bdOf=u=>profOf(u)?.bd||'';
@@ -70,7 +70,7 @@ const People=(()=>{
     if(!u){Chat.setMe(null);paint();return}
     Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{
-      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/.test(lb.nc||''))ST.me.nc=lb.nc;if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
+      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
         else if(!$('.pf'))profileSheet(true);
         paint();Chat.refresh?.()},e=>console.warn('profil',e)));
@@ -238,7 +238,7 @@ const People=(()=>{
     const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),s=Math.min(bm.width,bm.height);x.drawImage(bm,(bm.width-s)/2,(bm.height-s)/2,s,s,0,0,S,S);bm.close?.();
     let q=.86,d=c.toDataURL('image/jpeg',q);while(d.length>110000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}return d}
   function profileSheet(first){if(!ST.user)return;$('.sh-bg')?.remove();const m=ST.me||{n:ST.user.displayName||'',h:'',ph:ST.user.photoURL?String(ST.user.photoURL).replace(/=s\d+(-c)?$/,'=s256-c'):''};
-    const D={ph:m.ph,ok:!!m.h,h:m.h,nc:m.nc||''};const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Profil');
+    const D={ph:m.ph,ok:!!m.h,h:m.h,nc:(m.nc||'').toLowerCase()};const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Profil');
     bg.innerHTML=`<div class="sh pf"><div class="sh-h"><h2>${first?'Profilini oluştur':'Profilin'}</h2><button class="sd-x" data-pf="x" aria-label="Kapat">${ic('x')}</button></div>
       <div class="sh-b">${first?'<p class="pf-in">Arkadaşların seni bu adla ve fotoğrafla görür.</p>':''}
         <div class="pf-ph"><button class="pf-pic" data-pf="pick" aria-label="Profil fotoğrafını değiştir"><span class="pf-av"></span><span class="pf-cam">${pi('cam')}</span></button>
@@ -274,7 +274,7 @@ const People=(()=>{
         const bd=bdD?String(bdM).padStart(2,'0')+'-'+String(bdD).padStart(2,'0'):'';
         b.disabled=true;b.textContent='Kaydediliyor…';
         try{const f=await Chat.db(),U=users(f).doc(me()),old=ST.me?.h||'',ts=FSV().serverTimestamp();
-          const base={n,h,hd,ph:D.ph||'',on:ts,...(ST.me?{}:{at:ts})},nb={nc:D.nc||'',bd};let local=false;
+          const base={n,h,hd,ph:D.ph||'',on:ts,...(ST.me?{}:{at:ts})},nb={nc:(D.nc||'').toLowerCase(),bd};let local=false;
           const commit=x=>{const bt=f.batch();if(h!==old){bt.set(f.collection('toplanti_handles').doc(h),{u:me()});if(old)bt.delete(f.collection('toplanti_handles').doc(old))}bt.set(U,x,{merge:true});return bt.commit()};
           /* sunucudaki kural nc/bd'yi henüz tanımıyorsa (docs/firestore.rules yayınlanmadıysa) izin hatası gelir → onlarsız kaydet, renk/doğum günü bu cihazda kalsın */
           try{await commit({...base,...nb})}catch(e1){if(e1.code!=='permission-denied')throw e1;await commit(base);local=!!(nb.nc||nb.bd)}

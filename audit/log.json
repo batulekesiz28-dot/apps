@@ -9269,5 +9269,25 @@
     "text": "Windows uygulaması tepsideyken sayfanın “arkada” sayılması WebView2’ye bağlı; Windows’ta denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T05:00:00+03:00",
+  "change": "Toplantı: profil kaydederken kendi kullanıcı adın için “alınmış” hatası çıkıyordu (asıl sebep: sunucu kuralı ad rengi/doğum günü alanlarını henüz tanımıyor) — artık onlarsız kaydediliyor, doğru mesaj gösteriliyor. Mesajın hizasında çift tık/çift dokunuş seçim başlatıyor (WhatsApp gibi).",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Profil kaydı izin hatası “@ad alınmış” diye gösteriliyordu.",
+    "fix": "nc/bd'siz yeniden deneme + doğru hata metni."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Canlı Firestore kuralı yayınlanmadıkça ad rengi ve doğum günü sadece kişinin kendi cihazında."
+   }
+  ]
  }
 ]

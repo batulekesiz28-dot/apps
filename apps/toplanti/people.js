@@ -70,7 +70,7 @@ const People=(()=>{
     if(!u){Chat.setMe(null);paint();return}
     Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{
-      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;ST.meOk=true;syncNt();
+      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/.test(lb.nc||''))ST.me.nc=lb.nc;if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
         else if(!$('.pf'))profileSheet(true);
         paint();Chat.refresh?.()},e=>console.warn('profil',e)));
@@ -273,11 +273,14 @@ const People=(()=>{
         if(bdD&&new Date(2024,bdM-1,bdD).getMonth()!==bdM-1){err.textContent=`${AYLAR[bdM-1]} ayında ${bdD} yok.`;return}
         const bd=bdD?String(bdM).padStart(2,'0')+'-'+String(bdD).padStart(2,'0'):'';
         b.disabled=true;b.textContent='Kaydediliyor…';
-        try{const f=await Chat.db(),bt=f.batch(),U=users(f).doc(me()),old=ST.me?.h||'',ts=FSV().serverTimestamp();
-          if(h!==old){bt.set(f.collection('toplanti_handles').doc(h),{u:me()});if(old)bt.delete(f.collection('toplanti_handles').doc(old))}
-          bt.set(U,{n,h,hd,ph:D.ph||'',nc:D.nc||'',bd,on:ts,...(ST.me?{}:{at:ts})},{merge:true});await bt.commit();if(ST.me)Object.assign(ST.me,{nc:D.nc||'',bd});Chat.refresh?.();
-          C.name=n;lss('toplanti:name',n);bg.remove();toast(first?`Hoş geldin ${n}! Arkadaşlarını kullanıcı adıyla ekle.`:'Profil kaydedildi');if(first){ST.tab='friends';lss('toplanti:tab','friends');paint()}}
-        catch(er){console.warn(er);b.disabled=false;b.textContent=first?'Başla':'Kaydet';err.textContent=er.code==='permission-denied'?`@${h} alınmış. Başka bir kullanıcı adı dene.`:'Kaydedilemedi. İnternetini kontrol et.'}}});
+        try{const f=await Chat.db(),U=users(f).doc(me()),old=ST.me?.h||'',ts=FSV().serverTimestamp();
+          const base={n,h,hd,ph:D.ph||'',on:ts,...(ST.me?{}:{at:ts})},nb={nc:D.nc||'',bd};let local=false;
+          const commit=x=>{const bt=f.batch();if(h!==old){bt.set(f.collection('toplanti_handles').doc(h),{u:me()});if(old)bt.delete(f.collection('toplanti_handles').doc(old))}bt.set(U,x,{merge:true});return bt.commit()};
+          /* sunucudaki kural nc/bd'yi henüz tanımıyorsa (docs/firestore.rules yayınlanmadıysa) izin hatası gelir → onlarsız kaydet, renk/doğum günü bu cihazda kalsın */
+          try{await commit({...base,...nb})}catch(e1){if(e1.code!=='permission-denied')throw e1;await commit(base);local=!!(nb.nc||nb.bd)}
+          lss('toplanti:mynb',local?nb:null);if(ST.me)Object.assign(ST.me,nb);Chat.refresh?.();
+          C.name=n;lss('toplanti:name',n);bg.remove();toast(first?`Hoş geldin ${n}! Arkadaşlarını kullanıcı adıyla ekle.`:local?'Profil kaydedildi · ad rengi ve doğum günü şimdilik sadece bu cihazda':'Profil kaydedildi');if(first){ST.tab='friends';lss('toplanti:tab','friends');paint()}}
+        catch(er){console.warn(er);b.disabled=false;b.textContent=first?'Başla':'Kaydet';err.textContent=er.code==='permission-denied'?(h!==(ST.me?.h||'')&&!D.ok?`@${h} alınmış. Başka bir kullanıcı adı dene.`:'Sunucu kaydı kabul etmedi. Biraz sonra tekrar dene.'):'Kaydedilemedi. İnternetini kontrol et.'}}});
     hI.addEventListener('keydown',e=>{if(e.key==='Enter')$('[data-pf=save]',bg).click()});nI.addEventListener('keydown',e=>{if(e.key==='Enter')hI.focus()});
     setTimeout(()=>(m.n?hI:nI).focus(),60)}
 

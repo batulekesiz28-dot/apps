@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-10 (Hesap A)
-**Son commit:** bu commit — Yenilikler açılışta kendiliğinden (eski kullanıcı düzeltmesi + arkadaki uygulama yeni sürümde yenilenir); önceki: Toplantı DM listesi paketi
+**Son commit:** bu commit — profil kaydı “alınmış” hatası düzeltildi (canlı kural nc/bd'yi tanımıyor → onlarsız kaydet) + hizada çift tıkla mesaj seç
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.
@@ -25,6 +25,7 @@
 - Kullanıcıya anlatıldı: WhatsApp anahtarsız bildirimi kendi sunucusu + FCM/APNs ile yapar; bizdeki karşılığı `tools/push-relay`.
 
 ## Sıradaki adaylar
+- **Firestore kuralını yayınla** (docs/firestore.rules → Firebase konsolu): ad rengi ve doğum günü ancak o zaman başkalarına görünür.
 - İngilizce sözlüğe uzun açıklamaları ekle. Troll seslerini kullanıcıya dinlet (sentez; “hurdacı” megafonlu formant).
 - Gerçek görüşmede stüdyo/360/müzik/atma denemesi.
 

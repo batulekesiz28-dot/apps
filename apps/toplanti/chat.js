@@ -899,6 +899,11 @@ const Chat=(()=>{
   document.addEventListener('selectionchange',()=>{if(V.selWait&&getSelection()?.isCollapsed){V.selWait=0;sched(V.code)}});
   document.addEventListener('click',e=>{const sb=e.target.closest('.ch-selb [data-sl]');if(sb){e.preventDefault();e.stopPropagation();selAct(sb.dataset.sl,sb);return}
     if(!V.sel||!V.el.list?.contains(e.target))return;e.preventDefault();e.stopPropagation();if(Date.now()-lpAt<700)return;const r=e.target.closest('.ch-m[data-id]');if(r&&!r.classList.contains('ch-tyb'))selToggle(r.dataset.id)},true);
+  /* WhatsApp gibi: mesajın hizasında (balonun dışında, solda/sağda boş yer, avatar) çift tık / çift dokunuş → o mesajla seçim başlar */
+  let dt0={id:'',t:0,x:0,y:0};
+  document.addEventListener('click',e=>{if(V.sel)return;const r=e.target.closest('.ch-list .ch-m[data-id]');if(!r||r.classList.contains('ch-tyb'))return;
+    if(e.target.closest('.ch-b,.ch-n,.ch-act,a,button,input,textarea,label,video,audio,iframe,img'))return;const id=r.dataset.id,t=Date.now();
+    if(dt0.id===id&&t-dt0.t<450&&Math.hypot(e.clientX-dt0.x,e.clientY-dt0.y)<36){dt0.id='';e.preventDefault();getSelection()?.removeAllRanges();selStart(id);return}dt0={id,t,x:e.clientX,y:e.clientY}},true);
   addEventListener('popstate',()=>{if(V.sel)selEnd(true)});
   document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-aci]');if(b){e.preventDefault();acPick(+b.dataset.aci)}},true);
   /* olaylar (görünüm içi) */

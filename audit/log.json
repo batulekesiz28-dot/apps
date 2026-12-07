@@ -9684,5 +9684,59 @@
     "text": "Sesli mesajın yazıya dökülmesi ve cevapsız arama akışı gerçek cihazda/gerçek aramayla denenmedi (test tarayıcısında konuşma tanıma yok)."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:59:30+03:00",
+  "change": "Toplantı: açılış logosu artık birebir senin Origo logon (resimden çıkarıldı); 4 çizgi iki yandan süzülüp logoyu çiziyor, yazı ve arka plan en son geliyor, ~8 sn. Yeni: Toplantı Denetçisi — uygulamayı bilgisayar ve telefon boyutunda kullanıcı gibi deneyip taşan, kapanan, çalışmayan yerleri yazıyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Açılış logosu gerçek Origo logosundan farklıydı ve çok kısa sürüyordu.",
+    "fix": "Logo resimden vektöre izlendi (yapraklar + yazı), süre ~8 sn."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "1366×768 gibi alçak ekranda ilk açılış penceresinin İleri/Geri düğmeleri ekranın altında kalıyordu.",
+    "fix": "Alt şerit kartın dibine yapışık."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Uygulama arka planda açılınca (tepside/arka sekmede) görünmez kalabiliyordu (açılış geçişi gizli sayfada donuyor).",
+    "fix": "Gizli sayfada geçiş oynatılmıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Telefonda görüşmede sohbet paneli açıkken alt düğmeler arkada duruyordu.",
+    "fix": "Panel açıkken gizleniyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Kenar çubuğu sekmeleri ekran okuyucuya seçili bilgisini vermiyordu; mesaj tiki 22px'ti.",
+    "fix": "aria-selected eklendi, tik 24px."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Görüşme sürerken (ada açıkken) telefonda Ayarlar › Kişiselleştir üst gezinmesinin üstüne ada biniyor; parlaklık/ayar kaydırıcıları telefonda ince (16–28px)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Açılış animasyonunun gerçek cihazda kare hızı ölçülmedi."
+   }
+  ]
  }
 ]

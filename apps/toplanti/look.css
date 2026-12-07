@@ -65,7 +65,7 @@ html.lk-light .lk-cal{background:#fff}
 .lk-cal i{width:44px;height:44px;border-radius:8px;background:rgb(255 255 255/var(--l))}html.lk-light .lk-cal i{background:rgb(0 0 0/var(--l))}
 .lk-cal span{flex:1;margin-left:8px;font-size:12.5px;color:#9a9caa}
 .lk-br{width:100%;accent-color:var(--acc);height:28px}
-.lk-brl{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.lk-brl{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink3)}.lk-brl small{font-size:12px}
 .lk-an{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .lk-a{display:flex;flex-direction:column;gap:7px;padding:6px;border-radius:16px;font-size:13px;font-weight:500;color:var(--ink2);text-align:left;transition:background .15s,scale .25s var(--spring)}
 .lk-a:hover{background:var(--sf)}.lk-a:active{scale:.96}.lk-a span{padding:0 4px}
@@ -95,8 +95,10 @@ html:not(.lk-light) .lkbg.a-fx{--o-fx:1}html.lk-light .lkbg.a-fx{--o-fx:.85}
 .onb-b{margin:22px 0 6px;min-height:120px;animation:onbStep .35s var(--ease) both}
 .onb-in{height:56px;font-size:20px;font-weight:600;text-align:center}
 .onb-f{display:flex;align-items:center;gap:10px;margin-top:22px}.onb-f span{flex:1}
+/* alçak pencerede (1366×768 dizüstü) kart kayınca İleri/Geri hep görünsün: alt şerit kartın dibine yapışır */
+.onb-f{position:sticky;z-index:2;bottom:-28px;margin:8px -28px -28px;padding:18px 28px 28px;background:linear-gradient(transparent,var(--bg2) 16px)}
 @keyframes onbIn{from{opacity:0}}@keyframes onbCard{from{opacity:0;scale:.94;translate:0 16px}}@keyframes onbStep{from{opacity:0;translate:14px 0}}
-@media (max-width:560px){.onb{padding:0;place-items:end stretch}.onb-c{border-radius:24px 24px 0 0;max-height:92dvh;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}.onb h2{font-size:22px}}
+@media (max-width:560px){.onb{padding:0;place-items:end stretch}.onb-c{border-radius:24px 24px 0 0;max-height:92dvh;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}.onb h2{font-size:22px}.onb-f{bottom:calc(-18px - env(safe-area-inset-bottom));margin:6px -18px calc(-18px - env(safe-area-inset-bottom));padding:16px 18px calc(18px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.onb,.onb-c,.onb-b{animation:none}}
 
 /* ── Yenilikler (news.js) ── */

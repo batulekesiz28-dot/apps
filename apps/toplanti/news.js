@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07l',d:'7 Aralık 2026',t:'Açılış ve düzeltmeler',items:[
+      ['✦','Açılıştaki logo artık birebir bizim Origo logomuz. Dört ışık çizgisi iki yandan süzülüp logoyu çiziyor; yazı ve arka plan en son geliyor.'],
+      ['🧭','Alçak ekranlı bilgisayarlarda ilk açılış penceresindeki İleri/Geri düğmeleri artık hep görünüyor.'],
+      ['📱','Telefonda görüşmede sohbet paneli açıkken alttaki düğmeler arkada kalıp yanlışlıkla basılmıyor.']]},
     {v:'2026.12.07k',d:'7 Aralık 2026',t:'Mayın Tarlası, cevapsız aramaya not, konuşan avatar',items:[
       ['💣','Mayın Tarlası geldi: sohbette 🎮 Oyunlar → Tek kişilik. Klasik kurallar — ilk tık hep güvenli, sağ tık bayrak/?, sayıya tıkla etrafını aç, rekor süren kaydedilir. Telefonda basılı tut = bayrak.'],
       ['📞','Aradığın kişi açmazsa ekranda “Not bırak” çıkar: 🎙️ sesli ya da 📹 görüntülü kısa not kaydet, sohbetine düşsün.'],

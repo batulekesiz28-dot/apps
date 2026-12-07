@@ -576,7 +576,7 @@ const Chat=(()=>{
     g.addEventListener('scroll',()=>{let cur=0;$$('[data-eps]',p).forEach(s=>{if(s.offsetTop-g.offsetTop<=g.scrollTop+20)cur=s.dataset.eps});if(cur==='ai')ekFill(p);$('[data-ept]',p).forEach(t=>t.setAttribute('aria-pressed',t.dataset.ept===String(cur)))},{passive:true});
     setTimeout(()=>(MOBILE?$('[data-emo]',p):inp)?.focus(),30);if(!MOBILE)emoDict().catch(()=>{});return p}
   /* GIF paneli (WhatsApp gibi): üstte arama, altında kategoriler, sayfa sayfa yükleme (24'er, küçük önizleme, kaydırınca devamı).
-     Anahtarsız: kategoriler Reddit'in o anki popüler memeleri/GIF'leri (meme-api.com), arama Reddit arama JSON'u (`rsearch`, Türkçe → İngilizce `TRG`, +18 atlanır).
+     Anahtarsız: kategoriler Reddit'in o anki popüler memeleri/GIF'leri (meme-api.com), arama `rsearch`: meme-api GIF toplulukları başlığa göre + Wikimedia Commons + Reddit PARALEL, süreli (`tmo`), parça parça `onPart`, Türkçe → İngilizce `TRG`, +18 atlanır).
      GIPHY anahtarı (isteğe bağlı, toplanti:giphy, sadece bu cihazda) varsa kategoriler ve arama GIPHY'den. Tenor'un API'si 30 Haziran 2026'da kapandı.
      İlk sekme “⭐ Kayıtlı” (toplanti:gifsv, ☆ ile kaydedilir; emoji panelinde de ⭐ sekmesi). */
   const GCAT=[['Trend',''],['Haha','haha'],['Aşk','love'],['Üzgün','sad'],['Şok','omg'],['Tamam','ok'],['Alkış','applause'],['Dans','dance'],['Facepalm','facepalm'],['Kedi','cat'],['Meme','meme']];
@@ -609,18 +609,36 @@ const Chat=(()=>{
   async function rget(sub,q,sig){const qs=`q=${encodeURIComponent(q)}&restrict_sr=1&sort=relevance&t=all&limit=50&raw_json=1&include_over_18=off`,main=`https://www.reddit.com/r/${sub}/search.json?${qs}`;
     for(const u of[main,`https://api.reddit.com/r/${sub}/search?${qs}`]){try{const r=await fetch(u,{signal:sig});if(r.ok)return rlist(await r.json())}catch(e){if(e.name==='AbortError')throw e}}
     if(sig?.aborted)throw Object.assign(new Error('x'),{name:'AbortError'});
-    const C=await corsLoad(),v=await C.get(main,{rss:false});return rlist(JSON.parse(v.xml))}
+    const C=await corsLoad(),v=await tmo(C.get(main,{rss:false}),5000);return v&&v.xml?rlist(JSON.parse(v.xml)):[]}
   /* son çare: Wikimedia Commons'taki hareketli GIF'ler (anahtarsız, CORS açık) */
   async function commons(q,sig){const u=`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=${encodeURIComponent('filemime:image/gif '+q)}&prop=imageinfo&iiprop=url|size&iiurlwidth=360`;
     const r=await fetch(u,{signal:sig});if(!r.ok)throw new Error('net');const j=await r.json();
     return Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const i=p.imageinfo?.[0]||{},t=i.thumburl||i.url||'';
       return{u:t,p:t,w:i.thumbwidth||i.width||0,h:i.thumbheight||i.height||0,t:String(p.title||'').replace(/^File:|\.gif$/gi,''),g:true}}).filter(x=>isGif(x.u))}
-  async function rsearch(q,sig){const k=low(q);if(RS.has(k)&&Date.now()-RS.get(k).at<15*60e3)return RS.get(k).l;const en=trEn(q);
-    const r=await Promise.allSettled([rget(RSUB,en||q,sig),rget(RSUBTR,q,sig)]);if(sig?.aborted)throw Object.assign(new Error('x'),{name:'AbortError'});
-    const seen=new Set();let l=r.flatMap(x=>x.value||[]).filter(x=>!seen.has(x.u)&&seen.add(x.u)).sort((a,b)=>b.g-a.g);
-    if(l.length<6){try{l=l.concat((await commons(en||q,sig)).filter(x=>!seen.has(x.u)&&seen.add(x.u)))}catch(e){if(e.name==='AbortError')throw e;if(!l.length)throw new Error('net')}}
-    RS.set(k,{at:Date.now(),l});return l}
-  const keyCard=()=>`<div class="ch-gk"><b>İstersen: GIPHY anahtarı</b><p>GIF arama anahtarsız da çalışır (Reddit). WhatsApp'ın kullandığı GIPHY'nin daha geniş arşivi için ücretsiz bir anahtar:</p>
+  /* Reddit araması tarayıcıdan artık hep engelli (CORS / HTML sayfası) → arama üç kaynaktan PARALEL, her biri süreli (hiçbiri cevap vermezse bile 8 sn'de biter):
+     1) Wikimedia Commons hareketli GIF'leri (CORS açık, hızlı), 2) meme-api.com'un GIF toplulukları (her biri 50 son gönderi, başlığa göre süzülür; konu topluluğu varsa — kedi → catgifs — hepsi),
+     3) Reddit (açılırsa). Gelen her parça onPart ile hemen ekrana eklenir. */
+  const MPOOL=['reactiongifs','gifs','HighQualityGifs','wholesomegifs','shittyreactiongifs','MovieGifs','perfectloops','BetterEveryLoop','funnygifs'];
+  const MTOPIC={cat:['catgifs'],cats:['catgifs'],kitten:['catgifs'],kitty:['catgifs'],dog:['doggifs','AnimalsBeingBros'],dogs:['doggifs'],puppy:['doggifs'],animal:['AnimalsBeingBros','AnimalsBeingJerks'],animals:['AnimalsBeingBros','AnimalsBeingJerks'],movie:['MovieGifs'],film:['MovieGifs'],loop:['perfectloops']};
+  const MP=new Map(),tmo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r([]),ms))]);
+  function msub(s){const c=MP.get(s);if(c&&Date.now()-c.at<15*60e3)return c.p;
+    const p=fetch(`https://meme-api.com/gimme/${s}/50`).then(x=>x.json()).then(j=>(j.memes||[]).filter(x=>!x.nsfw&&!x.spoiler&&/^https:\/\/i\.(redd\.it|imgur\.com)\/[^?#]+\.(gif|png|jpe?g|webp)$/i.test(x.url))
+      .map(x=>({u:x.url,p:(x.preview||[])[Math.min(1,(x.preview||[]).length-1)]||x.url,t:x.title||'',g:/\.gif$/i.test(x.url),ups:x.ups||0}))).catch(()=>{MP.delete(s);return[]});
+    MP.set(s,{at:Date.now(),p});return p}
+  const GSTOP=new Set('the and for with you gif gifs bir ile ve icin bu su o'.split(' '));
+  const qWords=(...a)=>[...new Set(a.flatMap(x=>low(x||'').split(/[^a-z0-9]+/)).filter(w=>w.length>=3&&!GSTOP.has(w)))];
+  function mscore(x,ws){const tt=low(x.t);let n=0;for(const w of ws)if(new RegExp('(^|[^a-z0-9])'+w).test(tt))n++;return n}
+  async function msearch(q,en){const ws=qWords(q,en),top=[...new Set(qWords(en||q).flatMap(w=>MTOPIC[w]||[]))];
+    const [a,b]=await Promise.all([Promise.all(top.map(msub)),Promise.all([...MPOOL.filter(s=>!top.includes(s)),...(en?[]:['burdurland'])].map(msub))]);
+    const tl=a.flat().map(x=>({...x,sc:mscore(x,ws)+1})),bl=[...b.flat(),...[...GC.values()].flatMap(x=>x.l)].map(x=>({...x,sc:mscore(x,ws)})).filter(x=>x.sc>0);
+    return[...tl,...bl].sort((x,y)=>y.sc-x.sc||(y.ups||0)-(x.ups||0))}
+  async function rsearch(q,sig,onPart){const k=low(q);if(RS.has(k)&&Date.now()-RS.get(k).at<15*60e3)return RS.get(k).l;const en=trEn(q);
+    const seen=new Set(),l=[];let ok=0;const ab=()=>{if(sig?.aborted)throw Object.assign(new Error('x'),{name:'AbortError'})};
+    const take=p=>p.then(r=>{ok++;if(sig?.aborted)return;const n=(r||[]).filter(x=>x&&x.u&&!seen.has(x.u)&&seen.add(x.u));if(n.length){l.push(...n);onPart?.(l.slice())}},e=>{if(e?.name==='AbortError')return});
+    const mP=tmo(msearch(q,en),7000); /* Commons genelde önce gelir ama Reddit tepki GIF'leri üstte dursun → onları 1,5 sn bekler */
+    await Promise.all([take(mP),take(Promise.all([tmo(commons(en||q,sig),6000),Promise.race([mP,new Promise(r=>setTimeout(r,1500))])]).then(([c])=>c)),take(tmo(Promise.allSettled([rget(RSUB,en||q,sig),rget(RSUBTR,q,sig)]).then(r=>r.flatMap(x=>x.value||[])),5000))]);
+    ab();if(!l.length&&!ok)throw new Error('net');if(l.length)RS.set(k,{at:Date.now(),l});return l}
+  const keyCard=()=>`<div class="ch-gk"><b>İstersen: GIPHY anahtarı</b><p>GIF arama anahtarsız da çalışır (Reddit + Wikimedia). WhatsApp'ın kullandığı GIPHY'nin daha geniş arşivi için ücretsiz bir anahtar:</p>
     <ol><li><a href="https://developers.giphy.com/dashboard/?create=true" target="_blank" rel="noopener">developers.giphy.com</a>'da hesap aç → <b>Create an App</b> → <b>API</b> seç</li><li>Verilen anahtarı buraya yapıştır:</li></ol>
     <form class="ch-gkf"><input name="k" placeholder="GIPHY API anahtarı" autocomplete="off" spellcheck="false" aria-label="GIPHY API anahtarı"><button class="btn sm pri">Kaydet</button></form><small>Anahtar sadece bu cihazda saklanır.</small></div>`;
   function gifPicker(anchor){const has=!!gkey(),cats=[['⭐ Kayıtlı','*'],...(has?GCAT:GMEME)],sv0=gsv().length,cur=Math.min(get(has?'toplanti:gifg':'toplanti:gifc',sv0?0:1)|0,cats.length-1);
@@ -644,7 +662,8 @@ const Chat=(()=>{
       put0('<p>Yükleniyor…</p>');
       if(has){try{const l=await giphy(S.q||GCAT[S.cat-1][1],0,S.ac.signal);if(q!==S.seq||!p.isConnected)return;S.off=24;S.more=l.length===24;put0('');l.length?add(l):put0('<p>Bulunamadı — başka bir kelime dene.</p>')}
         catch(e){if(q!==S.seq||e.name==='AbortError')return;if(e.message==='key'){put('toplanti:giphy','');put0(keyCard())}else put0(e.message==='limit'?'<p>GIPHY saatlik sınırı doldu, biraz sonra tekrar dene.</p>':'<p>Yüklenemedi — internetini kontrol et.</p>')}return}
-      if(S.q){try{const l=await rsearch(S.q,S.ac.signal);if(q!==S.seq||!p.isConnected)return;show(l,'<p>Bulunamadı — başka bir kelime dene (İngilizce de olur).</p>')}
+      if(S.q){const part=l=>{if(q!==S.seq||!p.isConnected)return;if(!$('[data-gif]',g))show(l,'');else{S.list=l;S.more=S.shown<l.length;if(S.more&&!$('.ch-gsn',g))sent()}};
+        try{const l=await rsearch(S.q,S.ac.signal,part);if(q!==S.seq||!p.isConnected)return;if(!$('[data-gif]',g))show(l,'<p>Bulunamadı — başka bir kelime dene (İngilizce de olur).</p>');else part(l)}
         catch(e){if(q!==S.seq||e.name==='AbortError')return;const w=low(S.q),l=[...GC.values()].flatMap(x=>x.l).filter(x=>low(x.t).includes(w));show(l,'<p>Arama şu an yapılamadı — internetini kontrol et.</p>')}return}
       const l=await gifLoad(GMEME[S.cat-1][1]);if(q!==S.seq||!p.isConnected)return;show(l,'<p>Şu an yüklenemedi — internetini kontrol et ya da biraz sonra dene.</p>')}
     let dt=0;inp.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{S.q=inp.value.trim();load()},350)});

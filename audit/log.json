@@ -9476,5 +9476,34 @@
     "text": "Yazı tipleri Google Fonts'tan iniyor; burada denenemedi (ağ kapalı), sistem yazısına düşüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T18:35:00+03:00",
+  "change": "Toplantı: GIF arama yeniden çalışıyor. Reddit araması tarayıcıdan tamamen engellendiği için arama artık üç kaynaktan aynı anda yapılıyor (Reddit GIF toplulukları başlığa göre, Wikimedia hareketli GIF'leri, açılırsa Reddit araması); her kaynağın süresi sınırlı, sonuçlar geldikçe görünüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 99,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "GIF aramada hiçbir sonuç çıkmıyor, sonsuza kadar “Yükleniyor…” yazıyordu.",
+    "fix": "Paralel, süreli kaynaklar; en geç 8 sn'de sonuç ya da “Bulunamadı”."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "kabul",
+    "text": "Bilgisayarda bir ağır dosya uyarısı (sayfa dosyası büyük)."
+   }
+  ]
  }
 ]

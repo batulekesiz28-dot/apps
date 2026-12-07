@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.07g',d:'7 Aralık 2026',t:'GIF arama düzeldi',items:[
+      ['🔎','GIF ara yine çalışıyor (anahtarsız): yazdıkça sonuçlar gelir, Türkçe de olur — “kedi”, “gülme”, “dans”…'],
+      ['⏱️','Arama artık asla “Yükleniyor…”da takılı kalmaz; bulunamazsa hemen söyler.']]},
     {v:'2026.12.07f',d:'7 Aralık 2026',t:'Kendi stilin',items:[
       ['🎨','Kişiselleştir yenilendi: üstte canlı önizleme ve 8 hazır stil (Modern, Uzay, Yumuşak, Keskin, Zarif, Neon, Kodcu, Sakin) — tek dokunuşla hepsi değişir.'],
       ['🔤','12 yazı tipi: Inter, Geist, Manrope, Outfit, Poppins, Nunito, Quicksand, Space Grotesk, Lora, Playfair, JetBrains Mono ya da sistem yazısı.'],

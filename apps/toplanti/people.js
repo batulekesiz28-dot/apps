@@ -86,7 +86,7 @@ const People=(()=>{
          • bulutta olmayan yerel grup = başka cihazda silinmiş → burada da kaldırılır. Buluta SADECE gerçekten katılınan/açılan grup yazılır (onTrack);
            eskiden “bulutta yok, hiç görülmemiş” gruplar buluta geri yükleniyordu → telefon silineni diriltiyordu (asıl hata). */
       ST.roomsOff?.();ST.roomsOff=users(f).doc(u.uid).collection('rooms').orderBy('at','desc').limit(80).onSnapshot(s=>{
-        const have=new Set(Chat.rooms().map(r=>r.c)),G=gone(),cloud=new Set(),fix=!lsg('toplanti:gonefix2',0),first=!lsg('toplanti:csync',0)&&!lsg('toplanti:cseen',null),pend=lsg('toplanti:cpend',[])||[];ST.sync=true;
+        const have=new Set(Chat.rooms().map(r=>r.c)),G=gone(),cloud=new Set(),fix=!lsg('toplanti:gonefix3',0),first=!lsg('toplanti:csync',0)&&!lsg('toplanti:cseen',null),pend=lsg('toplanti:cpend',[])||[];ST.sync=true;
         s.forEach(d=>{const c=d.id;if(!/^[A-Z0-9]{6}$/.test(c))return;const at=d.data().at?.toMillis?.()||Date.now();
           if(G[c]&&(fix||at<=G[c]+5000)){cloudForget(c);return}if(G[c])ungone(c);cloud.add(c);
           if(!have.has(c)){Chat.track(c,{at,read:Date.now()});Chat.watch(c,25)}});ST.sync=false;
@@ -94,7 +94,7 @@ const People=(()=>{
           Chat.rooms().filter(r=>/^[A-Z0-9]{6}$/.test(r.c)&&!cloud.has(r.c)&&!G[r.c]).forEach(r=>{
             /* bu cihazın ilk eşitlemesi: eski yerel gruplar buluta taşınır; sonrası: başka cihazda silinmiş → kaldır (az önce açılan hariç) */
             if(first||pend.includes(r.c))cloudTrack(r.c);else if(ST.open!==r.c&&Date.now()-(ST.tk?.[r.c]||0)>15000)Chat.forget(r.c)});
-          lss('toplanti:csync',Date.now());if(pend.length)lss('toplanti:cpend',[]);if(fix)lss('toplanti:gonefix2',1)}
+          lss('toplanti:csync',Date.now());if(pend.length)lss('toplanti:cpend',[]);if(fix)lss('toplanti:gonefix3',1)}
         watchList();paint()},e=>console.warn('gruplar',e));
       if(ST.pendAdd)resolveAdd()});
     presence();ST.pt=setInterval(presence,60e3)}

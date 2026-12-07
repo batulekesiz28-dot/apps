@@ -65,7 +65,9 @@ const Chat=(()=>{
   function track(code,patch={}){const r=rooms();let x=r.find(y=>y.c===code);const isNew=!x;if(!x){x={c:code,at:Date.now(),read:0};r.unshift(x)}Object.assign(x,patch);r.sort((a,b)=>(b.at||0)-(a.at||0));put('toplanti:rooms',r.slice(0,80));
     if(isNew)try{Chat.onTrack?.(code)}catch{}}
   const roomOf=code=>rooms().find(x=>x.c===code);
-  function forget(code){const all=rooms(),x=all.find(y=>y.c===code);put('toplanti:rooms',all.filter(y=>y.c!==code));changed();return x}
+  /* listeden kaldır: dinleyiciler de kapanır — yoksa o gruba gelen her mesaj grubu listeye (ve onTrack ile buluta) geri ekliyordu (2026-12-07, asıl hata) */
+  function forget(code){const all=rooms(),x=all.find(y=>y.c===code);put('toplanti:rooms',all.filter(y=>y.c!==code));
+    const s=R.get(code);if(s&&V.code!==code){for(const k of ['un','unSeen','unMeta'])try{s[k]?.()}catch{}s.un=s.unSeen=s.unMeta=null;s.lim=0;dirty.delete(s)}changed();return x}
   function restore(x){if(!x)return;const a=rooms().filter(y=>y.c!==x.c);a.unshift(x);put('toplanti:rooms',a);changed()}
 
   /* ── oda durumu + canlı dinleme ── */
@@ -92,7 +94,7 @@ const Chat=(()=>{
       if(!isDM(code)&&!s.unMeta)s.unMeta=col(f,code,'meta').doc('info').onSnapshot(d=>{const[n,pid='']=String(d.data()?.n||'').split(GPM);if(n!==s.name){s.name=n;put('toplanti:gname:'+code,n);sched(code)}s.picId=pid;
         if(/^[a-z0-9]{12,32}$/.test(pid)&&pid!==gpOf(s).mid)col(f,code,'msgs').doc(pid).get().then(x=>{const m=x.data(),ct=m&&ctlOf(m.t);if(ct?.k==='G')ctlAdd(s,{...ct,u:String(m.u||''),n:String(m.n||''),at:m.at?.toMillis?.()||1,mid:pid})}).catch(()=>{})},()=>{s.unMeta=null})}).catch(()=>{});return s}
   let saveT=0;const dirty=new Set();function save(s){dirty.add(s);clearTimeout(saveT);saveT=setTimeout(()=>{dirty.forEach(s=>{const l=list(s).filter(m=>!m.pend&&!m.dc).slice(-80);put('toplanti:msgs:'+s.code,l);
-    const last=l[l.length-1];if(last&&(roomOf(s.code)||!isDM(s.code)))track(s.code,{at:Math.max(roomOf(s.code)?.at||0,last.at)})});dirty.clear()},400)}
+    const last=l[l.length-1];if(last&&roomOf(s.code))track(s.code,{at:Math.max(roomOf(s.code)?.at||0,last.at)})});dirty.clear()},400)}
   const list=s=>[...s.msgs.values()].sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
   const nameOf=m=>P()?.nameOf?.(m.u)||m.n||'Misafir';
   const people=s=>{const n=new Map();for(const m of list(s))if(!mine(m.u)&&m.n&&!m.dc)n.set(m.u,nameOf(m));for(const[k,v]of s.seen)if(!mine(k)&&v.n&&!n.has(k))n.set(k,P()?.nameOf?.(k)||v.n);return[...n]};
@@ -144,7 +146,7 @@ const Chat=(()=>{
   let tyAt=0;function typing(code,on){const now=Date.now();if(on&&now-tyAt<3500)return;if(!on&&!tyAt)return;tyAt=on?now:0;
     db().then(f=>col(f,code,'seen').doc(uid).set(on?{n:myName(),ty:FS.serverTimestamp()}:{n:myName(),ty:firebase.firestore.Timestamp.fromMillis(0)},{merge:true})).catch(()=>{})}
   let readW=new Map();function markRead(code){const s=R.get(code);if(!s||document.visibilityState!=='visible')return;const l=list(s),last=l[l.length-1];if(!last)return;
-    const r=roomOf(code);if((r?.read||0)<last.at){track(code,{read:last.at});changed()}
+    const r=roomOf(code);if(r&&(r.read||0)<last.at){track(code,{read:last.at});changed()}
     const lastOther=[...l].reverse().find(m=>!mine(m.u)&&!m.dc);if(!lastOther||(readW.get(code)||0)>=lastOther.at)return;readW.set(code,lastOther.at);
     db().then(f=>col(f,code,'seen').doc(uid).set({n:myName(),at:FS.serverTimestamp()},{merge:true})).catch(()=>readW.delete(code))}
   /* ── dosyalar: parçalar ÖNCE toplanti/<oda>/files/<id>_<i> {d base64}, mesaj EN SON (öbür taraf yarım dosya görmez).

@@ -119,7 +119,19 @@ const Chat=(()=>{
     if(!x?.later){try{window.chatDC?.(code,{t:'chat',id,u:uid,n,text:spw(text,sp),rp:m.rp,k:m.k,c:m.c,f:m.f,g:m.g})}catch{}write(code,m)}typing(code,false);return id}
   function write(code,m){const s=room(code);s.fail.delete(m.id);sched(code);
     db().then(f=>{const d={u:m.u,n:m.n,t:spw(m.t,m.sp),at:FS.serverTimestamp(),re:{}};if(m.rp)d.rp=m.rp;if(m.k==='game'){d.k='game';d.g=m.g}else if(m.k){d.k=m.k;d.c=m.c}if(m.f)d.f=m.f;
-      return col(f,code,'msgs').doc(m.id).set(d)}).catch(e=>{console.warn('mesaj',e);s.fail.set(m.id,1);const x=s.msgs.get(m.id);if(x)x.pend=false;sched(code)})}
+      return col(f,code,'msgs').doc(m.id).set(d)}).then(()=>{WR.delete(m.id)},e=>{const c=String(e?.code||'').replace(/^firestore\//,'')||'unknown';console.warn('mesaj gönderilemedi:',c,e?.message||e);
+        /* geçici hata (bağlantı, kota, sunucu meşgul) → kendiliğinden yeniden dene: 3, 8, 20, 45, 90 sn; kalıcı (izin) → kırmızı ⓘ + nedeni */
+        const n=WR.get(m.id)|0;if(TRANS.has(c)&&n<5){WR.set(m.id,n+1);setTimeout(()=>{const x=room(code).msgs.get(m.id);if(x&&x.pend!==false&&!s.fail.has(m.id))write(code,x)},[3,8,20,45,90][n]*1e3);if(n===1)failNote(c,m,code);return}
+        WR.delete(m.id);s.fail.set(m.id,c);const x=s.msgs.get(m.id);if(x)x.pend=false;sched(code);failNote(c,m,code)})}
+  const WR=new Map(),TRANS=new Set(['unavailable','deadline-exceeded','resource-exhausted','aborted','internal','unknown','cancelled']);let failSeen='';
+  const failWhy=(c,m,code)=>c==='permission-denied'?(m?.k==='game'?'Bu oyun türü sunucuda henüz açılmamış (Firestore kuralı yayınlanmalı).':isDM(code)?'Sunucu kabul etmedi: bu kişiyle arkadaşlığınız bitmiş ya da oturumun düşmüş olabilir (çıkış yapıp tekrar gir).':'Sunucu bu mesajı kabul etmedi (izin).')
+    :c==='resource-exhausted'?'Sunucunun günlük ücretsiz kotası doldu — saat 11:00 civarı (TR) sıfırlanır; o zamana kadar mesajlar gecikir.'
+    :c==='upload'?'Dosya yüklenemedi — dokun, tekrar denesin.':c==='unauthenticated'?'Oturum süresi dolmuş — sayfayı yenile ya da tekrar giriş yap.'
+    :c==='unavailable'||c==='deadline-exceeded'?'Sunucuya ulaşılamıyor (internet ya da ağ engeli) — bağlanınca kendiliğinden gönderilecek.':'Gönderilemedi ('+c+').';
+  function failNote(c,m,code){if(failSeen===c)return;failSeen=c;setTimeout(()=>{if(failSeen===c)failSeen=''},60e3);toast('⚠️ '+failWhy(c,m,code))}
+  /* bağlantı dönünce / sekmeye dönünce takılan mesajları yeniden dene */
+  function retryAll(){R.forEach((s,code)=>{[...s.fail].forEach(([id,c])=>{if(c==='permission-denied')return;const m=s.msgs.get(id);if(m&&!m.f){m.pend=true;write(code,m)}})})}
+  addEventListener('online',()=>setTimeout(retryAll,800));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')retryAll()});
   /* oyun hamlesi: önce ekranda (anında), sonra Firestore işlemiyle (iki kişi aynı anda basarsa biri kazanır) */
   function gameTx(code,id,fn){const s=room(code),m=s.msgs.get(id);let before=null,opt=null;if(m){const g=fn(m.g);if(!g)return Promise.resolve(null);before=m.g;opt=g;m.g=g;sched(code)}
     /* sunucu hamleyi kabul etmezse (sıra değişmiş, rakip önce oynamış) ekrandaki tahmini hamleyi geri al → tahta sunucuyla aynı kalır */
@@ -165,7 +177,7 @@ const Chat=(()=>{
       const one=async()=>{while(next<n){const i=next++;await col(f,code,'files').doc(m.f.id+'_'+i).set({d:b64(buf.subarray(i*CH,(i+1)*CH))});done++;UP.set(mid,done/n);bar(mid)}};
       await Promise.all([one(),one(),one()]);UP.delete(mid);
       try{window.chatDC?.(code,{t:'chat',id:mid,u:m.u,n:m.n,text:spw(m.t,m.sp),rp:m.rp,f:m.f})}catch{}write(code,m)}
-    catch(e){console.warn('dosya',e);UP.delete(mid);s.fail.set(mid,1);m.pend=false;sched(code)}}
+    catch(e){console.warn('dosya',e);UP.delete(mid);s.fail.set(mid,'upload');m.pend=false;sched(code)}}
   function bar(mid){const b=V.el.list?.querySelector(`.ch-m[data-id="${CSS.escape(mid)}"] .ch-up i`);if(b)b.style.width=Math.round((UP.get(mid)||0)*100)+'%'}
   const GET=new Map();
   function blobOf(code,f){if(URLS.has(f.id))return Promise.resolve(URLS.get(f.id));if(GET.has(f.id))return GET.get(f.id);
@@ -223,7 +235,7 @@ const Chat=(()=>{
   const hm=t=>new Date(t).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'});
   const when=t=>Date.now()-t<864e5&&new Date(t).getDate()===new Date().getDate()?hm(t):dayName(t);
   const nameCol=u=>{const c=P()?.colOf?.(u);if(c)return c;const[r,g,b]=hue(u);return`rgb(${r} ${g} ${b})`};
-  function stat(s,m){if(s.fail.has(m.id))return`<button class="ch-st err" data-ch="retry" data-id="${m.id}" aria-label="Gönderilemedi, tekrar dene" title="Gönderilemedi — tekrar dene">${ti('err')}</button>`;
+  function stat(s,m){if(s.fail.has(m.id)){const w=esc(failWhy(String(s.fail.get(m.id)),m,s.code));return`<button class="ch-st err" data-ch="retry" data-id="${m.id}" aria-label="Gönderilemedi: ${w} Tekrar dene" title="${w} — dokun: tekrar dene">${ti('err')}</button>`}
     if(m.pend)return`<span class="ch-st" title="Gönderiliyor">${ti('clock')}</span>`;
     const rs=readers(s,m),read=rs.length>0;return`<span class="ch-st ${read?'rd':''}" title="${read?'Görüldü '+rs.map(([n,t])=>(isDM(s.code)?'':n+' ')+when(t)).join(', '):'Gönderildi'}">${ti(read?'two':'one')}</span>`}
   /* bu mesajı görenler: [ad, zaman] (görme zamanı = o kişinin bu mesajdan sonraki ilk okuma kaydı) */
@@ -940,7 +952,7 @@ const Chat=(()=>{
     else if(a==='reply'){const m=room(V.code).msgs.get(id);if(m)setReply(m)}
     else if(a==='rpx')setReply(null);
     else if(a==='re')react(V.code,id,b.dataset.e);
-    else if(a==='retry'){const m=room(V.code).msgs.get(id);if(m){m.pend=true;if(m.f&&URLS.has(m.f.id)&&!m.upOk)fetch(URLS.get(m.f.id)).then(r=>r.blob()).then(b=>upload(V.code,id,b));else write(V.code,m)}}
+    else if(a==='retry'){const m=room(V.code).msgs.get(id);if(m){m.pend=true;if(m.f&&URLS.has(m.f.id)&&!m.upOk)fetch(URLS.get(m.f.id)).then(r=>r.blob()).then(b=>upload(V.code,id,b));else{failSeen='';WR.delete(id);write(V.code,m)}}}
     else if(a==='down'){const L=V.el.list;L.scrollTo({top:L.scrollHeight,behavior:RM()?'auto':'smooth'})}
     else if(a==='aci'){acPick(+b.dataset.aci)}
     else if(a==='jump'){const t=V.el.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1400)}}

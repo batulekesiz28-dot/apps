@@ -230,3 +230,6 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 ## Toplantı: profil kaydı “alınmış” hatası (2026-12-10)
 - `docs/firestore.rules`'a `nc` (ad rengi) ve `bd` (doğum günü) eklendi ama **canlı kural yayınlanmamış** → kayıt izin hatası alıyor, kod bunu “kullanıcı adı alınmış” diye gösteriyordu. Çözüm: izin hatasında `nc`/`bd`'siz yeniden kaydet, ikisini cihazda tut, doğru mesajı göster. Kalıcı çözüm: kuralı Firebase konsolundan yayınlamak (o zaman renk/doğum günü herkese görünür, kod değişmeden).
 
+## Toplantı: mesaj gitmiyor / gecikiyor (2026-12-10)
+- Kullanıcı kırmızı ⓘ gördü; nedeni buradan görülemiyor (Firebase konsoluna erişim yok, sunucu okuma isteğine yanıt veriyor). Olası nedenler: (1) canlı kural yeni alanları/oyun türlerini (nim, dab, nc, bd) tanımıyor → izin hatası, (2) Spark günlük kotası (20 bin yazma / 50 bin okuma; her açılışta 15 grup + her arkadaş × 25 mesaj dinleniyor) → `resource-exhausted`, (3) ağ. Karar: hatayı adıyla göster + geçicileri kendiliğinden yeniden dene; kullanıcı ⓘ'nin üstüne gelince/uyarıda nedeni görür, ona göre kesin düzeltme yapılır.
+

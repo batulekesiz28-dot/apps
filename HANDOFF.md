@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-10 (Hesap A)
-**Son commit:** bu commit — profil kaydı “alınmış” hatası düzeltildi (canlı kural nc/bd'yi tanımıyor → onlarsız kaydet) + hizada çift tıkla mesaj seç
+**Son commit:** bu commit — gönderilemeyen mesaj nedenini söylüyor + geçici hatada kendiliğinden yeniden deniyor (kullanıcı “mesajlar gitmiyor/gecikiyor” dedi; neden henüz bilinmiyor — kullanıcının göreceği uyarıyı sor)
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.

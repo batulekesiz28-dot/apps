@@ -9289,5 +9289,18 @@
     "text": "Canlı Firestore kuralı yayınlanmadıkça ad rengi ve doğum günü sadece kişinin kendi cihazında."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T06:00:00+03:00",
+  "change": "Toplantı: mesaj gönderilemezse nedeni yazıyor (izin, kota, bağlantı) ve geçici hatalarda kendiliğinden yeniden deniyor; internet gelince / uygulamaya dönünce takılanlar tekrar gönderiliyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "open",
+    "text": "Kullanıcı: sunucuda mesajlar gitmiyor ya da gecikiyor (kırmızı ⓘ). Asıl neden henüz bilinmiyor; uygulama artık nedeni gösteriyor."
+   }
+  ]
  }
 ]

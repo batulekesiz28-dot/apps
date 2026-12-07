@@ -333,51 +333,6 @@
   ]
  },
  {
-  "at": "2026-11-13T22:30:00+03:00",
-  "change": "Oto senkron (akıllı kümeleme), sürüklenebilir yıldızlar, sadece AI uygulamaları kara deliğin yörüngesinde, yeni Öneriler uygulaması",
-  "scores": {
-   "Hub telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "Öneriler telefon": {
-    "before": 96,
-    "after": 100
-   },
-   "Öneriler bilgisayar": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "Öneriler",
-    "sev": "warn",
-    "status": "fixed",
-    "text": "Telefonda kaynak linkleri ve küçük etiketler dar/küçüktü; 40px ve 12px yapıldı."
-   },
-   {
-    "app": "Hub",
-    "sev": "info",
-    "status": "fixed",
-    "text": "Yıldıza tıklamak menüyü açıyor, sürüklemek taşıyor; ikisi karışmasın diye 5px eşiği var. Taşıma geri alınabiliyor."
-   },
-   {
-    "app": "Hub",
-    "sev": "info",
-    "status": "fixed",
-    "text": "Kümesi olmayan, yapay zekâ dışı uygulamalar artık gri “Diğer” yıldızında; kara deliğin yörüngesi sadece AI uygulamaları için."
-   },
-   {
-    "app": "Notlar",
-    "sev": "warn",
-    "status": "open",
-    "text": "Telefonda hâlâ birkaç küçük yazı ve 4 küçük düğme var (önceden de açıktı).",
-    "fix": "Telefon için 12px alt sınır ve 40px düğme."
-   }
-  ]
- },
- {
   "at": "2026-11-13T22:22:59",
   "change": "Sekmeli çoklu uygulama (OS gibi geçiş) + ciddi akıcılık optimizasyonu",
   "scores": {
@@ -450,6 +405,51 @@
     "sev": "warn",
     "status": "open",
     "text": "Telefonda küçük yazı ve düğmeler (önceki kayıttan devam)"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-13T22:30:00+03:00",
+  "change": "Oto senkron (akıllı kümeleme), sürüklenebilir yıldızlar, sadece AI uygulamaları kara deliğin yörüngesinde, yeni Öneriler uygulaması",
+  "scores": {
+   "Hub telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Öneriler telefon": {
+    "before": 96,
+    "after": 100
+   },
+   "Öneriler bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Öneriler",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda kaynak linkleri ve küçük etiketler dar/küçüktü; 40px ve 12px yapıldı."
+   },
+   {
+    "app": "Hub",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yıldıza tıklamak menüyü açıyor, sürüklemek taşıyor; ikisi karışmasın diye 5px eşiği var. Taşıma geri alınabiliyor."
+   },
+   {
+    "app": "Hub",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kümesi olmayan, yapay zekâ dışı uygulamalar artık gri “Diğer” yıldızında; kara deliğin yörüngesi sadece AI uygulamaları için."
+   },
+   {
+    "app": "Notlar",
+    "sev": "warn",
+    "status": "open",
+    "text": "Telefonda hâlâ birkaç küçük yazı ve 4 küçük düğme var (önceden de açıktı).",
+    "fix": "Telefon için 12px alt sınır ve 40px düğme."
    }
   ]
  },
@@ -1394,6 +1394,150 @@
   ]
  },
  {
+  "at": "2026-11-14T19:54:41",
+  "change": "Görevler: belirgin işaret kutusu, bitenler 'Tamamlandı' başlığıyla altta açık görünür; Notlar'da Ctrl+Enter satırı işaretlenebilir yapar (wip-gorev-isaret dalı test edilip alındı)",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Biten görevin yeşil dairesinde gri halka kalıyordu",
+    "fix": "Bitmiş görevde kenar halkası kaldırıldı"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-14T20:20:56",
+  "change": "Takvim, Aktiviteler, İstatistikler yeniden giydirildi: daktilo yazı yerine Geist, kutusuz kıl çizgili ızgara, kenarlıksız yumuşak etkinlik blokları, bugün koyu daire, ayda nokta+başlık (telefonda renkli noktalar), sade gün paneli",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Telefonda hafta görünümünde saat etiketleri kesiliyordu",
+    "fix": "Saat sütunu genişletildi"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Telefonda ay hücrelerinde etkinlikler '1…' diye anlamsız kırpılıyordu",
+    "fix": "Telefonda Apple gibi renkli noktalar"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ay görünümünde uzun başlıklar yan hücreye taşıyordu",
+    "fix": "Hücre içinde kırpılıyor"
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Telefonda hafta görünümünde sütunlar dar; uzun başlıklar kısalıyor (gün görünümü tam gösteriyor)"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-14T20:55:30",
+  "change": "Notlar: mat cam tasarım sistemi (glass.css) — derin koyu zemin, yarı opak füme kapsül menü ve kenar menü, beyaz sade yazı (tek sans aile), aktif öğe açık mat yüzey, takvimde nötr bloklar + küçük renk göstergesi, görevlerde tek renkli daireler ve sağda hizalı bilgi; bir kereliğine koyu temaya geçiş",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Başlıklarda serif, etiketlerde daktilo yazısı karışıktı",
+    "fix": "Tek sans yazı ailesi"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Görev ayrıntı panelinde başlık hâlâ serifti",
+    "fix": "Serif değişkeni sans'a bağlandı"
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Library (medya/kütüphane) kendi sıcak renkli tasarımında kaldı; bu dile geçirilmedi"
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Hub'da bir tema evreni (Evren, Neon…) seçiliyse renkleri o tema belirler; yüzey ve yazı kuralları yine uygulanır"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-14T21:02:57",
+  "change": "Takvim Apple/Google/Outlook düzenine getirildi: tek satır başlık (ay · ‹ Bugün › · Gün/Hafta/Ay), ızgara pencereyi dolduruyor, bugün+şimdi kırmızı (şimdi saati solda), yan panel = yaz-ekle + mini ay takvimi + günün ajandası; ızgara üstündeki ekleme kutusu, yol çubuğu ve 9 şablon hapı kaldırıldı",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Takvimde iki ayrı ekleme kutusu ve 9 şablon hapı vardı, ekran kalabalıktı",
+    "fix": "Tek yaz-ekle alanı + 'Şablon…' menüsü"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ay ve hafta ızgarası pencereyi doldurmuyordu",
+    "fix": "Izgara yüksekliği pencereye göre"
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Yan panelde etkinlik durumunu tek tıkla değiştirme kalktı; durum, etkinliğe tıklayınca açılan pencereden ve Aktiviteler sayfasından değişiyor"
+   }
+  ]
+ },
+ {
   "at": "2026-11-14T21:36:09",
   "change": "AI Arena → AI Warfront: üç adalı canlı savaş haritası, oyun motoru, ülke tepkileri, durum rozetleri; Kütüphane'ye okuma durumları",
   "scores": {
@@ -1664,150 +1808,6 @@
     "status": "fixed",
     "text": "Yaklaşan listesi her gün tekrarlanan görevlerle doluyordu",
     "fix": "Her gün/hafta içi tekrarlar Yaklaşan'da gösterilmiyor (Tekrarlanan sekmesinde)"
-   }
-  ]
- },
- {
-  "at": "2026-11-14T19:54:41",
-  "change": "Görevler: belirgin işaret kutusu, bitenler 'Tamamlandı' başlığıyla altta açık görünür; Notlar'da Ctrl+Enter satırı işaretlenebilir yapar (wip-gorev-isaret dalı test edilip alındı)",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Biten görevin yeşil dairesinde gri halka kalıyordu",
-    "fix": "Bitmiş görevde kenar halkası kaldırıldı"
-   }
-  ]
- },
- {
-  "at": "2026-11-14T20:20:56",
-  "change": "Takvim, Aktiviteler, İstatistikler yeniden giydirildi: daktilo yazı yerine Geist, kutusuz kıl çizgili ızgara, kenarlıksız yumuşak etkinlik blokları, bugün koyu daire, ayda nokta+başlık (telefonda renkli noktalar), sade gün paneli",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Telefonda hafta görünümünde saat etiketleri kesiliyordu",
-    "fix": "Saat sütunu genişletildi"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Telefonda ay hücrelerinde etkinlikler '1…' diye anlamsız kırpılıyordu",
-    "fix": "Telefonda Apple gibi renkli noktalar"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Ay görünümünde uzun başlıklar yan hücreye taşıyordu",
-    "fix": "Hücre içinde kırpılıyor"
-   },
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Telefonda hafta görünümünde sütunlar dar; uzun başlıklar kısalıyor (gün görünümü tam gösteriyor)"
-   }
-  ]
- },
- {
-  "at": "2026-11-14T20:55:30",
-  "change": "Notlar: mat cam tasarım sistemi (glass.css) — derin koyu zemin, yarı opak füme kapsül menü ve kenar menü, beyaz sade yazı (tek sans aile), aktif öğe açık mat yüzey, takvimde nötr bloklar + küçük renk göstergesi, görevlerde tek renkli daireler ve sağda hizalı bilgi; bir kereliğine koyu temaya geçiş",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Başlıklarda serif, etiketlerde daktilo yazısı karışıktı",
-    "fix": "Tek sans yazı ailesi"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Görev ayrıntı panelinde başlık hâlâ serifti",
-    "fix": "Serif değişkeni sans'a bağlandı"
-   },
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Library (medya/kütüphane) kendi sıcak renkli tasarımında kaldı; bu dile geçirilmedi"
-   },
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Hub'da bir tema evreni (Evren, Neon…) seçiliyse renkleri o tema belirler; yüzey ve yazı kuralları yine uygulanır"
-   }
-  ]
- },
- {
-  "at": "2026-11-14T21:02:57",
-  "change": "Takvim Apple/Google/Outlook düzenine getirildi: tek satır başlık (ay · ‹ Bugün › · Gün/Hafta/Ay), ızgara pencereyi dolduruyor, bugün+şimdi kırmızı (şimdi saati solda), yan panel = yaz-ekle + mini ay takvimi + günün ajandası; ızgara üstündeki ekleme kutusu, yol çubuğu ve 9 şablon hapı kaldırıldı",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Takvimde iki ayrı ekleme kutusu ve 9 şablon hapı vardı, ekran kalabalıktı",
-    "fix": "Tek yaz-ekle alanı + 'Şablon…' menüsü"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Ay ve hafta ızgarası pencereyi doldurmuyordu",
-    "fix": "Izgara yüksekliği pencereye göre"
-   },
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Yan panelde etkinlik durumunu tek tıkla değiştirme kalktı; durum, etkinliğe tıklayınca açılan pencereden ve Aktiviteler sayfasından değişiyor"
    }
   ]
  },
@@ -2981,186 +2981,6 @@
   ]
  },
  {
-  "at": "2026-11-17T00:12:23",
-  "change": "Medya: Yeni çıkan popüler animeler önerisi",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "fixed",
-    "text": "Yeni çıkan popüler animeler önerilmiyordu",
-    "fix": "Ana sayfa ve Animeler'de öneri rafı; önizleme ve tek tıkla listeye ekleme"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Medya notlarındaki 'Yeni not' ana düğmesi vurgusuz görünüyordu (yanlış sınıf adı)",
-    "fix": "Düzeltildi"
-   }
-  ]
- },
- {
-  "at": "2026-11-17T00:17:11",
-  "change": "Notlar: link ekleme ve linke tıklama düzeltildi",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Biçim çubuğundaki bağlantı düğmesi çalışmıyordu (adres sorulurken yazı seçimi kayboluyordu); linke tıklayınca bir şey olmuyordu",
-    "fix": "Seçimi koruyan adres kutusu, Ctrl/Cmd+K, tıklayınca yeni sekmede açılma, üstüne gelince Aç/Düzenle/Kaldır"
-   }
-  ]
- },
- {
-  "at": "2026-11-17T09:00:53",
-  "change": "Medya: yanlış 'İnternete ulaşılamadı' uyarısı düzeltildi",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Tek bir servis (MyAnimeList, Wikidata…) yanıt vermeyince site 'İnternete ulaşılamadı' deyip bütün poster eşleştirmesini durduruyordu",
-    "fix": "Önce yeniden dener, sonra gerçek bağlantıyı kontrol eder; sadece gerçekten çevrimdışıyken uyarır, yoksa o kaydı sonraya bırakıp devam eder"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "MyAnimeList'e dakikada izin verilenden fazla istek gidiyordu",
-    "fix": "Bütün MyAnimeList istekleri tek sırada, dakikada ~55"
-   }
-  ]
- },
- {
-  "at": "2026-11-17T12:18:47",
-  "change": "Medya: AniList ana kaynak (öneri + anime fragmanı), bağlantı testi",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Öneriler ve fragmanlar tek bir kararsız servise (Jikan) bağlıydı; servis yanıt vermeyince hiçbir şey çıkmıyordu, raf sessizce kayboluyordu",
-    "fix": "AniList ana kaynak, Jikan yedek; alınamazsa açık uyarı + bağlantı testi"
-   },
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "fixed",
-    "text": "Hangi servisin neden çalışmadığını görmenin yolu yoktu",
-    "fix": "Görünüm panelinde 'Bağlantıları test et': servis servis sonuç, kopyalanabilir rapor"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Öneri kartlarının tıklama işareti puan kutusununkiyle aynı addı (karışabilirdi)",
-    "fix": "Ayrı ad (data-arid)"
-   }
-  ]
- },
- {
-  "at": "2026-11-17T12:24:44",
-  "change": "Medya: spot ışığındaki otomatik fragman geri geldi",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Bağlantı bir an takılınca fragmanlar kalıcı olarak 'bozuk' sayılıyor ve bir daha hiç gösterilmiyordu",
-    "fix": "Sadece gerçekten silinmiş/gömme kapalı videolar bozuk sayılıyor (30 gün); eski kara liste sıfırlandı"
-   },
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Fragman alanı video oynayana kadar gizli kalıyordu",
-    "fix": "Kapak karesi geçerliyse spotla birlikte hemen beliriyor, video gelince oynuyor"
-   }
-  ]
- },
- {
-  "at": "2026-11-17T12:32:36",
-  "change": "Medya: eksik posterler için ikinci arama; fragman için taşınabilir mini oynatıcı",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "notlar",
-    "sev": "uyarı",
-    "status": "fixed",
-    "text": "Bazı kayıtlarda poster yoktu",
-    "fix": "Başka kaynaklardan (AniList, TVmaze, iTunes, Wikipedia) otomatik ikinci arama; tür ve yıl kontrolüyle"
-   },
-   {
-    "app": "notlar",
-    "sev": "bilgi",
-    "status": "fixed",
-    "text": "Fragman sadece spot ışığında, sabit yerde oynuyordu",
-    "fix": "Ayrı pencerede oynat: sürüklenebilir, boyutlanabilir, sayfa değişince kapanmaz"
-   }
-  ]
- },
- {
   "at": "2026-11-17",
   "change": "Fragmana ileri/geri sarma: spot fragmanında 10 sn geri/ileri, ilerleme çubuğu (tıkla/sürükle), süre; ← → 5 sn; mini oynatıcıda başlıkta sarma ve kaldığı saniyeden devam",
   "scores": {
@@ -3558,6 +3378,186 @@
     "sev": "bilgi",
     "status": "open",
     "text": "YouTube'un hub içinde ilk açılışı yavaş: tarayıcı başka site içindeki sitelere ayrı önbellek kullanıyor; ikinci açılışta hızlanır"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-17T00:12:23",
+  "change": "Medya: Yeni çıkan popüler animeler önerisi",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Yeni çıkan popüler animeler önerilmiyordu",
+    "fix": "Ana sayfa ve Animeler'de öneri rafı; önizleme ve tek tıkla listeye ekleme"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Medya notlarındaki 'Yeni not' ana düğmesi vurgusuz görünüyordu (yanlış sınıf adı)",
+    "fix": "Düzeltildi"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-17T00:17:11",
+  "change": "Notlar: link ekleme ve linke tıklama düzeltildi",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Biçim çubuğundaki bağlantı düğmesi çalışmıyordu (adres sorulurken yazı seçimi kayboluyordu); linke tıklayınca bir şey olmuyordu",
+    "fix": "Seçimi koruyan adres kutusu, Ctrl/Cmd+K, tıklayınca yeni sekmede açılma, üstüne gelince Aç/Düzenle/Kaldır"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-17T09:00:53",
+  "change": "Medya: yanlış 'İnternete ulaşılamadı' uyarısı düzeltildi",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Tek bir servis (MyAnimeList, Wikidata…) yanıt vermeyince site 'İnternete ulaşılamadı' deyip bütün poster eşleştirmesini durduruyordu",
+    "fix": "Önce yeniden dener, sonra gerçek bağlantıyı kontrol eder; sadece gerçekten çevrimdışıyken uyarır, yoksa o kaydı sonraya bırakıp devam eder"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "MyAnimeList'e dakikada izin verilenden fazla istek gidiyordu",
+    "fix": "Bütün MyAnimeList istekleri tek sırada, dakikada ~55"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-17T12:18:47",
+  "change": "Medya: AniList ana kaynak (öneri + anime fragmanı), bağlantı testi",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Öneriler ve fragmanlar tek bir kararsız servise (Jikan) bağlıydı; servis yanıt vermeyince hiçbir şey çıkmıyordu, raf sessizce kayboluyordu",
+    "fix": "AniList ana kaynak, Jikan yedek; alınamazsa açık uyarı + bağlantı testi"
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Hangi servisin neden çalışmadığını görmenin yolu yoktu",
+    "fix": "Görünüm panelinde 'Bağlantıları test et': servis servis sonuç, kopyalanabilir rapor"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Öneri kartlarının tıklama işareti puan kutusununkiyle aynı addı (karışabilirdi)",
+    "fix": "Ayrı ad (data-arid)"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-17T12:24:44",
+  "change": "Medya: spot ışığındaki otomatik fragman geri geldi",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Bağlantı bir an takılınca fragmanlar kalıcı olarak 'bozuk' sayılıyor ve bir daha hiç gösterilmiyordu",
+    "fix": "Sadece gerçekten silinmiş/gömme kapalı videolar bozuk sayılıyor (30 gün); eski kara liste sıfırlandı"
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Fragman alanı video oynayana kadar gizli kalıyordu",
+    "fix": "Kapak karesi geçerliyse spotla birlikte hemen beliriyor, video gelince oynuyor"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-17T12:32:36",
+  "change": "Medya: eksik posterler için ikinci arama; fragman için taşınabilir mini oynatıcı",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Bazı kayıtlarda poster yoktu",
+    "fix": "Başka kaynaklardan (AniList, TVmaze, iTunes, Wikipedia) otomatik ikinci arama; tür ve yıl kontrolüyle"
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Fragman sadece spot ışığında, sabit yerde oynuyordu",
+    "fix": "Ayrı pencerede oynat: sürüklenebilir, boyutlanabilir, sayfa değişince kapanmaz"
    }
   ]
  },
@@ -5328,29 +5328,6 @@
   ]
  },
  {
-  "at": "2026-11-23T16:59:33",
-  "change": "Üstteki ada artık iPhone/Samsung gibi davranıyor: adaya tıklayınca/dokununca o şeyin uygulaması açılıyor — şarkı çalıyorsa YouTube Music, sayaç varsa Study Log, görev varsa Görevler, hatırlatıcıysa Hatırlatıcı, bildirimse Kontrol merkezi. Açık adada bir satıra ya da şarkı adına tıklamak da aynı şeyi yapar; ⏮ ⏯ ⏭ gibi düğmeler sadece kendi işini yapar. Telefonda basılı tutunca ada genişler. Bilgisayarda üstünden geçerken titreyerek açılıp kapanmıyor (kısa bekleme eklendi).",
-  "scores": {
-   "Hub telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "Hub masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "hub",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Adaya tıklayınca YouTube Music açılmıyordu (sadece küçük kapak açıyordu)",
-    "fix": "Adanın tamamı ve her satır kendi uygulamasını açıyor"
-   }
-  ]
- },
- {
   "at": "2026-11-23",
   "change": "Ada iPhone/Samsung gibi gelişti: iki canlı iş varsa ikincisi yanında küçük bir baloncukta duruyor, sayaçlarda ilerleme halkası var, çalan şarkının kapak rengi adaya ve ekolayzere yansıyor, adayı yana kaydırınca canlı işler arasında geçiliyor, şarj/pil/internet ve Rahatsız etme değişince ada kısa bir an durumu gösteriyor.",
   "scores": {
@@ -5522,6 +5499,29 @@
     "status": "fixed",
     "text": "Denetçi iki çubuğun üst üste binmesini göremiyordu, sadece tek ekranı tarıyordu",
     "fix": "yeni kural + 160 durumluk gezgin + yarısı kesilmiş düğme kuralı"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-23T16:59:33",
+  "change": "Üstteki ada artık iPhone/Samsung gibi davranıyor: adaya tıklayınca/dokununca o şeyin uygulaması açılıyor — şarkı çalıyorsa YouTube Music, sayaç varsa Study Log, görev varsa Görevler, hatırlatıcıysa Hatırlatıcı, bildirimse Kontrol merkezi. Açık adada bir satıra ya da şarkı adına tıklamak da aynı şeyi yapar; ⏮ ⏯ ⏭ gibi düğmeler sadece kendi işini yapar. Telefonda basılı tutunca ada genişler. Bilgisayarda üstünden geçerken titreyerek açılıp kapanmıyor (kısa bekleme eklendi).",
+  "scores": {
+   "Hub telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Hub masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "hub",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Adaya tıklayınca YouTube Music açılmıyordu (sadece küçük kapak açıyordu)",
+    "fix": "Adanın tamamı ve her satır kendi uygulamasını açıyor"
    }
   ]
  },
@@ -5947,90 +5947,6 @@
   ]
  },
  {
-  "at": "2026-11-25T21:10:00+03:00",
-  "change": "Tema stüdyosunda yeni karışım özellikleri: 8 hazır karışım (Gün doğumu, Gece mavisi, Neon kağıt…) tek dokunuşla, “Rastgele” zarıyla iki tema rastgele karışır, “Fotoğraftan…” ile seçtiğin fotoğrafın renklerinden tema çıkar, “Kendi renklerim”de tek bir ana renkten açık ya da koyu bütün palet üretilir. Yazı her zaman okunur kalır.",
-  "scores": {
-   "hub telefon": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "hub",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Tema stüdyosu önizlemesindeki “Günün odağı” yazısı 10.5px'ti (eski açık konu)",
-    "fix": "12px"
-   },
-   {
-    "app": "hub",
-    "sev": "uyari",
-    "status": "kabul",
-    "text": "Tema stüdyosunda çok yazı tipi görünüyor — yazı tipi seçicisi örnekleri bilerek"
-   }
-  ]
- },
- {
-  "at": "2026-11-25T22:30:00+03:00",
-  "change": "Galeri: girişliyken fotoğrafların buluta hiç yüklenmemesinin asıl sebebi bulundu ve düzeltildi (iki işlev aynı adı taşıyordu, yükleme bitmeyen bir döngüye giriyordu). Artık fotoğraf hazırlanır hazırlanmaz galeride görünüyor (yarım saniye), buluta gönderme arkada 2'şer 2'şer sürüyor, gönderilen dosya yarı boyutta (ekranda fark edilmez), bitince “Hepsi buluta gönderildi ✓” yazıyor.",
-  "scores": {
-   "galeri telefon": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "galeri",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Girişliyken yükleme sonsuz döngüye girip hiç bitmiyordu (Store.full adı çakışması); silme ve tam boy açma da etkileniyordu",
-    "fix": "Bulut koleksiyonu fullc adını aldı"
-   },
-   {
-    "app": "galeri",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Fotoğraflar, hepsi buluta gidene kadar galeride görünmüyordu",
-    "fix": "Hazırlanan her fotoğraf hemen görünür; bulut sırası arkada"
-   },
-   {
-    "app": "galeri",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Tam boy fotoğraf ~930 KB gönderiliyordu",
-    "fix": "1800 px / ≤480 KB — yükleme yaklaşık yarıya indi"
-   }
-  ]
- },
- {
-  "at": "2026-11-25T23:10:00+03:00",
-  "change": "Galeri girişliyken açılmıyor, gri kareler (yükleniyor görüntüsü) sonsuza kadar kalıyordu — bir önceki düzeltmemde yazdığım bir açıklama satırı “albümleri buluttan oku” kısmını bozmuştu; düzeltildi. Ayrıca artık fotoğrafların bu cihazdaki kopyası açılışta hemen görünüyor (bulut yavaşsa da), bulut 10 saniyede yanıt vermezse gri kareler yerine ne olduğu yazıyor ve “Bağlantıyı onar” düğmesi çıkıyor.",
-  "scores": {
-   "galeri telefon": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": [
-   {
-    "app": "galeri",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Girişliyken galeri hiç açılmıyordu (sonsuz gri kareler): açıklama satırı Store.meta'yı yutmuştu",
-    "fix": "Satır düzeltildi; bulut yolu sahte bulutla da test edildi"
-   },
-   {
-    "app": "galeri",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Bulut yanıt vermezse galeri sonsuza dek yükleniyor görünüyordu",
-    "fix": "Yerel kopya anında, 10 sn'de açıklama + Bağlantıyı onar (Firestore önbelleğini temizler)"
-   }
-  ]
- },
- {
   "at": "2026-11-25T20:46:51",
   "change": "Yeni: Jarvis — kendi sesli asistanın. Bilgisayarında küçük bir program (baslat.bat) çalışır; “Google aç” gibi işleri anında yapar, karmaşık işlerde (YouTube Music'te yorum, randevu) Claude ile düşünüp adım adım yapar, yaptığını sohbette gösterir, geri alınamaz işlerde onay ister.",
   "scores": {
@@ -6064,6 +5980,31 @@
     "status": "kabul",
     "text": "Program çalışmıyorken kurulum ekranı bütün sayfayı kaplıyor",
     "fix": "Bilerek: bağlantı yokken yapılacak tek şey kurulum"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-25T21:10:00+03:00",
+  "change": "Tema stüdyosunda yeni karışım özellikleri: 8 hazır karışım (Gün doğumu, Gece mavisi, Neon kağıt…) tek dokunuşla, “Rastgele” zarıyla iki tema rastgele karışır, “Fotoğraftan…” ile seçtiğin fotoğrafın renklerinden tema çıkar, “Kendi renklerim”de tek bir ana renkten açık ya da koyu bütün palet üretilir. Yazı her zaman okunur kalır.",
+  "scores": {
+   "hub telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "hub",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Tema stüdyosu önizlemesindeki “Günün odağı” yazısı 10.5px'ti (eski açık konu)",
+    "fix": "12px"
+   },
+   {
+    "app": "hub",
+    "sev": "uyari",
+    "status": "kabul",
+    "text": "Tema stüdyosunda çok yazı tipi görünüyor — yazı tipi seçicisi örnekleri bilerek"
    }
   ]
  },
@@ -6214,6 +6155,65 @@
     "status": "fixed",
     "text": "Anahtarın çalışıp çalışmadığı belli değildi",
     "fix": "Kaydedince hemen deneniyor, sonuç etikette"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-25T22:30:00+03:00",
+  "change": "Galeri: girişliyken fotoğrafların buluta hiç yüklenmemesinin asıl sebebi bulundu ve düzeltildi (iki işlev aynı adı taşıyordu, yükleme bitmeyen bir döngüye giriyordu). Artık fotoğraf hazırlanır hazırlanmaz galeride görünüyor (yarım saniye), buluta gönderme arkada 2'şer 2'şer sürüyor, gönderilen dosya yarı boyutta (ekranda fark edilmez), bitince “Hepsi buluta gönderildi ✓” yazıyor.",
+  "scores": {
+   "galeri telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Girişliyken yükleme sonsuz döngüye girip hiç bitmiyordu (Store.full adı çakışması); silme ve tam boy açma da etkileniyordu",
+    "fix": "Bulut koleksiyonu fullc adını aldı"
+   },
+   {
+    "app": "galeri",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Fotoğraflar, hepsi buluta gidene kadar galeride görünmüyordu",
+    "fix": "Hazırlanan her fotoğraf hemen görünür; bulut sırası arkada"
+   },
+   {
+    "app": "galeri",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Tam boy fotoğraf ~930 KB gönderiliyordu",
+    "fix": "1800 px / ≤480 KB — yükleme yaklaşık yarıya indi"
+   }
+  ]
+ },
+ {
+  "at": "2026-11-25T23:10:00+03:00",
+  "change": "Galeri girişliyken açılmıyor, gri kareler (yükleniyor görüntüsü) sonsuza kadar kalıyordu — bir önceki düzeltmemde yazdığım bir açıklama satırı “albümleri buluttan oku” kısmını bozmuştu; düzeltildi. Ayrıca artık fotoğrafların bu cihazdaki kopyası açılışta hemen görünüyor (bulut yavaşsa da), bulut 10 saniyede yanıt vermezse gri kareler yerine ne olduğu yazıyor ve “Bağlantıyı onar” düğmesi çıkıyor.",
+  "scores": {
+   "galeri telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "galeri",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Girişliyken galeri hiç açılmıyordu (sonsuz gri kareler): açıklama satırı Store.meta'yı yutmuştu",
+    "fix": "Satır düzeltildi; bulut yolu sahte bulutla da test edildi"
+   },
+   {
+    "app": "galeri",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Bulut yanıt vermezse galeri sonsuza dek yükleniyor görünüyordu",
+    "fix": "Yerel kopya anında, 10 sn'de açıklama + Bağlantıyı onar (Firestore önbelleğini temizler)"
    }
   ]
  },
@@ -6912,6 +6912,21 @@
   ]
  },
  {
+  "at": "2026-11-29T12:27:53",
+  "change": "Yemek: tarif alanları artık sadece evde yapılan yemeklerde çıkıyor (atıştırmalık/içecek/dışarıda için marka, nereden, fiyat). Adını yazıp “İnternette bul”a basınca internetten tarifler, Vikipedi ve hazır ürünler geliyor; bir tarife dokununca malzemeler ve adımlar kendiliğinden doluyor. Altta “Google’da ara” bağlantısı da var.",
+  "scores": {
+   "notlar telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "notlar masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
+ },
+ {
   "at": "2026-11-29T12:30",
   "change": "AppShell'i bilgisayara indir: üst çubuktaki indir düğmesi → “Uygulama olarak yükle” (Başlat menüsü, masaüstü, kendi penceresi) ya da AppShell.exe. İkisi de siteyi canlı açar; yaptığım her güncelleme kendiliğinden gelir. Kurulum kataloğuna da AppShell eklendi.",
   "scores": {
@@ -6940,108 +6955,6 @@
     "fix": "pencerede açıklandı; “Uygulama olarak yükle” aynı işi engelsiz yapar"
    }
   ]
- },
- {
-  "at": "2026-11-29T13:30",
-  "change": "YouTube, YouTube Music ve Bambu Lab hub'dan kaldırıldı. Yeni “Bağlantılar” widget'ında hazır Google/YouTube bağlantıları artık gelmiyor.",
-  "scores": {},
-  "items": [
-   {
-    "app": "hub",
-    "sev": "info",
-    "status": "kabul",
-    "text": "“Google” hub'ın kendi listesinde değil — senin eklediğin bir taslak; sağ tık → Sil ile kaldırılır"
-   }
-  ]
- },
- {
-  "at": "2026-11-29T15:00",
-  "change": "Kurulum: Visual C++ 32 bit paketi kataloğa ve önerilen pakete eklendi (format sonrası “msvcp140.dll / vcruntime140.dll yok” hatası için 64 + 32 bit ikisi birden gerekiyor).",
-  "scores": {
-   "kurulum telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "kurulum masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": []
- },
- {
-  "at": "2026-11-29T15:30",
-  "change": "Kurulum: tek komut kutusuna “winget tanınmıyor” hatası için çözüm eklendi (Microsoft Store'dan Uygulama Yükleyicisi'ni güncelle).",
-  "scores": {
-   "kurulum telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "kurulum masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": []
- },
- {
-  "at": "2026-11-29T17:00",
-  "change": "Jarvis: Zoey OS gibi yeni ekran — ortada konuşan küre, çevresinde iş yaptıkça parlayan yardımcılar (Tarayıcı, Arama, Bilgisayar, Kod, Hafıza, Zaman), sağda Çalışıyor/Sırada/Bitti kutusu, solda konuşma. “Beni duymuyor” düzeltildi: hatalar artık yazıyor, yarım cümle de gidiyor, tarayıcı duyamazsa sesin Gemini ya da Groq ile yazıya çevriliyor (Ayarlar → Dinleme).",
-  "scores": {
-   "jarvis telefon": {
-    "before": 94,
-    "after": 94
-   },
-   "jarvis masaüstü": {
-    "before": 94,
-    "after": 94
-   }
-  },
-  "items": [
-   {
-    "app": "jarvis",
-    "sev": "error",
-    "status": "fixed",
-    "text": "Konuşma tanıma hata verince ekranda hiçbir şey yazmıyordu, kesinleşmemiş cümle çöpe gidiyordu",
-    "fix": "hata açıklaması + yarım cümle de gönderiliyor + yapay zekâyla dinleme yedeği"
-   },
-   {
-    "app": "jarvis",
-    "sev": "warn",
-    "status": "fixed",
-    "text": "Kapat (×) düğmesi panel dışında da görünüyordu",
-    "fix": "gizli öğeler gerçekten gizli"
-   },
-   {
-    "app": "jarvis",
-    "sev": "warn",
-    "status": "fixed",
-    "text": "İşler başlığının dokunma alanı küçüktü",
-    "fix": "32 px"
-   },
-   {
-    "app": "jarvis",
-    "sev": "warn",
-    "status": "kabul",
-    "text": "Jarvis programı kapalıyken ekranı kaplayan kurulum penceresi",
-    "fix": "bilerek: program açılmadan Jarvis çalışamaz"
-   }
-  ]
- },
- {
-  "at": "2026-11-29T12:27:53",
-  "change": "Yemek: tarif alanları artık sadece evde yapılan yemeklerde çıkıyor (atıştırmalık/içecek/dışarıda için marka, nereden, fiyat). Adını yazıp “İnternette bul”a basınca internetten tarifler, Vikipedi ve hazır ürünler geliyor; bir tarife dokununca malzemeler ve adımlar kendiliğinden doluyor. Altta “Google’da ara” bağlantısı da var.",
-  "scores": {
-   "notlar telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "notlar masaüstü": {
-    "before": 100,
-    "after": 100
-   }
-  },
-  "items": []
  },
  {
   "at": "2026-11-29T12:40:43",
@@ -7093,6 +7006,19 @@
   "items": []
  },
  {
+  "at": "2026-11-29T13:30",
+  "change": "YouTube, YouTube Music ve Bambu Lab hub'dan kaldırıldı. Yeni “Bağlantılar” widget'ında hazır Google/YouTube bağlantıları artık gelmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "hub",
+    "sev": "info",
+    "status": "kabul",
+    "text": "“Google” hub'ın kendi listesinde değil — senin eklediğin bir taslak; sağ tık → Sil ile kaldırılır"
+   }
+  ]
+ },
+ {
   "at": "2026-11-29T13:33:18",
   "change": "Jarvis araştırmaları daha doğru ve sade: aramadan önce sorunu düzgün arama cümlelerine çeviriyor (ses hatalarını ve “onun / peki ya” gibi önceki konuşmaya bağlı soruları da anlıyor), güvenilir kaynakları öne alıp düşük kaliteli ve alakasız sonuçları eliyor, sayfalardan sadece soruyla ilgili kısmı okuyor. Cevapta sadece kaynakların açıkça söylediğini kesin söylüyor, emin değilse bunu belirtiyor, sorulmayan ayrıntıyı vermiyor.",
   "scores": {},
@@ -7115,6 +7041,36 @@
    "jarvis masaüstü": {
     "before": 94,
     "after": 94
+   }
+  },
+  "items": []
+ },
+ {
+  "at": "2026-11-29T15:00",
+  "change": "Kurulum: Visual C++ 32 bit paketi kataloğa ve önerilen pakete eklendi (format sonrası “msvcp140.dll / vcruntime140.dll yok” hatası için 64 + 32 bit ikisi birden gerekiyor).",
+  "scores": {
+   "kurulum telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": []
+ },
+ {
+  "at": "2026-11-29T15:30",
+  "change": "Kurulum: tek komut kutusuna “winget tanınmıyor” hatası için çözüm eklendi (Microsoft Store'dan Uygulama Yükleyicisi'ni güncelle).",
+  "scores": {
+   "kurulum telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "kurulum masaüstü": {
+    "before": 100,
+    "after": 100
    }
   },
   "items": []
@@ -7169,6 +7125,50 @@
    }
   },
   "items": []
+ },
+ {
+  "at": "2026-11-29T17:00",
+  "change": "Jarvis: Zoey OS gibi yeni ekran — ortada konuşan küre, çevresinde iş yaptıkça parlayan yardımcılar (Tarayıcı, Arama, Bilgisayar, Kod, Hafıza, Zaman), sağda Çalışıyor/Sırada/Bitti kutusu, solda konuşma. “Beni duymuyor” düzeltildi: hatalar artık yazıyor, yarım cümle de gidiyor, tarayıcı duyamazsa sesin Gemini ya da Groq ile yazıya çevriliyor (Ayarlar → Dinleme).",
+  "scores": {
+   "jarvis telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "jarvis masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "jarvis",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Konuşma tanıma hata verince ekranda hiçbir şey yazmıyordu, kesinleşmemiş cümle çöpe gidiyordu",
+    "fix": "hata açıklaması + yarım cümle de gönderiliyor + yapay zekâyla dinleme yedeği"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kapat (×) düğmesi panel dışında da görünüyordu",
+    "fix": "gizli öğeler gerçekten gizli"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İşler başlığının dokunma alanı küçüktü",
+    "fix": "32 px"
+   },
+   {
+    "app": "jarvis",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Jarvis programı kapalıyken ekranı kaplayan kurulum penceresi",
+    "fix": "bilerek: program açılmadan Jarvis çalışamaz"
+   }
+  ]
  },
  {
   "at": "2026-11-29T18:53:22",
@@ -9184,6 +9184,65 @@
   ]
  },
  {
+  "at": "2026-12-07T14:43:00+03:00",
+  "change": "Toplantı: profil kaydederken kendi kullanıcı adın için “alınmış” hatası çıkıyordu (asıl sebep: sunucu kuralı ad rengi/doğum günü alanlarını henüz tanımıyor) — artık onlarsız kaydediliyor, doğru mesaj gösteriliyor. Mesajın hizasında çift tık/çift dokunuş seçim başlatıyor (WhatsApp gibi).",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Profil kaydı izin hatası “@ad alınmış” diye gösteriliyordu.",
+    "fix": "nc/bd'siz yeniden deneme + doğru hata metni."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Canlı Firestore kuralı yayınlanmadıkça ad rengi ve doğum günü sadece kişinin kendi cihazında."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-07T15:10:00+03:00",
+  "change": "Toplantı: mesajın hizasına çift tık artık yanıtlıyor; sol kenar çubuğunun altına profil + ⚙️ Ayarlar şeridi; araç çubuğu ayarında her değişiklikte biriken dinleyiciler giderildi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "open",
+    "text": "Araç çubuğu seçeneklerini değiştirince uygulama çöküyor (kullanıcı). Playwright'ta yeniden üretilemedi; biriken dinleyiciler düzeltildi, sürerse ayrıntı gerekiyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-07T15:30:00+03:00",
+  "change": "Toplantı: yazma kutusunda yazı seçince üstünde biçim çubuğu çıkıyor (kalın, vurgu, üstü çizili, kod); tekrar basınca geri alıyor.",
+  "scores": {},
+  "items": []
+ },
+ {
+  "at": "2026-12-07T16:00:00+03:00",
+  "change": "Toplantı: sohbetteki videolar artık Notlar'daki oynatıcıyla oynuyor (kendi düğmeleri, ses, tam ekran, ayrı pencere; pencere sürüklenir, köşeden büyütülüp küçültülür). Silinen gruplar başka cihazdan ya da buluttan geri gelmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Silinen gruplar tekrar listeye geliyordu (bulut eşitlemesi geri yüklüyordu).",
+    "fix": "Mezar taşı (toplanti:gone) + bulutta görülmüş kodlar (toplanti:cseen)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Bu sürümden önce silinip başka cihazda kalan gruplar bir kez daha silinmeli."
+   }
+  ]
+ },
+ {
   "at": "2026-12-07T17:26:00+03:00",
   "change": "Toplantı: DM’de istenen 24 madde — çoklu seçim, modern mesaj menüsü, medya geçmişi, bağlantıdaki video sohbette oynar, plan/etkinlik (katılıyorum/belki/gelemem + 10 dk önce hatırlatma), yaklaşan toplantılar, Meet gibi düzen (yan/alt/gizli/ızgara), aynı odada iki cihaz uyarısı, otomatik TURN, toplantı notları ve özeti, emoji karıştır, iki yeni oyun (Kibrit, Kutu Kapmaca), ad rengi + doğum günü, başlangıç rehberi, kurulumsuz bildirim. Öbür hesabın aynı günkü işiyle birleştirildi.",
   "scores": {
@@ -9271,26 +9330,6 @@
   ]
  },
  {
-  "at": "2026-12-07T14:43:00+03:00",
-  "change": "Toplantı: profil kaydederken kendi kullanıcı adın için “alınmış” hatası çıkıyordu (asıl sebep: sunucu kuralı ad rengi/doğum günü alanlarını henüz tanımıyor) — artık onlarsız kaydediliyor, doğru mesaj gösteriliyor. Mesajın hizasında çift tık/çift dokunuş seçim başlatıyor (WhatsApp gibi).",
-  "scores": {},
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Profil kaydı izin hatası “@ad alınmış” diye gösteriliyordu.",
-    "fix": "nc/bd'siz yeniden deneme + doğru hata metni."
-   },
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "open",
-    "text": "Canlı Firestore kuralı yayınlanmadıkça ad rengi ve doğum günü sadece kişinin kendi cihazında."
-   }
-  ]
- },
- {
   "at": "2026-12-07T17:49:00+03:00",
   "change": "Toplantı: mesaj gönderilemezse nedeni yazıyor (izin, kota, bağlantı) ve geçici hatalarda kendiliğinden yeniden deniyor; internet gelince / uygulamaya dönünce takılanlar tekrar gönderiliyor.",
   "scores": {},
@@ -9365,41 +9404,31 @@
   ]
  },
  {
-  "at": "2026-12-07T15:10:00+03:00",
-  "change": "Toplantı: mesajın hizasına çift tık artık yanıtlıyor; sol kenar çubuğunun altına profil + ⚙️ Ayarlar şeridi; araç çubuğu ayarında her değişiklikte biriken dinleyiciler giderildi.",
-  "scores": {},
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "open",
-    "text": "Araç çubuğu seçeneklerini değiştirince uygulama çöküyor (kullanıcı). Playwright'ta yeniden üretilemedi; biriken dinleyiciler düzeltildi, sürerse ayrıntı gerekiyor."
+  "at": "2026-12-07T18:35:00+03:00",
+  "change": "Toplantı: GIF arama yeniden çalışıyor. Reddit araması tarayıcıdan tamamen engellendiği için arama artık üç kaynaktan aynı anda yapılıyor (Reddit GIF toplulukları başlığa göre, Wikimedia hareketli GIF'leri, açılırsa Reddit araması); her kaynağın süresi sınırlı, sonuçlar geldikçe görünüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "toplanti bilgisayar": {
+    "before": 99,
+    "after": 99
    }
-  ]
- },
- {
-  "at": "2026-12-07T15:30:00+03:00",
-  "change": "Toplantı: yazma kutusunda yazı seçince üstünde biçim çubuğu çıkıyor (kalın, vurgu, üstü çizili, kod); tekrar basınca geri alıyor.",
-  "scores": {},
-  "items": []
- },
- {
-  "at": "2026-12-07T16:00:00+03:00",
-  "change": "Toplantı: sohbetteki videolar artık Notlar'daki oynatıcıyla oynuyor (kendi düğmeleri, ses, tam ekran, ayrı pencere; pencere sürüklenir, köşeden büyütülüp küçültülür). Silinen gruplar başka cihazdan ya da buluttan geri gelmiyor.",
-  "scores": {},
+  },
   "items": [
    {
     "app": "toplanti",
     "sev": "hata",
     "status": "fixed",
-    "text": "Silinen gruplar tekrar listeye geliyordu (bulut eşitlemesi geri yüklüyordu).",
-    "fix": "Mezar taşı (toplanti:gone) + bulutta görülmüş kodlar (toplanti:cseen)."
+    "text": "GIF aramada hiçbir sonuç çıkmıyor, sonsuza kadar “Yükleniyor…” yazıyordu.",
+    "fix": "Paralel, süreli kaynaklar; en geç 8 sn'de sonuç ya da “Bulunamadı”."
    },
    {
     "app": "toplanti",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Bu sürümden önce silinip başka cihazda kalan gruplar bir kez daha silinmeli."
+    "sev": "uyari",
+    "status": "kabul",
+    "text": "Bilgisayarda bir ağır dosya uyarısı (sayfa dosyası büyük)."
    }
   ]
  },
@@ -9420,6 +9449,49 @@
     "status": "fixed",
     "text": "Kenar çubuğu altında istenmeyen profil/durum satırı vardı.",
     "fix": "Sadece Ayarlar düğmesi bırakıldı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-07T21:10:00Z",
+  "change": "Toplantı: 78 saniyelik tanıtım filmi (fragman tarzı, müzikli). Yeni gelene bir kez kendiliğinden açılır; ana ekranda “Tanıtımı izle”, Ayarlar › Rehber’de tekrar izlenir.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Yeni kullanıcıya uygulamayı anlatan bir tanıtım yoktu.",
+    "fix": "11 bölümlük film: görüşme, ses, sohbet, oyunlar, birlikte izle, altyazı, çizim, kişiselleştir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Yeni kullanıcılar “eski kullanıcı” sayılıyordu (açılış ve tema ayarı Yenilikler’den önce yazılıyordu), bu yüzden rehber yerine Yenilikler açılıyordu.",
+    "fix": "Bu iki kayıt yeni kullanıcı sayımında yok sayılıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Filmde açık temada alt yazı beyaz kalıyordu; telefonda Gladyatör sahnesinde avatar kenardan taşıyordu.",
+    "fix": "Renk temaya göre değişiyor, avatarlar içeri alındı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Film gerçek telefonda kare hızı ölçülmedi; müzik sadece başsız tarayıcıda (hatasız) denendi, kulakla dinlenmedi."
    }
   ]
  },
@@ -9478,35 +9550,6 @@
   ]
  },
  {
-  "at": "2026-12-07T18:35:00+03:00",
-  "change": "Toplantı: GIF arama yeniden çalışıyor. Reddit araması tarayıcıdan tamamen engellendiği için arama artık üç kaynaktan aynı anda yapılıyor (Reddit GIF toplulukları başlığa göre, Wikimedia hareketli GIF'leri, açılırsa Reddit araması); her kaynağın süresi sınırlı, sonuçlar geldikçe görünüyor.",
-  "scores": {
-   "toplanti telefon": {
-    "before": 100,
-    "after": 100
-   },
-   "toplanti bilgisayar": {
-    "before": 99,
-    "after": 99
-   }
-  },
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "GIF aramada hiçbir sonuç çıkmıyor, sonsuza kadar “Yükleniyor…” yazıyordu.",
-    "fix": "Paralel, süreli kaynaklar; en geç 8 sn'de sonuç ya da “Bulunamadı”."
-   },
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "kabul",
-    "text": "Bilgisayarda bir ağır dosya uyarısı (sayfa dosyası büyük)."
-   }
-  ]
- },
- {
   "at": "2026-12-07T23:00:00+03:00",
   "change": "Toplantı: silinen sohbetlerin geri gelmesinin asıl sebebi bulundu ve düzeltildi — silinen grubun dinleyicisi açık kalıyordu, gelen her mesaj grubu listeye ve buluta geri ekliyordu.",
   "scores": {},
@@ -9525,6 +9568,94 @@
     "text": "Eski sürümle açık kalan sekme/uygulama yenilenene kadar grubu geri ekleyebilir."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:30:00+03:00",
+  "change": "Toplantı: animasyonlar düzeltildi ve zenginleştirildi — yeni mesaj, tepki, tik, yazıyor balonu, açılır menüler, pencere kapanışları.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Geçmiş yüklenince eski mesajlar da 'yeni mesaj' animasyonuyla toplu oynuyordu.",
+    "fix": "chat.js paint(): sadece sona eklenen (V.lastAt sonrası) en fazla 8 mesaj, sırayla."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "'Yazıyor…' balonu her çizimde silinip yeniden ekleniyor, noktalar baştan başlıyordu.",
+    "fix": "Balon varsa yerinde kalır, sadece etiketi güncellenir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ayarlar, medya, grup, profil, kurulum, altyazı, birlikte izle pencereleri ve bildirim kutusu kapanırken bir anda yok oluyordu (ayarlarda tek kare yanıp sönme).",
+    "fix": "index.html outAnim(bg): perde solar, pencere küçülüp kayar; toast da söner."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "look.js animasyon kapalı ayarını (data-motion=off) yok sayıyordu.",
+    "fix": "RM() artık ayara da bakıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "games.css'te iki ayrı gmPop keyframe'i çakışıyordu.",
+    "fix": "Noktalar ve kutular oyunu gmDab kullanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Yerel sunucu bu oturumda açılamadı; audit/run.py çalıştırılmadı, değişiklikler tarayıcıda denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-07T23:30:00+03:00",
+  "change": "Toplantı: Mayın Tarlası (tek kişilik, klasik kurallar), aranan kişi açmazsa sesli/görüntülü not bırakma, sesli mesajların yazıya dökülmesi, kamera kapalıyken konuşan avatar.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Mayın Tarlası tahtası pencereden 2–30 px taşıyordu (kareler arası boşluk ve kenarlık hesaba katılmamıştı).",
+    "fix": "Kare boyu boşluk + iç kenar + kenarlıkla hesaplanıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Kazanınca rekor satırı eski değeri gösteriyordu.",
+    "fix": "Rekor kaydedildikten sonra yenileniyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Sesli mesajın yazıya dökülmesi ve cevapsız arama akışı gerçek cihazda/gerçek aramayla denenmedi (test tarayıcısında konuşma tanıma yok)."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-07T23:30:00+03:00",
+  "change": "Toplantı: yeni kayıt olan hesaplar artık yöneticinin (@max) onayını bekliyor; yönetici sağ alttan onaylar ya da reddeder"
  },
  {
   "at": "2026-12-07T23:59:00+03:00",
@@ -9582,54 +9713,6 @@
   ]
  },
  {
-  "at": "2026-12-07T23:30:00+03:00",
-  "change": "Toplantı: animasyonlar düzeltildi ve zenginleştirildi — yeni mesaj, tepki, tik, yazıyor balonu, açılır menüler, pencere kapanışları.",
-  "scores": {},
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Geçmiş yüklenince eski mesajlar da 'yeni mesaj' animasyonuyla toplu oynuyordu.",
-    "fix": "chat.js paint(): sadece sona eklenen (V.lastAt sonrası) en fazla 8 mesaj, sırayla."
-   },
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "'Yazıyor…' balonu her çizimde silinip yeniden ekleniyor, noktalar baştan başlıyordu.",
-    "fix": "Balon varsa yerinde kalır, sadece etiketi güncellenir."
-   },
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "Ayarlar, medya, grup, profil, kurulum, altyazı, birlikte izle pencereleri ve bildirim kutusu kapanırken bir anda yok oluyordu (ayarlarda tek kare yanıp sönme).",
-    "fix": "index.html outAnim(bg): perde solar, pencere küçülüp kayar; toast da söner."
-   },
-   {
-    "app": "toplanti",
-    "sev": "hata",
-    "status": "fixed",
-    "text": "look.js animasyon kapalı ayarını (data-motion=off) yok sayıyordu.",
-    "fix": "RM() artık ayara da bakıyor."
-   },
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "games.css'te iki ayrı gmPop keyframe'i çakışıyordu.",
-    "fix": "Noktalar ve kutular oyunu gmDab kullanır."
-   },
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Yerel sunucu bu oturumda açılamadı; audit/run.py çalıştırılmadı, değişiklikler tarayıcıda denenmedi."
-   }
-  ]
- },
- {
   "at": "2026-12-07T23:59:00+03:00",
   "change": "Toplantı: açılışta Origo logosu animasyonu — çizgiler iki yandan gelip logoyu çiziyor, mordan turkuaz/bakıra dönüyor, sonra yazı ve köşe daireleri; dokununca geçer.",
   "scores": {},
@@ -9646,42 +9729,6 @@
     "sev": "bilgi",
     "status": "open",
     "text": "Kare hızı ölçülemedi (önizleme penceresi arka plandaydı); gerçek cihazda akıcılık denenmeli. audit/run.py Windows'ta çalışmıyor (Linux Chrome yolu)."
-   }
-  ]
- },
- {
-  "at": "2026-12-07T23:30:00+03:00",
-  "change": "Toplantı: Mayın Tarlası (tek kişilik, klasik kurallar), aranan kişi açmazsa sesli/görüntülü not bırakma, sesli mesajların yazıya dökülmesi, kamera kapalıyken konuşan avatar.",
-  "scores": {
-   "toplanti telefon": {
-    "before": null,
-    "after": null
-   },
-   "toplanti bilgisayar": {
-    "before": null,
-    "after": null
-   }
-  },
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Mayın Tarlası tahtası pencereden 2–30 px taşıyordu (kareler arası boşluk ve kenarlık hesaba katılmamıştı).",
-    "fix": "Kare boyu boşluk + iç kenar + kenarlıkla hesaplanıyor."
-   },
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Kazanınca rekor satırı eski değeri gösteriyordu.",
-    "fix": "Rekor kaydedildikten sonra yenileniyor."
-   },
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Sesli mesajın yazıya dökülmesi ve cevapsız arama akışı gerçek cihazda/gerçek aramayla denenmedi (test tarayıcısında konuşma tanıma yok)."
    }
   ]
  },
@@ -9740,37 +9787,44 @@
   ]
  },
  {
-  "at": "2026-12-08T00:40:00+03:00",
-  "change": "Toplantı: 6 farklı açılış animasyonu — Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim. Ayarlar › Kişiselleştir › Açılış'tan birini seç (dokununca hemen gösterir), ya da Rastgele / Kapalı.",
-  "scores": {},
+  "at": "2026-12-08T00:20:00Z",
+  "change": "Toplantı: yeni kayıt olan her hesap önce yöneticinin (site sahibi) onayını bekler; Şikayetler ve öneriler grubu sadece onaylı hesaplara açık.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   },
+   "toplanti bilgisayar": {
+    "before": null,
+    "after": null
+   }
+  },
   "items": [
    {
     "app": "toplanti",
     "sev": "bilgi",
     "status": "fixed",
-    "text": "Açılış animasyonu tekti, seçilemiyordu.",
-    "fix": "6 stil + Rastgele/Kapalı seçici eklendi; her biri bilgisayar ve telefon boyutunda kare kare denendi."
+    "text": "Siteye herkes onaysız kayıt olabiliyordu.",
+    "fix": "Yeni hesap “Onay bekleniyor” ekranında kalır; yönetici ana ekrandaki “Onay bekleyenler”den Onayla/Reddet der, telefona da bildirim gider."
    },
    {
     "app": "toplanti",
-    "sev": "uyari",
+    "sev": "bilgi",
     "status": "fixed",
-    "text": "Işık çizgileri kartının simgesi yazı tipinde olmadığı için boş görünüyordu.",
-    "fix": "Simge ≈ yapıldı."
-   }
-  ]
- },
- {
-  "at": "2026-12-08T01:05:00+03:00",
-  "change": "Toplantı: açılış animasyonu artık herkeste her açılışta rastgele seçiliyor. İstemeyen Ayarlar › Kişiselleştir › Açılış'tan birini sabitleyebilir ya da Kapalı yapabilir.",
-  "scores": {},
-  "items": [
+    "text": "Şikayetler grubunu bağlantıyı bilen herkes (hesapsız da) okuyup yazabiliyordu.",
+    "fix": "Sadece onaylı hesaplar; mevcut 3 hesap onaylı sayıldı."
+   },
    {
     "app": "toplanti",
     "sev": "bilgi",
-    "status": "fixed",
-    "text": "Açılış hep aynı stille başlıyordu.",
-    "fix": "Varsayılan Rastgele yapıldı (seçim yapmış olanınki korunur)."
+    "status": "open",
+    "text": "Hesapsız (misafir) toplantıya katılma hâlâ açık; onay sadece hesap açanlar için."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek yeni bir Google hesabıyla uçtan uca denenmedi (kurallar test servisinde, ekranlar tarayıcıda denendi)."
    }
   ]
  },
@@ -9826,6 +9880,41 @@
   ]
  },
  {
+  "at": "2026-12-08T00:40:00+03:00",
+  "change": "Toplantı: 6 farklı açılış animasyonu — Işık çizgileri, Dört köşeden, Çiçek açar, Işık perdesi, Yıldız tozu, Kalemle çizim. Ayarlar › Kişiselleştir › Açılış'tan birini seç (dokununca hemen gösterir), ya da Rastgele / Kapalı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Açılış animasyonu tekti, seçilemiyordu.",
+    "fix": "6 stil + Rastgele/Kapalı seçici eklendi; her biri bilgisayar ve telefon boyutunda kare kare denendi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Işık çizgileri kartının simgesi yazı tipinde olmadığı için boş görünüyordu.",
+    "fix": "Simge ≈ yapıldı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-08T01:05:00+03:00",
+  "change": "Toplantı: açılış animasyonu artık herkeste her açılışta rastgele seçiliyor. İstemeyen Ayarlar › Kişiselleştir › Açılış'tan birini sabitleyebilir ya da Kapalı yapabilir.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Açılış hep aynı stille başlıyordu.",
+    "fix": "Varsayılan Rastgele yapıldı (seçim yapmış olanınki korunur)."
+   }
+  ]
+ },
+ {
   "at": "2026-12-08T01:10:00+03:00",
   "change": "Toplantı: mesaj iletme, WhatsApp sohbet arşivi + WhatsApp'ta gönder, bildirim tıklamayı engellemiyor, takımyıldız imleç takibi, kendi oyun durumu.",
   "scores": {
@@ -9873,91 +9962,6 @@
     "status": "open",
     "text": "WhatsApp canlı senkron yapılamıyor (WhatsApp API vermiyor).",
     "fix": "Dışa aktarılan sohbet arşiv olarak içe alınır; wa.me ile hızlı yazma."
-   }
-  ]
- },
- {
-  "at": "2026-12-07T21:10:00Z",
-  "change": "Toplantı: 78 saniyelik tanıtım filmi (fragman tarzı, müzikli). Yeni gelene bir kez kendiliğinden açılır; ana ekranda “Tanıtımı izle”, Ayarlar › Rehber’de tekrar izlenir.",
-  "scores": {
-   "toplanti telefon": {
-    "before": null,
-    "after": null
-   },
-   "toplanti bilgisayar": {
-    "before": null,
-    "after": null
-   }
-  },
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "fixed",
-    "text": "Yeni kullanıcıya uygulamayı anlatan bir tanıtım yoktu.",
-    "fix": "11 bölümlük film: görüşme, ses, sohbet, oyunlar, birlikte izle, altyazı, çizim, kişiselleştir."
-   },
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Yeni kullanıcılar “eski kullanıcı” sayılıyordu (açılış ve tema ayarı Yenilikler’den önce yazılıyordu), bu yüzden rehber yerine Yenilikler açılıyordu.",
-    "fix": "Bu iki kayıt yeni kullanıcı sayımında yok sayılıyor."
-   },
-   {
-    "app": "toplanti",
-    "sev": "uyari",
-    "status": "fixed",
-    "text": "Filmde açık temada alt yazı beyaz kalıyordu; telefonda Gladyatör sahnesinde avatar kenardan taşıyordu.",
-    "fix": "Renk temaya göre değişiyor, avatarlar içeri alındı."
-   },
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Film gerçek telefonda kare hızı ölçülmedi; müzik sadece başsız tarayıcıda (hatasız) denendi, kulakla dinlenmedi."
-   }
-  ]
- },
- {
-  "at": "2026-12-08T00:20:00Z",
-  "change": "Toplantı: yeni kayıt olan her hesap önce yöneticinin (site sahibi) onayını bekler; Şikayetler ve öneriler grubu sadece onaylı hesaplara açık.",
-  "scores": {
-   "toplanti telefon": {
-    "before": null,
-    "after": null
-   },
-   "toplanti bilgisayar": {
-    "before": null,
-    "after": null
-   }
-  },
-  "items": [
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "fixed",
-    "text": "Siteye herkes onaysız kayıt olabiliyordu.",
-    "fix": "Yeni hesap “Onay bekleniyor” ekranında kalır; yönetici ana ekrandaki “Onay bekleyenler”den Onayla/Reddet der, telefona da bildirim gider."
-   },
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "fixed",
-    "text": "Şikayetler grubunu bağlantıyı bilen herkes (hesapsız da) okuyup yazabiliyordu.",
-    "fix": "Sadece onaylı hesaplar; mevcut 3 hesap onaylı sayıldı."
-   },
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Hesapsız (misafir) toplantıya katılma hâlâ açık; onay sadece hesap açanlar için."
-   },
-   {
-    "app": "toplanti",
-    "sev": "bilgi",
-    "status": "open",
-    "text": "Gerçek yeni bir Google hesabıyla uçtan uca denenmedi (kurallar test servisinde, ekranlar tarayıcıda denendi)."
    }
   ]
  }

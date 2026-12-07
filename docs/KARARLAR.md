@@ -272,3 +272,5 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **WhatsApp senkronu yok:** WhatsApp kişisel hesaplar için okuma/yazma API'si vermiyor (Business API grup yazmaz, resmi değil yollar hesabı kapattırır). Yerine dışa aktarılan sohbet (.txt) içe alınır ve salt okunur arşiv olur; yazmak için `wa.me/?text=` WhatsApp'ı hazır metinle açar.
 - **İletilen mesajda “İletildi” etiketi yok:** Firestore kuralları mesaja yeni alan kabul etmiyor; metne görünmez işaret koymak GIF/anket/plan biçimlerini bozardı. İçerik aynen gider.
 - **Bildirim (toast) tıklamayı engellemez:** üstte durduğu için başlık düğmelerinin üstüne biniyordu → yalnız kendi düğmesi tıklanır, gerisi altındakine geçer.
+
+- **Yeni hesaplar yönetici onayıyla (Toplantı):** kullanıcı “yeni kayıt olan herkes önce bana istek göndersin, sadece ben yöneticiyim” dedi. Firestore kuralları değiştirilemediği için kapı istemcide: istek/karar `ONAYLA` odasında kontrol mesajı; yönetici = @max kullanıcı adının sahibi (sahte onay yazılamaz: Google uid'leri büyük harfli, kurallar başkasının uid'iyle yazmayı engeller). Eski kullanıcılar ve hesapsız misafirler etkilenmez.

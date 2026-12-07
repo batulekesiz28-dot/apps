@@ -68,12 +68,12 @@ const People=(()=>{
       let ok=true;if(Bil.pushCan())try{ok=(await Bil.pushOn())?.ok!==false}catch{ok=false}
       toast(ok?'Bildirimler açık ✓ Toplantı kapalıyken de gelir':'Bildirimler açık ✓');Bil.play?.('notify')},14000)}
   function onUser(u){stopAll();ST.user=u||null;ST.ready=true;ST.me=null;
-    if(!u){Chat.setMe(null);paint();return}
-    Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
+    if(!u){Chat.setMe(null);try{Onay.stop()}catch{}paint();return}
+    Chat.setMe(u.uid);try{Onay.start(u)}catch{}paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{
       ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
-        else if(!$('.pf'))profileSheet(true);
+        else{try{Onay.request(u.displayName)}catch{}if(!$('.pf'))profileSheet(true)}
         paint();Chat.refresh?.()},e=>console.warn('profil',e)));
       ST.un.push(users(f).doc(u.uid).collection('friends').onSnapshot(snap=>{const prev=ST.friends;ST.friends=new Map();
         snap.forEach(d=>{const x=d.data();ST.friends.set(d.id,{s:String(x.s||''),at:x.at?.toMillis?.()||0})});

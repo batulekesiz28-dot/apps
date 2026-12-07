@@ -316,3 +316,15 @@ html[data-motion=off] :is(.sb-r,.st-n button,.btn,.hm-r):hover{translate:none!im
 .wa-n{padding:2px 16px 12px;font-size:12px;color:var(--ink3)}
 @keyframes waIn{from{opacity:0;translate:0 6px}}
 @media (max-width:560px){.wa-bg{padding:0}.wa{height:100dvh;border-radius:0}.wa-go{padding:0 14px}.wa-me select{max-width:110px}}
+/* Yönetici onayı (onay.js) */
+.onay-bg{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.onay-c{max-width:380px;text-align:center;display:grid;gap:12px;justify-items:center}
+.onay-ic{font-size:44px;line-height:1}
+.onay-c h2{margin:0;font-size:22px}
+.onay-c p{margin:0 0 6px;color:var(--ink2);line-height:1.5}
+.onay-adm{position:fixed;right:16px;bottom:16px;z-index:140;width:min(340px,calc(100vw - 32px));display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 40px rgb(0 0 0/.35)}
+.onay-h{font-size:14px}
+.onay-r{display:flex;align-items:center;gap:8px}
+.onay-r span{flex:1;min-width:0;display:grid;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onay-r small{color:var(--ink2);font-size:12px}
+@media (prefers-reduced-motion:no-preference){.onay-c,.onay-adm{animation:onayIn .32s cubic-bezier(.2,.8,.2,1)}@keyframes onayIn{from{opacity:0;translate:0 8px}}}

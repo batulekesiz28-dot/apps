@@ -9875,5 +9875,9 @@
     "fix": "Dışa aktarılan sohbet arşiv olarak içe alınır; wa.me ile hızlı yazma."
    }
   ]
+ },
+ {
+  "at": "2026-12-07T23:30:00+03:00",
+  "change": "Toplantı: yeni kayıt olan hesaplar artık yöneticinin (@max) onayını bekliyor; yönetici sağ alttan onaylar ya da reddeder"
  }
 ]

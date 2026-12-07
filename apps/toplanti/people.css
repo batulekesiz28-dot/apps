@@ -231,3 +231,6 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 @keyframes idlTw{50%{opacity:.85;scale:1.6}}@keyframes idlBlink{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.idl,.idl *{animation:none!important}.idl-m b{opacity:.7}}
 .pm hr{border:0;height:1px;background:var(--line);margin:4px 8px}
+/* grup fotoğrafı seçici (2026-12-10) */
+.gp-ph{width:46px;flex:none;border-radius:12px;background:var(--sf);font-size:20px;display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:scale .15s var(--spring)}.gp-ph:active{scale:.9}
+.gp-ph.on{border-radius:50%;box-shadow:0 0 0 2px var(--acc)}.gp-ph img{width:100%;height:100%;object-fit:cover}

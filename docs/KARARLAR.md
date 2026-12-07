@@ -211,3 +211,7 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Emoji:** kara mizah kategorisi genişledi; Hitler/Nazi imgesi EKLENMEZ (kullanıcıya söylendi).
 - **Bildirim nasıl anahtarsız?** WhatsApp/Telegram/Discord anahtarı uygulamada değil kendi sunucularında tutar; telefona Google FCM / Apple APNs üzerinden, tarayıcıya Web Push (VAPID) ile gönderir. Bizde aynı yapı: `tools/push-relay` (Cloudflare Worker, VAPID gizli anahtarı sadece Cloudflare'de) — tarayıcıya hiçbir anahtar konmaz.
 
+## Toplantı: grup fotoğrafı (2026-12-10)
+- **Kural değiştirilemiyor** (bu oturumdan yayınlanamaz) → fotoğraf `meta/info`'ya sığmaz (sadece `n`,`at`). Çözüm: fotoğraf küçük kare resim olarak (≤3.9 KB, mesaj `t` sınırı 4000) gizli 'G' işlem mesajıyla gider; `meta/info.n`'nin sonuna görünmez ayraç (U+2063) + o mesajın kimliği eklenir. Böylece yeni katılan, son 25+ mesajın dışında kalsa da fotoğrafı tek `get` ile bulur. Bedeli: fotoğraf varken grup adı en çok ~43 harf.
+- 96 px yeterli (avatarlar en çok 88 px gösteriliyor). Önce webp, desteklemeyen tarayıcıda jpeg.
+

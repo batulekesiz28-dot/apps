@@ -461,3 +461,8 @@
 .ch-gpg button:hover .ch-gtl,.ch-gpg button:focus-visible .ch-gtl{opacity:1}
 @media (hover:none){.ch-gpg button .ch-gtl{opacity:1}}
 .ch-plm button{justify-content:flex-start;text-align:left;gap:10px}.ch-plm kbd{margin-left:auto}
+/* grup fotoğrafı (2026-12-10) */
+.ch-ha[data-ch=gpic]{cursor:pointer;border-radius:50%;transition:scale .15s var(--spring)}.ch-ha[data-ch=gpic]:active{scale:.92}
+.ch-gpv{display:grid;place-items:center;padding:6px 0 10px}.ch-gpv img,.ch-gpv span{width:88px;height:88px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:40px;background:var(--sf);box-shadow:0 0 0 3px var(--sf2)}
+.ch-gpb{display:flex;align-items:center;justify-content:flex-start;gap:6px;height:40px;padding:0 10px;border-radius:10px;font-size:14px;color:var(--ink2);cursor:pointer}.ch-gpb:hover,.ch-gpb:focus-visible{background:var(--sf);color:var(--ink)}
+.ch-gpm button{justify-content:flex-start;padding:0 10px}

@@ -88,7 +88,8 @@ const Chat=(()=>{
       if(!s.unSeen)s.unSeen=col(f,code,'seen').onSnapshot(snap=>{const boot=!s.seenOk;s.seenOk=true;snap.docChanges().forEach(ch=>{const d=ch.doc.data({serverTimestamps:'estimate'}),k=ch.doc.id,prev=s.seen.get(k);
           const ty=d.ty?.toMillis?.()||0;if(!mine(k)){if(ty>1&&ty!==prev?.ty&&!boot)s.ty.set(k,Date.now());else if(ty<=1)s.ty.delete(k)}
           s.seen.set(k,{n:String(d.n||''),at:d.at?.toMillis?.()||0,ty})});sched(code)},()=>{s.unSeen=null});
-      if(!isDM(code)&&!s.unMeta)s.unMeta=col(f,code,'meta').doc('info').onSnapshot(d=>{const n=String(d.data()?.n||'');if(n!==s.name){s.name=n;put('toplanti:gname:'+code,n);sched(code)}},()=>{s.unMeta=null})}).catch(()=>{});return s}
+      if(!isDM(code)&&!s.unMeta)s.unMeta=col(f,code,'meta').doc('info').onSnapshot(d=>{const[n,pid='']=String(d.data()?.n||'').split(GPM);if(n!==s.name){s.name=n;put('toplanti:gname:'+code,n);sched(code)}s.picId=pid;
+        if(/^[a-z0-9]{12,32}$/.test(pid)&&pid!==gpOf(s).mid)col(f,code,'msgs').doc(pid).get().then(x=>{const m=x.data(),ct=m&&ctlOf(m.t);if(ct?.k==='G')ctlAdd(s,{...ct,u:String(m.u||''),n:String(m.n||''),at:m.at?.toMillis?.()||1,mid:pid})}).catch(()=>{})},()=>{s.unMeta=null})}).catch(()=>{});return s}
   let saveT=0;const dirty=new Set();function save(s){dirty.add(s);clearTimeout(saveT);saveT=setTimeout(()=>{dirty.forEach(s=>{const l=list(s).filter(m=>!m.pend&&!m.dc).slice(-80);put('toplanti:msgs:'+s.code,l);
     const last=l[l.length-1];if(last&&(roomOf(s.code)||!isDM(s.code)))track(s.code,{at:Math.max(roomOf(s.code)?.at||0,last.at)})});dirty.clear()},400)}
   const list=s=>[...s.msgs.values()].sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
@@ -332,8 +333,9 @@ const Chat=(()=>{
     $('.ch-ht b',h).textContent=titleOf(s);
     $('.ch-ht small',h).textContent=tys.length?(isDM(V.code)?'yazıyor…':tys.length>1?tys.join(', ')+' yazıyor…':tys[0]+' yazıyor…'):i?.sub!=null?i.sub:n.length?n.join(', ')+' ve sen':'Henüz sadece sen · bağlantıyı gönder';
     $('.ch-ht small',h).classList.toggle('ty',!!tys.length);$('.ch-ht small',h).classList.toggle('on',!tys.length&&!!i?.online);
-    const pp=people(s),ha=$('.ch-ha',h),key=i?.u?'u'+i.u+(P()?.ph?.(i.u)||'').length:pp.map(x=>x[0]).join(',');
-    if(ha.dataset.k!==key){ha.dataset.k=key;ha.innerHTML=i?.u?avatar(i.title,i.u,i.u):pp.length?pp.slice(0,2).map(([k,x])=>avatar(x,k,k)).join(''):avatar('#',s.code);ha.classList.toggle('two',!i?.u&&pp.length>1)}}
+    const pp=people(s),ha=$('.ch-ha',h),gp=isDM(V.code)?'':gpOf(s).t,key=i?.u?'u'+i.u+(P()?.ph?.(i.u)||'').length:gp?'g'+gpOf(s).at:pp.map(x=>x[0]).join(',');
+    if(ha.dataset.k!==key){ha.dataset.k=key;ha.innerHTML=i?.u?avatar(i.title,i.u,i.u):gp?gpAv(V.code,''):pp.length?pp.slice(0,2).map(([k,x])=>avatar(x,k,k)).join(''):avatar('#',s.code);ha.classList.toggle('two',!i?.u&&!gp&&pp.length>1);
+      if(!isDM(V.code)&&!i?.u){ha.dataset.ch='gpic';ha.dataset.tip=gp?'Grup fotoğrafı':'Grup fotoğrafı koy'}}}
   function composer(){return`<div class="ch-err" hidden><span></span><button class="lnk" data-ch="reconnect">Tekrar dene</button></div>
     <div class="ch-tray" hidden></div><div class="ch-ac" hidden></div>
     <div class="ch-edb" hidden><div><b>✏️ Mesajı düzenliyorsun</b><span></span></div><button type="button" data-ch="edx" aria-label="Düzenlemeyi iptal et">${ic('x')}</button></div>
@@ -396,8 +398,8 @@ const Chat=(()=>{
     const p=pop(`<form class="ch-rn"><label for="chRn">Grup adı</label><input class="in" id="chRn" maxlength="60" placeholder="Örn. Proje ekibi" value="${esc(s.name)}"><button class="btn pri">Kaydet</button></form>`,anchor,'ch-rnp',false);
     const f=$('form',p),inp=$('input',p);inp.focus();inp.select();
     f.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim().slice(0,60);closePop();if(n===s.name)return;setName(code,n)})}
-  function setName(code,n){const s=room(code);s.name=n;put('toplanti:gname:'+code,n);sched(code);
-    return db().then(f=>col(f,code,'meta').doc('info').set({n,at:FS.serverTimestamp()})).catch(()=>toast('Grup adı kaydedilemedi.'))}
+  function setName(code,n){const s=room(code),pid=s.picId||'';n=pid?n.slice(0,59-pid.length):n;s.name=n;put('toplanti:gname:'+code,n);sched(code);
+    return db().then(f=>col(f,code,'meta').doc('info').set({n:pid?n+GPM+pid:n,at:FS.serverTimestamp()})).catch(()=>toast('Grup adı kaydedilemedi.'))}
 
   /* ── açılır katmanlar: emoji seçici, tepki çubuğu ── */
   let POP=null;
@@ -551,10 +553,29 @@ const Chat=(()=>{
   /* ── düzenleme + sabitleme: kural değişmesin diye ayrı “işlem mesajı” (görünmez işaretli metin) olarak yazılır ──
      ⁣E⁣<id>⁣<yeni metin> = düzenle (sadece mesajın sahibi), ⁣P⁣<id> = sabitle, ⁣U⁣<id> = sabitlemeyi kaldır.
      Listede görünmez, bildirim çıkarmaz; uygulanınca ilgili mesaj değişir. */
-  const CTL='⁣',ctlOf=t=>{if(typeof t!=='string'||t[0]!==CTL)return null;const r=/^⁣([EPUW])⁣([a-z0-9]{8,40})(?:⁣([\s\S]*))?$/.exec(t);return r?{k:r[1],id:r[2],t:r[3]||''}:null};
+  const CTL='⁣',ctlOf=t=>{if(typeof t!=='string'||t[0]!==CTL)return null;const r=/^⁣([EPUWG])⁣([a-z0-9]{8,40})(?:⁣([\s\S]*))?$/.exec(t);return r?{k:r[1],id:r[2],t:r[3]||''}:null};
   const pinsOf=s=>{if(!s.pins){const l=get('toplanti:pins:'+s.code,[]);s.pins=new Map(Array.isArray(l)?l:[])}return s.pins};
+  /* grup fotoğrafı (2026-12-10): kurallar değişmeden — kare küçük resim (≤3.9 KB dataURL) 'G' kontrol mesajıyla gider;
+     meta/info.n'nin sonuna ⁣+mesaj kimliği eklenir, sonradan katılan da (mesaj penceresinin dışında kalsa) o tek mesajı okuyup görür */
+  const GPM='⁣',picOK=t=>typeof t==='string'&&t.length<=3990&&/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(t);
+  const gpOf=s=>{if(!s.gp){const g=get('toplanti:gpic:'+s.code,null);s.gp=g&&picOK(g.t)?g:{t:'',at:g?.at|0}}return s.gp};
+  function picData(file){return new Promise((ok,no)=>{if(!/^image\//.test(file?.type||'')){no(new Error('type'));return}const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement('canvas'),x=c.getContext('2d'),w=im.naturalWidth,h=im.naturalHeight,m=Math.min(w,h);
+      for(const S of[96,80,64,48]){c.width=c.height=S;x.fillStyle='#fff';x.fillRect(0,0,S,S);x.imageSmoothingQuality='high';x.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,S,S);
+        for(const q of[.85,.72,.6,.48])for(const ty of['image/webp','image/jpeg']){const d=c.toDataURL(ty,q);if(d.startsWith('data:'+ty)&&d.length<=3900){ok(d);return}}}no(new Error('big'))};
+    im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
+  function setPic(code,t){if(isDM(code))return Promise.resolve();t=picOK(t)?t:'';const s=room(code),mid=Date.now().toString(36)+cid(8),n=myName(),body=CTL+'G'+CTL+'grouppic'+CTL+t;
+    ctlAdd(s,{k:'G',id:'grouppic',t,at:Date.now(),u:uid,n,mid});try{window.chatDC?.(code,{t:'chat',id:mid,u:uid,n,text:body})}catch{}
+    return db().then(f=>col(f,code,'msgs').doc(mid).set({u:uid,n,t:body,at:FS.serverTimestamp(),re:{}}).then(()=>{s.picId=mid;return col(f,code,'meta').doc('info').set({n:(s.name||'').slice(0,59-mid.length)+GPM+mid,at:FS.serverTimestamp()})}))
+      .then(()=>true,()=>{toast('Grup fotoğrafı kaydedilemedi — internetini kontrol et.');return false})}
+  const gpAv=(code,fb)=>{if(isDM(code))return fb;const g=gpOf(room(code));return g.t?`<div class="ava pic gpic"><img src="${esc(g.t)}" alt=""></div>`:fb};
+  function picMenu(anchor,code=V.code){const g=gpOf(room(code));
+    const p=pop(`<div class="ch-qa ch-qa1 ch-mm ch-gpm"><div class="ch-gpv">${g.t?`<img src="${esc(g.t)}" alt="Grup fotoğrafı">`:'<span>👥</span>'}</div><label class="ch-gpb" tabindex="0">📷 ${g.t?'Fotoğrafı değiştir':'Fotoğraf seç'}<input type="file" accept="image/*" hidden></label>${g.t?'<button data-gpm="rm">🗑️ Fotoğrafı kaldır</button>':''}</div>`,anchor,'ch-qr',false);
+    const inp=$('input',p);$('label',p).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+    inp.addEventListener('change',()=>{const f=inp.files?.[0];closePop();if(!f)return;picData(f).then(d=>setPic(code,d).then(ok=>ok&&toast('📷 Grup fotoğrafı güncellendi'))).catch(e=>toast(e.message==='type'?'Bir resim dosyası seç.':'Bu resim açılamadı — başka birini dene.'))});
+    p.addEventListener('click',e=>{if(e.target.closest('[data-gpm=rm]')){closePop();setPic(code,'').then(ok=>ok&&toast('Grup fotoğrafı kaldırıldı'))}})}
   function edApply(s,m){const e=s.ed?.get(m.id);if(!e||e.u!==m.u||m.x)return m;const x=spl(e.t);m.t=x.t;m.sp=x.sp;m.ed=e.at;return m}
-  function ctlAdd(s,c){if(c.k==='W'){try{window.War?.ev(s.code,c)}catch(e){console.warn('savaş',e)}return}if(c.k==='E'){s.ed=s.ed||new Map();const o=s.ed.get(c.id);if(o&&o.at>=c.at)return;s.ed.set(c.id,{t:c.t,at:c.at,u:c.u});const m=s.msgs.get(c.id);if(m){edApply(s,m);save(s)}}
+  function ctlAdd(s,c){if(c.k==='G'){const g=gpOf(s);if(g.at>=c.at)return;s.gp={t:picOK(c.t)?c.t:'',at:c.at,mid:c.mid||''};put('toplanti:gpic:'+s.code,s.gp);sched(s.code);return}if(c.k==='W'){try{window.War?.ev(s.code,c)}catch(e){console.warn('savaş',e)}return}if(c.k==='E'){s.ed=s.ed||new Map();const o=s.ed.get(c.id);if(o&&o.at>=c.at)return;s.ed.set(c.id,{t:c.t,at:c.at,u:c.u});const m=s.msgs.get(c.id);if(m){edApply(s,m);save(s)}}
     else{const P0=pinsOf(s),o=P0.get(c.id);if(o&&o.at>=c.at)return;P0.set(c.id,{on:c.k==='P',at:c.at,u:c.u,n:c.n||''});put('toplanti:pins:'+s.code,[...P0].slice(-40))}sched(s.code)}
   function sendCtl(code,k,id,text){const s=room(code),mid=Date.now().toString(36)+cid(8),t=(CTL+k+CTL+id+(k==='E'||k==='W'?CTL+text:'')).slice(0,4000),n=myName();
     ctlAdd(s,{k,id,t:text||'',at:Date.now(),u:uid,n,mid});try{window.chatDC?.(code,{t:'chat',id:mid,u:uid,n,text:t})}catch{}
@@ -581,9 +602,9 @@ const Chat=(()=>{
     p.addEventListener('click',e=>{const u=e.target.closest('[data-unstar]');if(u){const[c,i]=u.dataset.unstar.split('|');STAR=stars().filter(x=>!(x.c===c&&x.i===i));put('toplanti:star',STAR);u.closest('.ch-lsi').remove();sched(V.code);return}if(e.target.closest('[data-ch=jump],[data-ch=open]'))closePop()})}
   /* ⋯ menüsü */
   function moreMenu(anchor){const th=tbGet().h,dm=isDM(V.code),hx=k=>th.includes(k);
-    const p=pop(`<div class="ch-qa ch-qa1 ch-mm">${hx('call')?'<button data-mm="h:call">📹 Görüntülü ara</button>':''}${hx('voice')?'<button data-mm="h:voice">📞 Sesli ara</button>':''}${hx('vc')&&!dm?'<button data-mm="h:vc">🔊 Sesli oda</button>':''}<button data-mm="search"${hx('search')?'':' class="ch-mob"'}>🔍 Sohbette ara</button>${dm?'':'<button data-mm="invite">🔗 Bağlantıyı kopyala</button>'}${!dm&&V.el.head&&$('[data-ch=addp]',V.el.head)?'<button data-mm="h:addp">➕ Arkadaş ekle</button>':''}<button data-mm="star">⭐ Yıldızlı mesajlar</button><button data-mm="pins">📌 Sabitlenenler</button><button data-mm="look">🎨 Sohbet görünümü</button><button data-mm="war">⚔️ Savaş modu${window.War?.on?' · açık':''}</button><button data-mm="tb">⚙️ Araç çubuğunu düzenle</button></div>`,anchor,'ch-qr',false);
+    const p=pop(`<div class="ch-qa ch-qa1 ch-mm">${hx('call')?'<button data-mm="h:call">📹 Görüntülü ara</button>':''}${hx('voice')?'<button data-mm="h:voice">📞 Sesli ara</button>':''}${hx('vc')&&!dm?'<button data-mm="h:vc">🔊 Sesli oda</button>':''}<button data-mm="search"${hx('search')?'':' class="ch-mob"'}>🔍 Sohbette ara</button>${dm?'':'<button data-mm="invite">🔗 Bağlantıyı kopyala</button><button data-mm="gpic">📷 Grup fotoğrafı</button>'}${!dm&&V.el.head&&$('[data-ch=addp]',V.el.head)?'<button data-mm="h:addp">➕ Arkadaş ekle</button>':''}<button data-mm="star">⭐ Yıldızlı mesajlar</button><button data-mm="pins">📌 Sabitlenenler</button><button data-mm="look">🎨 Sohbet görünümü</button><button data-mm="war">⚔️ Savaş modu${window.War?.on?' · açık':''}</button><button data-mm="tb">⚙️ Araç çubuğunu düzenle</button></div>`,anchor,'ch-qr',false);
     p.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const k=b.dataset.mm;closePop();if(k==='search'){search(true);return}if(k==='invite'){$('[data-ch=invite]',V.el.head)?.click();return}if(k==='war'){window.War?.toggle();return}if(k==='tb'){setTimeout(()=>tbEdit(anchor),10);return}
-      if(k.startsWith('h:')){const o=V.el.head&&$(`[data-ch="${k.slice(2)}"]`,V.el.head);if(o){o.classList.add('tb-tmp');o.click();o.classList.remove('tb-tmp')}return}setTimeout(()=>k==='star'?starList(anchor):k==='pins'?pinList(anchor):lookPicker(anchor),10)})}
+      if(k.startsWith('h:')){const o=V.el.head&&$(`[data-ch="${k.slice(2)}"]`,V.el.head);if(o){o.classList.add('tb-tmp');o.click();o.classList.remove('tb-tmp')}return}setTimeout(()=>k==='gpic'?picMenu(anchor):k==='star'?starList(anchor):k==='pins'?pinList(anchor):lookPicker(anchor),10)})}
 
 
   /* ── araç çubukları (kullanıcı seçer): yazma çubuğu c, üst çubuk h; gizlenenler + menüsünde / ⋯ menüsünde ── */
@@ -716,8 +737,9 @@ const Chat=(()=>{
   document.addEventListener('selectionchange',()=>{if(V.selWait&&getSelection()?.isCollapsed){V.selWait=0;sched(V.code)}});
   document.addEventListener('mousedown',e=>{const b=e.target.closest('[data-aci]');if(b){e.preventDefault();acPick(+b.dataset.aci)}},true);
   /* olaylar (görünüm içi) */
-  document.addEventListener('click',async e=>{if(POP&&!e.target.closest('.ch-pop')&&!e.target.closest('[data-ch=emoji],[data-ch=qr],[data-ch=rename],[data-ch=gif],[data-ch=game],[data-ch=more],[data-ch=pins],[data-ch=poll],[data-ch=plus]')&&!(POP.matches('.ch-gp,.ch-ep')&&e.target.closest('.ch-f')))closePop();
+  document.addEventListener('click',async e=>{if(POP&&!e.target.closest('.ch-pop')&&!e.target.closest('[data-ch=emoji],[data-ch=qr],[data-ch=rename],[data-ch=gif],[data-ch=game],[data-ch=more],[data-ch=gpic],[data-ch=pins],[data-ch=poll],[data-ch=plus]')&&!(POP.matches('.ch-gp,.ch-ep')&&e.target.closest('.ch-f')))closePop();
     const b=e.target.closest('[data-ch]');if(!b)return;const a=b.dataset.ch,id=b.dataset.id;
+    if(a==='gpic'){if(e.target.closest('.ava[data-u]'))return;if(POP?.querySelector('.ch-gpv')){closePop();return}picMenu(b);return}
     if(a==='lv'){const s=lvc(),c=b.dataset.c;s.has(c)?s.delete(c):s.add(c);put('toplanti:lvc',[...s].slice(-60));paint(true);return}
     if(a==='gif'){if(POP?.classList.contains('ch-gp')){closePop();return}gifPicker(b);return}
     if(a==='sp'){spSet(((V.sp|0)+1)%3);if(V.sp===2)toast('🔞 +18: mesaj herkese bulanık gider, dokunan görür');V.el.ta?.focus();return}
@@ -779,7 +801,7 @@ const Chat=(()=>{
     return{key:k,title:titleOf(s),last:m||null,at:m?.at||roomOf(k)?.at||0,unread:unread(k),pre:m?`${mine(m.u)?'Sen: ':!isDM(k)&&names(s).length>1?nameOf(m)+': ':''}${preview(m)}`:'',people:people(s),loaded:s.loaded,typing:[...s.ty].some(([,t])=>Date.now()-t<6000)}}
   const chatLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
 
-  return{get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,peek,unread,chatLink,setName,when,
+  return{get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
     titleOf:k=>titleOf(room(k)),gameTx,msgs:k=>list(room(k)),get uid(){return uid},myName:()=>myName(),
     opponent:k=>{if(!isDM(k))return null;const u=k.slice(3).split('_').find(x=>x!==uid);let n='';try{n=Chat.info?.(k)?.title||''}catch{}return{u,n}},preview,mentionsMe:m=>mentMe(m),myId:()=>uid,sendFiles,refresh:()=>{if(V.code)sched(V.code)},get code(){return V.code},onIncoming:null,onChange:null,onTrack:null,info:null,call:null,closePop,pop,get popOpen(){return!!POP},
     tb:{C:TBC,H:TBH,get:tbGet,set:tbSet,rows:tbRows,wire:tbWire},

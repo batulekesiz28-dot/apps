@@ -270,7 +270,7 @@ const People=(()=>{
   function groupSheet(code){const add=!!code,fl=okFriends();$('.sh-bg')?.remove();const bg=document.createElement('div');bg.className='sh-bg';
     const title=add?Chat.titleOf(code):'';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',add?'Arkadaşlarını ekle':'Yeni grup');
     bg.innerHTML=`<div class="sh gp"><div class="sh-h"><h2>${add?'Arkadaşlarını ekle':'Yeni grup'}</h2><button class="sd-x" data-gp="x" aria-label="Kapat">${ic('x')}</button></div>
-      <div class="sh-b">${add?`<p class="pf-in">“${esc(title)}” sohbetine davet kartı gönderilir.</p>`:`<label class="lb" for="gpN">Grup adı <small class="gp-o">isteğe bağlı</small></label><div class="gp-nm"><button type="button" class="gp-em" data-gp="em" aria-label="Grup simgesi seç" data-tip="Simge">👥</button><input class="in" id="gpN" maxlength="60" placeholder="Örn. Proje ekibi"></div>`}
+      <div class="sh-b">${add?`<p class="pf-in">“${esc(title)}” sohbetine davet kartı gönderilir.</p>`:`<label class="lb" for="gpN">Grup adı <small class="gp-o">isteğe bağlı</small></label><div class="gp-nm"><button type="button" class="gp-em" data-gp="em" aria-label="Grup simgesi seç" data-tip="Simge">👥</button><label class="gp-ph" tabindex="0" aria-label="Grup fotoğrafı seç" data-tip="Grup fotoğrafı">📷<input type="file" accept="image/*" hidden></label><input class="in" id="gpN" maxlength="60" placeholder="Örn. Proje ekibi"></div>`}
         ${fl.length?`<span class="lb">${add?'Kimleri ekleyelim?':'Arkadaşlarını ekle'} <small class="gp-c"></small></span>${fl.length>6?'<input class="in gp-q" placeholder="Ara" aria-label="Arkadaş ara">':''}<div class="gp-l">${fl.map(u=>`<label class="gp-r"><input type="checkbox" value="${esc(u)}"><span class="gp-av">${avatar(nameOf(u),u,u)}</span><span class="gp-n">${esc(nameOf(u)||'Arkadaş')}<small>@${esc(ST.prof.get(u)?.h||'')}</small></span><span class="gp-ck">${pi('check')}</span></label>`).join('')}</div>`
           :`<p class="note">${ST.user?'Henüz arkadaşın yok. Grubu kurduktan sonra bağlantısını da gönderebilirsin.':'Grubu kurup bağlantısını gönder; bağlantıyı bilen herkes katılabilir. Arkadaşlarını doğrudan eklemek için giriş yap.'}</p>`}
         <button class="btn pri pf-go" data-gp="go"${add&&!fl.length?' disabled':''}>${add?'Davet et':'Grubu kur'}</button></div></div>`;
@@ -280,9 +280,11 @@ const People=(()=>{
       if(add){if(!sel.length){toast('En az bir arkadaş seç');return}const t=Chat.titleOf(code);sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+t,null,{k:'inv',c:code}));bg.remove();toast(sel.length>1?`${sel.length} arkadaşına davet gönderildi`:`${nameOf(sel[0])} davet edildi`);return}
       if(b.dataset.gp==='em'){const L=['👥','🎮','📚','⚽','🎵','💼','🍕','🔥','💀','🚀','🏠','❤️'];b.textContent=L[(L.indexOf(b.textContent)+1)%L.length];return}
       const c=newCode(),em=$('[data-gp=em]',bg)?.textContent||'👥',n0=($('#gpN',bg)?.value||'').trim(),n=(n0||(sel.length?sel.slice(0,3).map(u=>(nameOf(u)||'').split(' ')[0]).filter(Boolean).join(', ')+(sel.length>3?' +'+(sel.length-3):''):'')).slice(0,57);
-      const nm=n?(em!=='👥'?em+' ':'')+n:'';Chat.track(c);if(nm)Chat.setName(c,nm);
+      const nm=n?(em!=='👥'&&!bg._pic?em+' ':'')+n:'';Chat.track(c);if(nm)Chat.setName(c,nm);if(bg._pic)Chat.setPic(c,bg._pic);
       sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+(nm||'Yeni grup'),null,{k:'inv',c}));bg.remove();location.hash='sohbet='+c;
       const lk=location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;navigator.clipboard?.writeText(lk).then(()=>toast(sel.length?`Grup kuruldu · ${sel.length} kişiye davet gitti · bağlantı kopyalandı`:'Grup kuruldu · bağlantı kopyalandı — gönder, katılsınlar'),()=>toast('Grup kuruldu'))});
+    const phl=$('.gp-ph',bg);if(phl){const fi=$('input',phl);phl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
+      fi.addEventListener('change',()=>{const f=fi.files?.[0];if(!f)return;Chat.picData(f).then(d=>{bg._pic=d;phl.classList.add('on');phl.firstChild.replaceWith(Object.assign(document.createElement('img'),{src:d,alt:''}));$('[data-gp=em]',bg).hidden=true}).catch(()=>toast('Bu resim açılamadı — başka birini dene.'))})}
     const cnt=()=>{const n=$$('.gp-r input:checked',bg).length,c=$('.gp-c',bg);if(c)c.textContent=n?`· ${n} seçili`:''};bg.addEventListener('change',cnt);
     $('.gp-q',bg)?.addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('tr');$$('.gp-r',bg).forEach(r=>r.hidden=!!q&&!r.textContent.toLocaleLowerCase('tr').includes(q))});
     $('#gpN',bg)?.addEventListener('keydown',e=>{if(e.key==='Enter')$('[data-gp=go]',bg).click()});
@@ -295,7 +297,7 @@ const People=(()=>{
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
   function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).slice(0,6);
     if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Yeni toplantı</b> ile ilkini aç, bağlantısını gönder — katılanlar burada listelenir.</p>`;
-    return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r"><span class="sb-av">${pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c)}</span>
+    return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r"><span class="sb-av">${Chat.gpAv(r.c,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c))}</span>
       <span class="hm-rt"><b>${esc(x.title)}</b><small>${esc([fmtCode(r.c),x.at?Chat.when(x.at):''].filter(Boolean).join(' · '))}</small></span>
       <button class="hm-ib" data-p="open" data-k="${esc(r.c)}" aria-label="${esc(x.title)} sohbetini aç" data-tip="Sohbet">${pi('msg')}</button><button class="btn sm sec" data-p="rjoin" data-k="${esc(r.c)}" aria-label="${esc(x.title)} toplantısına katıl">Katıl</button></div>`}).join('')}
   function onlineHTML(){if(!ST.user)return'';const gm=okFriends().filter(gameOf),on=okFriends().filter(u=>online(u)&&!gameOf(u)).slice(0,5);if(!on.length&&!gm.length)return'';
@@ -340,7 +342,7 @@ const People=(()=>{
     watchProf(u);openChat(dmKey(u))}
 
   function rowChat(x){const dm=x.key.startsWith('dm:'),u=dm?otherOf(x.key):'',pp=x.people;
-    const av=dm?avatar(x.title,u,u):pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',x.key);
+    const av=dm?avatar(x.title,u,u):Chat.gpAv(x.key,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',x.key));
     return`<button class="sb-r${ST.open===x.key?' on':''}" data-p="open" data-k="${esc(x.key)}"><span class="sb-av">${av}${dm?dot(u):''}</span>
       <span class="sb-rt"><b>${esc(x.title)}</b><span class="${x.typing?'ty':''}">${x.typing?'yazıyor…':esc((x.pre||(dm?'':'Henüz mesaj yok')).replace(/\s+/g,' ').slice(0,90))}</span></span>
       <span class="sb-rm"><small class="${x.unread?'nw':''}">${x.at&&x.last?Chat.when(x.at):''}</small>${x.unread?`<i>${x.unread>99?'99+':x.unread}</i>`:''}</span></button>`}

@@ -6,12 +6,13 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-10 (Hesap B)
-**Son commit:** bu commit — Toplantı büyük paket (kişiselleştir, gruplar, sade sohbet, herkese müzik, 360° ses, stüdyo ses, Dışarıda, Yenilikler, İngilizce, bağlantı önizlemesi, troll efektleri)
+**Son commit:** bu commit — grup fotoğrafı; önceki: Toplantı büyük paket (kişiselleştir, gruplar, sade sohbet, herkese müzik, 360° ses, stüdyo ses, Dışarıda, Yenilikler, İngilizce, bağlantı önizlemesi, troll efektleri)
 
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.
 
 ## Son biten işler (Hesap B, 10 Aralık)
+- **Grup fotoğrafı** (“gruba pp koyma”): sohbet üstündeki grup resmine dokun ya da ⋯ › 📷 Grup fotoğrafı; grubu kurarken de 📷. Kural değişmedi ('G' işlem mesajı + meta adında gizli kimlik — CLAUDE.md “ek 5”).
 - Yeni dosyalar: `look.js/css` (Kişiselleştir + ilk açılış), `news.js` (Yenilikler — yeni sürümde `LOG` başına ekle), `i18n.js` (İngilizce sözlük), `vendor/ns/studio-worklet.js` (stüdyo ses). Ayrıntı CLAUDE.md “Toplantı ek 4”, kararlar KARARLAR “2026-12-10”.
 - Sohbet: Gruplar sekmesi, + menüsü, araç çubuğu düzenleme, / komutları, **kalın** ==vurgu==, bağlantı kartları, GIF ruh hali çipleri, kara mizah emojileri (Hitler/Nazi istendi, eklenmedi).
 - Görüşme: herkese müzik (alt çubuk), 360° ses, başlatan atar, stüdyo ses + önce/sonra, arama düğmeleri yeşil+çalma animasyonu, “Diğer” ile çubuk düzenleme, troll efektleri (hurdacı…).

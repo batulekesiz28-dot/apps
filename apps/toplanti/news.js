@@ -6,6 +6,7 @@ const News=(()=>{
     {v:'2026.12.10',d:'10 Aralık 2026',t:'Kendi Toplantı\'n',items:[
       ['🎨','Kişiselleştir: 8 tema, kendi rengin, gece/gündüz, parlaklık ayarı ve hareketli arka planlar (kutup ışığı, yıldızlar, dalga, kar…). Ayarlar › Kişiselleştir.'],
       ['🌍','“Dünyayla eş”: bulunduğun yerde güneş batarken ekran yavaş yavaş kararır, doğunca aydınlanır.'],
+      ['📷','Grup fotoğrafı: sohbetin üstündeki grup resmine dokun (ya da ⋯ › Grup fotoğrafı) — grubu kurarken de seçebilirsin.'],
       ['👥','Gruplar sekmesi: tek dokunuşla grup kur (ad isteğe bağlı), koda/bağlantıya katıl.'],
       ['➕','Sohbet sadeleşti: emoji, GIF, dosya ve diğerleri tek + menüsünde. Hangisinin çubukta duracağını sen seç (⚙️ Araç çubuğunu düzenle).'],
       ['⌨️','/ komutları (/gif, /zar, /yazitura, /shrug, /tableflip…) ve **kalın**, ==vurgu==, ~~çizili~~, `kod` yazımı. Ctrl+B kalın, Ctrl+Shift+E vurgu.'],

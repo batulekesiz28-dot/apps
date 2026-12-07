@@ -9169,5 +9169,18 @@
     "fix": "Sınıf adı .lpin yapıldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T03:00:00+03:00",
+  "change": "Toplantı: gruba fotoğraf (pp) koyma — sohbetin üstündeki grup resmine dokun ya da ⋯ › Grup fotoğrafı; grup kurarken de seçilebilir. Küçük kare resim gizli işlem mesajıyla gider, Firestore kuralı değişmedi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Grup fotoğrafı Playwright'ta denendi (seç, değiştir, kaldır, uzak mesajla gelen, grup kurarken); iki gerçek kişiyle denenmedi. Fotoğraf varken grup adı en çok ~43 harf."
+   }
+  ]
  }
 ]

@@ -113,7 +113,8 @@ const Chat=(()=>{
         if(/^[a-z0-9]{12,32}$/.test(pid)&&pid!==gpOf(s).mid)col(f,code,'msgs').doc(pid).get().then(x=>{const m=x.data(),ct=m&&ctlOf(m.t);if(ct?.k==='G')ctlAdd(s,{...ct,u:String(m.u||''),n:String(m.n||''),at:m.at?.toMillis?.()||1,mid:pid})}).catch(()=>{})},()=>{s.unMeta=null})}).catch(()=>{});return s}
   let saveT=0;const dirty=new Set();function save(s){dirty.add(s);clearTimeout(saveT);saveT=setTimeout(()=>{dirty.forEach(s=>{const l=list(s).filter(m=>!m.pend&&!m.dc).slice(-80);put('toplanti:msgs:'+s.code,l);
     const last=l[l.length-1];if(last&&roomOf(s.code))track(s.code,{at:Math.max(roomOf(s.code)?.at||0,last.at)})});dirty.clear()},400)}
-  const list=s=>[...s.msgs.values()].filter(m=>isDM(s.code)||!skHide(s,m)).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
+  /* herkesten silinen (x) hiç görünmez — “Bu mesaj silindi” yok (2026-12-08m, kullanıcı isteği) */
+  const list=s=>[...s.msgs.values()].filter(m=>!m.x&&(isDM(s.code)||!skHide(s,m))).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
   const nameOf=m=>P()?.nameOf?.(m.u)||m.n||'Misafir';
   const people=s=>{const n=new Map();for(const m of list(s))if(!mine(m.u)&&m.n&&!m.dc)n.set(m.u,nameOf(m));for(const[k,v]of s.seen)if(!mine(k)&&v.n&&!n.has(k))n.set(k,P()?.nameOf?.(k)||v.n);return[...n]};
   const names=s=>people(s).map(x=>x[1]);

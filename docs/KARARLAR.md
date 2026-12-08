@@ -303,3 +303,6 @@ Kullanıcı: büyük emojideki boşluğu kaldır; emoji atınca görüldü gidiy
 
 ## 2026-12-08 — Özel yanıtla
 Kullanıcı: “bir gruptaki mesajı başka özel sohbette cevaplama”. WhatsApp'taki “Özel olarak yanıtla” gibi; Firestore kuralı değişmesin diye grup kodu yanıt kimliğine gömülür (kod~id).
+
+## 2026-12-08 — Silinen mesaj iz bırakmaz
+Kullanıcı: “mesajlar silinince ‘bu mesaj silindi’ yerine direkt yok olsun”. WhatsApp'tan farklı olarak silinen mesaj hiç gösterilmez.

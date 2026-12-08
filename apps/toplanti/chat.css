@@ -388,20 +388,12 @@
 .ch-lkp{width:min(360px,calc(100vw - 16px))}
 .ch-look{padding:6px 10px 12px}
 .ch-lkh{display:block;margin:10px 0 6px;font-size:12px;font-weight:600;color:var(--ink3)}
-.ch-lkw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.ch-lkw button{aspect-ratio:1;border-radius:10px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:16px;color:var(--ink3)}
-.ch-lkw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
-.ch-lkw button.dd{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath d='M38 8l6 6m0-6l-6 6M10 40h10M15 35v10M40 38c3-4 9-4 10 0s-6 8-10 4'/%3E%3C/svg%3E") 0 0/30px}
 .ch-lkf{display:flex;flex-wrap:wrap;gap:6px}
 .ch-lkf button{height:34px;padding:0 12px;border-radius:99px;background:var(--sf);font-size:14px}
 .ch-lkf button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .ch-lkz{display:flex;align-items:center;gap:10px;color:var(--ink2)}.ch-lkz input{flex:1;accent-color:var(--acc)}
-.ch-lk .ch-lw{background:var(--ch-wall,var(--bg))}
-.ch-lk[data-wall=doodle] .ch-lw{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.5'%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Cpath d='M76 14l10 10m0-10L76 24M16 80h18M25 71v18M80 76c5-7 15-7 17 0s-10 13-17 7M50 50l6-10 6 10z'/%3E%3C/svg%3E") 0 0/120px}
 .ch-lk .ch-list{font-family:var(--ch-font,var(--font))}
 .ch-lk .ch-b{font-size:var(--ch-z,15px)}
-.ch-lk[data-wall=kum] .ch-day span,.ch-lk[data-wall=gok] .ch-day span{background:rgb(0 0 0/.45);color:#fff}
-.ch-lk[data-wall=img] .ch-lw::before{content:"";position:absolute;inset:0;background:rgb(0 0 0/.25);pointer-events:none}
 @media (max-width:640px){
   .ch-f{gap:2px}.ch-f .ch-eb{width:34px}.ch-f .ch-gmb{font-size:17px}
   .ch-tri{max-width:180px}

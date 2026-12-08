@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10c',d:'10 Aralık 2026',t:'Sohbet arka planı seçimi kalktı',items:[
+      ['🧹','Sohbetlerde ayrı duvar kâğıdı yok','Sohbet artık seçtiğin temanın arka planını gösteriyor. Sohbet görünümünde yazı tipi ve yazı boyutu duruyor.']]},
     {v:'2026.12.10b',d:'10 Aralık 2026',t:'Açık görüşmeye üstten katıl',items:[
       ['📞','Arkadaşın görüşmedeyse üstte “Görüşmeye katıl”','Çıkmış olsan da, hiç girmemiş olsan da: sohbetindeki görüşmede biri varken üstte çıkar, dokun ve katıl.'],
       ['🔁','Ara’ya basınca aynı görüşme','Arkadaşın hâlâ görüşmedeyse yeni arama açılmaz, doğrudan ona katılırsın.']]},

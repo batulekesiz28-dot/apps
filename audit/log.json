@@ -10528,5 +10528,17 @@
     "text": "Sohbetlerindeki açık görüşmeler izleniyor; içeride biri varken üstte katıl hapı. Ara düğmesi de yeni arama yerine açık görüşmeye katılır."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T12:00:00+03:00",
+  "change": "Toplantı: sohbet arka planı (duvar kâğıdı) seçimi kaldırıldı",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Sohbet görünümünde arka plan seçimi yok; sohbet temanın arka planını gösteriyor. Yazı tipi ve boyutu duruyor."
+   }
+  ]
  }
 ]

@@ -1452,25 +1452,22 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function vmNext(code,id){const l=list(room(code)),i=l.findIndex(m=>m.id===id),n=l[i+1];if(n&&isVm(n.f)&&n.u===l[i].u)vmPlay(code,n.id)}
 
   /* ── sohbet görünümü: arka plan + yazı tipi + boyut (bu cihazda, bütün sohbetlerde) toplanti:look {w,f,z,img} ── */
-  const WALL=[['','Yok','var(--bg)'],['doodle','Desen',''],['gece','Gece','linear-gradient(160deg,#141a33,#2a1840 60%,#3a1530)'],['okyanus','Okyanus','linear-gradient(170deg,#06283d,#0b4f6c 55%,#1a6e7c)'],['orman','Orman','linear-gradient(165deg,#0f2a1d,#1d4730 60%,#2f5d3a)'],['gunbatimi','Gün batımı','linear-gradient(165deg,#3b1c32,#7a2e3b 55%,#c8553d)'],['pembe','Pembe','linear-gradient(160deg,#3a1f3d,#6b2d5c 60%,#a84a7a)'],['kum','Kum','linear-gradient(165deg,#e9dcc5,#d8c3a0)'],['gok','Gökyüzü','linear-gradient(170deg,#cfe6ff,#9cc9f5)'],['karbon','Karbon','repeating-linear-gradient(45deg,#15161b 0 6px,#1b1c22 6px 12px)'],['img','Kendi resmin','']];
+  /* sohbet arka planı (duvar kâğıdı) seçimi KALDIRILDI (2026-12-10, kullanıcı: “sohbetteki arka plan teması seçmeyi kaldır”) — eski toplanti:look.w/img yok sayılır */
   const FONT=[['','Varsayılan',''],['Inter','Inter','Inter'],['Nunito','Yuvarlak','Nunito'],['Merriweather','Kitap','Merriweather'],['JetBrains Mono','Kod','JetBrains+Mono'],['Comic Neue','Eğlenceli','Comic+Neue'],['Caveat','El yazısı','Caveat']];
   const look=()=>{const l=get('toplanti:look',{});return l&&typeof l==='object'?l:{}};
-  function lookApply(){const L=look(),h=V.host;if(!h)return;const w=WALL.find(x=>x[0]===(L.w||''))||WALL[0];
+  function lookApply(){const L=look(),h=V.host;if(!h)return;
     const fi=FONT.find(x=>x[0]===(L.f||''))||FONT[0];if(fi[2]&&!document.querySelector(`link[data-chf="${fi[2]}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.chf=fi[2];k.href=`https://fonts.googleapis.com/css2?family=${fi[2]}:wght@400;600;700&display=swap`;document.head.append(k)}
-    h.dataset.wall=w[0];h.style.setProperty('--ch-wall',w[0]==='img'&&L.img?`url("${L.img}") center/cover`:w[2]||'');h.style.setProperty('--ch-font',fi[0]?`'${fi[0]}',var(--font)`:'');h.style.setProperty('--ch-z',(+L.z||15)+'px');
-    h.classList.toggle('ch-lk',!!(w[0]||fi[0]||L.z))}
+    h.style.setProperty('--ch-font',fi[0]?`'${fi[0]}',var(--font)`:'');h.style.setProperty('--ch-z',(+L.z||15)+'px');
+    h.classList.toggle('ch-lk',!!(fi[0]||L.z))}
   function lookPicker(anchor){const L=look();
-    const p=pop(`<div class="ch-look"><b class="ch-lsh">🎨 Sohbet görünümü</b><small class="ch-lkh">Arka plan</small><div class="ch-lkw">${WALL.map(([k,n,bg])=>`<button data-lw="${k}" aria-pressed="${(L.w||'')===k}" title="${n}" aria-label="${n}" style="${k==='img'&&L.img?`background:url('${L.img}') center/cover`:bg&&k?`background:${bg}`:''}" class="${k==='doodle'?'dd':k==='img'?'im':''}">${k===''?'∅':k==='img'&&!L.img?'＋':''}</button>`).join('')}</div>
-      <small class="ch-lkh">Yazı tipi</small><div class="ch-lkf">${FONT.map(([k,n])=>`<button data-lf="${k}" aria-pressed="${(L.f||'')===k}" style="${k?`font-family:'${k}',var(--font)`:''}">${n}</button>`).join('')}</div>
+    const p=pop(`<div class="ch-look"><b class="ch-lsh">🎨 Sohbet görünümü</b><small class="ch-lkh">Yazı tipi</small><div class="ch-lkf">${FONT.map(([k,n])=>`<button data-lf="${k}" aria-pressed="${(L.f||'')===k}" style="${k?`font-family:'${k}',var(--font)`:''}">${n}</button>`).join('')}</div>
       <small class="ch-lkh">Yazı boyutu</small><div class="ch-lkz"><span style="font-size:12px">A</span><input type="range" min="13" max="19" step="1" value="${+L.z||15}" aria-label="Yazı boyutu"><span style="font-size:18px">A</span></div>
-      <input type="file" accept="image/*" hidden></div>`,anchor,'ch-lkp',false);
+      </div>`,anchor,'ch-lkp',false);
     FONT.forEach(f=>{if(f[2]&&!document.querySelector(`link[data-chf="${f[2]}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.chf=f[2];k.href=`https://fonts.googleapis.com/css2?family=${f[2]}:wght@400;600;700&display=swap`;document.head.append(k)}});
-    const set=o=>{put('toplanti:look',{...look(),...o});lookApply()},fi=$('input[type=file]',p);
-    p.addEventListener('click',e=>{const w=e.target.closest('[data-lw]');if(w){if(w.dataset.lw==='img'&&(!look().img||e.altKey||w.getAttribute('aria-pressed')==='true')){fi.click();return}set({w:w.dataset.lw});$$('[data-lw]',p).forEach(b=>b.setAttribute('aria-pressed',String(b===w)));return}
-      const f=e.target.closest('[data-lf]');if(f){set({f:f.dataset.lf});$$('[data-lf]',p).forEach(b=>b.setAttribute('aria-pressed',String(b===f)))}});
+    const set=o=>{const l={...look(),...o};delete l.w;delete l.img;put('toplanti:look',l);lookApply()};
+    p.addEventListener('click',e=>{const f=e.target.closest('[data-lf]');if(f){set({f:f.dataset.lf});$$('[data-lf]',p).forEach(b=>b.setAttribute('aria-pressed',String(b===f)))}});
     $('input[type=range]',p).addEventListener('input',e=>set({z:+e.target.value}));
-    fi.addEventListener('change',async()=>{const file=fi.files[0];if(!file)return;try{const im=await bmp(file);let u='';for(const [mx,q] of [[1600,.8],[1200,.72],[900,.65]]){u=draw(im,mx).toDataURL('image/jpeg',q);if(u.length<900e3)break}
-      set({w:'img',img:u});const b=$('[data-lw=img]',p);b.style.background=`url('${u}') center/cover`;b.textContent='';$$('[data-lw]',p).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}catch{toast('Resim açılamadı')}})}
+}
 
   /* ── kalıcı sesli oda (Discord gibi): grubun kendi kodunda sesli görüşme; kim içeride, eşleşme kanalındaki “~vc” nabızlarından (40 sn'de bir) ── */
   function vcWatch(code){V.vcUn?.();V.vcUn=null;V.vc=[];if(isDM(code))return;

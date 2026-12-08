@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** TOPARLAMA 2: `byeFrom` (DC ve sinyal ayrılma tek yol + endCheck), leaveQuiet sinyalden de bye, 20 sn kopmada endCheck. Testler `audit/tp-test/` (README). Sıradaki: sohbet/kişiler toparlama, performans.
+**Son commit:** TOPARLAMA 3: gezinme tek yol (`People.go`, chat.js `goH`, `goOda`); `gorusme-dugmeler.js` testi. Sıradaki: sahte Firestore ile iki sayfalı sohbet testi, performans.
+**Önceki commit:** TOPARLAMA 2: `byeFrom` (DC ve sinyal ayrılma tek yol + endCheck), leaveQuiet sinyalden de bye, 20 sn kopmada endCheck. Testler `audit/tp-test/` (README). Sıradaki: sohbet/kişiler toparlama, performans.
 **Önceki commit:** TOPARLAMA 1 (kullanıcı: “kodlar üst üste bindi, en iyi şekilde optimize et”): `goOda(c,d)` tek katılma girişi (index.html; people.js/chat.js çağırır), srTick yalnız görüşmede, ölü kod silindi. Sonraki adımlar: chat.js/people.js toparlama, performans (zamanlayıcılar), denetçi Ray güncellemesi.
 **Önceki commit:** yeşil şerit `#cgo` kaldırıldı (kullanıcı: “sadece yeşil tuşu kaldır”); sağlam `goCall` duruyor.
 **Önceki commit:** Toplantı yeşil sarkan şerit `#cgo` (`goBar`, miniBar'dan; C.in && !call0) + sağlam `goCall` (örten pencereler kapanır, C.side='', 120/600 ms doğrulama → `callUI()`); ada z 130. 135 Playwright senaryosu geçti. Kullanıcı EXE'yi tepsiden Çıkış ile kapatıp yeniden açmalı (eski EXE kopyası eski sayfada kalıyordu).

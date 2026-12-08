@@ -11,6 +11,8 @@ const Chat=(()=>{
   const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
   const GUEST=(()=>{let u=get('toplanti:uid','');if(!/^[a-z0-9]{12,32}$/.test(u)){u=cid(16);put('toplanti:uid',u)}return u})();
   let uid=GUEST;const mine=u=>u===uid||u===GUEST;
+  /* adrese git: aynı adresteysen de çalışır (hashchange olmaz → route) — People.go */
+  const goH=h=>{const g=P()?.go;if(g)g(h);else location.hash=h};
   const P=()=>typeof People!=='undefined'?People:null,myName=()=>(P()?.me?.n||C.name||'Misafir').slice(0,40),named=()=>!!(P()?.me||C.name);
   const isDM=k=>String(k).startsWith('dm:');
   const QUICK=['👍','❤️','😂','😮','😢','🙏'];
@@ -1536,7 +1538,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     else if(a==='older'){older(true)}
     else if(a==='down'){const L=V.el.list;L.scrollTo({top:L.scrollHeight,behavior:RM()?'auto':'smooth'})}
     else if(a==='aci'){acPick(+b.dataset.aci)}
-    else if(a==='jump'&&String(id).includes('~')){const[gc,gi]=String(id).split('~');if(!/^[A-Z0-9]{6}$/.test(gc))return;location.hash='sohbet='+gc;setTimeout(()=>jumpTo(gi),700)}
+    else if(a==='jump'&&String(id).includes('~')){const[gc,gi]=String(id).split('~');if(!/^[A-Z0-9]{6}$/.test(gc))return;goH('sohbet='+gc);setTimeout(()=>jumpTo(gi),700)}
     else if(a==='jump'){const t=V.el.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1400)}}
     else if(a==='invite'){const u=chatLink(V.code);try{await navigator.clipboard.writeText(u);toast('Sohbet bağlantısı kopyalandı')}catch{prompt('Bu bağlantıyı gönder:',u)}}
     else if(a==='call'){if(Chat.call)Chat.call(V.code);else location.hash='oda='+V.code}
@@ -1549,9 +1551,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     else if(a==='join')goOda(b.dataset.c,{v:b.dataset.v?1:0,dm:isDM(V.code)?V.code:''})
     else if(a==='rename'){if(POP?.classList.contains('ch-rnp')){closePop();return}rename(b)}
     else if(a==='addp')P()?.invitePick?.(V.code,b);
-    else if(a==='back'){if(typeof People!=='undefined'&&People.go)People.go('');else location.hash=''}
+    else if(a==='back')goH('')
     else if(a==='reconnect'){fbErr='';paintHead();const c=V.code,r=R.get(c);if(r){try{r.un?.()}catch{}try{r.unSeen?.()}catch{}r.un=r.unSeen=null;r.lim=0}watch(c,300)}
-    else if(a==='open'){const c=b.dataset.c;if(/^[A-Z0-9]{6}$/.test(c)){track(c);location.hash='sohbet='+c}}});
+    else if(a==='open'){const c=b.dataset.c;if(/^[A-Z0-9]{6}$/.test(c)){track(c);goH('sohbet='+c)}}});
   /* sağ tık / basılı tut → tepki çubuğu; çift tık → ❤️ */
   document.addEventListener('contextmenu',e=>{const b=e.target.closest('.ch-list .ch-b');if(!b||e.target.closest('a:not(.ch-gw)'))return;
     if(Date.now()-lpAt<1200){e.preventDefault();return} /* dokunmatik basılı tutma menüyü zaten açtı */

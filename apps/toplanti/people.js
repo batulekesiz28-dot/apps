@@ -282,7 +282,7 @@ const People=(()=>{
     if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}
     else if(C.in){const t=toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);if(t)t.dataset.ck=k}/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
     else{const t=toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k));if(t)t.dataset.ck=k}} /* sohbete başka yoldan girilince bu kart kalkar (Chat.mount) */
-  function reqNote(u){const go=()=>{ST.tab='friends';lss('toplanti:tab','friends');location.hash=''};
+  function reqNote(u){const go=()=>{ST.tab='friends';lss('toplanti:tab','friends');People.go('')};
     setTimeout(()=>{const n=nameOf(u)||'Biri';if(C.in){toast(`${n} sana arkadaşlık isteği gönderdi`);return}if(away()&&!hubSeen())try{Bil?.show(n,'Sana arkadaşlık isteği gönderdi',{tag:'tp-req',url:site()})}catch{}if(away()&&hubSeen())try{parent.HUB.alert({ic:'👋',t:n,sub:'Arkadaşlık isteği gönderdi',acts:[['Göster',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go()},1]],ms:8000,key:'tp-req'})}catch{}else toast(`${n} sana arkadaşlık isteği gönderdi`,'Göster',go)},500)}
   /* çalan arama: tam ekran kart + zil (45 sn) */
   let RG=null;
@@ -390,7 +390,7 @@ const People=(()=>{
       if(b.dataset.gp==='em'){const L=['👥','🎮','📚','⚽','🎵','💼','🍕','🔥','💀','🚀','🏠','❤️'];b.textContent=L[(L.indexOf(b.textContent)+1)%L.length];return}
       const c=newCode(),em=$('[data-gp=em]',bg)?.textContent||'👥',n0=($('#gpN',bg)?.value||'').trim(),n=(n0||(sel.length?sel.slice(0,3).map(u=>(nameOf(u)||'').split(' ')[0]).filter(Boolean).join(', ')+(sel.length>3?' +'+(sel.length-3):''):'')).slice(0,57);
       const nm=n?(em!=='👥'&&!bg._pic?em+' ':'')+n:'';Chat.track(c);if(nm)Chat.setName(c,nm);if(bg._pic)Chat.setPic(c,bg._pic);
-      sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+(nm||'Yeni grup'),null,{k:'inv',c}));bg.remove();location.hash='sohbet='+c;
+      sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+(nm||'Yeni grup'),null,{k:'inv',c}));bg.remove();go('sohbet='+c);
       const lk=location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;navigator.clipboard?.writeText(lk).then(()=>toast(sel.length?`Grup kuruldu · ${sel.length} kişiye davet gitti · bağlantı kopyalandı`:'Grup kuruldu · bağlantı kopyalandı — gönder, katılsınlar'),()=>toast('Grup kuruldu'))});
     const phl=$('.gp-ph',bg);if(phl){const fi=$('input',phl);phl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
       fi.addEventListener('change',()=>{const f=fi.files?.[0];if(!f)return;Chat.picData(f).then(d=>{bg._pic=d;phl.classList.add('on');phl.firstChild.replaceWith(Object.assign(document.createElement('img'),{src:d,alt:''}));$('[data-gp=em]',bg).hidden=true}).catch(()=>toast('Bu resim açılamadı — başka birini dene.'))})}
@@ -588,7 +588,7 @@ const People=(()=>{
     else if(a==='sbt')sbToggle();
     else if(a==='bri'){const L=window.Look;if(!L)return;const v=L.cfg.br||1;const p=Chat.pop(`<div class="pm bri-p"><b class="pm-h">Parlaklık</b><div class="bri-r"><span aria-hidden="true">☾</span><input type="range" min="0.7" max="1.3" step="0.02" value="${v}" aria-label="Parlaklık"><span aria-hidden="true">☀</span></div><div class="bri-f"><button type="button" class="lnk" data-bri="0">Sıfırla</button><button type="button" class="lnk" data-p="set" data-t="kis">Daha fazla ayar</button></div></div>`,b,'pmp bri-pop',true);
       const r=p.querySelector('input');r.addEventListener('input',()=>{L.cfg.br=+r.value;L.set({br:+r.value})});p.querySelector('[data-bri]').addEventListener('click',()=>{r.value=1;L.set({br:1})});setTimeout(()=>r.focus(),30)}
-    else if(a==='set')location.hash='ayarlar'+(b.dataset.t?'/'+b.dataset.t:'');
+    else if(a==='set')go('ayarlar'+(b.dataset.t?'/'+b.dataset.t:''));
     else if(a==='home')go('');
     else if(a==='rjoin')goOda(b.dataset.k);
     else if(a==='voice')call(dmKey(u),{voice:1});
@@ -599,7 +599,7 @@ const People=(()=>{
     else if(a==='cancel')drop(u,'İstek geri alındı');
     else if(a==='signin')signIn();
     else if(a==='apout')signOut();else if(a==='apre')location.reload();else if(a==='apok'||a==='apno')apDo(u,a==='apok',b);else if(a==='apusers')apUsers();else if(a==='apclose'){AP.uo=false;apHome()}else if(a==='apkick')apKick(u,b.dataset.n,b);else if(a==='apunkick'){const K=new Map(lsg('toplanti:kicked',[]));K.delete(u);lss('toplanti:kicked',[...K]);toast('Geri alındı — yeniden istek bırakırsa onaylayabilirsin');apHome()}
-    else if(a==='prof'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else location.hash='#ayarlar/hes'}
+    else if(a==='prof'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else go('ayarlar/hes')}
     else if(a==='me'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else stMenu(b)}
     else if(a==='st')setSt(b.dataset.s||'');
     else if(a==='gms')gameSheet();
@@ -623,7 +623,7 @@ const People=(()=>{
     else if(f.classList.contains('sb-join')){e.preventDefault();$('[data-a=join]',f)?.click()}
     else if(f.classList.contains('wj')){e.preventDefault();const v=$('#wjc').value,k=parseCode(v),m=$('#wjm'),n=$('#wjn').value.trim();
       if(!k){m.textContent=v.trim()?'Bu bir toplantı bağlantısı ya da 6 haneli kod değil.':'Önce bağlantıyı ya da kodu yapıştır.';m.className='msg err';$('#wjc').focus();return}
-      if(n){C.name=n;lss('toplanti:name',n)}if(/sohbet=/i.test(v))location.hash='sohbet='+k;else goOda(k,{})}});
+      if(n){C.name=n;lss('toplanti:name',n)}if(/sohbet=/i.test(v))go('sohbet='+k);else goOda(k,{})}});
   /* sağ tık: grubu listeden kaldır · arkadaşlıktan çıkar */
   /* boş yere sağ tık = ⋯ menüsü (kullanıcı isteği): sohbette sohbetin ⋯ menüsü, başka yerde kısa genel menü. Yazı, bağlantı, görsel, mesaj ve kendi menüsü olan yerler tarayıcıya/kendi menüsüne kalır */
   const NOCM='input,textarea,select,a,img,video,audio,canvas,iframe,[contenteditable],.ch-b,.ch-m .ch-bw,.sb-r,.ch-pop,.sh-bg,.pcard-bg,.ch-vw,.ms-bg,.memo-bg,.stage,.dock,.cisl,.tile,pre,code,.ch-tx';

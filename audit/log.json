@@ -10432,5 +10432,17 @@
     "text": "audit/tp-test: iki gerçek WebRTC kişisiyle 22 senaryo (çakışma, paylaşım, çık-gir, çökme, 3 kişi, atma) + duman + ada testleri; hepsi geçti."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T02:10:00+03:00",
+  "change": "Toplantı toparlama 3: sayfa geçişleri tek yoldan (aynı adrese tekrar gidince sayfa yine açılır)",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "people.js/chat.js içinde dağınık location.hash= atamaları aynı adreste hiçbir şey yapmıyordu (hashchange tetiklenmez). People.go / goH ile birleştirildi."
+   }
+  ]
  }
 ]

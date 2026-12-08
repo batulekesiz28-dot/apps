@@ -103,7 +103,7 @@ const Chat=(()=>{
       if(!s.unSeen)s.unSeen=col(f,code,'seen').onSnapshot(snap=>{const boot=!s.seenOk;s.seenOk=true;snap.docChanges().forEach(ch=>{const d=ch.doc.data({serverTimestamps:'estimate'}),k=ch.doc.id,prev=s.seen.get(k);
           const ty=d.ty?.toMillis?.()||0;if(!mine(k)){if(ty>1&&ty!==prev?.ty&&!boot)s.ty.set(k,Date.now());else if(ty<=1)s.ty.delete(k)}
           const at=d.at?.toMillis?.()||0;s.seen.set(k,{n:String(d.n||''),at,ty});if(!mine(k)&&at)shPush(code,k,at)});sched(code)},()=>{s.unSeen=null});
-      if(code===CL&&!s.unPano){s.unPano=col(f,code,'meta').doc('pano').onSnapshot(d=>{s.pano=d.data()||{};ccPaint()},()=>{s.unPano=null});s.unCtl=col(f,code,'meta').doc('ctl').onSnapshot(d=>{s.ctl=d.data()||{};ccPaint()},()=>{s.unCtl=null})}
+      if(code===CL&&!s.unPano){s.unPano=col(f,code,'meta').doc('pano').onSnapshot(d=>{s.pano=d.data()||{};ccPaint();clResync(s)},()=>{s.unPano=null});s.unCtl=col(f,code,'meta').doc('ctl').onSnapshot(d=>{s.ctl=d.data()||{};ccPaint();clResync(s)},()=>{s.unCtl=null})}
       if(code===CL&&!s.unHb)s.unHb=col(f,code,'meta').doc('bekci').onSnapshot(d=>{const x=d.data();s.hb=x?{at:x.at?.toMillis?.()||0,s:String(x.s||'')}:null;const el=document.querySelector('.ch-clk small');if(el)el.textContent=clHb()},()=>{s.unHb=null});
       if(!isDM(code)&&!s.unMeta)s.unMeta=col(f,code,'meta').doc('info').onSnapshot(d=>{const[n,pid='']=String(d.data()?.n||'').split(GPM);if(n!==s.name){s.name=n;put('toplanti:gname:'+code,n);sched(code)}s.picId=pid;
         if(/^[a-z0-9]{12,32}$/.test(pid)&&pid!==gpOf(s).mid)col(f,code,'msgs').doc(pid).get().then(x=>{const m=x.data(),ct=m&&ctlOf(m.t);if(ct?.k==='G')ctlAdd(s,{...ct,u:String(m.u||''),n:String(m.n||''),at:m.at?.toMillis?.()||1,mid:pid})}).catch(()=>{})},()=>{s.unMeta=null})}).catch(()=>{});return s}
@@ -378,7 +378,7 @@ const Chat=(()=>{
       ${!me&&group?`<div class="ch-av">${last?avatar(nm,m.u,m.u):''}</div>`:''}
       <div class="ch-bw">${!me&&group&&first?`<div class="ch-n" style="color:${nameCol(m.u)}">${esc(nm)}</div>`:''}
         <div class="ch-b" tabindex="0" aria-label="${esc((me?'Sen':nm)+': '+preview(m))}">${m.rp?`<button class="ch-rp" data-ch="jump" data-id="${esc(m.rp.i)}"><b style="color:${mine(s.msgs.get(m.rp.i)?.u)?'var(--acc)':nameCol(s.msgs.get(m.rp.i)?.u||m.rp.n||'')}">${esc(m.rp.n||'')}</b><span>${esc(m.rp.t)}</span></button>`:''}
-          ${spWrap(m,game||card?'':0,game?Games.card(m,s.code):card?cardHTML(m,me):plan?planHTML(s,m,plan):poll?pollHTML(s,m,poll):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${ment(hit(cap(m)))}</span>`:''):`<span class="ch-t">${ment(hit(m.t))}</span>${m.sp?'':vidOf(m.t)?lkvHTML(m):lpHTML(m.t)}`)}<span class="ch-meta">${pnOn?'<i class="ch-mk" title="Sabitlendi">📌</i>':''}${stOn?'<i class="ch-mk st" title="Yıldızlı">★</i>':''}${m.ed?'<i class="ch-edl" title="Düzenlendi">düzenlendi</i>':''}${m.sp===2?'<i class="ch-18">18+</i>':''}${hm(m.at)}${me?stat(s,m):''}</span></div>
+          ${spWrap(m,game||card?'':0,game?Games.card(m,s.code):card?cardHTML(m,me):plan?planHTML(s,m,plan):poll?pollHTML(s,m,poll):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${ment(hit(cap(m)))}</span>`:''):`<span class="ch-t">${ment(hit(m.t))}</span>${m.sp?'':vidOf(m.t)?lkvHTML(m):lpHTML(m.t)}`)}${s.code===CL?clChip(m):''}<span class="ch-meta">${pnOn?'<i class="ch-mk" title="Sabitlendi">📌</i>':''}${stOn?'<i class="ch-mk st" title="Yıldızlı">★</i>':''}${m.ed?'<i class="ch-edl" title="Düzenlendi">düzenlendi</i>':''}${m.sp===2?'<i class="ch-18">18+</i>':''}${hm(m.at)}${me?stat(s,m):''}</span></div>
         ${Object.keys(re).length&&!poll&&!plan?`<div class="ch-re">${Object.entries(re).map(([e,n])=>`<button data-ch="re" data-id="${m.id}" data-e="${e}" class="${mineRe===e?'on':''}" aria-label="${e} ${n}${mineRe===e?', senin tepkin':''}">${e}${n>1?`<i>${n}</i>`:''}</button>`).join('')}</div>`:''}</div>
       <div class="ch-act"><button data-ch="qr" data-id="${m.id}" aria-label="Tepki ver">${ti('smile')}</button><button data-ch="reply" data-id="${m.id}" aria-label="Yanıtla">${ti('reply')}</button></div></div>`}
   /* ── bağlantı önizlemesi (Notlar'daki linkCard gibi; WhatsApp/Discord kartı): mesajdaki ilk adres → kapak, site, başlık, açıklama.
@@ -464,7 +464,7 @@ const Chat=(()=>{
   function qCount(){const n=$('.ch-sr output',V.el.head);if(!n)return;const l=qHits();n.textContent=V.q?(l.length?`${Math.max(0,V.qi)+1}/${l.length}`:'Yok'):''}
   function qGo(d){const l=qHits();if(!l.length){qCount();return}V.qi=(V.qi+d+l.length)%l.length;l.forEach(x=>x.classList.remove('qc'));const t=l[l.length-1-V.qi];t.classList.add('qc');t.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'});qCount()}
   function emptyHTML(){if(isDM(V.code)){const i=info(V.code);return`<div class="ch-e"><div class="ch-eic">${i?.u?avatar(i.title,i.u,i.u):ic('chat')}</div><b>${esc(i?.title||'Özel sohbet')}</b><p>Bu sohbeti sadece ikiniz görebilirsiniz. Merhaba de 👋</p></div>`}
-    if(V.code===CL)return`<div class="ch-e"><div class="ch-eic">🤖</div><b>Claude'a yaz</b><p>Bozuk bir şey mi var, ya da bir fikrin mi? Üstten <b>🐞 Sorun</b> ya da <b>💡 Öneri</b> seç, ne olduğunu anlat — ekran görüntüsü de ekleyebilirsin. Claude bilgisayarda okur, düzeltir ve buraya cevap yazar. Burada sohbet edilmez.</p></div>`;
+    if(V.code===CL)return`<div class="ch-e"><div class="ch-eic">🤖</div><b>Claude'a yaz</b><p>Bozuk bir şey mi var, ya da bir fikrin mi? Üstten <b>🐞 Sorun</b> ya da <b>💡 Öneri</b> seç, ne olduğunu anlat — ekran görüntüsü de ekleyebilirsin. Claude bilgisayarda okur, düzeltir ve buraya cevap yazar; ne yaptığını aşağıda canlı görürsün. Yönetici dışındakilerin isteği yönetici onaylayınca başlar. Burada sohbet edilmez.</p></div>`;
     if(V.code===SIK)return`<div class="ch-e"><div class="ch-eic">📣</div><b>Şikayetler ve öneriler</b><p>Bozuk bir şey, eksik bir özellik, kötü bir his — ne varsa buraya yaz. Ekran görüntüsü de ekleyebilirsin. Hepsi okunup düzeltilir.</p></div>`;
     return`<div class="ch-e"><div class="ch-eic">${ic('chat')}</div><b>Henüz mesaj yok</b><p>İlk mesajı sen yaz. Mesajlar kaydedilir; bağlantıyı bilen herkes bu sohbeti görebilir.</p>${V.mode==='full'?`<button class="btn sec" data-ch="invite">${ic('copy')}Sohbet bağlantısını kopyala</button>`:''}</div>`}
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;
@@ -943,42 +943,72 @@ const Chat=(()=>{
      w.<claude> {ad, at, s, is[], bas, adim[{a,t}], td[{c,s}], sn} · p_<plan> {id, at, is[{t,a,b,w}], g:{t<i>:{s,w,oz}}}.
      Düğmeler (sadece yönetici) meta/ctl'ye yazar: dur (hepsini durdur), bekle (duraklat), iptal/tekrar {<plan>_t<i>: zaman} — kural docs/firestore.rules.
      Liste kompozisyonun üstünde .cc-dock (Claude Code'daki görev listesi gibi); katlanma toplanti:ccx. ── */
-  const CCN={bekliyor:'Sırada',calisiyor:'Çalışıyor',bitti:'Bitti',hata:'Yapılamadı',iptal:'Durduruldu'},CCA={'pc':'PC Claude'};
-  const ccOn=w=>w&&Date.now()-(w.at||0)<3*60e3;
-  function ccModel(){const s=R.get(CL),pn=s?.pano||{},ws=Object.entries(pn.w||{}).map(([k,w])=>({k,...w,on:ccOn(w)})).sort((a,b)=>(b.s==='calisiyor')-(a.s==='calisiyor')||(a.ad||'').localeCompare(b.ad||''));
+  const CCN={bekliyor:'Sırada',calisiyor:'Çalışıyor',bitti:'Bitti',hata:'Yapılamadı',iptal:'Durduruldu',soru:'Soru sordu — yanıt bekliyor'},CCA={'pc':'PC Claude'};
+  /* 2026-12-08b (kullanıcı: “iş yaparken bile hazır diyor… birbirinizin ne yaptığını görün… arayüzü Claude Code ile neredeyse aynı yap…
+     birisi bir şey yazınca ben onay verirsem başlasın”): çalışan/okuyan Claude 8 dk'ya kadar canlı sayılır (uzun komutta “hazır”a düşmesin);
+     s: okuyor = mesajı okuyor/işlere bölüyor. Yönetici dışındakilerin mesajı onay bekler: ✓ Onayla → meta/ctl tekrar.m_<mesaj>, Reddet → iptal.m_<mesaj>. */
+  const CLADM='dRjhSBDffhR8NsPgEnqcB2NVtL83',CLONAY_T=Date.UTC(2026,11,8,16,30);
+  const ccAct=w=>w&&(w.s==='calisiyor'||w.s==='okuyor');
+  const ccOn=w=>w&&Date.now()-(w.at||0)<(ccAct(w)?8:3)*60e3;
+  function clSt(m){if(!m||m.x||!m.u||m.u===CLADM||/^claudebot/.test(m.u)||typeof m.t!=='string'||!CLRX.test(m.t)||(m.at||0)<CLONAY_T)return'';
+    const s=R.get(CL),c=s?.ctl||{},k='m_'+m.id;if(c.iptal?.[k])return'red';if(c.tekrar?.[k])return'ok';
+    const pn=s?.pano||{};if(Object.keys(pn).some(x=>x.startsWith('p_')&&Array.isArray(pn[x]?.ms)&&pn[x].ms.includes(m.id)))return'ok';
+    return Date.now()-(m.at||0)>7*864e5?'':'bek'}
+  function clChip(m){const st=clSt(m);if(!st||st==='ok'&&!R.get(CL)?.ctl?.tekrar?.['m_'+m.id])return'';const adm=!!P()?.isAdm?.();
+    if(st==='bek')return`<span class="cl-ap"><span>⏳ ${adm?'Onayını bekliyor':'Yönetici onayı bekleniyor'}</span>${adm?`<button type="button" data-clo="ok" data-id="${esc(m.id)}">✓ Onayla</button><button type="button" class="no" data-clo="no" data-id="${esc(m.id)}">Reddet</button>`:''}</span>`;
+    return st==='red'?'<span class="cl-ap red"><span>⛔ Onaylanmadı</span></span>':'<span class="cl-ap ok"><span>✓ Onaylandı</span></span>'}
+  function clDecide(id,ok){const T=FS?.serverTimestamp?.();if(!T||!id)return;ccCtl(ok?{tekrar:{['m_'+id]:T}}:{iptal:{['m_'+id]:T}},ok?'✓ Onaylandı — Claude birazdan başlar':'İstek reddedildi')}
+  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-clo]');if(!b)return;e.preventDefault();e.stopPropagation();if(!P()?.isAdm?.())return;b.disabled=true;clDecide(b.dataset.id,b.dataset.clo==='ok')},true);
+  function ccModel(){const s=R.get(CL),pn=s?.pano||{},ws=Object.entries(pn.w||{}).map(([k,w])=>({k,...w,on:ccOn(w)})).sort((a,b)=>ccAct(b)-ccAct(a)||(b.s==='calisiyor')-(a.s==='calisiyor')||(a.ad||'').localeCompare(b.ad||''));
     const st=(p,i)=>p.g?.['t'+i]?.s||'bekliyor',all=Object.keys(pn).filter(k=>k.startsWith('p_')&&Array.isArray(pn[k]?.is)).map(k=>pn[k]).sort((a,b)=>(a.at||0)-(b.at||0));
-    const act=all.filter(p=>p.is.some((_,i)=>!['bitti','hata','iptal'].includes(st(p,i))));
+    const act=all.filter(p=>p.is.some((_,i)=>!['bitti','hata','iptal','soru'].includes(st(p,i))));
     const ps=act.length?act:all.slice(-1).filter(p=>Date.now()-Math.max(...Object.values(p.g||{}).map(g=>g.at||0),p.at||0)<30*60e3);
-    return{ws,ps,st,ctl:s?.ctl||{},nm:k=>(pn.w?.[k]?.ad)||CCA[k]||'Claude'}}
-  const ccTd=l=>{if(l.length<=4)return l;const i=Math.max(0,l.findIndex(t=>t.s==='in_progress'));const a=Math.min(Math.max(0,i-1),l.length-4);return l.slice(a,a+4)};
+    const pend=s?[...s.msgs.values()].filter(m=>clSt(m)==='bek').sort((a,b)=>(a.at||0)-(b.at||0)):[];
+    return{ws,ps,st,pend,ctl:s?.ctl||{},nm:k=>(pn.w?.[k]?.ad)||CCA[k]||'Claude'}}
+  const ccTd=l=>{if(l.length<=5)return l;const i=Math.max(0,l.findIndex(t=>t.s==='in_progress'));const a=Math.min(Math.max(0,i-1),l.length-5);return l.slice(a,a+5)};
   const ccDur=ms=>{const s=Math.max(0,Math.round(ms/1e3));return s<60?s+' sn':Math.floor(s/60)+' dk '+String(s%60).padStart(2,'0')+' sn'};
   const ccTool=a=>({Read:'Okuyor',Edit:'Düzenliyor',MultiEdit:'Düzenliyor',Write:'Yazıyor',Grep:'Arıyor',Glob:'Buluyor',Bash:'Komut',PowerShell:'Komut',TodoWrite:'Plan'})[a]||a;
-  function ccHTML(){const M=ccModel(),adm=!!P()?.isAdm?.(),run=M.ws.filter(w=>w.on&&w.s==='calisiyor');
-    if(!M.ws.length&&!M.ps.length)return'';
-    const wsH=M.ws.filter(w=>w.on||w.s==='calisiyor').map(w=>{const r=w.s==='calisiyor',nos=(w.is||[]).map(k=>'#'+(+k.slice(k.lastIndexOf('_t')+2)+1)).join(', ');
-      return`<div class="cc-w${r?' run':''}"><div class="cc-wh"><i class="cc-sp" aria-hidden="true">✻</i><b>${esc(w.ad||'Claude')}</b>
-        <span>${r?`${esc(nos)} üzerinde · <span class="cc-el" data-b="${+w.bas||0}">${ccDur(Date.now()-(w.bas||Date.now()))}</span>`:w.s==='duraklatildi'?'Duraklatıldı':w.s==='sinir'?'Bugünlük sınır doldu':'Hazır, iş bekliyor'}</span>
-        ${r&&adm?`<button type="button" class="cc-b cc-wb" data-cc="stopw" data-k="${esc(w.k)}" aria-label="${esc(w.ad||'Claude')}'un şu anki işini durdur" data-tip="Bu işi durdur">${STOPI}<span>Durdur</span></button>`:''}</div>
-        ${r?`<div class="cc-tl">${(w.adim||[]).slice(-2).map((x,i,a)=>`<div class="cc-tc${i===a.length-1?' now':''}"><span>${esc(ccTool(x.a))}</span><code>${esc(x.t||'')}</code></div>`).join('')}
-          ${w.td?.length?`<ul class="cc-td">${ccTd(w.td).map(t=>`<li class="${esc(t.s||'')}"><i aria-hidden="true"></i>${esc(t.c||'')}</li>`).join('')}</ul>`:''}
-          ${w.sn&&!w.td?.length?`<p class="cc-sn">${esc(w.sn)}</p>`:''}</div>`:''}</div>`}).join('');
-    const pl=M.ps.map(p=>{const n=p.is.length,c=k=>p.is.filter((_,i)=>M.st(p,i)===k).length,dn=c('bitti')+c('hata')+c('iptal');
+  const ccVerb=w=>w.s==='okuyor'?'Okuyor':({Read:'Okuyor',Edit:'Düzenliyor',MultiEdit:'Düzenliyor',Write:'Yazıyor',Grep:'Arıyor',Glob:'Arıyor',Bash:'Komut çalıştırıyor',PowerShell:'Komut çalıştırıyor',TodoWrite:'Planlıyor'})[(w.adim||[]).slice(-1)[0]?.a]||'Düşünüyor';
+  const ccNo=w=>(w.is||[]).map(k=>'#'+(+k.slice(k.lastIndexOf('_t')+2)+1)).join(', ');
+  /* Claude Code oturumu gibi: › istek · ● Araç(hedef) satırları · ⎿ yapılacaklar ☐/☒ · ● son cümlesi · ✻ Fiil… (süre · model) */
+  function ccSess(w,adm){const r=w.s==='calisiyor',o=w.s==='okuyor';
+    if(!r&&!o)return`<div class="cc-tr cc-idle"><div class="cc-st"><i class="cc-dot${w.on?' on':''}" aria-hidden="true"></i><span>${w.on?w.s==='duraklatildi'?'Duraklatıldı':w.s==='sinir'?'Bugünlük sınırı doldu':'Hazır — yeni iş bekliyor':'Bilgisayarı kapalı'}</span>${w.n?`<small>bugüne kadar ${+w.n} iş</small>`:''}</div></div>`;
+    const ad=w.adim||[];
+    return`<div class="cc-tr">${r&&(w.it||w.is?.length)?`<div class="cc-ut"><i aria-hidden="true">›</i><span><em>${esc(ccNo(w))}</em> ${esc(w.it||'')}</span></div>`:''}
+      ${ad.slice(-6).map((x,i,a)=>`<div class="cc-tc${i===a.length-1&&r?' now':''}"><i aria-hidden="true">●</i><span><b>${esc(x.a==='PowerShell'?'Bash':x.a)}</b>${x.t?`<code>(${esc(x.t)})</code>`:''}</span></div>`).join('')}
+      ${ad.length&&r?`<div class="cc-out"><i aria-hidden="true">⎿</i><span>${esc(ccTool(ad[ad.length-1].a))}…</span></div>`:''}
+      ${w.td?.length?`<div class="cc-tdw"><b>Yapılacaklar</b><ul class="cc-td">${ccTd(w.td).map(t=>`<li class="${esc(t.s||'')}"><i aria-hidden="true">${t.s==='completed'?'☒':'☐'}</i><span>${esc(t.c||'')}</span></li>`).join('')}</ul></div>`:''}
+      ${w.sn?`<div class="cc-as"><i aria-hidden="true">●</i><p>${esc(w.sn)}</p></div>`:''}
+      ${w.f?.length?`<div class="cc-out cc-fs"><i aria-hidden="true">⎿</i><span>Değiştirdiği dosyalar: ${w.f.slice(-5).map(f=>`<code>${esc(f.split('/').pop())}</code>`).join(' ')}</span></div>`:''}
+      <div class="cc-st run"><i class="cc-sp on" aria-hidden="true">✻</i><span>${ccVerb(w)}…</span><small>(<span class="cc-el" data-b="${+w.bas||0}">${ccDur(Date.now()-(w.bas||Date.now()))}</span>${w.m?' · '+esc(w.m):''})</small>
+        ${r&&adm?`<button type="button" class="cc-b cc-wb" data-cc="stopw" data-k="${esc(w.k)}" aria-label="${esc(w.ad||'Claude')}'un şu anki işini durdur" data-tip="Bu işi durdur">${STOPI}<span>Durdur</span></button>`:''}</div></div>`}
+  function ccHTML(){const M=ccModel(),adm=!!P()?.isAdm?.(),run=M.ws.filter(w=>w.on&&ccAct(w));
+    if(!M.ws.length&&!M.ps.length&&!M.pend.length)return'';
+    const nm=m=>esc(String(m.n||P()?.nameOf?.(m.u)||'Biri').split(' ')[0]);
+    const apH=M.pend.length?`<div class="cc-ap"><div class="cc-aph"><i aria-hidden="true">⏳</i><b>${adm?`${M.pend.length} istek onayını bekliyor`:'Yönetici onayı bekleniyor'}</b>${adm?'<small>Onaylamadan hiçbir Claude başlamaz</small>':''}</div>
+      ${M.pend.slice(-6).map(m=>`<div class="cc-apr"><div class="cc-tx"><span><b>${nm(m)}</b> ${esc(m.t.slice(0,200))}</span><small>${when?.(m.at)||''}</small></div>${adm?`<button type="button" class="cc-b cc-ok" data-clo="ok" data-id="${esc(m.id)}">✓ <span>Onayla</span></button><button type="button" class="cc-x" data-clo="no" data-id="${esc(m.id)}" aria-label="Reddet" data-tip="Reddet">✕</button>`:''}</div>`).join('')}</div>`:'';
+    const vis=M.ws.filter(w=>w.on||ccAct(w));let sel=vis.find(w=>w.k===V.ccTab)||run.find(w=>w.s==='calisiyor')||run[0]||vis[0];
+    const tabs=vis.length>1?`<div class="cc-tabs" role="tablist">${vis.map(w=>`<button type="button" role="tab" data-cc="tab" data-k="${esc(w.k)}" aria-selected="${w===sel}"><i class="cc-dot${ccAct(w)?' run':w.on?' on':''}" aria-hidden="true"></i>${esc(w.ad||'Claude')}${ccAct(w)?`<small>${w.s==='okuyor'?'okuyor':esc(ccNo(w))}</small>`:''}</button>`).join('')}</div>`:'';
+    const wsH=sel?`<div class="cc-w${ccAct(sel)?' run':''}">${vis.length<2?`<div class="cc-wh"><b>${esc(sel.ad||'Claude')}</b></div>`:''}${ccSess(sel,adm)}</div>`:'';
+    const pl=M.ps.map(p=>{const n=p.is.length,c=k=>p.is.filter((_,i)=>M.st(p,i)===k).length,dn=c('bitti')+c('hata')+c('iptal')+c('soru');
       return`<div class="cc-pl"><div class="cc-ph"><b>Görevler</b><span class="cc-pn">${dn}/${n}</span><span class="cc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${dn}" aria-label="Biten işler"><i style="width:${n?dn/n*100:0}%"></i></span>
-        ${c('hata')?`<span class="cc-pe">${c('hata')} yapılamadı</span>`:''}</div>
+        ${c('hata')?`<span class="cc-pe">${c('hata')} yapılamadı</span>`:''}${c('soru')?`<span class="cc-pe">${c('soru')} soru</span>`:''}</div>
         <ol class="cc-ts">${p.is.map((x,i)=>{const s=M.st(p,i),g=p.g?.['t'+i]||{},key=p.id+'_t'+i,who=g.w||x.w;
-          return`<li class="cc-t s-${s}"><i class="cc-ic" aria-label="${CCN[s]}"></i><div class="cc-tx"><span><em>#${i+1}</em> ${esc(x.t.split('\n')[0])}</span>
-            <small>${esc(M.nm(who))}${s==='calisiyor'?' · çalışıyor':''}${g.oz&&s!=='bekliyor'?' · '+esc(g.oz):''}</small></div>
+          return`<li class="cc-t s-${s}"><i class="cc-ic" aria-label="${CCN[s]||s}"></i><div class="cc-tx"><span><em>#${i+1}</em> ${esc(x.t.split('\n')[0])}</span>
+            <small>${esc(M.nm(who))}${s==='calisiyor'?' · çalışıyor':s==='soru'?' · soru sordu':''}${g.oz&&s!=='bekliyor'?' · '+esc(g.oz):''}</small></div>
             ${adm&&(s==='bekliyor'||s==='calisiyor')?`<button type="button" class="cc-x" data-cc="ip" data-key="${esc(key)}" aria-label="#${i+1} işini iptal et" data-tip="İptal et">✕</button>`:''}
-            ${adm&&(s==='hata'||s==='iptal')?`<button type="button" class="cc-x" data-cc="re" data-key="${esc(key)}" aria-label="#${i+1} işini tekrar dene" data-tip="Tekrar dene">↻</button>`:''}</li>`}).join('')}</ol></div>`}).join('');
+            ${adm&&(s==='hata'||s==='iptal'||s==='soru')?`<button type="button" class="cc-x" data-cc="re" data-key="${esc(key)}" aria-label="#${i+1} işini tekrar dene" data-tip="Tekrar dene">↻</button>`:''}</li>`}).join('')}</ol></div>`}).join('');
     const busy=run.length||M.ps.some(p=>p.is.some((_,i)=>M.st(p,i)==='bekliyor')),pause=!!M.ctl.bekle,fold=get('toplanti:ccx',false);
+    const rk=run.filter(w=>w.s==='calisiyor').length,ro=run.length-rk;
     return`<div class="cc-hd"><button type="button" class="cc-fold" data-cc="fold" aria-expanded="${!fold}"><i class="cc-sp${run.length?' on':''}" aria-hidden="true">✻</i>
-        <b>${run.length?`${run.length} Claude çalışıyor`:pause?'Duraklatıldı':M.ws.some(w=>w.on)?'Claude hazır':'Bilgisayar kapalı'}</b>
-        ${M.ps.length?`<span>${M.ps.reduce((s,p)=>s+p.is.filter((_,i)=>['bitti','hata','iptal'].includes(M.st(p,i))).length,0)}/${M.ps.reduce((s,p)=>s+p.is.length,0)} iş</span>`:''}<svg class="cc-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <b>${rk?`${rk} Claude çalışıyor`:ro?'Claude mesajı okuyor':pause?'Duraklatıldı':adm&&M.pend.length?`${M.pend.length} istek onay bekliyor`:M.ws.some(w=>w.on)?`${M.ws.filter(w=>w.on).length>1?M.ws.filter(w=>w.on).length+' Claude':'Claude'} hazır`:'Bilgisayar kapalı'}</b>
+        ${M.ps.length?`<span>${M.ps.reduce((s,p)=>s+p.is.filter((_,i)=>['bitti','hata','iptal','soru'].includes(M.st(p,i))).length,0)}/${M.ps.reduce((s,p)=>s+p.is.length,0)} iş</span>`:''}<svg class="cc-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       ${adm&&(busy||pause)?`<button type="button" class="cc-b" data-cc="pause" data-tip="${pause?'Sıradaki işlere devam etsinler':'Şu anki iş bitsin, yenisine başlamasınlar'}">${pause?PLAYI+'<span>Devam</span>':PAUSEI+'<span>Duraklat</span>'}</button>
         <button type="button" class="cc-b cc-stop" data-cc="dur" data-tip="Çalışanı durdur, sıradakileri iptal et">${STOPI}<span>Hepsini durdur</span></button>`:''}</div>
-      <div class="cc-bd"${fold?' hidden':''}>${wsH}${pl}</div>`}
+      <div class="cc-bd"${fold?' hidden':''}>${apH}${tabs}${wsH}${pl}</div>`}
   const PAUSEI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor"/></svg>',PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
   const STOPI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg>';
+  function clResync(s){const k=[...s.msgs.values()].map(m=>clSt(m)&&m.id+clSt(m)).filter(Boolean).join();if(k!==s.clK){s.clK=k;sched(CL,true)}}
   function ccPaint(){if(V.code!==CL||!V.host)return;const d=$('.cc-dock',V.host);if(!d)return;const h=ccHTML();if(d._h===h)return;d._h=h;
     const sc=$('.cc-bd',d)?.scrollTop||0;d.innerHTML=h;d.hidden=!h;const b=$('.cc-bd',d);if(b)b.scrollTop=sc;
     const el=document.querySelector('.ch-clk small');if(el)el.textContent=clHb();
@@ -986,6 +1016,7 @@ const Chat=(()=>{
   async function ccCtl(patch,msg){try{const f=await db();await col(f,CL,'meta').doc('ctl').set({...patch,at:FS.serverTimestamp()},{merge:true});if(msg)toast(msg)}catch(e){console.warn('ctl',e);toast('⚠️ Gönderilemedi — sadece yönetici durdurabilir.')}}
   function ccWire(d){d.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(!b)return;const a=b.dataset.cc,M=ccModel(),T=FS?.serverTimestamp?.();
     if(a==='fold'){put('toplanti:ccx',!get('toplanti:ccx',false));d._h='';ccPaint();return}
+    if(a==='tab'){V.ccTab=b.dataset.k;d._h='';ccPaint();return}
     if(!T)return;
     if(a==='pause')ccCtl({bekle:!M.ctl.bekle},M.ctl.bekle?'▶ Devam ediyorlar':'⏸ Şu anki iş bitince duracaklar');
     else if(a==='dur'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.querySelector('span').textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.querySelector('span').textContent='Hepsini durdur'}},4000);return}
@@ -998,7 +1029,7 @@ const Chat=(()=>{
   V.clk=get('toplanti:clk','');
   const clBar=()=>`<div class="ch-clk" role="radiogroup" aria-label="Ne yazıyorsun?">${[['🐞','Sorun','Bozuk ya da yanlış çalışan bir şey'],['💡','Öneri','Eklensin ya da değişsin istediğin bir şey']].map(([e,n,d])=>`<button type="button" role="radio" data-clk="${e}" aria-checked="${V.clk===e}" data-tip="${d}">${e} ${n}</button>`).join('')}<small>${clHb()}</small></div>`;
   // bilgisayardaki bekçinin nabzı (tools/claude-bekci yazar: meta/bekci {at, s})
-  const clHb=()=>{const M=ccModel();if(M.ws.length){const on=M.ws.filter(w=>w.on),r=on.filter(w=>w.s==='calisiyor').length;return !on.length?'💤 Bilgisayar kapalı — açılınca bakar':r?`⚙️ ${r} Claude çalışıyor`:`🟢 ${on.length} Claude hazır`}const h=R.get(CL)?.hb;if(!h||!h.at)return 'Claude okur, düzeltir, buraya yazar';if(Date.now()-h.at>6*60e3)return '💤 Bilgisayar kapalı — açılınca bakar';return h.s==='calisiyor'?'⚙️ Claude şu an üzerinde çalışıyor':'🟢 Bilgisayar açık — Claude hemen bakar'};
+  const clHb=()=>{const M=ccModel();if(M.ws.length){const on=M.ws.filter(w=>w.on),r=on.filter(w=>w.s==='calisiyor').length,o=on.filter(w=>w.s==='okuyor').length;return !on.length?'💤 Bilgisayar kapalı — açılınca bakar':r?`⚙️ ${r} Claude çalışıyor`:o?'👀 Claude mesajı okuyor':`🟢 ${on.length} Claude hazır`}const h=R.get(CL)?.hb;if(!h||!h.at)return 'Claude okur, düzeltir, buraya yazar';if(Date.now()-h.at>6*60e3)return '💤 Bilgisayar kapalı — açılınca bakar';return h.s==='calisiyor'?'⚙️ Claude şu an üzerinde çalışıyor':'🟢 Bilgisayar açık — Claude hemen bakar'};
   function clNudge(m){toast(m);const b=V.host&&$('.ch-clk',V.host);if(b&&!RM())b.animate([{translate:'-5px 0'},{translate:'5px 0'},{translate:'-3px 0'},{translate:'0 0'}],{duration:260})}
   function clGate(v,att){let t=String(v||'').trim().replace(/^(🐞|💡)\s*/,'');if(V.clk!=='🐞'&&V.clk!=='💡'){clNudge('Önce seç: 🐞 Sorun mu, 💡 Öneri mi?');return null}
     if(!t&&att)t='Eklediğim ekran görüntüsüne bak';
@@ -1396,7 +1427,7 @@ const Chat=(()=>{
   const chatLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
 
   const ptAt=(x,y)=>({getBoundingClientRect:()=>new DOMRect(x,y,0,0)});
-  return{upcoming,SIK,CL,setCl:on=>{on=!!on;if(on===clOn)return;clOn=on;if(!on&&V.code===CL)V.code=V.code;changed()},get clOn(){return clOn},clChanged:()=>{try{GI?.()}catch{}},ccDemo:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?o=>{const s=room(CL);s.pano=o.pano||{};s.ctl=o.ctl||{};for(const m of o.msgs||[])s.msgs.set(m.id,{re:{},rp:null,k:'',c:'',f:null,g:null,x:false,...m});sched(CL);ccPaint()}:null,moreAt:(x,y)=>{if(V.code)moreMenu(ptAt(x,y))},ptAt,mediaSheet:t=>mediaSheet(t),memo:(c,o)=>memo(c,o),planPicker:(a,o)=>planPicker(a,o),planOf,get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
+  return{upcoming,SIK,CL,setCl:on=>{on=!!on;if(on===clOn)return;clOn=on;if(!on&&V.code===CL)V.code=V.code;changed()},get clOn(){return clOn},clChanged:()=>{try{GI?.()}catch{}},ccDemo:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?o=>{const s=room(CL);s.pano=o.pano||{};s.ctl=o.ctl||{};for(const m of o.msgs||[])s.msgs.set(m.id,{re:{},rp:null,k:'',c:'',f:null,g:null,x:false,...m});sched(CL,true);ccPaint()}:null,moreAt:(x,y)=>{if(V.code)moreMenu(ptAt(x,y))},ptAt,mediaSheet:t=>mediaSheet(t),memo:(c,o)=>memo(c,o),planPicker:(a,o)=>planPicker(a,o),planOf,get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
     titleOf:k=>titleOf(room(k)),gameTx,msgs:k=>list(room(k)),get uid(){return uid},myName:()=>myName(),
     opponent:k=>{if(!isDM(k))return null;const u=k.slice(3).split('_').find(x=>x!==uid);let n='';try{n=Chat.info?.(k)?.title||''}catch{}return{u,n}},preview,mentionsMe:m=>mentMe(m),muted,chatInfo,myId:()=>uid,sendFiles,refresh:()=>{if(V.code)sched(V.code)},get code(){return V.code},onIncoming:null,onChange:null,onTrack:null,info:null,call:null,closePop,pop,get popOpen(){return!!POP},
     tb:{C:TBC,H:TBH,get:tbGet,set:tbSet,rows:tbRows,wire:tbWire},

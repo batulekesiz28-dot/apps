@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08f',d:'8 Aralık 2026',t:'Claude grubu yenilendi',items:[
+      ['✅','Başkalarının Claude\'a yazdıkları artık yönetici onaylayınca yapılıyor; onay bekleyen istek balonda görünür.'],
+      ['✻','Claude çalışırken ne yaptığını Claude Code\'daki gibi canlı görürsün: adımlar, yapılacaklar, değiştirdiği dosyalar.'],
+      ['👀','Claude mesajı okurken ya da çalışırken artık yanlışlıkla “hazır” yazmıyor.'],
+      ['❓','Claude bir isteği anlamazsa net bir soru sorar; yanıtlayınca kaldığı yerden devam eder.']]},
     {v:'2026.12.08e',d:'8 Aralık 2026',t:'Şikayetler grubu kapandı',items:[
       ['📣','“Şikayetler ve öneriler” grubu kapatıldı; artık listende görünmüyor.']]},
     {v:'2026.12.08d',d:'8 Aralık 2026',t:'Claude ekibi',items:[

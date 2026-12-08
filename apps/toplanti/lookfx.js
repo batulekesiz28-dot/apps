@@ -166,15 +166,10 @@ const LookFX=(()=>{
     if(S.fx.length>260)S.fx.splice(0,S.fx.length-260);try{SC[S.n].click?.(S,x,y,k)}catch(e){console.warn('lookfx',e)}}kick()}
   function hold(x,y){if(still())return;HD.on=1;HD.x=x;HD.y=y;HD.t0=performance.now();HD.em=0;kick()}
   function holdMove(x,y){if(HD.on){HD.x=x;HD.y=y}}
-  function release(cancel){if(!HD.on)return 0;const k=hk(),ms=performance.now()-HD.t0;HD.on=0;if(!cancel)burst(HD.x,HD.y,ms<220?0:k);return k}
+  function release(cancel){if(!HD.on)return 0;const k=hk(),ms=performance.now()-HD.t0;HD.on=0;if(!cancel&&ms<220)burst(HD.x,HD.y,0);return k} /* uzun basıştan sonra büyük halka patlaması yok */
   /* basılıyken: imlecin altında dolan enerji küresi + içe doğru çekilen kıvılcımlar (kara delik gibi) + sahnenin kendi “tutma” tepkisi */
   function holdDraw(S,dt){if(!HD.on||S.thumb||!S.rect)return;const x=HD.x-S.rect.left,y=HD.y-S.rect.top,k=hk(),c=S.c,m=Math.min(S.w,S.h);try{SC[S.n].hold?.(S,x,y,k,dt)}catch{}
-    HD.em+=dt*(30+k*90);S.fx=S.fx||[];while(HD.em>1){HD.em--;const a=R()*TAU,d=m*(.12+k*.12)*(.7+R()*.6);S.fx.push({x:x+Math.cos(a)*d,y:y+Math.sin(a)*d,vx:-Math.cos(a)*d*2.2+Math.sin(a)*60,vy:-Math.sin(a)*d*2.2-Math.cos(a)*60,s:1.5+R()*2,t:0,T:.45,c:[P.acc,P.c2,P.c3,P.warm][Math.floor(R()*4)],g:1})}
-    c.save();c.globalCompositeOperation=P.light?'source-over':'lighter';const t=performance.now()/1000,r=10+k*m*.06+Math.sin(t*9)*2*(.3+k);
-    c.globalAlpha=.55+k*.45;c.drawImage(glow(P.acc,.35),x-r*3,y-r*3,r*6,r*6);c.globalAlpha=1;
-    c.strokeStyle=css(P.ink,.25);c.lineWidth=2;c.beginPath();c.arc(x,y,r*1.9,0,TAU);c.stroke();
-    c.strokeStyle=css(mixc(P.acc,[255,255,255],.3),.95);c.lineWidth=2.5;c.beginPath();c.arc(x,y,r*1.9,-Math.PI/2,-Math.PI/2+TAU*k);c.stroke();
-    if(k>=1){c.strokeStyle=css(P.c2,.5+.5*Math.sin(t*14));c.beginPath();c.arc(x,y,r*2.4,0,TAU);c.stroke()}c.restore()}
+    /* 2026-12-08j: imlecin altındaki enerji küresi + halkalar kaldırıldı (kullanıcı: “bu topu kaldır”) — sadece sahnenin kendi tepkisi kalır */}
   /* ── döngü ── */
   const H=new Set();let raf=0,last=0;
   function size(S){const r=S.cv.getBoundingClientRect(),low=SC[S.n].low||1,dpr=S.thumb?Math.min(2,devicePixelRatio||1):Math.min(1.5,devicePixelRatio||1)/low;

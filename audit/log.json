@@ -10181,5 +10181,11 @@
   "change": "Toplantı: yönetici grup kapatma/açma, sohbette 50'şer mesaj (yukarı kaydırınca devamı), widget'lar yanda yer yoksa içeriğin altına, GIF alaka sıralaması + aktarıcıda isteğe bağlı GIPHY.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T18:05:00.000Z",
+  "change": "Toplantı: herkesten silmede toz efekti, telefonda basılı tutma menüsü taşmıyor, basılı tutma küresi kaldırıldı.",
+  "scores": {},
+  "items": []
  }
 ]

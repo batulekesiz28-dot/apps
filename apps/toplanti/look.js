@@ -101,13 +101,13 @@ const Look=(()=>{
     if(e.target.closest?.(NOFX)||onText(e)||getSelection?.()?.toString())return;const l=$('#lkbg');if(!l)return;
     Object.assign(PT,{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mv:0,css:!FXH});
     requestAnimationFrame(()=>{if(PT.id!==e.pointerId)return;if(FXH)LookFX.hold(PT.x,PT.y);
-      else{const L=fxLayer(),h=document.createElement('b');h.className='lk-hold';h.style.left=PT.x+'px';h.style.top=PT.y+'px';L.append(h);PT.el=h}})},{passive:true});
+      /* CSS küresi (lk-hold) kaldırıldı */})},{passive:true});
   document.addEventListener('pointermove',e=>{if(PT.id!==e.pointerId)return;PT.x=e.clientX;PT.y=e.clientY;
     if(getSelection?.()?.toString()){end(e,true);return}
     if(FXH)LookFX.holdMove(PT.x,PT.y);else if(PT.el){PT.el.style.left=PT.x+'px';PT.el.style.top=PT.y+'px'}},{passive:true});
   function end(e,cancel){if(PT.id==null||(e&&PT.id!==e.pointerId))return;const ms=performance.now()-PT.t,k=Math.min(1,ms/2200);PT.id=null;
     if(FXH){LookFX.release(cancel)}
-    if(PT.el){const h=PT.el;PT.el=null;h.remove();if(!cancel){const L=fxLayer(),b=document.createElement('b');b.className='lk-rip';b.style.left=PT.x+'px';b.style.top=PT.y+'px';b.style.setProperty('--k',ms<220?0:k);L.append(b);setTimeout(()=>b.remove(),1400)}}}
+    if(PT.el){const h=PT.el;PT.el=null;h.remove();if(!cancel&&ms<220){const L=fxLayer(),b=document.createElement('b');b.className='lk-rip';b.style.left=PT.x+'px';b.style.top=PT.y+'px';b.style.setProperty('--k',ms<220?0:k);L.append(b);setTimeout(()=>b.remove(),1400)}}}
   document.addEventListener('pointerup',e=>end(e,false),{passive:true});
   document.addEventListener('pointercancel',e=>end(e,true),{passive:true}); /* dokunmatikte kaydırma başladı → efekt iptal */
   addEventListener('blur',()=>end(null,true));

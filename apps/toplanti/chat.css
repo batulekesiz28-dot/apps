@@ -925,3 +925,10 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .ch-f.zz{display:none!important}
 .ch-zz{display:flex;align-items:center;gap:10px;margin:8px 12px 12px;padding:12px 14px;border-radius:14px;background:var(--sf2);color:var(--ink2);border:1px solid var(--line);font-size:13.5px}
 .ch-zz span{flex:1}
+
+/* telefonda basılı tutma menüsü: ekrandan taşmasın — altta sabit, menü kendi içinde kayar */
+@media (max-width:640px){
+.ch-pop.ch-qr{left:8px!important;right:8px!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto;max-width:none;align-items:stretch!important}
+.ch-pop.ch-qr>.ch-qrr{align-self:center;max-width:100%;overflow-x:auto}
+.ch-pop.ch-qr>.ch-qm{min-width:0;max-height:min(52dvh,460px);overflow-y:auto;overscroll-behavior:contain}
+}

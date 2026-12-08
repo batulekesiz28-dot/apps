@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08n',d:'8 Aralık 2026',t:'Toz olup uçan mesajlar',items:[
+      ['💨','Herkesten sil: mesaj tozlara ayrılıp uçarak kaybolur.'],
+      ['📱','Telefonda basılı tutma menüsü artık ekrandan taşmıyor — altta açılır, kendi içinde kayar.'],
+      ['✕','Basılı tutunca çıkan parlayan top ve halkalar kaldırıldı.']]},
     {v:'2026.12.08m',d:'8 Aralık 2026',t:'Grup kapatma, hızlı sohbet, GIF',items:[
       ['🔒','Yönetici istediği grubu kapatabilir: kapalı grupta kimse yazamaz, mesajlar okunur. Grup bilgisi › Grubu kapat / aç.'],
       ['⚡','Sohbet açılırken sadece son 50 mesaj çizilir; yukarı kaydırdıkça eskiler gelir (WhatsApp gibi).'],

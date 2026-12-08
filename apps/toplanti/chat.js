@@ -606,7 +606,7 @@ const Chat=(()=>{
     const sq=$('.ch-sr input',host);sq?.addEventListener('input',()=>{V.q=sq.value.trim();V.qi=-1;paint();const l=qHits();if(l.length)qGo(1);else qCount()});
     sq?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qGo(e.shiftKey?-1:1)}else if(e.key==='Escape'){e.stopPropagation();search(false)}else if(e.key==='ArrowUp'){e.preventDefault();qGo(1)}else if(e.key==='ArrowDown'){e.preventDefault();qGo(-1)}});
     const nm=$('.ch-nm',host);nm?.addEventListener('submit',e=>{e.preventDefault();const v=$('input',nm).value.trim();if(!v){$('input',nm).focus();return}C.name=v;put('toplanti:name',v);nm.remove();V.el.f.hidden=false;ta.focus()});
-    V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);if(L.scrollTop<160)older();if(!POP?.matches('.ch-gp,.ch-ep'))closePop()},{passive:true});
+    V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);if(L.scrollTop<160)older();if(!POP?.matches('.ch-gp,.ch-ep')&&Date.now()-(V.kp||0)>400)closePop()},{passive:true});
     V.att=[];V.sel=null;V.el.selb=$('.ch-selb',host);lookApply();vcWatch(code);
     paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
   /* gönderilecek dosyalar tepsisi */
@@ -814,7 +814,26 @@ const Chat=(()=>{
   const hidOf=code=>new Set(get('toplanti:hid:'+code,[]));
   function hideMsg(code,id){const h=[...hidOf(code)].filter(x=>x!==id);h.push(id);put('toplanti:hid:'+code,h.slice(-2000));paint(true);
     toast('Mesaj senden silindi','Geri al',()=>{put('toplanti:hid:'+code,[...hidOf(code)].filter(x=>x!==id));paint(true)})}
-  function delMsg(code,id){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;const old={...m};
+  /* 💨 herkesten sil (2026-12-08j, kullanıcı: “mesaj partiküllerine ayrılıp yok olsun”): balon soldan sağa silinirken silinen kenardan
+     tozlar kopup sağ yukarı uçar (balonun renginden + yazı renginden), sonra mesaj gerçekten silinir. Hareket azaltılmışsa hemen siler. */
+  function dust(el,done){const r=el?.getBoundingClientRect();if(!r||!r.width||RM()){done();return}
+    const cs=getComputedStyle(el),tr=x=>!x||/rgba\([^)]*,\s*0\)|transparent/.test(x),bg=tr(cs.backgroundColor)?'#5b6070':cs.backgroundColor,fg=cs.color||'#fff',pad=120,dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad*2;
+    const cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
+    Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);
+    const P=[],T0=performance.now(),WIPE=Math.min(1100,520+r.width*1.6),st=r.width*r.height>40000?4:3,rad=Math.min(18,r.height/2);let col=0;
+    const inside=(x,y)=>{const dx=x<rad?rad-x:x>r.width-rad?x-(r.width-rad):0,dy=y<rad?rad-y:y>r.height-rad?y-(r.height-rad):0;return dx*dx+dy*dy<=rad*rad};
+    el.style.willChange='mask-image';
+    const f=now=>{const t=now-T0,p=Math.min(1,t/WIPE),fx=p*r.width;
+      el.style.webkitMaskImage=el.style.maskImage=`linear-gradient(90deg,transparent ${fx-2}px,#000 ${fx+14}px)`;
+      for(;col<=fx&&col<r.width;col+=st)for(let y=0;y<r.height;y+=st){if(!inside(col,y)||Math.random()<.25)continue;
+        P.push({x:col+pad,y:y+pad,vx:40+Math.random()*90,vy:-(30+Math.random()*90),a:1,s:st*(.6+Math.random()*.6),l:.6+Math.random()*.7,w:Math.random()*6.28,c:Math.random()<.22?fg:bg})}
+      c.clearRect(0,0,W,H);const dt=1/60;let live=0;
+      for(const q of P){if(q.a<=0)continue;live++;q.w+=dt*6;q.vx+=Math.sin(q.w)*8;q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;c.globalAlpha=Math.max(0,q.a);c.fillStyle=q.c;c.fillRect(q.x,q.y,q.s,q.s)}
+      if(p<1||live){requestAnimationFrame(f);if(p>=1&&!el._done){el._done=1;el.style.visibility='hidden';done()}}else{cv.remove();if(!el._done){el._done=1;done()}}};
+    requestAnimationFrame(f)}
+  function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+1200;dust(b,()=>{V.pd=0;delMsg(code,id,1)});return}}
+    const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))
       .catch(e=>{console.warn('silme',e);Object.assign(m,old);delete m.x;sched(code);toast('Mesaj silinemedi — internetini kontrol et')})}
@@ -833,6 +852,8 @@ const Chat=(()=>{
       <div class="ch-qm" role="menu">${it('reply',ti('reply'),'Yanıtla')}${it('copy',ic('copy'),selT?'Seçileni kopyala':'Kopyala')}${m.k&&m.k!=='game'?'':it('fw',ti('fwd'),'İlet')}${isGif(m.t)?it('gsave',ti('star'),gsvHas(m.t.trim())?'GIF’i kayıtlılardan çıkar':'GIF’i kaydet'):''}${canEd?it('edit',ti('edit'),'Düzenle'):''}
         ${it('pin',ti('pin'),pin?'Sabitlemeyi kaldır':'Sabitle')}${it('star',ti('star'),st?'Yıldızı kaldır':'Yıldızla')}${it('sel',ti('sel'),'Seç')}${own?it('info',ti('two'),'Bilgi · kim gördü'):''}<i class="ch-qsep" aria-hidden="true"></i>
         ${it('hide',ti('hide'),'Benden sil')}${own?it('del',ti('del'),'Herkesten sil','ch-qd'):''}${admQ(m)?`<i class="ch-qsep" aria-hidden="true"></i>${it('ax',ti('del'),'Herkesten kaldır · yönetici','ch-qd')}${it('akick',ti('x'),'Gruptan at · yönetici','ch-qd')}`:''}</div>`,anchor,'ch-qr');hl(p);
+    /* telefonda menü altta: basılan mesaj menünün altında kalmasın */
+    if(matchMedia('(max-width:640px)').matches){const row=anchor.closest?.('.ch-m'),L=V.el?.list;if(row&&L){const rb=row.getBoundingClientRect().bottom,pt=p.getBoundingClientRect().top;if(rb>pt-8){V.kp=Date.now();L.scrollTop+=rb-pt+16}}}
     p.addEventListener('click',e=>{const q=e.target.closest('[data-qe]');if(q){if(q.dataset.qe==='+'){emojiPicker(anchor,x=>{react(V.code,id,x);closePop()});return}react(V.code,id,q.dataset.qe);closePop();return}
       const a=e.target.closest('[data-qa]');if(!a)return;const k=a.dataset.qa;
       /* herkesten silme geri alınamaz → iki adım: ilk basış sorar, 4 sn içinde ikinci basış siler */

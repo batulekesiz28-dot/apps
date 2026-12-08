@@ -294,3 +294,6 @@ Kullanıcı “şikayet ve öneri grubunu kapa”, “widget’lar düzgün hiza
 
 ## 2026-12-08 — Grup kapatma, 50'şer mesaj, widget yuvası, GIF
 Kullanıcı: “grup kapatma yetkisi ver”, “bütün mesajları aynı anda yükleme, 50 göster, yukarı çıktıkça WhatsApp gibi”, “widget'lar hâlâ üstüne biniyor”, “gifleri düzelt, alakalı şeyler çıksın”, “siteye giren herkesi göreyim, yeni gelen onay istesin”. Grup kapatma kontrol mesajıyla (yalnız @fluxus), sunucu kuralı değil. Mesajlar ekranda 50'şer çizilir; Firestore'dan ilk çekim 300 kaldı (yıldız/sabit/medya/arama eski mesajlara ihtiyaç duyuyor). Widget'lar yanda yer yoksa yüzmez, içeriğin altında akışa girer. GIF: Tenor API'si kapandı; GIPHY anahtarı repoya yazılmaz, aktarıcıda gizli (`GIPHY_KEY`), yoksa anahtarsız arama alaka sırasıyla. Onay sistemi zaten vardı (toplanti_req/toplanti_ok) — değişiklik yok.
+
+## 2026-12-08 — Toz efekti, telefon menüsü, küre kaldırıldı
+Kullanıcı: telefonda basılı tutulan mesaj menüsü taşıyor; basılı tutunca çıkan topu kaldır; herkesten silinen mesaj partiküllere ayrılıp yok olsun. Menü telefonda alttan açılır ve kayar; küre ve uzun basış halka patlaması kaldırıldı (kısa dokunuş halkası duruyor); silmede toz efekti yalnız silen kişide oynar.

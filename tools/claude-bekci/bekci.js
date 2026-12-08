@@ -17,16 +17,25 @@
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
 
+const A = process.argv.slice(2);
+const arg = k => { const i = A.indexOf(k); return i >= 0 && A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : '' };
+// Birden çok Claude (ör. “PC Claude” + “Google Claude” — iki ayrı Claude hesabı / bilgisayar) aynı grubu izleyebilir.
+// Her biri kendi adıyla çalışır: --ad "Google Claude". Aynı bilgisayarda ikinci hesap için --hesap <klasör>
+// (Claude Code'un ayrı giriş klasörü, CLAUDE_CONFIG_DIR). İş paylaşımı: mesajı ilk sahiplenen (meta/is_<mesaj>)
+// “🙋 Ben bunu yaparım” yazar ve yapar; öbürü “👍 Tamam, X yapıyor” deyip karışmaz.
+const VARS = 'PC Claude';
+const AD = (arg('--ad') || process.env.BEKCI_AD || VARS).trim().slice(0, 30);
+const SLUG = AD === VARS ? '' : AD.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'diger';
+const HESAP = arg('--hesap') || process.env.BEKCI_HESAP || '';
 const P = 'apps-f1cfd', KOD = process.env.BEKCI_ODA || 'CLAUDE', ADM = 'dRjhSBDffhR8NsPgEnqcB2NVtL83';
-const BOT = 'claudebot0001', BOTN = 'Claude';
+const BOT = SLUG ? 'claudebot' + require('crypto').createHash('md5').update(SLUG).digest('hex').slice(0, 8) : 'claudebot0001', BOTN = AD;
 const POLL = 30e3, SAKIN = 60e3, SURE = 40, GUNLUK = 12;
 const CLRX = /^(🐞|💡) [\s\S]{8,}$/;
-const HOME = process.env.BEKCI_EV || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'), 'ClaudeBekci');
+const HOME = process.env.BEKCI_EV || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'), 'ClaudeBekci' + (SLUG ? '-' + SLUG : ''));
 const REPO = path.join(HOME, 'repo'), EK = path.join(HOME, 'ekler'), DURUM = path.join(HOME, 'durum.json'),
   LOG = path.join(HOME, 'bekci.log'), KILIT = path.join(HOME, 'kilit.pid');
 const ANA = path.resolve(__dirname, '..', '..'); // bu dosyanın bulunduğu depo (uzak adresini buradan alır)
 const DOCS = `https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents`;
-const A = process.argv.slice(2);
 fs.mkdirSync(EK, { recursive: true });
 
 function log(...m) {
@@ -40,13 +49,20 @@ const gun = () => new Date().toLocaleDateString('sv', { timeZone: 'Europe/Istanb
 const uyu = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- kur / kaldır / durum ----------
-const STARTUP = path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'ClaudeBekci.vbs');
+const STARTUP = path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'ClaudeBekci' + (SLUG ? '-' + SLUG : '') + '.vbs');
+const ADARG = (SLUG ? ` ""--ad"" ""${AD}""` : '') + (HESAP ? ` ""--hesap"" ""${HESAP}""` : '');
+if (A.includes('--giris')) { // ikinci hesabın Claude Code girişi (ayrı klasörde): açılan pencerede /login
+  if (!HESAP) { console.log('Önce hesap klasörü ver: --hesap <klasör>'); process.exit(1) }
+  fs.mkdirSync(HESAP, { recursive: true });
+  cp.spawnSync(claudeYolu(), [], { stdio: 'inherit', env: { ...process.env, CLAUDE_CONFIG_DIR: HESAP } });
+  process.exit(0);
+}
 if (A.includes('--kur')) {
-  if (process.platform !== 'win32') { console.log('Otomatik başlatma sadece Windows için. Elle çalıştır: node ' + __filename); process.exit(0) }
-  const vbs = `' Claude bekçisi: Toplantı'daki "Claude'a yaz" grubunu izler (AppShell)\r\nCreateObject("WScript.Shell").Run """${process.execPath}"" ""${__filename}""", 0, False\r\n`;
+  if (process.platform !== 'win32') { console.log('Otomatik başlatma sadece Windows için. Elle çalıştır: node ' + __filename + (SLUG ? ` --ad "${AD}"` : '')); process.exit(0) }
+  const vbs = `' Claude bekçisi (${AD}): Toplantı'daki "Claude'a yaz" grubunu izler (AppShell)\r\nCreateObject("WScript.Shell").Run """${process.execPath}"" ""${__filename}""${ADARG}", 0, False\r\n`;
   fs.writeFileSync(STARTUP, vbs);
   cp.spawn('wscript.exe', [STARTUP], { detached: true, stdio: 'ignore' }).unref();
-  console.log('✅ Kuruldu: Windows açılınca gizlice başlar. Şimdi de başlatıldı.\n   Kaldırmak için: node ' + __filename + ' --kaldir');
+  console.log(`✅ Kuruldu (${AD}): Windows açılınca gizlice başlar. Şimdi de başlatıldı.\n   Kaldırmak için: node ${__filename}${SLUG ? ` --ad "${AD}"` : ''} --kaldir`);
   process.exit(0);
 }
 if (A.includes('--kaldir')) {
@@ -57,6 +73,7 @@ if (A.includes('--kaldir')) {
 if (A.includes('--durum')) {
   const d = oku(); let canli = false;
   try { const pid = +fs.readFileSync(KILIT, 'utf8'); process.kill(pid, 0); canli = pid } catch { }
+  console.log('Ad:', AD, '· klasör:', HOME);
   console.log('Bekçi:', canli ? 'çalışıyor (pid ' + canli + ')' : 'çalışmıyor');
   console.log('Otomatik başlatma:', fs.existsSync(STARTUP) ? 'açık' : 'kapalı');
   console.log('Son bakılan mesaj:', d.last ? new Date(d.last).toLocaleString('tr') : '—', '· bugün yapılan iş:', (d.runs || {})[gun()] || 0);
@@ -120,6 +137,17 @@ async function ekIndir(m) {
   return `📎 ekran görüntüsü: ${fp}  (Read aracıyla bak)`;
 }
 
+// iş paylaşımı: mesajı ilk sahiplenen yapar (belge zaten varsa başkası almış) → sahibinin adı
+async function sahiplen(m) {
+  const ad = `projects/${P}/databases/(default)/documents/toplanti/${KOD}/meta/is_${m.id}`;
+  try { await api(`${DOCS}:commit`, { method: 'POST', body: JSON.stringify({ writes: [{ update: { name: ad, fields: enc({ a: AD, u: BOT }).mapValue.fields }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }] }) }); return AD }
+  catch (e) {
+    if (!/ 409 | 400 |ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.message)) throw e;
+    let j; try { j = await api(`${DOCS}/toplanti/${KOD}/meta/is_${m.id}`) } catch { throw e } // belge yoksa asıl hata başkaydı
+    return obj(j.fields || {}).a || 'Öbür Claude';
+  }
+}
+
 // ---------- git (bekçinin kendi klonu) ----------
 function git(args, cwd = REPO) { const r = cp.spawnSync('git', args, { cwd, encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw new Error('git ' + args.join(' ') + ': ' + (r.stderr || r.stdout || '').trim().slice(0, 300)); return (r.stdout || '').trim() }
 function depoHazirla() {
@@ -142,6 +170,9 @@ function claudeYolu() {
 const IZIN = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'TodoWrite', 'Bash(git:*)', 'Bash(node:*)', 'Bash(python:*)', 'Bash(python3:*)', 'Bash(ls:*)', 'Bash(cat:*)', 'Bash(grep:*)', 'Bash(sed:*)', 'Bash(head:*)', 'Bash(tail:*)', 'Bash(wc:*)'];
 const YASAK = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origin +*)', 'Bash(git push --force-with-lease:*)', 'Bash(git reset --hard:*)', 'Bash(git clean:*)', 'Bash(git config:*)', 'Bash(git remote:*)', 'Bash(git checkout --:*)',
   'Read(./jarvis/ayarlar.json)', 'Read(./jarvis/hafiza.json)', 'Read(**/.env)', 'Read(**/.dev.vars)', 'Read(~/.config/**)', 'Read(~/.claude/**)', 'Read(~/.ssh/**)', 'WebFetch', 'WebSearch'];
+// Windows'ta Claude Code komutları PowerShell aracıyla çalıştırır (Bash değil): aynı izin ve yasakları onun için de ver
+// (2026-12-08: sadece Bash izinleri varken git add/commit/push reddedildi, iş yayınlanamadı)
+for (const L of [IZIN, YASAK]) L.push(...L.filter(x => x.startsWith('Bash(')).map(x => 'PowerShell(' + x.slice(5)));
 function istem(liste) {
   return `Sen AppShell deposunun bakımcısısın (bu klasör). Toplantı uygulamasındaki “🤖 Claude'a yaz” grubundan aşağıdaki sorun/öneri mesajları geldi. Kullanıcı şu an başında değil: soru sorma, en makul yorumu seç, işi baştan sona bitir.
 
@@ -162,7 +193,7 @@ function claudeCalistir(prompt) {
   return new Promise(res => {
     const args = ['-p', '--permission-mode', 'acceptEdits', '--output-format', 'text', '--add-dir', EK, '--allowedTools', ...IZIN, '--disallowedTools', ...YASAK];
     const bin = claudeYolu(), js = bin.endsWith('.js'); // .js = deneme için sahte Claude
-    const ch = cp.spawn(js ? process.execPath : bin, js ? [bin, ...args] : args, { cwd: REPO, windowsHide: true, env: { ...process.env, CLAUDE_BEKCI: '1' } });
+    const ch = cp.spawn(js ? process.execPath : bin, js ? [bin, ...args] : args, { cwd: REPO, windowsHide: true, env: { ...process.env, CLAUDE_BEKCI: '1', ...(HESAP ? { CLAUDE_CONFIG_DIR: HESAP } : {}) } });
     let out = '', err = '', bitti = false;
     const tm = setTimeout(() => { if (bitti) return; log('süre doldu, durduruluyor'); try { process.platform === 'win32' ? cp.spawnSync('taskkill', ['/pid', String(ch.pid), '/T', '/F'], { windowsHide: true }) : ch.kill('SIGKILL') } catch { } }, SURE * 60e3);
     ch.stdout.on('data', d => out += d); ch.stderr.on('data', d => err += d);
@@ -184,7 +215,7 @@ async function tur(hemen) {
   if (!d.last) { d.last = Date.now(); d.done = []; yaz(d); log('ilk açılış: bundan sonra gelen mesajlara bakacağım'); }
   const ms = await yeniMesajlar(d.last - 5 * 60e3); // biraz geriden oku (sunucu saati farkı), işlenenleri kimlikten ayır
   const done = new Set(d.done || []);
-  const aday = ms.filter(m => !done.has(m.id) && m.u !== BOT && !m.x && typeof m.t === 'string' && !/^[⁢-⁥]/.test(m.t));
+  const aday = ms.filter(m => !done.has(m.id) && !/^claudebot/.test(m.u || '') && !m.x && typeof m.t === 'string' && !/^[⁢-⁥]/.test(m.t));
   if (!aday.length) return;
   const uy = await uyeler();
   const is = [], at = [];
@@ -198,10 +229,16 @@ async function tur(hemen) {
     if (d.capDay !== g) { d.capDay = g; yaz(d); await gonder(`⏸ Bugün ${GUNLUK} iş yaptım, sınır doldu. Yarın sabah bunlara bakacağım.`, is[is.length - 1]) }
     return;
   }
+  // öbür Claude ile iş paylaşımı
+  const benim = [], baskasi = {};
+  for (const m of is) { const w = await sahiplen(m); if (w === AD) benim.push(m); else { done.add(m.id); (baskasi[w] = baskasi[w] || []).push(m) } }
+  for (const [w, l] of Object.entries(baskasi)) { log(`${w} aldı:`, l.map(m => m.id).join(', ')); await gonder(`👍 Tamam, bunu ${w} yapıyor; ben karışmıyorum.`, l[l.length - 1]) }
+  if (!benim.length) { const d3 = oku(); d3.last = Math.max(d3.last || 0, son); d3.done = [...new Set([...(d3.done || []), ...done])].slice(-400); yaz(d3); return }
+  is.length = 0; is.push(...benim);
   const ilk = is[is.length - 1];
   log(`${is.length} mesaj işleniyor:`, is.map(m => m.id).join(', '));
   await nabiz('calisiyor');
-  await gonder(`🤖 Gördüm, bilgisayarda üzerinde çalışıyorum${is.length > 1 ? ` (${is.length} mesaj)` : ''}. Bitince buraya yazarım.`, ilk);
+  await gonder(`🙋 Ben bunu yaparım (${AD}) — üzerinde çalışıyorum${is.length > 1 ? ` (${is.length} mesaj)` : ''}. Bitince buraya yazarım.`, ilk);
   let sonuc;
   try {
     const bas = depoHazirla();
@@ -233,7 +270,7 @@ async function tur(hemen) {
 }
 
 (async () => {
-  log('bekçi başladı · klasör', HOME);
+  log(`bekçi başladı (${AD}) · klasör`, HOME);
   if (A.includes('--bir')) { await tur(true); return }
   let hb = 0;
   for (; ;) {

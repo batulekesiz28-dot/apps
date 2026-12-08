@@ -10013,5 +10013,18 @@
     "text": "Ağır dosya ve ad formundaki “Tamam” düğmesi uyarıları eskiden beri var."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T13:58:24.226Z",
+  "change": "Claude'a yaz grubu: bilgisayardaki ve Google hesabındaki Claude aynı mesajları görebilir; ilk alan grupta “Ben bunu yaparım” der, öbürü “Tamam, o yapıyor” deyip karışmaz.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Google Claude'un bekçisi o hesabın çalıştığı yerde bir kez kurulmalı."
+   }
+  ]
  }
 ]

@@ -156,6 +156,8 @@ function depoHazirla() {
     git(['clone', '--quiet', url, REPO], HOME);
   }
   git(['fetch', '--quiet', 'origin']);
+  // önceki işten kalan yarım değişiklikler dal geçişini engellemesin (2026-12-08 hatası) — sadece bekçinin kendi klonu
+  git(['reset', '--quiet', '--hard']); git(['clean', '-fdq']);
   git(['checkout', '--quiet', '-B', 'main', 'origin/main']);
   git(['reset', '--quiet', '--hard', 'origin/main']); // sadece bekçinin kendi klonu — kullanıcının çalışması etkilenmez
   return git(['rev-parse', '--short', 'HEAD']);

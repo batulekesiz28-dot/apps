@@ -8,7 +8,7 @@
      toz      Yıldız tozu — dağınık tanecikler toplanıp logonun ve yazının kenarlarını oluşturur, sonra dolar
      murekkep Kalemle çizim — yapraklar ve harfler ince kalemle çizilip boyanır
      lumen    Fener (2026-12-08, VARSAYILAN — kullanıcı istedi): kendi logosu/sahnesi `lumenBuild`/`lumenRun`, en son ışık yavaşça yanar, altında LUMEN
-   Seçim `toplanti:intro` = stil (varsayılan 'lumen') | 'rnd' ( — her açılışta farklı, son oynayan `toplanti:intro:last`) | 'off'; ayar ekranı look.js “Açılış”.
+   2026-12-10: HER AÇILIŞTA LUMEN (tercih artık kullanılmıyor). Eski not — seçim `toplanti:intro` = stil (varsayılan 'lumen') | 'rnd' ( — her açılışta farklı, son oynayan `toplanti:intro:last`) | 'off'; ayar ekranı look.js “Açılış”.
    Her açılışta oynar (sekme arkadayken açıldıysa ya da Ayarlar’da animasyon kapalıysa oynamaz; hareketi azalt açıksa sakin sürüm). Tık, dokunuş ya da tuş geçer.
    Bütün hareket WAAPI + transform/opacity (dolgu renkleri, çizgi çizimi, kırpma hariç) → 60 kare/sn.
    API: Intro.play(stil?) (önizleme), Intro.STY [[kimlik,ad,açıklama]], Intro.pref()/setPref(v), Intro.seek(ms) (test: o ana sarar, durdurur). */
@@ -286,6 +286,10 @@ ${st==='toz'?'<g class="it-pt" fill="#E4D8FF" filter="url(#itGl)"></g>':''}
   window.Intro={play,finish,STY:KEYS.map(k=>[k,STY[k].ad,STY[k].d]),pref,setPref(v){try{localStorage.setItem(PK,v)}catch{}},
     seek(ms){clearTimeout(TM);AN.forEach(a=>{a.pause();a.currentTime=ms})},get on(){return !!EL&&!DONE},get hold(){return HOLD},LOGO:{PET,WORD,PUR,FIN,GD,INK}}; /* LOGO: tanıtım filmi (trailer.js) aynı logoyu çizer */
   /* arka planda açıldıysa (tepside, arka sekmede) oynamaz: gizli sayfada animasyon zamanı durur, uygulama görünmez kalırdı */
-  /* 2026-12-08g, kullanıcı: “Origo açılışlarını kaldır tamamen” → açılış hiç oynamaz (kod tanıtım filmindeki logo için duruyor: Intro.LOGO) */
-  DONE=true;
+  /* 2026-12-10, kullanıcı: “her uygulama açıldığında Lumen animasyonu girsin” → her açılışta LUMEN (eski stil/kapalı tercihi yok sayılır; ?intro=<stil> deneme).
+     Sayfa gizli açıldıysa (EXE tepside, arka sekme) ilk görünür olduğunda oynar. Otomatik testlerde (navigator.webdriver) ?intro= yoksa oynamaz. */
+  const want=()=>{const u=(location.search.match(/[?&]intro=(\w+)/)||[])[1];return STY[u]?u:'lumen'};
+  if(navigator.webdriver&&!/[?&]intro=/.test(location.search)||/[?&]denetim/.test(location.search)){DONE=true;return}
+  if(document.visibilityState==='hidden'){DONE=true;const v=()=>{if(document.visibilityState!=='visible')return;removeEventListener('visibilitychange',v);document.removeEventListener('visibilitychange',v);play(want())};document.addEventListener('visibilitychange',v);return}
+  play(want());
 })();

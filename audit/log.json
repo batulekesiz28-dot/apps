@@ -10540,5 +10540,17 @@
     "text": "Sohbet görünümünde arka plan seçimi yok; sohbet temanın arka planını gösteriyor. Yazı tipi ve boyutu duruyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T12:30:00+03:00",
+  "change": "Toplantı: her açılışta Lumen açılış animasyonu",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Lumen fener animasyonu her açılışta oynuyor; dokunarak ya da tuşla geçilebilir."
+   }
+  ]
  }
 ]

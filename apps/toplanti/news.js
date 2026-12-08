@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10d',d:'10 Aralık 2026',t:'Lumen açılışı geri geldi',items:[
+      ['🏮','Her açılışta Lumen','Uygulama her açıldığında fener çizilir, LUMEN yazısı belirir, ışık yanar. Geçmek için dokun ya da bir tuşa bas.']]},
     {v:'2026.12.10c',d:'10 Aralık 2026',t:'Sohbet arka planı seçimi kalktı',items:[
       ['🧹','Sohbetlerde ayrı duvar kâğıdı yok','Sohbet artık seçtiğin temanın arka planını gösteriyor. Sohbet görünümünde yazı tipi ve yazı boyutu duruyor.']]},
     {v:'2026.12.10b',d:'10 Aralık 2026',t:'Açık görüşmeye üstten katıl',items:[

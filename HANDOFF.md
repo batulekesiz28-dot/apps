@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** ALTYAZI: yazı kutusu `.cap-x` (chat.css `.cc-x` ile sınıf çakışması altyazıyı 28px'e sıkıştırıyordu).
+**Son commit:** LUMEN 3 SN (Mokoko isteği): fener + LUMEN çizilir, ışık titremeden yanar, kamera ışığa dalıp sıcak ışıktan uygulamaya geçer (`lumenOut`); toplam ≈2.9 sn.
+**Önceki commit:** ALTYAZI: yazı kutusu `.cap-x` (chat.css `.cc-x` ile sınıf çakışması altyazıyı 28px'e sıkıştırıyordu).
 **Önceki commit:** HER AÇILIŞTA LUMEN (kullanıcı isteği): intro.js açılışı yeniden açık, her zaman lumen; testlerde (webdriver) oynamaz.
 **Önceki commit:** SOHBET DUVAR KÂĞIDI KALDIRILDI (kullanıcı isteği): sohbet görünümünde sadece yazı tipi + boyut; eski seçilmiş arka planlar yok sayılıyor.
 **Önceki commit:** AÇIK GÖRÜŞMEYE KATIL: sohbetlerdeki son arama kartlarının odaları `~vc` nabzıyla izlenir (`LIVE`/`liveScan`), içeride biri varsa üstte “Görüşmeye katıl” hapı (`#cback[data-k=live]`); Ara düğmesi açık görüşmeye katılır (`liveFor`). Test `audit/tp-test/canli.js`. Not: iki kişilik aramada (mod “end”) biri çıkınca görüşme karşı tarafta da biter — o durumda katılacak görüşme kalmaz.

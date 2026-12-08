@@ -54,6 +54,7 @@
  <linearGradient id="lmSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <linearGradient id="lmUl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4EEE6" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A0"/><stop offset="1" stop-color="#F4EEE6" stop-opacity="0"/></linearGradient>
  <clipPath id="lmClip"><path d="${LW.join('')}" clip-rule="evenodd"/></clipPath>
+ <radialGradient id="lmFl"><stop offset="0" stop-color="#FFF4DE"/><stop offset=".35" stop-color="#FFD38A"/><stop offset=".7" stop-color="#F0A040" stop-opacity=".85"/><stop offset="1" stop-color="#E8861A" stop-opacity="0"/></radialGradient>
  <filter id="lmGl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="lmBl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
  <filter id="lmTg" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -77,48 +78,46 @@
  <g class="lm-tx" fill="none" stroke="${LINK}" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt">${txt('lm-t')}</g>
  <rect class="lm-ul" x="-180" y="${LTY+104}" width="350" height="1.4" fill="url(#lmUl)" opacity="0"/>
 </g>
+<circle class="lm-fl" r="60" fill="url(#lmFl)" opacity="0"/>
 </svg><span class="it-sk">Geç</span>`;
     return el}
   const lumenCss=`
 #intro[data-st=lumen]{background:#040405}
-#intro[data-st=lumen] :is(.lm-cam,.lm-rays,.lm-halo,.lm-bloom,.lm-core){transform-box:view-box;transform-origin:0 0}
+#intro[data-st=lumen] :is(.lm-cam,.lm-rays,.lm-halo,.lm-bloom,.lm-core,.lm-fl){transform-box:view-box;transform-origin:0 0}
 #intro[data-st=lumen] :is(.lm-spk,.lm-t,.lm-tgp,.lm-ul,.lm-du circle,.lm-st circle){transform-box:fill-box;transform-origin:center}
 #intro[data-st=lumen] .lm-br{transform-box:view-box;transform-origin:135px -20px}
 #intro[data-st=lumen] .lm-bl{transform-box:view-box;transform-origin:-149px 31px}
 #intro[data-st=lumen] :is(.lm-halo,.lm-rays,.lm-bloom,.lm-bm,.lm-bv){mix-blend-mode:screen}
 #intro[data-st=lumen]::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 42%,transparent 45%,rgba(0,0,0,.7) 100%)}`;
-  /* fener sahnesi: yıldızlar → gövde ince ışıkla alttan üste çizilir → dolar, parlama geçer, tepede yıldız → LUMEN harfleri iki yandan toplanıp çizilir
-     → EN SON ışık yavaşça yanar: kıvılcım titrer, camlar ısınır, huzmeler uzar, hale ve ışınlar açılır, gövde ve yazı ışıkla aydınlanır, ışıkta toz uçuşur */
-  function lumenRun(X){const T={st:0,draw:350,fill:2250,sh:2650,spk:3050,txt:3150,ul:4150,ign:4900};const R=(a,b)=>a+Math.random()*(b-a),q=X.q,qa=X.qa,add=X.add;
-    add(q('.lm-cam'),[{transform:'translateY(26px) scale(1.07)'},{transform:'none'}],{duration:9300,easing:'cubic-bezier(.25,.1,.25,1)'});
-    qa('.lm-st circle').forEach(c=>{const d=R(0,1400),o=R(.25,.85);add(c,[{opacity:0},{opacity:o,offset:.25},{opacity:o*.35,offset:.5},{opacity:o,offset:.75},{opacity:o*.6}],{duration:R(3500,7000),delay:d,easing:'ease-in-out'})});
-    qa('.lm-o path').forEach((p,i)=>X.draw(p,T.draw+i*150,1500));
-    add(q('.lm-o'),[{opacity:1},{opacity:0}],{duration:900,delay:T.fill+450,easing:'ease-in'});
-    add(q('.lm-w'),[{opacity:0,fill:LDIM},{opacity:1,fill:LDIM,offset:.25},{opacity:1,fill:LDIM,offset:.55},{opacity:1,fill:LINK}],{duration:T.ign+2600-T.fill,delay:T.fill,easing:'ease-in-out'});
-    add(q('.lm-g0'),[{opacity:0},{opacity:1}],{duration:900,delay:T.fill,easing:EIO});
-    add(q('.lm-sh'),[{opacity:.9,transform:'translateX(0) skewX(-18deg)'},{opacity:.9,transform:'translateX(820px) skewX(-18deg)'}],{duration:1150,delay:T.sh,easing:'cubic-bezier(.5,0,.3,1)'});
-    add(q('.lm-sh'),[{opacity:.9},{opacity:0}],{duration:1,delay:T.sh+1150});
-    add(q('.lm-spk'),[{opacity:0,transform:'translate(17.6px,-321.5px) scale(0) rotate(-90deg)'},{opacity:1,transform:'translate(17.6px,-321.5px) scale(1.4) rotate(0deg)',offset:.4},{opacity:0,transform:'translate(17.6px,-321.5px) scale(.2) rotate(70deg)'}],{duration:1100,delay:T.spk,easing:EO});
-    /* LUMEN: harfler dışarıdan toplanır, ince çizgiyle çizilir */
-    qa('.lm-t').forEach((p,i)=>{const dx=(+p.dataset.cx+5)*.55;p.style.strokeDasharray='1 1';
-      add(p,[{strokeDashoffset:1,opacity:0,transform:`translateX(${dx}px)`,filter:'blur(6px)'},{opacity:1,offset:.3},{strokeDashoffset:0,opacity:1,transform:'none',filter:'blur(0px)'}],{duration:1250,delay:T.txt+i*110,easing:EO})});
-    add(q('.lm-ul'),[{opacity:0,transform:'scaleX(0)'},{opacity:.55,transform:'scaleX(1)'}],{duration:1300,delay:T.ul,easing:EO});
-    /* ışık YAVAŞÇA yanar: önce titreyen kıvılcım, sonra sabit, ısınan cam */
-    const ig=T.ign;
-    add(q('.lm-core'),[{opacity:0,transform:'scale(.25)'},{opacity:.75,offset:.05},{opacity:.05,offset:.09},{opacity:.9,transform:'scale(.45)',offset:.14},{opacity:.15,offset:.19},{opacity:.55,offset:.26},{opacity:.3,offset:.31},{opacity:.85,transform:'scale(.7)',offset:.45},{opacity:1,transform:'scale(1)'}],{duration:2600,delay:ig,easing:'linear'});
-    add(q('.lm-gl'),[{opacity:0},{opacity:.35,offset:.12},{opacity:.08,offset:.18},{opacity:.5,offset:.3},{opacity:1}],{duration:3000,delay:ig+250,easing:'ease-in-out'});
-    add(q('.lm-bloom'),[{opacity:0,transform:'scale(.3)'},{opacity:.45,offset:.12},{opacity:.1,offset:.2},{opacity:1,transform:'scale(1)'}],{duration:3200,delay:ig+200,easing:'cubic-bezier(.3,0,.2,1)'});
-    qa('.lm-bm path').forEach((p,i)=>add(p,[{opacity:0,transform:'scaleX(0)'},{opacity:.9,offset:.35},{opacity:1,transform:'scaleX(1)'}],{duration:3000,delay:ig+1100+i*200,easing:'cubic-bezier(.2,.6,.15,1)'}));
-    qa('.lm-bv path').forEach((p,i)=>add(p,[{transform:'scaleX(0) scaleY(1)'},{transform:'scaleX(1.05) scaleY(1.7)'}],{duration:3200,delay:ig+1100+i*200,easing:'cubic-bezier(.2,.6,.15,1)'}));
-    add(q('.lm-bv'),[{opacity:0},{opacity:.55}],{duration:2800,delay:ig+1300,easing:'ease-out'});
-    add(q('.lm-halo'),[{opacity:0,transform:'scale(.25)'},{opacity:1,transform:'scale(1)'}],{duration:3800,delay:ig+700,easing:'cubic-bezier(.25,.1,.2,1)'});
-    add(q('.lm-rays'),[{opacity:0,transform:'rotate(-8deg) scale(.6)'},{opacity:.45,offset:.5},{opacity:.3,transform:'rotate(14deg) scale(1)'}],{duration:4600,delay:ig+1300,easing:'ease-out'});
-    /* yazı ışıkla aydınlanır */
-    qa('.lm-t').forEach((p,i)=>add(p,[{stroke:LINK},{stroke:'#FFE4BC'}],{duration:1800,delay:ig+1700+Math.abs(i-2)*140,easing:'ease-in-out'}));
-    add(q('.lm-tg'),[{opacity:0},{opacity:.38,offset:.6},{opacity:.3}],{duration:2600,delay:ig+1800,easing:'ease-out'});
-    add(q('.lm-st'),[{opacity:1},{opacity:.45}],{duration:2500,delay:ig+800,easing:'ease-in-out'});
-    /* huzmede toz */
-    qa('.lm-du circle').forEach(c=>{const a=R(0,Math.PI*2),m=R(8,26);add(c,[{opacity:0,transform:'translate(0,0)'},{opacity:R(.35,.9),offset:.35},{opacity:R(.2,.6),transform:`translate(${(Math.cos(a)*m).toFixed(1)}px,${(Math.sin(a)*m).toFixed(1)}px)`}],{duration:R(3000,4200),delay:ig+2200+R(0,900),easing:'ease-out'})})}
+  /* fener sahnesi (≤3 sn): gövde ve LUMEN aynı anda ince ışıkla çizilir → dolar → ışık yanıp sönmeden, selektör atmadan sakince yanar
+     → bitişte (lumenOut) kamera ışığa dalar, sıcak ışık ekranı doldurur ve arayüz o ışığın içinden belirir */
+  function lumenRun(X){const T={draw:60,txt:300,fill:850,ul:1150,ign:1150};const R=(a,b)=>a+Math.random()*(b-a),q=X.q,qa=X.qa,add=X.add;
+    ['.lm-rays','.lm-bv','.lm-bm','.lm-spk','.lm-sh','.lm-du','.lm-tg'].forEach(s=>q(s).style.display='none');
+    add(q('.lm-cam'),[{transform:'translateY(10px) scale(1.03)'},{transform:'none'}],{duration:2200,easing:'cubic-bezier(.25,.1,.25,1)'});
+    qa('.lm-st circle').forEach(c=>{const o=R(.25,.8);add(c,[{opacity:0},{opacity:o}],{duration:R(500,1100),delay:R(0,500),easing:'ease-out'})});
+    qa('.lm-o path').forEach((p,i)=>X.draw(p,T.draw+i*45,880));
+    add(q('.lm-o'),[{opacity:1},{opacity:0}],{duration:450,delay:T.fill+400,easing:'ease-in'});
+    add(q('.lm-w'),[{opacity:0,fill:LDIM},{opacity:1,fill:LDIM,offset:.45},{opacity:1,fill:LINK}],{duration:950,delay:T.fill,easing:'ease-in-out'});
+    add(q('.lm-g0'),[{opacity:0},{opacity:1}],{duration:500,delay:T.fill,easing:EIO});
+    qa('.lm-t').forEach((p,i)=>{p.style.strokeDasharray='1 1';
+      add(p,[{strokeDashoffset:1,opacity:0},{opacity:1,offset:.15},{strokeDashoffset:0,opacity:1}],{duration:820,delay:T.txt+i*70,easing:EIO})});
+    add(q('.lm-ul'),[{opacity:0,transform:'scaleX(0)'},{opacity:.55,transform:'scaleX(1)'}],{duration:700,delay:T.ul,easing:EO});
+    /* ışık: tek, yumuşak açılış; titreme yok */
+    const ig=T.ign,soft='cubic-bezier(.4,0,.2,1)';
+    add(q('.lm-core'),[{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'scale(1)'}],{duration:800,delay:ig,easing:soft});
+    add(q('.lm-gl'),[{opacity:0},{opacity:1}],{duration:750,delay:ig+80,easing:soft});
+    add(q('.lm-bloom'),[{opacity:0,transform:'scale(.5)'},{opacity:.9,transform:'scale(1)'}],{duration:850,delay:ig+120,easing:soft});
+    add(q('.lm-halo'),[{opacity:0,transform:'scale(.4)'},{opacity:.85,transform:'scale(1)'}],{duration:950,delay:ig+150,easing:soft});
+    add(q('.lm-st'),[{opacity:1},{opacity:.55}],{duration:900,delay:ig+150,easing:'ease-in-out'});
+    qa('.lm-t').forEach((p,i)=>add(p,[{stroke:LINK},{stroke:'#FFE4BC'}],{duration:700,delay:ig+300+Math.abs(i-2)*60,easing:'ease-in-out'}))}
+  /* ışığa dalış: kamera fenerin ışığına (0,0) yaklaşır, ışık ekranı doldurur, perde o sıcak ışıktan arayüze açılır */
+  function lumenOut(e,M){const q=s=>e.querySelector(s),o={duration:M,easing:'cubic-bezier(.65,0,.9,.35)',fill:'forwards'};
+    q('.lm-cam').animate([{transform:'none'},{transform:'scale(16)'}],o);
+    q('.lm-bloom').animate([{opacity:.9,transform:'scale(1)'},{opacity:1,transform:'scale(1.8)'}],o);
+    q('.lm-core').animate([{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.5)'}],o);
+    q('.lm-fl').animate([{opacity:0,transform:'scale(.6)'},{opacity:.7,transform:'scale(4)',offset:.35},{opacity:1,transform:'scale(40)'}],{...o,easing:'cubic-bezier(.5,0,.75,.3)'});
+    try{e.animate([{opacity:1},{opacity:0}],{...o,pseudoElement:'::after',duration:M*.6})}catch{}
+    e.animate([{background:'#040405'},{background:'#E8A048'}],o)}
 
   const css=`
 #intro{position:fixed;inset:0;z-index:2147483000;background:#050507;overflow:hidden;cursor:pointer;contain:strict;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -192,7 +191,7 @@ ${st==='toz'?'<g class="it-pt" fill="#E4D8FF" filter="url(#itGl)"></g>':''}
 
   /* ── stiller: run(X) animasyonları kurar; hold = ne zaman açılır ── */
   const STY={
-    lumen:{ad:'Lumen',d:'Fener çizilir, LUMEN yazısı belirir, en son ışık yavaşça yanar',hold:9400,vb:['-330 -540 660 1260','-520 -440 1040 1060','-700 -420 1400 1040'],run:lumenRun},
+    lumen:{ad:'Lumen',d:'Fener ve LUMEN çizilir, ışık sakince yanar, kamera ışığa dalıp uygulamaya geçer',hold:2000,out:lumenOut,vb:['-330 -540 660 1260','-520 -440 1040 1060','-700 -420 1400 1040'],run:lumenRun},
     cizgi:{ad:'Işık çizgileri',d:'Dört ışık iki yandan süzülüp logoyu çizer',hold:7600,run(X){const T={in:250,draw:2500,meet:2550,fill:2650,tint:3750,word:3950,bg:5100};
       X.qa('.it-ln path').forEach((p,i)=>{const a=p.getTotalLength(),d=p.getAttribute('d'),tmp=document.createElementNS(NS,'path');tmp.setAttribute('d',d.slice(0,d.indexOf(' L')));
         const e=Math.min(.92,tmp.getTotalLength()/a);p.style.strokeDasharray='1 1';
@@ -259,6 +258,10 @@ ${st==='toz'?'<g class="it-pt" fill="#E4D8FF" filter="url(#itGl)"></g>':''}
     const end=()=>{e.remove();if(EL===e){EL=null;AN=[]}};
     if(OFF()){end();return}
     if(CALM()){OUT=e.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease',fill:'forwards'});OUT.finished.then(end,end);setTimeout(end,900);return}
+    const sty=STY[e.dataset.st];if(sty&&sty.out){const M=560;sty.out(e,M);
+      OUT=e.animate([{opacity:1},{opacity:0}],{duration:380,delay:M-120,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+      OUT.finished.then(end,end);setTimeout(end,M+900);
+      const app=document.getElementById('app');if(app&&document.visibilityState==='visible')app.animate([{opacity:0,transform:'scale(1.04)',filter:'brightness(1.5)'},{opacity:1,transform:'none',filter:'none'}],{duration:620,delay:M-160,easing:EO,fill:'backwards'});return}
     /* çıkış: logo ve yazı hafif büyüyüp bulanıklaşır, daireler dışarı açılır, perde söner; altta uygulama hafifçe yerine oturur */
     const o={fill:'forwards',duration:OUTMS,easing:EIN};
     e.querySelector('svg').animate([{transform:'none',filter:'blur(0)',opacity:1},{transform:'scale(1.07)',filter:'blur(6px)',opacity:0}],o);

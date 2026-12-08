@@ -10564,5 +10564,17 @@
     "text": "Altyazı yazısı başka bir düğmeyle aynı sınıf adını taşıdığı için 28 piksele sıkışıyordu; ad değişti, satırın tamamını kullanıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T14:00:00+03:00",
+  "change": "Toplantı: Lumen açılışı 3 saniyeye indi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Açılış 9 saniyeden 3 saniyenin altına indi; ışık titremeden yanıyor, huzmeler kalktı, kamera ışığa dalıp uygulamaya geçiyor."
+   }
+  ]
  }
 ]

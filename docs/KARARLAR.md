@@ -322,3 +322,4 @@ Kullanıcı: “Ray modu ile Material'ı birleştir, çok iyi olurlar; sol üste
 - **Görüşmeye dönüş (2026-12-08):** Adaya dokununca görüşme ekranı her durumda açılır (örten pencereler kapanır). Yeşil sarkan şerit denendi, kullanıcı “kaldır” dedi — YOK.
 - **Sohbet arka planı (2026-12-10, kullanıcı: “sohbetteki arka plan teması seçmeyi kaldır”):** sohbete ayrı duvar kâğıdı/arka plan seçimi YOK. Sohbet zemini Kişiselleştir temasından gelir; sohbet görünümünde yalnız yazı tipi ve yazı boyutu.
 - **Toplantı açılışı (2026-12-10, kullanıcı: “her uygulama açıldığında Lumen animasyonu girsin”):** her açılışta Lumen fener animasyonu oynar (seçim/kapama yok). Eski “açılışları kaldır” kararının yerine geçer.
+- **Lumen açılışı ≤3 sn (2026-12-10, Mokoko):** fener ve LUMEN çizilerek gelir, ışık sakin yanar (yanıp sönme, selektör huzmesi YOK), logo tamamlanınca kamera ışığa dalar ve arayüz o ışıktan açılır. Toplam 3 saniyeyi geçmez.

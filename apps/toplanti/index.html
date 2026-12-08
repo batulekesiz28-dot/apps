@@ -420,7 +420,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261216a"></script>
 <script src="look.js?v=20261216a"></script>
-<script src="news.js?v=20261216a"></script>
+<script src="news.js?v=20261216b"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="chat.js?v=20261215d"></script>
@@ -430,7 +430,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="backup.js?v=20261212b"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261216a"></script>
+<script src="people.js?v=20261216b"></script>
 <script src="tour.js?v=20261213h"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -1371,7 +1371,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='cismin'){const is=$('#cisl');is?.classList.remove('open');lss('toplanti:cislmin','1');miniBar();document.activeElement?.blur?.();toast('Ada küçüldü — büyütmek için üstteki süreye dokun')}
   else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if(call0()){Sfx.close(true);location.hash=''}else goCall()}
   else if(a==='rejoin'||a==='cback'){const b=C.back;C.back=null;backBar();const h='oda='+(b?b.c:C.code);if(b)C.direct={c:b.c,dm:b.dm||'',v:b.v?1:0};/* adres zaten aynıysa (yenileme sonrası) hashchange olmaz */if(location.hash.slice(1)===h)route();else location.hash=h}
-  else if(a==='cbackx'){C.back=null;backBar()}
+  else if(a==='cbackx'){if(C.back){LIVE.x.add(C.back.c);try{sessionStorage.setItem('toplanti:livex',JSON.stringify([...LIVE.x]))}catch{}}C.back=null;backBar()}
+  else if(a==='clive'){const e=liveTop();if(!e)return backBar();goOda(e.c,{dm:e.dm,v:e.v?1:0,n:e.t||e.list[0]?.n||'',...(e.dm?{}:{grp:1})})}
+  else if(a==='clivex'){const e=liveTop();if(e){LIVE.x.add(e.c);try{sessionStorage.setItem('toplanti:livex',JSON.stringify([...LIVE.x]))}catch{}}backBar()}
   else if(a==='ink'){const k=b.closest('.tile')?.dataset.k;if(k)Ink.toggle(k)}
   else if(a==='rcq'){const k=b.closest('.tile')?.dataset.k;if(k)RC.ask(k)}
   else if(a==='fs'){const el=b.closest('.tile');(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})}});
@@ -1412,10 +1414,12 @@ function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRi
 function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
 /* ayrıldıktan sonra 3 dakika üstte “Görüşmeye dön” hapı (yanlışlıkla çıktıysan tek dokunuşla geri) */
 /* C.back localStorage'da da durur (toplanti:back): sayfa yenilense / sekme ya da AppShell'deki uygulama kapansa da 3 dk içinde dönülebilir */
-function backBar(){lss('toplanti:back',!C.in&&C.back&&Date.now()<C.back.until?C.back:null);let b=$('#cback');const on=!C.in&&C.back&&Date.now()<C.back.until&&!/^#bitti/.test(location.hash);document.body.classList.toggle('has-cback',!!on);
+function backBar(){const bk=!C.in&&C.back&&Date.now()<C.back.until?C.back:null;lss('toplanti:back',bk);const lv=!C.in&&!C.isl&&!bk?liveTop():null;let b=$('#cback');const on=!!(bk||lv)&&!/^#bitti/.test(location.hash);document.body.classList.toggle('has-cback',on);
   if(!on){if(b){b.classList.add('out');setTimeout(()=>b.remove(),RM()?0:220)}clearInterval(backBar.t);backBar.t=0;if(!C.back||C.in){backWatch.un?.();backWatch.un=null;backWatch.code='';clearInterval(backWatch.t)}if(C.back&&!C.in&&Date.now()>=C.back.until)C.back=null;return}
-  if(!b||b.classList.contains('out')){b?.remove();b=document.createElement('div');b.id='cback';b.className='cback';b.setAttribute('role','region');b.setAttribute('aria-label','Görüşmeye dön');
-    b.innerHTML=`<button class="cb-go" data-a="cback">${ic('video')}<span><b>Görüşmeye dön</b><small></small></span></button><button class="cb-x" data-a="cbackx" aria-label="Kapat">${ic('x')}</button>`;document.body.prepend(b)}
+  const kd=bk?'back':'live';
+  if(!b||b.classList.contains('out')||b.dataset.k!==kd){b?.remove();b=document.createElement('div');b.id='cback';b.className='cback';b.dataset.k=kd;b.setAttribute('role','region');b.setAttribute('aria-label',bk?'Görüşmeye dön':'Görüşmeye katıl');
+    b.innerHTML=`<button class="cb-go" data-a="${bk?'cback':'clive'}">${ic('video')}<span><b>${bk?'Görüşmeye dön':'Görüşmeye katıl'}</b><small></small></span></button><button class="cb-x" data-a="${bk?'cbackx':'clivex'}" aria-label="Kapat">${ic('x')}</button>`;document.body.prepend(b)}
+  if(lv){const W=lv.list;$('small',b).textContent=W.slice(0,2).map(x=>x.n).join(', ')+(W.length>2?` +${W.length-2}`:'')+(lv.t&&lv.dm?'':lv.t?' · '+lv.t:'')+' · görüşmede';if(!backBar.t)backBar.t=setInterval(backBar,2000);return}
   /* geri sayım YOK (kullanıcı: “3 dk'dan geri sayıyor”): içeride biri olduğu sürece durur — kişiler sohbetteki sesli oda nabzından (~vc) */
   backWatch(C.back.c);const W=backWatch.list,k=W?W.length:-1;
   $('small',b).textContent=k>0?(W.slice(0,2).map(x=>x.n).join(', ')+(k>2?` +${k-2}`:'')+' · görüşme sürüyor'):(C.back.n?C.back.n+' · ':'')+'görüşme sürüyor';
@@ -1429,6 +1433,24 @@ function backWatch(code){if(backWatch.code===code)return;backWatch.un?.();backWa
     if(!backWatch.list.length&&C.back&&C.back.c===code&&now-(C.back.at||0)>20e3){C.back=null}backBar()},()=>{backWatch.list=null})}).catch(()=>{});
   clearInterval(backWatch.t);backWatch.t=setInterval(()=>{if(backWatch.code!==code)return clearInterval(backWatch.t);const l=backWatch.list;if(l){backWatch.list=l.filter(x=>Date.now()-x.at<100e3);if(!backWatch.list.length&&C.back&&C.back.c===code&&Date.now()-(C.back.at||0)>20e3){C.back=null;backBar()}}},15e3)}
 addEventListener('hashchange',()=>backBar());
+/* ── Arkadaşının açık görüşmesi (2026-12-10, kullanıcı: “arkadaşımda açık bir görüşme varsa çıkmış olsam bile yukarıdan katılabileyim”) ──
+   Sohbetlerindeki son 3 saatin arama kartlarının odaları (en yeni 6) ~vc nabzıyla izlenir; içeride biri varsa ve sen görüşmede değilsen
+   üstte “Görüşmeye katıl” hapı (Görüşmeye dön hapı yoksa). × o görüşmeyi bu oturumda gizler (toplanti:livex). Katıl → goOda (arama kartı sesliyse kamera kapalı). */
+const LIVE={w:new Map(),x:new Set((()=>{try{return JSON.parse(sessionStorage.getItem('toplanti:livex')||'[]')}catch{return[]}})())};
+function liveCands(){const now=Date.now(),out=new Map();let rs=[];try{rs=Chat.rooms()}catch{}
+  for(const r of rs){let s;try{s=Chat.room(r.c)}catch{continue}let best=null;for(const m of s.msgs.values())if(m.k==='call'&&!m.x&&/^[A-Z0-9]{6}$/.test(m.c||'')&&now-m.at<3*3600e3&&(!best||m.at>best.at))best=m;
+    if(best&&(!out.has(best.c)||out.get(best.c).at<best.at))out.set(best.c,{c:best.c,k:r.c,dm:r.c.startsWith('dm:')?r.c:'',at:best.at,v:/^Sesli/.test(best.t||'')})}
+  return[...out.values()].sort((a,b)=>b.at-a.at).slice(0,6)}
+function liveScan(){if(typeof Chat==='undefined'||!Chat.db)return;const want=liveCands(),keep=new Set(want.map(x=>x.c));
+  for(const[c,e]of LIVE.w)if(!keep.has(c)){e.un?.();LIVE.w.delete(c)}
+  for(const x of want){const e=LIVE.w.get(x.c);if(e){Object.assign(e,x);continue}const n={...x,list:[],un:null};LIVE.w.set(x.c,n);
+    Chat.db().then(f=>{if(LIVE.w.get(x.c)!==n)return;n.un=sigCol(f,x.c).orderBy('at','desc').limit(60).onSnapshot(sn=>{const now=Date.now(),m=new Map(),myId=Chat.myId?.()||'';
+      sn.docs.forEach(d=>{const y=d.data();if(y.to!=='~vc'||y.f===me)return;const at=y.at?.toMillis?.()||now;if(now-at>100e3)return;let j={};try{j=JSON.parse(y.z)}catch{}const u=String(j.u||y.f);if(u&&u===myId)return;if(!m.has(u))m.set(u,{n:String(j.n||'Biri').slice(0,40),at})});
+      n.list=[...m.values()];backBar()},()=>{n.list=[]})}).catch(()=>{})}
+  for(const e of LIVE.w.values())e.list=e.list.filter(x=>Date.now()-x.at<100e3);backBar()}
+function liveTop(){for(const e of [...LIVE.w.values()].sort((a,b)=>b.at-a.at)){if(!e.list.length||LIVE.x.has(e.c)||C.in&&C.code===e.c)continue;let t='';try{t=Chat.titleOf(e.k)||''}catch{}return{...e,t}}return null}
+function liveFor(k){const e=[...LIVE.w.values()].find(e=>e.k===k&&e.list.length&&!(C.in&&C.code===e.c));return e||null}
+setTimeout(liveScan,3000);setInterval(()=>{if(!document.hidden&&!C.in)liveScan()},20e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveScan()});
 function leave(o={}){const dur=Math.floor((Date.now()-C.t0)/1000),dmk=C.dm||'',na=C.isl&&C.isl.dm&&!C.isl.grp&&!C.isl.met&&!P.size?{n:C.isl.n||'Arkadaşın',dm:C.isl.dm,u:C.isl.u,v:C.isl.v}:null;const others=[...P.values()].some(p=>p.joined);C.back=o.ended||C.mode==='end'&&!others?null:{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
   if(na){C.na=na;$('#app').innerHTML=`<div class="end na"><div><div class="na-av">${avatar(na.n,na.u,na.u)}</div><h1>${esc(na.n)} cevap vermedi</h1><p>Kısa bir not bırak — müsait olunca görür.</p>
     <div class="row"><button class="btn pri" data-a="nav">🎙️ Sesli not bırak</button><button class="btn pri" data-a="nav" data-v="1">📹 Görüntülü not bırak</button></div>

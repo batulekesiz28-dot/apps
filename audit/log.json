@@ -10516,5 +10516,17 @@
     "text": "Arka plana tıklayınca çıkan çift halka + kıvılcım patlaması kaldırıldı; yumuşak ışık + sahnenin kendi tepkisi."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T11:00:00+03:00",
+  "change": "Toplantı: arkadaşın görüşmedeyse üstte “Görüşmeye katıl” — çıkmış olsan bile",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Sohbetlerindeki açık görüşmeler izleniyor; içeride biri varken üstte katıl hapı. Ara düğmesi de yeni arama yerine açık görüşmeye katılır."
+   }
+  ]
  }
 ]

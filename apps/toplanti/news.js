@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10b',d:'10 Aralık 2026',t:'Açık görüşmeye üstten katıl',items:[
+      ['📞','Arkadaşın görüşmedeyse üstte “Görüşmeye katıl”','Çıkmış olsan da, hiç girmemiş olsan da: sohbetindeki görüşmede biri varken üstte çıkar, dokun ve katıl.'],
+      ['🔁','Ara’ya basınca aynı görüşme','Arkadaşın hâlâ görüşmedeyse yeni arama açılmaz, doğrudan ona katılırsın.']]},
     {v:'2026.12.10a',d:'10 Aralık 2026',t:'Arkadaşların Steam’ine bak',items:[
       ['🎮','Steam profilin arkadaşlarına açık','Bir arkadaşının fotoğrafına dokun → “Steam profili ve başarımlar”: seviyesi, rozetleri, oyunları ve her oyundaki başarımları.'],
       ['🔒','İstersen kapat','Ayarlar › Steam › “Arkadaşlarım görsün” anahtarı. Sadece arkadaşların görür.'],

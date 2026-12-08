@@ -266,6 +266,8 @@ const People=(()=>{
   function call(k,o={}){const v=o.voice?1:0;
     /* zaten bu sohbetin görüşmesindeysen yeni oda/kart açma — görüşmeye dön (kullanıcı: “çıkıp arayınca yeni sohbet açma”) */
     if(C.in&&(C.dm===k||C.code===k||C.isl?.dm===k)){goCall();return}
+    /* arkadaşın bu sohbetin görüşmesinde hâlâ içerideyse yeni arama açma, ona katıl */
+    if(!C.in&&typeof liveFor==='function'){const lv=liveFor(k);if(lv){goOda(lv.c,{dm:k.startsWith('dm:')?k:'',v,n:Chat.titleOf(k),...(k.startsWith('dm:')?{}:{grp:1})});return}}
     if(!C.in&&C.back&&C.back.dm===k&&Date.now()<C.back.until&&(typeof backWatch==='undefined'||backWatch.list?.length)){C.direct={c:C.back.c,dm:k,v:C.back.v?1:0};const h='oda='+C.back.c;C.back=null;try{backBar()}catch{}if(location.hash.slice(1)===h)route();else location.hash=h;return}if(String(k).startsWith('dm:')){const code=newCode(),u=String(k).slice(3).split('_').find(x=>x!==ST.user?.uid);
       Chat.send(k,v?'Sesli arama':'Görüntülü arama',null,{k:'call',c:code});
       if(typeof Bil!=='undefined'&&ntOf(u)){Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code,icon:ST.me?.ph});C.outRing={t:ntOf(u),c:code,n:ST.me?.n||C.name||'Arkadaşın'}}goOda(code,{n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k})}

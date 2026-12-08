@@ -10576,5 +10576,23 @@
     "text": "Açılış 9 saniyeden 3 saniyenin altına indi; ışık titremeden yanıyor, huzmeler kalktı, kamera ışığa dalıp uygulamaya geçiyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T05:30:00+03:00",
+  "change": "Toplantı: cam ana ekran, son toplantılar listelenmiyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ana ekranda son toplantılar (sohbet adları) görünüyordu; liste kaldırıldı, ana ekran buzlu cam kartlar + 4 kısayol kutusu oldu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Denetçi Ray düzeninde kenar çubuğu sekmelerini/düğmesini görünmez sayıyor — önceden de vardı, incelenmedi."
+   }
+  ]
  }
 ]

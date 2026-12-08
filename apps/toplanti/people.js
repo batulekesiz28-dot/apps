@@ -418,13 +418,6 @@ const People=(()=>{
   /* sağ bölme başlığı: kenar çubuğu düğmesi + başlık + sağ düğme (ayarlar / geri) */
   const paneTop=(title,right)=>`<header class="hm-top"><button class="hm-ib sbt" data-p="sbt" aria-label="Kenar çubuğunu gizle ya da göster" data-tip="Kenar çubuğu (Ctrl+B)">${pi('sbar')}</button><h2 class="hm-tt">${title}</h2>${right}</header>`;
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
-  function recentHTML(){let ml=[];try{ml=JSON.parse(localStorage.getItem('toplanti:meets')||'[]')}catch{}
-    /* görüşmeler sohbet listesine eklenmez (kullanıcı kararı); son toplantılar kendi listesinden: toplanti:meets */
-    const has=new Set(Chat.rooms().map(r=>r.c)),rs=ml.filter(x=>x&&/^[A-Z0-9]{6}$/.test(x.c)&&!pinK(x.c)).slice(0,6);
-    if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Yeni toplantı</b> ile ilkini aç, bağlantısını gönder — katıldığın toplantılar burada listelenir.</p>`;
-    return rs.map(r=>{const ch=has.has(r.c),x=ch?Chat.peek(r.c):{title:'Toplantı',people:[]},pp=x.people||[];return`<div class="hm-r" data-p="${ch?'open':'rjoin'}" data-k="${esc(r.c)}" role="button" tabindex="0" title="${ch?'Sohbeti aç':'Toplantıya katıl'}"><span class="sb-av">${Chat.gpAv(r.c,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c))}</span>
-      <span class="hm-rt"><b>${esc(x.title||'Toplantı')}</b><small>${esc([fmtCode(r.c),r.at?Chat.when(r.at):''].filter(Boolean).join(' · '))}</small></span>
-      ${ch?`<button class="hm-ib" data-p="open" data-k="${esc(r.c)}" aria-label="${esc(x.title)} sohbetini aç" data-tip="Sohbet">${pi('msg')}</button>`:''}<button class="btn sm sec" data-p="rjoin" data-k="${esc(r.c)}" aria-label="${esc(x.title||'Toplantı')} toplantısına katıl">Katıl</button></div>`}).join('')}
   function upHTML(){const l=Chat.upcoming?.()||[];if(!l.length)return'';const now=Date.now();
     return`<h2 class="hm-h">Yaklaşan</h2>`+l.map(x=>{const d=new Date(x.at),live=x.c&&now>x.at-15*60e3&&now<x.at+3*3600e3;
       return`<div class="hm-r hm-up"><span class="hm-cal" aria-hidden="true"><small>${d.toLocaleDateString('tr',{month:'short'}).replace('.','')}</small><b>${d.getDate()}</b></span><span class="hm-rt"><b>${esc(x.ti)}</b><small>${esc(d.toLocaleDateString('tr',{weekday:'long'}))} ${esc(d.toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'}))} · ${esc(x.title||'')}${x.my==='🤔'?' · belki':''}</small></span>
@@ -452,9 +445,10 @@ const People=(()=>{
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
             ${ST.user?`<input type="hidden" id="wjn" value="${esc(nm)}">`:`<input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Görüneceğin ad" value="${esc(nm)}">`}<button class="btn sec go">Katıl</button></form></div>
         <p class="msg" id="wjm" role="status" aria-live="polite"></p>
-        <div class="hm-more"><button class="lnk" data-trailer><span aria-hidden="true">🎬</span>Tanıtımı izle</button><button class="lnk" data-p="winv">${pi('link')}Sonrası için bağlantı al</button><button class="lnk" data-plh>📅 Toplantı planla</button><button class="lnk" data-p="set" data-t="ses">${ic('mic')}Sesi ve görüntüyü dene</button><button class="lnk" data-wadd>🧩 Widget ekle</button><button class="lnk" data-news="1"><span aria-hidden="true">📰</span>Yenilikler</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">${ic('dl')}Windows uygulamasını indir</button>`:''}</div>
+        <div class="hm-q" role="group" aria-label="Hızlı işlemler"><button class="hm-qa" data-p="winv"><i>${pi('link')}</i><span>Bağlantı al</span></button><button class="hm-qa" data-plh><i><span aria-hidden="true">📅</span></i><span>Planla</span></button><button class="hm-qa" data-p="set" data-t="ses"><i>${ic('mic')}</i><span>Sesi dene</span></button><button class="hm-qa" data-wadd><i><span aria-hidden="true">🧩</span></i><span>Widget ekle</span></button></div>
+        <div class="hm-more"><button class="lnk" data-trailer>Tanıtımı izle</button><button class="lnk" data-news="1">Yenilikler</button>${/Windows/.test(navigator.userAgent)&&typeof window.tpNative!=='function'?`<button class="lnk" data-bl="inst">Windows uygulaması</button>`:''}</div>
         <div class="wi-l" id="wil" hidden></div></section>
-        <section class="hm-s hm-x">${apHTML()}${typeof Recap!=='undefined'?Recap.homeHTML():''}${upHTML()}<h2 class="hm-h">Son toplantılar</h2><div id="hmr">${recentHTML()}</div>${bdayHTML()}${onlineHTML()}</section></div></div>`;
+        <section class="hm-s hm-x">${apHTML()}${typeof Recap!=='undefined'?Recap.homeHTML():''}${upHTML()}${bdayHTML()}${onlineHTML()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});
     if(ST.inv)invPaint();
     if(typeof Wid!=='undefined')Wid.mount();

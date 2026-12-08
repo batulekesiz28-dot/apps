@@ -35,9 +35,9 @@ const MD=(()=>{
   const E={'🎬':'movie','📅':'event','🗓':'event','🧩':'widgets','📰':'article','🎨':'palette','⚙':'settings','📖':'book','🏷':'label','🧭':'explore','🎲':'casino','📍':'place','✨':'tune','🚀':'flag','📞':'call','💬':'chat','👥':'group','📣':'feedback','🔔':'bell','🛟':'help','⌨':'keyboard','👋':'personAdd','🛡':'shield','🎮':'casino','🔒':'lock','✓':'doneAll','✔':'doneAll','🔤':'text','🌌':'image','📌':'pin','📜':'article'};
   const clean=s=>s.replace(/[️‍]/g,'').trim();
   const svg=n=>`<svg class="md-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
-  const SEL='.hm-more .lnk,.pm-e,.rh-h>span,.rh-ot>span,.rh-trl>span,.lk-nav [role=tab]>span,.lk-s>.btn,.lk-rnd,.lk-sun .btn,.sb-ib>span[aria-hidden]';
+  const SEL='.hm-more .lnk,.hm-qa>i>span[aria-hidden],.pm-e,.rh-h>span,.rh-ot>span,.rh-trl>span,.lk-nav [role=tab]>span,.lk-s>.btn,.lk-rnd,.lk-sun .btn,.sb-ib>span[aria-hidden]';
   function one(el){if(el.dataset.mdo!=null)return;
-    if(el.matches('.pm-e,.rh-h>span,.rh-ot>span,.rh-trl>span,.lk-nav [role=tab]>span,.sb-ib>span[aria-hidden]')){const n=E[clean(el.textContent)];if(!n)return;el.dataset.mdo=el.innerHTML;el.innerHTML=svg(n);return}
+    if(el.matches('.hm-qa>i>span[aria-hidden],.pm-e,.rh-h>span,.rh-ot>span,.rh-trl>span,.lk-nav [role=tab]>span,.sb-ib>span[aria-hidden]')){const n=E[clean(el.textContent)];if(!n)return;el.dataset.mdo=el.innerHTML;el.innerHTML=svg(n);return}
     /* düğme: baştaki emoji (metin düğümü ya da span) */
     const f=el.firstChild;if(!f)return;
     if(f.nodeType===1&&f.matches?.('span[aria-hidden]')){const n=E[clean(f.textContent)];if(!n)return;el.dataset.mdo='s';f.dataset.mdo=f.innerHTML;f.innerHTML=svg(n);return}

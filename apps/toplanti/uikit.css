@@ -280,3 +280,46 @@ html.lk-light .uk-pv[data-ui=klasik]{--uk-bub:#E9EBF1;--uk-me:color-mix(in srgb,
 /* Klasik açık temada gün çipi / büyük emoji saati koyu zeminde koyu yazıydı (okunmuyordu) */
 html.lk-light:not(.uk):not(.md3) :is(.ch-day span,.ch-m.big .ch-meta){background:color-mix(in srgb,var(--bg2) 80%,#fff);color:var(--ink2)}
 .uk-pv[data-ui=odak] .ukaa{right:44px}
+
+/* ── Ana ekran: yarı saydam cam + yumuşak renk zemini (2026-12-09, kullanıcı: “tamamen siyah arka plan yerine arkası hafif gözüken tatlı menü, daha net menü”).
+   Hareketli arka plan seçili değilken (.lk-anim yok) kabuğun arkasında vurgu renginden sabit, hafif renk lekeleri; kenar çubuğu ve
+   ana ekran kartları buzlu cam. Cam ::before'da — .sb'nin kendisine backdrop-filter konmaz (içindeki position:fixed öğelerin yeri kayardı). ── */
+.shell{position:relative;isolation:isolate}
+html:not(.lk-anim) .shell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 60% at 10% -8%,color-mix(in srgb,var(--acc) 42%,transparent),transparent 70%),
+    radial-gradient(55% 55% at 106% 108%,color-mix(in srgb,#b06bff 32%,transparent),transparent 70%),
+    radial-gradient(42% 42% at 88% 6%,color-mix(in srgb,#3fd2c2 20%,transparent),transparent 72%)}
+html.lk-light:not(.lk-anim) .shell::before{opacity:.75}
+.sb{position:relative;isolation:isolate}
+.sb,html.ray .sb{background:transparent}
+.sb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 56%,transparent);
+  backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);transition:background .22s}
+html.ray .sb:is(:hover,:focus-within)::before{background:color-mix(in srgb,var(--bg) 74%,transparent)}
+html .hm-x:not(:empty){background:color-mix(in srgb,var(--bg) calc(var(--hm-a,.44) * 100%),transparent);
+  backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);border-radius:28px;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 30px 70px -44px rgba(0,0,0,.7);
+  padding:28px 30px 24px;margin-top:14px}
+html .hm-x+.hm-x{margin-top:16px}
+.hm-x.hm-s:empty{display:none}
+@media(max-width:640px){html .hm-x:not(:empty){padding:20px 16px 18px;border-radius:24px}}
+/* hızlı işlemler: dört net kutucuk (eski dağınık bağlantı satırının yerine) */
+.hm-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.hm-qa{display:flex;flex-direction:column;align-items:center;gap:9px;padding:15px 6px 13px;border-radius:20px;color:var(--ink);font-size:13.5px;font-weight:550;
+  background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);
+  transition:background .18s,translate .3s var(--spring,cubic-bezier(.2,1.2,.3,1)),box-shadow .18s}
+.hm-qa:hover{background:color-mix(in srgb,var(--ink) 9%,transparent);translate:0 -2px}
+.hm-qa:active{scale:.97}
+.hm-qa:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hm-qa>i{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1;
+  background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.hm-qa>i svg{width:21px;height:21px}
+.hm-qa>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:520px){.hm-q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hm-more{justify-content:center;margin:16px 0 0;gap:2px 20px}
+.hm-more .lnk{color:var(--ink3);font-size:13px;font-weight:500}
+.hm-more .lnk:hover{color:var(--ink)}
+/* açılır menüler de buzlu cam (Material / Klasik; diğer arayüz stilleri kendi --uk-pop camını kullanır) */
+html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,var(--bg2) 72%,transparent);
+  backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
+html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,#fff 74%,transparent)}
+html.lk-anim{--hm-a:var(--lk-rp,.72)}

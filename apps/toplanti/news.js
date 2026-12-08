@@ -236,7 +236,7 @@ const News=(()=>{
   /* kendiliğinden: kurulum gösterilmişse (eski kullanıcı) ve bu sürüm görülmediyse; görüşmede/kurulumda bekler */
   function auto(){const s=seen();if(s===LOG[0].v)return;let onb=0;try{onb=JSON.parse(localStorage.getItem('toplanti:onb'))}catch{}
     if(!onb&&!s&&!OLD){const t=setInterval(()=>{try{if(JSON.parse(localStorage.getItem('toplanti:onb'))){mark();clearInterval(t)}}catch{}},2000);return}/* yepyeni kullanıcı: kurulum bitince görüldü say */
-    PEND=true;const tryOpen=()=>{if(/oda=/.test(location.hash)||typeof C!=='undefined'&&C.in||$('.onb,.sh-bg,.idl,.tt')){setTimeout(tryOpen,1000);return}PEND=false;open(false)};setTimeout(tryOpen,1200)}
+    PEND=true;const tryOpen=()=>{if(window.Intro&&Intro.on||/oda=/.test(location.hash)||typeof C!=='undefined'&&C.in||$('.onb,.sh-bg,.idl,.tt')){setTimeout(tryOpen,1000);return}PEND=false;open(false)};setTimeout(tryOpen,1200)}
   /* açık kalan uygulama (tepside / arka sekmede günlerce): yeni sürüm yayınlanınca, 10 dk'dan uzun arkadaysa ve görüşme / yazılmış metin / kayıt yoksa
      sessizce yenilenir → döndüğünde Yenilikler önünde. Sürüm = news.js'deki ilk v (önbelleksiz okunur). */
   let hidAt=document.hidden?Date.now():0;

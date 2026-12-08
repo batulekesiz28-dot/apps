@@ -917,3 +917,11 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 /* grup bilgisi: yönetici üyeyi atar (2026-12-08h) */
 .gi-pw{display:flex;align-items:center;padding-right:14px}.gi-pw>.gi-p{flex:1;min-width:0}.gi-pw:hover{background:var(--sf)}.gi-pw>.gi-p:hover{background:none}
 .gi-kick{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}.gi-kick:hover{background:color-mix(in srgb,var(--err) 26%,transparent)}
+
+/* 50'şer mesaj: üstte “Daha eski mesajlar” · kapalı grup şeridi */
+.ch-older{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 10px;padding:6px 14px;border-radius:999px;font-size:12.5px;color:var(--ink2);background:var(--sf2);width:max-content;cursor:pointer}
+.ch-older i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:chOlder .8s linear infinite}
+@keyframes chOlder{to{rotate:360deg}}
+.ch-f.zz{display:none!important}
+.ch-zz{display:flex;align-items:center;gap:10px;margin:8px 12px 12px;padding:12px 14px;border-radius:14px;background:var(--sf2);color:var(--ink2);border:1px solid var(--line);font-size:13.5px}
+.ch-zz span{flex:1}

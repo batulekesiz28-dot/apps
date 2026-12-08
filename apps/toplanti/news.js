@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08m',d:'8 Aralık 2026',t:'Grup kapatma, hızlı sohbet, GIF',items:[
+      ['🔒','Yönetici istediği grubu kapatabilir: kapalı grupta kimse yazamaz, mesajlar okunur. Grup bilgisi › Grubu kapat / aç.'],
+      ['⚡','Sohbet açılırken sadece son 50 mesaj çizilir; yukarı kaydırdıkça eskiler gelir (WhatsApp gibi).'],
+      ['⇲','Yanda yer yoksa widget’lar artık yazıların üstüne binmez, ana ekranın altına dizilir.'],
+      ['🎞️','GIF aramasında alakalı sonuçlar önce gelir; aktarıcıya GIPHY anahtarı eklenirse herkes GIPHY ile arar.']]},
     {v:'2026.12.08l',d:'8 Aralık 2026',t:'Düzen ve temizlik',items:[
       ['⇲','Widget’lar artık üst üste binmiyor; Widget ekle › “Widget’ları hizala” ile tek dokunuşta düzenlenir.'],
       ['⛔','Grup bilgisinde yönetici üyeyi atabilir (iki dokunuş), atılanı geri alabilir.'],

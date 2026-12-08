@@ -79,6 +79,12 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(runDue(env))},
       games:A+'IPlayerService/GetOwnedGames/v1/?'+K+'&include_appinfo=1&include_played_free_games=1',level:A+'IPlayerService/GetSteamLevel/v1/?'+K,badges:A+'IPlayerService/GetBadges/v1/?'+K,
       ach:app&&A+'ISteamUserStats/GetPlayerAchievements/v1/?'+K+'&appid='+app+'&l=turkish'}[fn];if(!url)return J({err:'fn'},400);
     try{const r=await fetch(url,{cf:{cacheTtl:300}});return J(r.ok?await r.json():{err:r.status},r.ok?200:502)}catch(e){return J({err:'net'},502)}}
+  /* GIF (2026-12-08i, isteğe bağlı): GET /gif?q=<arama>&off=<n> → GIPHY (anahtar sunucuda, herkes için tek anahtar). Boş q = trend.
+     Gizli: GIPHY_KEY (https://developers.giphy.com → Create an App → API → wrangler secret put GIPHY_KEY). Yoksa {none:true} → uygulama anahtarsız aramaya düşer. */
+  if(u.pathname==='/gif'){if(!okO)return J({err:'origin'},403);if(!env.GIPHY_KEY)return J({none:true});
+    const q=(u.searchParams.get('q')||'').slice(0,80),off=Math.min(4975,Math.max(0,parseInt(u.searchParams.get('off')||'0',10)||0)),A='https://api.giphy.com/v1/gifs/',k='api_key='+env.GIPHY_KEY+'&limit=24&offset='+off+'&rating=pg-13';
+    try{const r=await fetch(q?A+'search?'+k+'&lang=tr&q='+encodeURIComponent(q):A+'trending?'+k,{cf:{cacheTtl:600}});if(!r.ok)return J({err:r.status},r.status===429?429:502);const j=await r.json();
+      return J({data:(j.data||[]).map(x=>({title:String(x.title||''),images:{fixed_width_small:x.images?.fixed_width_small,fixed_width:x.images?.fixed_width,downsized:x.images?.downsized}}))})}catch{return J({err:'net'},502)}}
   if(u.pathname==='/key')return J({key:b64u(cat(new Uint8Array([4]),ub64(priv.x),ub64(priv.y)))});
   if(u.pathname==='/turn'){if(!okO)return J({err:'origin'},403);if(!env.TURN_KEY_ID||!env.TURN_KEY_TOKEN)return J({none:true});
     try{const r=await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,{method:'POST',headers:{Authorization:'Bearer '+env.TURN_KEY_TOKEN,'content-type':'application/json'},body:JSON.stringify({ttl:43200})});

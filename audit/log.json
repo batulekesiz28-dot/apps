@@ -10175,5 +10175,11 @@
   "change": "Toplantı: şikayet/öneri grubu kapatıldı, ⋯ menüsü sadeleşti (diğerleri + menüsünde, biçimlendirme kaldırıldı), grup bilgisinden yönetici atma, widget otomatik hizalama + hizala düğmesi, arama odak çizgisi kaldırıldı.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T17:55:00.000Z",
+  "change": "Toplantı: yönetici grup kapatma/açma, sohbette 50'şer mesaj (yukarı kaydırınca devamı), widget'lar yanda yer yoksa içeriğin altına, GIF alaka sıralaması + aktarıcıda isteğe bağlı GIPHY.",
+  "scores": {},
+  "items": []
  }
 ]

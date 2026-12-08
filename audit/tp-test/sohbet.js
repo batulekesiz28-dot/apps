@@ -1,5 +1,5 @@
 // İki kullanıcı (ayrı tarayıcı bağlamı) + sahte Firestore (fakefs.js) ile sohbet testi. İnternet gerekmez.
-// node audit/tp-test/sohbet.js   (python3 -m http.server 8811, depo kökünden)
+// node audit/tp-test/sohbet.js [tel]   (python3 -m http.server 8811, depo kökünden)
 const {chromium}=require('playwright');const FF=require('./fakefs.js');
 const URL='http://localhost:8811/apps/toplanti/';
 const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'},Cu={uid:'usercccccccccccc3',name:'Cem Test'};
@@ -8,7 +8,7 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  for(const u of [A,B,Cu]){S.set('toplanti_ok/'+u.uid,{at:{__fv:'ts'}});S.set('toplanti_users/'+u.uid,{n:u.name,h:u.name.split(' ')[0].toLowerCase(),on:now});S.set('toplanti_handles/'+u.name.split(' ')[0].toLowerCase(),{u:u.uid})}
  S.set(`toplanti_users/${A.uid}/friends/${B.uid}`,{s:'ok'});S.set(`toplanti_users/${B.uid}/friends/${A.uid}`,{s:'ok'});
  const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
- const mk=async(u)=>{const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];p.cons=[];
+ const mk=async(u)=>{const ctx=await b.newContext(process.argv[2]==='tel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];p.cons=[];
   p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|net::/.test(m.text()))p.cons.push(m.text())});
   await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
   await p.addInitScript(()=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"']])localStorage.setItem(k,v)});

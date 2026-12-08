@@ -423,14 +423,14 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="news.js?v=20261215c"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
-<script src="chat.js?v=20261215c"></script>
+<script src="chat.js?v=20261215d"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261213i"></script>
 <script src="backup.js?v=20261212b"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261215d"></script>
+<script src="people.js?v=20261215e"></script>
 <script src="tour.js?v=20261213h"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -1319,9 +1319,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
       pc.onicecandidate=e=>{if(e.candidate?.candidate&&/ typ relay /.test(e.candidate.candidate)&&!got){got=true;res(true);pc.close()}};pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>res(false));setTimeout(()=>{if(!got){res(false);pc.close()}},8000)});
     m.textContent=ok?'Çalışıyor ✓ Bir sonraki görüşmede kullanılacak.':'Aktarıcıya ulaşılamadı — adres, kullanıcı adı ya da şifre yanlış olabilir.';return}
   else if(a==='pen'){Pen.toggle();return}
-  else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash=(/sohbet=/i.test(v)?'sohbet=':'oda=')+c}
+  else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}if(/sohbet=/i.test(v))People.go('sohbet='+c);else goOda(c)}
   else if(a==='newchat'){location.hash='sohbet='+newCode()}
-  else if(a==='tochat'){const d=String(C.dm||'');if(d.startsWith('dm:')){const u=d.slice(3).split('_').find(x=>x!==People.uid)||'';if(u){location.hash='dm='+u;return}}location.hash=knownRoom(C.code)?'sohbet='+C.code:''}
+  else if(a==='tochat'){const d=String(C.dm||'');if(d.startsWith('dm:')){const u=d.slice(3).split('_').find(x=>x!==People.uid)||'';if(u){People.go('dm='+u);return}}People.go(knownRoom(C.code)?'sohbet='+C.code:'')}
   else if(a==='nav'&&C.na){const na=C.na,go=()=>{location.hash='dm='+na.u};Chat.memo(na.dm,{video:b.dataset.v==='1',sub:na.n+' için — en fazla '+(b.dataset.v==='1'?'1 dakika':'2 dakika'),after:go})}
   else if(a==='nacall'&&C.na){const na=C.na;Chat.call?.(na.dm,{voice:!!na.v})}
   else if(a==='nachat'&&C.na){location.hash='dm='+C.na.u}

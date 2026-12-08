@@ -256,7 +256,7 @@ const People=(()=>{
     if(C.in&&(C.dm===k||C.code===k||C.isl?.dm===k)){goCall();return}
     if(!C.in&&C.back&&C.back.dm===k&&Date.now()<C.back.until&&(typeof backWatch==='undefined'||backWatch.list?.length)){C.direct={c:C.back.c,dm:k,v:C.back.v?1:0};const h='oda='+C.back.c;C.back=null;try{backBar()}catch{}if(location.hash.slice(1)===h)route();else location.hash=h;return}if(String(k).startsWith('dm:')){const code=newCode(),u=String(k).slice(3).split('_').find(x=>x!==ST.user?.uid);
       Chat.send(k,v?'Sesli arama':'Görüntülü arama',null,{k:'call',c:code});
-      if(typeof Bil!=='undefined'&&ntOf(u)){Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code,icon:ST.me?.ph});C.outRing={t:ntOf(u),c:code,n:ST.me?.n||C.name||'Arkadaşın'}}C.direct={c:code,n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k};location.hash='oda='+code}
+      if(typeof Bil!=='undefined'&&ntOf(u)){Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code,icon:ST.me?.ph});C.outRing={t:ntOf(u),c:code,n:ST.me?.n||C.name||'Arkadaşın'}}goOda(code,{n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k})}
     else{if(!o.room)Chat.send(k,v?'Sesli toplantı':'Görüntülü toplantı',null,{k:'call',c:k});goOda(k,{n:Chat.titleOf(k),grp:1,v})}} /* o.room: kalıcı sesli oda (Discord gibi) — kimse çalınmaz, kart gitmez */
 
   /* ── gelen mesaj / arama ── */

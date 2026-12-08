@@ -907,7 +907,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
         b.setAttribute('aria-checked',String(sel.has(k)));go.disabled=!sel.size;n.textContent=sel.size?`${sel.size} sohbet seçildi`:'Sohbet seç (en çok 5)';if(!RM())b.querySelector('.ch-fwc').animate([{scale:.5},{scale:1.2},{scale:1}],{duration:260});return}
       if(!e.target.closest('[data-fwgo]')||!sel.size)return;const to=[...sel];closePop();selEnd?.();let ok=0;
       for(const k of to)for(const m of msgs){try{await fwdOne(from,k,m);ok++}catch(err){console.warn('ilet',err)}}
-      toast(ok?ttl?`📜 Sohbet geçmişi ${to.length>1?to.length+' sohbete':'“'+(all.find(r=>r.c===to[0])?.t||'sohbet')+'” sohbetine'} gönderildi`:`↪ ${msgs.length>1?msgs.length+' mesaj':'Mesaj'} ${to.length>1?to.length+' sohbete':'“'+(all.find(r=>r.c===to[0])?.t||'sohbet')+'” sohbetine'} iletildi`:'İletilemedi — internetini kontrol et',to.length===1&&to[0]!==from?'Sohbete git':'',()=>{location.hash=to[0].startsWith('dm:')?'dm='+(opponentOf(to[0])||''):'sohbet='+to[0]})})}
+      toast(ok?ttl?`📜 Sohbet geçmişi ${to.length>1?to.length+' sohbete':'“'+(all.find(r=>r.c===to[0])?.t||'sohbet')+'” sohbetine'} gönderildi`:`↪ ${msgs.length>1?msgs.length+' mesaj':'Mesaj'} ${to.length>1?to.length+' sohbete':'“'+(all.find(r=>r.c===to[0])?.t||'sohbet')+'” sohbetine'} iletildi`:'İletilemedi — internetini kontrol et',to.length===1&&to[0]!==from?'Sohbete git':'',()=>goH(to[0].startsWith('dm:')?'dm='+(opponentOf(to[0])||''):'sohbet='+to[0]))})}
   const opponentOf=k=>k.slice(3).split('_').find(x=>x!==uid);
   async function fwdOne(from,to,m){if(m.f){const u=await blobOf(from,m.f),blob=await(await fetch(u)).blob();const f={nm:m.f.nm,ty:m.f.ty,w:m.f.w|0,h:m.f.h|0,th:m.f.th||'',sz:blob.size};
       if(V.code===to)setReply(null);sendBlob(to,f,blob,cap(m)||txOf(m)&&TXM+txOf(m)||'',m.sp|0);return}
@@ -1506,7 +1506,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(a==='more'){if(POP?.classList.contains('ch-qr')||POP?.classList.contains('ch-lsp')||POP?.classList.contains('ch-lkp')){closePop();return}moreMenu(b);return}
     if(a==='pinj'){const t=V.el.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1400)}V.pinI=(V.pinI||0)+1;pinBar(room(V.code));return}
     if(a==='pins'){pinList(b);return}
-    if(a==='vc'){if(typeof C!=='undefined'&&C.in&&C.code===V.code){toast('Zaten sesli odadasın');return}if(Chat.call)Chat.call(V.code,{voice:true,room:1});else location.hash='oda='+V.code;return}
+    if(a==='vc'){if(typeof C!=='undefined'&&C.in&&C.code===V.code){toast('Zaten sesli odadasın');return}if(Chat.call)Chat.call(V.code,{voice:true,room:1});else goOda(V.code);return}
     if(a==='vm'){recStart();return}
     if(a==='vtx'){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',String(o));return}
     if(a==='plus'){if(POP?.classList.contains('ch-qr')&&POP.querySelector('.ch-plm')){closePop();return}plusMenu(b);return}
@@ -1541,8 +1541,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     else if(a==='jump'&&String(id).includes('~')){const[gc,gi]=String(id).split('~');if(!/^[A-Z0-9]{6}$/.test(gc))return;goH('sohbet='+gc);setTimeout(()=>jumpTo(gi),700)}
     else if(a==='jump'){const t=V.el.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1400)}}
     else if(a==='invite'){const u=chatLink(V.code);try{await navigator.clipboard.writeText(u);toast('Sohbet bağlantısı kopyalandı')}catch{prompt('Bu bağlantıyı gönder:',u)}}
-    else if(a==='call'){if(Chat.call)Chat.call(V.code);else location.hash='oda='+V.code}
-    else if(a==='voice'){if(Chat.call)Chat.call(V.code,{voice:true});else location.hash='oda='+V.code}
+    else if(a==='call'){if(Chat.call)Chat.call(V.code);else goOda(V.code)}
+    else if(a==='voice'){if(Chat.call)Chat.call(V.code,{voice:true});else goOda(V.code)}
     else if(a==='search')search(!V.el.head?.classList.contains('srch'));
     else if(a==='media')mediaSheet();
     else if(a==='qx')search(false);else if(a==='qup')qGo(1);else if(a==='qdn')qGo(-1);

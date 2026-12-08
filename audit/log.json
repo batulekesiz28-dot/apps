@@ -10462,5 +10462,17 @@
     "text": "news.js son iki sürümün maddeleri düz metindi, [ic,t] diye açılınca 'A d' görünüyordu; üç parçalı maddelerin açıklaması hiç gösterilmiyordu."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T03:30:00+03:00",
+  "change": "Toplantı: katıl formu, arama başlatma ve “Sohbete git” aynı adrese tekrar gidince de çalışıyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "index.html katıl formu/tochat, people.js arama başlatma, chat.js ilet → Sohbete git ve oda yedek yolları location.hash= yerine goOda/People.go/goH (adres aynıyken hashchange olmuyordu)."
+   }
+  ]
  }
 ]

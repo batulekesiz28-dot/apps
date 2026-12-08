@@ -6,6 +6,7 @@
 - `node gorusme-zor.js` — aynı anda katılma ×5, hızlı çık-gir ×5, bağlanırken çıkış (hayalet kişi), lobi yolu, başka koda geçiş, atma.
 - `node duman.js [tel]` — bütün ayar sekmeleri, ana ekran, katıl formu, goOda, görüşme aç/kapat; sayfa ve konsol hataları.
 - `node sohbet.js` — **sahte Firestore** (`fakefs.js`, veri Node'da tek depoda, her sayfa `exposeBinding` ile bağlanır) ile üç kullanıcı: özel sohbet gönder/al, okundu, tepki, yanıt, düzenle, herkesten sil, okunmamış rozeti, yazıyor, arama (çalma → kabul → bağlantı → kapatınca biter, sinyal Firestore'dan), grup mesajı + adı + bildirim, `#ekle=` arkadaşlık isteği → kabul.
+- `node perf.js` — boştayken iş yükü (CDP: betik/stil/yerleşim ms/sn, aktif setInterval listesi, DOM değişimi, rAF): ana ekran, 120 mesajlık sohbet, görüşme.
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
 
 Ortak kurulum `h.js` (tek kişi, sahte sinyal) ve `two.js` (iki kişi). Firebase'e erişim gerekmez. Yeni Firestore özelliği kullanırsan (`where`, `arrayUnion`…) `fakefs.js`'e de ekle. Çıktıda ✗ olan satır = hata.

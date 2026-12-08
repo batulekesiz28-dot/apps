@@ -1003,14 +1003,19 @@ function netPaint(){const all=[...P.values()].filter(p=>p.pc.connectionState==='
 setInterval(netTick,2000);
 /* konuşan vurgusu + "mikrofonun kapalı" uyarısı + düğmedeki ses halkası */
 let hot=0,lastWarn=0;
-setInterval(()=>{if(!C.in&&!$('.pv')&&!$('#shMeter')){const R=document.documentElement;if(R.style.getPropertyValue('--vl')){R.style.removeProperty('--vl');R.style.removeProperty('--vr')}return}
-  /* ses seviyesi her yere: --tl kutucuk başına, html'de --vl (sen) / --vr (en yüksek konuşan) → avatarlar, ada, düğmeler sesle nefes alır */
-  const SM=(o,k,v)=>{const x=+(o.style.getPropertyValue(k)||0);o.style.setProperty(k,(v>x?v:x*.6+v*.4).toFixed(3))};
+/* ses seviyesi her yere: --tl kutucuk başına, --vl (sen) / --vr (en yüksek konuşan) → avatarlar, ada, düğmeler sesle nefes alır.
+   Performans (2026-12-09): değerler 0.02 adımla yuvarlanır, değişmeyen yazılmaz; --vl/--vr html'e DEĞİL sadece onları kullanan kaplara (VLT) yazılır
+   — kökteki değişken her 70 ms'de bütün sayfanın stilini yeniden hesaplatıyordu (tek kişilik görüşmede ~50 ms/sn). Yeni kullanan öğe eklersen VLT'ye ekle. */
+const VLT='.pv,.cisl,.cb[data-a=mic],.cb.leave,.vlx,.ch-vcb';
+const SM=(o,k,v)=>{const x=+(o.style.getPropertyValue(k)||0),n=Math.round((v>x?v:x*.6+v*.4)*50)/50;if(n!==x){if(n)o.style.setProperty(k,String(n));else o.style.removeProperty(k)}};
+const STY=(o,k,v)=>{if(o.style[k]!==v)o.style[k]=v};
+setInterval(()=>{if(!C.in&&!$('.pv')&&!$('#shMeter'))return;
   let vr=0;TL.forEach(t=>{const v=t.lvl?t.lvl():0;t.el.classList.toggle('talk',v>.08);SM(t.el,'--tl',v<.03?0:Math.min(1,v));if(!t.me)vr=Math.max(vr,v)});
   if(!C.in)P.forEach(p=>vr=Math.max(vr,level(p.an)));
-  const lv=level(L.an),R=document.documentElement;SM(R,'--vl',L.micOn&&lv>.03?Math.min(1,lv):0);SM(R,'--vr',vr>.03?Math.min(1,vr):0);
-  const ring=$('[data-a=mic] .lv');if(ring){ring.style.opacity=L.micOn&&lv>.06?1:0;ring.style.scale=String(.8+Math.min(.5,lv))}
-  const pm=$('#pvMeter');if(pm)pm.style.scale=`${L.micOn?Math.min(1,lv*1.4):0} 1`;const sm=$('#shMeter');if(sm)sm.style.scale=`${Math.min(1,lv*1.4)} 1`;
+  const lv=level(L.an),vl=L.micOn&&lv>.03?Math.min(1,lv):0;vr=vr>.03?Math.min(1,vr):0;
+  document.querySelectorAll(VLT).forEach(e=>{SM(e,'--vl',vl);SM(e,'--vr',vr)});
+  const ring=$('[data-a=mic] .lv');if(ring)STY(ring,'opacity',L.micOn&&lv>.06?'1':'0');
+  const pm=$('#pvMeter');if(pm)STY(pm,'scale',`${L.micOn?Math.round(Math.min(1,lv*1.4)*50)/50:0} 1`);const sm=$('#shMeter');if(sm)STY(sm,'scale',`${Math.round(Math.min(1,lv*1.4)*50)/50} 1`);
   if(C.in&&!L.micOn&&L.raw){hot=lv>.12?hot+1:Math.max(0,hot-1);if(hot>10&&Date.now()-lastWarn>30000){lastWarn=Date.now();hot=0;toast('Konuşuyorsun ama mikrofonun kapalı.','Aç',()=>micSet(true))}}},70);
 
 /* ── ekranlar ── */

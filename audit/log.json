@@ -10474,5 +10474,17 @@
     "text": "index.html katıl formu/tochat, people.js arama başlatma, chat.js ilet → Sohbete git ve oda yedek yolları location.hash= yerine goOda/People.go/goH (adres aynıyken hashchange olmuyordu)."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T04:00:00+03:00",
+  "change": "Toplantı görüşmede daha az işlemci kullanıyor (ses göstergesi artık bütün sayfayı yeniden hesaplatmıyor)",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "70 ms'lik ses seviyesi döngüsü --vl/--vr'yi html köküne yazıyordu → her adımda bütün belge stil hesabı. Artık sadece kullanan kaplara, 0.02 adımlı ve değişince yazılıyor."
+   }
+  ]
  }
 ]

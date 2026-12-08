@@ -300,3 +300,6 @@ Kullanıcı: telefonda basılı tutulan mesaj menüsü taşıyor; basılı tutun
 
 ## 2026-12-08 — Görüldü düzeltmeleri
 Kullanıcı: büyük emojideki boşluğu kaldır; emoji atınca görüldü gidiyor; 1 kişi gördüyse iki tikin biri dolsun. Kısmi okuma grupta ilk tikin mavi olmasıyla gösterilir; tepki gibi yerel yazmalar mesajı “gönderiliyor” durumuna döndürmez.
+
+## 2026-12-08 — Özel yanıtla
+Kullanıcı: “bir gruptaki mesajı başka özel sohbette cevaplama”. WhatsApp'taki “Özel olarak yanıtla” gibi; Firestore kuralı değişmesin diye grup kodu yanıt kimliğine gömülür (kod~id).

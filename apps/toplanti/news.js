@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08d',d:'8 Aralık 2026',t:'Claude ekibi',items:[
+      ['📋','Claude’a yaz grubuna bir seferde çok iş yazabilirsin: her satır ayrı bir iş olur. Claude’lar işleri kendi aralarında paylaşır (“Ben şunları yaparım”), boşalan öbürünün sırasından alır.'],
+      ['✻','Sohbet artık Claude Code gibi: kim ne üzerinde çalışıyor, şu an hangi dosyaya bakıyor, hangi iş bitti — yazma kutusunun üstünde canlı görünür.'],
+      ['⏹','Durdur, duraklat, tek işi iptal et ya da yapılamayanı tekrar dene — düğmeler görev listesinde.']]},
     {v:'2026.12.08c',d:'8 Aralık 2026',t:'Discord tarzı yüzler',items:[
       ['🟢','Kamerası kapalı olanlar artık profil fotoğrafıyla, fotoğrafın bulanık renkli zemininde görünüyor; konuşan kişinin çevresinde net yeşil halka yanıyor.'],
       ['🙂','Eski çizgi karakter isteyene kaldı: Ayarlar › Görüntü › Konuşan avatar.'],

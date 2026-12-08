@@ -124,6 +124,13 @@ service cloud.firestore {
         allow get: if roomOK();
         allow create, update: if roomOK() && doc == 'info' && (room != 'CLAUDE' || admin())
           && d().keys().hasOnly(['n', 'at']) && d().n is string && d().n.size() <= 60 && d().at == request.time;
+        // CLAUDE grubunun kontrol düğmeleri (sadece yönetici): hepsini durdur, duraklat, tek işi iptal / tekrar dene.
+        // Bilgisayardaki bekçiler okur (tools/claude-bekci); pano belgesini sadece bekçiler (site sahibi jetonuyla) yazar.
+        allow create, update: if room == 'CLAUDE' && doc == 'ctl' && admin()
+          && d().keys().hasOnly(['dur', 'bekle', 'iptal', 'tekrar', 'at']) && d().at == request.time
+          && (!('dur' in d()) || d().dur is timestamp) && (!('bekle' in d()) || d().bekle is bool)
+          && (!('iptal' in d()) || (d().iptal is map && d().iptal.size() <= 400))
+          && (!('tekrar' in d()) || (d().tekrar is map && d().tekrar.size() <= 400));
       }
     }
 

@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** PERFORMANS: ses seviyesi değişkenleri sadece kullanan öğelere + yuvarlama (görüşmede tüm sayfa stil hesabı kalktı); `audit/tp-test/perf.js` ölçüm aracı. Toparlama turu bitti (testler: sohbet, sohbet tel, duman, ada, gorusme, gorusme-zor, gorusme-dugmeler).
+**Son commit:** STEAM: “Steam’e ulaşılamadı” düzeldi — r.jina.ai yedeği, eski aktarıcının {ok:true} cevabı reddediliyor, başarımlar yeni SSR sayfasından (`ssrAch`). Gerçek ağla denendi (profil + TF2 başarımları). Aktarıcı (`tools/push-relay`) yayında ESKİ sürümde: /steamx, /steam, /gif yok — kullanıcı `kur.ps1` çalıştırırsa gelir. Oturum ağı: `apps` ortamı (steamcommunity, r.jina.ai, aktarıcı izinli).
+**Önceki commit:** PERFORMANS: ses seviyesi değişkenleri sadece kullanan öğelere + yuvarlama (görüşmede tüm sayfa stil hesabı kalktı); `audit/tp-test/perf.js` ölçüm aracı. Toparlama turu bitti (testler: sohbet, sohbet tel, duman, ada, gorusme, gorusme-zor, gorusme-dugmeler).
 **Önceki commit:** TOPARLAMA 5: kalan dağınık adres atamaları `goOda`/`People.go`/`goH`'a (katıl formu aynı kodu iki kez girince boşa düşmüyor, arama başlatma, tochat, ilet → Sohbete git); `sohbet.js tel` telefon ekranında da geçiyor. Sıradaki: performans.
 **Önceki commit:** TOPARLAMA 4: sahte Firestore (`audit/tp-test/fakefs.js`) + `sohbet.js` iki-üç kullanıcılı sohbet/arama/arkadaşlık testi (internetsiz). Düzeltilen: Ray'de `#ekle=` kartı görünmüyordu (`#sb.pin`), Yenilikler maddeleri bozuktu. Sıradaki: index.html'deki kalan `location.hash=` atamaları, performans.
 **Önceki commit:** TOPARLAMA 3: gezinme tek yol (`People.go`, chat.js `goH`, `goOda`); `gorusme-dugmeler.js` testi. Sıradaki: sahte Firestore ile iki sayfalı sohbet testi, performans.

@@ -19,9 +19,13 @@ const Steam=(()=>{
     location.href=SC+'openid/login?'+new URLSearchParams(P)}
   /* ── ağ ── */
   let CQ=null;const cors=()=>CQ||(CQ=window.Cors?Promise.resolve(window.Cors):new Promise((res,rej)=>{const s=document.createElement('script');s.src='../../shared/cors.js?v=20261129a';s.onload=()=>window.Cors?res(window.Cors):rej(new Error('cors'));s.onerror=()=>{CQ=null;rej(new Error('cors'))};document.head.append(s)}));
-  /* önce kendi aktarıcımız (/steamx — ücretsiz aracılar çökebiliyor), olmazsa Cors yarışı */
-  const txt=async u=>{const R=await relayUrl();if(R&&u.startsWith(SC)){try{const r=await fetch(`${R}/steamx?p=${encodeURIComponent(u.slice(SC.length))}`);if(r.ok){const t=await r.text();if(t)return t}}catch{}}
-    return(await(await cors()).get(u,{rss:false})).xml||''};
+  /* sıra: kendi aktarıcımız (/steamx) → r.jina.ai (CORS'lu okuyucu, ham sayfa) → Cors yarışı.
+     2026-12-09 (kullanıcı: “Steam'e ulaşılamadı”): yayındaki aktarıcı eski sürümdeyse /steamx yok ve {"ok":true…} dönüyordu — bu Steam verisi sanılıp
+     XML hatası veriyordu (yedeklere hiç geçilmiyordu). allorigins/codetabs kapandı, corsproxy anahtar istiyor. Gelen metin '<' ile başlamıyorsa geçersiz sayılır. */
+  const page=t=>typeof t==='string'&&/^\s*</.test(t)?t:'';
+  const txt=async u=>{const R=await relayUrl();if(R&&u.startsWith(SC)){try{const r=await fetch(`${R}/steamx?p=${encodeURIComponent(u.slice(SC.length))}`);if(r.ok){const t=page(await r.text());if(t)return t}}catch{}}
+    try{const r=await fetch('https://r.jina.ai/'+u,{headers:{'X-Return-Format':'html'}});if(r.ok){const t=page(await r.text());if(t)return t}}catch{}
+    return page((await(await cors()).get(u,{rss:false})).xml)};
   const xml=async u=>{const t=await txt(u);const d=new DOMParser().parseFromString(t,'text/xml');if(d.querySelector('parsererror'))throw new Error('xml');return d};
   let RU=null;const relayUrl=()=>RU||(RU=(async()=>{let R=g('toplanti:relay',null);if(!R?.url){try{const j=await(await fetch(new URL('../../tools/push-relay/relay.json',location.href),{cache:'no-store'})).json();R={url:/^https:\/\//.test(j.url||'')?j.url.replace(/\/+$/,''):''}}catch{R={url:''}}}return R.url||''})());
   async function relay(fn,id,app){const R={url:await relayUrl()};
@@ -42,14 +46,30 @@ const Steam=(()=>{
       pr.games=[...d.querySelectorAll('mostPlayedGames mostPlayedGame')].map(x=>{const lk=tx(x,'gameLink'),app=(/\/app\/(\d+)/.exec(lk)||[])[1]||'';return{app,n:tx(x,'gameName'),h:+tx(x,'hoursOnRecord').replace(',','')||0,h2:+tx(x,'hoursPlayed')||0,img:tx(x,'gameLogo')||tx(x,'gameIcon'),sn:tx(x,'statsName')}});
       try{const h=await txt(SC+'profiles/'+id+'/');const doc=new DOMParser().parseFromString(h,'text/html');const n=t=>+(String(t||'').replace(/\D/g,''))||null;
         pr.level=n(doc.querySelector('.friendPlayerLevelNum')?.textContent);
-        for(const a of doc.querySelectorAll('.profile_count_link')){const hr=a.querySelector('a')?.getAttribute('href')||'',v=n(a.querySelector('.profile_count_link_total')?.textContent);if(/\/badges\/?$/.test(hr))pr.badges=v;else if(/\/games\/?/.test(hr))pr.ngames=v}}catch{}}
+        for(const a of doc.querySelectorAll('.profile_count_link')){const hr=a.querySelector('a')?.getAttribute('href')||'',v=n(a.querySelector('.profile_count_link_total')?.textContent);if(/\/badges\/?$/.test(hr))pr.badges=v;else if(/\/games\/?/.test(hr))pr.ngames=v}
+        /* XML'deki mostPlayedGames artık boş geliyor → profil sayfasındaki son oynananlar + favori oyun vitrini */
+        if(!pr.games.length){const hrs=t=>+(String(t||'').replace(/,/g,'').match(/[\d.]+/)||[0])[0]||0,seen=new Set();
+          for(const g of doc.querySelectorAll('.recent_game')){const a=g.querySelector('.game_name a'),app=(/\/app\/(\d+)/.exec(a?.getAttribute('href')||'')||[])[1]||'';if(!a||seen.has(app))continue;seen.add(app);
+            pr.games.push({app,n:a.textContent.trim(),h:hrs(g.querySelector('.game_info_details')?.textContent),h2:0,img:g.querySelector('.game_capsule')?.getAttribute('src')||''})}
+          const fv=doc.querySelector('.favoritegame_showcase_game'),fa=fv?.querySelector('.showcase_item_detail_title a'),fapp=(/\/app\/(\d+)/.exec(fa?.getAttribute('href')||'')||[])[1]||'';
+          if(fa&&!seen.has(fapp)){const st=[...(fv.closest('.favoritegame_showcase')||fv).querySelectorAll('.showcase_stat')].find(x=>/hour|saat/i.test(x.textContent));
+            pr.games.push({app:fapp,n:fa.textContent.trim(),h:hrs(st?.querySelector('.value')?.textContent),h2:0,img:fv.querySelector('.game_capsule')?.getAttribute('src')||''})}}}catch{}}
     p('toplanti:steamc',{...cache(),prof:pr});return pr}
   async function ach(id,app,force){const c=cache(),k='a'+app;if(!force&&c[k]&&Date.now()-c[k].at<30*60e3)return c[k];let r=null;
     const j=await relay('ach',id,app);
     if(j?.playerstats?.achievements)r={at:Date.now(),l:j.playerstats.achievements.map(a=>({n:a.name||a.apiname,d:a.description||'',ok:a.achieved===1,t:a.unlocktime||0,ic:''}))};
     else for(const u of[`${SC}profiles/${id}/stats/${app}/achievements/?xml=1&l=turkish`,`${SC}profiles/${id}/stats/${app}/?xml=1&tab=achievements&l=turkish`]){try{const d=await xml(u);const L=[...d.querySelectorAll('achievements achievement')];if(!L.length)continue;
       r={at:Date.now(),l:L.map(a=>({n:tx(a,'name'),d:tx(a,'description'),ok:a.getAttribute('closed')==='1',t:+tx(a,'unlockTimestamp')||0,ic:tx(a,a.getAttribute('closed')==='1'?'iconClosed':'iconOpen')}))};break}catch{}}
+    if(!r)try{r=ssrAch(await txt(`${SC}profiles/${id}/stats/${app}/achievements/`),app)}catch{}
     if(!r)throw new Error('yok');p('toplanti:steamc',{...cache(),[k]:r});return r}
+  /* Steam'in yeni başarım sayfası (2026): XML yerine <script id="valve-ssr-data"> içinde React Query verisi — şema (schema_v2) + oyuncunun açtıkları (user_achievements) */
+  function ssrAch(h,app){const m=/<script[^>]*id="valve-ssr-data"[^>]*>([\s\S]*?)<\/script>/.exec(h||'');if(!m)return null;
+    const Q=JSON.parse(JSON.parse(m[1]).renderContext.queryData).queries||[],q=k=>Q.find(x=>Array.isArray(x.queryKey)&&x.queryKey.includes(k))?.state?.data;
+    const sc=q('schema_v2'),ua=q('user_achievements')?.achievements||{};if(!sc?.groups)return null;
+    const I='https://shared.fastly.steamstatic.com/community_assets/images/apps/'+app+'/';
+    const l=sc.groups.flatMap(g=>g.achievements||[]).filter(a=>!a.archived).map(a=>{const u=ua[a.internal_key]||{};const ok=!!u.unlocked;
+      return{n:String(a.name||a.api_name||''),d:String(a.description||''),ok,t:u.unlock_time>1?u.unlock_time:0,ic:(ok?a.icon_achieved:a.icon_unachieved)?I+(ok?a.icon_achieved:a.icon_unachieved):''}});
+    return l.length?{at:Date.now(),l}:null}
   /* ── arayüz ── */
   let B=null;const h=x=>x==null?'—':x;
   const fmtH=x=>x>=1?`${String(x).replace('.',',')} sa`:x>0?`${Math.round(x*60)} dk`:'—';

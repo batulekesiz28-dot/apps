@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.09b',d:'9 Aralık 2026',t:'Steam yeniden çalışıyor',items:[
+      ['🎮','Steam’e ulaşılamadı hatası düzeldi','Profilin, seviyen, rozetlerin ve oyun sayın yine görünüyor; aracı servisler kapanınca yedek yoldan okunuyor.'],
+      ['🏆','Başarımlar','Steam başarım sayfasını değiştirdi; uygulama yeni sayfayı okuyor, açtığın başarımlar tarihleriyle görünüyor.']]},
     {v:'2026.12.09a',d:'9 Aralık 2026',t:'Düzeltmeler',items:[
       ['👋','Arkadaş ekleme bağlantısı','Birinin “beni ekle” bağlantısını açınca Ekle kartı artık görünüyor (dar kenar şeridinde gizli kalıyordu); kenar şeridi kart kapanana kadar açık durur.'],
       ['📰','Yenilikler','Son sürümlerin maddeleri bozuk görünüyordu, düzeldi; maddelerin açıklamaları da artık görünüyor.']]},

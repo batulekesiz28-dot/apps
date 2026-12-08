@@ -10486,5 +10486,17 @@
     "text": "70 ms'lik ses seviyesi döngüsü --vl/--vr'yi html köküne yazıyordu → her adımda bütün belge stil hesabı. Artık sadece kullanan kaplara, 0.02 adımlı ve değişince yazılıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T04:40:00+03:00",
+  "change": "Toplantı: Steam bağlantısı yeniden çalışıyor (profil, seviye, rozetler, başarımlar)",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Yayındaki aktarıcıda /steamx yok → {ok:true} cevabı Steam XML'i sanılıp hata veriyordu ve yedeklere geçilmiyordu; ücretsiz aracılar da kapanmıştı. r.jina.ai yedeği + geçersiz cevap kontrolü. Steam başarım XML'ini kaldırdığı için başarımlar yeni sayfanın gömülü verisinden okunuyor."
+   }
+  ]
  }
 ]

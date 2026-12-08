@@ -73,9 +73,16 @@ html[data-motion=off] .fx-b.on i,html[data-motion=off] .fx-b kbd.w{animation:non
 body.has-cisl:not(.ci-call):not(.ci-min) #app{height:calc(100% - 58px);margin-top:58px;transition:margin-top .32s var(--spring),height .32s var(--spring)}
 body.has-cisl.ci-call #tm{visibility:hidden}
 body.has-cisl.ci-call .schip{top:74px}
-.cisl{--cx:-50%;position:fixed;z-index:80;top:calc(7px + env(safe-area-inset-top));left:50%;translate:var(--cx) 0;width:max-content;max-width:calc(100vw - 24px);border-radius:24px;color:#fff;
+.cisl{--cx:-50%;position:fixed;z-index:130;top:calc(7px + env(safe-area-inset-top));left:50%;translate:var(--cx) 0;width:max-content;max-width:calc(100vw - 24px);border-radius:24px;color:#fff;
   background:rgba(11,12,16,.94);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.09);animation:ciIn .5s var(--spring) both}
 .cisl.out{animation:ciOut .24s ease both}
+/* yeşil sarkan şerit: görüşme sürerken başka ekrandaysan adanın altından sarkar → dokun, görüşmeye dön */
+.cgo{position:fixed;z-index:129;left:50%;top:var(--cgy,58px);translate:-50% 0;display:flex;align-items:center;gap:8px;height:36px;padding:6px 18px 0 14px;border-radius:0 0 18px 18px;background:#1FA855;color:#fff;font-size:13.5px;font-weight:650;white-space:nowrap;box-shadow:0 12px 28px -10px rgba(31,168,85,.75);animation:cgIn .55s var(--spring) both;transition:top .3s var(--spring)}
+.cgo:hover{background:#25BC61}.cgo:active{scale:.97}.cgo svg.i{width:17px;height:17px;flex:none}.cgo small{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.cgo::before,.cgo::after{content:'';position:absolute;top:-8px;width:3px;height:10px;border-radius:2px;background:#1FA855}.cgo::before{left:22px}.cgo::after{right:22px}
+.cgo.out{animation:cgOut .22s ease both}@keyframes cgIn{from{translate:-50% -110%;opacity:0}}@keyframes cgOut{to{translate:-50% -110%;opacity:0}}
+body.has-cgo:not(.ci-min) #app{height:calc(100% - 100px);margin-top:100px}
+@media (prefers-reduced-motion:reduce){.cgo,.cgo.out{animation:none}}html[data-motion=off] .cgo,html[data-motion=off] .cgo.out{animation:none}
 .ci-m{display:flex;align-items:center;gap:8px;padding:5px;min-width:230px}
 .ci-r{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:38px;padding:0 8px 0 2px;border-radius:19px;color:inherit;text-align:left}
 .ci-r:hover{background:rgba(255,255,255,.07)}
@@ -420,7 +427,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261213j"></script>
 <script src="look.js?v=20261214w"></script>
-<script src="news.js?v=20261214x"></script>
+<script src="news.js?v=20261214z"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="chat.js?v=20261214g"></script>
@@ -1129,7 +1136,7 @@ function rbBeep(){const c=RB.c;if(!c)return;const t=c.currentTime+.03,g=c.create
   [[425,1],[850,.18]].forEach(([f,v])=>{const o=c.createOscillator(),k=c.createGain();o.frequency.value=f;k.gain.value=v;o.connect(k).connect(g);o.start(t);o.stop(t+1.05);RB.n.push(o);o.onended=()=>{RB.n=RB.n.filter(x=>x!==o)}})}
 function ringback(on){if(on===!!RB.t)return;if(!on){clearInterval(RB.t);RB.t=0;RB.n.forEach(o=>{try{o.stop()}catch{}});RB.n=[];return}
   try{RB.c=RB.c||new (window.AudioContext||window.webkitAudioContext)();RB.c.resume?.()}catch{return}rbBeep();RB.t=setInterval(rbBeep,4000)}
-function miniBar(){const show=C.in||!!C.isl,call=!!$('.call')&&stageOn();let b=$('#cisl');document.body.classList.toggle('has-cisl',show);document.body.classList.toggle('ci-call',show&&!!$('.call'));
+function miniBar(){const show=C.in||!!C.isl,call=!!$('.call')&&stageOn();goBar(show&&C.in&&!call);let b=$('#cisl');document.body.classList.toggle('has-cisl',show);document.body.classList.toggle('ci-call',show&&!!$('.call'));
   if(!show){ringback(false);if(b&&!b.classList.contains('out')){b.classList.add('out');setTimeout(()=>{if(!(C.in||C.isl))b.remove()},RM()?0:240)}clearInterval(C.islT);C.islT=0;return}
   if(!b||b.classList.contains('out')){b?.remove();b=document.createElement('div');b.id='cisl';b.className='cisl';b.setAttribute('role','region');b.setAttribute('aria-label','Süren görüşme');
     b.innerHTML=`<div class="ci-m"><button class="ci-r" data-a="cisl"><span class="ci-av"></span><span class="ci-t"><b></b><span aria-live="polite"></span></span></button><i class="ci-mo" hidden>${ic('micOff')}</i><span class="ci-tm" id="ciT" data-a="cisl"></span>
@@ -1442,7 +1449,21 @@ const knownRoom=c=>{try{return Chat.rooms().some(r=>r.c===c)}catch{return false}
 function stageOn(){const s=$('.call .stage');if(!s)return false;const r=s.getBoundingClientRect();return getComputedStyle(s).visibility!=='hidden'&&r.width>120&&r.height>80}
 const call0=()=>!!$('.call')&&stageOn();
 function goStage(){if(C.side){C.side='';paintSide();paintDock();requestAnimationFrame(layout)}}
-function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');if(C.in&&$('.call')){goStage();return}const h='oda='+C.code;if(location.hash.slice(1)===h)route();else location.hash=h}
+function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');
+  /* görüşmeyi örtebilecek her şey kapanır: yan sohbet, açılır pencereler */
+  document.querySelectorAll('.sh-bg,.pcard-bg,.ch-vw,.fxp').forEach(x=>{const c=x.querySelector('.sd-x,[data-vw=x],.pc-x,[aria-label=Kapat]');if(c)c.click();else x.remove()});
+  if(C.in&&$('.call')){C.side='';try{paintSide();paintDock()}catch{}requestAnimationFrame(layout)}
+  const h='oda='+C.code;if(location.hash.slice(1)!==h)location.hash=h;else if(!$('.call'))route();
+  /* her durumda doğrula: görüşme ekranı görünmüyorsa baştan çiz (adres olayı gecikse/yutulsa bile) */
+  const fix=()=>{if(!C.in||call0())return;if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);if(Chat.code&&!$('.call'))try{Chat.unmount()}catch{}C.side='';callUI();miniBar()};
+  setTimeout(fix,120);setTimeout(fix,600)}
+function goBar(on){let g=$('#cgo');document.body.classList.toggle('has-cgo',!!on);
+  if(!on){if(g&&!g.classList.contains('out')){g.classList.add('out');setTimeout(()=>{if(g.classList.contains('out'))g.remove()},RM()?0:220)}return}
+  if(!g||g.classList.contains('out')){g?.remove();g=document.createElement('button');g.id='cgo';g.className='cgo';g.type='button';g.dataset.a='tocall';g.setAttribute('aria-label','Görüşmeye dön');
+    g.innerHTML=`${ic('video')}<span>Görüşmeye dön</span><small></small>`;document.body.prepend(g);
+    const is=$('#cisl');const pos=()=>{const r=$('#cisl')?.getBoundingClientRect();if(r&&r.height)g.style.setProperty('--cgy',Math.round(r.bottom-6)+'px')};pos();
+    if(is&&window.ResizeObserver){g._ro?.disconnect();g._ro=new ResizeObserver(pos);g._ro.observe(is)}g._pos=pos}
+  g._pos?.();const t=callTime?.()||'',n=[...P.values()].map(p=>p.name).slice(0,2).join(', ');const sm=$('small',g),v=(n?n+' · ':'')+t;if(sm.textContent!==v)sm.textContent=v}
 function route(){Chat.closePop();const h=location.hash;
   if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
   const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}

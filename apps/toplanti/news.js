@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08z',d:'8 Aralık 2026',t:'Yeşil “Görüşmeye dön” şeridi',items:[
+      'Görüşme sürerken başka bir ekrana geçince adanın altından yeşil bir şerit sarkar: dokun, doğrudan görüşme ekranına dönersin.',
+      'Adaya (kişinin adına, süreye ya da fotoğrafa) dokunmak da görüşmeye götürür; bir şey araya girerse görüşme ekranı baştan çizilir, eski ekranda kalmaz.',
+      'Ada artık her şeyin üstünde durur, hiçbir pencere onu örtmez.'
+    ]},
     {v:'2026.12.08y',d:'8 Aralık 2026',t:'Windows uygulaması güncel kalır',items:[
       'Toplantı.exe tepsiye gizlenince ya da küçülünce artık uygulamaya bunu söylüyor: arkadayken yeni sürüm gelirse sessizce yenilenir, geri açınca eski ekran kalmaz (ada düzeltmesi gibi güncellemeler hemen gelir).',
       'Toplantı.exe zaten açıkken tekrar açınca pencere öne gelir ve görüşmede değilsen en yeni sürüme geçer.'

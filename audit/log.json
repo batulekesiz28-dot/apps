@@ -10360,5 +10360,17 @@
     "text": "EXE tepsideyken WebView2'ye gizlendiği söylenmiyordu (document.hidden hiç true olmuyordu) → news.js güncelleme denetimi hiç çalışmıyor, günlerce açık kalan uygulama eski kodla (eski ada davranışı) kalıyordu. pageVis/freshen eklendi; ada akışı 165 senaryoda (bilgisayar, dar pencere, telefon) denendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T23:40:00+03:00",
+  "change": "Toplantı: yeşil sarkan “Görüşmeye dön” şeridi; adaya dokununca görüşme ekranı her durumda açılır",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ada → görüşme: goCall örten pencereleri kapatır, yan sohbeti kapatır, 120/600 ms sonra görüşme görünmüyorsa adresi düzeltip callUI ile baştan çizer (adres olayı yutulsa bile). Ada z 130. Yeni #cgo şeridi. 135 senaryo (bilgisayar, dar, telefon; 9 ekran × 5 dokunuş; route bozuk senaryosu dahil) geçti."
+   }
+  ]
  }
 ]

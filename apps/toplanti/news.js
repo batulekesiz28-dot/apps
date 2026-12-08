@@ -7,13 +7,16 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.09a',d:'9 Aralık 2026',t:'Düzeltmeler',items:[
+      ['👋','Arkadaş ekleme bağlantısı','Birinin “beni ekle” bağlantısını açınca Ekle kartı artık görünüyor (dar kenar şeridinde gizli kalıyordu); kenar şeridi kart kapanana kadar açık durur.'],
+      ['📰','Yenilikler','Son sürümlerin maddeleri bozuk görünüyordu, düzeldi; maddelerin açıklamaları da artık görünüyor.']]},
     {v:'2026.12.08z',d:'8 Aralık 2026',t:'Ada her zaman görüşmeye götürür',items:[
-      'Adaya (kişinin adına, süreye ya da fotoğrafa) dokunmak da görüşmeye götürür; bir şey araya girerse görüşme ekranı baştan çizilir, eski ekranda kalmaz.',
-      'Ada artık her şeyin üstünde durur, hiçbir pencere onu örtmez.'
+      ['📞','Dokun, dön','Adaya (kişinin adına, süreye ya da fotoğrafa) dokunmak da görüşmeye götürür; bir şey araya girerse görüşme ekranı baştan çizilir, eski ekranda kalmaz.'],
+      ['🏝️','Hep üstte','Ada artık her şeyin üstünde durur, hiçbir pencere onu örtmez.']
     ]},
     {v:'2026.12.08y',d:'8 Aralık 2026',t:'Windows uygulaması güncel kalır',items:[
-      'Toplantı.exe tepsiye gizlenince ya da küçülünce artık uygulamaya bunu söylüyor: arkadayken yeni sürüm gelirse sessizce yenilenir, geri açınca eski ekran kalmaz (ada düzeltmesi gibi güncellemeler hemen gelir).',
-      'Toplantı.exe zaten açıkken tekrar açınca pencere öne gelir ve görüşmede değilsen en yeni sürüme geçer.'
+      ['🪟','Kendini günceller','Toplantı.exe tepsiye gizlenince ya da küçülünce artık uygulamaya bunu söylüyor: arkadayken yeni sürüm gelirse sessizce yenilenir, geri açınca eski ekran kalmaz (ada düzeltmesi gibi güncellemeler hemen gelir).'],
+      ['↗️','Tekrar açınca','Toplantı.exe zaten açıkken tekrar açınca pencere öne gelir ve görüşmede değilsen en yeni sürüme geçer.']
     ]},
     {v:'2026.12.08x',d:'8 Aralık 2026',t:'Ada her zaman görüşmeyi gösterir',items:[
       'Dar ekranda görüşmenin sohbeti bütün ekranı kaplarken adaya dokunmak artık sohbeti kapatıp görüşmeyi gösteriyor.'
@@ -205,7 +208,7 @@ const News=(()=>{
     const bg=document.createElement('div');bg.className='nws sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Yenilikler');
     const L=all?LOG:LOG.slice(0,1);
     bg.innerHTML=`<div class="nws-c"><button class="sd-x nws-x" aria-label="Kapat">✕</button><div class="nws-hd"><span class="nws-tag">Sürüm ${esc(LOG[0].v)}</span><h2>Yenilikler</h2></div>
-      <div class="nws-b">${L.map((e,j)=>`<section class="nws-s"><header><b>${esc(e.t)}</b><small>${esc(e.d)}</small></header><ul>${e.items.map(([ic,t],i)=>`<li style="--i:${j?0:i}"><span class="nws-i">${ic}</span><span>${esc(t)}</span></li>`).join('')}</ul></section>`).join('')}
+      <div class="nws-b">${L.map((e,j)=>`<section class="nws-s"><header><b>${esc(e.t)}</b><small>${esc(e.d)}</small></header><ul>${e.items.map((x,i)=>{const[ic,t,d]=typeof x==='string'?['•',x]:x;return`<li style="--i:${j?0:i}"><span class="nws-i">${ic}</span><span>${d?`<b>${esc(t)}</b> ${esc(d)}`:esc(t)}</span></li>`}).join('')}</ul></section>`).join('')}
       ${all?'':'<button class="lnk nws-all" data-nws="all">Önceki sürümler</button>'}</div>
       <div class="nws-f"><button class="btn pri" data-nws="ok">Harika</button></div></div>`;
     document.body.append(bg);

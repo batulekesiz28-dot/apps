@@ -187,19 +187,19 @@ html.uk[data-lk-ui=ray],.uk-pv[data-ui=ray]{--uk-font:"Geist",-apple-system,"Seg
   html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s var(--uk-ease,cubic-bezier(.2,.8,.2,1)),box-shadow .22s}
   html.ray .pane{margin-left:76px}
   html.ray .shell.sbx .pane{margin-left:0}
-  html.ray .sb:is(:hover,:focus-within){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
-  html.ray .sb:not(:hover):not(:focus-within)>:not(.sb-h,.sb-l,.sb-ft){display:none}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-h>:is(.sb-ti,.sb-x){display:none}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-h{align-items:center}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-l>:not(.sb-r){display:none}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-l{padding-inline:0}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-r{justify-content:center;padding:7px 0;border-radius:0}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-rt{display:none}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-rm{position:absolute;top:4px;right:10px;padding:0}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-rm>small,html.ray .sb:not(:hover):not(:focus-within) .sb-rb>:not(i){display:none}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-ft{flex-direction:column;gap:6px}
-  html.ray .sb:not(:hover):not(:focus-within) .sb-ftg{display:none}
+  html.ray .sb:is(:hover,:focus-within,.pin){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin)>:not(.sb-h,.sb-l,.sb-ft){display:none}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h>:is(.sb-ti,.sb-x){display:none}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h{align-items:center}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-l>:not(.sb-r){display:none}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-l{padding-inline:0}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-r{justify-content:center;padding:7px 0;border-radius:0}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-rt{display:none}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-rm{position:absolute;top:4px;right:10px;padding:0}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-rm>small,html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-rb>:not(i){display:none}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-ft{flex-direction:column;gap:6px}
+  html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-ftg{display:none}
   html.ray .sb-r.on::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
 html .sb-ray{display:none}
 @media (min-width:641px){html .sb-ray{display:grid}html.ray .sb-ray{color:var(--acc)}}

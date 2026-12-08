@@ -10444,5 +10444,23 @@
     "text": "people.js/chat.js içinde dağınık location.hash= atamaları aynı adreste hiçbir şey yapmıyordu (hashchange tetiklenmez). People.go / goH ile birleştirildi."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T03:00:00+03:00",
+  "change": "Toplantı: arkadaş ekleme bağlantısı masaüstünde artık görünüyor; Yenilikler penceresindeki bozuk maddeler düzeldi; sohbet internetsiz uçtan uca test ediliyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ray düzeninde (masaüstü varsayılanı) #ekle= bağlantısıyla açılan Ekle kartı daraltılmış kenar şeridinde display:none kalıyordu → kullanıcı hiçbir şey görmüyordu. #sb.pin kart açıkken şeridi açık tutar; kapalı kenar çubuğu da geçici açılır."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "news.js son iki sürümün maddeleri düz metindi, [ic,t] diye açılınca 'A d' görünüyordu; üç parçalı maddelerin açıklaması hiç gösterilmiyordu."
+   }
+  ]
  }
 ]

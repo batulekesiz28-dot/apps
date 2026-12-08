@@ -114,6 +114,7 @@ html:not(.lk-light) .lkbg.a-fx{--o-fx:1}html.lk-light .lkbg.a-fx{--o-fx:.85}
 .nws-s ul{list-style:none;display:grid;gap:2px}
 .nws-s li{display:flex;gap:12px;padding:8px 0;font-size:14.5px;line-height:1.45;color:var(--ink2);animation:onbStep .45s var(--ease) both;animation-delay:calc(var(--i)*45ms + 120ms)}
 .nws-i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--sf);font-family:var(--emo);font-size:16px}
+.nws-s li b{display:block;color:var(--ink);font-weight:600}
 .nws-all{margin-top:10px}
 .nws-f{padding:14px 28px 22px;display:flex;justify-content:flex-end}
 @media (max-width:560px){.nws-c{border-radius:24px 24px 0 0;max-height:90dvh}.nws-hd{padding:24px 20px 6px}.nws-b{padding:6px 20px 10px}.nws-f{padding:12px 20px calc(16px + env(safe-area-inset-bottom))}.nws-f .btn{flex:1}}

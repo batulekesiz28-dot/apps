@@ -63,18 +63,20 @@ const Chat=(()=>{
   const KEYRX=/^([A-Z0-9]{6}|dm:[A-Za-z0-9]{10,40}_[A-Za-z0-9]{10,40})$/;
   /* 📣 Şikayetler: herkesin listesinde duran, çıkılamayan ortak grup (kullanıcı: “herkes şikayetini yazsın, ‘şikayetleri hallet’ deyince oku düzelt”).
      Okuma aracı tools/sikayet.js (Firestore REST). Listeye sanal eklenir (buluta yazılmaz); ilk görüldüğü andan önceki mesajlar okunmamış sayılmaz. */
-  const SIK='SIKAYT';
+  const SIK='SIKAYT',ADMU='dRjhSBDffhR8NsPgEnqcB2NVtL83',SIKBOT='sikayetbot00001'; /* ADMU: yönetici (site sahibi, people.js ADM ile aynı) */
   /* 🤖 Claude'a yaz (2026-12-08, kullanıcı: “oraya yazılan her sorun direkt sana gelsin, ben açık olmasam da PC'mde düzeltilsin; şikayet/öneri dışında mesaj olmasın”):
      sadece yönetici + yöneticinin eklediği kişiler görür/yazar (kurallar clOK, üyeler toplanti_cl/<uid>; People.clStart → setCl).
      Mesaj SADECE “🐞 ” (sorun) ya da “💡 ” (öneri) ile başlar, en az 8 harf (istemci clGate + kural clMsg). GIF/oyun/anket/arama kartı/düzenleme yok.
      Bilgisayardaki bekçi tools/claude-bekci/bekci.js yeni mesajları okur → Claude Code (claude -p) düzeltir, test eder, yayınlar → gruba “Claude” adıyla cevap yazar. */
   const CL='CLAUDE',CLRX=/^(🐞|💡) [\s\S]{8,}$/;let clOn=false;
+  /* 2026-12-08c: 🤖 Claude'a yaz grubu KAPATILDI (kullanıcı: “claude grubunu kapat, şikayetler grubunu tekrar kur, beni admin yap”) — setCl hep kapalı tutar;
+     kod ve buluttaki mesajlar duruyor, CL_OFF=false yapınca geri gelir. Sorun/öneri yine 📣 Şikayetler grubunda. */
+  const CL_OFF=true;
   /* 2026-12-08: Şikayetler sadece onaylı hesaplara (kurallar okd()) → misafirin listesinde yok; hesap ancak onaydan sonra setMe ile gelir */
-  const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&x.c!==SIK&&(x.c!==CL||clOn)):[];
+  const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}
-    /* 2026-12-08: 📣 Şikayetler ve öneriler KAPATILDI (kullanıcı: “şikayetler ve öneriler sekmesini kapat”) — listede yok, dinlenmez; sorunlar 🤖 Claude'a yaz grubuna. Eski mesajlar bulutta duruyor (tools/sikayet/oku.js okur). */
-    return a};
-  function track(code,patch={}){if(code===SIK)return;const r=rooms();let x=r.find(y=>y.c===code);const isNew=!x;if(!x){x={c:code,at:Date.now(),read:0};r.unshift(x)}Object.assign(x,patch);r.sort((a,b)=>(b.at||0)-(a.at||0));put('toplanti:rooms',r.slice(0,80));
+    if(uid!==GUEST&&!a.some(x=>x.c===SIK)){let t=get('toplanti:sikr',0);if(!t){t=Date.now();put('toplanti:sikr',t)}a.push({c:SIK,at:t,read:t})}return a};
+  function track(code,patch={}){const r=rooms();let x=r.find(y=>y.c===code);const isNew=!x;if(!x){x={c:code,at:Date.now(),read:0};r.unshift(x)}Object.assign(x,patch);r.sort((a,b)=>(b.at||0)-(a.at||0));put('toplanti:rooms',r.slice(0,80));
     if(isNew)try{Chat.onTrack?.(code)}catch{}}
   const roomOf=code=>rooms().find(x=>x.c===code);
   /* listeden kaldır: dinleyiciler de kapanır — yoksa o gruba gelen her mesaj grubu listeye (ve onTrack ile buluta) geri ekliyordu (2026-12-07, asıl hata) */
@@ -87,7 +89,7 @@ const Chat=(()=>{
   function room(code){let s=R.get(code);if(s)return s;
     s={code,lim:0,msgs:new Map(),seen:new Map(),ty:new Map(),un:null,unSeen:null,unMeta:null,name:'',loaded:false,boot:Date.now(),fail:new Map()};
     for(const m of get('toplanti:msgs:'+code,[]))if(m&&m.id)s.msgs.set(m.id,m);s.name=get('toplanti:gname:'+code,'')||'';R.set(code,s);return s}
-  function watch(code,lim){const s=room(code);if(code===SIK||code===CL&&!clOn)return s;if(s.un&&s.lim>=lim)return s;s.lim=lim;
+  function watch(code,lim){const s=room(code);if(code===SIK&&uid===GUEST||code===CL&&!clOn)return s;if(s.un&&s.lim>=lim)return s;s.lim=lim;
     db().then(f=>{if(s.lim!==lim)return;try{s.un?.()}catch{}
       s.un=col(f,code,'msgs').orderBy('at','desc').limit(lim).onSnapshot({includeMetadataChanges:true},snap=>{
         const fresh=[];snap.docChanges().forEach(ch=>{if(ch.type==='removed')return;const d=ch.doc.data({serverTimestamps:'estimate'});const ct=ctlOf(d.t);if(ct){ctlAdd(s,{...ct,u:String(d.u||''),n:String(d.n||''),at:d.at?.toMillis?.()||Date.now(),mid:ch.doc.id});return}
@@ -248,7 +250,7 @@ const Chat=(()=>{
   const V={code:'',host:null,mode:'',rp:null,el:{},seenIds:new Set(),raf:0,full:false};
   /* rAF değil zamanlayıcı: arka plandaki sekmede de liste güncel kalsın (rAF orada hiç çalışmaz) */
   let chT=0;const changed=()=>{if(!Chat.onChange)return;clearTimeout(chT);chT=setTimeout(()=>{try{Chat.onChange()}catch(e){console.warn(e)}},60)};
-  function sched(code,force){if(code===V.code){V.full=V.full||force;clearTimeout(V.raf);V.raf=setTimeout(()=>{paint(V.full);V.full=false},16)}changed()}
+  function sched(code,force){if(code===SIK)setTimeout(skPaint,30);if(code===V.code){V.full=V.full||force;clearTimeout(V.raf);V.raf=setTimeout(()=>{paint(V.full);V.full=false},16)}changed()}
   const dayName=t=>{const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);if(d.toDateString()===n.toDateString())return'Bugün';if(d.toDateString()===y.toDateString())return'Dün';
     return d.toLocaleDateString('tr',{day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()?{year:'numeric'}:{}),...(Date.now()-t<6*864e5?{weekday:'long',day:undefined,month:undefined}:{})})};
   const hm=t=>new Date(t).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'});
@@ -378,7 +380,7 @@ const Chat=(()=>{
       ${!me&&group?`<div class="ch-av">${last?avatar(nm,m.u,m.u):''}</div>`:''}
       <div class="ch-bw">${!me&&group&&first?`<div class="ch-n" style="color:${nameCol(m.u)}">${esc(nm)}</div>`:''}
         <div class="ch-b" tabindex="0" aria-label="${esc((me?'Sen':nm)+': '+preview(m))}">${m.rp?`<button class="ch-rp" data-ch="jump" data-id="${esc(m.rp.i)}"><b style="color:${mine(s.msgs.get(m.rp.i)?.u)?'var(--acc)':nameCol(s.msgs.get(m.rp.i)?.u||m.rp.n||'')}">${esc(m.rp.n||'')}</b><span>${esc(m.rp.t)}</span></button>`:''}
-          ${spWrap(m,game||card?'':0,game?Games.card(m,s.code):card?cardHTML(m,me):plan?planHTML(s,m,plan):poll?pollHTML(s,m,poll):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${ment(hit(cap(m)))}</span>`:''):`<span class="ch-t">${ment(hit(m.t))}</span>${m.sp?'':vidOf(m.t)?lkvHTML(m):lpHTML(m.t)}`)}${s.code===CL?clChip(m):''}<span class="ch-meta">${pnOn?'<i class="ch-mk" title="Sabitlendi">📌</i>':''}${stOn?'<i class="ch-mk st" title="Yıldızlı">★</i>':''}${m.ed?'<i class="ch-edl" title="Düzenlendi">düzenlendi</i>':''}${m.sp===2?'<i class="ch-18">18+</i>':''}${hm(m.at)}${me?stat(s,m):''}</span></div>
+          ${spWrap(m,game||card?'':0,game?Games.card(m,s.code):card?cardHTML(m,me):plan?planHTML(s,m,plan):poll?pollHTML(s,m,poll):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${ment(hit(cap(m)))}</span>`:''):`<span class="ch-t">${ment(hit(m.t))}</span>${m.sp?'':vidOf(m.t)?lkvHTML(m):lpHTML(m.t)}`)}${s.code===CL?clChip(m):s.code===SIK?skChip(s,m):''}<span class="ch-meta">${pnOn?'<i class="ch-mk" title="Sabitlendi">📌</i>':''}${stOn?'<i class="ch-mk st" title="Yıldızlı">★</i>':''}${m.ed?'<i class="ch-edl" title="Düzenlendi">düzenlendi</i>':''}${m.sp===2?'<i class="ch-18">18+</i>':''}${hm(m.at)}${me?stat(s,m):''}</span></div>
         ${Object.keys(re).length&&!poll&&!plan?`<div class="ch-re">${Object.entries(re).map(([e,n])=>`<button data-ch="re" data-id="${m.id}" data-e="${e}" class="${mineRe===e?'on':''}" aria-label="${e} ${n}${mineRe===e?', senin tepkin':''}">${e}${n>1?`<i>${n}</i>`:''}</button>`).join('')}</div>`:''}</div>
       <div class="ch-act"><button data-ch="qr" data-id="${m.id}" aria-label="Tepki ver">${ti('smile')}</button><button data-ch="reply" data-id="${m.id}" aria-label="Yanıtla">${ti('reply')}</button></div></div>`}
   /* ── bağlantı önizlemesi (Notlar'daki linkCard gibi; WhatsApp/Discord kartı): mesajdaki ilk adres → kapak, site, başlık, açıklama.
@@ -541,8 +543,8 @@ const Chat=(()=>{
       ${dm?'':`${signed?`<button class="ch-hb" data-ch="addp" aria-label="Arkadaş ekle" data-tip="Arkadaşlarını ekle">${ti('add')}</button>`:''}<button class="ch-hb" data-ch="invite" aria-label="Bağlantıyı kopyala" data-tip="Bağlantıyı kopyala">${ic('copy')}</button>`}
       ${dm?'':`<button class="ch-hb ch-vch" data-tbh="vc" data-ch="vc" aria-label="Sesli oda" data-tip="Sesli oda — istediğin zaman gir çık">🔊<i></i></button>`}<button class="ch-hb ch-mdb" data-tbh="media" data-ch="media" aria-label="Medya geçmişi" data-tip="Medya geçmişi — fotoğraflar, bağlantılar, dosyalar">🖼️</button><button class="ch-hb" data-tbh="search" data-ch="search" aria-label="Sohbette ara" data-tip="Sohbette ara (Ctrl+F)">${ti('search')}</button><button class="ch-hb ch-mo" data-ch="more" aria-label="Diğer: yıldızlı, sabitlenen, görünüm" data-tip="Yıldızlı · sabitlenen · görünüm">⋯</button><button class="ch-hb ch-cl" data-tbh="voice" data-ch="voice" aria-label="Sesli ara" data-tip="Sesli ara">${ic('mic')}</button><button class="ch-hb pri ch-cl" data-tbh="call" data-ch="call" aria-label="Görüntülü ara" data-tip="Görüntülü ara">${ic('video')}</button>
       <div class="ch-sr" hidden><span>${ti('search')}</span><input type="search" placeholder="Sohbette ara" aria-label="Sohbette ara"><output aria-live="polite"></output><button data-ch="qup" aria-label="Önceki">${ti('up')}</button><button data-ch="qdn" aria-label="Sonraki">${ti('down')}</button><button data-ch="qx" aria-label="Aramayı kapat">${ti('x')}</button></div></header>`:''}
-      <div class="ch-pinb" hidden></div><div class="ch-vcb" hidden></div><div class="ch-lw"><div class="ch-list" role="log" aria-live="polite" aria-label="Mesajlar" data-nomotion></div><button class="ch-down" data-ch="down" aria-label="En alta in" hidden>${ti('down')}<i></i></button></div>${code===CL?'<div class="cc-dock" hidden></div>':''}${composer()}`;
-    host.classList.toggle('ch-cc',code===CL);if(code===CL){const d=$('.cc-dock',host);ccWire(d);setTimeout(ccPaint,0)}
+      <div class="ch-pinb" hidden></div><div class="ch-vcb" hidden></div><div class="ch-lw"><div class="ch-list" role="log" aria-live="polite" aria-label="Mesajlar" data-nomotion></div><button class="ch-down" data-ch="down" aria-label="En alta in" hidden>${ti('down')}<i></i></button></div>${code===CL?'<div class="cc-dock" hidden></div>':''}${code===SIK?'<div class="sk-bar" hidden></div>':''}${composer()}`;
+    host.classList.toggle('ch-cc',code===CL);if(code===SIK)setTimeout(skPaint,0);if(code===CL){const d=$('.cc-dock',host);ccWire(d);setTimeout(ccPaint,0)}
     V.el={head:$('.ch-hd',host),list:$('.ch-list',host),down:$('.ch-down',host),f:$('.ch-f',host),ta:$('.ch-f textarea',host),rpb:$('.ch-rpb',host),spb:$('.ch-spb',host),edb:$('.ch-edb',host),ac:$('.ch-ac',host),rec:$('.ch-rec:not(.ch-rv)',host),rv:$('.ch-rv',host),tray:$('.ch-tray',host),pinb:$('.ch-pinb',host),vcb:$('.ch-vcb',host),err:$('.ch-err',host)};
     tbApply();
     const ta=V.el.ta,grow=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,132)+'px'};
@@ -851,7 +853,7 @@ const Chat=(()=>{
   /* ── düzenleme + sabitleme: kural değişmesin diye ayrı “işlem mesajı” (görünmez işaretli metin) olarak yazılır ──
      ⁣E⁣<id>⁣<yeni metin> = düzenle (sadece mesajın sahibi), ⁣P⁣<id> = sabitle, ⁣U⁣<id> = sabitlemeyi kaldır.
      Listede görünmez, bildirim çıkarmaz; uygulanınca ilgili mesaj değişir. */
-  const CTL='⁣',ctlOf=t=>{if(typeof t!=='string'||t[0]!==CTL)return null;const r=/^⁣([EPUWGDX])⁣([a-z0-9]{8,40})(?:⁣([\s\S]*))?$/.exec(t);return r?{k:r[1],id:r[2],t:r[3]||''}:null};
+  const CTL='⁣',ctlOf=t=>{if(typeof t!=='string'||t[0]!==CTL)return null;const r=/^⁣([EPUWGDXT])⁣([a-z0-9]{8,40})(?:⁣([\s\S]*))?$/.exec(t);return r?{k:r[1],id:r[2],t:r[3]||''}:null};
   const pinsOf=s=>{if(!s.pins){const l=get('toplanti:pins:'+s.code,[]);s.pins=new Map(Array.isArray(l)?l:[])}return s.pins};
   /* grup fotoğrafı (2026-12-10): kurallar değişmeden — kare küçük resim (≤3.9 KB dataURL) 'G' kontrol mesajıyla gider;
      meta/info.n'nin sonuna ⁣+mesaj kimliği eklenir, sonradan katılan da (mesaj penceresinin dışında kalsa) o tek mesajı okuyup görür */
@@ -879,11 +881,27 @@ const Chat=(()=>{
     const h=hidOf(SIK),add=ids.filter(x=>!h.has(x));if(add.length){put('toplanti:hid:'+SIK,[...h,...add].slice(-2000));sched(SIK)}
     setTimeout(()=>{for(const id of ids){const m=s.msgs.get(id);if(!m||m.x||!mine(m.u))continue;Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);
       db().then(f=>col(f,SIK,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()})).catch(()=>{})}},2500)}
-  function ctlAdd(s,c){if(c.k==='X'){sikDone(s,c);return}if(c.k==='D'){const o=gdOf(s);if(o.at>=c.at)return;s.gd={t:String(c.t||'').slice(0,500),at:c.at,n:c.n||''};put('toplanti:gdesc:'+s.code,s.gd);sched(s.code);try{GI?.()}catch{}return}if(c.k==='G'){const g=gpOf(s);if(g.at>=c.at)return;s.gp={t:picOK(c.t)?c.t:'',at:c.at,mid:c.mid||''};put('toplanti:gpic:'+s.code,s.gp);sched(s.code);return}if(c.k==='W'){try{window.War?.ev(s.code,c)}catch(e){console.warn('savaş',e)}return}if(c.k==='E'){s.ed=s.ed||new Map();const o=s.ed.get(c.id);if(o&&o.at>=c.at)return;s.ed.set(c.id,{t:c.t,at:c.at,u:c.u});const m=s.msgs.get(c.id);if(m){edApply(s,m);save(s)}}
+  /* 📣 Şikayetler — yönetici (2026-12-08c, kullanıcı: “beni admin yap istediğimi alayım”): her şikayette 🙋 Al / Bırak + ✓ Çözüldü (sadece yönetici).
+     Al = kontrol mesajı T (id = şikayet, metin 1/0; sadece ADMU'dan gelen sayılır) → herkes “🙋 Yönetici aldı” görür; toplanti:tk:SIKAYT.
+     Çözüldü = X (sikDone: herkesten gizlenir, yazanın uygulaması siler; X artık sadece yönetici ya da tools/sikayet aracı). Üstte .sk-bar: aldıkların + 📋 Kopyala. */
+  const tkOf=s=>s.tk||(s.tk=new Map(get('toplanti:tk:'+s.code,[])));
+  function skTake(s,c){const T=tkOf(s),o=T.get(c.id);if(o&&o.at>=c.at)return;T.set(c.id,{on:c.t!=='0',at:c.at});put('toplanti:tk:'+s.code,[...T].slice(-300));sched(s.code,true)}
+  const skIs=m=>m&&!m.x&&!/^sikayetbot/.test(m.u||'')&&typeof m.t==='string'&&m.t[0]!==CTL;
+  function skChip(s,m){if(!skIs(m))return'';const on=!!tkOf(s).get(m.id)?.on,adm=!!P()?.isAdm?.();
+    if(!adm)return on?'<span class="cl-ap ok"><span>🙋 Yönetici aldı</span></span>':'';
+    return`<span class="cl-ap sk">${on?'<span>🙋 Aldın</span>':''}<button type="button" class="${on?'no':''}" data-sk="${on?'drop':'take'}" data-id="${esc(m.id)}">${on?'Bırak':'🙋 Al'}</button><button type="button" class="no" data-sk="done" data-id="${esc(m.id)}">✓ Çözüldü</button></span>`}
+  function skList(){const s=R.get(SIK);if(!s)return[];const T=tkOf(s),h=hidOf(SIK);return[...s.msgs.values()].filter(m=>skIs(m)&&T.get(m.id)?.on&&!h.has(m.id)).sort((a,b)=>(a.at||0)-(b.at||0))}
+  function skPaint(){if(V.code!==SIK||!V.host)return;const b=$('.sk-bar',V.host);if(!b)return;const adm=!!P()?.isAdm?.(),L=adm?skList():[];
+    const h=adm?`<span>🙋 <b>Aldıkların: ${L.length}</b>${L.length?'':' — bir şikayette “🙋 Al”a dokun'}</span>${L.length?'<button type="button" class="cc-b" data-sk="copy">📋 Kopyala</button>':''}`:'';if(b._h===h)return;b._h=h;b.innerHTML=h;b.hidden=!h}
+  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-sk]');if(!b)return;e.preventDefault();e.stopPropagation();if(!P()?.isAdm?.())return;const a=b.dataset.sk,id=b.dataset.id;
+    if(a==='copy'){const t=skList().map((m,i)=>`${i+1}. ${nameOf(m)}: ${String(m.t||'').trim()}${m.f?` (📎 ${m.f.nm||'ek'})`:''}`).join('\n');navigator.clipboard?.writeText(t).then(()=>toast('📋 Aldığın '+skList().length+' şikayet kopyalandı'),()=>toast('Kopyalanamadı'));return}
+    if(a==='done'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='✓ Çözüldü'}},4000);return}sendCtl(SIK,'X',id,id);toast('✓ Çözüldü — herkesten kaldırıldı');return}
+    sendCtl(SIK,'T',id,a==='take'?'1':'0');toast(a==='take'?'🙋 Aldın — yazan kişi görür':'Bıraktın')},true);
+  function ctlAdd(s,c){if(c.k==='X'){if(c.u===ADMU||c.u===SIKBOT)sikDone(s,c);return}if(c.k==='T'){if(c.u===ADMU)skTake(s,c);return}if(c.k==='D'){const o=gdOf(s);if(o.at>=c.at)return;s.gd={t:String(c.t||'').slice(0,500),at:c.at,n:c.n||''};put('toplanti:gdesc:'+s.code,s.gd);sched(s.code);try{GI?.()}catch{}return}if(c.k==='G'){const g=gpOf(s);if(g.at>=c.at)return;s.gp={t:picOK(c.t)?c.t:'',at:c.at,mid:c.mid||''};put('toplanti:gpic:'+s.code,s.gp);sched(s.code);return}if(c.k==='W'){try{window.War?.ev(s.code,c)}catch(e){console.warn('savaş',e)}return}if(c.k==='E'){s.ed=s.ed||new Map();const o=s.ed.get(c.id);if(o&&o.at>=c.at)return;s.ed.set(c.id,{t:c.t,at:c.at,u:c.u});const m=s.msgs.get(c.id);if(m){edApply(s,m);save(s)}}
     else{const P0=pinsOf(s),o=P0.get(c.id);if(o&&o.at>=c.at)return;P0.set(c.id,{on:c.k==='P',at:c.at,u:c.u,n:c.n||''});put('toplanti:pins:'+s.code,[...P0].slice(-40))}sched(s.code)}
-  function sendCtl(code,k,id,text){const s=room(code),mid=Date.now().toString(36)+cid(8),t=(CTL+k+CTL+id+(k==='E'||k==='W'?CTL+text:'')).slice(0,4000),n=myName();
+  function sendCtl(code,k,id,text){const s=room(code),mid=Date.now().toString(36)+cid(8),t=(CTL+k+CTL+id+(k==='E'||k==='W'||k==='X'||k==='T'?CTL+text:'')).slice(0,4000),n=myName();
     ctlAdd(s,{k,id,t:text||'',at:Date.now(),u:uid,n,mid});try{window.chatDC?.(code,{t:'chat',id:mid,u:uid,n,text:t})}catch{}
-    return db().then(f=>col(f,code,'msgs').doc(mid).set({u:uid,n,t,at:FS.serverTimestamp(),re:{}})).catch(()=>toast(k==='E'?'Düzenleme kaydedilemedi — tekrar dene':k==='W'?'Savaş hamlesi gönderilemedi — internetini kontrol et':'Sabitleme kaydedilemedi'))}
+    return db().then(f=>col(f,code,'msgs').doc(mid).set({u:uid,n,t,at:FS.serverTimestamp(),re:{}})).catch(()=>toast(k==='E'?'Düzenleme kaydedilemedi — tekrar dene':k==='W'?'Savaş hamlesi gönderilemedi — internetini kontrol et':k==='X'||k==='T'?'Kaydedilemedi — internetini kontrol et':'Sabitleme kaydedilemedi'))}
   /* düzenle: yazma alanına alır (Discord gibi ↑ ile son mesajın) */
   function editStart(m){if(!m||!mine(m.u)||m.k||m.x||isGif(m.t))return;V.edit=m;setReply(null);const b=V.el.edb,ta=V.el.ta;if(b){b.hidden=false;$('span',b).textContent=preview(m)}
     ta.value=spw(m.f?cap(m):m.t,m.sp);ta.dispatchEvent(new Event('input'));ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
@@ -1427,7 +1445,7 @@ const Chat=(()=>{
   const chatLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
 
   const ptAt=(x,y)=>({getBoundingClientRect:()=>new DOMRect(x,y,0,0)});
-  return{upcoming,SIK,CL,setCl:on=>{on=!!on;if(on===clOn)return;clOn=on;if(!on&&V.code===CL)V.code=V.code;changed()},get clOn(){return clOn},clChanged:()=>{try{GI?.()}catch{}},ccDemo:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?o=>{const s=room(CL);s.pano=o.pano||{};s.ctl=o.ctl||{};for(const m of o.msgs||[])s.msgs.set(m.id,{re:{},rp:null,k:'',c:'',f:null,g:null,x:false,...m});sched(CL,true);ccPaint()}:null,moreAt:(x,y)=>{if(V.code)moreMenu(ptAt(x,y))},ptAt,mediaSheet:t=>mediaSheet(t),memo:(c,o)=>memo(c,o),planPicker:(a,o)=>planPicker(a,o),planOf,get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
+  return{upcoming,SIK,CL,setCl:on=>{on=!!on&&!CL_OFF;if(on===clOn)return;clOn=on;if(!on&&V.code===CL)V.code=V.code;changed()},get clOn(){return clOn},clChanged:()=>{try{GI?.()}catch{}},ccDemo:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?o=>{const k=o.code||CL,s=room(k);s.pano=o.pano||{};s.ctl=o.ctl||{};for(const m of o.msgs||[]){const c=ctlOf(m.t);if(c){ctlAdd(s,{...c,u:m.u,n:m.n,at:m.at,mid:m.id});continue}s.msgs.set(m.id,{re:{},rp:null,k:'',c:'',f:null,g:null,x:false,...m})}sched(k,true);ccPaint()}:null,moreAt:(x,y)=>{if(V.code)moreMenu(ptAt(x,y))},ptAt,mediaSheet:t=>mediaSheet(t),memo:(c,o)=>memo(c,o),planPicker:(a,o)=>planPicker(a,o),planOf,get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
     titleOf:k=>titleOf(room(k)),gameTx,msgs:k=>list(room(k)),get uid(){return uid},myName:()=>myName(),
     opponent:k=>{if(!isDM(k))return null;const u=k.slice(3).split('_').find(x=>x!==uid);let n='';try{n=Chat.info?.(k)?.title||''}catch{}return{u,n}},preview,mentionsMe:m=>mentMe(m),muted,chatInfo,myId:()=>uid,sendFiles,refresh:()=>{if(V.code)sched(V.code)},get code(){return V.code},onIncoming:null,onChange:null,onTrack:null,info:null,call:null,closePop,pop,get popOpen(){return!!POP},
     tb:{C:TBC,H:TBH,get:tbGet,set:tbSet,rows:tbRows,wire:tbWire},

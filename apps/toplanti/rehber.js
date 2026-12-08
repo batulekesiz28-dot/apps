@@ -43,6 +43,11 @@ const R=[
   ['Grup bilgisi ve ayarları','Sohbet başlığında grubun adına dokun: fotoğraf, ad, açıklama, medya, sessize alma, yıldızlı/sabitlenen mesajlar, katılımcılar, sohbeti temizleme, gruptan çıkma.'],
   ['Sessize alma','Grup bilgisi → Sessize al: 8 saat, 1 hafta ya da her zaman. Sessizdeki sohbetten bildirim gelmez; listede 🔕 görünür.'],
   ['Gruptan çıkma','Grup bilgisinin en altındaki “Gruptan çık” (iki kez onaylanır) ya da listede sohbete sağ tık (listeden kaldırır). Hemen ardından “Geri al” ile vazgeçebilirsin.']]],
+ ['📣','Şikayetler ve öneriler',[
+  ['Çözülen şikayetler','Bir şikayet çözülünce grupta herkesten gizlenir; senin yazdığın mesaj uygulaman açıldığında kendiliğinden silinir. Liste böylece hep güncel kalır.'],
+  ['Bu grup ne?','Herkesin listesinde en üstte duran ortak grup. Bir hata gördüysen ya da bir fikrin varsa buraya yaz; ekran görüntüsü de ekleyebilirsin.'],
+  ['Nasıl iyi bir şikayet yazılır?','Ne yaptın, ne bekledin, ne oldu? Telefon mu bilgisayar mı? Ekran görüntüsü çok yardımcı olur. Yazılanlar okunup düzeltmeler yapılır, “Yenilikler” ekranında duyurulur.'],
+  ['Silebilir miyim?','Bu grup herkesin listesinde sabit durur, silinemez. İstersen grup bilgisinden sessize alabilirsin.']]],
  ['🎨','Görünüm ve kişiselleştirme',[
   ['Kişiselleştir sekmeleri','Ayarlar → Kişiselleştir artık sekmeli: Stiller, Renk, Yazı, Şekil, Arka plan, Açılış, Diğer. Solda canlı önizleme, 🎲 “Şansıma bırak”.'],
   ['Parlaklık','Sol alttaki ☀ düğmesi: kaydırarak hızlıca ayarla. Kişiselleştir → Diğer → Parlaklık’taki kareler de artık parlaklıkla değişir.'],
@@ -62,7 +67,7 @@ const R=[
   ['Değişiklikler görünmüyor','Sayfayı Ctrl+Shift+R ile yenile (telefonda: uygulamayı kapatıp aç).'],
   ['Mikrofon/kamera çalışmıyor','Tarayıcının adres çubuğundaki kilit simgesinden izin ver. Ayarlar → Ses / Görüntü’de cihazı seç ve test et.'],
   ['Ses kötü ya da yankı var','Kulaklık kullan; Stüdyo sesi aç. Bağlantı zayıfsa Ayarlar → Bağlantı’ya bak.'],
-  ['Hâlâ olmuyor','Seni gruba ekleyen kişiye özel mesajla yaz — ekran görüntüsüyle.']]]
+  ['Hâlâ olmuyor','📣 Şikayetler ve öneriler grubuna yaz — ekran görüntüsüyle.']]]
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const low=s=>s.toLocaleLowerCase('tr');
@@ -70,7 +75,7 @@ function settings(b){
   b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>1:18</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir konuya dokun, açılsın.</p>
     <input class="in rh-q" type="search" placeholder="Rehberde ara… (ör. görüldü, stüdyo, medya)" aria-label="Rehberde ara">
     ${R.map(([e,t,it],i)=>`<section class="rh-s" data-i="${i}"><h3 class="rh-h"><span aria-hidden="true">${e}</span>${esc(t)}</h3>${it.map(([q,a])=>`<details class="rh-d"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')}
-    <p class="hint rh-no" hidden>Bu aramayla eşleşen konu yok.</p></div>`;
+    <p class="hint rh-no" hidden>Bu aramayla eşleşen konu yok. 📣 Şikayetler ve öneriler grubuna sorabilirsin.</p></div>`;
   const q=b.querySelector('.rh-q');
   q.addEventListener('input',()=>{const v=low(q.value.trim());let any=0;
     b.querySelectorAll('.rh-s').forEach(s=>{let n=0;const ht=low(s.querySelector('.rh-h').textContent);

@@ -10139,5 +10139,11 @@
   "change": "Toplantı/Claude grubu: üyelerin isteği yönetici onayından sonra işleniyor; Claude çalışırken “hazır” yazma hatası düzeldi; Claude'lar son konuşmayı, yanıt zincirini ve birbirlerinin işini görüyor, gerekirse soru soruyor; canlı görünüm Claude Code oturumuna benzetildi.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T16:48:33.453Z",
+  "change": "Toplantı: 🤖 Claude'a yaz grubu kapatıldı, 📣 Şikayetler ve öneriler geri açıldı; yönetici şikayetleri “🙋 Al” ile üstlenip “✓ Çözüldü” ile kapatabiliyor, aldıklarını kopyalayabiliyor.",
+  "scores": {},
+  "items": []
  }
 ]

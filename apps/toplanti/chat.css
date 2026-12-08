@@ -897,3 +897,7 @@ html[data-motion=off] :is(.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx.open 
 @media (max-width:640px){.cc-x{width:40px;height:40px}.cc-b,.cc-fold{height:40px}.cc-b span{display:none}.cc-b{width:40px;padding:0;justify-content:center}.cc-bd{max-height:28vh}}
 @media (prefers-reduced-motion:reduce){.cc-sp,.s-calisiyor .cc-ic{animation:none!important}}
 html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
+/* 📣 Şikayetler — yönetici: 🙋 Al / ✓ Çözüldü (balonda .cl-ap.sk) + üstte aldıkların .sk-bar (2026-12-08c) */
+.sk-bar{flex:none;display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;color:var(--ink2)}
+.sk-bar>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sk-bar b{color:var(--ink);font-weight:600}
+.cl-ap.sk{color:#3DD68C}.cl-ap.sk button:not(.no){background:#3DD68C;color:#0B0C10}

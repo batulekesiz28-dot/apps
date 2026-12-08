@@ -10253,5 +10253,24 @@
     "text": "Steam: ücretsiz CORS aracıları çöktü; aktarıcıya /steamx eklendi ama yayınlanması (wrangler deploy) kullanıcıda."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T19:40:00.000Z",
+  "change": "Toplantı: 4 benzer arayüz stili kaldırıldı; yerleşimi gerçekten değiştiren Akış, Ray, Yüzen, Odak eklendi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Denetçi: misafir kullanıcıda sohbet önce ad formu gösterdiği için “yazma kutusu çıkmadı” diyor; başlangıç rehberi “İleri” ile kapanmıyor dedi (bu değişiklikte dokunulmadı)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "Önizleme kartlarında uzun örnek mesaj üç noktayla kısalıyor (bilerek)."
+   }
+  ]
  }
 ]

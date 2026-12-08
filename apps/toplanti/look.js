@@ -30,20 +30,20 @@ const Look=(()=>{
     ['cam','Cam','Buzlu cam, ışık kenarlar, yumuşak renkler','Inter:wght@400;500;600;700'],
     ['fluent','Akıcı','Windows tarzı — ince çizgi, akrilik menü',''],
     ['neu','Yumuşak gölge','Kabarık ve çukur yüzeyler','Manrope:wght@400;500;600;700;800'],
-    ['brut','Cesur','Kalın çerçeve, sert gölge, sarı','Space+Grotesk:wght@400;500;600;700&family=Archivo+Black'],
     ['piksel','Piksel','8-bit oyun ekranı','Pixelify+Sans:wght@400;500;600;700'],
-    ['kagit','Kâğıt','Dergi sayfası — tırnaklı başlık, ince çizgi','IBM+Plex+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600;700'],
-    ['neon','Neon','Parlayan çerçeve, tarama çizgileri','Chakra+Petch:wght@400;500;600;700'],
     ['pastel','Pastel','Şeker renkler, tombul ve zıplayan','Nunito:wght@400;600;700;800&family=Baloo+2:wght@600;700;800'],
     ['terminal','Terminal','Tek aralıklı yazı, fosfor çerçeve','JetBrains+Mono:wght@400;500;600;700'],
-    ['metro','Metro','Düz karolar, ince büyük başlıklar','Open+Sans:wght@300;400;600;700']];
+    ['akis','Akış','Balon yok — Slack/Discord gibi satır satır akan mesajlar','Inter:wght@400;500;600;700'],
+    ['ray','Ray','Dar simge şeridi, üstüne gelince açılır; sohbet hep geniş',''],
+    ['yuzen','Yüzen','Her şey ayrı ada: yüzen paneller ve yazma çubuğu','Plus+Jakarta+Sans:wght@400;500;600;700'],
+    ['odak','Odak','Ortada dar sütun, liste sağda, kitap gibi büyük yazı','Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif']];
   const uiOf=()=>{const u=cfg.ui;if(u&&UIS.some(x=>x[0]===u))return u;try{return localStorage.getItem('toplanti:ui')==='klasik'?'klasik':'md3'}catch{return'md3'}};
   /* önizleme kartlarının yazı tipleri: sadece örnek harfler, AYRI adla (lkpv …) — tam yazı tipinin yerine geçmesin */
   let UPV=0;function uiPreviews(){if(UPV)return;UPV=1;const q=UIS.filter(x=>x[3]).map(x=>'family='+x[3].replace(/:wght@[^&]*/g,'').replace(/&family=/g,'&family=')).join('&');
     fetch('https://fonts.googleapis.com/css2?'+q+'&text='+encodeURIComponent("AaAyşeGörüşelim mi?Olur, 9'da!MesajKatıl>")+'&display=swap').then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkuipv';
       st.textContent=css.replace(/font-family:\s*'([^']+)'/g,(m,f)=>`font-family:'lkpv ${f}'`);document.head.append(st)}).catch(()=>{UPV=0})}
   const secUI=()=>`<div class="lk-uis">${UIS.map(([k,n,d])=>{const on=uiOf()===k;return`<button type="button" class="lk-ui" data-lk="ui" data-v="${k}" aria-pressed="${on}" aria-label="${n} — ${d}">
-      <div class="uk-pv" data-ui="${k}" aria-hidden="true"><em class="ukaa">Aa</em><div class="ukh"><i class="uka"></i>Ayşe</div><p class="ukm">Görüşelim mi?</p><p class="ukm me">Olur, 9'da!</p><div class="ukf"><span class="uki">Mesaj</span><span class="ukb">Katıl</span></div></div>
+      <div class="uk-pv" data-ui="${k}" aria-hidden="true"><i class="uks"><b></b><b></b><b></b></i><em class="ukaa">Aa</em><div class="ukh"><i class="uka"></i>Ayşe</div><p class="ukm">Görüşelim mi?</p><p class="ukm me">Olur, 9'da!</p><div class="ukf"><span class="uki">Mesaj</span><span class="ukb">Katıl</span></div></div>
       <span class="lk-uin"><b>${n}</b><small>${d}</small></span></button>`}).join('')}</div>`;
   const fam=k=>(FONTS.find(f=>f[0]===k)||FONTS[0])[2];
   const gf=(fs,extra='')=>'https://fonts.googleapis.com/css2?'+fs.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+(extra?'':':wght@400;500;600;700')).join('&')+extra+'&display=swap';

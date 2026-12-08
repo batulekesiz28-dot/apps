@@ -6,10 +6,11 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** Toplantı: taslak, favori emoji, arama çıkınca biter, uzaktan kontrol düzeltmesi
+**Son commit:** Toplantı: gerçekten farklı arayüz düzenleri (Akış, Ray, Yüzen, Odak)
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
-- **Sıradaki:** arayüz stillerini gerçekten farklı düzenlere çevirme (Cesur/Kağıt/Neon/Metro kaldırılacak).
+- **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
+- **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
 **Son commit:** herkesten silinen mesaj “Bu mesaj silindi” bırakmadan tamamen kaybolur.
 **Önceki commit:** 💬 Özel yanıtla — gruptaki mesaja yazanla özel sohbette alıntılı yanıt (gerçek iki hesapla uçtan uca denenmedi; arayüz yerelde denendi).

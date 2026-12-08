@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08t',d:'8 Aralık 2026',t:'Bambaşka arayüzler',items:[
+      ['🧭','Yeni düzenler','Akış (balonsuz satırlar), Ray (dar simge şeridi), Yüzen (ayrı yüzen paneller), Odak (ortada sütun, liste sağda) — Ayarlar › Kişiselleştir › Stiller.'],
+      ['🧹','Sadeleşti','Birbirine çok benzeyen Cesur, Kâğıt, Neon ve Metro kaldırıldı.']]},
     {v:'2026.12.08s',d:'8 Aralık 2026',t:'Taslak, favori emoji, düzeltmeler',items:[
       ['📝','Taslak','Yazıp sohbetten çıkarsan yazdığın kaybolmaz; listede “Taslak:” diye görünür.'],
       ['💖','Favori emojiler','Emoji panelinde bir emojiye sağ tıkla ya da basılı tut — en üstte hep elinin altında.'],

@@ -10052,5 +10052,6 @@
    "text": "Gerçek grupta (giriş + bulut) denenmedi; sayılar o cihazın gördüğü mesajlardan birikir"
   }
  ]
-}
+},
+{"at":"2026-12-08T19:00:00+03:00","change":"Toplantı: kamerası kapalı olanlar Discord gibi profil fotoğrafıyla, bulanık renkli zeminde görünüyor; konuşana yeşil halka. Çizgi karakter artık isteğe bağlı (Ayarlar › Görüntü).","scores":{},"items":[{"app":"toplanti","sev":"bilgi","status":"kabul","text":"“Yapay zekâ arayüzlerini kaldırıp Material UI getirin” isteği yapılmadı: bütün tasarımı değiştirmek ve Apple sadeliği kararıyla çelişiyor."},{"app":"toplanti","sev":"bilgi","status":"open","text":"“Var olan fragman…” cümlesi yarım kaldı; ne istendiği anlaşılmadı."}]}
 ]

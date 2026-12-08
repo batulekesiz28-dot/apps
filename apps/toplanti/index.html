@@ -181,7 +181,7 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 .tile.off video{opacity:0}
 .tile .av{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}
 .tile.off .av{opacity:1}
-/* konuşan avatar (S.tk, varsayılan açık; html.tk-off kapatır) */
+/* konuşan avatar (S.tk===true ile açılır; varsayılan Discord tarzı fotoğraf — html.tk-off) */
 .tkr{display:none;width:min(48%,170px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)) drop-shadow(0 0 calc(var(--tl,0) * 22px) color-mix(in srgb,var(--acc) 55%,transparent))}
 html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{display:none}
 .strip .tkr{width:min(52%,64px)}
@@ -249,8 +249,14 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .tile::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ok);opacity:0;pointer-events:none}.tile.hi::after{animation:tHi 1.6s ease}
 @keyframes tHi{20%{opacity:1}60%{opacity:1}}
 /* sesle nefes alan arayüz: --tl (kutucuk), --vl (senin sesin), --vr (konuşanların sesi) */
-.tile .ava{scale:calc(1 + var(--tl,0) * .16);box-shadow:0 0 0 calc(var(--tl,0) * 14px) color-mix(in srgb,var(--acc) 34%,transparent),0 0 0 calc(var(--tl,0) * 30px) color-mix(in srgb,var(--acc) 12%,transparent)!important;transition:scale .09s linear,box-shadow .09s linear}
-.tile.talk{box-shadow:inset 0 0 0 calc(2px + var(--tl,0) * 3px) var(--acc),0 0 calc(var(--tl,0) * 26px) color-mix(in srgb,var(--acc) 45%,transparent)}
+/* Discord tarzı (2026-12-08): kamera kapalıyken kişinin renginden/fotoğrafından bulanık zemin + yuvarlak fotoğraf, konuşunca net yeşil halka */
+.tile .avbg{position:absolute;inset:0;overflow:hidden;background:var(--abg,var(--bg2))}
+.tile .avbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42))}
+.tile .avbg img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(28px) saturate(1.3);opacity:.85}
+.tile .av>.ava,.tile .av>.tkr{position:relative}
+.tile .ava{box-shadow:0 0 0 4px rgba(0,0,0,.22)!important;transition:box-shadow .12s}
+.tile.talk .ava{box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 0 6px #23a55a,0 0 calc(10px + var(--tl,0) * 18px) rgba(35,165,90,.55)!important}
+.tile.talk{box-shadow:inset 0 0 0 2px #23a55a}
 .ci-av::after{inset:calc(-3px - var(--vr,0) * 5px);box-shadow:0 0 0 2px var(--ok),0 0 calc(var(--vr,0) * 16px) color-mix(in srgb,var(--ok) 60%,transparent)}
 .cisl{box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 calc(var(--vl,0) * 3px) color-mix(in srgb,var(--ok) 55%,transparent),0 0 calc(var(--vr,0) * 22px) color-mix(in srgb,var(--ok) 35%,transparent);transition:box-shadow .09s linear}
 .cb[data-a=mic]:not(.off) svg.i{scale:calc(1 + var(--vl,0) * .22);filter:drop-shadow(0 0 calc(var(--vl,0) * 8px) var(--ok));transition:scale .09s linear}
@@ -409,7 +415,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261212a"></script>
 <script src="look.js?v=20261212t"></script>
-<script src="news.js?v=20261212cl"></script>
+<script src="news.js?v=20261212dc"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="chat.js?v=20261212cm"></script>
@@ -492,6 +498,7 @@ const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).joi
 const avatar=(n,k,u)=>{const ph=u&&typeof People!=='undefined'?People.ph(u):'',du=u&&/^[A-Za-z0-9]{20,40}$/.test(u)?` data-u="${u}"`:'';if(ph)return`<div class="ava pic"${du}><img src="${esc(ph)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;const [r,g,b]=hue(k||n);return`<div class="ava"${du} style="background:rgb(${r} ${g} ${b})">${esc(initials(n))}</div>`};
 
 /* ── ayarlar ── */
+const avBack=(n,k,u)=>{const ph=u&&typeof People!=='undefined'?People.ph(u):'';if(ph)return`<div class="avbg"><img src="${esc(ph)}" alt="" referrerpolicy="no-referrer"></div>`;const [r,g,b]=hue(k||n);return`<div class="avbg" style="--abg:rgb(${Math.round(r*.55)} ${Math.round(g*.55)} ${Math.round(b*.55)})"></div>`};
 /* konuşan avatar: kamera kapalıyken kutucukta sesle ağzı oynayan karakter (Zoom avatarlarından esinlendi; tamamen yerel çizim, ağ trafiği yok).
    Görünüş kişinin uid'inden (yoksa adından) türetilir → herkes aynı kişiyi aynı karakterle görür. Ağız/kaş/sallanma kutucuğun --tl ses seviyesinden (CSS). */
 const talker=(n,key)=>{let h=0;for(const c of String(key||n))h=(h*31+c.charCodeAt(0))>>>0;const [r,g,b]=HUES[h%HUES.length],sh=(h>>>4)%4,ey=(h>>>7)%2,bd=-((h>>>9)%40)/10;
@@ -504,7 +511,7 @@ const talker=(n,key)=>{let h=0;for(const c of String(key||n))h=(h*31+c.charCodeA
     <ellipse class="tk-ck" cx="34" cy="76" rx="8" ry="5"/><ellipse class="tk-ck" cx="86" cy="76" rx="8" ry="5"/><g class="tk-br"><path d="M35 44 q9 -6 18 0"/><path d="M67 44 q9 -6 18 0"/></g>
     <g class="tk-ey">${eyes}</g><path class="tk-sm" d="M50 83 q10 8 20 0"/><g class="tk-mo"><ellipse cx="60" cy="85" rx="12" ry="8" fill="#2A0E18"/><ellipse cx="60" cy="90" rx="6.5" ry="3.2" fill="#FF7A8C"/></g></g></svg>`};
 const S=Object.assign({ns:'ai',ec:'auto',aq:'hq',camQ:720,scrMode:'motion',scrRes:1080,mic:'',cam:'',spk:''},lsg('toplanti:cfg',{}));
-document.documentElement.classList.toggle('tk-off',S.tk===false);
+document.documentElement.classList.toggle('tk-off',S.tk!==true);
 const save=()=>lss('toplanti:cfg',S);
 const NSM=[['off','Kapalı','Mikrofon olduğu gibi gider.'],['std','Standart','Hafif model (RNNoise) arka plan uğultusunu siler; zayıf bilgisayarda bile akıcı.'],
   ['ai','Yapay zekâ','Klavye, fan, trafik, köpek, kafe uğultusu… arka plan seslerini yapay zekâ ayıklar; sesin doğal kalır.'],
@@ -862,7 +869,7 @@ function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');
   for(const x of L_){const t=tileEl(x.k),el=t.el,fresh=!el.parentNode;
     el.classList.toggle('me',x.k==='me');el.classList.toggle('mirror',x.k==='me');el.classList.toggle('scr',!!x.scr);el.classList.toggle('mine-scr',x.k==='me:s');if(x.w)Watch.mount(el);
     el.classList.toggle('off',!x.s);setSrc(t,x.s);t.lvl=x.lvl;
-    const av=$('.av',el),ak=x.p?.id||'me',au=x.me?People.uid:x.p?.st?.uid,an=x.name+ak+(au?People.ph(au).length:0);if(av.dataset.n!==an){av.dataset.n=an;av.innerHTML=avatar(x.name,ak,au)+talker(x.name,au||x.name)}
+    const av=$('.av',el),ak=x.p?.id||'me',au=x.me?People.uid:x.p?.st?.uid,an=x.name+ak+(au?People.ph(au).length:0);if(av.dataset.n!==an){av.dataset.n=an;av.innerHTML=avBack(x.name,ak,au)+avatar(x.name,ak,au)+talker(x.name,au||x.name)}
     $('.tag',el).innerHTML=`${x.df?ic('headOff'):x.mic?'':ic('micOff')}<span>${esc(x.lbl)}</span>`;
     $('.st',el).textContent=x.k==='me:s'?(F==='me:s'?'':'Ekranın paylaşılıyor'):(x.stt||'');
     $('.fs',el).hidden=!x.scr&&!x.w;el.title=x.scr?'Çift tıkla: büyüt / küçült':'';const ta=$('.ta',el);if(ta){ta.hidden=!x.scr;$('[data-a=rcq]',ta).hidden=!!x.me}
@@ -1214,7 +1221,7 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
   else if(SH.tab==='gor'){b.innerHTML=`${pg&&!C.in?'<div class="st-cv"><video id="stv" playsinline autoplay muted></video><p id="stve" hidden></p></div>':''}<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
       <p class="hint">${S.camQ==1080?'Daha net ama daha çok internet harcar (≈3,8 Mbit/sn kişi başı).':'Dengeli: net ve az internet (≈1,8 Mbit/sn kişi başı).'}</p>
-      <div class="opt" style="margin-top:14px"><div><b>🙂 Konuşan avatar</b><small>Kamerası kapalı olanlar fotoğraf yerine sesle ağzı oynayan, göz kırpan bir karakter olarak görünür. Herkesin karakteri ona özeldir; sadece senin ekranında çizilir, internet harcamaz.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk!==false}" aria-label="Konuşan avatar"></button></div>`}
+      <div class="opt" style="margin-top:14px"><div><b>🙂 Konuşan avatar</b><small>Kapalıyken kamerası kapalı olanlar profil fotoğrafıyla görünür, konuşunca yeşil halka yanar. Açarsan fotoğraf yerine sesle ağzı oynayan bir karakter çıkar.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk===true}" aria-label="Konuşan avatar"></button></div>`}
   else if(SH.tab==='ekr'){const q=scrQ();b.innerHTML=`<span class="lb">Ne paylaşacaksın?</span><div class="seg" role="group" aria-label="Paylaşım türü"><button data-sm="motion" aria-pressed="${S.scrMode==='motion'}">Akıcı · 60 kare/sn</button><button data-sm="fast" aria-pressed="${S.scrMode==='fast'}">Oyun · 120 kare/sn</button><button data-sm="detail" aria-pressed="${S.scrMode==='detail'}">Net yazı · 30 kare/sn</button></div>
       <span class="lb">Çözünürlük</span><div class="seg" role="group" aria-label="Çözünürlük">${SRES.map(([h,n])=>`<button data-sr="${h}" aria-pressed="${S.scrRes===h}">${n}</button>`).join('')}</div>
       <p class="hint" id="srH">${esc(scrHint())}</p>
@@ -1317,7 +1324,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='wmu'){Chat.closePop();Watch.sheet(true)}
   else if(a==='kick'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Emin misin?';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Çıkar';b.classList.remove('arm')}},3500);return}kick(b.dataset.k)}
   else if(a==='vtx'){const on=lsg('toplanti:vtx',1)===0;lss('toplanti:vtx',on?1:0);shPaint();toast(on?'📝 Sesli mesajların yazıya dökülecek':'Sesli mesaj dökümü kapalı')}
-  else if(a==='tk'){S.tk=S.tk===false;save();document.documentElement.classList.toggle('tk-off',S.tk===false);shPaint();toast(S.tk!==false?'🙂 Konuşan avatar açık':'Konuşan avatar kapalı')}
+  else if(a==='tk'){S.tk=S.tk!==true;save();document.documentElement.classList.toggle('tk-off',S.tk!==true);shPaint();toast(S.tk===true?'🙂 Konuşan avatar açık':'Konuşan avatar kapalı')}
   else if(a==='sp3'){S.sp3=!S.sp3;save();applyVol();shPaint();toast(S.sp3?'🎧 360° ses açık — herkesin sesi ekrandaki yerinden gelir (kulaklıkla)':'360° ses kapalı')}
   else if(a==='abt')abTest()
   else if(a==='wstop'){Chat.closePop();Watch.stop()}

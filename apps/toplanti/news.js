@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08u',d:'8 Aralık 2026',t:'Adaya dokun → görüşme',items:[
+      ['📞','Her zaman görüşmeye','Üstteki görüşme adasına (ya da süresine) dokununca her zaman anında görüşmeye dönersin — görüşmedeyken ana ekrana adres değişmeden geçtiysen de.']]},
     {v:'2026.12.08t',d:'8 Aralık 2026',t:'Bambaşka arayüzler',items:[
       ['🧭','Yeni düzenler','Akış (balonsuz satırlar), Ray (dar simge şeridi), Yüzen (ayrı yüzen paneller), Odak (ortada sütun, liste sağda) — Ayarlar › Kişiselleştir › Stiller.'],
       ['🧹','Sadeleşti','Birbirine çok benzeyen Cesur, Kâğıt, Neon ve Metro kaldırıldı.']]},

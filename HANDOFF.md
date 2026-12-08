@@ -12,7 +12,8 @@
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
 - **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
-**Son commit:** herkesten silinen mesaj “Bu mesaj silindi” bırakmadan tamamen kaybolur.
+**Son commit:** görüşme adasına dokununca her zaman görüşmeye dönülür (aynı adres hatası düzeltildi).
+**Önceki commit:** herkesten silinen mesaj “Bu mesaj silindi” bırakmadan tamamen kaybolur.
 **Önceki commit:** 💬 Özel yanıtla — gruptaki mesaja yazanla özel sohbette alıntılı yanıt (gerçek iki hesapla uçtan uca denenmedi; arayüz yerelde denendi).
 **Önceki commit:** grupta kısmi görüldü (iki tikin biri mavi), tepkiden sonra “Görüldü” kaybolmuyor, büyük emoji balonsuz.
 **Önceki commit:** 💨 herkesten silinen mesaj tozlara ayrılıp uçar; telefonda basılı tutma menüsü altta, taşmıyor; basılı tutma küresi/halkaları kaldırıldı.

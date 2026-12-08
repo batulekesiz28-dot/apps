@@ -10272,5 +10272,19 @@
     "text": "Önizleme kartlarında uzun örnek mesaj üç noktayla kısalıyor (bilerek)."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T18:40:00.000Z",
+  "change": "Toplantı: görüşme adasına dokununca her zaman görüşmeye dönülür.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Adaya basınca bazen görüşmeye dönülmüyordu (adres aynı kalınca)",
+    "fix": "goCall() aynı adreste route() çağırır"
+   }
+  ]
  }
 ]

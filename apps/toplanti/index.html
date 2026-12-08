@@ -420,7 +420,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261213j"></script>
 <script src="look.js?v=20261214d"></script>
-<script src="news.js?v=20261214e"></script>
+<script src="news.js?v=20261214f"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="chat.js?v=20261214c"></script>
@@ -1132,7 +1132,7 @@ function ringback(on){if(on===!!RB.t)return;if(!on){clearInterval(RB.t);RB.t=0;R
 function miniBar(){const show=C.in||!!C.isl,call=!!$('.call');let b=$('#cisl');document.body.classList.toggle('has-cisl',show);document.body.classList.toggle('ci-call',show&&call);
   if(!show){ringback(false);if(b&&!b.classList.contains('out')){b.classList.add('out');setTimeout(()=>{if(!(C.in||C.isl))b.remove()},RM()?0:240)}clearInterval(C.islT);C.islT=0;return}
   if(!b||b.classList.contains('out')){b?.remove();b=document.createElement('div');b.id='cisl';b.className='cisl';b.setAttribute('role','region');b.setAttribute('aria-label','Süren görüşme');
-    b.innerHTML=`<div class="ci-m"><button class="ci-r" data-a="cisl"><span class="ci-av"></span><span class="ci-t"><b></b><span aria-live="polite"></span></span></button><i class="ci-mo" hidden>${ic('micOff')}</i><span class="ci-tm" id="ciT"></span>
+    b.innerHTML=`<div class="ci-m"><button class="ci-r" data-a="cisl"><span class="ci-av"></span><span class="ci-t"><b></b><span aria-live="polite"></span></span></button><i class="ci-mo" hidden>${ic('micOff')}</i><span class="ci-tm" id="ciT" data-a="cisl"></span>
       <button class="ci-b hang" data-a="leave" aria-label="Görüşmeyi bitir" data-tip="Görüşmeyi bitir">${ic('leave')}</button></div>
       <div class="ci-x"><div><div class="ci-xr"><span class="ci-w"></span><button class="ci-b" data-a="invite" aria-label="Davet bağlantısını kopyala" data-tip="Bağlantıyı kopyala" hidden>${ic('copy')}</button><button class="ci-b" data-a="mic"></button><button class="ci-b" data-a="cam"></button><button class="ci-b" data-a="cisgo"></button><button class="ci-b" data-a="pip" aria-label="Küçük pencerede aç" data-tip="Küçük pencere — başka işe geçince görüşme üstte kalır">${ic('pip')}</button><button class="ci-b" data-a="cismin" aria-label="Adayı küçült" data-tip="Küçült — sadece süre kalsın">${ic('up')}</button></div></div></div>`;
     document.body.prepend(b);b._k='';
@@ -1358,12 +1358,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='sfx')Sfx.open(b);
   else if(a==='tohome'){Sfx.close(true);location.hash=''}
   else if(a==='tocall')location.hash='oda='+C.code;
-  else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(C.in&&!$('.call'))location.hash='oda='+C.code;return}if($('.call')){is?.classList.toggle('open')}else location.hash='oda='+C.code}
+  else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(!$('.call'))goCall();return}if($('.call')){is?.classList.toggle('open')}else goCall()}
   else if(a==='pip'){pipOpen()}
   else if(a==='arena'){Arena.toggle()}
   else if(a==='studio'){S.studio=!S.studio;save();if(L.raw)buildMic().catch(()=>{});P.forEach(tuneSenders);paintDock();shPaint();Bil.play(S.studio?'on':'off');toast(S.studio?'Stüdyo ses açık ✨ — sesin yakın, net ve temiz gidiyor':'Stüdyo ses kapalı')}
   else if(a==='cismin'){const is=$('#cisl');is?.classList.remove('open');lss('toplanti:cislmin','1');miniBar();document.activeElement?.blur?.();toast('Ada küçüldü — büyütmek için üstteki süreye dokun')}
-  else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if($('.call')){Sfx.close(true);location.hash=''}else location.hash='oda='+C.code}
+  else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if($('.call')){Sfx.close(true);location.hash=''}else goCall()}
   else if(a==='rejoin'||a==='cback'){const b=C.back;C.back=null;backBar();const h='oda='+(b?b.c:C.code);if(b)C.direct={c:b.c,dm:b.dm||'',v:b.v?1:0};/* adres zaten aynıysa (yenileme sonrası) hashchange olmaz */if(location.hash.slice(1)===h)route();else location.hash=h}
   else if(a==='cbackx'){C.back=null;backBar()}
   else if(a==='ink'){const k=b.closest('.tile')?.dataset.k;if(k)Ink.toggle(k)}
@@ -1433,6 +1433,9 @@ function leave(o={}){const dur=Math.floor((Date.now()-C.t0)/1000),dmk=C.dm||'',n
     <div class="row">${C.mode==='end'?'':`<button class="btn pri" data-a="rejoin">Yeniden katıl</button>`}<button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 
 /* ── yönlendirme: #oda=KOD → hazırlık; boş → ana sayfa ── */
+/* adaya / çubuğa dokununca HER ZAMAN görüşmeye dön (2026-12-08n, kullanıcı: “adaya bastığım an geri döneceğim”): adres zaten #oda=<kod> ise
+   (görüşmedeyken ana ekrana adres değişmeden geçildiyse) hashchange olmuyordu → hiçbir şey olmuyordu; şimdi doğrudan route() */
+function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');const h='oda='+C.code;if(location.hash.slice(1)===h)route();else location.hash=h}
 function route(){Chat.closePop();const h=location.hash;
   if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
   const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}

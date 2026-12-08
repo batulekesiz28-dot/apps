@@ -309,3 +309,6 @@ Kullanıcı: “bir gruptaki mesajı başka özel sohbette cevaplama”. WhatsAp
 
 ## 2026-12-08 — Silinen mesaj iz bırakmaz
 Kullanıcı: “mesajlar silinince ‘bu mesaj silindi’ yerine direkt yok olsun”. WhatsApp'tan farklı olarak silinen mesaj hiç gösterilmez.
+
+## 2026-12-08 — Adaya dokun = görüşmeye dön
+Kullanıcı (sert uyarı): “adaya bastığım an aramaya geri döneceğim, ayrı sekme değil”. Ada görüşme dışındayken her dokunuşta görüşme ekranını açar; adres aynı olsa bile.

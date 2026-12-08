@@ -10384,5 +10384,29 @@
     "text": "#cgo/goBar ve CSS'i silindi; goCall sağlamlaştırması duruyor. 12 senaryo geçti."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T00:30:00+03:00",
+  "change": "Toplantı toparlama 1: görüşmeye katılma tek fonksiyonda (goOda), boştayken saniyede 20 kez dönen döngü durdu, kullanılmayan kod silindi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "11 ayrı yerde `C.direct=…;location.hash='oda='+…` vardı; adres zaten aynıysa hiçbir şey olmuyordu (adaya basınca dönmeme hatasının kökü bu sınıftı). Hepsi goOda(c,d) → zaten o görüşmedeysen goCall, adres aynıysa route()."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "srTick (aynı oda yankı algılama) açılışta başlıyor ve uygulama açık kaldıkça 50 ms'de bir dönüyordu → artık enter'da başlar, ayrılınca srReset ile durur."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ölü kod: goStage, chat.js readers, look.js secIntro/IAI + intro tıklama dalı + .lk-ia CSS (Açılış seçicisi 2026-12-08'de kaldırılmıştı)."
+   }
+  ]
  }
 ]

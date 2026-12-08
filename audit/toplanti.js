@@ -8,7 +8,7 @@ const opt={pc:lane!=='tel',tel:lane!=='pc',chat:!arg.includes('--no-chat'),call:
 const CH=[process.env.CHROME,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome','/usr/bin/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p=>p&&fs.existsSync(p));
 if(!CH){console.error('Chrome bulunamadı (CHROME ortam değişkeniyle ver).');process.exit(2)}
 const PORT=9300+Math.floor(Math.random()*400),dir=fs.mkdtempSync(path.join(os.tmpdir(),'tpden-'));
-const ch=spawn(CH,['--headless=new',`--remote-debugging-port=${PORT}`,`--user-data-dir=${dir}`,'--window-size=1500,1000','--autoplay-policy=no-user-gesture-required','--use-fake-ui-for-media-stream','--no-first-run','about:blank'],{stdio:'ignore'});
+const ch=spawn(CH,[...(process.getuid?.()===0?['--no-sandbox']:[]),'--headless=new',`--remote-debugging-port=${PORT}`,`--user-data-dir=${dir}`,'--window-size=1500,1000','--autoplay-policy=no-user-gesture-required','--use-fake-ui-for-media-stream','--no-first-run','about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{let ws,id=0;const W=new Map();
   try{let t;for(let i=0;i<50;i++){try{t=(await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find(x=>x.type==='page');if(t)break}catch{}await sleep(200)}

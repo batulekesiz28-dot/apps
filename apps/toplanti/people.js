@@ -253,11 +253,11 @@ const People=(()=>{
   /* o.voice → sesli arama: kamera kapalı girer (karşı taraf da kamerasız katılır, sonra açabilir) */
   function call(k,o={}){const v=o.voice?1:0;
     /* zaten bu sohbetin görüşmesindeysen yeni oda/kart açma — görüşmeye dön (kullanıcı: “çıkıp arayınca yeni sohbet açma”) */
-    if(C.in&&(C.dm===k||C.code===k||C.isl?.dm===k)){try{goCall()}catch{location.hash='oda='+C.code}return}
+    if(C.in&&(C.dm===k||C.code===k||C.isl?.dm===k)){goCall();return}
     if(!C.in&&C.back&&C.back.dm===k&&Date.now()<C.back.until&&(typeof backWatch==='undefined'||backWatch.list?.length)){C.direct={c:C.back.c,dm:k,v:C.back.v?1:0};const h='oda='+C.back.c;C.back=null;try{backBar()}catch{}if(location.hash.slice(1)===h)route();else location.hash=h;return}if(String(k).startsWith('dm:')){const code=newCode(),u=String(k).slice(3).split('_').find(x=>x!==ST.user?.uid);
       Chat.send(k,v?'Sesli arama':'Görüntülü arama',null,{k:'call',c:code});
       if(typeof Bil!=='undefined'&&ntOf(u)){Bil.ping(ntOf(u),{key:'call',gap:5e3,title:`${ST.me?.n||C.name||"Arkadaşın"} arıyor`,body:(v?'Sesli':'Görüntülü')+' arama · Toplantı — açmak için dokun',prio:5,tags:[v?'telephone_receiver':'video_camera'],url:site()+'#oda='+code,icon:ST.me?.ph});C.outRing={t:ntOf(u),c:code,n:ST.me?.n||C.name||'Arkadaşın'}}C.direct={c:code,n:nameOf(u)||Chat.titleOf(k),u,v,st:stOf(u),dm:k};location.hash='oda='+code}
-    else{if(!o.room)Chat.send(k,v?'Sesli toplantı':'Görüntülü toplantı',null,{k:'call',c:k});C.direct={c:k,n:Chat.titleOf(k),grp:1,v};location.hash='oda='+k}} /* o.room: kalıcı sesli oda (Discord gibi) — kimse çalınmaz, kart gitmez */
+    else{if(!o.room)Chat.send(k,v?'Sesli toplantı':'Görüntülü toplantı',null,{k:'call',c:k});goOda(k,{n:Chat.titleOf(k),grp:1,v})}} /* o.room: kalıcı sesli oda (Discord gibi) — kimse çalınmaz, kart gitmez */
 
   /* ── gelen mesaj / arama ── */
   const hubOK=()=>{try{return parent!==window&&parent.HUB?.alert}catch{return null}};
@@ -272,7 +272,7 @@ const People=(()=>{
     if(m.k==='call'&&/^[A-Z0-9]{6}$/.test(m.c)&&Date.now()-m.at<45e3&&!(C.in&&C.code===m.c)){const n=nameOf(m.u)||m.n||'Biri';
       if(dnd){toast(`Cevapsız ${v?'sesli ':''}arama: ${n} (Rahatsız etmeyin açık)`,'Geri ara',()=>call(k,{voice:v}));return}
       if(dm)return ring(k,m);
-      toast(`${n} “${Chat.titleOf(k)}” grubunda ${v?'sesli ':''}toplantı başlattı`,'Katıl',()=>{C.direct={c:m.c,v:v?1:0};location.hash='oda='+m.c});return}
+      toast(`${n} “${Chat.titleOf(k)}” grubunda ${v?'sesli ':''}toplantı başlattı`,'Katıl',()=>goOda(m.c,{v:v?1:0}));return}
     const mt=!!Chat.mentionsMe?.(m);if(dnd&&!mt)return; /* @bahsetme rahatsız etmede de gelir (Discord gibi) */
     if(!mt&&Chat.muted?.(k))return; /* sessize alınmış sohbet (Grup bilgisi › Bildirimleri sessize al) — WhatsApp gibi @bahsetme yine gelir */
     const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');B?.stackClear?.(ntag(dm,k));return}
@@ -292,9 +292,9 @@ const People=(()=>{
       <div class="rg-b"><span><button class="rb off" data-rg="no" aria-label="Reddet">${ic('leave')}</button><small>Reddet</small></span><span><button class="rb ok" data-rg="yes" aria-label="Katıl">${ic(v?'mic':'video')}</button><small>Katıl</small></span></div></div>`;
     document.body.append(bg);if(!RM())$('.rg',bg).animate([{opacity:0,scale:.9,translate:'0 16px'},{opacity:1,scale:1,translate:'0 0'}],{duration:380,easing:'cubic-bezier(.2,1.2,.3,1)'});
     RG={bg,k,m,t:setTimeout(()=>{stopRing();toast(`Cevapsız ${v?'sesli ':''}arama: ${n}`,'Geri ara',()=>call(k,{voice:v}))},45e3),snd:typeof Bil!=='undefined'?Bil.ring({title:n+' arıyor',body:(v?'Sesli':'Görüntülü')+' arama · açmak için dokun',icon:ph(u)&&/^https:/.test(ph(u))?ph(u):undefined,url:site()+'#oda='+m.c,when:()=>away()&&!hubSeen()&&!viaPush(true)}):tone()};
-    bg.addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;const yes=b.dataset.rg==='yes';stopRing();if(yes){C.direct={c:m.c,v:v?1:0,dm:k};location.hash='oda='+m.c}});
+    bg.addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;const yes=b.dataset.rg==='yes';stopRing();if(yes)goOda(m.c,{v:v?1:0,dm:k})});
     setTimeout(()=>$('[data-rg=yes]',bg)?.focus(),60);
-    if(away()&&hubOK())try{parent.HUB.alert({ic:v?'📞':'📹',img:ph(u)||undefined,t:n+' arıyor',sub:(v?'Sesli':'Görüntülü')+' arama · Toplantı',acts:[['Katıl',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}stopRing();C.direct={c:m.c,v:v?1:0,dm:k};location.hash='oda='+m.c},1],['Reddet',()=>stopRing()]],ms:40000,sound:true,key:'tp-call'})}catch{}}
+    if(away()&&hubOK())try{parent.HUB.alert({ic:v?'📞':'📹',img:ph(u)||undefined,t:n+' arıyor',sub:(v?'Sesli':'Görüntülü')+' arama · Toplantı',acts:[['Katıl',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}stopRing();goOda(m.c,{v:v?1:0,dm:k})},1],['Reddet',()=>stopRing()]],ms:40000,sound:true,key:'tp-call'})}catch{}}
   function stopRing(){if(!RG)return;clearTimeout(RG.t);RG.snd?.();const bg=RG.bg;RG=null;if(RM())bg.remove();else{bg.style.pointerEvents='none';bg.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});setTimeout(()=>bg.remove(),190)}}
   /* zil: iki tonlu kısa melodi, 3 sn'de bir (WebAudio; dosya yok) */
   function tone(){let ctx;try{ctx=new AudioContext()}catch{return null}let on=true;
@@ -415,7 +415,7 @@ const People=(()=>{
     return`<h2 class="hm-h">Yaklaşan</h2>`+l.map(x=>{const d=new Date(x.at),live=x.c&&now>x.at-15*60e3&&now<x.at+3*3600e3;
       return`<div class="hm-r hm-up"><span class="hm-cal" aria-hidden="true"><small>${d.toLocaleDateString('tr',{month:'short'}).replace('.','')}</small><b>${d.getDate()}</b></span><span class="hm-rt"><b>${esc(x.ti)}</b><small>${esc(d.toLocaleDateString('tr',{weekday:'long'}))} ${esc(d.toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'}))} · ${esc(x.title||'')}${x.my==='🤔'?' · belki':''}</small></span>
         ${live?`<button class="btn pri" data-upj="${x.c}" data-upk="${esc(x.k)}">Katıl</button>`:`<button class="btn sec" data-upo="${esc(x.k)}">Sohbet</button>`}</div>`}).join('')}
-  document.addEventListener('click',e=>{const j=e.target.closest('[data-upj]');if(j){C.direct={c:j.dataset.upj,dm:j.dataset.upk.startsWith('dm:')?j.dataset.upk:''};location.hash='oda='+j.dataset.upj;return}
+  document.addEventListener('click',e=>{const j=e.target.closest('[data-upj]');if(j){goOda(j.dataset.upj,{dm:j.dataset.upk.startsWith('dm:')?j.dataset.upk:''});return}
     const o=e.target.closest('[data-upo]');if(o){openChat(o.dataset.upo);return}
     const pl=e.target.closest('[data-plh]');if(!pl)return;const rs=Chat.rooms().slice(0,8);if(!rs.length){toast('Önce bir sohbet aç ya da arkadaş ekle — plan bir sohbete gönderilir.');return}
     const p=Chat.pop(`<div class="pm" role="menu"><b class="pm-h">Hangi sohbete gönderilsin?</b>${rs.map(r=>`<button role="menuitem" data-plk="${esc(r.c)}">${esc(Chat.titleOf(r.c)||'Sohbet')}</button>`).join('')}</div>`,pl,'pmp',false);
@@ -590,7 +590,7 @@ const People=(()=>{
       const r=p.querySelector('input');r.addEventListener('input',()=>{L.cfg.br=+r.value;L.set({br:+r.value})});p.querySelector('[data-bri]').addEventListener('click',()=>{r.value=1;L.set({br:1})});setTimeout(()=>r.focus(),30)}
     else if(a==='set')location.hash='ayarlar'+(b.dataset.t?'/'+b.dataset.t:'');
     else if(a==='home')go('');
-    else if(a==='rjoin')location.hash='oda='+b.dataset.k;
+    else if(a==='rjoin')goOda(b.dataset.k);
     else if(a==='voice')call(dmKey(u),{voice:1});
     else if(a==='vcall')call(dmKey(u));
     else if(a==='accept')accept(u);
@@ -616,14 +616,14 @@ const People=(()=>{
     else if(a==='winv'){ST.inv=newCode();invPaint();copyInv()}
     else if(a==='wcopy')copyInv();
     else if(a==='wshare'){try{await navigator.share({title:'Toplantı',text:'Toplantıya katıl:',url:link(ST.inv)})}catch{}}
-    else if(a==='wgo'){const n=$('#wjn')?.value.trim();if(n){C.name=n;lss('toplanti:name',n)}C.direct={c:ST.inv};location.hash='oda='+ST.inv}});
+    else if(a==='wgo'){const n=$('#wjn')?.value.trim();if(n){C.name=n;lss('toplanti:name',n)}goOda(ST.inv,{})}});
   document.addEventListener('submit',async e=>{const f=e.target;
     if(f.classList.contains('sb-add')){e.preventDefault();const i=$('#faq'),m=$('#fam'),v=i.value;if(!v.trim()){i.focus();return}m.textContent='Aranıyor…';m.className='msg';
       try{const u=await resolve(v);await request(u);i.value='';m.textContent=''}catch(er){console.warn(er);m.textContent=er.code?'İstek gönderilemedi. İnternetini kontrol et.':er.message;m.className='msg err'}}
     else if(f.classList.contains('sb-join')){e.preventDefault();$('[data-a=join]',f)?.click()}
     else if(f.classList.contains('wj')){e.preventDefault();const v=$('#wjc').value,k=parseCode(v),m=$('#wjm'),n=$('#wjn').value.trim();
       if(!k){m.textContent=v.trim()?'Bu bir toplantı bağlantısı ya da 6 haneli kod değil.':'Önce bağlantıyı ya da kodu yapıştır.';m.className='msg err';$('#wjc').focus();return}
-      if(n){C.name=n;lss('toplanti:name',n)}const ch=/sohbet=/i.test(v);if(!ch)C.direct={c:k};location.hash=(ch?'sohbet=':'oda=')+k}});
+      if(n){C.name=n;lss('toplanti:name',n)}if(/sohbet=/i.test(v))location.hash='sohbet='+k;else goOda(k,{})}});
   /* sağ tık: grubu listeden kaldır · arkadaşlıktan çıkar */
   /* boş yere sağ tık = ⋯ menüsü (kullanıcı isteği): sohbette sohbetin ⋯ menüsü, başka yerde kısa genel menü. Yazı, bağlantı, görsel, mesaj ve kendi menüsü olan yerler tarayıcıya/kendi menüsüne kalır */
   const NOCM='input,textarea,select,a,img,video,audio,canvas,iframe,[contenteditable],.ch-b,.ch-m .ch-bw,.sb-r,.ch-pop,.sh-bg,.pcard-bg,.ch-vw,.ms-bg,.memo-bg,.stage,.dock,.cisl,.tile,pre,code,.ch-tx';

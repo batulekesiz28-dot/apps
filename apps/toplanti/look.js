@@ -198,10 +198,6 @@ const Look=(()=>{
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
   /* sekmeli, sade düzen (kullanıcı: “her şey çok karmaşık”): bir anda tek sekme, solda/üstte tek canlı önizleme */
   const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['ap','Arka plan','🌌'],['dg2','Diğer','⚙️']];
-  /* açılış animasyonu seçimi (intro.js: Intro.STY, tercih toplanti:intro) — dokununca seçilir ve hemen önizlenir */
-  const IAI={lumen:'✹',cizgi:'≈',kose:'✦',cekirdek:'✺',tarama:'▮',toz:'✧',murekkep:'✎',rnd:'🎲',off:'⏻'};
-  function secIntro(){const I=window.Intro;if(!I)return '';const v=I.pref(),c=(k,n,d)=>`<button type="button" class="lk-ia" data-lk="intro" data-v="${k}" aria-pressed="${v===k}"><i aria-hidden="true">${IAI[k]||'✦'}</i><b>${n}</b><small>${d}</small></button>`;
-    return `<div class="lk-ias">${I.STY.map(([k,n,d])=>c(k,n,d)).join('')}${c('rnd','Rastgele','Her açılışta başka biri')}${c('off','Kapalı','Uygulama hemen açılır')}</div>`}
   let LT=(()=>{try{const v=sessionStorage.getItem('toplanti:lkt')||'st';return v==='ac'?'st':v}catch{return'st'}})();
   const sec=(t,h,body,hw)=>`<section class="lk-s" data-tab="${t}"><h3>${h}</h3>${hw||''}${body}</section>`;
   function paintSet(el){fontPreviews();uiPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set" data-t="${LT}">
@@ -227,7 +223,7 @@ const Look=(()=>{
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
     else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
-    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='intro'){const I=window.Intro;if(!I)return;I.setPref(v);t.closest('.lk-ias')?.querySelectorAll('[data-lk=intro]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));if(v!=='off')I.play(v==='rnd'?undefined:v)}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
+    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});
 

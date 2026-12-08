@@ -284,7 +284,6 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     for(const[k,n]of mem){const t=readAt(s,k,m);if(t){read.push([k,n,t]);continue}const o=onAt(k),sv=s.seen.get(k);
       if(o>=m.at||(sv&&sv.at>=m.at-1500))dlv.push([k,n,o>=m.at&&o-m.at<150e3?m.at:0]);else wait.push([k,n])}
     read.sort((a,b)=>a[2]-b[2]);return{n:mem.length,read,dlv,wait,all:mem.length>0&&read.length===mem.length}}
-  function readers(s,m){return rcpt(s,m).read.map(([k,n,t])=>[n,t])}
   /* mesaj bilgisi (WhatsApp “Bilgi”): kim gördü / kime iletildi, saatleriyle */
   function msgInfo(code,id){const s=room(code),m=s?.msgs.get(id);if(!m)return;closePop();document.querySelector('.ch-mhs')?.remove();
     const bg=document.createElement('div');bg.className='ch-mhs ch-mi';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Mesaj bilgisi');
@@ -358,7 +357,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     for(const r of rooms()){const s=R.get(r.c)||(r.c===V.code?room(r.c):null);if(!s)continue;
       for(const m of s.msgs.values()){if(m.x)continue;const P0=m.t?.[0]==='\u2065'&&planOf(m.t);if(!P0)continue;const my=m.re?.[uid];if(!(my==='✅'||my==='🤔'))continue;
         for(const [k,t0,t1,msg] of [['a',P0.at-10*60e3,P0.at-60e3,'10 dk sonra başlıyor'],['b',P0.at,P0.at+5*60e3,'Başladı']]){const key=k+m.id;if(seen[key]||now<t0||now>t1)continue;seen[key]=now;ch=true;
-          const go=()=>{if(P0.c){C.direct={c:P0.c,dm:isDM(r.c)?r.c:''};location.hash='oda='+P0.c}else if(P()?.openChat)P().openChat(r.c)};
+          const go=()=>{if(P0.c){goOda(P0.c,{dm:isDM(r.c)?r.c:''})}else if(P()?.openChat)P().openChat(r.c)};
           try{Bil.play?.('notify')}catch{}toast(`📅 ${P0.ti} · ${msg}`,P0.c?'Katıl':'Aç',go);
           if(document.visibilityState!=='visible'&&!(typeof Bil!=='undefined'&&Bil.pushOK))try{Bil.show(`📅 ${P0.ti}`,msg+(P0.c?' — dokun, katıl':''),{tag:'tp-pl'+m.id,url:P0.c?site()+'#oda='+P0.c:site()})}catch{}}}}
     if(ch){for(const k in seen)if(now-seen[k]<3*864e5)o[k]=seen[k];put('toplanti:plseen',o)}}
@@ -1547,7 +1546,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     else if(a==='qx')search(false);else if(a==='qup')qGo(1);else if(a==='qdn')qGo(-1);
     else if(a==='view'){const m=room(V.code).msgs.get(id);if(m?.f)viewer(V.code,m)}
     else if(a==='dl'){const m=room(V.code).msgs.get(id);if(m?.f)download(V.code,m.f)}
-    else if(a==='join'){if(typeof C!=='undefined')C.direct={c:b.dataset.c,v:b.dataset.v?1:0,dm:isDM(V.code)?V.code:''};location.hash='oda='+b.dataset.c}
+    else if(a==='join')goOda(b.dataset.c,{v:b.dataset.v?1:0,dm:isDM(V.code)?V.code:''})
     else if(a==='rename'){if(POP?.classList.contains('ch-rnp')){closePop();return}rename(b)}
     else if(a==='addp')P()?.invitePick?.(V.code,b);
     else if(a==='back'){if(typeof People!=='undefined'&&People.go)People.go('');else location.hash=''}

@@ -10372,5 +10372,17 @@
     "text": "Ada → görüşme: goCall örten pencereleri kapatır, yan sohbeti kapatır, 120/600 ms sonra görüşme görünmüyorsa adresi düzeltip callUI ile baştan çizer (adres olayı yutulsa bile). Ada z 130. Yeni #cgo şeridi. 135 senaryo (bilgisayar, dar, telefon; 9 ekran × 5 dokunuş; route bozuk senaryosu dahil) geçti."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T23:55:00+03:00",
+  "change": "Toplantı: yeşil “Görüşmeye dön” şeridi kaldırıldı (kullanıcı istemedi); adaya dokununca görüşmeye dönüş aynen kalıyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "#cgo/goBar ve CSS'i silindi; goCall sağlamlaştırması duruyor. 12 senaryo geçti."
+   }
+  ]
  }
 ]

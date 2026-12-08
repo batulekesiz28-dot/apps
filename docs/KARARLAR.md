@@ -319,4 +319,4 @@ Kullanıcı: “arama kısmında bir sürü bug var: çıkınca dönememe, çık
 ## 2026-12-08 — Material + Ray
 Kullanıcı: “Ray modu ile Material'ı birleştir, çok iyi olurlar; sol üste buton ekle, isteyenler Ray'i kapatabilsin”. Ray artık her stilin üstüne binen ayrı bir düzen (varsayılan açık); stil listesinden çıktı.
 - **Toplantı.exe hep güncel (2026-12-08, kullanıcı: “adaya basınca aramaya dönmüyor, eski ekran gösteriyor”):** EXE tepsiye gizlenince/küçülünce WebView2'ye gizli olduğunu söyler (sayfa arkada sayılır → yeni sürüm gelince görüşme/kayıt yokken sessizce yenilenir); uzun gizlilikten dönünce ve EXE ikinci kez açılınca da yeni sürüm kontrolü yapılır. Görüşmedeyken asla yenilenmez.
-- **Görüşmeye dönüş (2026-12-08, kullanıcı: “yukardan sarkan yeşil bir şey olsun, basınca aramaya döneyim”):** Görüşme sürerken başka ekrandaysan adanın altında yeşil “Görüşmeye dön” şeridi sarkar; ada ve şerit görüşme ekranını her durumda açar (örten pencereler kapanır). Görüşme ekranında şerit yok.
+- **Görüşmeye dönüş (2026-12-08):** Adaya dokununca görüşme ekranı her durumda açılır (örten pencereler kapanır). Yeşil sarkan şerit denendi, kullanıcı “kaldır” dedi — YOK.

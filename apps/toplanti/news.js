@@ -7,8 +7,7 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.08z',d:'8 Aralık 2026',t:'Yeşil “Görüşmeye dön” şeridi',items:[
-      'Görüşme sürerken başka bir ekrana geçince adanın altından yeşil bir şerit sarkar: dokun, doğrudan görüşme ekranına dönersin.',
+    {v:'2026.12.08z',d:'8 Aralık 2026',t:'Ada her zaman görüşmeye götürür',items:[
       'Adaya (kişinin adına, süreye ya da fotoğrafa) dokunmak da görüşmeye götürür; bir şey araya girerse görüşme ekranı baştan çizilir, eski ekranda kalmaz.',
       'Ada artık her şeyin üstünde durur, hiçbir pencere onu örtmez.'
     ]},

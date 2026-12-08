@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10a',d:'10 Aralık 2026',t:'Arkadaşların Steam’ine bak',items:[
+      ['🎮','Steam profilin arkadaşlarına açık','Bir arkadaşının fotoğrafına dokun → “Steam profili ve başarımlar”: seviyesi, rozetleri, oyunları ve her oyundaki başarımları.'],
+      ['🔒','İstersen kapat','Ayarlar › Steam › “Arkadaşlarım görsün” anahtarı. Sadece arkadaşların görür.'],
+      ['✨','Arka plana tıklama sadeleşti','Havai fişek gibi halkalar ve kıvılcımlar yok; dokunduğun yerde kısa, yumuşak bir ışık ve sahnenin kendi tepkisi.']]},
     {v:'2026.12.09b',d:'9 Aralık 2026',t:'Steam yeniden çalışıyor',items:[
       ['🎮','Steam’e ulaşılamadı hatası düzeldi','Profilin, seviyen, rozetlerin ve oyun sayın yine görünüyor; aracı servisler kapanınca yedek yoldan okunuyor.'],
       ['🏆','Başarımlar','Steam başarım sayfasını değiştirdi; uygulama yeni sayfayı okuyor, açtığın başarımlar tarihleriyle görünüyor.']]},

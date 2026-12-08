@@ -8,11 +8,16 @@ const Steam=(()=>{
   const g=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},p=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
   const T=(m)=>{try{toast(m)}catch{}};
   const acc=()=>g('toplanti:steam',null),cache=()=>g('toplanti:steamc',{})||{};
+  /* 2026-12-10 (kullanıcı: “arkadaşlarım Steam özelliklerime profilimden baksın, başarımlarımı da görsün”): başkasının verisi sadece bellekte (MEM) */
+  const MEM={},own=id=>acc()?.id===id,cg=(id,k)=>own(id)?cache()[k]:MEM[id+k],cp=(id,k,v)=>{if(own(id))p('toplanti:steamc',{...cache(),[k]:v});else MEM[id+k]=v};
+  const share=()=>g('toplanti:steamshare',true)!==false;
+  /* profilde paylaş: bağlıyken (ya da açıkça kapatınca) People.steamSet → profil alanı sm (+ kural yayınlanmamışsa yedek kayıt) */
+  function sync(force){const a=acc(),want=a&&share()?a.id:'';if(!force&&!a)return;(typeof People!=='undefined'?People:null)?.steamSet?.(want,force)}
   const SC='https://steamcommunity.com/';
   /* ── OpenID dönüşü: ?openid.claimed_id=https://steamcommunity.com/openid/id/7656… ── */
   (()=>{try{const q=new URLSearchParams(location.search),c=q.get('openid.claimed_id')||'',m=/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/.exec(c);
     if(!q.has('openid.mode'))return;history.replaceState(null,'',location.pathname);setTimeout(()=>{location.hash='ayarlar/stm'},500);
-    if(m&&q.get('openid.mode')==='id_res'){p('toplanti:steam',{id:m[1],at:Date.now()});p('toplanti:steamc',{});setTimeout(()=>T('🎮 Steam hesabın bağlandı'),800)}
+    if(m&&q.get('openid.mode')==='id_res'){p('toplanti:steam',{id:m[1],at:Date.now()});p('toplanti:steamc',{});setTimeout(()=>T('🎮 Steam hesabın bağlandı'),800);setTimeout(()=>sync(true),4000)}
     else setTimeout(()=>T('Steam girişi iptal edildi'),800)}catch{}})();
   function openid(){const ret=location.origin+location.pathname,P={'openid.ns':'http://specs.openid.net/auth/2.0','openid.mode':'checkid_setup','openid.return_to':ret,'openid.realm':location.origin+'/',
       'openid.identity':'http://specs.openid.net/auth/2.0/identifier_select','openid.claimed_id':'http://specs.openid.net/auth/2.0/identifier_select'};
@@ -35,7 +40,7 @@ const Steam=(()=>{
   async function resolve(v){v=String(v||'').trim();let m=/(?:profiles\/)?(\d{17})\/?$/.exec(v);if(m)return m[1];
     m=/steamcommunity\.com\/id\/([\w-]{2,32})/i.exec(v);const vn=m?m[1]:/^[\w-]{2,32}$/.test(v)?v:'';if(!vn)throw new Error('biçim');
     const d=await xml(SC+'id/'+encodeURIComponent(vn)+'/?xml=1');const id=tx(d,'steamID64');if(!/^\d{17}$/.test(id))throw new Error(tx(d,'error')||'bulunamadı');return id}
-  async function load(id,force){const c=cache();if(!force&&c.prof&&c.prof.id===id&&Date.now()-c.prof.at<30*60e3)return c.prof;
+  async function load(id,force){const c0=cg(id,'prof');if(!force&&c0&&c0.id===id&&Date.now()-c0.at<30*60e3)return c0;
     const pr={id,at:Date.now(),games:[],via:''};
     const [sum,lv,bd,og]=await Promise.all(['sum','level','badges','games'].map(f=>relay(f,id)));
     if(sum?.response?.players?.[0]){const x=sum.response.players[0];Object.assign(pr,{via:'api',name:x.personaname,av:x.avatarfull,st:['Çevrimdışı','Çevrimiçi','Meşgul','Uzakta','Uyuyor','Takas arıyor','Oyun arıyor'][x.personastate|0]||'',game:x.gameextrainfo||'',since:x.timecreated?new Date(x.timecreated*1000).toLocaleDateString('tr',{year:'numeric',month:'long'}):'',url:x.profileurl,priv:x.communityvisibilitystate!==3});
@@ -54,14 +59,14 @@ const Steam=(()=>{
           const fv=doc.querySelector('.favoritegame_showcase_game'),fa=fv?.querySelector('.showcase_item_detail_title a'),fapp=(/\/app\/(\d+)/.exec(fa?.getAttribute('href')||'')||[])[1]||'';
           if(fa&&!seen.has(fapp)){const st=[...(fv.closest('.favoritegame_showcase')||fv).querySelectorAll('.showcase_stat')].find(x=>/hour|saat/i.test(x.textContent));
             pr.games.push({app:fapp,n:fa.textContent.trim(),h:hrs(st?.querySelector('.value')?.textContent),h2:0,img:fv.querySelector('.game_capsule')?.getAttribute('src')||''})}}}catch{}}
-    p('toplanti:steamc',{...cache(),prof:pr});return pr}
-  async function ach(id,app,force){const c=cache(),k='a'+app;if(!force&&c[k]&&Date.now()-c[k].at<30*60e3)return c[k];let r=null;
+    cp(id,'prof',pr);return pr}
+  async function ach(id,app,force){const k='a'+app,c0=cg(id,k);if(!force&&c0&&Date.now()-c0.at<30*60e3)return c0;let r=null;
     const j=await relay('ach',id,app);
     if(j?.playerstats?.achievements)r={at:Date.now(),l:j.playerstats.achievements.map(a=>({n:a.name||a.apiname,d:a.description||'',ok:a.achieved===1,t:a.unlocktime||0,ic:''}))};
     else for(const u of[`${SC}profiles/${id}/stats/${app}/achievements/?xml=1&l=turkish`,`${SC}profiles/${id}/stats/${app}/?xml=1&tab=achievements&l=turkish`]){try{const d=await xml(u);const L=[...d.querySelectorAll('achievements achievement')];if(!L.length)continue;
       r={at:Date.now(),l:L.map(a=>({n:tx(a,'name'),d:tx(a,'description'),ok:a.getAttribute('closed')==='1',t:+tx(a,'unlockTimestamp')||0,ic:tx(a,a.getAttribute('closed')==='1'?'iconClosed':'iconOpen')}))};break}catch{}}
     if(!r)try{r=ssrAch(await txt(`${SC}profiles/${id}/stats/${app}/achievements/`),app)}catch{}
-    if(!r)throw new Error('yok');p('toplanti:steamc',{...cache(),[k]:r});return r}
+    if(!r)throw new Error('yok');cp(id,k,r);return r}
   /* Steam'in yeni başarım sayfası (2026): XML yerine <script id="valve-ssr-data"> içinde React Query verisi — şema (schema_v2) + oyuncunun açtıkları (user_achievements) */
   function ssrAch(h,app){const m=/<script[^>]*id="valve-ssr-data"[^>]*>([\s\S]*?)<\/script>/.exec(h||'');if(!m)return null;
     const Q=JSON.parse(JSON.parse(m[1]).renderContext.queryData).queries||[],q=k=>Q.find(x=>Array.isArray(x.queryKey)&&x.queryKey.includes(k))?.state?.data;
@@ -78,34 +83,47 @@ const Steam=(()=>{
       <button type="button" class="btn pri stm-go" data-stm="openid">${logo} Steam ile giriş yap</button></div>
       <p class="hint stm-or">ya da profil bağlantını / kullanıcı adını yaz</p><form class="stm-f"><input class="in" maxlength="120" placeholder="steamcommunity.com/id/kullaniciadi" aria-label="Steam profil bağlantısı ya da kullanıcı adı" autocomplete="off" spellcheck="false"><button class="btn sec">Bağla</button></form><p class="stm-err" role="alert"></p>
       <p class="hint">Şifren uygulamaya hiç gelmez: giriş Steam’in kendi sayfasında olur, buraya yalnızca Steam kimlik numaran döner. Bilgilerin görünmesi için Steam’de <b>Profil › Profili düzenle › Gizlilik ayarları</b>’nda “Profilim” ve “Oyun ayrıntıları” <b>Herkese açık</b> olmalı. Bağlantı sadece bu cihazda tutulur.</p></div>`;return}
-    B.innerHTML=`<div class="stm"><div class="stm-load">Steam’den bilgiler alınıyor…</div></div>`;load(a.id).then(paint,e=>err(e))}
-  function err(e){if(!B)return;const priv=/private|gizli/i.test(String(e?.message));B.innerHTML=`<div class="stm"><div class="stm-hero"><span class="stm-lg" aria-hidden="true">${logo}</span><h3>${priv?'Profilin gizli':'Steam’e ulaşılamadı'}</h3>
-      <p>${priv?'Steam’de Profil › Profili düzenle › Gizlilik ayarları’nda “Profilim” ve “Oyun ayrıntıları”nı Herkese açık yap, sonra Yenile.':'İnternetini kontrol et ya da biraz sonra Yenile’ye bas. (Steam bazen aracı servisleri kısa süre engelliyor.)'}</p>
-      <div class="stm-acts"><button type="button" class="btn pri" data-stm="ref">Yenile</button><button type="button" class="btn sec" data-stm="un">Bağlantıyı kaldır</button></div></div></div>`}
-  function paint(pr){if(!B)return;const G=pr.games||[];
-    B.innerHTML=`<div class="stm"><div class="stm-pf"><img class="stm-av" src="${esc(pr.av)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><div class="stm-pt"><b>${esc(pr.name||'Steam')}</b><small>${esc(pr.game?'🎮 '+pr.game:pr.st||'')}${pr.since?' · '+esc(pr.since)+'’den beri':''}</small></div>
+    B.innerHTML=`<div class="stm"><div class="stm-load">Steam’den bilgiler alınıyor…</div></div>`;load(a.id).then(pr=>paint(pr),e=>err(e))}
+  function err(e,box=B,mine=true,id=acc()?.id){if(!box)return;const priv=/private|gizli/i.test(String(e?.message));box.innerHTML=`<div class="stm" data-id="${esc(id)}"><div class="stm-hero"><span class="stm-lg" aria-hidden="true">${logo}</span><h3>${priv?(mine?'Profilin gizli':'Steam profili gizli'):'Steam’e ulaşılamadı'}</h3>
+      <p>${priv?(mine?'Steam’de Profil › Profili düzenle › Gizlilik ayarları’nda “Profilim” ve “Oyun ayrıntıları”nı Herkese açık yap, sonra Yenile.':'Bu kişinin Steam profili herkese açık değil — oyunları ve başarımları görünmüyor.'):'İnternetini kontrol et ya da biraz sonra Yenile’ye bas. (Steam bazen aracı servisleri kısa süre engelliyor.)'}</p>
+      <div class="stm-acts"><button type="button" class="btn pri" data-stm="ref">Yenile</button>${mine?'<button type="button" class="btn sec" data-stm="un">Bağlantıyı kaldır</button>':''}</div></div></div>`}
+  function paint(pr,box=B,mine=true){if(!box)return;const G=pr.games||[];
+    box.innerHTML=`<div class="stm" data-id="${esc(pr.id)}"><div class="stm-pf"><img class="stm-av" src="${esc(pr.av)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><div class="stm-pt"><b>${esc(pr.name||'Steam')}</b><small>${esc(pr.game?'🎮 '+pr.game:pr.st||'')}${pr.since?' · '+esc(pr.since)+'’den beri':''}</small></div>
         <a class="sb-ib stm-ext" href="${esc(pr.url||SC+'profiles/'+pr.id)}" target="_blank" rel="noopener noreferrer" aria-label="Steam’de aç" data-tip="Steam’de aç">↗</a></div>
-      ${pr.priv?'<p class="stm-warn">Profilin herkese açık değil — oyunlar ve başarımlar görünmeyebilir. Steam › Gizlilik ayarları › Herkese açık.</p>':''}
+      ${pr.priv?`<p class="stm-warn">${mine?'Profilin herkese açık değil — oyunlar ve başarımlar görünmeyebilir. Steam › Gizlilik ayarları › Herkese açık.':'Bu profil herkese açık değil — oyunlar ve başarımlar görünmeyebilir.'}</p>`:''}
       <div class="stm-k"><div><small>Seviye</small><b>${h(pr.level)}</b></div><div><small>Rozet</small><b>${h(pr.badges)}</b></div><div><small>Oyun</small><b>${h(pr.ngames)}</b></div>${pr.xp!=null?`<div><small>XP</small><b>${pr.xp.toLocaleString('tr')}</b></div>`:''}</div>
-      <h3 class="stm-h">${pr.via==='api'?'En çok oynadıkların':'En çok oynadıkların (son 2 hafta)'}</h3>
+      <h3 class="stm-h">${mine?'En çok oynadıkların':'En çok oynadıkları'}${pr.via==='api'?'':' (son oynananlar)'}</h3>
       ${G.length?`<div class="stm-gl">${G.map(x=>`<div class="stm-g" data-app="${esc(x.app)}"><div class="stm-gr">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:'<i></i>'}<div class="stm-gt"><b>${esc(x.n)}</b><small>${fmtH(x.h)} toplam${x.h2?` · son 2 haftada ${fmtH(x.h2)}`:''}</small></div>${x.app?`<button type="button" class="btn sm sec" data-stm="ach" data-app="${esc(x.app)}">Başarımlar</button>`:''}</div><div class="stm-al" hidden></div></div>`).join('')}</div>`
-        :`<p class="hint">Oyun bilgisi görünmüyor. Son iki haftada oynamadıysan ya da “Oyun ayrıntıları” gizliyse liste boş kalır.</p>`}
-      <div class="stm-acts"><button type="button" class="btn sec" data-stm="ref">Yenile</button><button type="button" class="lnk" data-stm="un">Bağlantıyı kaldır</button></div>
-      <p class="hint stm-n">${pr.via==='api'?'Bilgiler Steam Web API’den.':'Bilgiler Steam’in herkese açık profilinden. Tüm oyun listesi ve tam başarım listesi için aktarıcıya Steam API anahtarı eklenebilir (tools/push-relay).'} Steam “ödüller” (puan dükkânı) bilgisini dışarı vermiyor; seviye, rozet ve başarımlar gösteriliyor.</p></div>`}
-  async function achShow(btn){const g=btn.closest('.stm-g'),box=g.querySelector('.stm-al'),app=btn.dataset.app;if(!box.hidden&&box.dataset.ok){box.hidden=true;btn.textContent='Başarımlar';return}
+        :`<p class="hint">${mine?'Oyun bilgisi görünmüyor. Son iki haftada oynamadıysan ya da “Oyun ayrıntıları” gizliyse liste boş kalır.':'Oyun bilgisi görünmüyor — son zamanlarda oynamamış ya da oyun ayrıntıları gizli.'}</p>`}
+      ${mine?`<label class="stm-sh"><input type="checkbox" data-stm="share"${share()?' checked':''}><span><b>Arkadaşlarım görsün</b><small>Profil kartında “Steam profili” düğmesi çıkar; oyunlarına ve başarımlarına bakabilirler.</small></span></label>`:''}
+      <div class="stm-acts"><button type="button" class="btn sec" data-stm="ref">Yenile</button>${mine?'<button type="button" class="lnk" data-stm="un">Bağlantıyı kaldır</button>':''}</div>
+      ${mine?`<p class="hint stm-n">${pr.via==='api'?'Bilgiler Steam Web API’den.':'Bilgiler Steam’in herkese açık profilinden. Tüm oyun listesi ve tam başarım listesi için aktarıcıya Steam API anahtarı eklenebilir (tools/push-relay).'} Steam “ödüller” (puan dükkânı) bilgisini dışarı vermiyor; seviye, rozet ve başarımlar gösteriliyor.</p>`:''}</div>`}
+  async function achShow(btn){const g=btn.closest('.stm-g'),box=g.querySelector('.stm-al'),app=btn.dataset.app,id=btn.closest('.stm')?.dataset.id||acc()?.id;if(!box.hidden&&box.dataset.ok){box.hidden=true;btn.textContent='Başarımlar';return}
     box.hidden=false;box.innerHTML='<p class="hint">Başarımlar yükleniyor…</p>';btn.textContent='Gizle';
-    try{const r=await ach(acc().id,app);const L=[...r.l].sort((a,b)=>(b.ok-a.ok)||(b.t-a.t)),n=L.filter(x=>x.ok).length,pc=L.length?Math.round(n*100/L.length):0;box.dataset.ok=1;
+    try{const r=await ach(id,app);const L=[...r.l].sort((a,b)=>(b.ok-a.ok)||(b.t-a.t)),n=L.filter(x=>x.ok).length,pc=L.length?Math.round(n*100/L.length):0;box.dataset.ok=1;
       box.innerHTML=`<div class="stm-ap"><b>${n} / ${L.length}</b><span>başarım · %${pc}</span><i style="--p:${pc}%"></i></div><ul class="stm-a">${L.map(x=>`<li class="${x.ok?'ok':''}">${x.ic?`<img src="${esc(x.ic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<span class="stm-ai" aria-hidden="true">${x.ok?'🏆':'🔒'}</span>`}<div><b>${esc(x.n)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}${x.ok&&x.t?`<time>${new Date(x.t*1000).toLocaleDateString('tr',{day:'numeric',month:'short',year:'numeric'})}</time>`:''}</div></li>`).join('')}</ul>`}
-    catch{box.innerHTML='<p class="hint">Bu oyunun başarımları alınamadı — oyunda başarım yoksa ya da “Oyun ayrıntıları” gizliyse görünmez.</p>'}}
+    catch{box.dataset.ok='';box.innerHTML='<p class="hint">Bu oyunun başarımları alınamadı — oyunda başarım yoksa ya da “Oyun ayrıntıları” gizliyse görünmez.</p>'}}
+  /* arkadaşın Steam'i: profil kartındaki “Steam profili” → pencere (sadece okuma: yenile + başarımlar) */
+  function show(id,name){if(!/^\d{17}$/.test(id||''))return;document.querySelector('.stm-bg')?.remove();
+    const bg=document.createElement('div');bg.className='sh-bg stm-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',(name||'')+' Steam profili');
+    bg.innerHTML=`<div class="sh stm-sh0"><div class="sh-h"><h2>${logo} ${esc(name?name+' · Steam':'Steam')}</h2><button type="button" class="sd-x" data-stm="x" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="sh-b"><div class="stm"><div class="stm-load">Steam’den bilgiler alınıyor…</div></div></div></div>`;
+    document.body.append(bg);const box=$('.sh-b',bg),mine=own(id),run=f=>load(id,f).then(pr=>paint(pr,box,mine),e=>err(e,box,mine,id));run();
+    const close=()=>{document.removeEventListener('keydown',kd,true);bg.remove()},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+    bg.addEventListener('click',e=>{if(e.target===bg)return close();const x=e.target.closest('[data-stm]');if(!x)return;const a=x.dataset.stm;
+      if(a==='x')close();else if(a==='ach')achShow(x);else if(a==='ref'){box.innerHTML='<div class="stm"><div class="stm-load">Yenileniyor…</div></div>';run(true)}
+      else if(a==='un'){close();location.hash='ayarlar/stm'}});
+    bg.addEventListener('change',e=>{if(e.target.matches('[data-stm=share]')){p('toplanti:steamshare',e.target.checked);sync(true);T(e.target.checked?'Arkadaşların Steam profiline bakabilir':'Steam profilin artık arkadaşlarına görünmüyor')}});
+    setTimeout(()=>$('.sd-x',bg)?.focus(),50)}
   const logo='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.04l5.35 2.21a2.83 2.83 0 0 1 1.6-.49h.16l2.38-3.45v-.05a3.77 3.77 0 1 1 3.77 3.77h-.09l-3.39 2.42v.13a2.83 2.83 0 0 1-5.6.58L2.4 14.6A10 10 0 1 0 12 2zm-4.28 15.17-1.23-.51a2.13 2.13 0 1 0 1.16-2.9l1.27.53a1.57 1.57 0 1 1-1.2 2.88zm9.82-7.88a2.51 2.51 0 1 0-2.51 2.51 2.51 2.51 0 0 0 2.51-2.51zm-4.39 0a1.89 1.89 0 1 1 1.88 1.88 1.88 1.88 0 0 1-1.88-1.88z"/></svg>';
   function settings(b){B=b;shell();if(b._stm)return;b._stm=1;
     b.addEventListener('submit',async e=>{const f=e.target.closest('.stm-f');if(!f)return;e.preventDefault();const i=$('input',f),er=$('.stm-err',b),btn=$('button',f);if(!i.value.trim())return;
       btn.disabled=true;btn.textContent='Aranıyor…';er.textContent='';
-      try{const id=await resolve(i.value);p('toplanti:steam',{id,at:Date.now()});p('toplanti:steamc',{});T('🎮 Steam hesabın bağlandı');shell()}
+      try{const id=await resolve(i.value);p('toplanti:steam',{id,at:Date.now()});p('toplanti:steamc',{});T('🎮 Steam hesabın bağlandı');shell();sync(true)}
       catch(x){btn.disabled=false;btn.textContent='Bağla';er.textContent=x.message==='biçim'?'Bunu tanıyamadım — profil bağlantını (steamcommunity.com/id/… ya da /profiles/…) yapıştır.':'Bu kullanıcı bulunamadı ya da Steam’e ulaşılamadı. Bağlantıyı kontrol et.'}});
     b.addEventListener('click',e=>{const x=e.target.closest('[data-stm]');if(!x||!b.contains(x))return;const a=x.dataset.stm;
-      if(a==='openid')openid();else if(a==='un'){if(confirm('Steam bağlantısı kaldırılsın mı?')){p('toplanti:steam',null);p('toplanti:steamc',null);shell()}}
-      else if(a==='ref'){const ac=acc();if(!ac)return shell();B.innerHTML='<div class="stm"><div class="stm-load">Yenileniyor…</div></div>';load(ac.id,true).then(paint,err)}
-      else if(a==='ach')achShow(x)})}
-  return{settings,get linked(){return!!acc()},openid}})();
+      if(a==='openid')openid();else if(a==='un'){if(confirm('Steam bağlantısı kaldırılsın mı?')){p('toplanti:steam',null);p('toplanti:steamc',null);shell();sync(true)}}
+      else if(a==='ref'){const ac=acc();if(!ac)return shell();B.innerHTML='<div class="stm"><div class="stm-load">Yenileniyor…</div></div>';load(ac.id,true).then(pr=>paint(pr),e=>err(e))}
+      else if(a==='ach')achShow(x)});
+    b.addEventListener('change',e=>{if(e.target.matches('[data-stm=share]')){p('toplanti:steamshare',e.target.checked);sync(true);T(e.target.checked?'Arkadaşların Steam profiline bakabilir':'Steam profilin artık arkadaşlarına görünmüyor')}})}
+  return{settings,show,sync,get id(){return acc()?.id||''},get linked(){return!!acc()},openid}})();
 window.Steam=Steam;

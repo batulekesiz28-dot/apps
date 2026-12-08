@@ -19,7 +19,19 @@ const People=(()=>{
   const otherOf=k=>String(k).slice(3).split('_').find(x=>x!==me())||'';
   /* adres aynıysa hashchange olmaz → sayfa değişmezdi (ör. ana ekrandan aynı DM'ye dönüş, bildirimden açış): o zaman yönlendirmeyi elle çalıştır */
   const go=h=>{h=String(h).replace(/^#/,'');if(location.hash.replace(/^#/,'')===h){if(typeof route==='function')route()}else location.hash=h};
-  const norm=d=>({n:String(d?.n||'').slice(0,40),h:String(d?.h||''),hd:d?.hd&&String(d.hd).toLowerCase()===String(d?.h||'')?String(d.hd):String(d?.h||''),ph:/^(data:image\/|https:\/\/)/.test(d?.ph||'')?String(d.ph):'',on:d?.on?.toMillis?.()||0,st:['busy','dnd'].includes(d?.st)?d.st:'',cl:d?.cl?.toMillis?.()||0,nt:/^tp[a-z0-9]{18,40}$/.test(d?.nt||'')?d.nt:'',gm:String(d?.gm||'').slice(0,60),ga:d?.ga?.toMillis?.()||0,gx:d?.gx?.toMillis?.()||0,aw:d?.aw===true,nc:/^#[0-9a-f]{6}$/i.test(d?.nc||'')?d.nc.toLowerCase():'',bd:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d?.bd||'')?d.bd:''});
+  const norm=d=>({n:String(d?.n||'').slice(0,40),h:String(d?.h||''),hd:d?.hd&&String(d.hd).toLowerCase()===String(d?.h||'')?String(d.hd):String(d?.h||''),ph:/^(data:image\/|https:\/\/)/.test(d?.ph||'')?String(d.ph):'',on:d?.on?.toMillis?.()||0,st:['busy','dnd'].includes(d?.st)?d.st:'',cl:d?.cl?.toMillis?.()||0,nt:/^tp[a-z0-9]{18,40}$/.test(d?.nt||'')?d.nt:'',gm:String(d?.gm||'').slice(0,60),ga:d?.ga?.toMillis?.()||0,gx:d?.gx?.toMillis?.()||0,aw:d?.aw===true,nc:/^#[0-9a-f]{6}$/i.test(d?.nc||'')?d.nc.toLowerCase():'',bd:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d?.bd||'')?d.bd:'',sm:/^\d{17}$/.test(d?.sm||'')?d.sm:''});
+  /* Steam'i arkadaşlara göster (2026-12-10): profil alanı sm (steamID64). Sunucu kuralı sm'yi henüz tanımıyorsa (docs/firestore.rules yayınlanmadıysa)
+     yedek: kişiye özgü kodlu toplanti/<stmCode>/meta/info {n:'stm:<id>:<uid ilk 8>'} — okurken uid öneki doğrulanır. */
+  const stmCode=u=>{let h=2166136261;for(const c of 'stm:'+u)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;let x=h.toString(36).toUpperCase();for(const c of u.slice(-4))x+=(c.charCodeAt(0)%36).toString(36).toUpperCase();return x.slice(-6).padStart(6,'S')};
+  async function steamSet(id,force){if(!ST.user||!ST.me)return;id=/^\d{17}$/.test(id||'')?id:'';const pub=lsg('toplanti:stmpub',null);
+    if(!force&&pub&&pub.u===me()&&pub.v===id)return;const f=await Chat.db(),u=me();
+    const fb=f.collection('toplanti').doc(stmCode(u)).collection('meta').doc('info').set({n:id?`stm:${id}:${u.slice(0,8)}`:'',at:FSV().serverTimestamp()}).then(()=>1,()=>0);
+    const pr=users(f).doc(u).update({sm:id||FSV().delete()}).then(()=>1,()=>0);
+    const [a,b]=await Promise.all([fb,pr]);if(a||b){lss('toplanti:stmpub',{u,v:id});SMC.delete(u)}}
+  const SMC=new Map();
+  async function steamOf(u){if(!u)return'';if(u===me()&&window.Steam?.id)return window.Steam.id;const p=profOf(u);if(p?.sm)return p.sm;const c=SMC.get(u);if(c&&Date.now()-c.at<5*60e3)return c.v;
+    let v='';try{const f=await Chat.db(),d=await f.collection('toplanti').doc(stmCode(u)).collection('meta').doc('info').get();const m=/^stm:(\d{17}):(.{1,8})$/.exec(d.exists?d.data().n||'':'');if(m&&m[2]===u.slice(0,8))v=m[1]}catch{}
+    SMC.set(u,{v,at:Date.now()});return v}
   /* adının rengi (WhatsApp grubundaki gibi, koyu zeminde okunur) + doğum günü */
   const NCOL=['#ff6b6b','#ff9f43','#feca57','#7bed9f','#1dd1a1','#48dbfb','#54a0ff','#a29bfe','#d6a2e8','#ff9ff3','#f8a5c2','#c8d6e5']; /* küçük harf: Firestore kuralı ^#[0-9a-f]{6}$ */
   const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -137,7 +149,7 @@ const People=(()=>{
       else{await f.collection('toplanti_req').doc(u).update({s:'no'});toast(`${r?.n||'Hesap'} reddedildi`)}}catch(e){if(b)b.disabled=false;toast('Yapılamadı: '+(e.code||e.message))}}
   function startUser(u){Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{clStart(f,u);
-      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
+      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();if(ST.me&&!ST.stmS){ST.stmS=1;setTimeout(()=>window.Steam?.sync?.(),2500)}
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
         else if(!$('.pf'))profileSheet(true);
         paint();Chat.refresh?.()},e=>console.warn('profil',e)));
@@ -213,12 +225,12 @@ const People=(()=>{
     const st=mine?(p?.gm?'🎮 '+p.gm+' oynuyor':STN[ST.me?.st||'on']||'çevrimiçi'):seenTxt(u);
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');
     bg.innerHTML=`<div class="pcard"><button class="sd-x pc-x" data-pc="x" aria-label="Kapat">${ic('x')}</button>${avatar(n,u,u)}<h2${colOf(u)?` style="color:${colOf(u)}"`:''}>${esc(n)}</h2>${p?.h?`<div class="pc-h">@${esc(p.hd||p.h)}</div>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}${bdOf(u)?`<span class="pc-bd${bdToday(u)?' on':''}">🎂 ${bdToday(u)?'Bugün doğum günü!':'Doğum günü: '+bdTxt(bdOf(u))}</span>`:''}
-      <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div>${fr&&!mine?'<button class="lnk pc-md" data-pc="media">🖼️ Medya geçmişi</button>':''}</div>`;
-    document.body.append(bg);if(!RM()){$('.pcard',bg).animate([{opacity:0,scale:.86},{opacity:1,scale:1}],{duration:340,easing:'cubic-bezier(.2,1.25,.35,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
+      <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div>${fr&&!mine?'<button class="lnk pc-md" data-pc="media">🖼️ Medya geçmişi</button>':''}${fr||mine?'<button class="lnk pc-md pc-stm" data-pc="steam" hidden>🎮 Steam profili ve başarımlar</button>':''}</div>`;
+    document.body.append(bg);let smId='';if(fr||mine)steamOf(u).then(v=>{const b=$('.pc-stm',bg);if(v&&b){smId=v;b.hidden=false}});if(!RM()){$('.pcard',bg).animate([{opacity:0,scale:.86},{opacity:1,scale:1}],{duration:340,easing:'cubic-bezier(.2,1.25,.35,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
     const close=()=>{document.removeEventListener('keydown',kd,true);if(RM()){bg.remove();return}bg.style.pointerEvents='none';$('.pcard',bg).animate([{opacity:1,scale:1},{opacity:0,scale:.92}],{duration:160,fill:'forwards'});bg.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});setTimeout(()=>bg.remove(),190)};
     const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
     bg.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(e.target===bg||b)close();if(!b)return;const a=b.dataset.pc;
-      if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u));else if(a==='media'){openChat(dmKey(u));setTimeout(()=>Chat.mediaSheet?.(),450)}});
+      if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u));else if(a==='media'){openChat(dmKey(u));setTimeout(()=>Chat.mediaSheet?.(),450)}else if(a==='steam'&&smId)window.Steam?.show(smId,mine?'':n)});
     setTimeout(()=>$('.pcard button',bg)?.focus(),60)}
   document.addEventListener('click',e=>{const a=e.target.closest('.sb-av .ava[data-u],.ch-ha .ava[data-u],.st-me .ava[data-u]');if(!a)return;e.preventDefault();e.stopPropagation();pcard(a.dataset.u)},true);
   function callState(on){if(!ST.user||!ST.me)return;Chat.db().then(f=>users(f).doc(me()).update(on?{on:FSV().serverTimestamp(),cl:FSV().serverTimestamp()}:{cl:FSV().delete()})).catch(()=>{})}
@@ -651,6 +663,6 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
   if(window.TP_DENETIM||location.hostname==='localhost')window.__ap={gate:k=>apPaint(k),admin:l=>{ST.user={uid:ADM};AP.reqs=l;home();apHome()},friends:(me,l)=>{ST.user={uid:me};ST.me={n:'Ben',h:'ben'};for(const[u,n,h]of l){ST.friends.set(u,{s:'ok',at:0});ST.prof.set(u,{n,h})}ST.tab='friends';paint()},AP};
-  return{clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
+  return{steamSet,steamOf,clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
     friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,leave,seenTxt:u=>{try{return seenTxt(u)}catch{return''}},handle:u=>ST.prof.get(u)?.hd||ST.prof.get(u)?.h||'',get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

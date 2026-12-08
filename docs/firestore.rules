@@ -139,7 +139,7 @@ service cloud.firestore {
     match /toplanti_users/{u} {
       allow get: if signed();
       allow create, update: if signed() && request.auth.uid == u && okd()
-        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'gx', 'aw', 'hd', 'nc', 'bd'])
+        && d().keys().hasOnly(['n', 'h', 'ph', 'on', 'at', 'st', 'cl', 'nt', 'gm', 'ga', 'gx', 'aw', 'hd', 'nc', 'bd', 'sm'])
         && d().n is string && d().n.size() > 0 && d().n.size() <= 40
         && d().h is string && d().h.matches('^[a-z0-9_.]{3,20}$')
         && getAfter(/databases/$(database)/documents/toplanti_handles/$(d().h)).data.u == u
@@ -160,7 +160,9 @@ service cloud.firestore {
         && (!('hd' in d()) || (d().hd is string && d().hd.lower() == d().h))
         // nc: sohbette adının rengi (#rrggbb ya da boş = otomatik), bd: doğum günü AA-GG (ya da boş)
         && (!('nc' in d()) || (d().nc is string && (d().nc == '' || d().nc.matches('^#[0-9a-f]{6}$'))))
-        && (!('bd' in d()) || (d().bd is string && (d().bd == '' || d().bd.matches('^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'))));
+        && (!('bd' in d()) || (d().bd is string && (d().bd == '' || d().bd.matches('^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'))))
+        // sm: bağlı Steam hesabı (steamID64) — arkadaşlar profil kartından Steam profiline ve başarımlara bakar
+        && (!('sm' in d()) || (d().sm is string && d().sm.matches('^[0-9]{17}$')));
 
       // Arkadaşlık: iki tarafa birlikte yazılır. Kendi listene: istek gönder (out), sana gelen isteği kabul et (ok).
       // Karşı tarafın listesine: istek bırak (in, sadece yoksa), onun isteğini kabul et (out → ok). Her iki taraf da silebilir.

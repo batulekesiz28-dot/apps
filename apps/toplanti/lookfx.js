@@ -66,7 +66,7 @@ const LookFX=(()=>{
           const k=Math.pow(.5+.5*Math.sin(t*b.f*2+b.p),3),r=b.s*(S.thumb?.5:1)*(1.6+k*2.4);c.globalAlpha=.15+.85*k;c.drawImage(glow(b.c?P.warm:P.c3,.25),b.x-r,b.y-r,r*2,r*2)}
         c.globalAlpha=1;c.globalCompositeOperation='source-over'}},
     /* Takımyıldız ağı: noktalar yavaşça süzülür, yakın olanlar çizgiyle bağlanır; fare de bir yıldız olur */
-    ag:{op:.9,hold(S,x,y,k,dt){for(const p of S.nd){const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy)+1;if(d<420){p.vx+=dx/d*dt*(80+k*240);p.vy+=dy/d*dt*(80+k*240);p.f=1}}},click(S,x,y){for(let i=0;i<4;i++){const a=R()*TAU,v=60+R()*80;S.nd.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:R()*1.6+1,f:1})}if(S.nd.length>220)S.nd.splice(0,S.nd.length-220)},init(S){S.nd=Array.from({length:Math.min(170,cnt(S,110,14))},()=>({x:R()*S.w,y:R()*S.h,vx:(R()-.5)*18,vy:(R()-.5)*18,r:R()*1.6+.8}))},
+    ag:{op:.9,hold(S,x,y,k,dt){for(const p of S.nd){const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy)+1;if(d<420){p.vx+=dx/d*dt*(80+k*240);p.vy+=dy/d*dt*(80+k*240);p.f=1}}},click(S,x,y){for(const p of S.nd){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<260){const f=(1-d/260)*120;p.vx+=dx/d*f;p.vy+=dy/d*f;p.f=1}}},init(S){S.nd=Array.from({length:Math.min(170,cnt(S,110,14))},()=>({x:R()*S.w,y:R()*S.h,vx:(R()-.5)*18,vy:(R()-.5)*18,r:R()*1.6+.8}))},
       frame(S,dt,t){const c=S.c,{w,h}=S,L=S.thumb?46:140,N=S.nd;c.clearRect(0,0,w,h);
         for(const p of N){if(p.f){const k=Math.pow(.35,dt);p.vx*=k;p.vy*=k;if(Math.hypot(p.vx,p.vy)<12){p.f=0;p.vx=(R()-.5)*18;p.vy=(R()-.5)*18}}p.x+=p.vx*dt*S.sp;p.y+=p.vy*dt*S.sp;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;{const o=inside(obs(S),p.x,p.y);if(o){const m=Math.min(p.x-o.l,o.r-p.x,p.y-o.t,o.b-p.y);if(m===p.x-o.l||m===o.r-p.x){p.vx*=-1;p.x+=p.vx>0?3:-3}else{p.vy*=-1;p.y+=p.vy>0?3:-3}}}
           if(S.mon){const dx=p.x-S.px,dy=p.y-S.py,d=Math.hypot(dx,dy);if(d<120&&d>1){p.x+=dx/d*40*dt;p.y+=dy/d*40*dt}}}
@@ -107,7 +107,7 @@ const LookFX=(()=>{
         if(S.hb){const b=S.hb,r=D*(.12+b.k*.3),g=c.createRadialGradient(b.x,b.y,0,b.x,b.y,r);g.addColorStop(0,css(P.acc,.55));g.addColorStop(1,css(P.acc,0));c.fillStyle=g;c.fillRect(0,0,w,h);if(!HD.on)S.hb=null}
         if(S.tb)S.tb=S.tb.filter(b=>{b.a-=dt*.35;if(b.a<=0)return false;const r=D*.28*(1.6-b.a*.6),g=c.createRadialGradient(b.x,b.y,0,b.x,b.y,r),col=[P.acc,P.c2,P.c3,P.warm][b.k];g.addColorStop(0,css(col,.6*b.a));g.addColorStop(1,css(col,0));c.fillStyle=g;c.fillRect(0,0,w,h);return true});c.globalCompositeOperation='source-over'}},
     /* Yağmur: eğik damlalar, yerde sıçrama, ara sıra uzakta şimşek */
-    yagmur:{op:.9,hold(S,x,y,k){S.st=k;S.sx=x},click(S,x,y){S.fl=1;for(let i=0;i<6;i++)S.sp2.push({x:x+(R()-.5)*60,y:y+(R()-.5)*20,r:R()*8,a:.8})},init(S){S.d=Array.from({length:cnt(S,420,40)},()=>this.mk(S,true));S.sp2=[];S.fl=0;S.nf=8+R()*20},mk(S,any){return{x:R()*(S.w+200)-100,y:any?R()*S.h:-R()*60,l:R()*16+10,v:R()*500+700,z:R()*.7+.3}},
+    yagmur:{op:.9,hold(S,x,y,k){S.st=k;S.sx=x},click(S,x,y){for(let i=0;i<6;i++)S.sp2.push({x:x+(R()-.5)*60,y:y+(R()-.5)*20,r:R()*8,a:.8})},init(S){S.d=Array.from({length:cnt(S,420,40)},()=>this.mk(S,true));S.sp2=[];S.fl=0;S.nf=8+R()*20},mk(S,any){return{x:R()*(S.w+200)-100,y:any?R()*S.h:-R()*60,l:R()*16+10,v:R()*500+700,z:R()*.7+.3}},
       frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);const wind=(S.mon?(S.px/w-.5)*.9:.18)*S.sp;
         S.nf-=dt;if(S.nf<0){S.fl=1;S.nf=12+R()*25}if(S.fl>0){c.fillStyle=css(P.light?P.acc:mixc(P.acc,[255,255,255],.7),S.fl*.12);c.fillRect(0,0,w,h);S.fl-=dt*(S.fl>.5?1.2:3)}
         const ob=obs(S),storm=HD.on?(S.st||0):0;if(!HD.on)S.st=0;c.lineCap='round';
@@ -119,7 +119,7 @@ const LookFX=(()=>{
         c.lineWidth=1;S.sp2=S.sp2.filter(s=>{if(s.dr){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=520*dt;s.a-=dt*1.4;if(s.a<=0)return false;c.fillStyle=css(P.ink,s.a*.6);c.fillRect(s.x,s.y,1.6,1.6);return true}
           s.r+=dt*(s.e?26:40);s.a-=dt*1.6;if(s.a<=0)return false;c.strokeStyle=css(P.ink,s.a*.5);c.beginPath();c.ellipse(s.x,s.y,s.r,s.r*(s.e?.22:.3),0,s.e?Math.PI:0,TAU);c.stroke();return true})}},
     /* Sakura: dönerek düşen kiraz çiçeği yaprakları; fare rüzgâr gibi iter */
-    sakura:{op:1,hold(S,x,y,k,dt){for(const p of S.p){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<320){const f=(1-d/320)*(60+k*260);p.kx=(p.kx||0)+(-dy/d*f-dx/d*f*.35)*dt*4;p.ky=(p.ky||0)+(dx/d*f-dy/d*f*.35)*dt*4;p.ld=0}}},click(S,x,y){for(const p of S.p){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<380){const f=(1-d/380)*520;p.kx=(p.kx||0)+dx/d*f;p.ky=(p.ky||0)+dy/d*f;p.va+=(R()-.5)*8}}},init(S){S.p=Array.from({length:cnt(S,46,8)},()=>this.mk(S,true))},mk(S,any){return{x:R()*S.w,y:any?R()*S.h:-20,s:(R()*6+6)*(S.thumb?.5:1),v:R()*30+28,a:R()*TAU,va:(R()-.5)*2,f:R()*TAU,vf:R()*2+1,sw:R()*TAU,c:R()}},
+    sakura:{op:1,hold(S,x,y,k,dt){for(const p of S.p){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<320){const f=(1-d/320)*(60+k*260);p.kx=(p.kx||0)+(-dy/d*f-dx/d*f*.35)*dt*4;p.ky=(p.ky||0)+(dx/d*f-dy/d*f*.35)*dt*4;p.ld=0}}},click(S,x,y){for(const p of S.p){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<320){const f=(1-d/320)*260;p.kx=(p.kx||0)+dx/d*f;p.ky=(p.ky||0)+dy/d*f;p.va+=(R()-.5)*8}}},init(S){S.p=Array.from({length:cnt(S,46,8)},()=>this.mk(S,true))},mk(S,any){return{x:R()*S.w,y:any?R()*S.h:-20,s:(R()*6+6)*(S.thumb?.5:1),v:R()*30+28,a:R()*TAU,va:(R()-.5)*2,f:R()*TAU,vf:R()*2+1,sw:R()*TAU,c:R()}},
       frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);const pink=mixc([255,183,197],P.acc,.18),pink2=mixc([255,214,224],P.c2,.15);
         for(const p of S.p){if(p.kx||p.ky){p.x+=p.kx*dt;p.y+=p.ky*dt;const k=Math.pow(.12,dt);p.kx*=k;p.ky*=k;p.va*=Math.pow(.5,dt);if(Math.abs(p.kx)+Math.abs(p.ky)<2)p.kx=p.ky=0}p.sw+=dt*.9;
           /* balonun üstüne konan yaprak bir süre durur, sonra kenardan kayıp düşer */
@@ -141,7 +141,7 @@ const LookFX=(()=>{
           const col=p.k<.45?P.acc:p.k<.75?P.c2:P.c3;c.strokeStyle=css(col,.55);c.beginPath();c.moveTo(p.x,p.y);c.lineTo(nx,ny);c.stroke();p.x=nx;p.y=ny;p.l-=dt;
           if(p.l<0||p.x<0||p.x>w||p.y<0||p.y>h)Object.assign(p,this.mk(S))}c.globalCompositeOperation='source-over'}},
     /* Bokeh: odak dışı yumuşak ışıklar, derinliğe göre fareyle kayar */
-    bokeh:{op:.95,hold(S,x,y,k,dt){for(const b of S.b){b.x+=(x/S.w-b.x)*dt*(.2+k)*b.z;b.y+=(y/S.h-b.y)*dt*(.2+k)*b.z}},click(S,x,y){for(let i=0;i<4;i++)S.b.push({x:x/S.w+(R()-.5)*.08,y:y/S.h+(R()-.5)*.08,z:R(),r:R()*50+20,p:R()*TAU,v:R()*.03+.01,k:Math.floor(R()*4)});if(S.b.length>80)S.b.splice(0,S.b.length-80)},init(S){S.b=Array.from({length:cnt(S,34,8)},()=>({x:R(),y:R(),z:R(),r:R()*60+20,p:R()*TAU,v:R()*.02+.006,k:Math.floor(R()*4)}))},
+    bokeh:{op:.95,hold(S,x,y,k,dt){for(const b of S.b){b.x+=(x/S.w-b.x)*dt*(.2+k)*b.z;b.y+=(y/S.h-b.y)*dt*(.2+k)*b.z}},click(S,x,y){const X=x/S.w,Y=y/S.h;for(const b of S.b){const dx=b.x-X,dy=b.y-Y,d=Math.hypot(dx,dy)+.001;if(d<.3){const f=(1-d/.3)*.05*(b.z+.3);b.x+=dx/d*f;b.y+=dy/d*f}}},init(S){S.b=Array.from({length:cnt(S,34,8)},()=>({x:R(),y:R(),z:R(),r:R()*60+20,p:R()*TAU,v:R()*.02+.006,k:Math.floor(R()*4)}))},
       frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);c.globalCompositeOperation=P.light?'source-over':'lighter';
         for(const b of S.b.sort((a,b)=>a.z-b.z)){b.y-=b.v*dt*S.sp;if(b.y<-.15){b.y=1.15;b.x=R()}const r=b.r*(.5+b.z)*(S.thumb?.35:1),x=b.x*w-S.mx*w*.06*b.z,y=b.y*h-S.my*h*.06*b.z+Math.sin(t*.4+b.p)*10,col=[P.acc,P.c2,P.c3,P.warm][b.k];
           const g=c.createRadialGradient(x,y,r*.55,x,y,r);g.addColorStop(0,css(col,.16+.12*b.z));g.addColorStop(.85,css(col,.24+.12*b.z));g.addColorStop(1,css(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
@@ -156,14 +156,15 @@ const LookFX=(()=>{
   /* tıklama: halka + kıvılcımlar (her sahnede) + sahnenin kendi tepkisi SC[ad].click */
   function fxDraw(S,dt){if(!S.fx?.length)return;const c=S.c;c.save();c.globalCompositeOperation=P.light?'source-over':'lighter';
     S.fx=S.fx.filter(f=>{f.t+=dt;if(f.t>f.T)return false;if(f.t<0)return true;const k=f.t/f.T;
-      if(f.ring){const r=f.R*(1-Math.pow(1-k,3));c.strokeStyle=css(f.c,(1-k)*.8);c.lineWidth=2.5*(1-k)+.5;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke()}
+      if(f.soft){const e=1-Math.pow(1-k,3),r=f.R*(.55+.45*e),a=f.a*(1-k)*(1-k);c.globalAlpha=a;c.drawImage(glow(f.c,1),f.x-r,f.y-r,r*2,r*2);c.globalAlpha=1}
+      else if(f.ring){const r=f.R*(1-Math.pow(1-k,3));c.strokeStyle=css(f.c,(1-k)*.8);c.lineWidth=2.5*(1-k)+.5;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke()}
       else{f.x+=f.vx*dt;f.y+=f.vy*dt;if(!f.g){f.vx*=Math.pow(.2,dt);f.vy*=Math.pow(.2,dt);f.vy+=30*dt}const r=f.s*(1-k)+.5;c.globalAlpha=1-k;c.drawImage(glow(f.c,.3),f.x-r*3,f.y-r*3,r*6,r*6);c.globalAlpha=1}
       return true});c.restore()}
   /* k = basılı tutma gücü 0..1 (kısa dokunuş 0): halka büyür, kıvılcım artar, sahnenin kendi tepkisi güçlenir */
   function burst(cx,cy,k=0){if(still())return;for(const S of H){if(S.thumb||!S.rect)continue;const x=cx-S.rect.left,y=cy-S.rect.top;if(x<0||y<0||x>S.w||y>S.h)continue;
-    const m=Math.min(S.w,S.h);S.fx=S.fx||[];S.fx.push({ring:1,x,y,R:m*(.22+k*.5),t:0,T:.9+k*.5,c:P.acc},{ring:1,x,y,R:m*(.12+k*.3),t:-.08,T:.8+k*.4,c:P.c2});if(k>.4)S.fx.push({ring:1,x,y,R:m*(.4+k*.6),t:-.16,T:1.4,c:P.c3});
-    const n=16+Math.round(k*70);for(let i=0;i<n;i++){const a=R()*TAU,v=(120+R()*260)*(1+k*1.4);S.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:(2+R()*3)*(1+k*.5),t:0,T:.7+R()*.5+k*.4,c:[P.acc,P.c2,P.c3,P.warm][i%4]})}
-    if(S.fx.length>260)S.fx.splice(0,S.fx.length-260);try{SC[S.n].click?.(S,x,y,k)}catch(e){console.warn('lookfx',e)}}kick()}
+    /* 2026-12-10 (kullanıcı: “tıklayınca çıkan animasyonlar çok kötü”): çift halka + saçılan kıvılcım havai fişeği kaldırıldı.
+       Yerine dokunduğun yerde kısa, yumuşak bir ışık (halka/çizgi yok) + sahnenin kendi doğal tepkisi (SC[ad].click). */
+    S.fx=(S.fx||[]).filter(f=>f.soft).slice(-3);S.fx.push({soft:1,x,y,R:Math.min(90,Math.min(S.w,S.h)*.12),t:0,T:.6,c:P.acc,a:P.light?.22:.32});try{SC[S.n].click?.(S,x,y,k)}catch(e){console.warn('lookfx',e)}}kick()}
   function hold(x,y){if(still())return;HD.on=1;HD.x=x;HD.y=y;HD.t0=performance.now();HD.em=0;kick()}
   function holdMove(x,y){if(HD.on){HD.x=x;HD.y=y}}
   function release(cancel){if(!HD.on)return 0;const k=hk(),ms=performance.now()-HD.t0;HD.on=0;if(!cancel&&ms<220)burst(HD.x,HD.y,0);return k} /* uzun basıştan sonra büyük halka patlaması yok */

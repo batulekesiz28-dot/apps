@@ -10498,5 +10498,23 @@
     "text": "Yayındaki aktarıcıda /steamx yok → {ok:true} cevabı Steam XML'i sanılıp hata veriyordu ve yedeklere geçilmiyordu; ücretsiz aracılar da kapanmıştı. r.jina.ai yedeği + geçersiz cevap kontrolü. Steam başarım XML'ini kaldırdığı için başarımlar yeni sayfanın gömülü verisinden okunuyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T10:00:00+03:00",
+  "change": "Toplantı: arkadaşların Steam profiline ve başarımlarına profil kartından bakabiliyor; arka plana tıklama efekti sadeleşti",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Profil kartında “🎮 Steam profili ve başarımlar” (sadece arkadaşlar, Ayarlar › Steam’den kapatılabilir). Firestore kuralına sm alanı eklendi (yayınlanana kadar yedek kayıtla çalışır)."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Arka plana tıklayınca çıkan çift halka + kıvılcım patlaması kaldırıldı; yumuşak ışık + sahnenin kendi tepkisi."
+   }
+  ]
  }
 ]

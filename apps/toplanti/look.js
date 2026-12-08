@@ -130,7 +130,7 @@ const Look=(()=>{
     if(FXH)LookFX.holdMove(PT.x,PT.y);else if(PT.el){PT.el.style.left=PT.x+'px';PT.el.style.top=PT.y+'px'}},{passive:true});
   function end(e,cancel){if(PT.id==null||(e&&PT.id!==e.pointerId))return;const ms=performance.now()-PT.t,k=Math.min(1,ms/2200);PT.id=null;
     if(FXH){LookFX.release(cancel)}
-    if(PT.el){const h=PT.el;PT.el=null;h.remove();if(!cancel&&ms<220){const L=fxLayer(),b=document.createElement('b');b.className='lk-rip';b.style.left=PT.x+'px';b.style.top=PT.y+'px';b.style.setProperty('--k',ms<220?0:k);L.append(b);setTimeout(()=>b.remove(),1400)}}}
+    if(PT.el){const h=PT.el;PT.el=null;h.remove();if(!cancel&&ms<220){const L=fxLayer(),b=document.createElement('b');b.className='lk-rip';b.style.left=PT.x+'px';b.style.top=PT.y+'px';b.style.setProperty('--k',ms<220?0:k);L.append(b);setTimeout(()=>b.remove(),700)}}}
   document.addEventListener('pointerup',e=>end(e,false),{passive:true});
   document.addEventListener('pointercancel',e=>end(e,true),{passive:true}); /* dokunmatikte kaydırma başladı → efekt iptal */
   addEventListener('blur',()=>end(null,true));

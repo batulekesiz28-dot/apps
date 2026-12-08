@@ -24,6 +24,7 @@ exports.store=()=>{
   try{await x.page.evaluate(([i,r])=>window.__fsPush?.(i,r),[lid,r])}catch{L.delete(lid)}}}
  function write(ws){const t=now();/* önce denetle: update yoksa hata, hiçbir şey yazılmaz */
   for(const w of ws)if(w.t==='update'&&!D.has(w.path))return{err:'not-found'};
+  for(const w of ws)if(S.deny?.(w))return{err:'permission-denied'};/* kural taklidi: S.deny=(w)=>true → izin hatası */
   for(const w of ws){if(w.t==='delete'){D.delete(w.path);continue}const v=resolve(w.data,t);
    if(w.t==='set'){if(w.merge&&D.has(w.path))merge(D.get(w.path),stripDel(w.data,t));else D.set(w.path,v)}
    else{const d=D.get(w.path);for(const k in w.data){const r=w.data[k];setPath(d,k.split('.'),isDel(r)?r:resolve(r,t))}}}

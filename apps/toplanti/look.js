@@ -176,7 +176,7 @@ const Look=(()=>{
   /* sekmeli, sade düzen (kullanıcı: “her şey çok karmaşık”): bir anda tek sekme, solda/üstte tek canlı önizleme */
   const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['ap','Arka plan','🌌'],['ac','Açılış','🎬'],['dg2','Diğer','⚙️']];
   /* açılış animasyonu seçimi (intro.js: Intro.STY, tercih toplanti:intro) — dokununca seçilir ve hemen önizlenir */
-  const IAI={cizgi:'≈',kose:'✦',cekirdek:'✺',tarama:'▮',toz:'✧',murekkep:'✎',rnd:'🎲',off:'⏻'};
+  const IAI={lumen:'✹',cizgi:'≈',kose:'✦',cekirdek:'✺',tarama:'▮',toz:'✧',murekkep:'✎',rnd:'🎲',off:'⏻'};
   function secIntro(){const I=window.Intro;if(!I)return '';const v=I.pref(),c=(k,n,d)=>`<button type="button" class="lk-ia" data-lk="intro" data-v="${k}" aria-pressed="${v===k}"><i aria-hidden="true">${IAI[k]||'✦'}</i><b>${n}</b><small>${d}</small></button>`;
     return `<div class="lk-ias">${I.STY.map(([k,n,d])=>c(k,n,d)).join('')}${c('rnd','Rastgele','Her açılışta başka biri')}${c('off','Kapalı','Uygulama hemen açılır')}</div>`}
   let LT=(()=>{try{return sessionStorage.getItem('toplanti:lkt')||'st'}catch{return'st'}})();

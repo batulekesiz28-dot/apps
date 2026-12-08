@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** HER AÇILIŞTA LUMEN (kullanıcı isteği): intro.js açılışı yeniden açık, her zaman lumen; testlerde (webdriver) oynamaz.
+**Son commit:** ALTYAZI: yazı kutusu `.cap-x` (chat.css `.cc-x` ile sınıf çakışması altyazıyı 28px'e sıkıştırıyordu).
+**Önceki commit:** HER AÇILIŞTA LUMEN (kullanıcı isteği): intro.js açılışı yeniden açık, her zaman lumen; testlerde (webdriver) oynamaz.
 **Önceki commit:** SOHBET DUVAR KÂĞIDI KALDIRILDI (kullanıcı isteği): sohbet görünümünde sadece yazı tipi + boyut; eski seçilmiş arka planlar yok sayılıyor.
 **Önceki commit:** AÇIK GÖRÜŞMEYE KATIL: sohbetlerdeki son arama kartlarının odaları `~vc` nabzıyla izlenir (`LIVE`/`liveScan`), içeride biri varsa üstte “Görüşmeye katıl” hapı (`#cback[data-k=live]`); Ara düğmesi açık görüşmeye katılır (`liveFor`). Test `audit/tp-test/canli.js`. Not: iki kişilik aramada (mod “end”) biri çıkınca görüşme karşı tarafta da biter — o durumda katılacak görüşme kalmaz.
 **Önceki commit:** STEAM ARKADAŞLARA + SADE TIKLAMA: arkadaşın profil kartında “🎮 Steam profili ve başarımlar” (`Steam.show`, sadece okuma, veri bellekte `MEM`); bağlı Steam profil alanı `sm`’ye yazılır (`People.steamSet/steamOf`). **docs/firestore.rules’a `sm` eklendi — Firebase konsolunda yayınlanmalı**; yayınlanana kadar yedek kayıt `toplanti/<stmCode(uid)>/meta/info` {n:'stm:<id>:<uid8>'} ile çalışıyor. Ayarlar › Steam “Arkadaşlarım görsün” (`toplanti:steamshare`). Arka plan tıklaması: lookfx `burst` halka+kıvılcım yerine yumuşak ışık (`soft`), ag/bokeh eklemiyor itiyor, yağmur tıklamada ekran parlamıyor. Test: `audit/tp-test/steam.js [kuralsiz]` (fakefs `S.deny` kural taklidi).

@@ -10552,5 +10552,17 @@
     "text": "Lumen fener animasyonu her açılışta oynuyor; dokunarak ya da tuşla geçilebilir."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T13:00:00+03:00",
+  "change": "Toplantı: canlı altyazı kesilmiyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Altyazı yazısı başka bir düğmeyle aynı sınıf adını taşıdığı için 28 piksele sıkışıyordu; ad değişti, satırın tamamını kullanıyor."
+   }
+  ]
  }
 ]

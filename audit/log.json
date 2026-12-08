@@ -10334,5 +10334,19 @@
     "fix": "Bütün dönüş yolları goCall() (aynı adreste route()) kullanıyor; ana ekran, sohbet, DM ve süreye basma denendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T22:30:00+03:00",
+  "change": "Toplantı: dar ekranda görüşme sohbeti tam ekranken adaya dokununca görüşme açılır.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Dar ekranda görüşmenin sohbet paneli bütün ekranı kaplıyor, kullanıcı sohbette sanıyordu; ada sadece açılıp kapanıyordu.",
+    "fix": "Ada sahnenin gerçekten görünüp görünmediğine bakıyor; görünmüyorsa yan paneli kapatıp görüşmeyi gösteriyor. 800px ve telefon dokunuşuyla denendi."
+   }
+  ]
  }
 ]

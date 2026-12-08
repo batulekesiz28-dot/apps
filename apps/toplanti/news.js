@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08x',d:'8 Aralık 2026',t:'Ada her zaman görüşmeyi gösterir',items:[
+      'Dar ekranda görüşmenin sohbeti bütün ekranı kaplarken adaya dokunmak artık sohbeti kapatıp görüşmeyi gösteriyor.'
+    ]},
     {v:'2026.12.08w',d:'8 Aralık 2026',t:'Material + Ray',items:[
       ['▥','Ray artık Material ile birlikte','Sohbet listesi solda dar bir şerit; üstüne gelince açılır, sohbet hep geniş. Her stilde çalışır.'],
       ['↔️','Kapatmak istersen','Sol üstteki ▥ düğmesiyle Ray modunu kapat ya da aç — seçimin hatırlanır.']]},

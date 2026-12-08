@@ -1129,7 +1129,7 @@ function rbBeep(){const c=RB.c;if(!c)return;const t=c.currentTime+.03,g=c.create
   [[425,1],[850,.18]].forEach(([f,v])=>{const o=c.createOscillator(),k=c.createGain();o.frequency.value=f;k.gain.value=v;o.connect(k).connect(g);o.start(t);o.stop(t+1.05);RB.n.push(o);o.onended=()=>{RB.n=RB.n.filter(x=>x!==o)}})}
 function ringback(on){if(on===!!RB.t)return;if(!on){clearInterval(RB.t);RB.t=0;RB.n.forEach(o=>{try{o.stop()}catch{}});RB.n=[];return}
   try{RB.c=RB.c||new (window.AudioContext||window.webkitAudioContext)();RB.c.resume?.()}catch{return}rbBeep();RB.t=setInterval(rbBeep,4000)}
-function miniBar(){const show=C.in||!!C.isl,call=!!$('.call');let b=$('#cisl');document.body.classList.toggle('has-cisl',show);document.body.classList.toggle('ci-call',show&&call);
+function miniBar(){const show=C.in||!!C.isl,call=!!$('.call')&&stageOn();let b=$('#cisl');document.body.classList.toggle('has-cisl',show);document.body.classList.toggle('ci-call',show&&!!$('.call'));
   if(!show){ringback(false);if(b&&!b.classList.contains('out')){b.classList.add('out');setTimeout(()=>{if(!(C.in||C.isl))b.remove()},RM()?0:240)}clearInterval(C.islT);C.islT=0;return}
   if(!b||b.classList.contains('out')){b?.remove();b=document.createElement('div');b.id='cisl';b.className='cisl';b.setAttribute('role','region');b.setAttribute('aria-label','Süren görüşme');
     b.innerHTML=`<div class="ci-m"><button class="ci-r" data-a="cisl"><span class="ci-av"></span><span class="ci-t"><b></b><span aria-live="polite"></span></span></button><i class="ci-mo" hidden>${ic('micOff')}</i><span class="ci-tm" id="ciT" data-a="cisl"></span>
@@ -1137,7 +1137,7 @@ function miniBar(){const show=C.in||!!C.isl,call=!!$('.call');let b=$('#cisl');d
       <div class="ci-x"><div><div class="ci-xr"><span class="ci-w"></span><button class="ci-b" data-a="invite" aria-label="Davet bağlantısını kopyala" data-tip="Bağlantıyı kopyala" hidden>${ic('copy')}</button><button class="ci-b" data-a="mic"></button><button class="ci-b" data-a="cam"></button><button class="ci-b" data-a="cisgo"></button><button class="ci-b" data-a="pip" aria-label="Küçük pencerede aç" data-tip="Küçük pencere — başka işe geçince görüşme üstte kalır">${ic('pip')}</button><button class="ci-b" data-a="cismin" aria-label="Adayı küçült" data-tip="Küçült — sadece süre kalsın">${ic('up')}</button></div></div></div>`;
     document.body.prepend(b);b._k='';
     b.addEventListener('keydown',e=>{if(e.key==='Escape'){b.classList.remove('open');document.activeElement?.blur?.()}});
-    b.addEventListener('click',e=>{if(e.target.closest('button,[data-a],a,input'))return;if(C.in&&!$('.call'))goCall()});
+    b.addEventListener('click',e=>{if(e.target.closest('button,[data-a],a,input'))return;if(C.in&&!(call0()))goCall()});
     /* açılan alt kısım: imleç çıkınca, dışarı dokununca ya da bir düğmeye basınca kapanır */
     b.addEventListener('pointerleave',()=>{clearTimeout(b._lt);b._lt=setTimeout(()=>b.classList.remove('open'),700)});b.addEventListener('pointerenter',()=>clearTimeout(b._lt))}
   const mn=lsg('toplanti:cislmin','')==='1';b.classList.toggle('min',mn);document.body.classList.toggle('ci-min',show&&mn);
@@ -1358,12 +1358,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='sfx')Sfx.open(b);
   else if(a==='tohome'){Sfx.close(true);location.hash=''}
   else if(a==='tocall')goCall();
-  else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(C.in&&!$('.call'))goCall();return}if($('.call')){is?.classList.toggle('open')}else goCall()}
+  else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(C.in&&!call0())goCall();return}if(call0()){is?.classList.toggle('open')}else goCall()}
   else if(a==='pip'){pipOpen()}
   else if(a==='arena'){Arena.toggle()}
   else if(a==='studio'){S.studio=!S.studio;save();if(L.raw)buildMic().catch(()=>{});P.forEach(tuneSenders);paintDock();shPaint();Bil.play(S.studio?'on':'off');toast(S.studio?'Stüdyo ses açık ✨ — sesin yakın, net ve temiz gidiyor':'Stüdyo ses kapalı')}
   else if(a==='cismin'){const is=$('#cisl');is?.classList.remove('open');lss('toplanti:cislmin','1');miniBar();document.activeElement?.blur?.();toast('Ada küçüldü — büyütmek için üstteki süreye dokun')}
-  else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if($('.call')){Sfx.close(true);location.hash=''}else goCall()}
+  else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if(call0()){Sfx.close(true);location.hash=''}else goCall()}
   else if(a==='rejoin'||a==='cback'){const b=C.back;C.back=null;backBar();const h='oda='+(b?b.c:C.code);if(b)C.direct={c:b.c,dm:b.dm||'',v:b.v?1:0};/* adres zaten aynıysa (yenileme sonrası) hashchange olmaz */if(location.hash.slice(1)===h)route();else location.hash=h}
   else if(a==='cbackx'){C.back=null;backBar()}
   else if(a==='ink'){const k=b.closest('.tile')?.dataset.k;if(k)Ink.toggle(k)}
@@ -1438,7 +1438,11 @@ function leave(o={}){const dur=Math.floor((Date.now()-C.t0)/1000),dmk=C.dm||'',n
 /* bu kod hangi özel sohbetin aramasıydı? (bildirimden / bağlantıdan katılınca C.direct yok → “Sohbete devam et” yeni sohbet açıyordu) */
 function dmFor(c){try{for(const r of Chat.rooms()){if(!String(r.c).startsWith('dm:'))continue;const x=Chat.peek(r.c);if(x?.last?.k==='call'&&x.last.c===c)return r.c;const s=Chat.room?.(r.c);if(s)for(const m of s.msgs.values())if(m.k==='call'&&m.c===c)return r.c}}catch{}return''}
 const knownRoom=c=>{try{return Chat.rooms().some(r=>r.c===c)}catch{return false}};
-function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');const h='oda='+C.code;if(location.hash.slice(1)===h)route();else location.hash=h}
+/* sahne gerçekten görünüyor mu? dar ekranda / yan panel tam ekranken .call var ama görüşme görünmez (kullanıcı sohbette sanır) */
+function stageOn(){const s=$('.call .stage');if(!s)return false;const r=s.getBoundingClientRect();return getComputedStyle(s).visibility!=='hidden'&&r.width>120&&r.height>80}
+const call0=()=>!!$('.call')&&stageOn();
+function goStage(){if(C.side){C.side='';paintSide();paintDock();requestAnimationFrame(layout)}}
+function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');if(C.in&&$('.call')){goStage();return}const h='oda='+C.code;if(location.hash.slice(1)===h)route();else location.hash=h}
 function route(){Chat.closePop();const h=location.hash;
   if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
   const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}

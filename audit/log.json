@@ -10320,5 +10320,19 @@
   "change": "Toplantı: Ray düzeni Material ile birleşti (varsayılan açık), sol üstte aç/kapa düğmesi.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T20:10:00.000Z",
+  "change": "Toplantı: ana ekrandan ya da sohbetten adaya basınca görüşmeye dönüş — ada, süre ve adadaki düğmeler tek goCall() yolunu kullanıyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ana ekran ve sohbet adresi değiştirmeden açılınca adres #oda=… kalıyordu; adaya basmak hiçbir şey yapmıyordu.",
+    "fix": "Bütün dönüş yolları goCall() (aynı adreste route()) kullanıyor; ana ekran, sohbet, DM ve süreye basma denendi."
+   }
+  ]
  }
 ]

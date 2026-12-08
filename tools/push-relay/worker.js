@@ -71,6 +71,14 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(runDue(env))},
   const J=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:H});
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:H});
   const u=new URL(req.url),priv=JSON.parse(env.VAPID_PRIV);
+  /* Steam (2026-12-08g, isteğe bağlı): GET /steam?fn=sum|games|ach|level|badges&id=<steamID64>&app=<appid> → Steam Web API (anahtar sunucuda).
+     Gizli: STEAM_KEY (https://steamcommunity.com/dev/apikey → wrangler secret put STEAM_KEY). Yoksa {none:true} → uygulama herkese açık profil XML'ine düşer. */
+  if(u.pathname==='/steam'){if(!okO)return J({err:'origin'},403);if(!env.STEAM_KEY)return J({none:true});
+    const id=u.searchParams.get('id')||'',app=u.searchParams.get('app')||'',fn=u.searchParams.get('fn')||'';if(!/^\d{17}$/.test(id)||app&&!/^\d{1,10}$/.test(app))return J({err:'id'},400);
+    const K='key='+env.STEAM_KEY+'&steamid='+id,A='https://api.steampowered.com/',url={sum:A+'ISteamUser/GetPlayerSummaries/v2/?key='+env.STEAM_KEY+'&steamids='+id,
+      games:A+'IPlayerService/GetOwnedGames/v1/?'+K+'&include_appinfo=1&include_played_free_games=1',level:A+'IPlayerService/GetSteamLevel/v1/?'+K,badges:A+'IPlayerService/GetBadges/v1/?'+K,
+      ach:app&&A+'ISteamUserStats/GetPlayerAchievements/v1/?'+K+'&appid='+app+'&l=turkish'}[fn];if(!url)return J({err:'fn'},400);
+    try{const r=await fetch(url,{cf:{cacheTtl:300}});return J(r.ok?await r.json():{err:r.status},r.ok?200:502)}catch(e){return J({err:'net'},502)}}
   if(u.pathname==='/key')return J({key:b64u(cat(new Uint8Array([4]),ub64(priv.x),ub64(priv.y)))});
   if(u.pathname==='/turn'){if(!okO)return J({err:'origin'},403);if(!env.TURN_KEY_ID||!env.TURN_KEY_TOKEN)return J({none:true});
     try{const r=await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,{method:'POST',headers:{Authorization:'Bearer '+env.TURN_KEY_TOKEN,'content-type':'application/json'},body:JSON.stringify({ttl:43200})});

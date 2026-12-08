@@ -30,8 +30,9 @@ const MD=(()=>{
     lock:'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
     doneAll:'M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z',
     text:'M5 4v3h5.5v12h3V7H19V4z',
+    pin:'M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z',
     image:'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'};
-  const E={'🎬':'movie','📅':'event','🗓':'event','🧩':'widgets','📰':'article','🎨':'palette','⚙':'settings','📖':'book','🏷':'label','🧭':'explore','🎲':'casino','📍':'place','✨':'tune','🚀':'flag','📞':'call','💬':'chat','👥':'group','📣':'feedback','🔔':'bell','🛟':'help','⌨':'keyboard','👋':'personAdd','🛡':'shield','🎮':'casino','🔒':'lock','✓':'doneAll','✔':'doneAll','🔤':'text','🌌':'image'};
+  const E={'🎬':'movie','📅':'event','🗓':'event','🧩':'widgets','📰':'article','🎨':'palette','⚙':'settings','📖':'book','🏷':'label','🧭':'explore','🎲':'casino','📍':'place','✨':'tune','🚀':'flag','📞':'call','💬':'chat','👥':'group','📣':'feedback','🔔':'bell','🛟':'help','⌨':'keyboard','👋':'personAdd','🛡':'shield','🎮':'casino','🔒':'lock','✓':'doneAll','✔':'doneAll','🔤':'text','🌌':'image','📌':'pin','📜':'article'};
   const clean=s=>s.replace(/[️‍]/g,'').trim();
   const svg=n=>`<svg class="md-i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
   const SEL='.hm-more .lnk,.pm-e,.rh-h>span,.rh-ot>span,.rh-trl>span,.lk-nav [role=tab]>span,.lk-s>.btn,.lk-rnd,.lk-sun .btn,.sb-ib>span[aria-hidden]';

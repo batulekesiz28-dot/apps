@@ -10163,5 +10163,11 @@
   "change": "Toplantı: Material 3 tasarımı varsayılan (düğmeler, sekmeler, alanlar, snackbar, dalga, Material simgeleri); eski görünüm Kişiselleştir'de Klasik olarak, kodu claude/ui-klasik-2026-12-08 dalında.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T17:27:18.000Z",
+  "change": "Toplantı: sohbeti gönder (geçmiş dökümü, davette geçmişi gönder), sohbet sabitle/favori/liste + süzgeçler, Steam hesabı bağlama (seviye, rozet, oyunlar, başarımlar), Origo açılışı kaldırıldı.",
+  "scores": {},
+  "items": []
  }
 ]

@@ -286,6 +286,6 @@ ${st==='toz'?'<g class="it-pt" fill="#E4D8FF" filter="url(#itGl)"></g>':''}
   window.Intro={play,finish,STY:KEYS.map(k=>[k,STY[k].ad,STY[k].d]),pref,setPref(v){try{localStorage.setItem(PK,v)}catch{}},
     seek(ms){clearTimeout(TM);AN.forEach(a=>{a.pause();a.currentTime=ms})},get on(){return !!EL&&!DONE},get hold(){return HOLD},LOGO:{PET,WORD,PUR,FIN,GD,INK}}; /* LOGO: tanıtım filmi (trailer.js) aynı logoyu çizer */
   /* arka planda açıldıysa (tepside, arka sekmede) oynamaz: gizli sayfada animasyon zamanı durur, uygulama görünmez kalırdı */
-  if(document.visibilityState==='hidden'||OFF()||pref()==='off'){DONE=true;return}
-  play();
+  /* 2026-12-08g, kullanıcı: “Origo açılışlarını kaldır tamamen” → açılış hiç oynamaz (kod tanıtım filmindeki logo için duruyor: Intro.LOGO) */
+  DONE=true;
 })();

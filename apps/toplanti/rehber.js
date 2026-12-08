@@ -49,13 +49,21 @@ const R=[
   ['Nasıl iyi bir şikayet yazılır?','Ne yaptın, ne bekledin, ne oldu? Telefon mu bilgisayar mı? Ekran görüntüsü çok yardımcı olur. Yazılanlar okunup düzeltmeler yapılır, “Yenilikler” ekranında duyurulur.'],
   ['Silebilir miyim?','Bu grup herkesin listesinde sabit durur, silinemez. İstersen grup bilgisinden sessize alabilirsin.']]],
  ['🎨','Görünüm ve kişiselleştirme',[
-  ['Kişiselleştir sekmeleri','Ayarlar → Kişiselleştir artık sekmeli: Stiller, Renk, Yazı, Şekil, Arka plan, Açılış, Diğer. Solda canlı önizleme, 🎲 “Şansıma bırak”.'],
+  ['Kişiselleştir sekmeleri','Ayarlar → Kişiselleştir artık sekmeli: Stiller, Renk, Yazı, Şekil, Arka plan, Diğer. Solda canlı önizleme, 🎲 “Şansıma bırak”.'],
   ['Parlaklık','Sol alttaki ☀ düğmesi: kaydırarak hızlıca ayarla. Kişiselleştir → Diğer → Parlaklık’taki kareler de artık parlaklıkla değişir.'],
   ['Widget’lar','Ana ekranda “🧩 Widget ekle”: saat, takvim, not, yaklaşan toplantılar, hava durumu, Mayın Tarlası. Bilgisayarda tutup istediğin yere sürükle — yeri hatırlanır; telefonda sohbet listesinin üstünde kayan sıra. Kaldırmak için ✕.'],
   ['Tema, renk, yazı tipi','Ayarlar → Kişiselleştir. Her bölümün üstünde ne işe yaradığı ve küçük bir önizleme var; seçtiğin anda tüm uygulama değişir.'],
   ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir.'],
   ['Basılı tutma efekti','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
   ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
+ ['📌','Sohbet listesi',[
+  ['Sabitle, favori, liste','Bir sohbete sağ tıkla (telefonda basılı tut ya da satırdaki ⌄): 📌 Sabitle (en çok 5, hep en üstte), ⭐ Favorilere ekle, 🗂 bir listeye ekle (İş, Okul… kendin kurarsın). Sadece bu cihazda tutulur.'],
+  ['Süzgeçler','Sohbetler sekmesinin üstündeki çipler: Tümü, Okunmamış, Favoriler, Gruplar ve kurduğun listeler. ＋ ile yeni liste.'],
+  ['Sohbeti gönder','Sohbette ⋯ → 📜 Sohbeti gönder: son 25/50/100 ya da tüm mesajların dökümü seçtiğin sohbete kart olarak gider. Gruba arkadaş eklerken “Sohbet geçmişini de gönder” işaretliyse yeni gelen eskileri de okur.']]],
+ ['🎮','Steam',[
+  ['Steam hesabını bağlama','Ayarlar → Steam → “Steam ile giriş yap” (şifre Steam’in kendi sayfasında girilir, buraya sadece kimlik numaran gelir) ya da profil bağlantını yapıştır.'],
+  ['Neler görünür?','Profilin, seviyen, rozet ve oyun sayın, en çok oynadığın oyunlar ve saatlerin; her oyunda “Başarımlar” ile kazandıkların ve kalanlar. Steam puan dükkânı ödüllerini dışarı vermiyor.'],
+  ['Hiçbir şey görünmüyor','Steam’de Profil → Profili düzenle → Gizlilik ayarları’nda “Profilim” ve “Oyun ayrıntıları”nı Herkese açık yap, sonra Yenile.']]],
  ['👋','Arkadaşlar ve etiketler',[
   ['Arkadaş ekleme','Arkadaşlar sekmesi → arkadaşının e-postasını ya da adını yaz → İstek gönder. Kabul edince listende görünür; tek dokunuşla mesaj, sesli ya da görüntülü arama.'],
   ['Arkadaşlarını etiketle','Arkadaşlar sekmesinde bir kişinin yanındaki 🏷 düğmesine bas: Okul, İş, Aile, Oyun gibi hazır etiketlerden seç ya da kendin yaz. Etiketler sadece senin cihazında durur; arkadaşın görmez.'],

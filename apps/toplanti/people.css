@@ -362,3 +362,13 @@ html[data-motion=off] .apg,html[data-motion=off] .apg.out{animation:none}
 .fr-tf button small{color:var(--ink3);font-size:11.5px}.fr-tf button[aria-pressed=true]{background:var(--acc);color:var(--onacc,#06121f);box-shadow:none}.fr-tf button[aria-pressed=true] small{color:inherit;opacity:.75}
 .ft-m{min-width:220px}.ft-mh{margin:4px 10px;font-size:12px;color:var(--ink3)}.ft-ck{width:18px;display:inline-block;color:var(--acc);font-weight:700}
 .ft-new{display:flex;gap:6px;padding:6px 8px}.ft-new .in{flex:1;min-width:0;height:36px}.ft-new .btn{height:36px;padding:0 12px}
+/* davet: sohbet geçmişini de gönder (2026-12-08g) */
+.gp-hs{display:flex;align-items:flex-start;gap:10px;margin:12px 0 4px;padding:12px;border-radius:12px;background:var(--sf);cursor:pointer}
+.gp-hs input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}.gp-hs span{display:flex;flex-direction:column;font-size:14px;font-weight:550}.gp-hs small{font-size:12.5px;font-weight:400;color:var(--ink3)}
+/* 📌 sabit / ⭐ favori / 🗂 listeler (2026-12-08g) */
+.cf-bar{padding:2px 14px 8px}.cf-bar [data-p=cfnew]{width:32px;padding:0;font-size:16px}
+.sb-pn,.sb-fv{font-style:normal;font-size:12px;opacity:.85;margin-right:2px}
+.sb-cx{display:none;width:24px;height:22px;border-radius:6px;place-items:center;color:var(--ink3);font-size:15px;line-height:1;margin-left:2px;cursor:pointer}
+.sb-r:hover .sb-cx,.sb-r:focus-visible .sb-cx{display:inline-grid}.sb-cx:hover{background:var(--sf2);color:var(--ink)}
+@media (hover:none){.sb-cx{display:none!important}}
+.cm-m{min-width:230px}.cm-m hr{margin:4px 0}

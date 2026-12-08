@@ -174,12 +174,12 @@ const Look=(()=>{
   function secTb(){const T=typeof Chat!=='undefined'&&Chat.tb;if(!T)return'';const dk=typeof DKT!=='undefined'?DKT:[];
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
   /* sekmeli, sade düzen (kullanıcı: “her şey çok karmaşık”): bir anda tek sekme, solda/üstte tek canlı önizleme */
-  const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['ap','Arka plan','🌌'],['ac','Açılış','🎬'],['dg2','Diğer','⚙️']];
+  const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['ap','Arka plan','🌌'],['dg2','Diğer','⚙️']];
   /* açılış animasyonu seçimi (intro.js: Intro.STY, tercih toplanti:intro) — dokununca seçilir ve hemen önizlenir */
   const IAI={lumen:'✹',cizgi:'≈',kose:'✦',cekirdek:'✺',tarama:'▮',toz:'✧',murekkep:'✎',rnd:'🎲',off:'⏻'};
   function secIntro(){const I=window.Intro;if(!I)return '';const v=I.pref(),c=(k,n,d)=>`<button type="button" class="lk-ia" data-lk="intro" data-v="${k}" aria-pressed="${v===k}"><i aria-hidden="true">${IAI[k]||'✦'}</i><b>${n}</b><small>${d}</small></button>`;
     return `<div class="lk-ias">${I.STY.map(([k,n,d])=>c(k,n,d)).join('')}${c('rnd','Rastgele','Her açılışta başka biri')}${c('off','Kapalı','Uygulama hemen açılır')}</div>`}
-  let LT=(()=>{try{return sessionStorage.getItem('toplanti:lkt')||'st'}catch{return'st'}})();
+  let LT=(()=>{try{const v=sessionStorage.getItem('toplanti:lkt')||'st';return v==='ac'?'st':v}catch{return'st'}})();
   const sec=(t,h,body,hw)=>`<section class="lk-s" data-tab="${t}"><h3>${h}</h3>${hw||''}${body}</section>`;
   function paintSet(el){fontPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set" data-t="${LT}">
       <nav class="lk-nav" role="tablist">${NAV.map(([k,n,e])=>`<button type="button" role="tab" data-lk="go" data-v="${k}" aria-selected="${LT===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</nav>
@@ -190,7 +190,6 @@ const Look=(()=>{
       ${sec('yz','Yazı tipi',secFont())}${sec('yz','Yazı boyutu',secSize())}
       ${sec('gr','Köşeler',segOf('rd',RDS))}${sec('gr','Düğme stili',secBtn())}${sec('gr','Mesaj balonun',secBub(),'<p class="lk-how">Sadece senin gönderdiğin mesajlar.</p>')}
       ${sec('ap','Hareketli arka plan',secAnim(1),'<p class="lk-how">Boş bir yere dokun → patlar; <b>basılı tut</b> → enerji dolar, bırakınca büyük patlama.</p>')}
-      ${sec('ac','Açılış animasyonu',secIntro(),'<p class="lk-how">Uygulama açılırken oynar. Birine dokun → seçilir ve hemen gösterilir; beklemek istemezsen ekrana dokun, geçer.</p>')}
       ${sec('dg2','Parlaklık',secBr(),'<p class="lk-how">Soldaki kare zar zor görünene kadar kaydır. Sol alttaki ☀ düğmesinden de hızlıca ayarlarsın.</p>')}
       ${sec('dg2','Dil · Language',secLang())}${sec('dg2','Araç çubukları',secTb())}
       <section class="lk-s" data-tab="dg2"><button type="button" class="btn sec" data-lk="onb">✨ Kurulumu yeniden göster</button> <button type="button" class="btn sec" data-lk="news">📰 Yenilikler</button></section></div></div></div>`;

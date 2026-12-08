@@ -904,3 +904,13 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .cl-ap.sk button.kick{color:#E5484D}.cl-ap.sk button.kick[data-arm="1"]{background:#E5484D;color:#fff}
 .sk-ban{flex:none;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:14px;border-radius:14px;text-align:center;background:var(--bg2);color:var(--ink3);font-size:14px}
 .ch-adm{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font:600 10.5px/1.6 var(--fontT,system-ui);font-style:normal;letter-spacing:.02em;color:#E5A33B;background:color-mix(in srgb,#E5A33B 16%,transparent);vertical-align:1px}
+/* 📜 sohbet geçmişi kartı (2026-12-08g) */
+.ch-m.hsm .ch-b{max-width:min(460px,86%)}
+.ch-hs{display:flex;flex-direction:column;gap:8px;min-width:min(260px,70vw)}
+.ch-hsh{display:flex;align-items:center;gap:10px}.ch-hsh>span:first-child{font-size:22px}.ch-hsh>span:last-child{display:flex;flex-direction:column;min-width:0}
+.ch-hsh b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-hsh small{font-size:12px;opacity:.72}
+.ch-hsl{list-style:none;margin:0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.16);display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.4}
+.ch-hs:not(.open) .ch-hsl li:nth-child(n+5){display:none}
+.ch-hsl li{overflow-wrap:anywhere}.ch-hsl time{font-size:11px;opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}.ch-hsl b{font-weight:650}
+.ch-hsx{align-self:flex-start;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;color:inherit;background:rgba(255,255,255,.1)}.ch-hsx:hover{background:rgba(255,255,255,.16)}
+.ch-hsp{max-width:300px}.ch-hsp .ch-lkh{display:block;margin:2px 12px 6px;white-space:normal}

@@ -378,11 +378,12 @@ const People=(()=>{
       <div class="sh-b">${add?`<p class="pf-in">“${esc(title)}” sohbetine davet kartı gönderilir.</p>`:`<label class="lb" for="gpN">Grup adı <small class="gp-o">isteğe bağlı</small></label><div class="gp-nm"><button type="button" class="gp-em" data-gp="em" aria-label="Grup simgesi seç" data-tip="Simge">👥</button><label class="gp-ph" tabindex="0" aria-label="Grup fotoğrafı seç" data-tip="Grup fotoğrafı">📷<input type="file" accept="image/*" hidden></label><input class="in" id="gpN" maxlength="60" placeholder="Örn. Proje ekibi"></div>`}
         ${fl.length?`<span class="lb">${add?'Kimleri ekleyelim?':'Arkadaşlarını ekle'} <small class="gp-c"></small></span>${fl.length>6?'<input class="in gp-q" placeholder="Ara" aria-label="Arkadaş ara">':''}<div class="gp-l">${fl.map(u=>`<label class="gp-r"><input type="checkbox" value="${esc(u)}"><span class="gp-av">${avatar(nameOf(u),u,u)}</span><span class="gp-n">${esc(nameOf(u)||'Arkadaş')}<small>@${esc(ST.prof.get(u)?.h||'')}</small></span><span class="gp-ck">${pi('check')}</span></label>`).join('')}</div>`
           :`<p class="note">${ST.user?'Henüz arkadaşın yok. Grubu kurduktan sonra bağlantısını da gönderebilirsin.':'Grubu kurup bağlantısını gönder; bağlantıyı bilen herkes katılabilir. Arkadaşlarını doğrudan eklemek için giriş yap.'}</p>`}
+        ${add&&fl.length?'<label class="gp-hs"><input type="checkbox" checked><span>Sohbet geçmişini de gönder<small>Son 50 mesaj özel mesajla gider — sonradan katılan eskileri de okur</small></span></label>':''}
         <button class="btn pri pf-go" data-gp="go"${add&&!fl.length?' disabled':''}>${add?'Davet et':'Grubu kur'}</button></div></div>`;
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,scale:.96,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
     bg.addEventListener('click',e=>{if(e.target===bg){outAnim(bg);return}const b=e.target.closest('[data-gp]');if(!b)return;if(b.dataset.gp==='x'){outAnim(bg);return}
       const sel=$$('.gp-r input:checked',bg).map(x=>x.value);
-      if(add){if(!sel.length){toast('En az bir arkadaş seç');return}const t=Chat.titleOf(code);sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+t,null,{k:'inv',c:code}));outAnim(bg);toast(sel.length>1?`${sel.length} arkadaşına davet gönderildi`:`${nameOf(sel[0])} davet edildi`);return}
+      if(add){if(!sel.length){toast('En az bir arkadaş seç');return}const t=Chat.titleOf(code);sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+t,null,{k:'inv',c:code}));if($('.gp-hs input',bg)?.checked&&Chat.histSend)setTimeout(()=>sel.forEach(u=>Chat.histSend(code,dmKey(u),50)),600);outAnim(bg);toast(sel.length>1?`${sel.length} arkadaşına davet gönderildi`:`${nameOf(sel[0])} davet edildi`);return}
       if(b.dataset.gp==='em'){const L=['👥','🎮','📚','⚽','🎵','💼','🍕','🔥','💀','🚀','🏠','❤️'];b.textContent=L[(L.indexOf(b.textContent)+1)%L.length];return}
       const c=newCode(),em=$('[data-gp=em]',bg)?.textContent||'👥',n0=($('#gpN',bg)?.value||'').trim(),n=(n0||(sel.length?sel.slice(0,3).map(u=>(nameOf(u)||'').split(' ')[0]).filter(Boolean).join(', ')+(sel.length>3?' +'+(sel.length-3):''):'')).slice(0,57);
       const nm=n?(em!=='👥'&&!bg._pic?em+' ':'')+n:'';Chat.track(c);if(nm)Chat.setName(c,nm);if(bg._pic)Chat.setPic(c,bg._pic);
@@ -459,20 +460,50 @@ const People=(()=>{
     if(!ST.user){home();ST.tab='friends';paint();toast('Özel mesajları görmek için giriş yap','Giriş yap',signIn);return}
     watchProf(u);openChat(dmKey(u))}
 
+  /* 📌 sohbet sabitleme, ⭐ favoriler, 🗂 listeler (2026-12-08g, kullanıcı: “sohbet favorileme, sabitleme, gruplama getir, WhatsApp'taki gibi”).
+     Bu cihazda: toplanti:cpin [anahtar] (en çok 5, sırası korunur) · toplanti:cfav [anahtar] · toplanti:clists [{n,k:[anahtar]}] · süzgeç toplanti:cf (''|un|fav|grp|L:<ad>).
+     Satıra sağ tık / basılı tut / ⌄ → menü. */
+  const arr=k=>{const v=lsg(k,[]);return Array.isArray(v)?v:[]};
+  const cpin=()=>arr('toplanti:cpin').filter(x=>typeof x==='string'),cfav=()=>arr('toplanti:cfav').filter(x=>typeof x==='string');
+  const clists=()=>arr('toplanti:clists').filter(x=>x&&typeof x.n==='string'&&Array.isArray(x.k));
+  const pinU=k=>{const i=cpin().indexOf(k);return i<0?0:100-i};
+  function cTog(key,k){const a=arr(key),i=a.indexOf(k);if(i>=0)a.splice(i,1);else{if(key==='toplanti:cpin'&&a.length>=5){toast('En çok 5 sohbet sabitlenebilir');return false}a.unshift(k)}lss(key,a);paint();return i<0}
+  function clTog(n,k){const L=clists(),l=L.find(x=>x.n===n);if(!l)return;const i=l.k.indexOf(k);if(i>=0)l.k.splice(i,1);else l.k.push(k);lss('toplanti:clists',L);paint()}
+  function clNew(n,k){n=String(n||'').trim().slice(0,24);if(!n)return;const L=clists();if(!L.find(x=>x.n===n))L.push({n,k:k?[k]:[]});else if(k)L.find(x=>x.n===n).k.includes(k)||L.find(x=>x.n===n).k.push(k);lss('toplanti:clists',L);paint()}
+  function clDel(n){lss('toplanti:clists',clists().filter(x=>x.n!==n));if(ST.cf==='L:'+n){ST.cf='';lss('toplanti:cf','')}paint()}
+  function cMenu(k,anchor){const pinned=cpin().includes(k),fav=cfav().includes(k),L=clists(),grp=!k.startsWith('dm:'),mu=Chat.muted?.(k);
+    const p=Chat.pop(`<div class="pm cm-m" role="menu"><button data-cm="pin">${pinned?'📌 Sabitlemeyi kaldır':'📌 Sabitle'}</button><button data-cm="fav">${fav?'⭐ Favorilerden çıkar':'⭐ Favorilere ekle'}</button>
+      <hr><p class="ft-mh">Listeye ekle</p>${L.map(l=>`<button role="menuitemcheckbox" aria-checked="${l.k.includes(k)}" data-cm="l" data-n="${esc(l.n)}"><span class="ft-ck" aria-hidden="true">${l.k.includes(k)?'✓':''}</span>${esc(l.n)}</button>`).join('')}
+      <form class="ft-new cm-new"><input class="in" maxlength="24" placeholder="Yeni liste (ör. İş, Okul)" aria-label="Yeni liste adı"><button class="btn pri">Ekle</button></form>
+      <hr><button data-cm="read">✓ Okundu say</button>${grp&&k!==Chat.SIK&&k!==Chat.CL?`<button class="dan" data-cm="rm">${ic('x')}Listeden kaldır</button>`:''}</div>`,anchor,'cmp',false);
+    p.addEventListener('submit',e=>{e.preventDefault();const v=$('input',p).value.trim();if(!v)return;clNew(v,k);toast(`🗂 “${v}” listesine eklendi`);Chat.closePop()});
+    p.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;const a=b.dataset.cm;
+      if(a==='pin'){const on=cTog('toplanti:cpin',k);if(on!==false)toast(on?'📌 Sabitlendi':'Sabitleme kaldırıldı');Chat.closePop()}
+      else if(a==='fav'){toast(cTog('toplanti:cfav',k)?'⭐ Favorilere eklendi':'Favorilerden çıkarıldı');Chat.closePop()}
+      else if(a==='l'){clTog(b.dataset.n,k);const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',String(on));b.querySelector('.ft-ck').textContent=on?'✓':''}
+      else if(a==='read'){Chat.closePop();try{Chat.markRead?.(k)}catch{}paint()}
+      else if(a==='rm'){Chat.closePop();leave(k,'Sohbet listeden kaldırıldı')}})}
+  function cfBar(it){const L=clists(),f=ST.cf||'',un=it.filter(x=>x.unread).length,b=(v,n,c)=>`<button data-p="cf" data-t="${esc(v)}" aria-pressed="${f===v}">${n}${c?` <small>${c}</small>`:''}</button>`;
+    return`<div class="fr-tf cf-bar" role="group" aria-label="Sohbetleri süz">${b('','Tümü')}${b('un','Okunmamış',un||'')}${b('fav','Favoriler')}${b('grp','Gruplar')}${L.map(l=>b('L:'+l.n,esc(l.n))).join('')}<button data-p="cfnew" aria-label="Yeni liste" data-tip="Yeni liste">＋</button></div>`}
+  function cfApply(it){const f=ST.cf||'';if(!f)return it;if(f==='un')return it.filter(x=>x.unread);if(f==='fav'){const F=cfav();return it.filter(x=>F.includes(x.key))}if(f==='grp')return it.filter(x=>!x.key.startsWith('dm:'));
+    if(f.startsWith('L:')){const l=clists().find(x=>x.n===f.slice(2));return l?it.filter(x=>l.k.includes(x.key)):it}return it}
   function rowChat(x){const dm=x.key.startsWith('dm:'),u=dm?otherOf(x.key):'',pp=x.people;
     const av=dm?avatar(x.title,u,u):Chat.gpAv(x.key,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',x.key));
     return`<button class="sb-r${ST.open===x.key?' on':''}" data-p="open" data-k="${esc(x.key)}"><span class="sb-av">${av}${dm?dot(u):''}</span>
       <span class="sb-rt"><b>${esc(x.title)}</b><span class="${x.typing?'ty':''}">${x.typing?'yazıyor…':esc((x.pre||(dm?'':'Henüz mesaj yok')).replace(/\s+/g,' ').slice(0,90))}</span></span>
-      <span class="sb-rm"><small class="${x.unread?'nw':''}">${x.at&&x.last?Chat.when(x.at):''}</small><span class="sb-rb">${Chat.muted?.(x.key)?'<em class="sb-mu" aria-label="sessiz">🔕</em>':''}${x.unread?`<i${Chat.muted?.(x.key)?' class="mu"':''}>${x.unread>99?'99+':x.unread}</i>`:''}</span></span></button>`}
+      <span class="sb-rm"><small class="${x.unread?'nw':''}">${x.at&&x.last?Chat.when(x.at):''}</small><span class="sb-rb">${cfav().includes(x.key)?'<em class="sb-fv" aria-label="favori">⭐</em>':''}${cpin().includes(x.key)?'<em class="sb-pn" aria-label="sabitlendi">📌</em>':''}${Chat.muted?.(x.key)?'<em class="sb-mu" aria-label="sessiz">🔕</em>':''}${x.unread?`<i${Chat.muted?.(x.key)?' class="mu"':''}>${x.unread>99?'99+':x.unread}</i>`:''}<span class="sb-cx" role="button" tabindex="-1" data-p="cmenu" data-k="${esc(x.key)}" aria-label="Sohbet seçenekleri">⌄</span></span></span></button>`}
   function signInCard(why){return`<div class="sb-in"><div class="sb-ini">${pi('group')}</div><b>Arkadaşlarınla konuş</b><p>${why||'Giriş yap: adın ve fotoğrafın olsun, arkadaş ekle, özel mesajlaş, tek dokunuşla ara.'}</p>
     <button class="btn sec sb-g" data-p="signin">${GG}Google ile giriş yap</button><small>Toplantılara ve gruplara hesapsız da katılabilirsin.</small></div>`}
   function listChats(){const it=[];Chat.rooms().forEach(r=>{if(!r.c.startsWith('dm:'))it.push(Chat.peek(r.c))});
     if(ST.user)okFriends().forEach(u=>{const x=Chat.peek(dmKey(u));if(x.last)it.push(x)});
-    it.sort((a,b)=>pinK(b.key)-pinK(a.key)||(b.at||0)-(a.at||0));
+    it.sort((a,b)=>pinU(b.key)-pinU(a.key)||pinK(b.key)-pinK(a.key)||(b.at||0)-(a.at||0));
+    if(ST.cf===undefined)ST.cf=String(lsg('toplanti:cf','')||'');if(ST.cf.startsWith('L:')&&!clists().find(l=>'L:'+l.n===ST.cf))ST.cf='';
+    const bar=it.length>1||ST.cf||clists().length?cfBar(it):'',vis=cfApply(it);
+    if(it.length&&!vis.length)return bar+`<div class="sb-e"><b>Bu süzgeçte sohbet yok</b><p>${ST.cf==='fav'?'Bir sohbete sağ tıkla ya da basılı tut → ⭐ Favorilere ekle.':ST.cf==='un'?'Okunmamış mesajın yok.':ST.cf.startsWith('L:')?'Bir sohbete sağ tıkla ya da basılı tut → listeye ekle.':''}</p>${ST.cf.startsWith('L:')?`<button class="btn sec" data-p="cfdel" data-t="${esc(ST.cf.slice(2))}">Listeyi sil</button>`:''}</div>`;
     if(!it.length)return ST.user?`<div class="sb-e"><b>Henüz sohbet yok</b><p>Arkadaşlar sekmesinden birine yaz ya da bir grup kur.</p><button class="btn sec" data-p="group">${pi('group')}Yeni grup</button></div>`:signInCard();
-    return it.map(rowChat).join('')+(ST.user?'':`<div class="sb-hint">${signInCard('Giriş yaparsan arkadaş ekleyip özel mesajlaşabilirsin.')}</div>`)}
+    return bar+vis.map(rowChat).join('')+(ST.user?'':`<div class="sb-hint">${signInCard('Giriş yaparsan arkadaş ekleyip özel mesajlaşabilirsin.')}</div>`)}
   /* Gruplar sekmesi: tek dokunuşla grup kur + koda katıl + sadece gruplar */
-  function listGroups(){const it=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)).sort((a,b)=>pinK(b.key)-pinK(a.key)||(b.at||0)-(a.at||0));
+  function listGroups(){const it=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)).sort((a,b)=>pinU(b.key)-pinU(a.key)||pinK(b.key)-pinK(a.key)||(b.at||0)-(a.at||0));
     return`<div class="sb-gn"><button class="sb-gnb" data-p="group"><span class="sb-gni">${pi('plus')}</span><span><b>Yeni grup</b><small>${ST.user?'Arkadaşlarını seç, adını yaz — hepsi bu':'Kur, bağlantısını gönder'}</small></span></button>
       <button class="sb-gnb" data-p="gjoin"><span class="sb-gni">${pi('key')}</span><span><b>Gruba katıl</b><small>Kod ya da bağlantı ile</small></span></button></div>`+
       (it.length?it.map(rowChat).join(''):`<div class="sb-e"><b>Henüz grup yok</b><p>Yeni grup kur; katılanlar burada listelenir.</p></div>`)}
@@ -538,6 +569,10 @@ const People=(()=>{
   document.addEventListener('click',async e=>{if(e.target.closest('.pmp button'))setTimeout(()=>Chat.closePop());const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const a=b.dataset.p,u=b.dataset.u;
     if(a==='qx'){ST.q='';const i=$('#sbq');if(i){i.value='';i.focus()}b.hidden=true;paint();return}
     if(a==='qopen'){const k=b.dataset.k,id=b.dataset.id;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k);setTimeout(()=>Chat.jumpTo?.(id),250);return}
+    if(a==='cmenu'){e.preventDefault();e.stopPropagation();cMenu(b.dataset.k,b);return}
+    if(a==='cf'){ST.cf=b.dataset.t||'';lss('toplanti:cf',ST.cf);paint();return}
+    if(a==='cfnew'){const n=prompt('Yeni liste adı (ör. İş, Okul, Aile):');if(n&&n.trim()){clNew(n);ST.cf='L:'+n.trim().slice(0,24);lss('toplanti:cf',ST.cf);paint();toast('🗂 Liste kuruldu — sohbete sağ tıkla ya da basılı tut, listeye ekle')}return}
+    if(a==='cfdel'){if(confirm(`“${b.dataset.t}” listesi silinsin mi? Sohbetler silinmez.`))clDel(b.dataset.t);return}
     if(a==='ftag'){ftMenu(u,b);return}
     if(a==='ftgl'){const on=b.getAttribute('aria-checked')!=='true';ftSet(u,b.dataset.t,on);ftMenu(u,$(`.fr[data-fu="${CSS.escape(u)}"] [data-p=ftag]`)||b);return}
     if(a==='ftf'){ST.ftf=b.dataset.t||'';lss('toplanti:ftf',ST.ftf);paint();return}
@@ -592,9 +627,15 @@ const People=(()=>{
     if(host&&Chat.moreAt){Chat.moreAt(e.clientX,e.clientY);return}
     Chat.pop(`<div class="pm" role="menu"><button data-a="new">${ic('video')}Yeni toplantı</button><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-wadd><span class="pm-e" aria-hidden="true">🧩</span>Widget ekle</button><hr><button data-p="set" data-t="kis"><span class="pm-e" aria-hidden="true">🎨</span>Kişiselleştir</button><button data-p="set" data-t="ses"><span class="pm-e" aria-hidden="true">⚙️</span>Ayarlar</button><button data-p="set" data-t="reh"><span class="pm-e" aria-hidden="true">📖</span>Rehber</button><button data-news="1"><span class="pm-e" aria-hidden="true">📰</span>Yenilikler</button></div>`,Chat.ptAt(e.clientX,e.clientY),'pmp',false)});
   document.addEventListener('contextmenu',e=>{const r=e.target.closest('.sb-r');if(!r)return;const k=r.dataset.k,fu=r.dataset.fu;
-    if(k&&!k.startsWith('dm:')){e.preventDefault();leave(k,'Sohbet listeden kaldırıldı')}
+    if(k&&r.dataset.p==='open'){e.preventDefault();cMenu(k,r)}
     else if(fu&&r.dataset.fs==='ok'){e.preventDefault();const p=Chat.pop(`<div class="pm"><button data-p="dm" data-u="${esc(fu)}">${pi('msg')}Mesaj yaz</button><button class="dan" data-unf="${esc(fu)}">${ic('x')}Arkadaşlıktan çıkar</button></div>`,r,'pmp',false);
       $('[data-unf]',p).addEventListener('click',()=>{Chat.closePop();const n=nameOf(fu)||'Bu kişi';if(confirm(`${n} arkadaş listenden çıkarılsın mı? Özel mesajlarınız silinmez.`))drop(fu,`${n} arkadaşlıktan çıkarıldı`)})}});
+  /* telefonda sohbet satırına basılı tut → menü (WhatsApp gibi) */
+  {let lt=0,lx=0,ly=0,lr=null;const clr=()=>{clearTimeout(lt);lt=0};
+    document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const r=e.target.closest?.('#sb .sb-r[data-p=open]');if(!r)return;lx=e.clientX;ly=e.clientY;lr=r;clr();lt=setTimeout(()=>{lt=0;r._lp=Date.now();try{navigator.vibrate?.(12)}catch{}cMenu(r.dataset.k,r)},520)},{passive:true});
+    document.addEventListener('pointermove',e=>{if(lt&&Math.hypot(e.clientX-lx,e.clientY-ly)>10)clr()},{passive:true});
+    ['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,clr,{passive:true,capture:t==='scroll'}));
+    document.addEventListener('click',e=>{const r=e.target.closest?.('.sb-r');if(r&&r._lp&&Date.now()-r._lp<800){e.preventDefault();e.stopPropagation();r._lp=0}},true)}
   /* çevrimiçi göstergesi kendiliğinden eskisin */
   setInterval(()=>{if(ST.friends.size)paint()},60e3);
   Chat.onChange=paint;

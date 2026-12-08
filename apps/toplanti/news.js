@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08k',d:'8 Aralık 2026',t:'Sabitle, Steam, sohbeti gönder',items:[
+      ['📌','Sohbetleri sabitle, favorile, listelere ayır — sağ tık ya da basılı tut.'],
+      ['📜','Sohbeti gönder: bir sohbetin geçmişini başka bir sohbete kart olarak yolla. Gruba eklenen arkadaş eskileri de okuyabilir.'],
+      ['🎮','Steam hesabını bağla: seviye, rozetler, en çok oynadıkların, başarımlar.'],
+      ['✕','Açılış animasyonu kaldırıldı — uygulama hemen açılıyor.']]},
     {v:'2026.12.08j',d:'8 Aralık 2026',t:'Yeni görünüm: Material',items:[
       ['🎨','Uygulama Material 3 tasarımına geçti: sade düğmeler, net sekmeler, dokununca dalga.'],
       ['↩️','Eski görünümü mü sevdin? Ayarlar › Kişiselleştir › Stiller › Tasarım dili › Klasik.']]},

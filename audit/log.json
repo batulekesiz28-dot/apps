@@ -10157,5 +10157,11 @@
   "change": "Toplantı: yönetici her gruptan ve uygulamadan atabiliyor; arama sol üstte; kullanım süresi + yıl özeti; sohbette konu; Rehber ve tur genişledi; arkadaş etiketleri.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T17:16:37.000Z",
+  "change": "Toplantı: Material 3 tasarımı varsayılan (düğmeler, sekmeler, alanlar, snackbar, dalga, Material simgeleri); eski görünüm Kişiselleştir'de Klasik olarak, kodu claude/ui-klasik-2026-12-08 dalında.",
+  "scores": {},
+  "items": []
  }
 ]

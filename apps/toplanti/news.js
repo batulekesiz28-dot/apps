@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08j',d:'8 Aralık 2026',t:'Yeni görünüm: Material',items:[
+      ['🎨','Uygulama Material 3 tasarımına geçti: sade düğmeler, net sekmeler, dokununca dalga.'],
+      ['↩️','Eski görünümü mü sevdin? Ayarlar › Kişiselleştir › Stiller › Tasarım dili › Klasik.']]},
     {v:'2026.12.08i',d:'8 Aralık 2026',t:'Yıl özeti, konular, etiketler',items:[
       ['🔍','Arama sol üstte: sohbetleri, kişileri ve eski mesajları tek yerden bul.'],
       ['⏱️','Ana ekranda bugün, bu hafta ve bu yıl uygulamada geçen süren.'],

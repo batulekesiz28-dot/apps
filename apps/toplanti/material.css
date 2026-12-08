@@ -1,0 +1,68 @@
+/* Toplantı — Material 3 katmanı (2026-12-08, kullanıcı: “yapay zekâ UI gibi görünen her şeyi Material UI ile değiştir, şimdiki sürümün yedeğini al”).
+   html.md3 (varsayılan) · Ayarlar › Kişiselleştir › Stiller › Tasarım dili › Klasik = eski görünüm (toplanti:ui='klasik'). Eski sürüm: git dalı claude/ui-klasik-2026-12-08.
+   Renkler temadan gelir (--acc, --bg2, --ink); yüzeyler Material'deki gibi vurgu renginden hafif tonlanır. Parlama, cam bulanıklığı ve yazı gradyanı yok. */
+html.md3{--md-sc:color-mix(in srgb,var(--acc) 5%,var(--bg2));--md-sch:color-mix(in srgb,var(--acc) 9%,var(--bg2));--md-ton:color-mix(in srgb,var(--acc) 24%,var(--bg2));--md-ton2:color-mix(in srgb,var(--acc) 32%,var(--bg2));
+  --md-out:color-mix(in srgb,var(--ink) 34%,transparent);--md-e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);--md-e2:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);--md-e3:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);
+  --md-ease:cubic-bezier(.2,0,0,1)}
+/* cam bulanıklığı → düz örtü (Material scrim) */
+html.md3 :is(.sh-bg,.memo-bg,.pcard-bg,.rg-bg,.wa-bg,.ch-vw,.ch-day span,.ch-pl,.ch-lki,.rc-bg){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.md3 :is(.sh-bg,.memo-bg,.pcard-bg,.wa-bg,.rc-bg){background:rgba(0,0,0,.5)}
+html.md3 .ch-day span{background:var(--md-sch)}
+/* odak halkası */
+html.md3 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* düğmeler: dolu (pri), tonlu (sec), metin (lnk) — hap biçimi, 40 px, yazı 500 */
+html.md3 .btn{border-radius:999px;height:40px;padding:0 24px;font-size:14px;font-weight:500;letter-spacing:.1px;transition:background .2s var(--md-ease),box-shadow .2s var(--md-ease),color .2s}
+html.md3 .btn:active{transform:none}
+html.md3 .btn.pri{box-shadow:none}html.md3 .btn.pri:hover{background:color-mix(in srgb,var(--acc) 90%,var(--ink));box-shadow:var(--md-e1)}
+html.md3 .btn.sec{background:var(--md-ton);color:var(--ink);box-shadow:none}html.md3 .btn.sec:hover{background:var(--md-ton2);box-shadow:var(--md-e1)}
+html.md3 .btn.sm{height:32px;padding:0 16px;font-size:13px}
+html.md3 .lnk{border-radius:999px;height:40px;padding:0 12px;font-weight:500;letter-spacing:.1px}html.md3 .lnk:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+html.md3 .sb-ib,html.md3 .rc-x{border-radius:50%}
+/* metin alanı: çerçeveli (outlined) */
+html.md3 .in{border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px var(--md-out)}
+html.md3 .in:hover{box-shadow:inset 0 0 0 1px var(--ink)}html.md3 .in:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+/* arama çubuğu */
+html.md3 .sb-q{height:48px;border-radius:999px;background:var(--md-sch);padding:0 8px 0 16px}html.md3 .sb-q:focus-within{box-shadow:var(--md-e1)}
+/* bölümlü düğmeler (segmented) */
+html.md3 .seg{padding:0;gap:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--md-out);overflow:hidden}
+html.md3 .seg button{border-radius:0;height:40px;font-weight:500;color:var(--ink);box-shadow:none}
+html.md3 .seg button+button{box-shadow:inset 1px 0 0 var(--md-out)}
+html.md3 .seg button[aria-pressed=true]{background:var(--md-ton);color:var(--ink);box-shadow:none}
+html.md3 .seg button[aria-pressed=true]+button{box-shadow:inset 1px 0 0 var(--md-out)}
+/* kenar çubuğu sekmeleri: Material birincil sekme (alt çizgi) */
+html.md3 .sb-tabs{border-radius:0;box-shadow:inset 0 -1px 0 var(--line2);overflow:visible}
+html.md3 .sb-tabs button,html.md3 .sb-tabs button+button{position:relative;height:48px;background:none;box-shadow:none;color:var(--ink2)}
+html.md3 .sb-tabs button[aria-pressed]+button,html.md3 .sb-tabs button+button{box-shadow:none}
+html.md3 .sb-tabs button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html.md3 .sb-tabs button[aria-pressed=true]{background:none;color:var(--acc)}
+html.md3 .sb-tabs button[aria-pressed=true]::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+/* pencereler ve menüler */
+html.md3 .sh,html.md3 .rc-c{border-radius:28px;background:var(--md-sch);box-shadow:var(--md-e3)}
+html.md3 .ch-pop{border-radius:12px;background:var(--md-sch);box-shadow:var(--md-e2)}
+html.md3 .tt-c{border-radius:16px;background:var(--md-sch);box-shadow:var(--md-e3)}
+/* bildirim → snackbar (ters renk) */
+html.md3 .toast{border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:var(--md-e3)}
+html.md3 .toast button{color:color-mix(in srgb,var(--acc) 55%,var(--bg));font-weight:500}
+/* kartlar */
+html.md3 :is(.rc-k,.rc-hs,.rc-ai,.rc-o,.inv,.rh-ot){border-radius:12px;background:var(--md-sc);box-shadow:none}
+html.md3 .rc-k1{background:var(--md-ton)}
+html.md3 .rh-d{border-radius:12px;background:var(--md-sc);box-shadow:none}html.md3 .rh-d[open]{background:var(--md-sch)}
+html.md3 .rh-ot:hover,html.md3 .rc-o:hover{background:var(--md-sch);box-shadow:var(--md-e1)}
+/* çipler */
+html.md3 .fr-tf button,html.md3 .rc-tp span{border-radius:8px;min-height:32px;background:none;box-shadow:inset 0 0 0 1px var(--md-out);color:var(--ink)}
+html.md3 .fr-tf button[aria-pressed=true]{background:var(--md-ton);box-shadow:none;color:var(--ink)}
+html.md3 .fr-tf button[aria-pressed=true]::before{content:"✓";margin-right:6px;font-weight:700}
+html.md3 .fr-tg{border-radius:6px}
+/* anahtar (switch) */
+html.md3 .sw{background:var(--md-sch);box-shadow:inset 0 0 0 2px var(--md-out)}
+html.md3 .sw[aria-checked=true]{background:var(--acc);box-shadow:none}
+/* yazı gradyanı / parıltı yok */
+html.md3 .cc-st.run>span{background:none;color:var(--cc,#D97757);animation:none}
+/* dalga (ripple) — material.js */
+.md-rpw{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.md-rp{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;transform:scale(0);animation:mdRp .5s var(--md-ease,ease-out) forwards}
+@keyframes mdRp{0%{transform:scale(0);opacity:.2}60%{opacity:.14}100%{transform:scale(1);opacity:0}}
+/* Material simgeleri (emoji yerine) */
+.md-i{width:20px;height:20px;fill:currentColor;flex:none;display:inline-block;vertical-align:-4px}
+.rh-ot .md-i{width:24px;height:24px;color:var(--acc)}.rh-h .md-i{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.md-rp{display:none}}

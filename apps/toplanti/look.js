@@ -34,10 +34,9 @@ const Look=(()=>{
     ['pastel','Pastel','Şeker renkler, tombul ve zıplayan','Nunito:wght@400;600;700;800&family=Baloo+2:wght@600;700;800'],
     ['terminal','Terminal','Tek aralıklı yazı, fosfor çerçeve','JetBrains+Mono:wght@400;500;600;700'],
     ['akis','Akış','Balon yok — Slack/Discord gibi satır satır akan mesajlar','Inter:wght@400;500;600;700'],
-    ['ray','Ray','Dar simge şeridi, üstüne gelince açılır; sohbet hep geniş',''],
     ['yuzen','Yüzen','Her şey ayrı ada: yüzen paneller ve yazma çubuğu','Plus+Jakarta+Sans:wght@400;500;600;700'],
     ['odak','Odak','Ortada dar sütun, liste sağda, kitap gibi büyük yazı','Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif']];
-  const uiOf=()=>{const u=cfg.ui;if(u&&UIS.some(x=>x[0]===u))return u;try{return localStorage.getItem('toplanti:ui')==='klasik'?'klasik':'md3'}catch{return'md3'}};
+  const uiOf=()=>{const u=cfg.ui==='ray'?'md3':cfg.ui; /* Ray artık stil değil, ayrı aç/kapa (html.ray) */if(u&&UIS.some(x=>x[0]===u))return u;try{return localStorage.getItem('toplanti:ui')==='klasik'?'klasik':'md3'}catch{return'md3'}};
   /* önizleme kartlarının yazı tipleri: sadece örnek harfler, AYRI adla (lkpv …) — tam yazı tipinin yerine geçmesin */
   let UPV=0;function uiPreviews(){if(UPV)return;UPV=1;const q=UIS.filter(x=>x[3]).map(x=>'family='+x[3].replace(/:wght@[^&]*/g,'').replace(/&family=/g,'&family=')).join('&');
     fetch('https://fonts.googleapis.com/css2?'+q+'&text='+encodeURIComponent("AaAyşeGörüşelim mi?Olur, 9'da!MesajKatıl>")+'&display=swap').then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkuipv';

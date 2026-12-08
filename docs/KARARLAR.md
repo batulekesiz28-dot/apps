@@ -315,3 +315,6 @@ Kullanıcı (sert uyarı): “adaya bastığım an aramaya geri döneceğim, ayr
 
 ## 2026-12-08 — Arama hataları
 Kullanıcı: “arama kısmında bir sürü bug var: çıkınca dönememe, çıkamama, çıkıp arayınca yeni sohbet açma — kusursuz olana kadar düzelt”. Kod incelemesiyle 4 kök neden bulundu ve düzeltildi (bkz. CLAUDE.md ek 36). Aynı kişiyi tekrar aramak süren görüşmeye döner.
+
+## 2026-12-08 — Material + Ray
+Kullanıcı: “Ray modu ile Material'ı birleştir, çok iyi olurlar; sol üste buton ekle, isteyenler Ray'i kapatabilsin”. Ray artık her stilin üstüne binen ayrı bir düzen (varsayılan açık); stil listesinden çıktı.

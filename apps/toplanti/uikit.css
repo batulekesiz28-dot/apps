@@ -180,24 +180,29 @@ html.uk[data-lk-ui=akis] .ch-act{align-self:flex-start}
 /* 11 · Ray — dar simge şeridi: kenar çubuğu sadece yüzlerden oluşur, üstüne gelince (ya da klavyeyle) tam genişler, sohbet hep geniş */
 html.uk[data-lk-ui=ray],.uk-pv[data-ui=ray]{--uk-font:"Geist",-apple-system,"Segoe UI",system-ui,sans-serif;--uk-rbtn:12px;--uk-rt:14px;--uk-rb:16px;--uk-ava:30%;
   --uk-bub:color-mix(in srgb,var(--ink) 8%,var(--bg));--uk-me:var(--acc);--uk-me-ink:var(--acc-ink,#fff)}
+/* Ray düzeni artık AYRI bir aç/kapa (2026-12-08w, kullanıcı: “Ray'i Material ile birleştir, sol üste kapatma düğmesi”): html.ray — her stille, varsayılan açık;
+   sol üstteki ▥ düğmesi (people.js data-p=ray) kapatır → toplanti:ray='0'. */
 @media (min-width:641px){
-  html.uk[data-lk-ui=ray] .shell{position:relative}
-  html.uk[data-lk-ui=ray] .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s var(--uk-ease),box-shadow .22s}
-  html.uk[data-lk-ui=ray] .pane{margin-left:76px}
-  html.uk[data-lk-ui=ray] .shell.sbx .pane{margin-left:0}
-  html.uk[data-lk-ui=ray] .sb:is(:hover,:focus-within){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within)>:not(.sb-h,.sb-l,.sb-ft){display:none}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-h>:is(.sb-ti,.sb-x){display:none}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-l>:not(.sb-r){display:none}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-l{padding-inline:0}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-r{justify-content:center;padding:7px 0;border-radius:0}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-rt{display:none}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-rm{position:absolute;top:4px;right:10px;padding:0}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-rm>small,html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-rb>:not(i){display:none}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-ft{flex-direction:column;gap:6px}
-  html.uk[data-lk-ui=ray] .sb:not(:hover):not(:focus-within) .sb-ftg{display:none}
-  html.uk[data-lk-ui=ray] .sb-r.on::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+  html.ray .shell{position:relative}
+  html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s var(--uk-ease,cubic-bezier(.2,.8,.2,1)),box-shadow .22s}
+  html.ray .pane{margin-left:76px}
+  html.ray .shell.sbx .pane{margin-left:0}
+  html.ray .sb:is(:hover,:focus-within){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
+  html.ray .sb:not(:hover):not(:focus-within)>:not(.sb-h,.sb-l,.sb-ft){display:none}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-h>:is(.sb-ti,.sb-x){display:none}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-h{align-items:center}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-l>:not(.sb-r){display:none}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-l{padding-inline:0}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-r{justify-content:center;padding:7px 0;border-radius:0}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-rt{display:none}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-rm{position:absolute;top:4px;right:10px;padding:0}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-rm>small,html.ray .sb:not(:hover):not(:focus-within) .sb-rb>:not(i){display:none}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-ft{flex-direction:column;gap:6px}
+  html.ray .sb:not(:hover):not(:focus-within) .sb-ftg{display:none}
+  html.ray .sb-r.on::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+html .sb-ray{display:none}
+@media (min-width:641px){html .sb-ray{display:grid}html.ray .sb-ray{color:var(--acc)}}
 }
 
 /* 12 · Yüzen — her şey ayrı ada: kenar çubuğu, sohbet, başlık ve yazma alanı zeminden ayrılmış yüzen kartlar */

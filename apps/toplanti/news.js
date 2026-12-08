@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08w',d:'8 Aralık 2026',t:'Material + Ray',items:[
+      ['▥','Ray artık Material ile birlikte','Sohbet listesi solda dar bir şerit; üstüne gelince açılır, sohbet hep geniş. Her stilde çalışır.'],
+      ['↔️','Kapatmak istersen','Sol üstteki ▥ düğmesiyle Ray modunu kapat ya da aç — seçimin hatırlanır.']]},
     {v:'2026.12.08v',d:'8 Aralık 2026',t:'Arama düzeltmeleri',items:[
       ['📵','Kapatınca kapanır','Arama bağlanırken kapatırsan görüşme artık arkadan yine de başlamıyor.'],
       ['↩️','Geri dönebilirsin','Görüşmede başkaları kalıyorsa çıktıktan sonra “Yeniden katıl” / “Görüşmeye dön” var.'],

@@ -10314,5 +10314,11 @@
     "fix": "dmFor/knownRoom"
    }
   ]
+ },
+ {
+  "at": "2026-12-08T19:20:00.000Z",
+  "change": "Toplantı: Ray düzeni Material ile birleşti (varsayılan açık), sol üstte aç/kapa düğmesi.",
+  "scores": {},
+  "items": []
  }
 ]

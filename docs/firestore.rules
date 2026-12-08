@@ -13,6 +13,7 @@ service cloud.firestore {
     // Onaylı kayıt (2026-12-08): yeni hesap önce yöneticiye istek bırakır (toplanti_req), yönetici onaylayınca toplanti_ok/<uid> yazılır.
     // Yönetici TEK kişi: site sahibinin hesabı. Onaysız hesap profil kuramaz, arkadaş/özel mesaj/Şikayetler kullanamaz.
     function admin() { return signed() && request.auth.uid == 'dRjhSBDffhR8NsPgEnqcB2NVtL83'; }
+    function clOK() { return signed() && (admin() || exists(/databases/$(database)/documents/toplanti_cl/$(request.auth.uid))); }
     function okd() { return signed() && (admin() || exists(/databases/$(database)/documents/toplanti_ok/$(request.auth.uid))); }
     // mesaj biçimi (grup ve özel mesaj aynı): u yazan, n ad, t metin, at sunucu zamanı, re tepkiler (ilk yazışta boş), rp yanıt, k/c kart (arama / gruba davet)
     function msgOK(id) {
@@ -91,11 +92,13 @@ service cloud.firestore {
     // Odalar listelenemez (üst koleksiyon ve koleksiyon grubu sorgusu kapalı); mesaj silinemez.
     match /toplanti/{room} {
       // SIKAYT (📣 Şikayetler ve öneriler): sadece onaylı hesaplar okur/yazar, yazan kendi hesabıyla yazar
-      function roomOK() { return room.matches('^[A-Z0-9]{6}$') && (room != 'SIKAYT' || okd()); }
-      function selfOK(u) { return room != 'SIKAYT' || u == request.auth.uid; }
+      // CLAUDE (🤖 Claude'a yaz): sadece yönetici + onun eklediği kişiler (toplanti_cl); mesaj 🐞 sorun / 💡 öneri ile başlar, oyun/kart yok
+      function roomOK() { return room.matches('^[A-Z0-9]{6}$') && (room != 'SIKAYT' || okd()) && (room != 'CLAUDE' || clOK()); }
+      function selfOK(u) { return (room != 'SIKAYT' && room != 'CLAUDE') || u == request.auth.uid; }
+      function clMsg() { return room != 'CLAUDE' || (d().t is string && d().t.matches('^(🐞|💡) [\\s\\S]{8,}$') && !('k' in d()) && !('g' in d())); }
       match /msgs/{id} {
         allow get, list: if roomOK();
-        allow create: if roomOK() && msgOK(id) && whoOK(d().u) && selfOK(d().u);
+        allow create: if roomOK() && msgOK(id) && whoOK(d().u) && selfOK(d().u) && clMsg();
         allow update: if roomOK() && (reOnly() || gameUp() || (delOK() && whoOK(resource.data.u)));
       }
       match /files/{pid} {
@@ -119,7 +122,7 @@ service cloud.firestore {
       }
       match /meta/{doc} {
         allow get: if roomOK();
-        allow create, update: if roomOK() && doc == 'info'
+        allow create, update: if roomOK() && doc == 'info' && (room != 'CLAUDE' || admin())
           && d().keys().hasOnly(['n', 'at']) && d().n is string && d().n.size() <= 60 && d().at == request.time;
       }
     }
@@ -179,6 +182,12 @@ service cloud.firestore {
       allow delete: if signed() && resource.data.u == request.auth.uid;
     }
 
+    // 🤖 Claude'a yaz grubunun üyeleri: sadece yönetici ekler/çıkarır/listeler; kişi kendi üyeliğini okur
+    match /toplanti_cl/{u} {
+      allow get: if signed() && (request.auth.uid == u || admin());
+      allow list, delete: if admin();
+      allow create, update: if admin() && d().keys().hasOnly(['n', 'at']) && d().n is string && d().n.size() <= 60 && d().at == request.time;
+    }
     // Onaylı hesaplar: kişi kendi onayını okuyabilir; sadece yönetici yazar/siler/listeler
     match /toplanti_ok/{u} {
       allow get: if signed() && (request.auth.uid == u || admin());

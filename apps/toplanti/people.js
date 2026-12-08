@@ -47,7 +47,7 @@ const People=(()=>{
   const pi=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg>`;
 
   /* ── giriş ── */
-  const watchList=()=>{const r=Chat.rooms().filter(x=>!x.c.startsWith('dm:'));[...r.filter(x=>x.c===Chat.SIK),...r.filter(x=>x.c!==Chat.SIK).slice(0,15)].forEach(x=>Chat.watch(x.c,25))};
+  const watchList=()=>{const r=Chat.rooms().filter(x=>!x.c.startsWith('dm:'));[...r.filter(x=>pinK(x.c)),...r.filter(x=>!pinK(x.c)).slice(0,15)].forEach(x=>Chat.watch(x.c,25))};
   async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=c=>{ungone(c);(ST.tk||(ST.tk={}))[c]=Date.now();if(ST.user)cloudTrack(c);else if(/^[A-Z0-9]{6}$/.test(c)){const p=lsg('toplanti:cpend',[])||[];if(!p.includes(c))lss('toplanti:cpend',[c,...p].slice(0,40))}};watchList();
     try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();
       if(window.TP_DENETIM){onUser(null);return} /* denetim: gerçek hesap kullanılmaz, misafir gibi */
@@ -74,9 +74,15 @@ const People=(()=>{
   const ADM='dRjhSBDffhR8NsPgEnqcB2NVtL83';
   const AP={ok:null,reqs:[],boot:false,un:[],rq:false,sent:false};
   const isAdm=()=>ST.user?.uid===ADM;
+  /* 🤖 Claude'a yaz (chat.js CL): yönetici hep üye ve üyeleri canlı listeler; diğerleri sadece kendi üyelik belgesini dinler (toplanti_cl/<uid>, sadece yönetici yazar). */
+  const CLM=new Map();
+  function clStart(f,u){CLM.clear();if(u.uid===ADM){Chat.setCl?.(true);ST.un.push(f.collection('toplanti_cl').onSnapshot(sn=>{CLM.clear();sn.forEach(d=>{const x=d.data();CLM.set(d.id,{n:String(x.n||''),at:x.at?.toMillis?.()||0})});Chat.clChanged?.()},e=>console.warn('claude üyeleri',e)));return}
+    ST.un.push(f.collection('toplanti_cl').doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;Chat.setCl?.(d.exists)},()=>Chat.setCl?.(false)))}
+  async function clSet(u,on){if(!isAdm()||!u)throw new Error('yetki');const f=await Chat.db(),r=f.collection('toplanti_cl').doc(u);if(on)await r.set({n:(nameOf(u)||'').slice(0,60),at:FSV().serverTimestamp()});else await r.delete()}
+  const pinK=k=>k===Chat.CL?2:k===Chat.SIK?1:0;
   function apStop(){AP.un.forEach(f=>{try{f()}catch{}});AP.un=[];AP.reqs=[];AP.boot=false;AP.rq=false;AP.sent=false}
   function onUser(u){stopAll();apStop();$('.apg')?.remove();ST.user=u||null;ST.ready=true;ST.me=null;AP.ok=null;
-    if(!u){Chat.setMe(null);paint();return}
+    if(!u){Chat.setCl?.(false);Chat.setMe(null);paint();return}
     if(u.uid===ADM){AP.ok=true;startUser(u);apAdmin();return}
     Chat.setMe(null);paint();let started=false;
     Chat.db().then(f=>{AP.un.push(f.collection('toplanti_ok').doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;
@@ -112,7 +118,7 @@ const People=(()=>{
       if(ok){const bt=f.batch();bt.set(f.collection('toplanti_ok').doc(u),{n:(r?.n||'').slice(0,60),at:FSV().serverTimestamp()});bt.delete(f.collection('toplanti_req').doc(u));await bt.commit();toast(`${r?.n||'Hesap'} onaylandı ✓`)}
       else{await f.collection('toplanti_req').doc(u).update({s:'no'});toast(`${r?.n||'Hesap'} reddedildi`)}}catch(e){if(b)b.disabled=false;toast('Yapılamadı: '+(e.code||e.message))}}
   function startUser(u){Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
-    Chat.db().then(f=>{
+    Chat.db().then(f=>{clStart(f,u);
       ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
         else if(!$('.pf'))profileSheet(true);
@@ -210,7 +216,7 @@ const People=(()=>{
   const gone=()=>{const g=lsg('toplanti:gone',{})||{},now=Date.now(),o={};for(const[k,v]of Object.entries(g))if(now-v<60*864e5)o[k]=v;return o};
   function ungone(code){const g=gone();if(!g[code])return;delete g[code];lss('toplanti:gone',g)}
   /* gruptan çık: listeden + buluttaki listeden silinir, mezar taşı (başka cihazdan geri gelmez); 6 sn geri alınabilir */
-  function leave(k,msg='Gruptan çıktın'){if(k===Chat.SIK){toast('📣 Şikayetler grubu herkeste durur — istersen sessize alabilirsin (grup bilgisi).');return}const x=Chat.forget(k);bury(k);cloudForget(k);if(ST.open===k||location.hash.includes(k))location.hash='';toast(msg,'Geri al',()=>{ungone(k);Chat.restore(x);cloudTrack(k)})}
+  function leave(k,msg='Gruptan çıktın'){if(k===Chat.CL){toast("🤖 Claude'a yaz grubundan çıkılmaz — yönetici seni listeden çıkarabilir.");return}if(k===Chat.SIK){toast('📣 Şikayetler grubu herkeste durur — istersen sessize alabilirsin (grup bilgisi).');return}const x=Chat.forget(k);bury(k);cloudForget(k);if(ST.open===k||location.hash.includes(k))location.hash='';toast(msg,'Geri al',()=>{ungone(k);Chat.restore(x);cloudTrack(k)})}
   function bury(code){const g=gone();g[code]=Date.now();lss('toplanti:gone',Object.fromEntries(Object.entries(g).slice(-200)))}
   function cloudForget(code){if(!ST.user)return;Chat.db().then(f=>users(f).doc(me()).collection('rooms').doc(code).delete()).catch(()=>{})}
 
@@ -376,7 +382,7 @@ const People=(()=>{
   /* sağ bölme başlığı: kenar çubuğu düğmesi + başlık + sağ düğme (ayarlar / geri) */
   const paneTop=(title,right)=>`<header class="hm-top"><button class="hm-ib sbt" data-p="sbt" aria-label="Kenar çubuğunu gizle ya da göster" data-tip="Kenar çubuğu (Ctrl+B)">${pi('sbar')}</button><h2 class="hm-tt">${title}</h2>${right}</header>`;
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
-  function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')&&r.c!==Chat.SIK).slice(0,6);
+  function recentHTML(){const rs=Chat.rooms().filter(r=>!r.c.startsWith('dm:')&&!pinK(r.c)).slice(0,6);
     if(!rs.length)return`<p class="hm-e">Henüz toplantı yok. <b>Yeni toplantı</b> ile ilkini aç, bağlantısını gönder — katılanlar burada listelenir.</p>`;
     return rs.map(r=>{const x=Chat.peek(r.c),pp=x.people||[];return`<div class="hm-r" data-p="open" data-k="${esc(r.c)}" role="button" tabindex="0" title="Sohbeti aç"><span class="sb-av">${Chat.gpAv(r.c,pp.length?avatar(pp[0][1],pp[0][0],pp[0][0]):avatar('#',r.c))}</span>
       <span class="hm-rt"><b>${esc(x.title)}</b><small>${esc([fmtCode(r.c),x.at?Chat.when(x.at):''].filter(Boolean).join(' · '))}</small></span>
@@ -444,11 +450,11 @@ const People=(()=>{
     <button class="btn sec sb-g" data-p="signin">${GG}Google ile giriş yap</button><small>Toplantılara ve gruplara hesapsız da katılabilirsin.</small></div>`}
   function listChats(){const it=[];Chat.rooms().forEach(r=>{if(!r.c.startsWith('dm:'))it.push(Chat.peek(r.c))});
     if(ST.user)okFriends().forEach(u=>{const x=Chat.peek(dmKey(u));if(x.last)it.push(x)});
-    it.sort((a,b)=>(b.key===Chat.SIK)-(a.key===Chat.SIK)||(b.at||0)-(a.at||0));
+    it.sort((a,b)=>pinK(b.key)-pinK(a.key)||(b.at||0)-(a.at||0));
     if(!it.length)return ST.user?`<div class="sb-e"><b>Henüz sohbet yok</b><p>Arkadaşlar sekmesinden birine yaz ya da bir grup kur.</p><button class="btn sec" data-p="group">${pi('group')}Yeni grup</button></div>`:signInCard();
     return it.map(rowChat).join('')+(ST.user?'':`<div class="sb-hint">${signInCard('Giriş yaparsan arkadaş ekleyip özel mesajlaşabilirsin.')}</div>`)}
   /* Gruplar sekmesi: tek dokunuşla grup kur + koda katıl + sadece gruplar */
-  function listGroups(){const it=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)).sort((a,b)=>(b.key===Chat.SIK)-(a.key===Chat.SIK)||(b.at||0)-(a.at||0));
+  function listGroups(){const it=Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)).sort((a,b)=>pinK(b.key)-pinK(a.key)||(b.at||0)-(a.at||0));
     return`<div class="sb-gn"><button class="sb-gnb" data-p="group"><span class="sb-gni">${pi('plus')}</span><span><b>Yeni grup</b><small>${ST.user?'Arkadaşlarını seç, adını yaz — hepsi bu':'Kur, bağlantısını gönder'}</small></span></button>
       <button class="sb-gnb" data-p="gjoin"><span class="sb-gni">${pi('key')}</span><span><b>Gruba katıl</b><small>Kod ya da bağlantı ile</small></span></button></div>`+
       (it.length?it.map(rowChat).join(''):`<div class="sb-e"><b>Henüz grup yok</b><p>Yeni grup kur; katılanlar burada listelenir.</p></div>`)}
@@ -551,6 +557,6 @@ const People=(()=>{
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
   if(window.TP_DENETIM||location.hostname==='localhost')window.__ap={gate:k=>apPaint(k),admin:l=>{ST.user={uid:ADM};AP.reqs=l;home();apHome()},AP};
-  return{colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
+  return{clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
     friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,leave,seenTxt:u=>{try{return seenTxt(u)}catch{return''}},handle:u=>ST.prof.get(u)?.hd||ST.prof.get(u)?.h||'',get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

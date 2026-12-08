@@ -9964,5 +9964,54 @@
     "fix": "Dışa aktarılan sohbet arşiv olarak içe alınır; wa.me ile hızlı yazma."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T16:45:00+03:00",
+  "change": "Toplantı: yeni “🤖 Claude’a yaz” grubu. Buraya yazılan her sorun ve öneri, bilgisayarda kendiliğinden çalışan bekçi sayesinde Claude’a gider; Claude düzeltir, dener, yayınlar ve sonucu gruba yazar. Grupta sadece 🐞 sorun ve 💡 öneri yazılabilir (sunucu kuralı da bunu zorlar); grubu sadece yönetici ve onun eklediği kişiler görür.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Claude grubunda türü seçince “forEach” hatası çıkıyordu.",
+    "fix": "Bütün tür düğmeleri doğru seçiliyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Grup simgesi yazısı okunamayacak kadar küçüktü.",
+    "fix": "Simge en az 13 px."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Kişi ekle” menüsü ekranın altından taşıyordu, avatar çok büyüktü.",
+    "fix": "Menü görünür yere kayıyor, avatar küçük."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Bilgisayardaki Claude Code henüz giriş yapmamış: bekçi çalışıyor ama giriş yapılana kadar her mesaja “giriş yap” cevabı verir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "kabul",
+    "text": "Ağır dosya ve ad formundaki “Tamam” düğmesi uyarıları eskiden beri var."
+   }
+  ]
  }
 ]

@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08b',d:'8 Aralık 2026',t:'Claude’a yaz',items:[
+      ['🤖','Yeni grup “Claude’a yaz”: buraya yazılan her sorun ve öneri bilgisayardaki Claude’a gider. Claude düzeltir, dener, yayınlar ve sonucu buraya yazar.'],
+      ['🐞','Yazmadan önce 🐞 Sorun ya da 💡 Öneri seç. Selam, sohbet, GIF gönderilmez — grup sadece bunun için.'],
+      ['👥','Grubu sadece yönetici ve onun eklediği kişiler görür. Eklemek için grup bilgisi › Kişi ekle.']]},
     {v:'2026.12.08a',d:'8 Aralık 2026',t:'Tanıtım filmi',items:[
       ['🎬','Toplantı’yı 78 saniyede anlatan bir tanıtım filmi: görüşme, ses, sohbet, oyunlar, birlikte izleme, altyazı, çizim, kişiselleştirme — müziğiyle.'],
       ['▶️','Ana ekranda “Tanıtımı izle”ye dokun. Bölümlere atla, sar, sesi kapat ya da tam ekran izle.']]},

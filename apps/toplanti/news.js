@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08e',d:'8 Aralık 2026',t:'Şikayetler grubu kapandı',items:[
+      ['📣','“Şikayetler ve öneriler” grubu kapatıldı; artık listende görünmüyor.']]},
     {v:'2026.12.08d',d:'8 Aralık 2026',t:'Claude ekibi',items:[
       ['📋','Claude’a yaz grubuna bir seferde çok iş yazabilirsin: her satır ayrı bir iş olur. Claude’lar işleri kendi aralarında paylaşır (“Ben şunları yaparım”), boşalan öbürünün sırasından alır.'],
       ['✻','Sohbet artık Claude Code gibi: kim ne üzerinde çalışıyor, şu an hangi dosyaya bakıyor, hangi iş bitti — yazma kutusunun üstünde canlı görünür.'],

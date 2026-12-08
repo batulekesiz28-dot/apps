@@ -70,10 +70,11 @@ const Chat=(()=>{
      Bilgisayardaki bekçi tools/claude-bekci/bekci.js yeni mesajları okur → Claude Code (claude -p) düzeltir, test eder, yayınlar → gruba “Claude” adıyla cevap yazar. */
   const CL='CLAUDE',CLRX=/^(🐞|💡) [\s\S]{8,}$/;let clOn=false;
   /* 2026-12-08: Şikayetler sadece onaylı hesaplara (kurallar okd()) → misafirin listesinde yok; hesap ancak onaydan sonra setMe ile gelir */
-  const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST)&&(x.c!==CL||clOn)):[];
+  const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&x.c!==SIK&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}
-    if(uid!==GUEST&&!a.some(x=>x.c===SIK)){let t=get('toplanti:sikr',0);if(!t){t=Date.now();put('toplanti:sikr',t)}a.push({c:SIK,at:t,read:t})}return a};
-  function track(code,patch={}){const r=rooms();let x=r.find(y=>y.c===code);const isNew=!x;if(!x){x={c:code,at:Date.now(),read:0};r.unshift(x)}Object.assign(x,patch);r.sort((a,b)=>(b.at||0)-(a.at||0));put('toplanti:rooms',r.slice(0,80));
+    /* 2026-12-08: 📣 Şikayetler ve öneriler KAPATILDI (kullanıcı: “şikayetler ve öneriler sekmesini kapat”) — listede yok, dinlenmez; sorunlar 🤖 Claude'a yaz grubuna. Eski mesajlar bulutta duruyor (tools/sikayet/oku.js okur). */
+    return a};
+  function track(code,patch={}){if(code===SIK)return;const r=rooms();let x=r.find(y=>y.c===code);const isNew=!x;if(!x){x={c:code,at:Date.now(),read:0};r.unshift(x)}Object.assign(x,patch);r.sort((a,b)=>(b.at||0)-(a.at||0));put('toplanti:rooms',r.slice(0,80));
     if(isNew)try{Chat.onTrack?.(code)}catch{}}
   const roomOf=code=>rooms().find(x=>x.c===code);
   /* listeden kaldır: dinleyiciler de kapanır — yoksa o gruba gelen her mesaj grubu listeye (ve onTrack ile buluta) geri ekliyordu (2026-12-07, asıl hata) */
@@ -86,7 +87,7 @@ const Chat=(()=>{
   function room(code){let s=R.get(code);if(s)return s;
     s={code,lim:0,msgs:new Map(),seen:new Map(),ty:new Map(),un:null,unSeen:null,unMeta:null,name:'',loaded:false,boot:Date.now(),fail:new Map()};
     for(const m of get('toplanti:msgs:'+code,[]))if(m&&m.id)s.msgs.set(m.id,m);s.name=get('toplanti:gname:'+code,'')||'';R.set(code,s);return s}
-  function watch(code,lim){const s=room(code);if(code===SIK&&uid===GUEST||code===CL&&!clOn)return s;if(s.un&&s.lim>=lim)return s;s.lim=lim;
+  function watch(code,lim){const s=room(code);if(code===SIK||code===CL&&!clOn)return s;if(s.un&&s.lim>=lim)return s;s.lim=lim;
     db().then(f=>{if(s.lim!==lim)return;try{s.un?.()}catch{}
       s.un=col(f,code,'msgs').orderBy('at','desc').limit(lim).onSnapshot({includeMetadataChanges:true},snap=>{
         const fresh=[];snap.docChanges().forEach(ch=>{if(ch.type==='removed')return;const d=ch.doc.data({serverTimestamps:'estimate'});const ct=ctlOf(d.t);if(ct){ctlAdd(s,{...ct,u:String(d.u||''),n:String(d.n||''),at:d.at?.toMillis?.()||Date.now(),mid:ch.doc.id});return}

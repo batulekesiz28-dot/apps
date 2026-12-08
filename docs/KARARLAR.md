@@ -255,6 +255,7 @@ Kullanıcının uzun isteği (gruplar sekmesi, sohbet karmaşası, herkese müzi
 - **Toplantı sohbet listesi (2026-12-07):** bir sohbet listeye SADECE açıkça eklenir (açmak, mesaj göndermek, bulut listesi, grup kurmak); gelen mesaj, okundu bilgisi ya da arka plan dinleyicisi listeye EKLEMEZ.
 
 ## Toplantı: şikayetler grubu, görüldü, grup ayarları (2026-12-07)
+- **(2026-12-08) Şikayetler ve öneriler grubu KAPATILDI** (kullanıcı: “şikayetler ve öneriler sekmesini kapat”): hiç kimsenin listesinde yok, dinlenmez; sorunlar 🤖 Claude'a yaz grubuna. Aşağıdaki eski karar geçersiz.
 - **Şikayetler ve öneriler** herkesin listesinde sabit bir grup (`SIKAYT`), silinemez, sessize alınabilir. Kullanıcı “şikayetleri hallet” deyince `tools/sikayet/oku.js` ile okunur, düzeltilir, `--bitti` ile işaretlenir.
 - **Görüldü WhatsApp gibi:** gri tek tik gönderildi, gri çift ulaştı, mavi çift okundu; tike dokununca okuyanlar listesi. Firestore kuralları değiştirilemediği için okunma geçmişi yerelde tahmin edilir (son okuma zamanından).
 - **Grup açıklaması** kontrol mesajı olarak gider (kurallar yeni alan kabul etmiyor). Gruptan çıkış iki adımlı + geri al.

@@ -10111,5 +10111,27 @@
  {
   "at": "2026-12-08T12:00:00+03:00",
   "change": "Toplantı: yeni LUMEN açılışı — fener çizilir, LUMEN yazısı belirir, en son ışık yavaşça yanar"
- }
+ },
+{
+ "at": "2026-12-08T16:29:04.715Z",
+ "change": "Toplantı: “Şikayetler ve öneriler” grubu kapatıldı — artık kimsenin listesinde görünmüyor, rehberdeki bölümü de kaldırıldı.",
+ "scores": {
+  "toplanti telefon": {
+   "before": 94,
+   "after": 94
+  },
+  "toplanti bilgisayar": {
+   "before": 91,
+   "after": 94
+  }
+ },
+ "items": [
+  {
+   "app": "toplanti",
+   "sev": "uyari",
+   "status": "kabul",
+   "text": "Açılış animasyonu ekranı kaplıyor (bilerek, önceden de vardı)"
+  }
+ ]
+}
 ]

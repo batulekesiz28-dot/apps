@@ -185,17 +185,43 @@ KURALLAR
 - Öneri çok büyükse ya da KARARLAR'la çelişiyorsa yapma, nedenini özette yaz. Sorun tekrar edilemiyorsa ya da bilgi eksikse kod değiştirme, ne gerektiğini özette sor.
 - Değişikliği yerelde dene (gerekirse yerel sunucuyu node ile kendin aç, başsız Chrome/Playwright ile bak; denetçiyi çalıştır), sonra CLAUDE.md'nin istediği kayıtları güncelle (audit/log.json, Toplantı'ysa apps/toplanti/news.js Yenilikler + index.html ?v= numaraları, HANDOFF.md).
 - Bitince: git -c user.name=Claude -c user.email=noreply@anthropic.com commit (mesajın sonunda "Co-Authored-By: Claude <noreply@anthropic.com>"), git pull --rebase, git push (main). Zorla push YASAK. Push reddedilirse bir kez daha pull --rebase + push dene.
+- TOKEN TASARRUFU (kullanıcı kararı 2026-12-08): büyük dosyaları (CLAUDE.md dışında hub index.html, apps/*/index.html, chat.js…) baştan sona okuma — önce Grep ile yeri bul, Read'e offset/limit ver; aynı dosyayı tekrar okuma; komut çıktılarını kısalt (| head, --oneline, -q); denetçiyi bütün depo için değil sadece değişen uygulama için çalıştır (python3 audit/run.py <slug>); gereksiz araştırma/alt ajan yok; düşünceni ve özetini kısa tut.
 - EN SON yaz: "ÖZET:" ile başlayan tek paragraf — kullanıcının anlayacağı sade Türkçe 1–4 cümle: ne buldun, ne değişti, nereden görür (ya da neden yapmadın / ne bilgi lazım). Teknik ayrıntı, dosya adı yok. Değişiklik yaptıysan sonuna "Ctrl+Shift+R ile yenile." ekle.
 
 <mesajlar>
 ${liste}
 </mesajlar>`;
 }
-function claudeCalistir(prompt) {
+// ---------- token tasarrufu (2026-12-08 — kullanıcı: “Claude tokenlarını en az tüketecek şekilde kurun”) ----------
+// 1) Model seçimi: küçük/tek iş → Sonnet (aynı işi çok daha az kullanım payıyla yapar), büyük iş → Opus.
+//    Elle: BEKCI_MODEL=opus|sonnet|haiku (ya da tam model adı). 2) Tur sınırı (--max-turns) sonsuz döngüyü keser.
+// 3) Ortam: düşünme payı tavanı, komut çıktısı kırpma, gereksiz arka plan model çağrıları kapalı.
+// Eski bir Claude Code bu bayraklardan birini tanımazsa iş bayraksız bir kez daha denenir (bekçi bozulmasın).
+const BUYUK = /baştan|yeniden (yaz|tasarla|kur)|yeni (uygulama|özellik|oyun|sayfa|sekme|mod)|tasarla|araştır|hepsini|bütün uygulama|her yer|performans|mimari/i;
+function modelSec(liste, n) {
+  if (process.env.BEKCI_MODEL) return process.env.BEKCI_MODEL;
+  return n >= 3 || liste.length > 900 || BUYUK.test(liste) ? 'opus' : 'sonnet';
+}
+const TURLAR = +process.env.BEKCI_TUR || 80;
+const TASARRUF_ENV = {
+  MAX_THINKING_TOKENS: process.env.MAX_THINKING_TOKENS || '8000',
+  BASH_MAX_OUTPUT_LENGTH: process.env.BASH_MAX_OUTPUT_LENGTH || '12000',
+  DISABLE_NON_ESSENTIAL_MODEL_CALLS: '1',
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+};
+async function claudeCalistir(prompt, model) {
+  const ek = ['--model', model, '--max-turns', String(TURLAR)];
+  const r = await claudeCalistir0(prompt, ek);
+  if (r.kod !== 0 && /unknown option|unexpected argument|invalid model|not a valid model/i.test(r.err + r.out)) {
+    log('bayrak/model tanınmadı, tasarrufsuz yeniden deneniyor'); return claudeCalistir0(prompt, []);
+  }
+  return r;
+}
+function claudeCalistir0(prompt, ek) {
   return new Promise(res => {
-    const args = ['-p', '--permission-mode', 'acceptEdits', '--output-format', 'text', '--add-dir', EK, '--allowedTools', ...IZIN, '--disallowedTools', ...YASAK];
+    const args = ['-p', '--permission-mode', 'acceptEdits', '--output-format', 'text', ...ek, '--add-dir', EK, '--allowedTools', ...IZIN, '--disallowedTools', ...YASAK];
     const bin = claudeYolu(), js = bin.endsWith('.js'); // .js = deneme için sahte Claude
-    const ch = cp.spawn(js ? process.execPath : bin, js ? [bin, ...args] : args, { cwd: REPO, windowsHide: true, env: { ...process.env, CLAUDE_BEKCI: '1', ...(HESAP ? { CLAUDE_CONFIG_DIR: HESAP } : {}) } });
+    const ch = cp.spawn(js ? process.execPath : bin, js ? [bin, ...args] : args, { cwd: REPO, windowsHide: true, env: { ...process.env, ...TASARRUF_ENV, CLAUDE_BEKCI: '1', ...(HESAP ? { CLAUDE_CONFIG_DIR: HESAP } : {}) } });
     let out = '', err = '', bitti = false;
     const tm = setTimeout(() => { if (bitti) return; log('süre doldu, durduruluyor'); try { process.platform === 'win32' ? cp.spawnSync('taskkill', ['/pid', String(ch.pid), '/T', '/F'], { windowsHide: true }) : ch.kill('SIGKILL') } catch { } }, SURE * 60e3);
     ch.stdout.on('data', d => out += d); ch.stderr.on('data', d => err += d);
@@ -251,8 +277,9 @@ async function tur(hemen) {
       const ek = await ekIndir(m); if (ek) s += '\n' + ek;
       satirlar.push(s);
     }
-    const t0 = Date.now(); log('Claude başlıyor (depo ' + bas + ')');
-    const r = await claudeCalistir(istem(satirlar.join('\n\n')));
+    const liste = satirlar.join('\n\n'), model = modelSec(liste, is.length);
+    const t0 = Date.now(); log('Claude başlıyor (depo ' + bas + ', model ' + model + ')');
+    const r = await claudeCalistir(istem(liste), model);
     const dk = Math.round((Date.now() - t0) / 60e3);
     let yeni = ''; try { git(['fetch', '--quiet', 'origin']); yeni = git(['log', '--oneline', `${bas}..origin/main`, '--author=Claude']) } catch { }
     try { fs.writeFileSync(path.join(HOME, 'son-cikti.txt'), r.out + '\n\n--- stderr ---\n' + r.err) } catch { }

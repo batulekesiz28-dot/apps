@@ -10026,5 +10026,18 @@
     "text": "Google Claude'un bekçisi o hesabın çalıştığı yerde bir kez kurulmalı."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T17:25:00.000Z",
+  "change": "Claude'a yaz grubu: Claude'lar artık daha az kullanım hakkı harcıyor — küçük işlerde daha hafif model, büyük işlerde güçlü model; düşünme ve komut çıktısı sınırlı, iş sonsuza kadar dönemiyor, dosyaları baştan sona okumak yerine ilgili yeri arıyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Çalışan bekçiler yeni ayarı yeniden başlayınca (bilgisayar yeniden açılınca) alır."
+   }
+  ]
  }
 ]

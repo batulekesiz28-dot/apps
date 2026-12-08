@@ -373,3 +373,4 @@ html[data-motion=off] .apg,html[data-motion=off] .apg.out{animation:none}
 @media (hover:none){.sb-cx{display:none!important}}
 .cm-m{min-width:230px}.cm-m hr{margin:4px 0}
 .sb-q input:focus-visible{outline:none}
+.sb-rt span.sb-dr em{font-style:normal;font-weight:600;color:var(--ok)}

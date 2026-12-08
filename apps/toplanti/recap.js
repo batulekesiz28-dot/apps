@@ -89,5 +89,5 @@ const Recap=(()=>{
   function homeHTML(){const t=g('toplanti:use',{})[day()]||0,y=yr(),dec=new Date().getMonth()===11;
     return`<div class="rc-home"><div class="rc-hs"><small>Bugün</small><b>${dur(t)}</b></div><div class="rc-hs"><small>Bu hafta</small><b>${dur(weekSecs())}</b></div><div class="rc-hs"><small>${y} boyunca</small><b>${dur(secs(y+'-'))}</b></div>
       <button type="button" class="btn ${dec?'pri':'sec'} rc-hb" data-rc="open">${dec?y+' özetin hazır':'Yıl özeti'}</button></div>`}
-  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-rc]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.dataset.rc==='open')open();else if(b.dataset.rc==='tp')menu()},true);
+  document.addEventListener('click',e=>{/* sadece kendi değerleri: data-rc uzaktan kontrol penceresinde de var (yes/no/jv) — onları yutmasın */const b=e.target.closest?.('[data-rc=open],[data-rc=tp]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.dataset.rc==='open')open();else if(b.dataset.rc==='tp')menu()},true);
   return{open,seen,topicOf,menu,homeHTML,data,tick}})();

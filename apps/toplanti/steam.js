@@ -19,9 +19,12 @@ const Steam=(()=>{
     location.href=SC+'openid/login?'+new URLSearchParams(P)}
   /* ── ağ ── */
   let CQ=null;const cors=()=>CQ||(CQ=window.Cors?Promise.resolve(window.Cors):new Promise((res,rej)=>{const s=document.createElement('script');s.src='../../shared/cors.js?v=20261129a';s.onload=()=>window.Cors?res(window.Cors):rej(new Error('cors'));s.onerror=()=>{CQ=null;rej(new Error('cors'))};document.head.append(s)}));
-  const txt=async u=>(await(await cors()).get(u,{rss:false})).xml||'';
+  /* önce kendi aktarıcımız (/steamx — ücretsiz aracılar çökebiliyor), olmazsa Cors yarışı */
+  const txt=async u=>{const R=await relayUrl();if(R&&u.startsWith(SC)){try{const r=await fetch(`${R}/steamx?p=${encodeURIComponent(u.slice(SC.length))}`);if(r.ok){const t=await r.text();if(t)return t}}catch{}}
+    return(await(await cors()).get(u,{rss:false})).xml||''};
   const xml=async u=>{const t=await txt(u);const d=new DOMParser().parseFromString(t,'text/xml');if(d.querySelector('parsererror'))throw new Error('xml');return d};
-  async function relay(fn,id,app){let R=g('toplanti:relay',null);if(!R?.url){try{const j=await(await fetch(new URL('../../tools/push-relay/relay.json',location.href),{cache:'no-store'})).json();R={url:/^https:\/\//.test(j.url||'')?j.url.replace(/\/+$/,''):''}}catch{return null}}
+  let RU=null;const relayUrl=()=>RU||(RU=(async()=>{let R=g('toplanti:relay',null);if(!R?.url){try{const j=await(await fetch(new URL('../../tools/push-relay/relay.json',location.href),{cache:'no-store'})).json();R={url:/^https:\/\//.test(j.url||'')?j.url.replace(/\/+$/,''):''}}catch{R={url:''}}}return R.url||''})());
+  async function relay(fn,id,app){const R={url:await relayUrl()};
     if(!R.url)return null;try{const r=await fetch(`${R.url}/steam?fn=${fn}&id=${id}${app?'&app='+app:''}`);if(!r.ok)return null;const j=await r.json();return j&&!j.none&&!j.err?j:null}catch{return null}}
   const tx=(d,s)=>d.querySelector(s)?.textContent?.trim()||'';
   /* kullanıcı adı / bağlantı → steamID64 */

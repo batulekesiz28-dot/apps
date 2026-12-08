@@ -7,6 +7,14 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08s',d:'8 Aralık 2026',t:'Taslak, favori emoji, düzeltmeler',items:[
+      ['📝','Taslak','Yazıp sohbetten çıkarsan yazdığın kaybolmaz; listede “Taslak:” diye görünür.'],
+      ['💖','Favori emojiler','Emoji panelinde bir emojiye sağ tıkla ya da basılı tut — en üstte hep elinin altında.'],
+      ['📞','Arama çıkınca biter','Görüşmeden ayrılınca arama biter; açık kalsın istersen ⋯ Diğer › Açık oda.'],
+      ['💬','Kendiliğinden sohbet yok','Görüşmeler artık sohbet listesine eklenmiyor — sohbeti sadece sen açarsın.'],
+      ['🏝️','Adaya dokun','Görüşme sürerken adanın herhangi bir yerine dokununca görüşmeye dönersin.'],
+      ['🎙️','Mikrofon testi','Test sürerken görüşmedekiler seni duymaz.'],
+      ['🖱️','Uzaktan kontrol','“İzin ver”e basınca kontrol gerçekten başlıyor (tıklama yutuluyordu).']]},
     {v:'2026.12.08r',d:'8 Aralık 2026',t:'Arayüz stilleri',items:[
       ['🎨','Uygulamanın görünümünü sen seç: Ayarlar › Kişiselleştir › Stiller › Arayüz stili. 12 stil var — Material, Klasik, Cam, Akıcı, Yumuşak gölge, Cesur, Piksel, Kâğıt, Neon, Pastel, Terminal, Metro.'],
       ['👀','Her stilin küçük canlı önizlemesi var; dokununca hemen uygulanır. Renk teması, gece/gündüz ve vurgu rengin her stilde çalışır.']]},

@@ -10219,5 +10219,39 @@
   "change": "Toplantı: herkesten silinen mesaj tamamen kaybolur.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T19:00:00.000Z",
+  "change": "Toplantı: taslak, favori emoji, arama çıkınca biter, görüşmeler sohbet açmaz, adaya dokununca görüşmeye dön, mikrofon testinde susturma, Steam ve uzaktan kontrol düzeltmesi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Uzaktan kontrolde “İzin ver” hiçbir şey yapmıyordu.",
+    "fix": "Yıl özeti (recap.js) aynı data-rc adını kullanıp tıklamayı yutuyordu; sadece kendi değerlerine bakıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Her görüşme sohbet listesine yeni sohbet ekliyordu.",
+    "fix": "Görüşmeler ayrı toplanti:meets listesinde; sohbet sadece kullanıcı açınca."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Adada süreye basınca görüşmeye dönülmüyordu.",
+    "fix": "Adanın tamamı tıklanabilir."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Steam: ücretsiz CORS aracıları çöktü; aktarıcıya /steamx eklendi ama yayınlanması (wrangler deploy) kullanıcıda."
+   }
+  ]
  }
 ]

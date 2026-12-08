@@ -79,6 +79,12 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(runDue(env))},
       games:A+'IPlayerService/GetOwnedGames/v1/?'+K+'&include_appinfo=1&include_played_free_games=1',level:A+'IPlayerService/GetSteamLevel/v1/?'+K,badges:A+'IPlayerService/GetBadges/v1/?'+K,
       ach:app&&A+'ISteamUserStats/GetPlayerAchievements/v1/?'+K+'&appid='+app+'&l=turkish'}[fn];if(!url)return J({err:'fn'},400);
     try{const r=await fetch(url,{cf:{cacheTtl:300}});return J(r.ok?await r.json():{err:r.status},r.ok?200:502)}catch(e){return J({err:'net'},502)}}
+  /* Steam anahtarsız (2026-12-08, kullanıcı: “Steam'e ulaşılamadı”): ücretsiz CORS aracıları çöktü → herkese açık topluluk sayfası buradan okunur.
+     GET /steamx?p=<yol> — sadece steamcommunity.com/id/<ad>/ ya da /profiles/<id>/ (+ stats/<app>/achievements/), sorgu yalnız xml/l/tab. Gövde düz metin. */
+  if(u.pathname==='/steamx'){if(!okO)return J({err:'origin'},403);let t;try{t=new URL('https://steamcommunity.com/'+String(u.searchParams.get('p')||'').replace(/^\/+/,''))}catch{return J({err:'p'},400)}
+    if(t.host!=='steamcommunity.com'||!/^\/(id\/[\w-]{2,32}|profiles\/\d{17})\/(stats\/\d{1,10}\/(achievements\/)?)?$/.test(t.pathname)||[...t.searchParams.keys()].some(k=>!['xml','l','tab'].includes(k)))return J({err:'p'},400);
+    try{const r=await fetch(t.href,{headers:{'Accept-Language':'tr,en;q=.8','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36'},cf:{cacheTtl:300}});
+      return new Response(await r.text(),{status:r.ok?200:502,headers:{...H,'Content-Type':'text/plain; charset=utf-8'}})}catch{return J({err:'net'},502)}}
   /* GIF (2026-12-08i, isteğe bağlı): GET /gif?q=<arama>&off=<n> → GIPHY (anahtar sunucuda, herkes için tek anahtar). Boş q = trend.
      Gizli: GIPHY_KEY (https://developers.giphy.com → Create an App → API → wrangler secret put GIPHY_KEY). Yoksa {none:true} → uygulama anahtarsız aramaya düşer. */
   if(u.pathname==='/gif'){if(!okO)return J({err:'origin'},403);if(!env.GIPHY_KEY)return J({none:true});

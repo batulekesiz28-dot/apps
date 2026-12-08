@@ -48,7 +48,7 @@ const CC=(()=>{
     $$('.cc-r',el).forEach(r=>{if(!keep.has(r.dataset.u)&&!r.classList.contains('out')){r.classList.add('out');setTimeout(()=>r.remove(),RM()?0:320)}});
     let prev=$('.cc-h',el);
     rows.forEach(([u,s])=>{let r=el.querySelector(`.cc-r[data-u="${CSS.escape(u)}"]:not(.out)`);
-      if(!r){r=document.createElement('div');r.className='cc-r';r.dataset.u=u;r.innerHTML='<b></b><div class="cc-x"><span></span></div>';if(u!==me)r.style.setProperty('--h',HUE(u));else r.classList.add('me')}
+      if(!r){r=document.createElement('div');r.className='cc-r';r.dataset.u=u;r.innerHTML='<b></b><div class="cap-x"><span></span></div>';if(u!==me)r.style.setProperty('--h',HUE(u));else r.classList.add('me')}
       if(prev.nextElementSibling!==r)prev.after(r);prev=r;
       const nm=u===me?'Sen':s.n;if(r.firstChild.textContent!==nm)r.firstChild.textContent=nm;
       const x=(s.done+(s.live?' '+s.live:'')).trim(),sp=r.querySelector('span');if(sp.textContent!==x)sp.textContent=x;r.classList.toggle('typing',!!s.live)});

@@ -420,17 +420,17 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261213j"></script>
 <script src="look.js?v=20261214d"></script>
-<script src="news.js?v=20261214f"></script>
+<script src="news.js?v=20261214g"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
-<script src="chat.js?v=20261214c"></script>
+<script src="chat.js?v=20261214g"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261213i"></script>
 <script src="backup.js?v=20261212b"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261214c"></script>
+<script src="people.js?v=20261214g"></script>
 <script src="tour.js?v=20261213h"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -1060,10 +1060,10 @@ async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm
 /* doğrudan arama (arkadaşı ara / gelen aramayı kabul et): hazırlık ekranı yok; arayan tarafta küçük “aranıyor” penceresi, × ile kapanır */
 /* bire bir arkadaş görüşmesi → sohbet düğmesi o kişinin DM'sini açar */
 function callDM(){if(!C.in)return'';if(C.dm)return C.dm;try{if(!People.signed||P.size!==1)return'';const u=[...P.values()][0].st?.uid;return u&&u!==People.uid&&People.friendState(u)==='ok'?People.dmKey(u):''}catch{return''}}
-async function direct(code,d){C.code=code;C.dm=d.dm||'';document.title='Toplantı · '+fmtCode(code);if(d.v&&L.camOn){L.camOn=false;const t=L.cam;L.cam=null;t?.stop()}if(d.n)outCall(d);
+async function direct(code,d){const gen=C.gen=(C.gen|0)+1;C.code=code;C.dm=d.dm||'';document.title='Toplantı · '+fmtCode(code);if(d.v&&L.camOn){L.camOn=false;const t=L.cam;L.cam=null;t?.stop()}if(d.n)outCall(d);
   await Promise.all([L.raw?null:buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false}),L.camOn&&!L.cam?buildCam().catch(e=>{L.camErr=errTxt(e,'Kamera');L.camOn=false}):null]);
-  if(L.proc)L.proc.enabled=L.micOn;if(C.code!==code||C.in)return;
-  await enter();if(!C.in){ocClose();toast('Bağlanılamadı — tekrar dene');lobby(code);return}
+  if(L.proc)L.proc.enabled=L.micOn;if(C.code!==code||C.in||C.gen!==gen)return; /* arama kurulurken kapatıldıysa başlama (çıkamama hatası) */
+  await enter();if(C.gen!==gen){if(C.in)leaveQuiet();stopMedia();if(/^#oda/.test(location.hash))history.replaceState(null,'','#');home();return}if(!C.in){ocClose();toast('Bağlanılamadı — tekrar dene');lobby(code);return}
   if(L.micErr||L.camErr)toast([L.camErr,L.micErr].filter(Boolean).join(' '))}
 /* giden arama: adaya kimi aradığını ve durumunu yazar (ayrı pencere yok — ada görüşme boyunca kalır) */
 function outCall(d){C.isl={...d,t0:Date.now()};miniBar()}
@@ -1320,7 +1320,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='pen'){Pen.toggle();return}
   else if(a==='join'){const v=$('#jc')?.value||'',c=parseCode(v);if(!c){const m=$('#jm');m.textContent='Kod 6 harf/rakam olmalı ya da toplantı/sohbet bağlantısını yapıştır.';m.className='msg err';$('#jc').focus();return}location.hash=(/sohbet=/i.test(v)?'sohbet=':'oda=')+c}
   else if(a==='newchat'){location.hash='sohbet='+newCode()}
-  else if(a==='tochat'){const d=String(C.dm||'');if(d.startsWith('dm:')){const u=d.slice(3).split('_').find(x=>x!==People.uid)||'';if(u){location.hash='dm='+u;return}}location.hash='sohbet='+C.code}
+  else if(a==='tochat'){const d=String(C.dm||'');if(d.startsWith('dm:')){const u=d.slice(3).split('_').find(x=>x!==People.uid)||'';if(u){location.hash='dm='+u;return}}location.hash=knownRoom(C.code)?'sohbet='+C.code:''}
   else if(a==='nav'&&C.na){const na=C.na,go=()=>{location.hash='dm='+na.u};Chat.memo(na.dm,{video:b.dataset.v==='1',sub:na.n+' için — en fazla '+(b.dataset.v==='1'?'1 dakika':'2 dakika'),after:go})}
   else if(a==='nacall'&&C.na){const na=C.na;Chat.call?.(na.dm,{voice:!!na.v})}
   else if(a==='nachat'&&C.na){location.hash='dm='+C.na.u}
@@ -1399,7 +1399,7 @@ function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createEleme
   clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% -12px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
@@ -1423,18 +1423,21 @@ function backWatch(code){if(backWatch.code===code)return;backWatch.un?.();backWa
     if(!backWatch.list.length&&C.back&&C.back.c===code&&now-(C.back.at||0)>20e3){C.back=null}backBar()},()=>{backWatch.list=null})}).catch(()=>{});
   clearInterval(backWatch.t);backWatch.t=setInterval(()=>{if(backWatch.code!==code)return clearInterval(backWatch.t);const l=backWatch.list;if(l){backWatch.list=l.filter(x=>Date.now()-x.at<100e3);if(!backWatch.list.length&&C.back&&C.back.c===code&&Date.now()-(C.back.at||0)>20e3){C.back=null;backBar()}}},15e3)}
 addEventListener('hashchange',()=>backBar());
-function leave(o={}){const dur=Math.floor((Date.now()-C.t0)/1000),dmk=C.dm||'',na=C.isl&&C.isl.dm&&!C.isl.grp&&!C.isl.met&&!P.size?{n:C.isl.n||'Arkadaşın',dm:C.isl.dm,u:C.isl.u,v:C.isl.v}:null;C.back=o.ended||C.mode==='end'?null:{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
+function leave(o={}){const dur=Math.floor((Date.now()-C.t0)/1000),dmk=C.dm||'',na=C.isl&&C.isl.dm&&!C.isl.grp&&!C.isl.met&&!P.size?{n:C.isl.n||'Arkadaşın',dm:C.isl.dm,u:C.isl.u,v:C.isl.v}:null;const others=[...P.values()].some(p=>p.joined);C.back=o.ended||C.mode==='end'&&!others?null:{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()};leaveQuiet();stopMedia();history.replaceState(null,'','#bitti');
   if(na){C.na=na;$('#app').innerHTML=`<div class="end na"><div><div class="na-av">${avatar(na.n,na.u,na.u)}</div><h1>${esc(na.n)} cevap vermedi</h1><p>Kısa bir not bırak — müsait olunca görür.</p>
     <div class="row"><button class="btn pri" data-a="nav">🎙️ Sesli not bırak</button><button class="btn pri" data-a="nav" data-v="1">📹 Görüntülü not bırak</button></div>
     <div class="row"><button class="btn sec" data-a="nacall">${ic('mic')}Tekrar ara</button><button class="btn sec" data-a="nachat">${ic('chat')}Sohbete git</button><button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`;return}
   if(o.ended){backBar();Bil.play('leave');if(o.u&&dmk)C.na={n:o.ended,dm:dmk,u:o.u,v:!L.cam};$('#app').innerHTML=`<div class="end ended"><div><div class="na-av">${avatar(o.ended,o.u||o.ended,o.u)}</div><h1>Görüşme bitti</h1><p>${esc(o.ended)} ayrıldı</p><span class="end-pill">⏱ ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</span>
     <div class="row">${C.na&&o.u?`<button class="btn pri" data-a="nacall">${ic('video')}Tekrar ara</button><button class="btn sec" data-a="nachat">${ic('chat')}Sohbete git</button>`:`<button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>`}${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`;return}
   $('#app').innerHTML=`<div class="end"><div><div class="end-ic" aria-hidden="true">👋</div><h1>Görüşmeden ayrıldın</h1><span class="end-pill">⏱ ${dur>=3600?Math.floor(dur/3600)+' sa ':''}${Math.floor(dur/60)%60} dk ${dur%60} sn</span>
-    <div class="row">${C.mode==='end'?'':`<button class="btn pri" data-a="rejoin">Yeniden katıl</button>`}<button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
+    <div class="row">${C.back?`<button class="btn pri" data-a="rejoin">Yeniden katıl</button>`:''}<button class="btn sec" data-a="tochat">${ic('chat')}Sohbete devam et</button>${CC.has?`<button class="btn sec" data-a="trs">${ic('cc')}Döküm ve özet</button>`:''}<button class="btn sec" data-a="home">Ana sayfa</button></div></div></div>`}
 
 /* ── yönlendirme: #oda=KOD → hazırlık; boş → ana sayfa ── */
 /* adaya / çubuğa dokununca HER ZAMAN görüşmeye dön (2026-12-08n, kullanıcı: “adaya bastığım an geri döneceğim”): adres zaten #oda=<kod> ise
    (görüşmedeyken ana ekrana adres değişmeden geçildiyse) hashchange olmuyordu → hiçbir şey olmuyordu; şimdi doğrudan route() */
+/* bu kod hangi özel sohbetin aramasıydı? (bildirimden / bağlantıdan katılınca C.direct yok → “Sohbete devam et” yeni sohbet açıyordu) */
+function dmFor(c){try{for(const r of Chat.rooms()){if(!String(r.c).startsWith('dm:'))continue;const x=Chat.peek(r.c);if(x?.last?.k==='call'&&x.last.c===c)return r.c;const s=Chat.room?.(r.c);if(s)for(const m of s.msgs.values())if(m.k==='call'&&m.c===c)return r.c}}catch{}return''}
+const knownRoom=c=>{try{return Chat.rooms().some(r=>r.c===c)}catch{return false}};
 function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');const h='oda='+C.code;if(location.hash.slice(1)===h)route();else location.hash=h}
 function route(){Chat.closePop();const h=location.hash;
   if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
@@ -1443,7 +1446,7 @@ function route(){Chat.closePop();const h=location.hash;
   const dm=h.match(/dm=([A-Za-z0-9]{10,40})/);if(dm){if(!C.in)stopMedia();People.openDM(dm[1]);miniBar();return}
   const ek=h.match(/ekle=([a-z0-9_.]{3,20})/i);if(ek){if(!C.in)stopMedia();People.addLink(ek[1]);miniBar();return}
   if(Chat.code)Chat.unmount();
-  const m=location.hash.match(/oda=([A-Z0-9]{6})/i);if(m){const c=m[1].toUpperCase();if(C.in&&C.code===c){if(!$('.call'))callUI();return}if(C.in)leaveQuiet();const d=C.direct;C.direct=null;if(d&&d.c===c)direct(c,d);else{C.dm='';lobby(c)}}else if(location.hash!=='#bitti'){if(!C.in)stopMedia();home()}}
+  const m=location.hash.match(/oda=([A-Z0-9]{6})/i);if(m){const c=m[1].toUpperCase();if(C.in&&C.code===c){if(!$('.call'))callUI();return}if(C.in)leaveQuiet();const d=C.direct;C.direct=null;if(d&&d.c===c)direct(c,d);else{C.dm=dmFor(c);lobby(c)}}else if(location.hash!=='#bitti'){if(!C.in)stopMedia();home()}}
 /* Ayarlar → Bildirimler */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]');if(!b)return;const a=b.dataset.bl;
   if(a==='snd'){Bil.setCfg({on:!Bil.cfg().on});if(Bil.cfg().on)Bil.play('msg');shPaint()}

@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08v',d:'8 Aralık 2026',t:'Arama düzeltmeleri',items:[
+      ['📵','Kapatınca kapanır','Arama bağlanırken kapatırsan görüşme artık arkadan yine de başlamıyor.'],
+      ['↩️','Geri dönebilirsin','Görüşmede başkaları kalıyorsa çıktıktan sonra “Yeniden katıl” / “Görüşmeye dön” var.'],
+      ['📞','Yeni oda yok','Görüşmedeyken aynı kişiyi ya da grubu yeniden ararsan yeni arama açılmaz, görüşmeye dönersin; az önce çıktığın ve hâlâ süren görüşmeye geri girersin.'],
+      ['💬','Yeni sohbet yok','Bildirimden katıldığın aramadan sonra “Sohbete devam et” o kişinin özel sohbetini açar, yeni sohbet oluşturmaz.']]},
     {v:'2026.12.08u',d:'8 Aralık 2026',t:'Adaya dokun → görüşme',items:[
       ['📞','Her zaman görüşmeye','Üstteki görüşme adasına (ya da süresine) dokununca her zaman anında görüşmeye dönersin — görüşmedeyken ana ekrana adres değişmeden geçtiysen de.']]},
     {v:'2026.12.08t',d:'8 Aralık 2026',t:'Bambaşka arayüzler',items:[

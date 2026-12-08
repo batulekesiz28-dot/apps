@@ -10286,5 +10286,33 @@
     "fix": "goCall() aynı adreste route() çağırır"
    }
   ]
+ },
+ {
+  "at": "2026-12-08T18:55:00.000Z",
+  "change": "Toplantı: arama hataları — kurulurken kapatma, geri dönme, tekrar aramada yeni oda/sohbet açılması düzeltildi.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Arama bağlanırken kapatılınca görüşme yine başlıyordu",
+    "fix": "C.gen iptal belirteci"
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Görüşmedeyken aynı kişiyi yeniden arayınca yeni oda/kart açılıyordu",
+    "fix": "call() görüşmeye döner"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Bildirimden katılınca ‘Sohbete devam et’ yeni sohbet açıyordu",
+    "fix": "dmFor/knownRoom"
+   }
+  ]
  }
 ]

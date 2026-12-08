@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** Toplantı: gerçekten farklı arayüz düzenleri (Akış, Ray, Yüzen, Odak)
+**Son commit:** arama hataları: kurulurken kapatınca başlamaz, başkaları kalırsa geri dönülür, aynı kişiyi yeniden arayınca yeni oda/sohbet açılmaz, bildirimden katılınca “Sohbete devam et” DM'i açar. Gerçek iki cihazla uçtan uca DENENMEDİ (bu ortamda Firestore'a erişim yok).
+**Önceki commit:** Toplantı: gerçekten farklı arayüz düzenleri (Akış, Ray, Yüzen, Odak)
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

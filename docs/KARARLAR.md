@@ -312,3 +312,6 @@ Kullanıcı: “mesajlar silinince ‘bu mesaj silindi’ yerine direkt yok olsu
 
 ## 2026-12-08 — Adaya dokun = görüşmeye dön
 Kullanıcı (sert uyarı): “adaya bastığım an aramaya geri döneceğim, ayrı sekme değil”. Ada görüşme dışındayken her dokunuşta görüşme ekranını açar; adres aynı olsa bile.
+
+## 2026-12-08 — Arama hataları
+Kullanıcı: “arama kısmında bir sürü bug var: çıkınca dönememe, çıkamama, çıkıp arayınca yeni sohbet açma — kusursuz olana kadar düzelt”. Kod incelemesiyle 4 kök neden bulundu ve düzeltildi (bkz. CLAUDE.md ek 36). Aynı kişiyi tekrar aramak süren görüşmeye döner.

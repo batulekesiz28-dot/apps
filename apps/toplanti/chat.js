@@ -647,6 +647,14 @@ const Chat=(()=>{
     if(p.matches('.ch-gp,.ch-ep')){p.style.height='';const r0=anchor.getBoundingClientRect(),room=Math.max(r0.top,vh-r0.bottom)-16;if(p.offsetHeight>room)p.style.height=Math.max(190,room)+'px'}
     const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
     let x=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),y=above?r.top-h-8:r.bottom+8;if(y<8)y=Math.min(vh-h-8,r.bottom+8);if(y+h>vh-8)y=Math.max(8,r.top-h-8);p.style.left=x+'px';p.style.top=y+'px'}
+  /* tepki hapı → kim tepki verdi (WhatsApp gibi; 2026-12-08 kullanıcı: “bir daha tıklayınca 2.si gibi oluyor” — eskiden dokunmak sessizce senin tepkini ekliyordu).
+     Satırlar: önce sen (dokun = kaldır), sonra diğerleri; bu emojiyle tepkin yoksa “Sen de ekle” / “Tepkini bununla değiştir”. */
+  function reWho(code,id,e,anchor){const s=room(code),m=s.msgs.get(id);if(!m)return;const re=m.re||{},nm=new Map(people(s)),mineE=re[uid];
+    const who=Object.entries(re).sort(([a],[b])=>mine(b)-mine(a)),name=u=>nm.get(u)||P()?.nameOf?.(u)||'Misafir';
+    const row=([u,x])=>mine(u)?`<button type="button" class="ch-rwr me" data-rw="rm">${avatar('Sen',u,u)}<span><b>Sen</b><small>Kaldırmak için dokun</small></span><em>${x}</em></button>`
+      :`<div class="ch-rwr">${avatar(name(u),u,u)}<span><b>${esc(name(u))}</b></span><em>${x}</em></div>`;
+    pop(`<div class="ch-rwl">${who.map(row).join('')}</div>${mineE===e?'':`<button type="button" class="ch-rwa" data-rw="add"><em>${e}</em>${mineE?'Tepkini bununla değiştir':'Sen de ekle'}</button>`}`,anchor,'ch-rw');
+    const p=POP;if(!p)return;p._id=id+e;p.addEventListener('click',ev=>{const b=ev.target.closest('[data-rw]');if(!b)return;react(code,id,b.dataset.rw==='rm'?mineE:e);closePop()})}
   function pop(html,anchor,cls,above=true){closePop();const p=document.createElement('div');p.className='ch-pop '+cls;p.setAttribute('data-popover','');p.innerHTML=html;document.body.append(p);place(p,anchor,above);POP=p;
     /* panel tıklanan düğmeden büyüsün (ortadan değil) */
     if(!RM()){const a=anchor.getBoundingClientRect(),q=p.getBoundingClientRect(),up=q.top<a.top;p.style.transformOrigin=`${Math.round(Math.min(Math.max(a.left+a.width/2-q.left,12),q.width-12))}px ${up?'100%':'0'}`;
@@ -1509,7 +1517,7 @@ const Chat=(()=>{
     else if(a==='qr'){if(POP?.classList.contains('ch-qr')){closePop();return}quick(b.closest('.ch-m')?.querySelector('.ch-b')||b,id)}
     else if(a==='reply'){const m=room(V.code).msgs.get(id);if(m)setReply(m)}
     else if(a==='rpx')setReply(null);
-    else if(a==='re')react(V.code,id,b.dataset.e);
+    else if(a==='re'){if(POP?.classList.contains('ch-rw')&&POP._id===id+b.dataset.e){closePop();return}reWho(V.code,id,b.dataset.e,b);return}
     else if(a==='minfo'){msgInfo(V.code,id);return}
     else if(a==='ginfo'){chatInfo(V.code);return}
     else if(a==='retry'){const m=room(V.code).msgs.get(id);if(m){m.pend=true;if(m.f&&URLS.has(m.f.id)&&!m.upOk)fetch(URLS.get(m.f.id)).then(r=>r.blob()).then(b=>upload(V.code,id,b));else{failSeen='';WR.delete(id);write(V.code,m)}}}

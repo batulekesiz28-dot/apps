@@ -10199,5 +10199,19 @@
   "change": "Toplantı: gruptaki mesaja özel sohbette yanıt (Özel yanıtla).",
   "scores": {},
   "items": []
- }
+ },
+{
+ "at": "2026-12-08T17:53:53.010Z",
+ "change": "Toplantı sohbeti: tepki hapına dokununca artık sessizce senin tepkin eklenmiyor; kimin tepki verdiğini gösteren küçük pencere açılıyor (kendi tepkini oradan kaldırırsın ya da “Sen de ekle”).",
+ "scores": {},
+ "items": [
+  {
+   "app": "toplanti",
+   "sev": "uyari",
+   "status": "fixed",
+   "text": "Tepkiye tekrar tıklayınca beklenmedik şekilde senin tepkin ekleniyordu",
+   "fix": "Tıklama artık tepki verenleri gösteriyor"
+  }
+ ]
+}
 ]

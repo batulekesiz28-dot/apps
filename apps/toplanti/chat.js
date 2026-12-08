@@ -977,7 +977,13 @@ const Chat=(()=>{
         ${dm||cl?'':`<p class="gi-c">Grup kodu ${esc(fmtCode(code))}</p>`}`;
       if(ed){const f=$('.gi-nf',B),inp=$('input',f);inp.focus();inp.select();f.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim().slice(0,60);ed=0;if(n!==s.name)setName(code,n).then(()=>toast('Grup adı değişti'));paintI()});
         inp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();ed=0;paintI()}})}};
-    const clSec=()=>{const A=P()?.isAdm?.(),L=P()?.clList?.()||[];return`<div class="gi-sec"><h3 class="gi-h">Kimler yazabilir${A?' · '+(L.length+1):''}</h3>
+    const clTally=()=>{const K='toplanti:clsay',T=get(K,{});let ch=0;
+      for(const m of s.msgs.values()){if(T[m.id]||!m.t||/^claudebot/.test(m.u))continue;const e=CLRX.exec(m.t);if(!e)continue;T[m.id]=[m.u,m.n||'',e[1]==='💡'?1:0];ch=1}
+      if(ch)try{localStorage.setItem(K,JSON.stringify(T))}catch{}
+      const by=new Map();for(const[u,n,o]of Object.values(T)){const r=by.get(u)||{u,n,b:0,i:0};r.n=n||r.n;o?r.i++:r.b++;by.set(u,r)}
+      const L=[...by.values()].sort((a,b)=>b.b+b.i-a.b-a.i);if(!L.length)return'';
+      return`<div class="gi-sec"><h3 class="gi-h">Kim kaç tane yazdı</h3>${L.map(r=>{const n=mine(r.u)?myName()+' (sen)':P()?.nameOf?.(r.u)||r.n||'Kişi';return`<div class="gi-p gi-clm"><span class="gi-pa">${avatar(n,r.u,r.u)}</span><span class="gi-x"><b>${esc(n)}</b><small>🐞 ${r.b} sorun · 💡 ${r.i} öneri</small></span></div>`}).join('')}</div>`};
+    const clSec=()=>{const A=P()?.isAdm?.(),L=P()?.clList?.()||[];return clTally()+`<div class="gi-sec"><h3 class="gi-h">Kimler yazabilir${A?' · '+(L.length+1):''}</h3>
         <p class="gi-cln">Buraya yazılan her sorun ve öneri bilgisayardaki Claude'a gider: düzeltir, dener, yayınlar ve buraya cevap yazar. Bu grubu sadece yöneticinin eklediği kişiler görür.</p>
         ${A?`<button type="button" class="gi-r" data-gi="cladd"><span class="gi-e gi-ac">＋</span><span class="gi-x"><b>Kişi ekle</b><small>Arkadaşlarından seç</small></span></button>
         <div class="gi-p gi-clm"><span class="gi-pa">${avatar(myName(),uid,uid)}</span><span class="gi-x"><b>${esc(myName())} (sen)</b><small>Yönetici</small></span></div>

@@ -8,7 +8,8 @@ const News=(()=>{
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
     {v:'2026.12.08b',d:'8 Aralık 2026',t:'Claude’a yaz',items:[
-      ['🤖','Yeni grup “Claude’a yaz”: buraya yazılan her sorun ve öneri bilgisayardaki Claude’a gider. Claude düzeltir, dener, yayınlar ve sonucu buraya yazar.'],
+      ['📊','“Claude’a yaz” grubunun bilgi sayfasında artık kimin kaç sorun ve öneri yazdığı görünüyor.'],
+      ['🤖','Yeni grup “Claude’a yaz”:buraya yazılan her sorun ve öneri bilgisayardaki Claude’a gider. Claude düzeltir, dener, yayınlar ve sonucu buraya yazar.'],
       ['🐞','Yazmadan önce 🐞 Sorun ya da 💡 Öneri seç. Selam, sohbet, GIF gönderilmez — grup sadece bunun için.'],
       ['👥','Grubu sadece yönetici ve onun eklediği kişiler görür. Eklemek için grup bilgisi › Kişi ekle.']]},
     {v:'2026.12.08a',d:'8 Aralık 2026',t:'Tanıtım filmi',items:[

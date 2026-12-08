@@ -25,6 +25,8 @@
 **Önceki commit (Hesap A):** arayüz taraması (+ menüsü şeffaftı, emoji/GIF yana kayıyordu, görünüm menüsü sınıf çakışması, açık tema menüleri) + Yenilikler/günlük tarihleri düzeltildi; önceki: gönderilemeyen mesaj nedenini söylüyor + geçici hatada kendiliğinden yeniden deniyor (kullanıcı “mesajlar gitmiyor/gecikiyor” dedi; neden henüz bilinmiyor — kullanıcının göreceği uyarıyı sor)
 **Önceki commit (Hesap B):** hizada çift tık = yanıtla, kenar çubuğu altına ⚙️ şeridi, araç çubuğu ayarında biriken dinleyiciler (çökme şikâyeti — yeniden üretilemedi, sürerse ayrıntı sor)
 
+**Bekçi işi (8 Aralık, Google Claude):** “Claude'a yaz” bilgi sayfasına “Kim kaç tane yazdı” (chat.js `clTally`: 🐞/💡 mesajlarını kişi başına sayar, botlar hariç; görülen mesajlar `toplanti:clsay`'de birikir → yüklenen mesaj penceresinden eski olanlar da sayılır, ama sadece o cihazın gördükleri). Gerçek grupta denenmedi (giriş + bulut gerekiyor).
+
 ## Şu an üzerinde çalışılan
 **Toplantı** (`apps/toplanti`). Kullanıcının 20+ maddelik isteği bitti; hepsi Playwright'ta denendi (konsol hatası yok), iki gerçek kişiyle DENENMEDİ.
 

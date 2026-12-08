@@ -10039,5 +10039,18 @@
     "text": "Çalışan bekçiler yeni ayarı yeniden başlayınca (bilgisayar yeniden açılınca) alır."
    }
   ]
- }
+ },
+{
+ "at": "2026-12-08T17:40:00+03:00",
+ "change": "Toplantı: Claude grubunun bilgi sayfasında kimin kaç sorun ve öneri yazdığı görünüyor",
+ "scores": {},
+ "items": [
+  {
+   "app": "toplanti",
+   "sev": "bilgi",
+   "status": "open",
+   "text": "Gerçek grupta (giriş + bulut) denenmedi; sayılar o cihazın gördüğü mesajlardan birikir"
+  }
+ ]
+}
 ]

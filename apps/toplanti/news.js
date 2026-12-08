@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08o',d:'8 Aralık 2026',t:'Görüldü düzeltmeleri',items:[
+      ['✓✓','Grupta biri gördüyse iki tikin biri mavi olur, herkes görünce ikisi de.'],
+      ['👍','Mesaja tepki verince “Görüldü” artık kaybolmuyor.'],
+      ['😀','Tek başına gönderilen büyük emojinin etrafındaki balon/boşluk kalktı.']]},
     {v:'2026.12.08n',d:'8 Aralık 2026',t:'Toz olup uçan mesajlar',items:[
       ['💨','Herkesten sil: mesaj tozlara ayrılıp uçarak kaybolur.'],
       ['📱','Telefonda basılı tutma menüsü artık ekrandan taşmıyor — altta açılır, kendi içinde kayar.'],

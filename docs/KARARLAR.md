@@ -297,3 +297,6 @@ Kullanıcı: “grup kapatma yetkisi ver”, “bütün mesajları aynı anda y�
 
 ## 2026-12-08 — Toz efekti, telefon menüsü, küre kaldırıldı
 Kullanıcı: telefonda basılı tutulan mesaj menüsü taşıyor; basılı tutunca çıkan topu kaldır; herkesten silinen mesaj partiküllere ayrılıp yok olsun. Menü telefonda alttan açılır ve kayar; küre ve uzun basış halka patlaması kaldırıldı (kısa dokunuş halkası duruyor); silmede toz efekti yalnız silen kişide oynar.
+
+## 2026-12-08 — Görüldü düzeltmeleri
+Kullanıcı: büyük emojideki boşluğu kaldır; emoji atınca görüldü gidiyor; 1 kişi gördüyse iki tikin biri dolsun. Kısmi okuma grupta ilk tikin mavi olmasıyla gösterilir; tepki gibi yerel yazmalar mesajı “gönderiliyor” durumuna döndürmez.

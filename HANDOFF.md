@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
-**Son commit:** 💨 herkesten silinen mesaj tozlara ayrılıp uçar; telefonda basılı tutma menüsü altta, taşmıyor; basılı tutma küresi/halkaları kaldırıldı.
+**Son commit:** grupta kısmi görüldü (iki tikin biri mavi), tepkiden sonra “Görüldü” kaybolmuyor, büyük emoji balonsuz.
+**Önceki commit:** 💨 herkesten silinen mesaj tozlara ayrılıp uçar; telefonda basılı tutma menüsü altta, taşmıyor; basılı tutma küresi/halkaları kaldırıldı.
 **Önceki commit:** 🔒 yönetici istediği grubu kapatır/açar (kapalıda yalnız okunur); sohbette son 50 mesaj çizilir, yukarı kaydırdıkça 50'şer; widget'lar yanda yer yoksa ana ekranın altına dizilir (üstüne binmez); GIF: alakalı sonuçlar önce + aktarıcıda isteğe bağlı GIPHY (`wrangler secret put GIPHY_KEY` + yeniden yayın gerekir).
 **Önceki commit:** 📣 Şikayet ve öneri grubu kapatıldı; ⋯ menüsü sadeleşti (diğerleri + menüsünde, biçimlendirme satırı kalktı); grup bilgisinden yöneticinin üye atması (⛔ At / ↩️ Geri al); widget’lar otomatik hizalanır + “Widget’ları hizala”; arama kutusu odak karesi kaldırıldı.
 **Önceki commit:** 📜 Sohbeti gönder (döküm kartı; davette “geçmişi de gönder”), 📌 sohbet sabitle / ⭐ favori / 🗂 listeler + süzgeç çipleri (sağ tık, basılı tut), 🎮 Steam bağlama (OpenID ya da profil bağlantısı; seviye, rozet, en çok oynananlar, başarımlar), Origo açılış animasyonu kaldırıldı. Steam tam veri için aktarıcıya `STEAM_KEY` + yeniden yayın gerekir (isteğe bağlı).

@@ -38,7 +38,7 @@ const Chat=(()=>{
   const SEG=typeof Intl.Segmenter==='function'?new Intl.Segmenter('tr',{granularity:'grapheme'}):null;
   const onlyEmo=t=>{t=t.trim();if(!t||t.length>40||!/^[\p{Extended_Pictographic}\p{Emoji_Component}‍️\s]+$/u.test(t)||/^[\d#*\s]+$/.test(t))return 0;
     const n=SEG?[...SEG.segment(t.replace(/\s/g,''))].length:[...t.replace(/\s/g,'')].length;return n<=3?n:0};
-  const TICK={one:'<path d="M5 12.5l4 4L19 7"/>',two:'<path d="M2.5 12.5l4 4L16 7M10.5 15.5l1 1L21.5 7"/>',clock:'<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.5l3 1.5"/>',err:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.5"/>',
+  const TICK={one:'<path d="M5 12.5l4 4L19 7"/>',two:'<path d="M2.5 12.5l4 4L16 7"/><path d="M10.5 15.5l1 1L21.5 7"/>',clock:'<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.5l3 1.5"/>',err:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.5"/>',
     smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9.3" cy="10" r=".6" fill="currentColor"/><circle cx="14.7" cy="10" r=".6" fill="currentColor"/>',
     reply:'<path d="M10 7L5 12l5 5M5.5 12H14a5 5 0 0 1 5 5v1"/>',fwd:'<path d="M14 7l5 5-5 5M18.5 12H10a5 5 0 0 0-5 5v1"/>',more:'<circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/>',
     down:'<path d="M6.5 9.5L12 15l5.5-5.5"/>',plus:'<path d="M12 6v12M6 12h12"/>',add:'<circle cx="9.5" cy="8.5" r="3.3"/><path d="M3.5 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M18.5 8v6M15.5 11h6"/>',
@@ -95,7 +95,7 @@ const Chat=(()=>{
     db().then(f=>{if(s.lim!==lim)return;try{s.un?.()}catch{}
       s.un=col(f,code,'msgs').orderBy('at','desc').limit(lim).onSnapshot({includeMetadataChanges:true},snap=>{
         s.more=snap.size>=lim;const fresh=[];snap.docChanges().forEach(ch=>{if(ch.type==='removed')return;const d=ch.doc.data({serverTimestamps:'estimate'});const ct=ctlOf(d.t);if(ct){ctlAdd(s,{...ct,u:String(d.u||''),n:String(d.n||''),at:d.at?.toMillis?.()||Date.now(),mid:ch.doc.id});return}
-          const sp0=spl(d.t),m={id:ch.doc.id,u:String(d.u||''),n:String(d.n||''),t:sp0.t,sp:sp0.sp,at:d.at?.toMillis?.()||Date.now(),re:d.re||{},rp:d.rp||null,k:String(d.k||''),c:String(d.c||''),f:fOK(d.f),g:d.k==='game'&&d.g&&typeof d.g==='object'?d.g:null,x:d.x===true,pend:ch.doc.metadata.hasPendingWrites};if(m.x){m.t='';m.f=m.g=m.rp=null;m.k=m.c='';m.re={}}
+          const sp0=spl(d.t),m={id:ch.doc.id,u:String(d.u||''),n:String(d.n||''),t:sp0.t,sp:sp0.sp,at:d.at?.toMillis?.()||Date.now(),re:d.re||{},rp:d.rp||null,k:String(d.k||''),c:String(d.c||''),f:fOK(d.f),g:d.k==='game'&&d.g&&typeof d.g==='object'?d.g:null,x:d.x===true,pend:ch.doc.metadata.hasPendingWrites&&!(s.msgs.get(ch.doc.id)&&!s.msgs.get(ch.doc.id).pend)};if(m.x){m.t='';m.f=m.g=m.rp=null;m.k=m.c='';m.re={}}
           const old=s.msgs.get(m.id);if(old&&m.g&&JSON.stringify(old.g)!==JSON.stringify(m.g))try{typeof Games!=='undefined'&&Games.changed(code,m,old)}catch{}edApply(s,m);if(!old&&!mine(m.u))fresh.push(m);s.msgs.set(m.id,m);s.fail.delete(m.id);if(!mine(m.u))s.ty.delete(m.u)});
         const first=!s.loaded;s.loaded=true;s.retry=0;save(s);sched(code);
         /* ilk anlık görüntüde sadece az önce gelen arama çalar; sonrakilerde her yeni mesaj */
@@ -260,7 +260,7 @@ const Chat=(()=>{
   const nameCol=u=>{const c=P()?.colOf?.(u);if(c)return c;const[r,g,b]=hue(u);return`rgb(${r} ${g} ${b})`};
   function stat(s,m){if(s.fail.has(m.id)){const w=esc(failWhy(String(s.fail.get(m.id)),m,s.code));return`<button class="ch-st err" data-ch="retry" data-id="${m.id}" aria-label="Gönderilemedi: ${w} Tekrar dene" title="${w} — dokun: tekrar dene">${ti('err')}</button>`}
     if(m.pend)return`<span class="ch-st" title="Gönderiliyor">${ti('clock')}</span>`;
-    const r=rcpt(s,m),k=r.all?'rd':r.read.length||r.dlv.length?'dl':'';
+    const r=rcpt(s,m),k=r.all?'rd':r.read.length?'dl pr':r.dlv.length?'dl':''; /* pr: grupta bazıları gördü → iki tikin biri mavi */
     const tt=r.all?(isDM(s.code)?'Görüldü '+when(r.read[0][2]):'Herkes gördü'):r.read.length?`${r.read.length}/${r.n} kişi gördü`:r.dlv.length?'İletildi':'Gönderildi';
     return`<button type="button" class="ch-st ${k}" data-ch="minfo" data-id="${m.id}" aria-label="${tt} — mesaj bilgisi" title="${tt} · dokun: mesaj bilgisi">${ti(k?'two':'one')}</button>`}
   /* WhatsApp gibi görüldü sistemi: her okuyanın okuma kayıtları cihazda tutulur (toplanti:sh:<kod>) → bir mesajı NE ZAMAN gördüğü bulunur

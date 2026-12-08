@@ -932,3 +932,8 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .ch-pop.ch-qr>.ch-qrr{align-self:center;max-width:100%;overflow-x:auto}
 .ch-pop.ch-qr>.ch-qm{min-width:0;max-height:min(52dvh,460px);overflow-y:auto;overscroll-behavior:contain}
 }
+
+/* grupta bazıları gördü: iki tikin ilki mavi */
+.ch-st.pr svg path:first-child{stroke:#53BDEB}html.lk-light .ch-st.pr svg path:first-child{stroke:#027EB5}
+/* tek başına büyük emoji: balon rengi ayarları (Kişiselleştir › balon) üstüne boyamasın, boşluk olmasın */
+:root:root .ch-m.big.big .ch-b{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;padding:0 2px!important;min-height:0!important}

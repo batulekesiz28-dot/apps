@@ -10169,5 +10169,11 @@
   "change": "Toplantı: sohbeti gönder (geçmiş dökümü, davette geçmişi gönder), sohbet sabitle/favori/liste + süzgeçler, Steam hesabı bağlama (seviye, rozet, oyunlar, başarımlar), Origo açılışı kaldırıldı.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T17:45:00.000Z",
+  "change": "Toplantı: şikayet/öneri grubu kapatıldı, ⋯ menüsü sadeleşti (diğerleri + menüsünde, biçimlendirme kaldırıldı), grup bilgisinden yönetici atma, widget otomatik hizalama + hizala düğmesi, arama odak çizgisi kaldırıldı.",
+  "scores": {},
+  "items": []
  }
 ]

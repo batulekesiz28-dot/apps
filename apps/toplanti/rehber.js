@@ -43,11 +43,6 @@ const R=[
   ['Grup bilgisi ve ayarları','Sohbet başlığında grubun adına dokun: fotoğraf, ad, açıklama, medya, sessize alma, yıldızlı/sabitlenen mesajlar, katılımcılar, sohbeti temizleme, gruptan çıkma.'],
   ['Sessize alma','Grup bilgisi → Sessize al: 8 saat, 1 hafta ya da her zaman. Sessizdeki sohbetten bildirim gelmez; listede 🔕 görünür.'],
   ['Gruptan çıkma','Grup bilgisinin en altındaki “Gruptan çık” (iki kez onaylanır) ya da listede sohbete sağ tık (listeden kaldırır). Hemen ardından “Geri al” ile vazgeçebilirsin.']]],
- ['📣','Şikayetler ve öneriler',[
-  ['Çözülen şikayetler','Bir şikayet çözülünce grupta herkesten gizlenir; senin yazdığın mesaj uygulaman açıldığında kendiliğinden silinir. Liste böylece hep güncel kalır.'],
-  ['Bu grup ne?','Herkesin listesinde en üstte duran ortak grup. Bir hata gördüysen ya da bir fikrin varsa buraya yaz; ekran görüntüsü de ekleyebilirsin.'],
-  ['Nasıl iyi bir şikayet yazılır?','Ne yaptın, ne bekledin, ne oldu? Telefon mu bilgisayar mı? Ekran görüntüsü çok yardımcı olur. Yazılanlar okunup düzeltmeler yapılır, “Yenilikler” ekranında duyurulur.'],
-  ['Silebilir miyim?','Bu grup herkesin listesinde sabit durur, silinemez. İstersen grup bilgisinden sessize alabilirsin.']]],
  ['🎨','Görünüm ve kişiselleştirme',[
   ['Kişiselleştir sekmeleri','Ayarlar → Kişiselleştir artık sekmeli: Stiller, Renk, Yazı, Şekil, Arka plan, Diğer. Solda canlı önizleme, 🎲 “Şansıma bırak”.'],
   ['Parlaklık','Sol alttaki ☀ düğmesi: kaydırarak hızlıca ayarla. Kişiselleştir → Diğer → Parlaklık’taki kareler de artık parlaklıkla değişir.'],
@@ -97,7 +92,7 @@ const R=[
   ['Değişiklikler görünmüyor','Sayfayı Ctrl+Shift+R ile yenile (telefonda: uygulamayı kapatıp aç).'],
   ['Mikrofon/kamera çalışmıyor','Tarayıcının adres çubuğundaki kilit simgesinden izin ver. Ayarlar → Ses / Görüntü’de cihazı seç ve test et.'],
   ['Ses kötü ya da yankı var','Kulaklık kullan; Stüdyo sesi aç. Bağlantı zayıfsa Ayarlar → Bağlantı’ya bak.'],
-  ['Hâlâ olmuyor','📣 Şikayetler ve öneriler grubuna yaz — ekran görüntüsüyle.']]]
+  ['Hâlâ olmuyor','Sayfayı yenile, olmazsa uygulamayı kapatıp aç. Sorun sürerse yöneticiye (@fluxus) özel mesajla ekran görüntüsü gönder.']]]
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const low=s=>s.toLocaleLowerCase('tr');
@@ -106,7 +101,7 @@ function settings(b){
     <div class="rh-ov">${R.map(([e,t,it],i)=>`<button type="button" class="rh-ot" data-rh="go" data-i="${i}"><span aria-hidden="true">${e}</span><b>${esc(t)}</b><small>${it.length} konu</small></button>`).join('')}</div>
     <input class="in rh-q" type="search" placeholder="Rehberde ara… (ör. görüldü, stüdyo, medya)" aria-label="Rehberde ara">
     ${R.map(([e,t,it],i)=>`<section class="rh-s" data-i="${i}"><h3 class="rh-h"><span aria-hidden="true">${e}</span>${esc(t)}</h3>${it.map(([q,a])=>`<details class="rh-d"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')}
-    <p class="hint rh-no" hidden>Bu aramayla eşleşen konu yok. 📣 Şikayetler ve öneriler grubuna sorabilirsin.</p></div>`;
+    <p class="hint rh-no" hidden>Bu aramayla eşleşen konu yok. Başka bir kelimeyle dene.</p></div>`;
   b.addEventListener('click',e=>{const x=e.target.closest('[data-rh]');if(!x)return;
     if(x.dataset.rh==='tour'){try{localStorage.removeItem('toplanti:tour')}catch{}try{if(typeof shClose==='function')shClose();else document.querySelector('.sh-bg')?.remove()}catch{}document.querySelector('.sb-ib[data-p=home]')?.click();if(typeof TpTour!=='undefined')setTimeout(()=>TpTour.start(),600);return}
     const sec=b.querySelector(`.rh-s[data-i="${x.dataset.i}"]`);if(!sec)return;sec.hidden=false;const d=sec.querySelector('.rh-d');if(d)d.open=true;sec.scrollIntoView({behavior:'smooth',block:'start'})});

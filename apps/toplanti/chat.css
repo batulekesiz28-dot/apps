@@ -914,3 +914,6 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .ch-hsl li{overflow-wrap:anywhere}.ch-hsl time{font-size:11px;opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}.ch-hsl b{font-weight:650}
 .ch-hsx{align-self:flex-start;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;color:inherit;background:rgba(255,255,255,.1)}.ch-hsx:hover{background:rgba(255,255,255,.16)}
 .ch-hsp{max-width:300px}.ch-hsp .ch-lkh{display:block;margin:2px 12px 6px;white-space:normal}
+/* grup bilgisi: yönetici üyeyi atar (2026-12-08h) */
+.gi-pw{display:flex;align-items:center;padding-right:14px}.gi-pw>.gi-p{flex:1;min-width:0}.gi-pw:hover{background:var(--sf)}.gi-pw>.gi-p:hover{background:none}
+.gi-kick{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}.gi-kick:hover{background:color-mix(in srgb,var(--err) 26%,transparent)}

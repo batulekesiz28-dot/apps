@@ -59,3 +59,5 @@ html.lk-light .wd-x{background:#fff}
 @media (prefers-reduced-motion:reduce){.wd-tm i,.wd-wi{animation:none}}
 html[data-motion=off] .wd-tm i,html[data-motion=off] .wd-wi{animation:none}
 .wd-l.row .wd-note textarea{min-height:64px}.wd-l.row .wd-clk .wd-tm{font-size:38px}
+/* hizala düğmesi (2026-12-08h) */
+.wd-tidy{display:block;width:calc(100% - 16px);margin:4px 8px 8px;padding:10px 12px;border-radius:12px;background:var(--sf2);color:var(--ink);font-weight:600;font-size:13.5px;text-align:center}.wd-tidy:hover{background:var(--sf3)}

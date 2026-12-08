@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08l',d:'8 Aralık 2026',t:'Düzen ve temizlik',items:[
+      ['⇲','Widget’lar artık üst üste binmiyor; Widget ekle › “Widget’ları hizala” ile tek dokunuşta düzenlenir.'],
+      ['⛔','Grup bilgisinde yönetici üyeyi atabilir (iki dokunuş), atılanı geri alabilir.'],
+      ['⋯','Sohbet menüsü sadeleşti; diğerleri + menüsünde. Yazı biçimlendirme seçenekleri + menüsünden kalktı.'],
+      ['📣','Şikayet ve öneri grubu kapatıldı.']]},
     {v:'2026.12.08k',d:'8 Aralık 2026',t:'Sabitle, Steam, sohbeti gönder',items:[
       ['📌','Sohbetleri sabitle, favorile, listelere ayır — sağ tık ya da basılı tut.'],
       ['📜','Sohbeti gönder: bir sohbetin geçmişini başka bir sohbete kart olarak yolla. Gruba eklenen arkadaş eskileri de okuyabilir.'],

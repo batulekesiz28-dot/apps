@@ -14,7 +14,7 @@ const TpTour=(()=>{
     {s:'.rc-home',t:'Ne kadar kullandın?',d:'Bugün, bu hafta ve bu yıl uygulamada geçen süre. Düğmeye basınca yıl özetin açılır: en aktif günün, mesajların, yılın konuları.'},
     {s:'.sb-bri',t:'Parlaklık',d:'Ekranı hızlıca karart ya da aydınlat.'},
     {s:'.hm-ib[data-p=set],.sb [data-p=set]',t:'Ayarlar',d:'Kişiselleştir (tema, renk, arka plan), Ses ve Görüntü, Bildirimler, Yedekleme ve Rehber burada. Bildirimleri açarsan uygulama kapalıyken de arama ve mesajdan haberin olur.'},
-    {t:'Hazırsın 🎉',d:'Her özelliğin açıklaması Ayarlar → Rehber’de; bu turu oradan yeniden başlatabilirsin. Takıldığın yeri 📣 Şikayetler ve öneriler grubuna yaz.'}];
+    {t:'Hazırsın 🎉',d:'Her özelliğin açıklaması Ayarlar → Rehber’de; bu turu oradan yeniden başlatabilirsin.'}];
   let el=null,i=0,kd=null;
   const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
   const vis=s=>{if(!s)return null;for(const e of document.querySelectorAll(s)){const r=e.getBoundingClientRect();if(r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight)return e}return null}; /* telefonda ana ekran yerine kenar çubuğu görünür → ilk görünen hedef */

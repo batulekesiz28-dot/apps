@@ -51,6 +51,7 @@ const Wid=(()=>{
     if(ph){const s=h.querySelector('#sbl');if(!s)return;s.before(layer)}else h.append(layer);
     layer.innerHTML=l.map(cardHTML).join('');layer.hidden=!l.length;
     layer.querySelectorAll('.wd').forEach(el=>{const o=l.find(x=>x.id===el.dataset.wid);T[o.k].wire?.(el,o);place(el,o)});
+    if(!ph)setTimeout(unclash,450); /* ana ekran yazıları yerine oturduktan sonra */
     tick();clearInterval(tmr);tmr=setInterval(tick,1000);
     if(!quiet&&!RMo())layer.querySelectorAll('.wd').forEach((el,i)=>el.animate([{opacity:0,scale:.92,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:380,delay:120+i*60,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'backwards'}))}
   /* telefonda kenar çubuğu yeniden çizilince sıra geri konur (sadece Sohbetler sekmesinde) */
@@ -61,6 +62,30 @@ const Wid=(()=>{
     let best={c:1e18,x:W-w-16,y:16};for(let y=12;y<=Math.max(12,H-h-12);y+=16)for(let x=12;x<=Math.max(12,W-w-12);x+=16){let ov=0;for(const b of busy){const ox=Math.min(x+w,b.r)-Math.max(x,b.l),oy=Math.min(y+h,b.b)-Math.max(y,b.t);if(ox>0&&oy>0)ov+=ox*oy}
       const c=ov*20+(W-w-x)*.6+y;if(c<best.c)best={c,x,y}}
     return{x:best.x/W,y:best.y/H}}
+  /* hizalama (2026-12-08h, kullanıcı: “widget'lar düzgün hizalanmıyor”): içerikle çakışan widget açılışta boş yere kayar; bırakınca 8 px ızgaraya
+     ve yakındaki widget kenarlarına / kenar boşluğuna mıknatıs gibi oturur; “Hizala” hepsini sağda düzgün bir sütuna dizer. */
+  function rectOf(e,lr){const r=e.getBoundingClientRect();return{l:r.left-lr.left,t:r.top-lr.top,r:r.right-lr.left,b:r.bottom-lr.top}}
+  function overlap(el,withWid){if(!layer)return 0;const lr=layer.getBoundingClientRect(),a=rectOf(el,lr);let ov=0;
+    for(const e of[...document.querySelectorAll('.hm-x>*'),...(withWid?layer.querySelectorAll('.wd'):[])]){if(e===el||!e.offsetHeight)continue;const b=rectOf(e,lr),ox=Math.min(a.r,b.r+8)-Math.max(a.l,b.l-8),oy=Math.min(a.b,b.b+8)-Math.max(a.t,b.t-8);if(ox>0&&oy>0)ov+=ox*oy}
+    return ov/Math.max(1,el.offsetWidth*el.offsetHeight)}
+  function snap(el){if(!layer)return;const W=layer.clientWidth,H=layer.clientHeight,w=el.offsetWidth,h=el.offsetHeight,M=16,TH=14;let x=parseFloat(el.style.left)||0,y=parseFloat(el.style.top)||0;
+    const lr=layer.getBoundingClientRect(),O=[...layer.querySelectorAll('.wd')].filter(e=>e!==el).map(e=>rectOf(e,lr));
+    const xs=[M,W-w-M,...O.flatMap(o=>[o.l,o.r-w,o.r+12,o.l-w-12])],ys=[M,H-h-M,...O.flatMap(o=>[o.t,o.b-h,o.b+12,o.t-h-12])];
+    const near=(v,L)=>{let b=v,d=TH;for(const c of L){const k=Math.abs(c-v);if(k<d){d=k;b=c}}return d<TH?b:Math.round(v/8)*8};
+    x=Math.max(8,Math.min(W-w-8,near(x,xs)));y=Math.max(8,Math.min(H-h-8,near(y,ys)));el.style.left=x+'px';el.style.top=y+'px';return{x:x/W,y:y/H}}
+  /* düzenli yerleşim: önce sağda sütun(lar); içerikle çakışıyorsa altta, üstleri hizalı sıra(lar) (sağdan sola). Sonuç kaydedilir. */
+  function arrange(anim){if(narrow()||!layer)return;const l=list(),W=layer.clientWidth,H=layer.clientHeight,M=16,G=12,els=[...layer.querySelectorAll('.wd')];if(!els.length)return;
+    const put=(el,x,y)=>{el.style.left=Math.max(8,x)+'px';el.style.top=Math.max(8,y)+'px'};
+    const col=()=>{let x=W-M,y=M,cw=0;for(const el of els){const w=el.offsetWidth,h=el.offsetHeight;if(y+h>H-M&&y>M){x-=cw+G;y=M;cw=0}cw=Math.max(cw,w);put(el,x-w,y);y+=h+G}};
+    const row=()=>{let x=W-M,base=H-M,rh=0,rowEls=[];const flush=()=>{for(const el of rowEls)el.style.top=Math.max(8,base-rh)+'px';base-=rh+G;rowEls=[];rh=0;x=W-M};
+      for(const el of els){const w=el.offsetWidth,h=el.offsetHeight;if(x-w<M&&rowEls.length)flush();el.style.left=Math.max(8,x-w)+'px';rowEls.push(el);rh=Math.max(rh,h);x-=w+G}flush()};
+    els.forEach(el=>el.style.left='-9999px');col();if(els.some(el=>overlap(el,false)>.02))row();
+    for(const el of els){const o=l.find(z=>z.id===el.dataset.wid);if(!o)continue;o.x=parseFloat(el.style.left)/W;o.y=parseFloat(el.style.top)/H;
+      if(anim&&!RMo())el.animate([{opacity:.4,scale:.96},{opacity:1,scale:1}],{duration:300,easing:'cubic-bezier(.2,1,.3,1)'})}
+    save(l)}
+  /* açılışta/yeniden boyutta: bir widget yazılarla ya da başka widget'la çakışıyorsa hepsi düzenli yerleşir */
+  function unclash(){if(narrow()||!layer)return;if([...layer.querySelectorAll('.wd')].some(el=>overlap(el,true)>.04))arrange(false)}
+  function tidy(){if(narrow())return;const h=host();if(!h){People.go('');setTimeout(tidy,350);return}if(!layer?.isConnected)mount(h,true);arrange(true)}
   function add(k){const h=host();if(!h){People.go('');setTimeout(()=>add(k),350);return}
     const l=list(),id='w'+Date.now().toString(36);l.push({id,k,x:.7,y:.1});save(l);mount(h,true);const el=layer?.querySelector(`[data-wid="${id}"]`);if(!el)return;
     if(!narrow()){const sp=freeSpot(el),o=l.find(x=>x.id===id);o.x=sp.x;o.y=sp.y;save(l);place(el,o)}
@@ -68,8 +93,8 @@ const Wid=(()=>{
   function remove(id){const l=list().filter(o=>o.id!==id);save(l);try{localStorage.removeItem('toplanti:wnote:'+id)}catch{}const el=layer?.querySelector(`[data-wid="${id}"]`);if(!el)return;
     const done=()=>{el.remove();if(layer&&!layer.querySelector('.wd'))layer.hidden=true};if(RMo()){done();return}el.animate([{opacity:1,scale:1},{opacity:0,scale:.85}],{duration:200,easing:'ease-in'}).onfinish=done}
   function picker(anchor){const have=new Set(list().map(o=>o.k));
-    const p=Chat.pop(`<div class="gm-pk wd-pk" role="menu" aria-label="Widget ekle"><div class="gm-pkh">Widget ekle</div>${Object.entries(T).map(([k,v])=>`<button role="menuitem" data-wnew="${k}"><span class="gm-pki">${v.ic}</span><span><b>${v.n}${have.has(k)?' <em class="wd-hv">eklendi</em>':''}</b><small>${v.d}</small></span></button>`).join('')}<p class="gm-pkn">${narrow()?'Ana ekranın altında görünür.':'Ekleyince tutup istediğin yere sürükle — yeri hatırlanır.'}</p></div>`,anchor,'gm-pop',false);
-    p.addEventListener('click',e=>{const b=e.target.closest('[data-wnew]');if(!b)return;Chat.closePop();add(b.dataset.wnew)})}
+    const p=Chat.pop(`<div class="gm-pk wd-pk" role="menu" aria-label="Widget ekle"><div class="gm-pkh">Widget ekle</div>${Object.entries(T).map(([k,v])=>`<button role="menuitem" data-wnew="${k}"><span class="gm-pki">${v.ic}</span><span><b>${v.n}${have.has(k)?' <em class="wd-hv">eklendi</em>':''}</b><small>${v.d}</small></span></button>`).join('')}<p class="gm-pkn">${narrow()?'Ana ekranın altında görünür.':'Ekleyince tutup istediğin yere sürükle — yeri hatırlanır, kenarlara kendiliğinden hizalanır.'}</p>${!narrow()&&list().length?'<button class="wd-tidy" data-wtidy>⇲ Widget’ları hizala</button>':''}</div>`,anchor,'gm-pop',false);
+    p.addEventListener('click',e=>{if(e.target.closest('[data-wtidy]')){Chat.closePop();tidy();return}const b=e.target.closest('[data-wnew]');if(!b)return;Chat.closePop();add(b.dataset.wnew)})}
   /* sürükleme: widget'ın boş yerinden tut → serbest taşı, bırakınca yayla oturur, yeri kaydedilir */
   const D={el:null};
   document.addEventListener('pointerdown',e=>{const el=e.target.closest('.wd-l:not(.row) .wd');if(!el||e.button!==0||e.target.closest('textarea,input,button,a,select,[data-upo],[data-plh]'))return;
@@ -80,10 +105,10 @@ const Wid=(()=>{
     const W=layer.clientWidth,H=layer.clientHeight,w=D.el.offsetWidth,h=D.el.offsetHeight;const x=Math.max(4,Math.min(W-w-4,e.clientX-D.lx-D.dx)),y=Math.max(4,Math.min(H-h-4,e.clientY-D.ly-D.dy));
     D.el.style.left=x+'px';D.el.style.top=y+'px';D.el.style.rotate=Math.max(-4,Math.min(4,D.vx*6))+'deg'});
   const end=()=>{if(!D.el)return;const el=D.el,mv=D.mv;D.el=null;if(!mv)return;el.classList.remove('drag');layer?.classList.remove('dragging');
-    const W=layer.clientWidth,H=layer.clientHeight,l=list(),o=l.find(x=>x.id===el.dataset.wid);if(o){o.x=parseFloat(el.style.left)/W;o.y=parseFloat(el.style.top)/H;save(l)}
+    const W=layer.clientWidth,H=layer.clientHeight,l=list(),o=l.find(x=>x.id===el.dataset.wid),q=snap(el);if(o){o.x=q?q.x:parseFloat(el.style.left)/W;o.y=q?q.y:parseFloat(el.style.top)/H;save(l)}
     if(!RMo())el.animate([{rotate:el.style.rotate||'0deg',scale:1.04},{rotate:'0deg',scale:.98,offset:.6},{rotate:'0deg',scale:1}],{duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'});el.style.rotate=''};
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
   document.addEventListener('click',e=>{const x=e.target.closest('.wd [data-wx]');if(x){remove(x.closest('.wd').dataset.wid);return}
     if(e.target.closest('[data-wgame]')){if(typeof Mayin!=='undefined')Mayin.open();return}const a=e.target.closest('[data-wadd]');if(a){const r=a.getBoundingClientRect();setTimeout(()=>picker({getBoundingClientRect:()=>r}),0);return}});
-  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const ph=narrow();if(!!layer?.classList.contains('row')!==ph||!layer?.isConnected)mount(null,true);else placeAll()},120)});
-  return{mount,side,add,remove,picker,types:T,list}})();
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const ph=narrow();if(!!layer?.classList.contains('row')!==ph||!layer?.isConnected)mount(null,true);else{placeAll();unclash()}},120)});
+  return{mount,side,add,remove,picker,tidy,types:T,list}})();

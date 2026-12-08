@@ -372,3 +372,4 @@ html[data-motion=off] .apg,html[data-motion=off] .apg.out{animation:none}
 .sb-r:hover .sb-cx,.sb-r:focus-visible .sb-cx{display:inline-grid}.sb-cx:hover{background:var(--sf2);color:var(--ink)}
 @media (hover:none){.sb-cx{display:none!important}}
 .cm-m{min-width:230px}.cm-m hr{margin:4px 0}
+.sb-q input:focus-visible{outline:none}

@@ -5,6 +5,8 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
+**Son güncelleme:** 2026-12-08 (arayüz stilleri oturumu)
+**Son commit:** 🎨 Toplantı arayüz stilleri — Ayarlar › Kişiselleştir › Stiller › Arayüz stili: 12 stil (Material varsayılan, Klasik, Cam, Akıcı, Yumuşak gölge, Cesur, Piksel, Kâğıt, Neon, Pastel, Terminal, Metro), canlı önizlemeli kartlar. `uikit.css` (jeton sistemi) + look.js `UIS`/`secUI`/`cfg.ui`. Bütün stiller başsız Chrome'da telefon+PC × açık+koyu × ana ekran/sohbet/ayarlar/görüşme denendi.
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
 **Son commit:** herkesten silinen mesaj “Bu mesaj silindi” bırakmadan tamamen kaybolur.
 **Önceki commit:** 💬 Özel yanıtla — gruptaki mesaja yazanla özel sohbette alıntılı yanıt (gerçek iki hesapla uçtan uca denenmedi; arayüz yerelde denendi).

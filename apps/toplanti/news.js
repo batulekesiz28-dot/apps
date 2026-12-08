@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08r',d:'8 Aralık 2026',t:'Arayüz stilleri',items:[
+      ['🎨','Uygulamanın görünümünü sen seç: Ayarlar › Kişiselleştir › Stiller › Arayüz stili. 12 stil var — Material, Klasik, Cam, Akıcı, Yumuşak gölge, Cesur, Piksel, Kâğıt, Neon, Pastel, Terminal, Metro.'],
+      ['👀','Her stilin küçük canlı önizlemesi var; dokununca hemen uygulanır. Renk teması, gece/gündüz ve vurgu rengin her stilde çalışır.']]},
     {v:'2026.12.08q',d:'8 Aralık 2026',t:'Silinen mesaj iz bırakmaz',items:[
       ['🗑️','Herkesten silinen mesaj artık “Bu mesaj silindi” diye kalmıyor — tamamen kayboluyor.']]},
     {v:'2026.12.08p',d:'8 Aralık 2026',t:'Özel yanıtla',items:[

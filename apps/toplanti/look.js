@@ -24,6 +24,27 @@ const Look=(()=>{
     ['yumusak','Yumuşak',{ff:'nunito',rd:'round',bs:'soft',bb:'acc',p:'gul',acc:''}],['keskin','Keskin',{ff:'grotesk',rd:'sharp',bs:'line',bb:'line'}],
     ['zarif','Zarif',{ff:'playfair',rd:'soft',bs:'glass',bb:'glass',p:'altin',acc:''}],['neon','Neon',{ff:'outfit',rd:'round',bs:'grad',bb:'grad',anim:'retro',p:'mor',acc:''}],
     ['kod','Kodcu',{ff:'mono',rd:'sharp',bs:'line',bb:'line',anim:'matrix',p:'orman',acc:''}],['sakin','Sakin',{ff:'manrope',rd:'soft',bs:'soft',bb:'',anim:'ipek',p:'okyanus',acc:''}]];
+  /* arayüz stilleri (2026-12-08, uikit.css) — [ad, görünen ad, kısa açıklama, Google Fonts aileleri (css2 family= parçaları)].
+     klasik = eski görünüm, md3 = material.css. Yeni stil: buraya + uikit.css'e jetonları + önizleme yazı tipi. */
+  const UIS=[['md3','Material','Google Material 3 — hap düğmeler, dalga',''],['klasik','Klasik','Toplantı’nın önceki görünümü',''],
+    ['cam','Cam','Buzlu cam, ışık kenarlar, yumuşak renkler','Inter:wght@400;500;600;700'],
+    ['fluent','Akıcı','Windows tarzı — ince çizgi, akrilik menü',''],
+    ['neu','Yumuşak gölge','Kabarık ve çukur yüzeyler','Manrope:wght@400;500;600;700;800'],
+    ['brut','Cesur','Kalın çerçeve, sert gölge, sarı','Space+Grotesk:wght@400;500;600;700&family=Archivo+Black'],
+    ['piksel','Piksel','8-bit oyun ekranı','Pixelify+Sans:wght@400;500;600;700'],
+    ['kagit','Kâğıt','Dergi sayfası — tırnaklı başlık, ince çizgi','IBM+Plex+Sans:wght@400;500;600;700&family=Fraunces:wght@500;600;700'],
+    ['neon','Neon','Parlayan çerçeve, tarama çizgileri','Chakra+Petch:wght@400;500;600;700'],
+    ['pastel','Pastel','Şeker renkler, tombul ve zıplayan','Nunito:wght@400;600;700;800&family=Baloo+2:wght@600;700;800'],
+    ['terminal','Terminal','Tek aralıklı yazı, fosfor çerçeve','JetBrains+Mono:wght@400;500;600;700'],
+    ['metro','Metro','Düz karolar, ince büyük başlıklar','Open+Sans:wght@300;400;600;700']];
+  const uiOf=()=>{const u=cfg.ui;if(u&&UIS.some(x=>x[0]===u))return u;try{return localStorage.getItem('toplanti:ui')==='klasik'?'klasik':'md3'}catch{return'md3'}};
+  /* önizleme kartlarının yazı tipleri: sadece örnek harfler, AYRI adla (lkpv …) — tam yazı tipinin yerine geçmesin */
+  let UPV=0;function uiPreviews(){if(UPV)return;UPV=1;const q=UIS.filter(x=>x[3]).map(x=>'family='+x[3].replace(/:wght@[^&]*/g,'').replace(/&family=/g,'&family=')).join('&');
+    fetch('https://fonts.googleapis.com/css2?'+q+'&text='+encodeURIComponent("AaAyşeGörüşelim mi?Olur, 9'da!MesajKatıl>")+'&display=swap').then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkuipv';
+      st.textContent=css.replace(/font-family:\s*'([^']+)'/g,(m,f)=>`font-family:'lkpv ${f}'`);document.head.append(st)}).catch(()=>{UPV=0})}
+  const secUI=()=>`<div class="lk-uis">${UIS.map(([k,n,d])=>{const on=uiOf()===k;return`<button type="button" class="lk-ui" data-lk="ui" data-v="${k}" aria-pressed="${on}" aria-label="${n} — ${d}">
+      <div class="uk-pv" data-ui="${k}" aria-hidden="true"><em class="ukaa">Aa</em><div class="ukh"><i class="uka"></i>Ayşe</div><p class="ukm">Görüşelim mi?</p><p class="ukm me">Olur, 9'da!</p><div class="ukf"><span class="uki">Mesaj</span><span class="ukb">Katıl</span></div></div>
+      <span class="lk-uin"><b>${n}</b><small>${d}</small></span></button>`}).join('')}</div>`;
   const fam=k=>(FONTS.find(f=>f[0]===k)||FONTS[0])[2];
   const gf=(fs,extra='')=>'https://fonts.googleapis.com/css2?'+fs.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+(extra?'':':wght@400;500;600;700')).join('&')+extra+'&display=swap';
   function fontLink(id,href){let l=document.getElementById(id);if(!href){l?.remove();return}if(!l){l=document.createElement('link');l.id=id;l.rel='stylesheet';document.head.append(l)}if(l.href!==href)l.href=href}
@@ -38,7 +59,7 @@ const Look=(()=>{
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
-  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.72,fz:1,ff:'',rd:'',bs:'',bb:''};
+  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.72,fz:1,ff:'',rd:'',bs:'',bb:'',ui:''};
   let cfg={...D,...(get('toplanti:theme',{})||{})};
   /* v2: imleç takibi varsayılan KAPALI (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”) */
   if(!(cfg.v>=2)){cfg.amx=false;cfg.v=2}if(cfg.v<3){if(cfg.ab===3||cfg.ab==null)cfg.ab=0;cfg.v=3;put('toplanti:theme',cfg)}
@@ -71,6 +92,9 @@ const Look=(()=>{
     st.filter='';st.setProperty('--lk-br',cfg.br&&Math.abs(cfg.br-1)>.01?cfg.br:1);
     try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-rp',cfg.rp??.72);st.setProperty('--lk-bl',(cfg.ab??0)+'px');
     const F=fam(cfg.ff);fontLink('lkfont',F?gf([F]):'');if(F)st.setProperty('--fontT',`"${F}",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`,'important');else st.removeProperty('--fontT');
+    {const u=uiOf(),U=UIS.find(x=>x[0]===u);root.dataset.lkUi=u;root.classList.toggle('uk',u!=='klasik'&&u!=='md3');root.classList.toggle('uk-ff',!!F);
+      if(window.MD){if(MD.get()!==(u==='md3'?'md3':'klasik'))MD.set(u==='md3'?'md3':'klasik')}else root.classList.toggle('md3',u==='md3');
+      fontLink('lkuif',U&&U[3]&&!F?'https://fonts.googleapis.com/css2?family='+U[3]+'&display=swap':'')}
     for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
@@ -181,10 +205,10 @@ const Look=(()=>{
     return `<div class="lk-ias">${I.STY.map(([k,n,d])=>c(k,n,d)).join('')}${c('rnd','Rastgele','Her açılışta başka biri')}${c('off','Kapalı','Uygulama hemen açılır')}</div>`}
   let LT=(()=>{try{const v=sessionStorage.getItem('toplanti:lkt')||'st';return v==='ac'?'st':v}catch{return'st'}})();
   const sec=(t,h,body,hw)=>`<section class="lk-s" data-tab="${t}"><h3>${h}</h3>${hw||''}${body}</section>`;
-  function paintSet(el){fontPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set" data-t="${LT}">
+  function paintSet(el){fontPreviews();uiPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set" data-t="${LT}">
       <nav class="lk-nav" role="tablist">${NAV.map(([k,n,e])=>`<button type="button" role="tab" data-lk="go" data-v="${k}" aria-selected="${LT===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</nav>
       <div class="lk-body"><aside class="lk-side">${secPrev(1)}<button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma bırak</button></aside><div class="lk-main">
-      ${sec('st','Tasarım dili',`<div class="seg lk-seg">${[['md3','Material'],['klasik','Klasik']].map(([v,n])=>`<button type="button" data-lk="md" data-v="${v}" aria-pressed="${(window.MD?.get()||'md3')===v}">${n}</button>`).join('')}</div>`,'<p class="lk-how">Material: Google’ın Material 3 düzeni — sade düğmeler, dokununca dalga, Material simgeleri. Klasik: önceki görünüm.</p>')}
+      ${sec('st','Arayüz stili',secUI(),'<p class="lk-how">Bütün uygulamanın biçimi: düğmeler, kartlar, mesaj balonları, menüler, yazı tipi ve hareket. Renk teması ve gece/gündüz her stilde çalışır.</p>')}
       ${sec('st','Hazır stiller',secPack(),'<p class="lk-how">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra diğer sekmelerden ince ayar yapabilirsin.</p>')}
       ${sec('rk','Tema',secTheme())}${sec('rk','Gece / gündüz',secMode())}
       ${sec('yz','Yazı tipi',secFont())}${sec('yz','Yazı boyutu',secSize())}
@@ -204,7 +228,7 @@ const Look=(()=>{
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
     else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
-    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='intro'){const I=window.Intro;if(!I)return;I.setPref(v);t.closest('.lk-ias')?.querySelectorAll('[data-lk=intro]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));if(v!=='off')I.play(v==='rnd'?undefined:v)}else if(k==='md'){window.MD?.set(v);t.closest('.seg')?.querySelectorAll('[data-lk=md]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)))}else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
+    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='intro'){const I=window.Intro;if(!I)return;I.setPref(v);t.closest('.lk-ias')?.querySelectorAll('[data-lk=intro]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));if(v!=='off')I.play(v==='rnd'?undefined:v)}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});
 

@@ -10408,5 +10408,29 @@
     "text": "Ölü kod: goStage, chat.js readers, look.js secIntro/IAI + intro tıklama dalı + .lk-ia CSS (Açılış seçicisi 2026-12-08'de kaldırılmıştı)."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T01:20:00+03:00",
+  "change": "Toplantı toparlama 2: iki kişilik aramada karşı taraf kapatınca arama artık bitiyor; bağlanırken çıkan kişi karşıda “hayalet” bırakmıyor; gerçek iki kişilik görüşme testleri eklendi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ayrılma mesajı veri kanalından gelince (normal yol) drop yapılıyor ama endCheck çağrılmıyordu → iki kişilik aramada (C.mode end) karşı taraf kapatınca boş görüşme ekranında kalınıyordu. byeFrom(id) iki yolu birleştirdi; 20 sn bağlantı kopması da endCheck yapar."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Katılır katılmaz çıkan kişi (veri kanalı açılmadan) karşıda sonsuza kadar ‘bağlanıyor’ kutucuğu bırakıyordu → leaveQuiet artık sinyalden de bye gönderir."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "audit/tp-test: iki gerçek WebRTC kişisiyle 22 senaryo (çakışma, paylaşım, çık-gir, çökme, 3 kişi, atma) + duman + ada testleri; hepsi geçti."
+   }
+  ]
  }
 ]

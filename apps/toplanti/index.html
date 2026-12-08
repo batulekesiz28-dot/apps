@@ -713,7 +713,7 @@ function peer(id,name,init){let p=P.get(id);if(p)return p;
   pc.onconnectionstatechange=()=>{const s=pc.connectionState;
     if(s==='connected'){p.fail=0;clearTimeout(p.dt);clearTimeout(p.kt);p.slow=false}
     else if(s==='failed'){if(p.fail++<2)pc.restartIce?.();else toast(`${p.name} ile bağlantı kurulamadı. Ağlarınızdan biri doğrudan bağlantıyı engelliyor olabilir.`)}
-    else if(s==='disconnected'){clearTimeout(p.dt);p.dt=setTimeout(()=>{if(pc.connectionState!=='connected')drop(id,'bağlantı koptu')},20000)}
+    else if(s==='disconnected'){clearTimeout(p.dt);p.dt=setTimeout(()=>{if(pc.connectionState==='connected')return;const j=p.joined;drop(id,'bağlantı koptu');if(j)endCheck(p)},20000)}
     paintAll()};
   dc.onopen=()=>{sendState(p);Watch.hello(p);if(!p.joined){p.joined=1;Bil.play('join');
     if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Toplantı',body:'Arama cevaplandı',prio:1,url:location.origin+location.pathname+'#cevap='+r.c})}}};
@@ -772,7 +772,7 @@ const stateMsg=()=>({t:'st',md:C.mode,name:C.name,uid:typeof People!=='undefined
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
 function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='arena')Arena.recv(p,m);else if(m.t==='st'){if(m.uid&&C.ban.has(m.uid)&&amHost()){kick(p.id);return}if(m.md&&m.md!==C.mode&&p.st.md&&p.st.md!==m.md){C.mode=m.md;toast(m.md==='end'?`${p.name}: biri çıkınca görüşme bitecek`:`${p.name} görüşmeyi açık odaya çevirdi`)}const was=p.st.scr,wr=p.st.rec;p.st=m;if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
-  else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(m.t==='cap')CC.recv(p,m);else if(m.t==='w')Watch.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='kick'||m.t==='kicked')kickIn(p,m);else if(m.t==='bye')drop(p.id,'ayrıldı')}
+  else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(m.t==='cap')CC.recv(p,m);else if(m.t==='w')Watch.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='kick'||m.t==='kicked')kickIn(p,m);else if(m.t==='bye')byeFrom(p.id)}
 /* ── görüşmeden çıkarma: sadece başlatan (en erken giren, durumdaki t0) yapabilir; herkes başlatanı kendisi doğrular ── */
 const hostId=()=>{let id=me,t=C.t0||Infinity;P.forEach(p=>{const x=+p.st.t0||Infinity;if(x<t){t=x;id=p.id}});return id};
 const amHost=()=>C.in&&hostId()===me;
@@ -786,7 +786,9 @@ function onSig(m){if(!C.in||(m.to&&m.to!==me))return;
   if(m.t==='hello'&&C.ban.has(m.from))return;
   if(m.t==='hello'){const old=P.get(m.from);if(old&&old.pc.connectionState==='connected')return;if(old)drop(m.from,'');peer(m.from,m.name,true);toast(`${m.name||'Biri'} katıldı`)}
   else if(m.t==='sdp'){const p=P.get(m.from)||peer(m.from,m.name,false);onSdp(p,m.d)}
-  else if(m.t==='bye'){const p0=P.get(m.from);drop(m.from,C.mode==='end'?'':'ayrıldı');if(p0?.joined)endCheck(p0)}}
+  else if(m.t==='bye')byeFrom(m.from)}
+/* biri ayrıldı (veri kanalından ya da sinyalden — hangisi önce gelirse): kişiyi düşür, iki kişilik aramaysa bitir */
+function byeFrom(id){const p0=P.get(id);if(!p0)return;drop(id,C.mode==='end'?'':'ayrıldı');if(p0.joined)endCheck(p0)}
 /* arama türü (kullanıcı isteği): özel arama (DM) = biri çıkınca biter; toplantı/grup = açık oda, kimse kalmasa da sürer. Diğer menüsünden değişir */
 function endCheck(p0){if(!C.in||C.mode!=='end'||[...P.values()].some(p=>p.joined))return;leave({ended:p0?.name||'Karşı taraf',u:p0?.st?.uid})}
 function modeSet(m){C.mode=m;P.forEach(sendState);toast(m==='end'?'Arama: biri çıkınca görüşme biter':'Açık oda: herkes çıksa da oda açık kalır');paintAll()}
@@ -1398,7 +1400,7 @@ function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createEleme
   clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% -12px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});
+function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}

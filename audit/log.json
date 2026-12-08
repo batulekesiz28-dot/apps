@@ -10145,5 +10145,11 @@
   "change": "Toplantı: 🤖 Claude'a yaz grubu kapatıldı, 📣 Şikayetler ve öneriler geri açıldı; yönetici şikayetleri “🙋 Al” ile üstlenip “✓ Çözüldü” ile kapatabiliyor, aldıklarını kopyalayabiliyor.",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2026-12-08T16:53:26.096Z",
+  "change": "Toplantı: 📣 Şikayetler grubunda yönetici istediği kişiyi kovabiliyor (mesajları herkesten gizlenir, kendisi yazamaz); Kovulanlar menüsünden geri alınabiliyor.",
+  "scores": {},
+  "items": []
  }
 ]

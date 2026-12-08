@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
-**Son commit:** 🤖 Claude’a yaz grubu kapatıldı (`CL_OFF`), 📣 Şikayetler ve öneriler geri açıldı; yönetici her şikayette 🙋 Al / ✓ Çözüldü, üstte aldıkların + 📋 Kopyala. Çözüldü/aldı işaretini artık sadece yönetici verebilir. PC’deki Claude bekçisi kullanıcı tarafından durdurulmalı (`--kaldir`).
+**Son commit:** 📣 Şikayetler: yönetici istediği kişiyi ⛔ Kov’abilir (kontrol mesajı K, sadece yöneticininki sayılır); kovulanın mesajları herkesten gizli, kendisi “Bu gruptan çıkarıldın” görür ve yazamaz; “Kovulanlar” menüsünden geri alınır. Engel uygulamada (kural değişmedi).
+**Önceki commit:** 🤖 Claude’a yaz grubu kapatıldı (`CL_OFF`), 📣 Şikayetler ve öneriler geri açıldı; yönetici her şikayette 🙋 Al / ✓ Çözüldü, üstte aldıkların + 📋 Kopyala. Çözüldü/aldı işaretini artık sadece yönetici verebilir. PC’deki Claude bekçisi kullanıcı tarafından durdurulmalı (`--kaldir`).
 **Önceki commit:** Claude grubu: yönetici onayı (üyelerin isteği ✓ Onayla’dan sonra başlar — meta/ctl `tekrar/iptal.m_<mesaj>`, kural değişmedi), “hazır” hatası düzeldi (`okuyor` durumu, çalışırken meta/bekci), istemde son konuşma + yanıt zinciri + öbür Claude’ların işi/dosyaları + son commit’ler, ❓ soru akışı, Claude Code oturum görünümü (sekmeler, ● Araç satırları, ☐/☒, ✻ Fiil…). Sahte Firestore + sahte Claude ile uçtan uca denendi. PC’deki bekçiler yeni kodu ancak yeniden başlatılınca alır.
 **Önceki commit:** Toplantı: 📣 Şikayetler ve öneriler grubu kapatıldı (chat.js `rooms/watch/track` SIKAYT'ı yok sayar, rehber bölümü silindi). Ondan önce: Claude ekibi iş bölme (bekci.js, meta/pano, .cc-dock).
 **Önceki commit:** Toplantı: LUMEN fener açılışı (`intro.js` `lumen`, varsayılan). Başsız Chrome ile PC+telefon kare kare denendi.

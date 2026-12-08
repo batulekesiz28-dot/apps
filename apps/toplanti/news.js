@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08h',d:'8 Aralık 2026',t:'Şikayetlerde düzen',items:[
+      ['⛔','Yönetici, şikayetler grubunu rahatsız eden birini gruptan çıkarabilir.']]},
     {v:'2026.12.08g',d:'8 Aralık 2026',t:'Şikayetler geri döndü',items:[
       ['📣','“Şikayetler ve öneriler” grubu yeniden açıldı — bozuk bir şey ya da fikrin varsa yaz.'],
       ['🙋','Yönetici bir şikayeti üstlenince altında “Yönetici aldı” yazar; çözülünce listeden kalkar.'],

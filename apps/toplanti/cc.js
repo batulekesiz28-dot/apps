@@ -131,4 +131,4 @@ const CC=(()=>{
   function end(){if(!ST.chat)try{ST.chat=callDM()||C.code}catch{}ST.want=false;sync();$('#cc')?.remove();
     if(notesOn()&&ST.lines.length>=3&&!ST.posted)(async()=>{await summarize();if(ST.sum&&post(true))toast('📝 Toplantı notların sohbete gönderildi')})()}
   function reset(){ST.lines=[];ST.spk.clear();ST.sum='';ST.far='';ST.posted=false;ST.chat='';ST.t0=0;ST.told.clear();ST.err=0;if(notesOn())setTimeout(()=>{if(C.in&&!ST.want)toggle(true)},1500)}
-  return{sofar,post,setNotes,get notes(){return notesOn()},toggle,menu,sync,recv,paint,trHTML,trPaint,sheet,end,reset,get on(){return ST.want},get has(){return ST.lines.length>0},get live(){return ST.live},__t:ST}})();
+  return{ask,sofar,post,setNotes,get notes(){return notesOn()},toggle,menu,sync,recv,paint,trHTML,trPaint,sheet,end,reset,get on(){return ST.want},get has(){return ST.lines.length>0},get live(){return ST.live},__t:ST}})();

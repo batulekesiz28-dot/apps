@@ -7,6 +7,13 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08i',d:'8 Aralık 2026',t:'Yıl özeti, konular, etiketler',items:[
+      ['🔍','Arama sol üstte: sohbetleri, kişileri ve eski mesajları tek yerden bul.'],
+      ['⏱️','Ana ekranda bugün, bu hafta ve bu yıl uygulamada geçen süren.'],
+      ['🎁','Yıl özetin: en aktif günün, mesajların, yılın konuları.'],
+      ['🧭','Sohbet başlığının altında şu an konuşulan konu yazar.'],
+      ['🏷','Arkadaşlarını etiketle (Okul, İş, Aile…) ve etikete göre süz.'],
+      ['📖','Rehber büyüdü; tanıtım turu artık her şeyi gösteriyor.']]},
     {v:'2026.12.08h',d:'8 Aralık 2026',t:'Şikayetlerde düzen',items:[
       ['⛔','Yönetici, şikayetler grubunu rahatsız eden birini gruptan çıkarabilir.']]},
     {v:'2026.12.08g',d:'8 Aralık 2026',t:'Şikayetler geri döndü',items:[

@@ -229,6 +229,10 @@ html{font-synthesis-weight:none}
 .rh-d summary:hover{background:var(--sf2)}
 .rh-d p{padding:0 14px 14px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
 .rh-no{margin-top:16px}
+.rh-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 14px}
+.rh-ot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);text-align:left;color:var(--ink);min-height:44px}
+.rh-ot span{font-size:20px;line-height:1.2}.rh-ot b{font-size:13.5px;font-weight:600}.rh-ot small{font-size:12px;color:var(--ink3)}.rh-ot:hover{background:var(--sf2)}
+.rh-s{scroll-margin-top:12px}
 
 /* Kişiselleştir: sekmeli sade düzen */
 .lk-main>.lk-s{display:none}.lk-set[data-t=st] .lk-main>[data-tab=st]{display:block}.lk-set[data-t=rk] .lk-main>[data-tab=rk]{display:block}.lk-set[data-t=yz] .lk-main>[data-tab=yz]{display:block}.lk-set[data-t=gr] .lk-main>[data-tab=gr]{display:block}.lk-set[data-t=ap] .lk-main>[data-tab=ap]{display:block}.lk-set[data-t=ac] .lk-main>[data-tab=ac]{display:block}.lk-set[data-t=dg2] .lk-main>[data-tab=dg2]{display:block}

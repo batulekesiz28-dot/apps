@@ -56,6 +56,28 @@ const R=[
   ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir.'],
   ['Basılı tutma efekti','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
   ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
+ ['👋','Arkadaşlar ve etiketler',[
+  ['Arkadaş ekleme','Arkadaşlar sekmesi → arkadaşının e-postasını ya da adını yaz → İstek gönder. Kabul edince listende görünür; tek dokunuşla mesaj, sesli ya da görüntülü arama.'],
+  ['Arkadaşlarını etiketle','Arkadaşlar sekmesinde bir kişinin yanındaki 🏷 düğmesine bas: Okul, İş, Aile, Oyun gibi hazır etiketlerden seç ya da kendin yaz. Etiketler sadece senin cihazında durur; arkadaşın görmez.'],
+  ['Etikete göre süzme','Arkadaşlar listesinin üstündeki etiket çiplerine dokun: sadece o etiketteki kişiler kalır. “Tümü” ile geri dön.'],
+  ['Durum','Fotoğrafına dokunup Müsait, Dışarıda, Meşgul ya da Rahatsız etmeyin seç. Arkadaşların adının yanında görür.']]],
+ ['🧭','Konu ve yıl özeti',[
+  ['Konuşulan konu','Sohbet başlığının altındaki renkli küçük yazı, o sohbette şu an ne konuşulduğunu söyler (ör. “Akşam maçı”). Yapay zekâ son mesajlara bakarak bulur; konu değişince yazı da değişir.'],
+  ['Konu nasıl bulunur, kapatabilir miyim?','Renkli yazıya dokun: “Yapay zekâ ile” (son birkaç mesaj konu bulmak için yapay zekâya gider), “Sadece bu cihazda” (anahtar kelimelere bakar, hiçbir yere gönderilmez) ya da “Kapalı”.'],
+  ['Kullanım süresi','Ana ekranda bugün, bu hafta ve bu yıl uygulamada geçirdiğin süre durur. Sekme açık ve sen başındayken sayılır; sadece bu cihazda tutulur.'],
+  ['Yıl özeti (recap)','Ana ekrandaki “özetin hazır” düğmesi: toplam süre, en aktif günün, gönderdiğin mesajlar, en çok yazıştığın sohbetler, yılın konuları ve en çok kullandığın emojiler. İstersen yapay zekâ bu sayılardan sana kısa bir yıl hikâyesi yazar — mesajlarının kendisi gönderilmez.']]],
+ ['🛡️','Yönetim',[
+  ['Yönetici kim?','Uygulamanın sahibi (@fluxus) en yetkili yöneticidir; adının yanında “Yönetici” rozeti görünür.'],
+  ['Gruptan çıkarma','Yönetici herhangi bir grupta mesaja basılı tutup “Gruptan at”ı seçebilir; grup bilgisindeki “Atılanlar”dan geri alır.'],
+  ['Uygulamadan çıkarma','Yönetici Ayarlar → Yönetim → Kullanıcıları yönet’ten birini uygulamadan atabilir; o kişinin erişimi kapanır, yeniden istek gönderse de otomatik reddedilir. “Atılanlar”dan geri alınır.']]],
+ ['🎮','Eğlence',[
+  ['Mini oyunlar','Sohbette “/” → oyun: XOX, taş-kâğıt-makas ve daha fazlası. Mayın Tarlası ana ekranda widget olarak da var.'],
+  ['GIF, çıkartma, efekt','Sohbet çubuğundaki GIF düğmesi; görüşmede Efektler ile ses efektleri. Boş bir yere basılı tutunca ekranda dalga ve patlama efekti çıkar.'],
+  ['Birlikte izle','Görüşmede “Birlikte izle”: herkes aynı videoyu aynı anda izler; biri durdurunca herkeste durur.']]],
+ ['🔒','Gizlilik ve veriler',[
+  ['Mesajlarım nerede?','Mesajlar uygulamanın sunucusunda (Firebase) tutulur; görüşmeler kişiden kişiye doğrudan bağlanır. Kullanım süresi, etiketler ve yıl özeti sadece senin cihazında durur.'],
+  ['Yedekleme','Ayarlar → Yedekleme: mesajlarını dosya olarak dışa aktar, başka cihazda içe aktar.'],
+  ['Yapay zekâya ne gider?','Sadece sen açarsan: konu bulma (son birkaç mesaj), sesli mesajı yazıya dökme ve yıl hikâyesi (sadece sayılar ve konu başlıkları). Konu bulmayı “Sadece bu cihazda” ya da “Kapalı” yapabilirsin.']]],
  ['🔔','Bildirimler',[
   ['Bildirimleri açma','Ayarlar → Bildirimler → İzin ver. Telefonda uygulamayı ana ekrana eklersen bildirimler daha güvenilir gelir.'],
   ['Bildirimden sohbete geçme','Gelen bildirim kartına dokunursan sohbet açılır ve kart kapanır.'],
@@ -72,10 +94,14 @@ const R=[
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const low=s=>s.toLocaleLowerCase('tr');
 function settings(b){
-  b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>1:18</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir konuya dokun, açılsın.</p>
+  b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>1:18</small></button><button type="button" class="btn sec rh-trl" data-rh="tour"><span aria-hidden="true">🧭</span> Tanıtım turunu başlat <small>1 dk</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir başlığa dokun, o bölüme gidersin.</p>
+    <div class="rh-ov">${R.map(([e,t,it],i)=>`<button type="button" class="rh-ot" data-rh="go" data-i="${i}"><span aria-hidden="true">${e}</span><b>${esc(t)}</b><small>${it.length} konu</small></button>`).join('')}</div>
     <input class="in rh-q" type="search" placeholder="Rehberde ara… (ör. görüldü, stüdyo, medya)" aria-label="Rehberde ara">
     ${R.map(([e,t,it],i)=>`<section class="rh-s" data-i="${i}"><h3 class="rh-h"><span aria-hidden="true">${e}</span>${esc(t)}</h3>${it.map(([q,a])=>`<details class="rh-d"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')}
     <p class="hint rh-no" hidden>Bu aramayla eşleşen konu yok. 📣 Şikayetler ve öneriler grubuna sorabilirsin.</p></div>`;
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-rh]');if(!x)return;
+    if(x.dataset.rh==='tour'){try{localStorage.removeItem('toplanti:tour')}catch{}try{if(typeof shClose==='function')shClose();else document.querySelector('.sh-bg')?.remove()}catch{}document.querySelector('.sb-ib[data-p=home]')?.click();if(typeof TpTour!=='undefined')setTimeout(()=>TpTour.start(),600);return}
+    const sec=b.querySelector(`.rh-s[data-i="${x.dataset.i}"]`);if(!sec)return;sec.hidden=false;const d=sec.querySelector('.rh-d');if(d)d.open=true;sec.scrollIntoView({behavior:'smooth',block:'start'})});
   const q=b.querySelector('.rh-q');
   q.addEventListener('input',()=>{const v=low(q.value.trim());let any=0;
     b.querySelectorAll('.rh-s').forEach(s=>{let n=0;const ht=low(s.querySelector('.rh-h').textContent);

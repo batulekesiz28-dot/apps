@@ -3,12 +3,18 @@
    Ayar `toplanti:tour` = bitti. Tuşlar: → / Enter ileri, ← geri, Esc kapat. */
 const TpTour=(()=>{
   const STEPS=[
-    {t:'Hoş geldin 👋',d:'Toplantı; görüntülü görüşme, sohbet ve arkadaşların tek yerde. Kısaca göstereyim — 20 saniye.'},
-    {s:'.hm-new,.sb-acts [data-a=new]',t:'Yeni toplantı',d:'Tek dokunuşla görüşme başlar. Açılan bağlantıyı arkadaşına gönder, o da katılsın.'},
+    {t:'Hoş geldin 👋',d:'Toplantı; görüntülü görüşme, sohbet, gruplar ve arkadaşların tek yerde. Bir dakikada her şeyi göstereyim. İstediğin an Esc ile çıkabilirsin.'},
+    {s:'.sb-q',t:'Her şeyi ara',d:'Sohbetleri, kişileri ve eski mesajları buradan bul — WhatsApp’taki gibi. Bir sonuca dokununca o mesaja gidersin.'},
+    {s:'.hm-new,.sb-acts [data-a=new]',t:'Yeni toplantı',d:'Tek dokunuşla görüşme başlar. Açılan bağlantıyı arkadaşına gönder, o da katılsın. Hesap gerekmez.'},
     {s:'.hm-j,.sb-acts [data-p=join]',t:'Bir toplantıya katıl',d:'Biri sana kod ya da bağlantı gönderdiyse buraya yapıştır, “Katıl”a bas.'},
-    {s:'.sb [role=tablist]',t:'Sohbetler ve arkadaşlar',d:'Mesajlaş, sesli mesaj, GIF, anket ve mini oyun gönder. Bir mesaja basılı tut → tepki, yanıtla, sil, seç.'},
-    {s:'.hm-ib[data-p=set],.sb [data-p=set]',t:'Ayarlar',d:'Ses, kamera ve bildirimler burada. Bildirimleri aç: arama ya da mesaj gelince uygulama kapalıyken de haberin olur.'},
-    {t:'Hazırsın 🎉',d:'Rehberi istediğin zaman Ayarlar → Hesap’tan yeniden açabilirsin.'}];
+    {s:'.sb [role=tablist]',t:'Sohbetler, gruplar, arkadaşlar',d:'Sohbetler: tüm konuşmaların. Gruplar: grup kur ya da kodla katıl. Arkadaşlar: arkadaş ekle, etiketle (Okul, İş…) ve etikete göre süz.'},
+    {s:'.sb-ib[data-p=new]',t:'Yeni sohbet ya da grup',d:'Artı düğmesiyle grup kurar, arkadaş eklersin.'},
+    {t:'Sohbette neler var?',d:'Bir mesaja basılı tut (bilgisayarda sağ tık): tepki, yanıtla, ilet, sil. “/” yazınca komutlar çıkar: anket, GIF, oyun, hatırlatma. Başlığın altındaki renkli yazı konuşulan konuyu gösterir.'},
+    {s:'.hm-more',t:'Kısa yollar',d:'Tanıtım filmi, toplantı planla, ses-görüntü testi, widget ekle ve yenilikler burada.'},
+    {s:'.rc-home',t:'Ne kadar kullandın?',d:'Bugün, bu hafta ve bu yıl uygulamada geçen süre. Düğmeye basınca yıl özetin açılır: en aktif günün, mesajların, yılın konuları.'},
+    {s:'.sb-bri',t:'Parlaklık',d:'Ekranı hızlıca karart ya da aydınlat.'},
+    {s:'.hm-ib[data-p=set],.sb [data-p=set]',t:'Ayarlar',d:'Kişiselleştir (tema, renk, arka plan), Ses ve Görüntü, Bildirimler, Yedekleme ve Rehber burada. Bildirimleri açarsan uygulama kapalıyken de arama ve mesajdan haberin olur.'},
+    {t:'Hazırsın 🎉',d:'Her özelliğin açıklaması Ayarlar → Rehber’de; bu turu oradan yeniden başlatabilirsin. Takıldığın yeri 📣 Şikayetler ve öneriler grubuna yaz.'}];
   let el=null,i=0,kd=null;
   const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
   const vis=s=>{if(!s)return null;for(const e of document.querySelectorAll(s)){const r=e.getBoundingClientRect();if(r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight)return e}return null}; /* telefonda ana ekran yerine kenar çubuğu görünür → ilk görünen hedef */

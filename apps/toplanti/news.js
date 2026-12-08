@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.08y',d:'8 Aralık 2026',t:'Windows uygulaması güncel kalır',items:[
+      'Toplantı.exe tepsiye gizlenince ya da küçülünce artık uygulamaya bunu söylüyor: arkadayken yeni sürüm gelirse sessizce yenilenir, geri açınca eski ekran kalmaz (ada düzeltmesi gibi güncellemeler hemen gelir).',
+      'Toplantı.exe zaten açıkken tekrar açınca pencere öne gelir ve görüşmede değilsen en yeni sürüme geçer.'
+    ]},
     {v:'2026.12.08x',d:'8 Aralık 2026',t:'Ada her zaman görüşmeyi gösterir',items:[
       'Dar ekranda görüşmenin sohbeti bütün ekranı kaplarken adaya dokunmak artık sohbeti kapatıp görüşmeyi gösteriyor.'
     ]},

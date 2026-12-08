@@ -75,6 +75,7 @@ func main() {
 				pShowWindow.Call(h, swRestore)
 			}
 			pSetForegroundWindow.Call(h)
+			pPostMessageW.Call(h, wmFresh, 0, 0) // açık kopya sayfayı tazelesin (eski kod kalmasın)
 		}
 		return
 	}
@@ -150,6 +151,7 @@ func main() {
 	w.Navigate(url)
 	if hidden {
 		pShowWindow.Call(mainHwnd, swHide)
+		pageVis(false)
 	} else {
 		go func() { time.Sleep(1800 * time.Millisecond); w.Dispatch(askShortcut) }()
 	}
@@ -170,6 +172,7 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 			return 0, false
 		}
 		pShowWindow.Call(h, swHide)
+		pageVis(false)
 		if !tipShown {
 			tipShown = true
 			balloon("Toplantı arka planda açık", "Aramalar ve mesajlar gelmeye devam eder. Tamamen kapatmak için tepsideki simgeye sağ tıkla → Çıkış.", false)
@@ -177,6 +180,18 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 		return 0, true
 	case wmHotkey:
 		inkShow(!ink.on)
+		return 0, true
+	case wmSize: // simge durumu → sayfa gizli sayılır; geri gelince görünür
+		switch wp {
+		case 1:
+			pageVis(false)
+		case 0, 2:
+			pageVis(true)
+		}
+		return 0, false
+	case wmFresh:
+		showMain()
+		freshen()
 		return 0, true
 	case wmTray:
 		switch lp & 0xFFFF {
@@ -221,6 +236,43 @@ func showMain() {
 		pShowWindow.Call(mainHwnd, swRestore)
 	}
 	pSetForegroundWindow.Call(mainHwnd)
+	pageVis(true)
+}
+
+// pageVis: pencere tepsiye gizlenince / simge durumuna küçülünce WebView2'ye de söyler.
+// Söylenmezse sayfa kendini hep "görünür" sanır: document.hidden hiç true olmaz → Toplantı'nın
+// "arkadayken yeni sürüme geç" denetimi (news.js check) hiç çalışmaz, tepside günlerce açık kalan
+// uygulama ESKİ kodla çalışmaya devam eder (ada düzeltmesi gibi güncellemeler hiç gelmez).
+var hiddenAt time.Time
+
+func pageVis(on bool) {
+	if mainW == nil {
+		return
+	}
+	c := mainW.Browser()
+	if c == nil {
+		return
+	}
+	if on {
+		_ = c.Show()
+		if !hiddenAt.IsZero() && time.Since(hiddenAt) > 10*time.Minute {
+			freshen() // uzun süre gizli kaldı: yeni sürüm geldiyse eski ekranı gösterme
+		}
+		hiddenAt = time.Time{}
+	} else {
+		if hiddenAt.IsZero() {
+			hiddenAt = time.Now()
+		}
+		_ = c.Hide()
+	}
+}
+
+// freshen: sayfa boştaysa (görüşme/kayıt/yazılmış metin yoksa) yeni sürüm var mı bakar, varsa yeniler.
+func freshen() {
+	if mainW == nil {
+		return
+	}
+	mainW.Eval(`(async()=>{try{if(typeof News==='undefined'||!News.remote)return;const busy=typeof C!=='undefined'&&(C.in||C.isl)||typeof Rec!=='undefined'&&Rec.on;if(busy)return;const v=await News.remote();if(v&&v!==News.v)location.reload()}catch(e){}})()`)
 }
 
 var hkText = "Ctrl+Alt+D"

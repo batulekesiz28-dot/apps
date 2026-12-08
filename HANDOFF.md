@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** Ray düzeni Material ile birleşti (varsayılan açık), sol üstteki ▥ düğmesiyle kapatılır.
+**Son commit:** Toplantı.exe güncel kalır: tepsiye gizlenince/küçülünce `pageVis(false)` (WebView2 `Hide` → document.hidden), geri gelince `pageVis(true)` + 10 dk'dan uzun gizliyse `freshen()`; ikinci açılış `wmFresh` → açık pencere öne + boştaysa yeni sürüme yenilenir. Ada → görüşme akışı Playwright'ta 165 senaryo geçti. EXE Windows'ta DENENMEDİ (burada Wine çalışmıyor).
+**Önceki commit:** Ray düzeni Material ile birleşti (varsayılan açık), sol üstteki ▥ düğmesiyle kapatılır.
 **Önceki commit:** arama hataları: kurulurken kapatınca başlamaz, başkaları kalırsa geri dönülür, aynı kişiyi yeniden arayınca yeni oda/sohbet açılmaz, bildirimden katılınca “Sohbete devam et” DM'i açar. Gerçek iki cihazla uçtan uca DENENMEDİ (bu ortamda Firestore'a erişim yok).
 **Önceki commit:** Toplantı: gerçekten farklı arayüz düzenleri (Akış, Ray, Yüzen, Odak)
 

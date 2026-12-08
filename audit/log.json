@@ -10348,5 +10348,17 @@
     "fix": "Ada sahnenin gerçekten görünüp görünmediğine bakıyor; görünmüyorsa yan paneli kapatıp görüşmeyi gösteriyor. 800px ve telefon dokunuşuyla denendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-08T23:10:00+03:00",
+  "change": "Toplantı.exe: tepsiye gizlenince sayfa gizli sayılır → arkadayken yeni sürüme geçer; ikinci açılış açık pencereyi tazeler (ada düzeltmesi EXE'de de gelir)",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "EXE tepsideyken WebView2'ye gizlendiği söylenmiyordu (document.hidden hiç true olmuyordu) → news.js güncelleme denetimi hiç çalışmıyor, günlerce açık kalan uygulama eski kodla (eski ada davranışı) kalıyordu. pageVis/freshen eklendi; ada akışı 165 senaryoda (bilgisayar, dar pencere, telefon) denendi."
+   }
+  ]
  }
 ]

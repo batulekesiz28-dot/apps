@@ -10,7 +10,7 @@ import (
 	"unsafe"
 )
 
-const appVer = "2026.12.09a"
+const appVer = "2026.12.09b"
 
 var emitFn func(m map[string]any)
 

@@ -209,6 +209,8 @@ const (
 	wmHotkey        = 0x0312
 	wmApp           = 0x8000
 	wmTray          = wmApp + 7
+	wmFresh         = wmApp + 8
+	wmSize          = 0x0005
 	wmMouseActivate = 0x0021
 	ninBalloonClick = 0x0405
 

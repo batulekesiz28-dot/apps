@@ -10040,19 +10040,76 @@
    }
   ]
  },
-{
- "at": "2026-12-08T17:40:00+03:00",
- "change": "Toplantı: Claude grubunun bilgi sayfasında kimin kaç sorun ve öneri yazdığı görünüyor",
- "scores": {},
- "items": [
-  {
-   "app": "toplanti",
-   "sev": "bilgi",
-   "status": "open",
-   "text": "Gerçek grupta (giriş + bulut) denenmedi; sayılar o cihazın gördüğü mesajlardan birikir"
-  }
- ]
-},
-{"at":"2026-12-08T19:00:00+03:00","change":"Toplantı: kamerası kapalı olanlar Discord gibi profil fotoğrafıyla, bulanık renkli zeminde görünüyor; konuşana yeşil halka. Çizgi karakter artık isteğe bağlı (Ayarlar › Görüntü).","scores":{},"items":[{"app":"toplanti","sev":"bilgi","status":"kabul","text":"“Yapay zekâ arayüzlerini kaldırıp Material UI getirin” isteği yapılmadı: bütün tasarımı değiştirmek ve Apple sadeliği kararıyla çelişiyor."},{"app":"toplanti","sev":"bilgi","status":"open","text":"“Var olan fragman…” cümlesi yarım kaldı; ne istendiği anlaşılmadı."}]},
-{"at":"2026-12-08T19:20:00+03:00","change":"Claude ekibi: Claude’a yaz grubuna bir seferde çok iş yazılabiliyor; Claude’lar işleri aralarında paylaşıyor, boşalan öbürünün sırasından alıyor. Sohbet Claude Code gibi: canlı görev listesi, kim ne yapıyor, durdur / duraklat / iptal / tekrar dene.","scores":{"toplanti telefon":{"before":94,"after":94},"toplanti bilgisayar":{"before":91,"after":91}},"items":[{"app":"toplanti","sev":"hata","status":"fixed","text":"Görev satırındaki iptal düğmesi telefonda görünmüyordu","fix":"Düğmeler her zaman görünür (soluk renk)"},{"app":"toplanti","sev":"uyari","status":"fixed","text":"Uzun iş adları kesiliyordu","fix":"Satır kaydırılıyor"},{"app":"toplanti","sev":"uyari","status":"kabul","text":"Kenar listesinde son mesaj önizlemesi kesiliyor (önceden de vardı)"}]}
+ {
+  "at": "2026-12-08T17:40:00+03:00",
+  "change": "Toplantı: Claude grubunun bilgi sayfasında kimin kaç sorun ve öneri yazdığı görünüyor",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek grupta (giriş + bulut) denenmedi; sayılar o cihazın gördüğü mesajlardan birikir"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-08T19:00:00+03:00",
+  "change": "Toplantı: kamerası kapalı olanlar Discord gibi profil fotoğrafıyla, bulanık renkli zeminde görünüyor; konuşana yeşil halka. Çizgi karakter artık isteğe bağlı (Ayarlar › Görüntü).",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "kabul",
+    "text": "“Yapay zekâ arayüzlerini kaldırıp Material UI getirin” isteği yapılmadı: bütün tasarımı değiştirmek ve Apple sadeliği kararıyla çelişiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "“Var olan fragman…” cümlesi yarım kaldı; ne istendiği anlaşılmadı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-08T19:20:00+03:00",
+  "change": "Claude ekibi: Claude’a yaz grubuna bir seferde çok iş yazılabiliyor; Claude’lar işleri aralarında paylaşıyor, boşalan öbürünün sırasından alıyor. Sohbet Claude Code gibi: canlı görev listesi, kim ne yapıyor, durdur / duraklat / iptal / tekrar dene.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti bilgisayar": {
+    "before": 91,
+    "after": 91
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Görev satırındaki iptal düğmesi telefonda görünmüyordu",
+    "fix": "Düğmeler her zaman görünür (soluk renk)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Uzun iş adları kesiliyordu",
+    "fix": "Satır kaydırılıyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "kabul",
+    "text": "Kenar listesinde son mesaj önizlemesi kesiliyor (önceden de vardı)"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-08T12:00:00+03:00",
+  "change": "Toplantı: yeni LUMEN açılışı — fener çizilir, LUMEN yazısı belirir, en son ışık yavaşça yanar"
+ }
 ]

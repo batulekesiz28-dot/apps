@@ -265,7 +265,7 @@ html[data-motion=off].uk[data-lk-ui=terminal] .hm-x h1::after{animation:none}
 .uk-pv .ukh{display:flex;align-items:center;gap:6px;font:700 12px/1 var(--uk-fh);text-shadow:var(--uk-hts)}
 .uk-pv .ukaa{position:absolute;top:7px;right:10px;font:700 22px/1 var(--uk-fh);color:var(--acc);text-shadow:var(--uk-hts);opacity:.9}
 .uk-pv .uka{width:18px;height:18px;flex:none;border-radius:var(--uk-ava);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 40%,#FF9EC7))}
-.uk-pv .ukm{margin:0 0 0 3px;max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:flex-start;padding:5px 9px;font-size:12px;line-height:1.25;border-radius:var(--uk-rb);background:var(--uk-bub);color:var(--uk-bub-ink);box-shadow:var(--uk-bubsh);backdrop-filter:var(--uk-bblur)}
+.uk-pv .ukm{margin:0 0 0 3px;max-width:94%;overflow-wrap:anywhere;align-self:flex-start;padding:5px 9px;font-size:12px;line-height:1.25;border-radius:var(--uk-rb);background:var(--uk-bub);color:var(--uk-bub-ink);box-shadow:var(--uk-bubsh);backdrop-filter:var(--uk-bblur)}
 .uk-pv .ukm.me{margin:0 3px 0 0;align-self:flex-end;background:var(--uk-me);color:var(--uk-me-ink);box-shadow:var(--uk-mesh)}
 .uk-pv .ukf{margin-top:auto;display:flex;gap:7px;align-items:center;padding:0 3px 3px}
 .uk-pv .uki{flex:1;min-width:0;height:24px;display:flex;align-items:center;padding:0 9px;font-size:12px;color:var(--ink3);border-radius:min(var(--uk-rt),12px);background:var(--uk-in);box-shadow:var(--uk-ish)}
@@ -286,9 +286,9 @@ html.lk-light:not(.uk):not(.md3) :is(.ch-day span,.ch-m.big .ch-meta){background
    ana ekran kartları buzlu cam. Cam ::before'da — .sb'nin kendisine backdrop-filter konmaz (içindeki position:fixed öğelerin yeri kayardı). ── */
 .shell{position:relative;isolation:isolate}
 html:not(.lk-anim) .shell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(70% 60% at 10% -8%,color-mix(in srgb,var(--acc) 42%,transparent),transparent 70%),
-    radial-gradient(55% 55% at 106% 108%,color-mix(in srgb,#b06bff 32%,transparent),transparent 70%),
-    radial-gradient(42% 42% at 88% 6%,color-mix(in srgb,#3fd2c2 20%,transparent),transparent 72%)}
+  /* 2026-12-10 kalite turu: sabit mor/turkuaz lekeler her temayla çatışıyordu → sadece temanın vurgu renginin tonları */
+  background:radial-gradient(70% 60% at 10% -8%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 70%),
+    radial-gradient(60% 55% at 104% 108%,color-mix(in srgb,color-mix(in oklab,var(--acc) 55%,var(--bg)) 26%,transparent),transparent 72%)}
 html.lk-light:not(.lk-anim) .shell::before{opacity:.75}
 .sb{position:relative;isolation:isolate}
 .sb,html.ray .sb{background:transparent}
@@ -323,3 +323,4 @@ html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:co
   backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
 html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,#fff 74%,transparent)}
 html.lk-anim{--hm-a:var(--lk-rp,.72)}
+@media (max-width:640px){.uk-pv .ukm{font-size:11px;padding:4px 7px}}

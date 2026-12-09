@@ -113,6 +113,7 @@ body.has-cback:not(.has-cisl) #app{height:calc(100% - 58px);margin-top:58px;tran
 .bl-nt{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.bl-nt summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink2)}.bl-nt summary:hover{color:var(--ink)}
 .cb[data-a=deaf].off{color:#FF8A8A}
 /* telefon: dock'ta 6 düğme (mikrofon, kamera, sohbet, kişiler, ⋯, ayrıl); paylaş/kayıt/altyazı/efekt/kulaklık/ayarlar ⋯ menüsünde */
+.dock .cb.fit-h{display:none}.dock .cb.fit-h.tb-tmp{display:flex!important}
 @media (max-width:640px){.dock .cb.tb-tmp{display:flex!important}.dock .cb:is([data-a=share],[data-a=rec],[data-a=cc],[data-a=sfx],[data-a=deaf],[data-a=studio],[data-a=set]){display:none}
   .dock .cb.dmo.dot-on::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 2px var(--bg)}}
 .cb-go b{display:block;font-size:13.5px;line-height:1.1}.cb-go small{display:block;font-size:11.5px;opacity:.85}.cb-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.cb-x:hover{background:var(--sf2);color:var(--ink)}
@@ -243,7 +244,7 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .alone{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:rgba(18,19,25,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line2);font-size:14px;white-space:nowrap}
 .alone .btn{height:38px;padding:0 14px;font-size:14px;border-radius:11px}
 
-.dock{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
+.dock{flex:none;display:flex;align-items:center;justify-content:safe center;gap:6px;padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
 .cb{position:relative;min-width:72px;height:60px;padding:6px 8px 4px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink2);font-size:12px;font-weight:500;transition:background .15s,color .15s,transform .2s var(--spring)}
 .cb:hover{background:var(--sf);color:var(--ink)}.cb:active{transform:scale(.95)}
 .cb svg.i{transition:translate .25s var(--spring)}.cb:hover svg.i{translate:0 -2px}
@@ -389,7 +390,7 @@ body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cbac
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261217b">
+<link rel="stylesheet" href="chat.css?v=20261217c">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213i">
@@ -400,11 +401,11 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="cc.css?v=20261216a">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
-<link rel="stylesheet" href="look.css?v=20261216a">
+<link rel="stylesheet" href="look.css?v=20261217c">
 <link rel="stylesheet" href="trailer.css?v=20261212t">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261213h">
-<link rel="stylesheet" href="uikit.css?v=20261216a">
+<link rel="stylesheet" href="uikit.css?v=20261217c">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script>/* Denetim modu (denetim.html çerçevesi, ?denetim): giriş yok sayılır (gerçek hesap kullanılmaz), hatalar en baştan toplanır */
 window.TP_DENETIM=/[?&]denetim/.test(location.search);if(window.TP_DENETIM){window.__dErr=[];const P=(k,m)=>__dErr.push({k,m:String(m||'').slice(0,300),at:Date.now()});
@@ -420,7 +421,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261216a"></script>
 <script src="look.js?v=20261216b"></script>
-<script src="news.js?v=20261217c"></script>
+<script src="news.js?v=20261217d"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261217a"></script>
@@ -432,7 +433,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
 <script src="people.js?v=20261216d"></script>
-<script src="tour.js?v=20261213h"></script>
+<script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
 <script src="ink.js?v=20261208n"></script>
@@ -1099,7 +1100,13 @@ function dockMore(b){if(document.querySelector('.ch-pop.dmm')){if(Chat.popOpen)C
   const hid=DKT.filter(([k])=>{const o=$(`#dock .cb[data-a="${k}"]`);return o&&getComputedStyle(o).display==='none'}).map(([k,n,e])=>[k,k==='share'&&L.scr?'Paylaşımı durdur':k==='rec'&&Rec.on?'Kaydı durdur':k==='deaf'&&L.deaf?'Kulaklığı aç':k==='cc'&&CC.on?'Altyazı ayarları':n,e]);
   const p=Chat.pop(`<div class="ch-qa ch-qa1 ch-mm">${hid.map(([k,n,e])=>`<button data-dm="${k}">${e} ${n}</button>`).join('')}<button data-dmode="${C.mode==='end'?'open':'end'}" title="${C.mode==='end'?'Şu an: biri çıkınca biter':'Şu an: açık oda'}">${C.mode==='end'?'🚪 Açık odaya çevir — kimse kalmasa da sürsün':'📞 Biri çıkınca bitsin'}</button><hr><div class="tb-ed tb-in"><b class="ch-lsh">Çubukta görünenler</b>${Chat.tb.rows('d',DKT)}</div></div>`,b,'ch-qr dmm',true);
   Chat.tb.wire(p);p.addEventListener('click',e=>{const md=e.target.closest('[data-dmode]');if(md){Chat.closePop();modeSet(md.dataset.dmode);return}const x=e.target.closest('[data-dm]');if(!x)return;Chat.closePop();const o=$(`#dock .cb[data-a="${x.dataset.dm}"]`);if(o){o.classList.add('tb-tmp');o.click();o.classList.remove('tb-tmp')}})}
-function paintDock(){const d=$('#dock');if(!d)return;window.tbDock();const mic=!!(L.micOn&&L.raw);$('.dmo',d)?.classList.toggle('dot-on',!!(L.scr||Rec.on||L.deaf));
+/* sığdırma (2026-12-10): çubuk ekrana sığmıyorsa az kullanılanlar sırayla gizlenir (.fit-h) → dockMore onları “Diğer”de listeler (display:none olanları okur) */
+const FITO=['studio','deaf','sfx','rec','cc','set','share','chat','people'];let FITK='';
+function dockFit(){const d=$('#dock');if(!d||!d.offsetParent)return;const k=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length;if(k===FITK)return;
+  d.querySelectorAll('.fit-h').forEach(x=>x.classList.remove('fit-h'));for(const a of FITO){if(d.scrollWidth<=d.clientWidth+1)break;const o=d.querySelector(`.cb[data-a="${a}"]`);if(o&&getComputedStyle(o).display!=='none')o.classList.add('fit-h')}
+  FITK=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length}
+addEventListener('resize',()=>{FITK='';requestAnimationFrame(dockFit)});
+function paintDock(){const d=$('#dock');if(!d)return;window.tbDock();requestAnimationFrame(dockFit);const mic=!!(L.micOn&&L.raw);$('.dmo',d)?.classList.toggle('dot-on',!!(L.scr||Rec.on||L.deaf));
   const mb=$('[data-a=mic]',d);mb.innerHTML=`<i class="lv"></i>${ic(mic?'mic':'micOff')}<span class="lb">${mic?'Sesi kapat':'Sesi aç'}</span>`;mb.classList.toggle('off',!mic);mb.setAttribute('aria-pressed',String(mic));mb.dataset.tip=(mic?'Mikrofonu kapat':'Mikrofonu aç')+' (Ctrl+D)';mb.setAttribute('aria-label','Mikrofon');
   const cb=$('[data-a=cam]',d);cb.innerHTML=`${ic(L.cam?'cam':'camOff')}<span class="lb">${L.cam?'Kamerayı kapat':'Kamerayı aç'}</span>`;cb.classList.toggle('off',!L.cam);cb.setAttribute('aria-pressed',String(!!L.cam));cb.dataset.tip=(L.cam?'Kamerayı kapat':'Kamerayı aç')+' (Ctrl+E)';cb.setAttribute('aria-label','Kamera');
   const df=$('[data-a=deaf]',d);if(df){df.innerHTML=`${ic(L.deaf?'headOff':'head')}<span class="lb">${L.deaf?'Duymuyorsun':'Kulaklık'}</span>`;df.classList.toggle('off',!!L.deaf);df.setAttribute('aria-pressed',String(!!L.deaf));df.setAttribute('aria-label',L.deaf?'Kulaklığı aç':'Kulaklığı kapat');df.dataset.tip=(L.deaf?'Kulaklığı aç':'Kulaklığı kapat — kimseyi duymazsın')+' (Ctrl+Shift+D)'}

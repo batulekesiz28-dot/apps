@@ -25,9 +25,9 @@ const TpTour=(()=>{
     card.querySelector('b').textContent=st.t;card.querySelector('p').textContent=st.d;card.querySelector('.tt-n').textContent=`${i+1} / ${STEPS.length}`;
     card.querySelector('[data-tt=back]').hidden=i===0;card.querySelector('[data-tt=next]').textContent=i===STEPS.length-1?'Başla':'İleri';card.querySelector('[data-tt=skip]').hidden=i===STEPS.length-1;
     const W=innerWidth,H=innerHeight;
-    if(t){const r=t.getBoundingClientRect(),p=8;Object.assign(hole.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px',borderRadius:'16px',opacity:1});
+    if(t){{const r0=t.getBoundingClientRect();if(r0.top<0||r0.bottom>H)t.scrollIntoView({block:'center',behavior:'instant'})}const r=t.getBoundingClientRect(),p=8;Object.assign(hole.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px',borderRadius:'16px',opacity:1});
       const cw=Math.min(320,W-24),below=r.bottom+p+16+170<H;card.style.width=cw+'px';card.style.left=Math.max(12,Math.min(W-cw-12,r.left+r.width/2-cw/2))+'px';
-      card.style.top=(below?r.bottom+p+12:Math.max(12,r.top-p-12-card.offsetHeight))+'px'}
+      card.style.top=Math.min(H-card.offsetHeight-12,below?r.bottom+p+12:Math.max(12,r.top-p-12-card.offsetHeight))+'px'}
     else{Object.assign(hole.style,{left:W/2+'px',top:H/2+'px',width:'0px',height:'0px',opacity:1});const cw=Math.min(340,W-24);card.style.width=cw+'px';card.style.left=(W-cw)/2+'px';card.style.top=Math.max(12,(H-card.offsetHeight)/2)+'px'}
     if(!RM())card.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:220,easing:'cubic-bezier(.2,.9,.3,1)'});
     card.querySelector('[data-tt=next]').focus({preventScroll:true})}

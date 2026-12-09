@@ -10660,5 +10660,17 @@
     "text": "Gemini ile çalışan test aracı uygulamayı bilgisayar/telefon/tablet ekranlarında gezip bozuk şeyleri raporluyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Toplantı ekranları toparlandı: görüşme çubuğu dar ekranda sığıyor, arka plan sakinleşti, telefonda düğmeler büyüdü",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Görüşme çubuğu tablette taşmıyor (sığmayanlar Diğer menüsünde); ana ekran ışıması tek renk; telefonda parlaklık, mesaj tiki ve emoji sekmeleri büyüdü; Kişiselleştir önizlemesi kesilmiyor; rehber kartı ekran dışına taşmıyor."
+   }
+  ]
  }
 ]

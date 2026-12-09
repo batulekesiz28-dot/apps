@@ -146,11 +146,13 @@
       let c=D.v('#wjc');if(!c&&D.m){const j=D.v('[data-p=join]');if(j){await D.click(j);c=D.v('#jc')}}
       if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda “Katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});
         D.expect(ch,'Yanlış kod yazıp Katıl’a basınca hiçbir uyarı çıkmıyor','“xx” gibi geçersiz bir kodda kullanıcıya ne olduğu söylenmeli.',c);await D.type(c,'')}}},
-    {ad:'Kenar çubuğu sekmeleri',run:async D=>{const tabs=D.qa('[role=tab]').filter(D.vis);D.expect(tabs.length>=2,'Kenar çubuğunda sekmeler görünmüyor');
+    {ad:'Kenar çubuğu sekmeleri',run:async D=>{const ray=D.q('html.ray');if(ray)ray.classList.remove('ray');await new Promise(r=>setTimeout(r,300));const tabs=D.qa('[role=tab]').filter(D.vis);D.expect(tabs.length>=2,'Kenar çubuğunda sekmeler görünmüyor');
       for(const k of tabs.map(t=>t.dataset.t)){const t=D.v(`[role=tab][data-t=${k}]`);if(!t)continue;await D.click(t);const t2=D.v(`[role=tab][data-t=${k}]`);
         D.expect(t2&&(t2.getAttribute('aria-selected')==='true'||t2.getAttribute('aria-pressed')==='true'),`“${label(t)}” sekmesine basınca seçilmiyor`,'',t);scan(D,false)}
-      const f=tabs[0]&&D.v(`[role=tab][data-t=${tabs[0].dataset.t}]`);if(f)await D.click(f)}},
-    {ad:'Kenar çubuğunu gizle/göster',only:'pc',run:async D=>{const b=D.v('[data-p=sbt]');if(!D.expect(b,'Kenar çubuğu düğmesi görünmüyor'))return;const sh=D.q('.shell');
+      const f=tabs[0]&&D.v(`[role=tab][data-t=${tabs[0].dataset.t}]`);if(f)await D.click(f);if(ray)ray.classList.add('ray')}},
+    {ad:'Kenar çubuğunu gizle/göster',only:'pc',run:async D=>{const H=D.q('html');if(H.classList.contains('ray')){const r=D.v('[data-p=ray]');if(!D.expect(r,'Ray (dar kenar çubuğu) düğmesi görünmüyor'))return;
+        await D.click(r,{wait:600});D.expect(!H.classList.contains('ray'),'Ray kapanmıyor','',r);scan(D,false);const r2=D.v('[data-p=ray]');if(r2)await D.click(r2,{wait:600});D.expect(H.classList.contains('ray'),'Ray geri açılmıyor','',r2);return}
+      const b=D.v('[data-p=sbt]');if(!D.expect(b,'Kenar çubuğu düğmesi görünmüyor'))return;const sh=D.q('.shell');
       await D.click(b,{wait:600});D.expect(sh&&sh.classList.contains('sbx'),'Kenar çubuğu gizlenmiyor','',b);scan(D,false);const b2=D.v('[data-p=sbt]');if(b2)await D.click(b2,{wait:600});
       D.expect(sh&&!sh.classList.contains('sbx'),'Kenar çubuğu geri açılmıyor','',b2)}},
     {ad:'Yenilikler',run:async D=>{let b=D.v('[data-news]');if(!b){const pl=D.v('[data-p=new]');if(pl){await D.click(pl);b=D.v('[data-news]')}}if(!D.expect(b,'Yenilikler düğmesi görünmüyor'))return;await D.click(b,{wait:700});const m=D.modal();
@@ -161,7 +163,7 @@
         D.expect(b.getAttribute('aria-pressed')==='true','Ayar sekmesine basınca açılmıyor','',b);D.expect(D.q('#shb')&&D.q('#shb').children.length,`“${label(b)}” ayar sekmesi boş`,'',b);
         scan(D,true);if(D.m){/* telefonda sekme şeridi ve içerik */}}}},
     {ad:'Sohbet',opt:'chat',run:async D=>{let code='';for(let i=0;i<6;i++)code+=ALPH[Math.floor(Math.random()*ALPH.length)];D.code=code;
-      await D.go('sohbet='+code);const ta=await until(()=>{const t=D.q('.ch-f textarea');return D.vis(t)&&t},6000);
+      await D.go('sohbet='+code);const nmf=await until(()=>D.v('.ch-nm input')||D.v('.ch-f textarea'),5000);if(nmf&&nmf.matches('.ch-nm input')){await D.type(nmf,'Denetçi');nmf.form.requestSubmit();await new Promise(r=>setTimeout(r,300))}const ta=await until(()=>{const t=D.q('.ch-f textarea');return D.vis(t)&&t},6000);
       if(!D.expect(ta,'Sohbet açılmıyor (yazma kutusu çıkmadı)',`#sohbet=${code}`))return;scan(D,true);
       const msg='Merhaba, bu bir denetim mesajı 👋 '+code;await D.type(ta,msg);D.expect(D.v('.ch-s'),'Yazınca “Gönder” düğmesi çıkmıyor','',ta);
       await D.key('Enter',ta);let me=await until(()=>D.qa('.ch-m.me').find(e=>e.textContent.includes(code)),5000);

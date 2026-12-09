@@ -273,3 +273,4 @@ html[data-motion=off] :is(.onb-hd,.onb-ic,.onb-dots i.on::after){animation:none!
 #lkfxl>.lk-rip{width:150px;height:150px;margin:-75px 0 0 -75px;box-shadow:none;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 38%,transparent) 0,color-mix(in srgb,var(--acc) 12%,transparent) 40%,transparent 70%);animation:lkSoft .6s cubic-bezier(.2,.7,.2,1) forwards}
 html.lk-light #lkfxl>.lk-rip{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 24%,transparent) 0,transparent 70%)}
 @keyframes lkSoft{from{scale:.55;opacity:1}to{scale:1;opacity:0}}
+@media (pointer:coarse){.lk-br{height:40px}}

@@ -7,6 +7,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10j',d:'10 Aralık 2026',t:'Daha düzgün ekranlar',items:[
+      ['📐','Görüşme çubuğu sığıyor','Tablet ve dar pencerede sığmayan görüşme düğmeleri artık “Diğer” menüsüne geçiyor; hiçbir düğme ekrandan taşmıyor.'],
+      ['🎨','Sakin arka plan','Ana ekrandaki renkli parlama artık sadece seçtiğin temanın renginden; renk karmaşası yok.'],
+      ['👆','Telefonda kolay dokunma','Parlaklık çubuğu, mesaj tikleri ve emoji sekmeleri parmakla rahat basılacak kadar büyüdü.'],
+      ['🧭','Rehber kartı ekranda','Başlangıç rehberi hedefi ekranın altında kalınca önce oraya kayıyor; kart artık taşmıyor.']]},
     {v:'2026.12.10i',d:'10 Aralık 2026',t:'Otomatik test aracı',items:[
       ['🧪','Gemini test aracı','Bilgisayarda çalışan bir test aracı uygulamayı gerçek kullanıcı gibi bilgisayar, telefon ve tablet ekranında durmadan gezer; bozuk, taşan, tepki vermeyen her şeyi raporlar, istenirse Şikayetler grubuna yazar. 5-6 Gemini anahtarını sırayla kullanır.']]},
     {v:'2026.12.10h',d:'10 Aralık 2026',t:'Tek gösterimlik fotoğraf ve renkli vurgu',items:[

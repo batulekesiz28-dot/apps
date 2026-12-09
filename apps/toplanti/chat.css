@@ -606,7 +606,7 @@
 @media (prefers-reduced-motion:reduce){.ch-rec .ch-recd{scale:none}}
 
 /* görüldü (WhatsApp sistemi): gri ✓✓ ulaştı, mavi ✓✓ gördü; tike dokun → mesaj bilgisi; grupta okuyanların fotoğrafları */
-button.ch-st{padding:0;margin:-5px -4px;width:24px;height:24px;border-radius:6px;color:inherit;cursor:pointer}button.ch-st:hover{background:rgb(255 255 255/.12)}
+button.ch-st{padding:0;margin:-6px -5px;width:26px;height:26px;border-radius:6px;color:inherit;cursor:pointer}button.ch-st:hover{background:rgb(255 255 255/.12)}
 .ch-st.dl{opacity:.9}.ch-st.rd{color:#53BDEB}html.lk-light .ch-m.me .ch-st.rd{color:#027EB5}
 .ch-sn{display:block;margin:2px 14px 6px auto;font-size:12px;color:var(--ink3);text-align:right;border-radius:6px;padding:1px 4px}.ch-sn:hover{color:var(--ink2);background:var(--sf)}
 .ch-ra{display:flex;justify-content:flex-start;gap:0;margin:2px 0 6px 44px;padding:2px;border-radius:99px;width:max-content;max-width:100%}.ch-ra.me{margin-left:auto;margin-right:12px}
@@ -993,3 +993,5 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .ch-vot:hover{color:var(--ink);border-color:var(--ink2)}
 .ch-vot.on{background:var(--acc);border:1.5px solid var(--acc);color:var(--acc-ink,#fff)}
 @media (max-width:640px){.ch-vot{width:36px;height:36px}}
+@media (pointer:coarse){button.ch-st{position:relative}button.ch-st::after{content:'';position:absolute;inset:-8px}}
+@media (max-width:640px){.ch-ept{overflow-x:auto;scrollbar-width:none}.ch-ept button{min-width:40px}}

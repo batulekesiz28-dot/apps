@@ -5,14 +5,13 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-10 (Toplantı: main ile birleştirme + Ray'de widget kayması)
-**Son commit:** Yenilikler tarihleri: 10/11 Aralık görünen 28 kayıt gerçekte 9 Aralık → `2026.12.09.01–28`; tarih kuralı kök CLAUDE.md + news.js başı (`TZ=Europe/Istanbul date`).
+**Son güncelleme:** 2026-12-09 (Toplantı: basılı tut zirve/geri dönüş + kara delik)
+**Son commit:** Toplantı 2026.12.09.29 — lookfx.js ortak tutma enerjisi `S.he` (`henv`, `disp`): basılı tut zirveye çıkar, bırakınca eski hâle döner; kara delik büyüdü + yeniden çizildi (apps/toplanti/CLAUDE.md ek 70). Başsız Chrome'da denendi; açık tema kara delik ve gerçek cihaz DENENMEDİ.
+**Önceki commit:** Yenilikler tarihleri: 10/11 Aralık görünen 28 kayıt gerçekte 9 Aralık → `2026.12.09.01–28`; tarih kuralı kök CLAUDE.md + news.js başı (`TZ=Europe/Istanbul date`).
 **Önceki commit:** Sağ tık / + menüsündeki “Widget ekle” açılıp hemen kapanıyordu → widgets.js menüden gelince 60 ms gecikme (people.js `.pmp` kapanışı). Ayrıca origin/main (2026.12.10x) tekrar birleştirildi.
 **Önceki commit:** `claude/sweet-gates-bzriqj` ← origin/main birleştirildi (iki oturum ayrı yürümüştü: main'de 8 yeni arka plan + stiller 4'e indi; dalda mini karakter, Dışarıda, balon okunurluk, performans, Lumen). widgets.js `RO`/`roWatch`: Ray/kenar çubuğu aç-kapa ana ekranın genişliğini değiştirince widget'lar yeniden yerleşir (eskiden ekran dışına kaçıyordu).
 **Önceki commit (main):** 2026.12.10x Klasik/Piksel/Terminal akıcı (menü arkası bulanıklık kalktı) — “ek 67b”.
 **Önceki commit:** Mini karakterler (`pets.js`+`pets.css`, Gem.vision) — apps/toplanti/CLAUDE.md “ek 68”.
-**Önceki commit (main):** 2026.12.10w 8 yeni canlı arka plan + galaksi boş alana yerleşir — “ek 66b”.
-**Önceki commit (main):** 2026.12.10v stiller 4'e indi (Material, Klasik masaüstü, Piksel, Terminal) — “ek 65b”.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
 - **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.

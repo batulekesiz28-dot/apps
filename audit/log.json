@@ -11286,5 +11286,32 @@
         "fix": "Tarihler commit saatlerinden düzeltildi, sürümler 2026.12.09.01–28; tarih kuralı CLAUDE.md'ye yazıldı"
       }
     ]
+  },
+  {
+    "at": "2026-12-09",
+    "change": "Toplantı: canlı arka planda basılı tutunca etki yavaş yavaş zirveye çıkıyor, bırakınca her şey yumuşakça eski hâline dönüyor. Kara delik daha büyük ve daha güzel (sıcak renkli disk, ışık halkası).",
+    "scores": {},
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "uyarı",
+        "status": "fixed",
+        "text": "Basılı tutup bırakınca bazı sahneler dağınık kalıyordu (takımyıldız, bokeh, bulutsu, denizanası, kristal, kara delik yıldızları) ya da etki birden kesiliyordu (akışkan, akım, yağmur)",
+        "fix": "Ortak tutma enerjisi: zirveye yumuşakça çıkar, bırakınca 1,3 sn’de söner; konumlar sadece çizildiği yerde kayar"
+      },
+      {
+        "app": "toplanti",
+        "sev": "bilgi",
+        "status": "fixed",
+        "text": "Kara delik küçüktü, disk renkleri üst üste binip griye dönüyordu",
+        "fix": "Daha büyük, sıcak renkli bant + zerreler, deliğin üstünde ışık halkası, ince foton halkası"
+      },
+      {
+        "app": "toplanti",
+        "sev": "bilgi",
+        "status": "open",
+        "text": "Başsız Chrome’da kara delik, takımyıldız, bulutsu, sakura, yağmur basılı tut/bırak denendi (gerçek fare basışı dahil), JS hatası yok. Açık temada kara delik ve gerçek cihazda akıcılık denenmedi"
+      }
+    ]
   }
 ]

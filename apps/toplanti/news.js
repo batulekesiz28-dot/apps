@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.09.29',d:'9 Aralık 2026',t:'Basılı tut, zirveye çık',items:[
+      ['✋','Basılı tutunca sahne giderek güçlenir','Canlı arka planda boş bir yere basılı tut: etki yavaş yavaş zirveye çıkar (galaksi hızlanır, bulutsu girdap olur, yağmur fırtınaya döner, meteorlar sıklaşır…). Bırakınca her şey yumuşakça eski hâline döner, dağınık kalmaz.'],
+      ['🕳️','Kara delik daha büyük ve daha güzel','Sıcak renkli dönen disk, deliğin üstünde ışık halkası, ince foton halkası. Basılı tutunca disk hızlanır, ışık yoğunlaşır, zirvede parlar.']]},
     {v:'2026.12.09.28',d:'9 Aralık 2026',t:'Mini karakterler',items:[
       ['🐾','Kendi küçük karakterin','Widget ekle › Mini karakter (sohbette ⋯ menüsünde). Kartların ya da yazma çubuğunun üstüne oturur, dolaşır, yemek yer, uyur; dokununca sevinir.'],
       ['📷','Fotoğraftan karakter','“Fotoğraftan oluştur” ile fotoğraftaki kişi ya da hayvan piksel karaktere uyarlanır.'],

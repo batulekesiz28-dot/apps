@@ -958,3 +958,38 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .gm-m{min-height:18px;margin:10px 0 0;font-size:13px;color:var(--ink2,#bbb)}
 .sk-bar .cc-b{flex:none;width:auto;min-width:0;height:34px;padding:0 11px;border-radius:10px;white-space:nowrap;font-size:13px}
 @media (max-width:640px){.sk-bar{flex-wrap:wrap;row-gap:6px;padding:8px 8px 8px 12px}.sk-bar>span{flex-basis:100%}.sk-bar .cc-b{height:36px}}
+/* mesajdaki ve “yazıyor” balonundaki fotoğraf/ad → profil kartı */
+.ch-av .ava[data-u],.ch-tyn[data-u]{cursor:pointer}
+.ch-av .ava[data-u]{transition:scale .15s}.ch-av .ava[data-u]:hover{scale:1.08}
+.ch-tyn[data-u]:hover{text-decoration:underline}
+.ch-selm .ch-av .ava[data-u]{cursor:inherit}
+/* şikayet/öneri grubunda ✅ Yapıldı / ❌ Yapılmadı */
+.cl-ap.yk button.no{background:transparent;box-shadow:inset 0 0 0 1px var(--line,rgba(127,127,127,.3));color:var(--ink2)}
+.cl-ap.yk button.on.y{background:#2E9E64;color:#fff;box-shadow:none}
+.cl-ap.yk button.on.n{background:#D1434B;color:#fff;box-shadow:none}
+/* vurgu renkleri: ==🟩yazı== (sarı = işaretsiz) */
+.ch-hl.hlg{background:color-mix(in srgb,#34C77B 34%,transparent)}.ch-hl.hlb{background:color-mix(in srgb,#3E8BFF 42%,transparent)}
+.ch-hl.hlp{background:color-mix(in srgb,#A86BFF 42%,transparent)}.ch-hl.hlr{background:color-mix(in srgb,#F0525A 34%,transparent)}
+.ch-hl.hlo{background:color-mix(in srgb,#FF9533 38%,transparent)}
+.ch-fmb{flex-wrap:wrap;max-width:252px}
+.ch-fmc{flex-basis:100%;display:flex;justify-content:space-between;gap:2px;padding:4px 2px 0;margin-top:2px;border-top:1px solid var(--line)}
+.ch-fmc[hidden]{display:none}
+.ch-fmc button{min-width:0;width:36px;height:32px;padding:0}
+.ch-fmc i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.ch-fmc .hly{--c:#F5C542}.ch-fmc .hlg{--c:#34C77B}.ch-fmc .hlb{--c:#3E8BFF}.ch-fmc .hlp{--c:#A86BFF}.ch-fmc .hlr{--c:#F0525A}.ch-fmc .hlo{--c:#FF9533}
+.ch-fmc button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg2,#16181d),0 0 0 4px var(--c)}
+/* ① tek gösterimlik fotoğraf */
+.ch-vo{display:flex;align-items:center;gap:10px;min-width:180px;padding:6px 10px 6px 6px;border-radius:12px;text-align:left;color:inherit;transition:background .15s}
+.ch-vo:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.ch-vo1{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--font);font-style:normal;border:2px dashed currentColor;opacity:.9}
+.ch-vo:not(.done) .ch-vo1{border-color:var(--acc);color:var(--acc)}
+.ch-vo.done .ch-vo1{border-style:solid;opacity:.45}.ch-vo.op .ch-vo1{opacity:.8}
+.ch-vo span{display:flex;flex-direction:column;line-height:1.25}.ch-vo b{font-weight:650}.ch-vo small{font-size:12px;opacity:.7}
+.ch-vo.done{cursor:default}
+.ch-vov .ch-vwi img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.ch-vol{color:#fff;opacity:.7}
+.ch-trh{display:flex;align-items:center;gap:8px}
+.ch-vot{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--font);color:var(--ink2);border:1.5px dashed var(--ink3);transition:background .15s,color .15s,border-color .15s}
+.ch-vot:hover{color:var(--ink);border-color:var(--ink2)}
+.ch-vot.on{background:var(--acc);border:1.5px solid var(--acc);color:var(--acc-ink,#fff)}
+@media (max-width:640px){.ch-vot{width:36px;height:36px}}

@@ -10606,5 +10606,47 @@
     "text": "Şikayetler grubu geri açıldı; yönetici kendi Gemini anahtarlarıyla her şikayetin anlaşılır İngilizcesini görüp kopyalayabiliyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-09T16:45:00+03:00",
+  "change": "Toplantı: tek gösterimlik fotoğraf, renkli vurgu, kim yazıyor, şikayet grubunda yapıldı/yapılmadı, kenar çubuğunda ad kesilmiyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Grup listesinde sadece “yazıyor…” görünüyordu, kimin yazdığı yoktu; artık yazanın adı var."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yazıyor balonundaki ve mesajlardaki fotoğrafa/ada dokununca profil açılmıyordu; artık açılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kenar çubuğunun üstünde ad “Batu Le…” diye kesiliyordu; simgeler sıkılaştı, ad tam görünüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Vurgu sadece sarıydı; 6 renk seçilebiliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tek gösterimlik fotoğraf uygulama tarafında korunuyor; sohbetteki biri dosyayı uygulama dışından (Firestore'dan) okuyabilir, ekran görüntüsü de engellenemez."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Denetçi Ray düzeninde kenar çubuğu sekmelerini görünmez sayıyor ve önizleme yazılarını kesik buluyor — önceden de vardı."
+   }
+  ]
  }
 ]

@@ -7,6 +7,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10h',d:'10 Aralık 2026',t:'Tek gösterimlik fotoğraf ve renkli vurgu',items:[
+      ['①','Tek gösterimlik fotoğraf','Fotoğraf seçince küçük “1” düğmesine bas: karşı taraf onu sadece bir kez açabilir. Sen “Açıldı” bilgisini görürsün.'],
+      ['🖍️','Vurguda renk seçimi','Yazıyı seçip V’ye basınca altı renk çıkar: sarı, yeşil, mavi, mor, kırmızı, turuncu.'],
+      ['✍️','Kim yazıyor','Grup listesinde artık “Mokoko yazıyor…” gibi yazanın adı görünüyor. Yazıyor balonundaki fotoğrafa ya da ada dokununca profili açılır.'],
+      ['✅','Şikayet gruplarında durum','Adında “şikayet” ya da “öneri” geçen gruplarda yönetici her mesajı “Yapıldı” ya da “Yapılmadı” diye işaretler; herkes görür.'],
+      ['👤','Adın kesilmiyor','Kenar çubuğunun üstünde adın artık tam görünüyor.']]},
     {v:'2026.12.10g',d:'10 Aralık 2026',t:'Şikayetlerin İngilizcesi',items:[
       ['🇬🇧','Şikayetler İngilizce','Şikayetler ve öneriler grubu geri açıldı. Yönetici “🇬🇧 Gemini” ile kendi Gemini anahtarlarını ekler (en fazla 6, sadece o cihazda); her şikayetin altında anlaşılır İngilizcesi görünür, “📋 English” aldığın şikayetleri İngilizce kopyalar.']]},
     {v:'2026.12.10f',d:'10 Aralık 2026',t:'Lumen açılışı 3 saniye',items:[

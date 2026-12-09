@@ -10738,5 +10738,17 @@
     "text": "Parlaklık deneme alanı tam genişlik siyah şerit, kaydırıcı ondan kopuk duruyordu; artık tek kart: solda 3 deneme karesi, sağda yüzde + kaydırıcı. Dar pencerede yana taşma da düzeldi (yerleşim ayar sütununun genişliğine bakıyor)."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Şikayet ve Öneriler grubu, Gemini AQ. anahtarları",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Şikayetler kalktı; yöneticinin İngilizce grubu “Şikayet ve Öneriler” oldu, Mokoko ve Cryptic kendiliğinden ekleniyor; Gemini AQ. anahtarları kabul ediliyor."
+   }
+  ]
  }
 ]

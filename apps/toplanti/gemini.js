@@ -10,7 +10,7 @@ const Gem=(()=>{
       m=(j.models||[]).filter(x=>/flash/.test(x.name)&&!/lite|image|tts|live|audio|embed|thinking|8b/.test(x.name)&&(x.supportedGenerationMethods||[]).includes('generateContent')).map(x=>x.name.replace('models/','')).sort((a,b)=>v(b)-v(a))[0]||''}catch{}}
     return MODEL=m||'gemini-2.5-flash'}
   const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-  const KRX=/^[A-Za-z0-9_.\-]{20,120}$/;
+  const KRX=/^[A-Za-z0-9_.\-]{20,200}$/;/* AIza… ve yeni “AQ.…” anahtarlar (ikisi de x-goog-api-key başlığıyla çalışır) */
   const own=()=>(get(KK,[])||[]).filter(k=>typeof k==='string'&&KRX.test(k)).slice(0,MAX);
   /* kendi anahtarların + sitenin ortak Gemini anahtarı (ai:gemini, Döküm özeti de bunu kullanır) */
   const keys=()=>{const K=own();let g='';try{g=String(JSON.parse(localStorage.getItem('ai:gemini'))||'')}catch{g=localStorage.getItem('ai:gemini')||''}return g&&KRX.test(g)&&!K.includes(g)?[...K,g]:K};
@@ -19,11 +19,13 @@ const Gem=(()=>{
   const PROMPT='You turn user complaints and suggestions about a Turkish video-call/chat web app called "Toplantı" into clear, plain English for the developers. '+
     'Keep every concrete detail (what screen, what button, what happened, what they expected, device if mentioned). Fix slang and typos, do not invent anything, do not add advice. '+
     'If it is already English, just clean it up. Answer with the English text only, at most 3 short sentences.';
-  async function call(text){const K=keys();if(!K.length)throw new Error('nokey');
+  let LE='';
+  async function call(text){LE='';const K=keys();if(!K.length)throw new Error('nokey');
     for(let n=0;n<K.length;n++){const i=(rr+n)%K.length,k=K[i];if((cool.get(k)||0)>Date.now())continue;
       let r;const M=await model(k);try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},
         body:JSON.stringify({systemInstruction:{parts:[{text:PROMPT}]},contents:[{role:'user',parts:[{text:String(text).slice(0,4000)}]}],generationConfig:{temperature:.2,maxOutputTokens:600}})})}
-      catch(e){cool.set(k,Date.now()+15e3);continue}
+      catch(e){LE='bağlantı kurulamadı';cool.set(k,Date.now()+15e3);continue}
+      if(!r.ok){try{const j=await r.clone().json();LE=r.status+' — '+String(j?.error?.message||'').slice(0,160)}catch{LE=String(r.status)}}
       if(r.status===429||r.status>=500){cool.set(k,Date.now()+(r.status===429?60e3:15e3));continue}
       if(r.status===404){MODEL=null;try{localStorage.removeItem('toplanti:gemm')}catch{}cool.set(k,Date.now()+3e3);continue}
       if(r.status===400||r.status===401||r.status===403){cool.set(k,Date.now()+10*60e3);continue}
@@ -42,19 +44,19 @@ const Gem=(()=>{
   /* anahtar bölmesi: ekle / sil / dene / İngilizce aç-kapa */
   function panel(){const keys=own;document.querySelector('.gm-sh')?.remove();const sh=document.createElement('div');sh.className='gm-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Gemini');
     const paint=msg=>{const K=keys();sh.innerHTML=`<div class="gm-c"><div class="gm-h"><b>🇬🇧 Gemini — İngilizce şikayetler</b><button type="button" class="gm-x" data-gmn="x" aria-label="Kapat">✕</button></div>
-      <p class="gm-p">Şikayetler grubundaki mesajlar Gemini ile anlaşılır İngilizceye çevrilir. Anahtarlar <b>yalnız bu cihazda</b> saklanır, kimseyle paylaşılmaz. En fazla ${MAX} anahtar: biri kotaya takılırsa sıradaki kullanılır.</p>
+      <p class="gm-p">Şikayet ve Öneriler grubundaki mesajlar Gemini ile anlaşılır İngilizceye çevrilir. Anahtarlar <b>yalnız bu cihazda</b> saklanır, kimseyle paylaşılmaz. En fazla ${MAX} anahtar: biri kotaya takılırsa sıradaki kullanılır.</p>
       <label class="gm-sw"><input type="checkbox" data-gmn="on" ${get(KO,false)?'checked':''} ${ready()?'':'disabled'}><span>Şikayetlerin altında İngilizcesini göster</span></label>
       ${(()=>{try{return localStorage.getItem('ai:gemini')}catch{}})()?'<p class="gm-p">Sitedeki ortak Gemini anahtarın da yedek olarak kullanılır.</p>':''}<ul class="gm-l">${K.map((k,i)=>`<li><code>${mask(k)}</code><span class="gm-s">${(cool.get(k)||0)>Date.now()?'beklemede':'hazır'}</span><button type="button" data-gmn="del" data-i="${i}" aria-label="Anahtarı sil">Sil</button></li>`).join('')||'<li class="gm-e">Henüz anahtar yok.</li>'}</ul>
-      ${K.length<MAX?`<form class="gm-f" data-gmn="add"><input type="password" autocomplete="off" spellcheck="false" placeholder="Gemini API anahtarı (AIza…)" aria-label="Gemini API anahtarı" maxlength="120"><button type="submit">Ekle</button></form>`:''}
+      ${K.length<MAX?`<form class="gm-f" data-gmn="add"><input type="password" autocomplete="off" spellcheck="false" placeholder="Gemini API anahtarı (AQ.… ya da AIza…)" aria-label="Gemini API anahtarı" maxlength="120"><button type="submit">Ekle</button></form>`:''}
       <div class="gm-a"><button type="button" data-gmn="test" ${ready()?'':'disabled'}>Dene</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Anahtar al ↗</a></div>
       <p class="gm-m" role="status">${msg||''}</p></div>`};
     paint();document.body.append(sh);
     sh.addEventListener('click',async e=>{if(e.target===sh){sh.remove();return}const b=e.target.closest('[data-gmn]');if(!b)return;const a=b.dataset.gmn;
       if(a==='x')sh.remove();
       else if(a==='del'){const K=keys();K.splice(+b.dataset.i,1);put(KK,K);if(!K.length)put(KO,false);paint('Anahtar silindi.');ch()}
-      else if(a==='test'){b.disabled=true;paint('Deneniyor…');try{const t=await call('ekran paylaşınca ses gitmiyo arkadaş duymuyo');paint('✓ Çalışıyor: “'+t.replace(/[<>&]/g,'')+'”')}catch(er){paint(er.message==='nokey'?'Anahtar yok.':'✗ Hiçbir anahtar çalışmadı (yanlış anahtar, kota ya da bağlantı).')}}});
+      else if(a==='test'){b.disabled=true;paint('Deneniyor…');try{const t=await call('ekran paylaşınca ses gitmiyo arkadaş duymuyo');paint('✓ Çalışıyor: “'+t.replace(/[<>&]/g,'')+'”')}catch(er){paint(er.message==='nokey'?'Anahtar yok.':'✗ Çalışmadı'+(LE?': '+LE.replace(/[<>&]/g,''):' (yanlış anahtar, kota ya da bağlantı).'))}}});
     sh.addEventListener('change',e=>{if(e.target.dataset.gmn==='on'){put(KO,e.target.checked);ch()}});
-    sh.addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),v=i.value.trim();
+    sh.addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),v=i.value.replace(/^\s*(x-goog-api-key|key|GEMINI_API_KEY)\s*[:=]\s*/i,'').replace(/[\s"'`]/g,'');
       if(!KRX.test(v)){paint('Bu bir API anahtarına benzemiyor.');return}const K=keys();if(K.includes(v)){paint('Bu anahtar zaten ekli.');return}
       K.push(v);put(KK,K.slice(0,MAX));if(K.length===1)put(KO,true);paint('✓ Anahtar eklendi.');ch()});
     addEventListener('keydown',function k(e){if(!sh.isConnected){removeEventListener('keydown',k);return}if(e.key==='Escape'){sh.remove();removeEventListener('keydown',k)}});

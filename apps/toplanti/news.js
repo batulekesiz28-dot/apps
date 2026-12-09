@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10m',d:'10 Aralık 2026',t:'Şikayet ve Öneriler grubu',items:[
+      ['📣','Şikayet ve Öneriler','Eski Şikayetler grubu kalktı. Yeni “Şikayet ve Öneriler” grubu sadece yönetici, Mokoko ve Cryptic’ten oluşuyor; ikisi gruba kendiliğinden eklenir.'],
+      ['🇬🇧','AQ. anahtarları','Gemini’nin yeni “AQ.” ile başlayan anahtarları da kabul ediliyor; Dene’ye basınca çalışmazsa sebebi yazıyor.']]},
     {v:'2026.12.10l',d:'10 Aralık 2026',t:'Telefonla giriş ve sade menüler',items:[
       ['📱','Telefonla giriş','Bilgisayarda “Telefonla giriş”e bas, çıkan karekodu telefonla okut, telefonda “Giriş yap”a dokun — bilgisayarda da hesabın açılır. Oturum şifreli geçer.'],
       ['🧹','Sade menüler','Sağ tık ve basılı tut menüleri artık emojisiz, her satırda aynı boy simge; daha kolay okunuyor.'],

@@ -10899,5 +10899,27 @@
         "text": "Telefonda tanıtım filminin “Hemen başla” ve “Tekrar izle” düğmeleri görünmezken tıklanabiliyor (açılışla ilgisi yok, önceden de vardı)."
       }
     ]
+  },
+  {
+    "at": "2026-12-09T18:50:31",
+    "change": "Toplantı: Dışarıda ekranı sadeleşti — ay, zzz ve emoji yerine kilit ekranı gibi büyük saat, tarih ve tek satır durum",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "open",
+        "text": "Tanıtım filmi kapalıyken “Hemen başla / Tekrar izle” düğmeleri görünmez ama tıklanabilir (bu değişiklikten önce de vardı)"
+      }
+    ]
   }
 ]

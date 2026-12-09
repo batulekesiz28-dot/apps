@@ -217,21 +217,21 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 /* Dışarıda (Discord'daki boşta): sarı ay */
 .sb-on.away{background:var(--warn);overflow:hidden}.sb-on.away::after{content:"";position:absolute;left:-2px;top:-2px;width:60%;height:60%;border-radius:50%;background:var(--bg)}
 .stm .sb-on.away::after,.st-l .sb-on.away::after{background:var(--bg2,#121319)}
-/* 3 dk hareketsiz: uyku ekranı */
-.idl{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);animation:idlIn 1.2s var(--ease,ease) both;cursor:none}
-.idl.out{animation:idlOut .4s ease both}
-.idl-c{text-align:center;max-width:420px}.idl-c h2{font-size:28px;letter-spacing:-.02em;margin-top:18px}.idl-c p{margin-top:8px;color:var(--ink2);font-size:15px}.idl-c small{display:block;margin-top:18px;color:var(--ink3);font-size:13px;animation:idlBlink 2.4s ease-in-out infinite}
-.idl-m{position:relative;width:160px;height:160px;margin:0 auto;animation:idlFloat 5s ease-in-out infinite}
-.idl-moon{position:absolute;left:30px;top:30px;width:100px;height:100px;border-radius:50%;box-shadow:inset -26px 8px 0 0 var(--warn);filter:drop-shadow(0 0 22px color-mix(in srgb,var(--warn) 45%,transparent));rotate:-18deg}
-.idl-m b{position:absolute;left:118px;top:34px;font-size:18px;font-weight:800;color:var(--ink2);opacity:0;animation:idlZ 3s ease-out infinite}
-.idl-m b:nth-of-type(2){animation-delay:1s;font-size:22px}.idl-m b:nth-of-type(3){animation-delay:2s;font-size:28px}
-.idl-s{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.2;animation:idlTw 2.6s ease-in-out infinite}
-.idl-s:nth-of-type(3){left:8px;top:40px}.idl-s:nth-of-type(4){left:140px;top:120px;animation-delay:.7s}.idl-s:nth-of-type(5){left:20px;top:130px;animation-delay:1.4s}.idl-s:nth-of-type(6){left:150px;top:8px;animation-delay:2s}
-@keyframes idlIn{from{opacity:0}}@keyframes idlOut{to{opacity:0;scale:1.04}}
-@keyframes idlFloat{50%{translate:0 -10px}}
-@keyframes idlZ{0%{opacity:0;translate:0 0}25%{opacity:.9}100%{opacity:0;translate:28px -44px}}
-@keyframes idlTw{50%{opacity:.85;scale:1.6}}@keyframes idlBlink{50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){.idl,.idl *{animation:none!important}.idl-m b{opacity:.7}}
+/* 3 dk hareketsiz: Dışarıda ekranı (kilit ekranı gibi: saat, tarih, tek satır durum) */
+.idl{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(28px) saturate(1.1);-webkit-backdrop-filter:blur(28px) saturate(1.1);animation:idlIn .7s cubic-bezier(.2,.7,.2,1) both;cursor:none;color:var(--ink)}
+.idl.out{animation:idlOut .35s ease both}
+.idl-c{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:440px;transition:translate 2.4s cubic-bezier(.4,0,.2,1);animation:idlUp .9s cubic-bezier(.2,.7,.2,1) .08s both}
+.idl-st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);letter-spacing:.01em}
+.idl-st i{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 18%,transparent)}
+.idl-t{display:block;margin-top:14px;font-size:clamp(76px,17vw,156px);line-height:.9;font-weight:200;letter-spacing:-.045em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.idl-d{margin-top:14px;font-size:17px;font-weight:500;color:var(--ink2)}
+.idl-d::first-letter{text-transform:uppercase}
+.idl-c p{margin-top:28px;max-width:320px;font-size:14px;line-height:1.5;color:var(--ink3)}
+.idl-h{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--ink3);animation:idlIn 1s ease 1.2s both}
+@keyframes idlIn{from{opacity:0}}@keyframes idlOut{to{opacity:0}}
+@keyframes idlUp{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.idl,.idl *{animation:none!important;transition:none!important}}
+html[data-motion=off] :is(.idl,.idl *){animation:none!important;transition:none!important}
 .pm hr{border:0;height:1px;background:var(--line);margin:4px 8px}
 /* grup fotoğrafı seçici (2026-12-10) */
 .gp-ph{width:46px;flex:none;border-radius:12px;background:var(--sf);font-size:20px;display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:scale .15s var(--spring)}.gp-ph:active{scale:.9}

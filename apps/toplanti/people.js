@@ -190,10 +190,16 @@ const People=(()=>{
     const aw=awayMan()||IDLE.on||document.visibilityState!=='visible';ST.awOn=aw?1:0;up({on:ts,aw})}
   /* ── 3 dk hareketsiz → Dışarıda + ekranda uyku animasyonu; fare/klavye/dokunuş → geri ── */
   const IDLE={on:false,last:Date.now(),el:null};
-  function idleWake(){IDLE.last=Date.now();if(!IDLE.on)return;IDLE.on=false;const el=IDLE.el;IDLE.el=null;if(el){el.classList.add('out');setTimeout(()=>el.remove(),RM()?0:420)}presence()}
+  function idleWake(){IDLE.last=Date.now();if(!IDLE.on)return;IDLE.on=false;clearInterval(IDLE.tk);const el=IDLE.el;IDLE.el=null;if(el){el.classList.add('out');setTimeout(()=>el.remove(),RM()?0:420)}presence()}
+  /* Kilit ekranı gibi: büyük saat + tarih + tek satır durum. Ekran yanığına karşı içerik dakikada bir birkaç px kayar. */
   function idleShow(){if(IDLE.on||C.in||document.visibilityState!=='visible'||document.querySelector('.onb'))return;IDLE.on=true;presence();
+    const since=new Date(IDLE.last),hm=d=>d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),touch=matchMedia('(hover:none)').matches;
     const el=document.createElement('div');el.className='idl';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-    el.innerHTML=`<div class="idl-c"><div class="idl-m" aria-hidden="true"><i class="idl-moon"></i><b>z</b><b>z</b><b>Z</b><i class="idl-s"></i><i class="idl-s"></i><i class="idl-s"></i><i class="idl-s"></i></div><h2>Dışarıdasın 🌙</h2><p>3 dakikadır buralarda yoksun — arkadaşların seni <b>Dışarıda</b> görüyor, mesajlar telefonuna düşüyor.</p><small>Dönmek için fareyi oynat ya da bir tuşa bas</small></div>`;
+    el.innerHTML=`<div class="idl-c"><span class="idl-st"><i aria-hidden="true"></i>Dışarıda · son etkinlik ${hm(since)}</span><time class="idl-t"></time><span class="idl-d"></span><p>Arkadaşların seni dışarıda görüyor; yeni mesajlar telefonuna gelir.</p></div><small class="idl-h">${touch?'Devam etmek için dokun':'Devam etmek için fareyi oynat ya da bir tuşa bas'}</small>`;
+    const t=el.querySelector('.idl-t'),d=el.querySelector('.idl-d'),c=el.querySelector('.idl-c');let n=0;
+    const tick=()=>{const x=new Date();t.textContent=hm(x);t.dateTime=x.toISOString();d.textContent=x.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+      if(++n%6===0&&!RM())c.style.translate=`${Math.round(Math.random()*24-12)}px ${Math.round(Math.random()*24-12)}px`};
+    tick();IDLE.tk=setInterval(tick,10e3);
     document.body.append(el);IDLE.el=el}
   ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(IDLE.on)idleWake();else IDLE.last=Date.now()},{passive:true,capture:true}));
   setInterval(()=>{if(!IDLE.on&&Date.now()-IDLE.last>180e3)idleShow()},5e3);

@@ -1,10 +1,10 @@
-/* 🐾 Mini karakterler (pets.js) — sınıf öneki mk- */
+/* 🐾 Mini karakterler (pets.js) — sınıf öneki mk- · vektör çizim, her karede canvas */
 .mk-l{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden;contain:strict}
 .mk{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;
-  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:8px;transform-origin:50% 100%}
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:14px;overflow:visible}
 .mk[hidden]{display:none}
-.mk.drag{cursor:grabbing;z-index:2;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
-.mk-c{display:block;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.mk.drag{cursor:grabbing;z-index:2}
+.mk-c{position:absolute;display:block;pointer-events:none}
 .mk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* durum çubukları (menü başında) */
 .mk-m{min-width:220px}
@@ -14,13 +14,13 @@
 .mk-st{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;margin-top:8px;font-size:12px;color:var(--ink2)}
 .mk-bar{height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
 .mk-bar i{display:block;height:100%;width:var(--v);border-radius:inherit;background:var(--acc)}
-.mk-m hr{border:0;height:1px;background:var(--line);margin:4px 0}
+.mk-hn{margin:8px 0 2px;font-size:12px;line-height:1.35;color:var(--ink3,var(--ink2))}
 /* düzenleyici */
 .mk-ed{max-width:460px;width:100%}
 .mk-top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
-.mk-pv{flex:none;width:156px;height:132px;border-radius:16px;background:var(--sf);display:grid;place-items:end center;padding-bottom:10px;overflow:hidden;
+.mk-pv{flex:none;width:156px;height:132px;border-radius:16px;background:var(--sf);display:grid;place-items:end center;overflow:hidden;
   background-image:linear-gradient(to top,var(--sf2) 0 14px,transparent 14px)}
-.mk-pv canvas{width:144px;height:120px;image-rendering:pixelated;image-rendering:crisp-edges}
+.mk-pv canvas{width:156px;height:132px}
 .mk-side{flex:1;min-width:0;display:grid;gap:8px}
 .mk-side .in{height:42px}
 .mk-lb{font-size:12.5px;font-weight:600;color:var(--ink2);margin:0}

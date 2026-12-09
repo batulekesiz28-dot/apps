@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10.01',d:'10 Aralık 2026',t:'Mini karakterler canlandı',items:[
+      ['✨','Baştan çizildi','Piksel görüntü yerine ayrıntılı, yumuşak gölgeli çizim: ifadeli gözler, göz kırpma, kulak seğirmesi, nefes alma, kuyruk sallama. Dönerken aniden ters dönmez, yüzü yavaşça döner.'],
+      ['🚶','Doğal hareket','Hızlanıp yavaşlayarak yürür, ileri geri titremez. Dolaşır, kenara gidip aşağı bakar, oturup etrafı izler, uzanıp dinlenir, kendini temizler, kelebek kovalar; imlecine ve yazdığın yere bakar.'],
+      ['😴','Gerçek uyku','Yorulunca gözleri ağırlaşır, esner, rahat bir köşeye gider, döner, oturur, yavaşça uzanır, gözleri kapanır ve nefes alarak uyur. Dinlenince gözleri kırpışarak açılır, esner, gerinir, mahmur mahmur kalkar.'],
+      ['🍽️','Kendi kendine yaşar','Besle/Uyut düğmeleri kalktı: acıkınca kabından yer, yorulunca uyur. Dokununca sevinir; uyurken dokunursan uykusunda gülümser, üç kez dokunursan uyanır.']]},
     {v:'2026.12.09.29',d:'9 Aralık 2026',t:'Basılı tut, zirveye çık',items:[
       ['✋','Basılı tutunca sahne giderek güçlenir','Canlı arka planda boş bir yere basılı tut: etki yavaş yavaş zirveye çıkar (galaksi hızlanır, bulutsu girdap olur, yağmur fırtınaya döner, meteorlar sıklaşır…). Bırakınca her şey yumuşakça eski hâline döner, dağınık kalmaz.'],
       ['🕳️','Kara delik daha büyük ve daha güzel','Sıcak renkli dönen disk, deliğin üstünde ışık halkası, ince foton halkası. Basılı tutunca disk hızlanır, ışık yoğunlaşır, zirvede parlar.']]},

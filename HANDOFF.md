@@ -5,13 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-09 (Toplantı: basılı tut zirve/geri dönüş + kara delik)
-**Son commit:** Toplantı 2026.12.09.29 — lookfx.js ortak tutma enerjisi `S.he` (`henv`, `disp`): basılı tut zirveye çıkar, bırakınca eski hâle döner; kara delik büyüdü + yeniden çizildi (apps/toplanti/CLAUDE.md ek 70). Başsız Chrome'da denendi; açık tema kara delik ve gerçek cihaz DENENMEDİ.
-**Önceki commit:** Yenilikler tarihleri: 10/11 Aralık görünen 28 kayıt gerçekte 9 Aralık → `2026.12.09.01–28`; tarih kuralı kök CLAUDE.md + news.js başı (`TZ=Europe/Istanbul date`).
-**Önceki commit:** Sağ tık / + menüsündeki “Widget ekle” açılıp hemen kapanıyordu → widgets.js menüden gelince 60 ms gecikme (people.js `.pmp` kapanışı). Ayrıca origin/main (2026.12.10x) tekrar birleştirildi.
-**Önceki commit:** `claude/sweet-gates-bzriqj` ← origin/main birleştirildi (iki oturum ayrı yürümüştü: main'de 8 yeni arka plan + stiller 4'e indi; dalda mini karakter, Dışarıda, balon okunurluk, performans, Lumen). widgets.js `RO`/`roWatch`: Ray/kenar çubuğu aç-kapa ana ekranın genişliğini değiştirince widget'lar yeniden yerleşir (eskiden ekran dışına kaçıyordu).
-**Önceki commit (main):** 2026.12.10x Klasik/Piksel/Terminal akıcı (menü arkası bulanıklık kalktı) — “ek 67b”.
-**Önceki commit:** Mini karakterler (`pets.js`+`pets.css`, Gem.vision) — apps/toplanti/CLAUDE.md “ek 68”.
+**Son güncelleme:** 2026-12-10 (Toplantı: mini karakterler v2)
+**Son commit:** Toplantı 2026.12.10.01 — mini karakterler baştan: vektör chibi çizim, yaylı iskelet, fayda puanlı etkinlik planları, gerçekçi uyku/uyanma, Besle/Uyut düğmeleri yok (apps/toplanti/CLAUDE.md “ek 71”). Başsız Chrome'da PC+telefon, uyku/uyanma, sürükle, menü, RM denendi; gerçek cihaz DENENMEDİ.
+**Önceki commit (main):** 2026.12.09.29 basılı tut zirve/geri dönüş + kara delik (ek 70).
+**Önceki commit:** Yenilikler tarihleri düzeltildi + tarih kuralı (`TZ=Europe/Istanbul date`).
+**Önceki commit:** Sağ tık › Widget ekle 60 ms gecikme; widgets.js `RO` (Ray'de widget kayması).
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
 - **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.

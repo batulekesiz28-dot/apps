@@ -1,0 +1,5 @@
+# Studylog (apps/studylog) — ayrıntılı harita
+
+Kök `CLAUDE.md`'deki bütün kurallar burada da geçerli (Türkçe, denetçi, `?v=`, HANDOFF, KARARLAR…). Bu dosya kök haritadan taşındı (token tasarrufu): bu alana ait yeni harita notlarını BURAYA yaz, köke değil.
+
+- `apps/studylog` — çalışma sayacı, günler/**plan**/hedefler/takip; **Plan** sekmesi `plan.js` (ana betikten önce yüklenir; `vPlan`/`planClick`): “Bugün ne kadar vaktin var?” → `allocate(T)` öğrenme hedeflerine dağıtır (öncelik `w` 1–3 + bu hafta geride kalana fazla, 15 dk'ya yuvarlama, en az 25 dk blok, dil her gün ≥20 dk, sıra Python→Blender→İngilizce→FL Studio, aralarda 10 dk mola), hedefler `TRACKS` (Python 13 bölüm CS50P/ATBS, İngilizce B2→C1 dönen etkinlikler `cycle`, Blender 12, FL Studio 12; her bölümde somut iş + ücretsiz kaynak), Başlat → o dersin geri sayımı (`startRun` mode down), “Bu bölümü bitirdim” → sıradaki, “Hepsini görevlere ekle” → `addTask`; her hedef için Study Log dersi `planSubj` (Notlar ders defteri de görür); kayıt `set.plan` {on,w,at,map,cyc,last}; görevler (`addTask`), rozetler (`checkMiles`), içgörüler (`insightsHTML`). Yerel anahtar `studylog:v1`, Firestore `hub/studylog`.

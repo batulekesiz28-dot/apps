@@ -333,3 +333,30 @@ html .hm-qa>i{background:none;width:28px;height:28px;color:var(--ink2)}
 html .hm-qa>i svg{width:22px;height:22px}
 html .rc-hs{background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px 0;min-width:76px}
 html .rc-home{gap:18px;align-items:center}
+/* ── Balon içi okunurluk (2026-12-10w — kullanıcı fotoğrafı: Simsiyah tema + vurgu rengi balonda çeviri satırı/düğmeler görünmüyordu) ──
+   Balonun zemini ne olursa olsun (vurgu rengi, gradyan, çizgili, cam ya da arayüz stilinin kendi balonu) içindeki her şey balonun yazı rengini
+   (--bi) kullanır: --ink/--ink2/--ink3/--sf/--line burada yeniden tanımlanır. Kök değerler html'de yakalanır (aynı öğede kendine başvuru döngü olur). */
+html{--lk-i0:var(--ink);--lk-a0:var(--acc);--lk-ai0:var(--acc-ink)}
+html.uk .ch-m.me .ch-b{--bi:var(--uk-me-ink)}
+html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-b{--bi:var(--lk-ai0)!important;color:var(--lk-ai0)!important}
+html:is([data-lk-bb=line],[data-lk-bb=glass]) .ch-m.me .ch-b{--bi:var(--lk-i0)!important;color:var(--lk-i0)!important}
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b{--ink:var(--bi);--ink2:color-mix(in srgb,var(--bi) 90%,transparent);--ink3:color-mix(in srgb,var(--bi) 82%,transparent);
+  --sf:color-mix(in srgb,var(--bi) 7%,transparent);--sf2:color-mix(in srgb,var(--bi) 11%,transparent);--sf3:color-mix(in srgb,var(--bi) 16%,transparent);
+  --line:color-mix(in srgb,var(--bi) 18%,transparent);--line2:color-mix(in srgb,var(--bi) 28%,transparent)}
+/* dolu vurgu renginde balon: vurgu rengindeki parçalar (bağlantı, bahsetme, EN etiketi) balonun yazı rengine döner — balonun KENDİSİNE değil (zemini var(--acc)) çocuklarına */
+html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-b>*{--acc:var(--bi);--acc-ink:var(--lk-a0)}
+html.uk:is([data-lk-ui=cam],[data-lk-ui=neu],[data-lk-ui=piksel],[data-lk-ui=pastel],[data-lk-ui=yuzen]):not([data-lk-bb]) .ch-m.me .ch-b>*{--acc:var(--bi);--acc-ink:var(--uk-me)}
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b .ch-rp{background:color-mix(in srgb,var(--bi) 9%,transparent);color:var(--ink2)}
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b :is(.ch-meta,.pl-tx small,.pl-who){color:var(--ink2)}
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b .ch-cd{background:color-mix(in srgb,var(--bi) 12%,transparent)}
+/* durum yazıları (Yapıldı/Yapılmadı, onay) her balonda yazı rengiyle karışır → beyaz balonda koyulaşır, koyu balonda açılır */
+.ch-b .cl-ap{color:color-mix(in srgb,#E5A33B 45%,var(--ink))}.ch-b .cl-ap.ok,.ch-b .cl-ap.sk{color:color-mix(in srgb,#3DD68C 40%,var(--ink))}.ch-b .cl-ap.red{color:color-mix(in srgb,#E5484D 45%,var(--ink))}
+/* vurgu renginde yazılar (bağlantı, bahsetme, EN etiketi, alıntı adı) her balonda yazı rengiyle karışır: açık/koyu, hangi vurgu rengi olursa olsun okunur */
+.ch-b :is(.ch-t a,.ch-mn:not(.me),.sk-en b){color:color-mix(in srgb,var(--acc) 50%,var(--ink))}
+.ch-rp b[style]{color:color-mix(in srgb,var(--nc) 60%,var(--ink))}
+.ch-b .sk-en.ld{color:var(--ink2)}
+.cl-ap.yk button.on.y{background:#1F7A4C}
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b :is(.ch-t a,.ch-mn.me){color:inherit}
+/* balonun kendi yazı rengine bağlanan parçalar: durum yazıları (✅/❌ anlamı taşır) ve alıntıdaki kişi rengi (satır içi renk) */
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b :is(.cl-ap,.cl-ap.ok,.cl-ap.red,.cl-ap.sk,.sk-en.ld){color:var(--ink)}
+:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b .ch-rp b{color:var(--ink)}

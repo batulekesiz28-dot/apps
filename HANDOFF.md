@@ -5,13 +5,13 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-09 (Toplantı: Dışarıda ekranı sade)
-**Son commit:** Dışarıda (3 dk hareketsiz) ekranı kilit ekranı gibi: büyük ince saat, tarih, “Dışarıda · son etkinlik” + tek cümle; ay/zzz/emoji silindi — apps/toplanti/CLAUDE.md “ek 65”.
+**Son güncelleme:** 2026-12-09 (Toplantı: balon içi okunurluk)
+**Son commit:** Balon içi okunurluk: renkli/çizgili/cam balonların içindeki her şey balonun yazı rengine (`--bi`) bağlı (uikit.css sonu), açık temada --err/--ok koyu, vurgu biraz daha koyu — apps/toplanti/CLAUDE.md “ek 66”.
+**Önceki commit:** Dışarıda (3 dk hareketsiz) ekranı kilit ekranı gibi: büyük ince saat, tarih, “Dışarıda · son etkinlik” + tek cümle; ay/zzz/emoji silindi — apps/toplanti/CLAUDE.md “ek 65”.
 **Önceki commit:** Lumen açılışı katmanlı GPU sürümü (bulanıktan netleşen fener + yazı, yumuşak ışık, ışığa dalış) — apps/toplanti/CLAUDE.md “ek 64”.
 **Önceki commit:** CLAUDE.md 33k→9k karakter: uzun harita satırları aynen docs/HUB*.md, TEMA-RENK, SHARED, UYGULAMALAR, DENETCI, ONERILER'e taşındı; CLAUDE.md sonunda “Detaylı bilgi” listesi. Yerel yedek `CLAUDE.md.bak` (commit edilmedi).
 **Önceki commit:** Açık temada sohbet renkleri (kart/saat `currentColor` türetme, `html.lk-light:not(.uk) .ch-b`)
 **Önceki commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği, AQ anahtar için ?key= ve Vertex yolu, takılan “…” yeniden denenir.
-**Önceki commit:** 2026.12.10s — parlaklık %130'da sayfayı beyazlatmıyor.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

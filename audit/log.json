@@ -10921,5 +10921,54 @@
         "text": "Tanıtım filmi kapalıyken “Hemen başla / Tekrar izle” düğmeleri görünmez ama tıklanabilir (bu değişiklikten önce de vardı)"
       }
     ]
+  },
+  {
+    "at": "2026-12-09T19:18:51",
+    "change": "Toplantı: renkli balonlarda okunmayan yazılar düzeldi — balonun içindeki her şey (çeviri satırı, Yapıldı/Yapılmadı, bağlantı, bahsetme, alıntı, saat) artık balonun kendi rengine uyuyor; açık temada hata yazısı ve bağlantılar koyulaştı",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Simsiyah tema + “Vurgu rengi” balonda İngilizce satırı ve Yapıldı/Yapılmadı yazıları beyaz balonda beyazdı",
+        "fix": "Balon içindeki yazı renkleri balonun yazı rengine bağlandı (uikit.css sonu)"
+      },
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Çizgili/Cam balon + Yumuşak gölge, Cam gibi stillerde yazı koyu zeminde koyu kalıyordu",
+        "fix": "Çizgili ve cam balonda yazı temanın yazı rengi"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Açık temada kırmızı hata yazısı ve yanıt alıntısındaki ad rengi soluktu",
+        "fix": "Açık temada hata/başarı renkleri ve vurgu rengi koyulaştı"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "open",
+        "text": "Gradyan balonda (açık tema) küçük gri yazılar sınırda (3.4–3.8:1)"
+      },
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "open",
+        "text": "Tanıtım filmi kapalıyken “Hemen başla / Tekrar izle” düğmeleri görünmez ama tıklanabilir (önceden de vardı)"
+      }
+    ]
   }
 ]

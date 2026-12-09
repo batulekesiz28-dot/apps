@@ -100,7 +100,7 @@ const Look=(()=>{
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
     if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;
       if(isFx(cfg.anim)){l.className='lkbg a-fx';l.innerHTML='<canvas></canvas><b class="lk-scr"></b>';const cv=l.firstChild;cv.style.setProperty('--o-fx',LookFX.op(cfg.anim));FXH=LookFX.mount(cv,cfg.anim,fxo())}
-      else{l.className='lkbg a-'+cfg.anim;l.innerHTML=(pt?parts(cfg.anim):'')+'<b class="lk-scr"></b>'}}
+      else{l.className='lkbg a-'+cfg.anim;l.innerHTML=(pt?parts(cfg.anim):'')+'<b class="lk-hz"></b><b class="lk-scr"></b>'}}
     else if(FXH){FXH.set(fxo());LookFX.kick()}}
   /* kar / kabarcık: tane sayısı yoğunluğa, hız ayara göre (rastgele yer, boy, süre) */
   function parts(a){const n=Math.round(10*(cfg.ad??1)),sp=cfg.as??1,R=Math.random;let h='';
@@ -115,17 +115,26 @@ const Look=(()=>{
   function onText(e){const t=e.target;if(t.closest?.(TXT))return true;try{const r=document.caretRangeFromPoint?.(e.clientX,e.clientY);const n=r?.startContainer;
     if(n&&n.nodeType===3&&n.textContent.trim()){const rr=document.createRange();rr.selectNodeContents(n);for(const q of rr.getClientRects())if(e.clientX>=q.left-2&&e.clientX<=q.right+2&&e.clientY>=q.top-2&&e.clientY<=q.bottom+2)return true}}catch{}return false}
   const PT={id:null,x:0,y:0,t:0,mv:0,el:null,css:0};
+  /* 2026-12-10 (kullanıcı: “zirve olayını her arka plan için yap”): sade (CSS) arka planlarda da basılı tut = zirve. Çizimli sahnelerle (lookfx S.he)
+     aynı zarf: basılıyken ~2.2 sn'de yumuşakça zirveye (--hz 0..1), bırakınca ~1.3 sn'de söner. --hz renk katmanlarının yoğunluğunu artırır
+     (look.css #lkbg --o) ve tutulan yerde büyüyen yumuşak ışığı (.lk-hz, sadece transform/opacity) sürer. */
+  const HZ={v:0,on:0,t0:0,last:0,raf:0};
+  function hzRun(now){HZ.raf=0;const l=$('#lkbg');if(!l||FXH){HZ.v=0;HZ.on=0;return}const dt=Math.min(.05,(now-(HZ.last||now))/1000);HZ.last=now;
+    const k=HZ.on?Math.min(1,(now-HZ.t0)/2200):0,tk=k*k*(3-2*k);HZ.v=tk>=HZ.v?tk:HZ.v+(tk-HZ.v)*(1-Math.pow(.1,dt));if(!HZ.on&&HZ.v<.004)HZ.v=0;
+    l.style.setProperty('--hz',HZ.v.toFixed(3));if(HZ.on||HZ.v)HZ.raf=requestAnimationFrame(hzRun);else HZ.last=0}
+  const hzAt=(x,y)=>{const l=$('#lkbg');l?.style.setProperty('--hx',x+'px');l?.style.setProperty('--hy',y+'px')};
+  const hzGo=()=>{if(!HZ.raf){HZ.last=0;HZ.raf=requestAnimationFrame(hzRun)}};
   function fxLayer(){let l=$('#lkfxl');if(!l){l=document.createElement('div');l.id='lkfxl';l.setAttribute('aria-hidden','true');const ref=$('#lkbg');if(ref)ref.after(l);else document.body.prepend(l)}return l}
   document.addEventListener('pointerdown',e=>{if(!cfg.anim||e.button>0||RM()||document.documentElement.dataset.motion==='off'||!e.isPrimary)return;
     if(e.target.closest?.(NOFX)||onText(e)||getSelection?.()?.toString())return;const l=$('#lkbg');if(!l)return;
     Object.assign(PT,{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mv:0,css:!FXH});
-    requestAnimationFrame(()=>{if(PT.id!==e.pointerId)return;if(FXH)LookFX.hold(PT.x,PT.y);
+    requestAnimationFrame(()=>{if(PT.id!==e.pointerId)return;if(FXH)LookFX.hold(PT.x,PT.y);else{hzAt(PT.x,PT.y);HZ.on=1;HZ.t0=performance.now();hzGo()}
       /* CSS küresi (lk-hold) kaldırıldı */})},{passive:true});
   document.addEventListener('pointermove',e=>{if(PT.id!==e.pointerId)return;PT.x=e.clientX;PT.y=e.clientY;
     if(getSelection?.()?.toString()){end(e,true);return}
-    if(FXH)LookFX.holdMove(PT.x,PT.y);else if(PT.el){PT.el.style.left=PT.x+'px';PT.el.style.top=PT.y+'px'}},{passive:true});
+    if(FXH)LookFX.holdMove(PT.x,PT.y);else if(HZ.on)hzAt(PT.x,PT.y);else if(PT.el){PT.el.style.left=PT.x+'px';PT.el.style.top=PT.y+'px'}},{passive:true});
   function end(e,cancel){if(PT.id==null||(e&&PT.id!==e.pointerId))return;const ms=performance.now()-PT.t,k=Math.min(1,ms/2200);PT.id=null;
-    if(FXH){LookFX.release(cancel)}
+    if(FXH){LookFX.release(cancel)}else if(HZ.on){HZ.on=0;hzGo()}
     if(PT.el){const h=PT.el;PT.el=null;h.remove();if(!cancel&&ms<220){const L=fxLayer(),b=document.createElement('b');b.className='lk-rip';b.style.left=PT.x+'px';b.style.top=PT.y+'px';b.style.setProperty('--k',ms<220?0:k);L.append(b);setTimeout(()=>b.remove(),700)}}}
   document.addEventListener('pointerup',e=>end(e,false),{passive:true});
   document.addEventListener('pointercancel',e=>end(e,true),{passive:true}); /* dokunmatikte kaydırma başladı → efekt iptal */

@@ -66,7 +66,7 @@ Yazı/renk ölçüleri: metin için en az 12px (telefon), dokunma alanı ≥ 24p
 - `extensions/appshell-gom`'a site eklerken: rules.json + manifest host_permissions + isaret.js hosts + sürüm artır, `extensions/appshell-gom.zip`'i yeniden üret. Exe'leri değiştirirsen `build.sh` ile yeniden derle.
 - Yeni uygulamada `node tools/app-pwa.js` çalıştır (manifest + simgeler).
 - Kullanıcıya gösterilen değişiklik metni (`audit/log.json` `change`) sade Türkçe.
-- **Tarih:** Yenilikler/günlük/not tarihini ASLA tahmin etme ya da ileri atma — `TZ=Europe/Istanbul date` ile bugünü al (kullanıcı Türkiye'de, makine UTC). Toplantı `news.js` sürümü `YYYY.MM.DD.NN` (aynı gün sıra no).
+- **Tarih:** Yenilikler/günlük/not tarihini ASLA tahmin etme ya da ileri atma — `TZ=Europe/Istanbul date` ile bugünü al (kullanıcı Türkiye'de, makine UTC). Windows Git Bash'te TZ çalışmayabilir (UTC basar) → `date -u -d '+3 hours'`. Toplantı `news.js` sürümü `YYYY.MM.DD.NN` (aynı gün sıra no).
 
 ## Detaylı bilgi
 Bir alana dokunmadan önce ilgili dosyayı Read ile oku (otomatik yüklenmez).

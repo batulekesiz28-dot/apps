@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10.02',d:'10 Aralık 2026',t:'Her arka planda zirve',items:[
+      ['✋','Bütün arka planlarda basılı tut = zirve','Artık her canlı arka planda (sade olanlar dahil: Kutup ışığı, Yıldızlar, Dalga, Kabarcık, Renk akışı, Kar) basılı tutunca etki giderek güçlenir, bırakınca yumuşakça söner. Sakura, akım, bokeh, bulutsu, yağmur, retro, meteor, koi, denizanası ve ipekte zirve çok daha belirgin.'],
+      ['🌌','Galaksi ve diğerleri artık küçük kalmıyor','Ekranda boşluk dar olsa da galaksi, kara delik, kristal ve retro güneşi en az belli bir boyutta çizilir; galaksi daha büyük ve parlak.']]},
     {v:'2026.12.10.01',d:'10 Aralık 2026',t:'Mini karakterler canlandı',items:[
       ['✨','Baştan çizildi','Piksel görüntü yerine ayrıntılı, yumuşak gölgeli çizim: ifadeli gözler, göz kırpma, kulak seğirmesi, nefes alma, kuyruk sallama. Dönerken aniden ters dönmez, yüzü yavaşça döner.'],
       ['🚶','Doğal hareket','Hızlanıp yavaşlayarak yürür, ileri geri titremez. Dolaşır, kenara gidip aşağı bakar, oturup etrafı izler, uzanıp dinlenir, kendini temizler, kelebek kovalar; imlecine ve yazdığın yere bakar.'],

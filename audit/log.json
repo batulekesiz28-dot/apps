@@ -11363,5 +11363,39 @@
     "text": "Tanıtım filmindeki görünmez ama tıklanabilir düğmeler (eski konu)"
    }
   ]
+ },
+ {
+  "at": "2026-12-10",
+  "change": "Toplantı: basılı tutunca zirve artık her arka planda var (sade arka planlar dahil) ve her sahnede belirgin. Galaksi, kara delik, kristal ve retro güneşi boşluk dar olsa da küçük kalmıyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sade arka planlarda (Kutup ışığı, Yıldızlar, Dalga, Kabarcık, Renk akışı, Kar) basılı tutmanın hiçbir etkisi yoktu",
+    "fix": "Aynı zirve: renkler yoğunlaşır, tutulan yerde yumuşak ışık büyür, bırakınca söner"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sakura, akım, bokeh, bulutsu, yağmur, retro, meteor, koi, denizanası, ipek ve galakside zirve zor fark ediliyordu",
+    "fix": "Her sahnenin tepkisi güçlendi (daha geniş girdap/toplanma, daha parlak, daha hızlı)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ekranda boşluk darken galaksi ve benzerleri çok küçülüyor ve sönükleşiyordu",
+    "fix": "En küçük boyut (galaksi kısa kenarın %62’si, diğerleri %34’ü) ve en az %50 görünürlük"
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "26 arka planın hepsi başsız Chrome’da gerçek fare basışıyla denendi, JS hatası yok. Açık tema ve gerçek cihaz akıcılığı denenmedi"
+   }
+  ]
  }
 ]

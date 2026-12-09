@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-10 (Toplantı: mini karakterler v2)
-**Son commit:** Toplantı 2026.12.10.01 — mini karakterler baştan: vektör chibi çizim, yaylı iskelet, fayda puanlı etkinlik planları, gerçekçi uyku/uyanma, Besle/Uyut düğmeleri yok (apps/toplanti/CLAUDE.md “ek 71”). Başsız Chrome'da PC+telefon, uyku/uyanma, sürükle, menü, RM denendi; gerçek cihaz DENENMEDİ.
+**Son güncelleme:** 2026-12-10 (Toplantı: her arka planda zirve + galaksi büyüdü)
+**Son commit:** Toplantı 2026.12.10.02 — basılı tut zirvesi her arka planda: sade (CSS) arka planlar look.js `HZ` + look.css `--hz`/`.lk-hz`; zayıf sahneler güçlendi; galaksi/fcs/retro en küçük boyut (apps/toplanti/CLAUDE.md ek 72). Başsız Chrome'da 26 arka plan denendi; açık tema + gerçek cihaz DENENMEDİ.
+**Önceki commit:** Toplantı 2026.12.10.01 — mini karakterler baştan: vektör chibi çizim, yaylı iskelet, fayda puanlı etkinlik planları, gerçekçi uyku/uyanma, Besle/Uyut düğmeleri yok (apps/toplanti/CLAUDE.md “ek 71”). Başsız Chrome'da PC+telefon, uyku/uyanma, sürükle, menü, RM denendi; gerçek cihaz DENENMEDİ.
 **Önceki commit (main):** 2026.12.09.29 basılı tut zirve/geri dönüş + kara delik (ek 70).
 **Önceki commit:** Yenilikler tarihleri düzeltildi + tarih kuralı (`TZ=Europe/Istanbul date`).
 **Önceki commit:** Sağ tık › Widget ekle 60 ms gecikme; widgets.js `RO` (Ray'de widget kayması).
@@ -19,11 +20,6 @@
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
 **Son commit:** görüşme adasına dokununca her zaman görüşmeye dönülür (aynı adres hatası düzeltildi).
 **Önceki commit (Hesap B):** silinen grup başka cihazda geri gelmiyor (canlı bulut listesi), telefonda ataç, arka plan okunurluğu/tıklama/sıralama
-**Önceki commit (Hesap B):** Kişiselleştir'e 12 canlı arka plan (lookfx.js) + hız/yoğunluk/belirginlik/fare/yazı boyutu; kenar çubuğu altında sadece ⚙️
-**Önceki commit (Hesap B):** sohbette Notlar'ın video oynatıcısı (ayrı pencere, köşeden boyut) + silinen gruplar geri gelmiyor
-**Önceki commit (Hesap B):** yazı seçince üstünde biçim çubuğu (kalın, vurgu, çizili, kod)
-**Önceki commit (Hesap A):** arayüz taraması (+ menüsü şeffaftı, emoji/GIF yana kayıyordu, görünüm menüsü sınıf çakışması, açık tema menüleri) + Yenilikler/günlük tarihleri düzeltildi; önceki: gönderilemeyen mesaj nedenini söylüyor + geçici hatada kendiliğinden yeniden deniyor (kullanıcı “mesajlar gitmiyor/gecikiyor” dedi; neden henüz bilinmiyor — kullanıcının göreceği uyarıyı sor)
-**Önceki commit (Hesap B):** hizada çift tık = yanıtla, kenar çubuğu altına ⚙️ şeridi, araç çubuğu ayarında biriken dinleyiciler (çökme şikâyeti — yeniden üretilemedi, sürerse ayrıntı sor)
 
 **Bekçi işi (8 Aralık, Google Claude):** “Claude'a yaz” bilgi sayfasına “Kim kaç tane yazdı” (chat.js `clTally`: 🐞/💡 mesajlarını kişi başına sayar, botlar hariç; görülen mesajlar `toplanti:clsay`'de birikir → yüklenen mesaj penceresinden eski olanlar da sayılır, ama sadece o cihazın gördükleri). Gerçek grupta denenmedi (giriş + bulut gerekiyor).
 

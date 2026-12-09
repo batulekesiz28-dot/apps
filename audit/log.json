@@ -10774,5 +10774,17 @@
     "text": "Mesaj silme efekti artık her seferinde rastgele geliyor; seçme bölümü kaldırıldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Silme efektleri yenilendi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Girdap/erime/cam silme efektleri yerine kayma, sönme, katlanma; yanma efektinin sonundaki takılma giderildi."
+   }
+  ]
  }
 ]

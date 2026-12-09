@@ -1026,3 +1026,8 @@ html.emo-wp .ch-re button i{font-family:var(--fontT)}
 .gi-cam svg.i{width:15px;height:15px}
 .gi-pen svg.i{width:16px;height:16px;color:var(--ink3)}
 .gi-ph svg.i{width:44%;height:44%;color:var(--ink2)}
+
+/* silinen mesajın yerine gelen satır yumuşakça belirir (silme animasyonundan sonra) */
+.ch-m.ch-dj .ch-b{animation:chDj .38s cubic-bezier(.2,0,0,1) both}
+@keyframes chDj{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ch-m.ch-dj .ch-b{animation:none}}

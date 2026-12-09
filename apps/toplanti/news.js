@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10o',d:'10 Aralık 2026',t:'Daha şık silme',items:[
+      ['✨','Yeni silme efektleri','Girdap, erime ve cam kırılması kalktı; yerine sade ve şık üç efekt geldi: kenara kayma, bulanıklaşarak sönme ve kart gibi katlanma. Yanma, yok olma (toz) ve neon TV kaldı.'],
+      ['🔥','Yanma akıcı','Yanma artık sonunda takılmadan yumuşakça biter; alev balonun köşelerinden taşmaz. Silinen mesajın yerine gelen satır da yavaşça belirir.']]},
     {v:'2026.12.10n',d:'10 Aralık 2026',t:'Silmede sürpriz efekt',items:[
       ['🎲','Rastgele silme animasyonu','Mesajı herkesten silince her seferinde farklı bir efekt geliyor (toz, yanma, cam, erime, girdap, TV). Seçim kaldırıldı; aynı efekt art arda gelmez.']]},
     {v:'2026.12.10m',d:'10 Aralık 2026',t:'Şikayet ve Öneriler grubu',items:[

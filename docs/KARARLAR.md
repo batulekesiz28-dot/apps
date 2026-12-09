@@ -333,3 +333,4 @@ Kullanıcı: “Ray modu ile Material'ı birleştir, çok iyi olurlar; sol üste
 
 **Toplantı (2026-12-10):** Ayar/bilgi sayfalarında satır ve düğme simgesi EMOJİ DEĞİL, ⋯ menüsündeki gibi tek renk çizgi simge (`ti()`/`TICK`). Emoji sadece içerikte (mesaj, tepki, emoji paneli).
 - Silme animasyonu seçilmez, her silmede rastgele (2026-12-10n, kullanıcı: “random gelecek, seçili olmayacak”).
+- Silme efektleri sade ve resmi (2026-12-10o, kullanıcı: “girdap tarzı kaliteye yakışmamış; yanma, yok olma, neon kalsın”): toz, yanma, TV + kayma, sönme, katlanma; her silmede rastgele.

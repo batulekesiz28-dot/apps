@@ -885,67 +885,54 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* 🗑 silme animasyonları (2026-12-09, kullanıcı: “mesaj silme için 5 yeni animasyon, mesela yanma”): toz (dust) + yanma, parçalanma,
      erime, girdap, TV kapanışı; HER SİLMEDE RASTGELE (2026-12-10, kullanıcı: “random gelecek, seçili olmayacak”) — seçim yok, art arda aynısı gelmez (`DFL`).
      Hepsi transform/opacity/mask + tek tuval; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
-  const DFX=['toz','yanma','cam','erime','girdap','tv'];let DFL='';
-  const fxBg=el=>{const cs=getComputedStyle(el),x=cs.backgroundColor;return!x||/rgba\([^)]*,\s*0\)|transparent/.test(x)?'#5b6070':x};
+  /* 2026-12-10 (kullanıcı: “girdap tarzı olanlar kaliteye yakışmamış; resmi duracak kaliteli animasyonlar; yanma, yok olma ve neon kalsın”):
+     cam/erime/girdap SİLİNDİ → kayma (iOS kaydırarak silme), sönme (Apple tarzı bulanıklaşarak çekilme), katlanma (kart gibi katlanıp kapanma).
+     Bitince yerine gelen “Bu mesaj silindi” satırı yumuşakça belirir (`DJ` → `.ch-dj`), ani sıçrama yok. */
+  const DFX=['toz','yanma','tv','kayma','sonme','katla'];let DFL='';const DJ=new Map();
   function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
   function burn(el,done){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1500,850+r.height*5),T0=performance.now(),P=[];let hid=0;
+    const rad=Math.min(18,r.height/2),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
     const edge=(x,t)=>Math.sin(x*.09+t*.006)*3.2+Math.sin(x*.31-t*.011)*1.8+Math.sin(x*.023+1.7)*4;
-    const f=now=>{const t=now-T0,p=Math.min(1,t/D),fy=p*(r.height+14)-6;
+    const f=now=>{const t=now-T0,p=Math.min(1,t/D),fy=ease(p)*(r.height+14)-6,fade=Math.min(1,(1-p)/.18);
       el.style.webkitMaskImage=el.style.maskImage=`linear-gradient(0deg,transparent ${fy-2}px,#000 ${fy+5}px)`;
       c.clearRect(0,0,W,H);c.globalCompositeOperation='source-over';
-      if(p<1){const y0=pad+r.height-fy;c.beginPath();for(let x=0;x<=r.width;x+=4)c.lineTo(pad+x,y0+edge(x,t));
+      if(p<1){const y0=pad+r.height-fy;c.save();c.beginPath();c.roundRect(pad-2,pad-2,r.width+4,r.height+4,rad+2);c.clip();c.globalAlpha=fade;
+        c.beginPath();for(let x=0;x<=r.width;x+=4)c.lineTo(pad+x,y0+edge(x,t));
         c.lineCap='round';c.lineJoin='round';c.strokeStyle='rgba(35,18,8,.75)';c.lineWidth=7;c.stroke();
-        c.globalCompositeOperation='lighter';c.shadowColor='#ff7a00';c.shadowBlur=14;c.strokeStyle='#ff8a1e';c.lineWidth=3;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffe7a0';c.lineWidth=1.2;c.stroke();
-        for(let i=0;i<3;i++){const x=Math.random()*r.width;P.push({x:pad+x,y:y0+edge(x,t),vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.5+Math.random()*.6,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
+        c.globalCompositeOperation='lighter';c.shadowColor='#ff7a00';c.shadowBlur=14;c.strokeStyle='#ff8a1e';c.lineWidth=3;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffe7a0';c.lineWidth=1.2;c.stroke();c.restore();
+        for(let i=0,n=Math.round(3*fade+.4);i<n;i++){const x=Math.random()*r.width;P.push({x:pad+x,y:y0+edge(x,t),vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.5+Math.random()*.6,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
       const dt=1/60;let live=0;c.globalCompositeOperation='lighter';
       for(const q of P){if(q.a<=0)continue;live++;q.vy-=(q.k==='s'?30:60)*dt;q.vx+=(Math.random()-.5)*30*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;const a=Math.max(0,q.a);
         if(q.k==='s'){c.globalCompositeOperation='source-over';c.fillStyle=`rgba(120,120,125,${a*.18})`;c.beginPath();c.arc(q.x,q.y,q.s*3+(1-a)*10,0,6.28);c.fill();c.globalCompositeOperation='lighter'}
         else{c.fillStyle=a>.6?`rgba(255,230,150,${a})`:`rgba(255,${90+a*120|0},20,${a})`;c.beginPath();c.arc(q.x,q.y,q.s*(.5+a*.5),0,6.28);c.fill()}}
       if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
       if(p<1||live)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
-  function shatter(el,done){const par=el.parentNode;if(!par){done();return}if(getComputedStyle(par).position==='static')par.style.position='relative';
-    const w=el.offsetWidth,h=el.offsetHeight,ox=el.offsetLeft,oy=el.offsetTop,cols=Math.max(3,Math.min(5,Math.round(w/55))),rows=Math.max(2,Math.min(3,Math.round(h/28))),pt=[];
-    for(let j=0;j<=rows;j++){pt.push([]);for(let i=0;i<=cols;i++){const ex=i===0||i===cols,ey=j===0||j===rows;pt[j].push([i*w/cols+(ex?0:(Math.random()-.5)*w/cols*.6),j*h/rows+(ey?0:(Math.random()-.5)*h/rows*.6)])}}
-    const tris=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=pt[j][i],b=pt[j][i+1],c2=pt[j+1][i+1],d=pt[j+1][i];if(Math.random()<.5)tris.push([a,b,c2],[a,c2,d]);else tris.push([a,b,d],[b,c2,d])}
-    const hx=w*.75,hy=h*.45,D=950;
-    el.animate([{translate:'0 0'},{translate:'-2px 0'},{translate:'2px 0'},{translate:'0 0'}],{duration:110});
-    setTimeout(()=>{for(const t of tris){const cl=el.cloneNode(true);cl.removeAttribute('data-ch');cl.setAttribute('aria-hidden','true');
-        Object.assign(cl.style,{position:'absolute',left:ox+'px',top:oy+'px',width:w+'px',height:h+'px',margin:'0',boxSizing:'border-box',clipPath:`polygon(${t.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')})`,pointerEvents:'none',zIndex:5});
-        par.append(cl);const cx=(t[0][0]+t[1][0]+t[2][0])/3,cy=(t[0][1]+t[1][1]+t[2][1])/3,dx=cx-hx,dy=cy-hy,L=Math.hypot(dx,dy)||1,sp=90+Math.random()*120,vx=dx/L*sp,vy=dy/L*sp-120-Math.random()*80,rot=(Math.random()-.5)*540,K=[];
-        for(let k=0;k<=6;k++){const tt=k/6*D/1000,x=vx*tt,y=vy*tt+900*tt*tt/2;K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(rot*k/6).toFixed(1)}deg)`,opacity:k<3?1:1-(k-2)/4})}
-        cl.style.transformOrigin=`${cx}px ${cy}px`;cl.animate(K,{duration:D,easing:'linear',fill:'forwards'}).onfinish=()=>cl.remove();setTimeout(()=>cl.remove(),D+400)}
-      el.style.visibility='hidden';setTimeout(done,D-150)},110)}
-  function melt(el,done){const r=el.getBoundingClientRect(),bg=fxBg(el),{cv,c,W,H}=fxCanvas(r,30,180),D=1150,T0=performance.now(),dr=[];let hid=0;
-    for(let i=0,n=Math.max(4,Math.min(9,Math.round(r.width/30)));i<n;i++)dr.push({x:30+8+Math.random()*(r.width-16),w:3+Math.random()*5,st:.15+Math.random()*.35,sp:.6+Math.random()*.8});
-    el.style.transformOrigin='50% 100%';
-    el.animate([{transform:'none',filter:'none',opacity:1},{transform:'scale(1.02,.9) skewX(-2deg)',offset:.3},{transform:'scale(1.08,.35) skewX(2deg)',filter:'blur(1.2px)',opacity:.85,offset:.75},{transform:'scale(1.14,0)',filter:'blur(2px)',opacity:0}],{duration:D,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});
-    const f=now=>{const t=(now-T0)/D;c.clearRect(0,0,W,H);c.fillStyle=bg;let live=0;
-      for(const d of dr){const k=Math.max(0,(t-d.st)/ (1-d.st+.35));if(k<=0){live++;continue}const len=Math.min(1,k*1.4)*60*d.sp,top=30+r.height*(1-Math.min(1,t)*.95);
-        const drop=k>.7?(k-.7)*420*d.sp:0,a=Math.max(0,1-Math.max(0,k-.9)*3);if(a>0)live++;c.globalAlpha=a;
-        c.beginPath();c.roundRect(d.x-d.w/2,top-4,d.w,len+4,d.w/2);c.fill();c.beginPath();c.arc(d.x,top+len+drop,d.w*.75,0,6.28);c.fill()}
-      if(t>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
-      if(t<1.6&&live)requestAnimationFrame(f);else{cv.remove();if(!hid){hid=1;el.style.visibility='hidden';done()}}};requestAnimationFrame(f)}
-  function vortex(el,done){const r=el.getBoundingClientRect(),bg=fxBg(el),fg=getComputedStyle(el).color,{cv,c,W,H}=fxCanvas(r,60),D=950,T0=performance.now(),cx=W/2,cy=H/2,P=[];
-    for(let i=0;i<70;i++){const x=60+Math.random()*r.width-cx,y=60+Math.random()*r.height-cy;P.push({r:Math.hypot(x,y),a:Math.atan2(y,x),d:Math.random()*.35,s:1.5+Math.random()*2.5,c:Math.random()<.25?fg:bg})}
-    el.animate([{transform:'none',filter:'none',opacity:1},{transform:'rotate(-12deg) scale(.95)',offset:.2},{transform:'rotate(380deg) scale(0)',filter:'blur(3px)',opacity:0}],{duration:D,easing:'cubic-bezier(.55,0,.85,.35)',fill:'forwards'});
-    const f=now=>{const t=(now-T0)/D;c.clearRect(0,0,W,H);
-      for(const q of P){const k=Math.min(1,Math.max(0,(t-q.d)/(1-q.d*.6)));if(k<=0||k>=1)continue;const e=k*k,rr=q.r*(1-e),ang=q.a+e*9;c.globalAlpha=Math.min(1,(1-k)*2);c.fillStyle=q.c;c.beginPath();c.arc(cx+Math.cos(ang)*rr,cy+Math.sin(ang)*rr,q.s*(1-e*.6),0,6.28);c.fill()}
-      if(t<1.25)requestAnimationFrame(f);else{cv.remove()}};requestAnimationFrame(f);setTimeout(()=>{el.style.visibility='hidden';done()},D)}
+  /* resmi geçişler: sadece transform/opacity/filter, yumuşak eğriler (Material “emphasized” / iOS) */
+  function slideAway(el,done){const me=!!el.closest('.ch-m.me'),dx=(me?1:-1)*Math.min(260,el.offsetWidth*.6+60);
+    el.animate([{transform:'none',opacity:1},{transform:`translateX(${-dx*.04}px)`,opacity:1,offset:.18},{transform:`translateX(${dx}px)`,opacity:0}],{duration:460,easing:'cubic-bezier(.3,0,.8,.15)',fill:'forwards'})
+      .onfinish=()=>{el.style.visibility='hidden';done()}}
+  function fadeAway(el,done){el.style.transformOrigin=el.closest('.ch-m.me')?'100% 50%':'0 50%';
+    el.animate([{transform:'none',filter:'blur(0)',opacity:1},{transform:'translateY(-4px) scale(.94)',filter:'blur(6px)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,0,0,1)',fill:'forwards'})
+      .onfinish=()=>{el.style.visibility='hidden';done()}}
+  function foldAway(el,done){el.style.transformOrigin='50% 0';
+    el.animate([{transform:'perspective(600px) rotateX(0)',filter:'brightness(1)',opacity:1},{transform:'perspective(600px) rotateX(-35deg)',filter:'brightness(.85)',opacity:1,offset:.45},{transform:'perspective(600px) rotateX(-90deg)',filter:'brightness(.6)',opacity:0}],{duration:480,easing:'cubic-bezier(.4,0,.7,.2)',fill:'forwards'})
+      .onfinish=()=>{el.style.visibility='hidden';done()}}
   function tvOff(el,done){const D=760;el.style.transformOrigin='50% 50%';
     el.animate([{transform:'none',filter:'none',opacity:1},{transform:'translateX(-4px)',filter:'hue-rotate(90deg) saturate(2)',offset:.06},{transform:'translateX(5px)',filter:'hue-rotate(-60deg)',offset:.12},{transform:'none',filter:'none',offset:.18},
       {transform:'scale(1.03,.05)',filter:'brightness(2.4)',offset:.52},{transform:'scale(0,.05)',filter:'brightness(3)',opacity:.9,offset:.86},{transform:'scale(0,0)',filter:'brightness(3)',opacity:0}],{duration:D,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})
       .onfinish=()=>{el.style.visibility='hidden';done()}}
   function delFx(el,done,k){if(!el||RM()){done();return}if(!k){const c=DFX.filter(x=>x!==DFL);k=c[Math.random()*c.length|0]}DFL=k;let ok=0;const d=()=>{if(!ok){ok=1;done()}};
-    try{({toz:dust,yanma:burn,cam:shatter,erime:melt,girdap:vortex,tv:tvOff}[k]||dust)(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
+    try{({toz:dust,yanma:burn,tv:tvOff,kayma:slideAway,sonme:fadeAway,katla:foldAway}[k]||dust)(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
-    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;delMsg(code,id,1)});return}}
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;DJ.set(id,Date.now());delMsg(code,id,1)});return}}
     const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))
       .catch(e=>{console.warn('silme',e);Object.assign(m,old);delete m.x;sched(code);toast('Mesaj silinemedi — internetini kontrol et')})}
   function delHTML(s,m,prev,next){const me=mine(m.u),gap=x=>!x||x.u!==m.u||Math.abs(x.at-m.at)>5*60e3,first=gap(prev),last=gap(next),group=!isDM(s.code)&&(names(s).length>1||V.mode==='side'),nm=nameOf(m);
-    return`<div class="ch-m del ${me?'me':'ot'}${first?' first':''}${last?' last':''}" data-id="${m.id}">${!me&&group?`<div class="ch-av">${last?avatar(nm,m.u,m.u):''}</div>`:''}
+    const dj=Date.now()-(DJ.get(m.id)||0)<900;if(dj)DJ.delete(m.id);
+    return`<div class="ch-m del ${me?'me':'ot'}${dj?' ch-dj':''}${first?' first':''}${last?' last':''}" data-id="${m.id}">${!me&&group?`<div class="ch-av">${last?avatar(nm,m.u,m.u):''}</div>`:''}
       <div class="ch-bw">${!me&&group&&first?`<div class="ch-n" style="color:${nameCol(m.u)}">${esc(nm)}${m.u===ADMU?'<i class="ch-adm" title="Yönetici">Yönetici</i>':''}</div>`:''}<div class="ch-b" tabindex="0" aria-label="${esc((me?'Sen':nm))}: mesaj silindi"><span class="ch-t">${ti('del')}${me?'Bu mesajı sildin':'Bu mesaj silindi'}</span><span class="ch-meta">${hm(m.at)}</span></div></div></div>`}
   /* mesaj menüsü (iMessage/WhatsApp gibi): üstte tepki hapı, altında simgeli dikey liste; telefonda mesaj satırı vurgulanır.
      Seçim modundaysa basılı tutma/sağ tık mesajı seçer ya da bırakır. */
@@ -1721,7 +1708,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const chatLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
 
   const ptAt=(x,y)=>({getBoundingClientRect:()=>new DOMRect(x,y,0,0)});
-  return{ti,enCode,enEnsure,markRead:c=>{try{markRead(c)}catch{}},histSend,histChunks,topicChanged:code=>{if(code==='*'||code===V.code)paintHead()},findAll,jumpTo,upcoming,SIK,SIK_OFF,CL,setCl:on=>{on=!!on&&!CL_OFF;if(on===clOn)return;clOn=on;if(!on&&V.code===CL)V.code=V.code;changed()},get clOn(){return clOn},clChanged:()=>{try{GI?.()}catch{}},ccDemo:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?o=>{const k=o.code||CL,s=room(k);s.pano=o.pano||{};s.ctl=o.ctl||{};for(const m of o.msgs||[]){const c=ctlOf(m.t);if(c){ctlAdd(s,{...c,u:m.u,n:m.n,at:m.at,mid:m.id});continue}s.msgs.set(m.id,{re:{},rp:null,k:'',c:'',f:null,g:null,x:false,...m})}sched(k,true);ccPaint()}:null,moreAt:(x,y)=>{if(V.code)moreMenu(ptAt(x,y))},ptAt,mediaSheet:t=>mediaSheet(t),memo:(c,o)=>memo(c,o),planPicker:(a,o)=>planPicker(a,o),planOf,get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,room,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
+  return{delFx,ti,enCode,enEnsure,markRead:c=>{try{markRead(c)}catch{}},histSend,histChunks,topicChanged:code=>{if(code==='*'||code===V.code)paintHead()},findAll,jumpTo,upcoming,SIK,SIK_OFF,CL,setCl:on=>{on=!!on&&!CL_OFF;if(on===clOn)return;clOn=on;if(!on&&V.code===CL)V.code=V.code;changed()},get clOn(){return clOn},clChanged:()=>{try{GI?.()}catch{}},ccDemo:/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?o=>{const k=o.code||CL,s=room(k);s.pano=o.pano||{};s.ctl=o.ctl||{};for(const m of o.msgs||[]){const c=ctlOf(m.t);if(c){ctlAdd(s,{...c,u:m.u,n:m.n,at:m.at,mid:m.id});continue}s.msgs.set(m.id,{re:{},rp:null,k:'',c:'',f:null,g:null,x:false,...m})}sched(k,true);ccPaint()}:null,moreAt:(x,y)=>{if(V.code)moreMenu(ptAt(x,y))},ptAt,mediaSheet:t=>mediaSheet(t),memo:(c,o)=>memo(c,o),planPicker:(a,o)=>planPicker(a,o),planOf,get uid(){return uid},guest:GUEST,isMine:mine,fb,db,setMe,mount,unmount,send,fromDC,watch,track,forget,restore,rooms,room,peek,unread,chatLink,setName,setPic,picData,gpic:k=>isDM(k)?'':gpOf(room(k)).t,gpAv,picMenu,when,
     titleOf:k=>titleOf(room(k)),gameTx,msgs:k=>list(room(k)),get uid(){return uid},myName:()=>myName(),
     opponent:k=>{if(!isDM(k))return null;const u=k.slice(3).split('_').find(x=>x!==uid);let n='';try{n=Chat.info?.(k)?.title||''}catch{}return{u,n}},preview,mentionsMe:m=>mentMe(m),muted,chatInfo,myId:()=>uid,sendFiles,refresh:()=>{if(V.code)sched(V.code)},get code(){return V.code},draft:drGet,onIncoming:null,onChange:null,onTrack:null,info:null,call:null,closePop,pop,get popOpen(){return!!POP},
     tb:{C:TBC,H:TBH,get:tbGet,set:tbSet,rows:tbRows,wire:tbWire},

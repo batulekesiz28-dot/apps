@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-09 (Toplantı: QR giriş, sade menüler, İngilizce grubu)
-**Son commit:** 2026.12.10o — silme efektleri: girdap/erime/cam yerine kayma, sönme, katlanma; yanma sonu akıcı, silinen satır yumuşak belirir.
+**Son commit:** Kişi engelleme (`People.block/unblock`, `toplanti:blk`, Ayarlar › Engellenenler `eng`)
+**Önceki commit:** 2026.12.10o — silme efektleri: girdap/erime/cam yerine kayma, sönme, katlanma; yanma sonu akıcı, silinen satır yumuşak belirir.
 **Önceki commit:** 2026.12.10n — silme animasyonu her seferinde rastgele, seçim paneli kaldırıldı.
 **Önceki commit:** 2026.12.10m — Şikayet ve Öneriler: yöneticinin İngilizce grubu yeniden adlandırıldı, Mokoko ve Cryptic otomatik davet + kendiliğinden katılma (enInvite/enAuto); Gemini AQ. anahtarları + hata sebebi. Testler: sikayet-en.js, gemini.js, sohbet.js.
 **Önceki commit:** 2026.12.10l — QR ile giriş (qr.js, ECDH+AES-GCM, sig odası), menüler emojisiz çizgi simge, ana ekran kutusuz, Şikayetler kapalı + yöneticiye “🇬🇧 İngilizce” grubu (Gemini İngilizcesi orada). Testler: qr.js, gemini.js, sohbet.js, gorusme-dugmeler.js, duman.js, denetim tel/pc (ciddi yok).

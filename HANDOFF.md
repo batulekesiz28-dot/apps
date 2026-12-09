@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-09 (Toplantı: QR giriş, sade menüler, İngilizce grubu)
-**Son commit:** 2026.12.10q — Gemini İngilizce: birebir çeviri istemi, toplu istek, düşünme kapalı, JSON şema, yeni önbellek.
+**Son commit:** 2026.12.10r — saydam arka planlar, DM listeden kaldırma + cihazlar arası, grup silme yeniden budama, okunmamış rozeti eşitleme.
+**Önceki commit:** 2026.12.10q — Gemini İngilizce: birebir çeviri istemi, toplu istek, düşünme kapalı, JSON şema, yeni önbellek.
 **Önceki commit:** Kişi engelleme (`People.block/unblock`, `toplanti:blk`, Ayarlar › Engellenenler `eng`)
 **Önceki commit:** 2026.12.10o — silme efektleri: girdap/erime/cam yerine kayma, sönme, katlanma; yanma sonu akıcı, silinen satır yumuşak belirir.
 **Önceki commit:** 2026.12.10n — silme animasyonu her seferinde rastgele, seçim paneli kaldırıldı.

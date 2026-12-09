@@ -58,10 +58,10 @@ const Look=(()=>{
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
-  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.72,fz:1,ff:'',rd:'',bs:'',bb:'',ui:''};
+  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.5,fz:1,ff:'',rd:'',bs:'',bb:'',ui:''};
   let cfg={...D,...(get('toplanti:theme',{})||{})};
   /* v2: imleç takibi varsayılan KAPALI (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”) */
-  if(!(cfg.v>=2)){cfg.amx=false;cfg.v=2}if(cfg.v<3){if(cfg.ab===3||cfg.ab==null)cfg.ab=0;cfg.v=3;put('toplanti:theme',cfg)}
+  if(!(cfg.v>=2)){cfg.amx=false;cfg.v=2}if(cfg.v<3){if(cfg.ab===3||cfg.ab==null)cfg.ab=0;cfg.v=3;put('toplanti:theme',cfg)}if(cfg.v<4){if(cfg.rp==null||cfg.rp===.72)cfg.rp=.5;cfg.v=4;put('toplanti:theme',cfg)}
   const save=()=>put('toplanti:theme',cfg);
   /* renk yardımcıları */
   const rgb=h=>{h=String(h||'').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16)||0;return[n>>16&255,n>>8&255,n&255]};
@@ -89,7 +89,7 @@ const Look=(()=>{
     for(const k in V)st.setProperty(k,V[k],'important');st.colorScheme=f>.5?'light':'dark';root.dataset.theme=f>.5?'light':'dark';root.classList.toggle('lk-light',f>.5);
     let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=bg;
     st.filter='';st.setProperty('--lk-br',cfg.br&&Math.abs(cfg.br-1)>.01?cfg.br:1);
-    try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-rp',cfg.rp??.72);st.setProperty('--lk-bl',(cfg.ab??0)+'px');
+    try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-rp',cfg.rp??.5);st.setProperty('--lk-bl',(cfg.ab??0)+'px');
     const F=fam(cfg.ff);fontLink('lkfont',F?gf([F]):'');if(F)st.setProperty('--fontT',`"${F}",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`,'important');else st.removeProperty('--fontT');
     {const u=uiOf(),U=UIS.find(x=>x[0]===u);root.dataset.lkUi=u;root.classList.toggle('uk',u!=='klasik'&&u!=='md3');root.classList.toggle('uk-ff',!!F);
       if(window.MD){if(MD.get()!==(u==='md3'?'md3':'klasik'))MD.set(u==='md3'?'md3':'klasik')}else root.classList.toggle('md3',u==='md3');
@@ -174,7 +174,7 @@ const Look=(()=>{
     <button type="button" class="lnk lk-more" data-lk="more" aria-expanded="${MORE}">${MORE?'Daha az göster':'Daha fazla göster'}</button></div>
     ${full&&cfg.anim?`<div class="lk-ctl">
       <label><span>Belirginlik</span><input type="range" data-lk="ao" min="0.2" max="1" step="0.05" value="${cfg.ao??1}" aria-label="Arka planın belirginliği"></label>
-      <label><span>Yazı zemini</span><input type="range" data-lk="rp" min="0" max="1" step="0.02" value="${cfg.rp??.72}" aria-label="Yazıların arkasındaki buzlu zemin"></label>
+      <label><span>Yazı zemini</span><input type="range" data-lk="rp" min="0" max="1" step="0.02" value="${cfg.rp??.5}" aria-label="Yazıların arkasındaki buzlu zemin"></label>
       <label><span>Bulanıklık</span><input type="range" data-lk="ab" min="0" max="24" step="1" value="${cfg.ab??0}" aria-label="Arka planın bulanıklığı"></label>
       <label><span>Yoğunluk</span><input type="range" data-lk="ad" min="0.3" max="2" step="0.05" value="${cfg.ad??1}" aria-label="Arka planın yoğunluğu"></label>
       ${isFx(cfg.anim)||cfg.anim==='kar'||cfg.anim==='kabarcik'?`<label><span>Hız</span><input type="range" data-lk="as" min="0.2" max="2.5" step="0.05" value="${cfg.as??1}" aria-label="Arka planın hızı"></label>`:''}

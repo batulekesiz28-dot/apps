@@ -111,7 +111,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
           if(code===V.code){fbErr=e.code==='permission-denied'?(code===SIK?'Şikayetler ve öneriler sadece onaylı hesaplara açık — giriş yap.':isDM(code)?'Bu sohbeti görmek için giriş yapmalısın.':'Bu sohbete erişilemedi.'):'Sohbet sunucusuna bağlanılamadı.';paintHead()}s.un=null;s.lim=0});
       if(!s.unSeen)s.unSeen=col(f,code,'seen').onSnapshot(snap=>{const boot=!s.seenOk;s.seenOk=true;snap.docChanges().forEach(ch=>{const d=ch.doc.data({serverTimestamps:'estimate'}),k=ch.doc.id,prev=s.seen.get(k);
           const ty=d.ty?.toMillis?.()||0;if(!mine(k)){if(ty>1&&ty!==prev?.ty&&!boot)s.ty.set(k,Date.now());else if(ty<=1)s.ty.delete(k)}
-          const at=d.at?.toMillis?.()||0;s.seen.set(k,{n:String(d.n||''),at,ty});if(!mine(k)&&at)shPush(code,k,at)});sched(code)},()=>{s.unSeen=null});
+          const at=d.at?.toMillis?.()||0;s.seen.set(k,{n:String(d.n||''),at,ty});if(!mine(k)&&at)shPush(code,k,at);
+          /* kendi “okundu”m başka cihazdan geldiyse burada da okundu say (telefonda okunan PC'de rozet bırakmasın) */
+          else if(mine(k)&&at){const r=roomOf(code);if((r||isDM(code))&&(r?.read||0)<at){track(code,{read:at});changed()}}});sched(code)},()=>{s.unSeen=null});
       if(code===CL&&!s.unPano){s.unPano=col(f,code,'meta').doc('pano').onSnapshot(d=>{s.pano=d.data()||{};ccPaint();clResync(s)},()=>{s.unPano=null});s.unCtl=col(f,code,'meta').doc('ctl').onSnapshot(d=>{s.ctl=d.data()||{};ccPaint();clResync(s)},()=>{s.unCtl=null})}
       if(code===CL&&!s.unHb)s.unHb=col(f,code,'meta').doc('bekci').onSnapshot(d=>{const x=d.data();s.hb=x?{at:x.at?.toMillis?.()||0,s:String(x.s||'')}:null;const el=document.querySelector('.ch-clk small');if(el)el.textContent=clHb()},()=>{s.unHb=null});
       if(!isDM(code)&&!s.unMeta)s.unMeta=col(f,code,'meta').doc('info').onSnapshot(d=>{const[n,pid='']=String(d.data()?.n||'').split(GPM);if(n!==s.name){s.name=n;put('toplanti:gname:'+code,n);sched(code)}s.picId=pid;
@@ -178,7 +180,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   let tyAt=0;function typing(code,on){const now=Date.now();if(on&&now-tyAt<3500)return;if(!on&&!tyAt)return;tyAt=on?now:0;
     db().then(f=>col(f,code,'seen').doc(uid).set(on?{n:myName(),ty:FS.serverTimestamp()}:{n:myName(),ty:firebase.firestore.Timestamp.fromMillis(0)},{merge:true})).catch(()=>{})}
   let readW=new Map();function markRead(code){const s=R.get(code);if(!s||document.visibilityState!=='visible')return;const l=list(s),last=l[l.length-1];if(!last)return;
-    const r=roomOf(code);if(r&&(r.read||0)<last.at){track(code,{read:last.at});changed()}
+    /* okundu = listedeki en yeni zaman (saat kayması: son mesaj benimse tahmini zamanı öbürününkinden eski olabiliyordu);
+       listede olmayan özel sohbette de yazılır — yoksa rozet hiç gitmiyordu (2026-12-10, kullanıcı: “görmeme rağmen bildirim ikonu gitmiyor”) */
+    const r=roomOf(code),mx=l.reduce((a,m)=>Math.max(a,m.at||0),0);if((r||isDM(code))&&(r?.read||0)<mx){track(code,{read:mx});changed()}
     const lastOther=[...l].reverse().find(m=>!mine(m.u)&&!m.dc);if(!lastOther||(readW.get(code)||0)>=lastOther.at)return;readW.set(code,lastOther.at);
     db().then(f=>col(f,code,'seen').doc(uid).set({n:myName(),at:FS.serverTimestamp()},{merge:true})).catch(()=>readW.delete(code))}
   /* ── dosyalar: parçalar ÖNCE toplanti/<oda>/files/<id>_<i> {d base64}, mesaj EN SON (öbür taraf yarım dosya görmez).

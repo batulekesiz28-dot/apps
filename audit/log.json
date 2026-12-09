@@ -10816,5 +10816,17 @@
     "text": "Şikayet ve Öneriler grubundaki İngilizce çeviri artık tam ve doğal; mesajlar toplu ve hızlı çevriliyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Daha saydam görünüm; silinen sohbetler her cihazda kalkıyor; okunmamış rozeti takılmıyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Arka planlar daha saydam. Özel sohbetler de listeden kaldırılabiliyor ve bir cihazda kaldırılan sohbet öbüründe de kalkıyor. Okunan sohbetin rozeti gidiyor."
+   }
+  ]
  }
 ]

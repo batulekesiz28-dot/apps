@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10r',d:'10 Aralık 2026',t:'Daha saydam görünüm, düzgün silme',items:[
+      ['✨','Daha saydam arka planlar','Kenar çubuğu, ana ekran kartları ve menüler daha saydam; arkadaki renk ışıması daha belirgin.'],
+      ['🗑','Özel sohbetler de kaldırılır','Özel sohbete sağ tıklayıp (telefonda basılı tutup) Listeden kaldır. Bir cihazda kaldırdığın sohbet ve grup öbür cihazdan da kalkar; yeni mesaj gelirse geri gelir.'],
+      ['🔔','Okunmamış rozeti takılmıyor','Okuduğun sohbetin rozeti artık gidiyor; bir cihazda okuduğun sohbet öbüründe de okundu sayılıyor.']]},
     {v:'2026.12.10q',d:'10 Aralık 2026',t:'Daha iyi İngilizce çeviri',items:[
       ['🇬🇧','Hızlı ve doğru çeviri','Şikayet ve Öneriler grubundaki İngilizce çeviri artık özet değil, mesajın tam ve doğal çevirisi. Mesajlar toplu ve beklemeden çevriliyor; eski çeviriler yeniden yapılıyor.']]},
     {v:'2026.12.10p',d:'10 Aralık 2026',t:'Kişi engelleme',items:[

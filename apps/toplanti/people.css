@@ -412,3 +412,7 @@ html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h>.sb-ib+.sb-ib{margin
 .qr-f{display:flex;gap:8px}.qr-f .in{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em;font-size:18px;text-align:center}
 .qr-cb{width:100%;margin-top:10px}.qr-v{width:100%;margin-top:10px;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:cover}
 @media (pointer:coarse){.sb-qr,.qr-a .btn,.qr-f .btn{min-height:44px}}
+/* profil kartında engelle */
+.pc-blk,.pc-ub{margin-top:6px;font-size:13px;color:var(--err)!important}.pc-ub{color:var(--acc)!important}
+.pc-blk.arm{font-weight:600}
+.pc-bl{margin:10px 0 0;font-size:13px;color:var(--ink3)}

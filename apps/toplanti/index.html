@@ -389,13 +389,19 @@ body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cbac
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
+/* engellenenler */
+.eng-l{display:flex;flex-direction:column;margin-top:8px}
+.eng-r{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.eng-r:last-child{border:0}
+.eng-r .ava{width:40px;height:40px;flex:none;font-size:15px}
+.eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
+.eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
 <link rel="stylesheet" href="chat.css?v=20261218f">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213i">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261218b">
+<link rel="stylesheet" href="people.css?v=20261218e">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -422,18 +428,18 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261216a"></script>
 <script src="look.js?v=20261217d"></script>
-<script src="news.js?v=20261218f"></script>
+<script src="news.js?v=20261218g"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261218c"></script>
-<script src="chat.js?v=20261218f"></script>
+<script src="chat.js?v=20261218g"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261213i"></script>
 <script src="backup.js?v=20261212b"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261218c"></script>
+<script src="people.js?v=20261218e"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -485,7 +491,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -1215,7 +1221,9 @@ function settings(tab){SH.tab=tab||SH.tab;$('.sh-bg')?.remove();const bg=documen
   setTimeout(()=>$(`[data-sht="${SH.tab}"]`,bg)?.focus(),30)}
 function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;outAnim(bg)}
 /* ayarlar sayfası (#ayarlar[/sekme]) — Teams'in Ayarlar'ı gibi sağ bölmede, solda sekmeler; görüşmedeyken aynı ayarlar pencere olarak açılır */
-const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildirimler','bell'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user'],['yed','Yedekleme','dl'],['stm','Steam','game'],['reh','Rehber','book']];
+const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildirimler','bell'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user'],['eng','Engellenenler','ban'],['yed','Yedekleme','dl'],['stm','Steam','game'],['reh','Rehber','book']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ub]');if(!b)return;e.preventDefault();People.unblock?.(b.dataset.ub)});
+document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng')});
 function setPage(tab){SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
   People.page('Ayarlar',`<div class="st-p"><nav class="st-n" aria-label="Ayar bölümleri">${SHT.map(([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`).join('')}</nav>
     <div class="st-c"><h1 id="stH"></h1><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
@@ -1279,6 +1287,10 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
         <li>Aramada sürekli çalması için: ntfy'de konuya dokun → ⋮ → <b>Bildirim ayarları</b> → en yüksek öncelikte “Sürekli uyar”.</li></ol>
         <p class="note">Konu adı şifre gibidir — sadece arkadaşların (profilinden) görür. ${People.signed?'':'<b>Arkadaşlarının seni çaldırabilmesi için Hesap sekmesinden giriş yap.</b>'}</p>`:''}</details>`;
     $('#blV')?.addEventListener('input',e=>Bil.setCfg({vol:+e.target.value}));$('#blV')?.addEventListener('change',()=>Bil.play('msg',true))}
+  else if(SH.tab==='eng'){const L=typeof People!=='undefined'&&People.blkList?People.blkList():[];
+    b.innerHTML=`<p class="hint" style="margin:14px 0 6px">Engellediğin kişi sana özel mesaj yazamaz, seni arayamaz, arkadaşlık isteği gelmez; ortak gruplarda mesajlarını görmezsin. Engellendiğini ona söylemeyiz. Bir kişiyi engellemek için profil kartında ya da kişi bilgisinde “Engelle”ye bas.</p>
+      ${L.length?`<div class="eng-l">${L.map(x=>`<div class="eng-r">${avatar(x.n,x.u,x.u)}<span class="eng-x"><b>${esc(x.n)}</b><small>${esc(new Date(x.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}))} tarihinde engellendi</small></span><button class="btn sm sec" data-ub="${esc(x.u)}">Engeli kaldır</button></div>`).join('')}</div>`
+        :`<div class="eng-e">${ic('ban')}<b>Kimseyi engellemedin</b><small>Engellediklerin burada listelenir.</small></div>`}`}
   else if(SH.tab==='yed'){if(typeof Yedek!=='undefined')Yedek.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
   else if(SH.tab==='stm'){if(typeof Steam!=='undefined')Steam.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
   else if(SH.tab==='reh'){if(typeof Rehber!=='undefined')Rehber.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}

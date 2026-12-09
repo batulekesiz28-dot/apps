@@ -10786,5 +10786,23 @@
     "text": "Girdap/erime/cam silme efektleri yerine kayma, sönme, katlanma; yanma efektinin sonundaki takılma giderildi."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T20:10:00+03:00",
+  "change": "Toplantı: kişi engelleme ve Engellenenler listesi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Engelle: profil kartı, kişi bilgisi ve gelen istek satırında. Engelleyince arkadaşlık iki taraftan silinir, böylece sunucu kuralı özel mesajı gerçekten durdurur; arama çalmaz, bildirim gelmez, gruplarda mesajları gizlenir."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "Engellenenler listesi bu cihazda tutuluyor (sunucuda kişiye özel serbest alan yok; Yedekleme ile taşınır). Özel mesaj engeli ise sunucuda, her cihazda geçerli."
+   }
+  ]
  }
 ]

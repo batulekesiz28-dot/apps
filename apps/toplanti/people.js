@@ -155,6 +155,7 @@ const People=(()=>{
         paint();Chat.refresh?.()},e=>console.warn('profil',e)));
       ST.un.push(users(f).doc(u.uid).collection('friends').onSnapshot(snap=>{const prev=ST.friends;ST.friends=new Map();
         snap.forEach(d=>{const x=d.data();ST.friends.set(d.id,{s:String(x.s||''),at:x.at?.toMillis?.()||0})});
+        for(const[k,v]of[...ST.friends])if(isBlk(k)&&v.s==='in'){ST.friends.delete(k);drop(k)} /* engellenenin isteği sessizce silinir */
         for(const[k,v]of ST.friends){watchProf(k);if(v.s==='ok')Chat.watch(dmKey(k),25);
           if(ST.fsBoot&&v.s==='in'&&prev.get(k)?.s!=='in')reqNote(k);
           if(ST.fsBoot&&v.s==='ok'&&prev.get(k)?.s==='out')setTimeout(()=>toast(`${nameOf(k)||'Biri'} arkadaşlık isteğini kabul etti`,'Mesaj yaz',()=>openDM(k)),400)}
@@ -225,11 +226,12 @@ const People=(()=>{
     const st=mine?(p?.gm?'🎮 '+p.gm+' oynuyor':STN[ST.me?.st||'on']||'çevrimiçi'):seenTxt(u);
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');
     bg.innerHTML=`<div class="pcard"><button class="sd-x pc-x" data-pc="x" aria-label="Kapat">${ic('x')}</button>${avatar(n,u,u)}<h2${colOf(u)?` style="color:${colOf(u)}"`:''}>${esc(n)}</h2>${p?.h?`<div class="pc-h">@${esc(p.hd||p.h)}</div>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}${bdOf(u)?`<span class="pc-bd${bdToday(u)?' on':''}">🎂 ${bdToday(u)?'Bugün doğum günü!':'Doğum günü: '+bdTxt(bdOf(u))}</span>`:''}
-      <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div>${fr&&!mine?'<button class="lnk pc-md" data-pc="media">🖼️ Medya geçmişi</button>':''}${fr||mine?'<button class="lnk pc-md pc-stm" data-pc="steam" hidden>🎮 Steam profili ve başarımlar</button>':''}</div>`;
+      <div class="pc-a">${mine?'<button class="btn sec" data-pc="edit">Profili düzenle</button>':fr?`<button class="btn sec" data-pc="dm">${ic('chat')}Mesaj</button><button class="btn sec" data-pc="voice">${ic('mic')}Ara</button><button class="btn pri" data-pc="vcall">${ic('video')}Görüntülü</button>`:''}</div>${fr&&!mine?'<button class="lnk pc-md" data-pc="media">🖼️ Medya geçmişi</button>':''}${fr||mine?'<button class="lnk pc-md pc-stm" data-pc="steam" hidden>🎮 Steam profili ve başarımlar</button>':''}${mine?'':isBlk(u)?'<p class="pc-bl">Bu kişiyi engelledin</p><button class="lnk pc-ub" data-pc="unblk">Engeli kaldır</button>':'<button class="lnk pc-blk" data-pc="blk">Engelle</button>'}</div>`;
     document.body.append(bg);let smId='';if(fr||mine)steamOf(u).then(v=>{const b=$('.pc-stm',bg);if(v&&b){smId=v;b.hidden=false}});if(!RM()){$('.pcard',bg).animate([{opacity:0,scale:.86},{opacity:1,scale:1}],{duration:340,easing:'cubic-bezier(.2,1.25,.35,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
     const close=()=>{document.removeEventListener('keydown',kd,true);if(RM()){bg.remove();return}bg.style.pointerEvents='none';$('.pcard',bg).animate([{opacity:1,scale:1},{opacity:0,scale:.92}],{duration:160,fill:'forwards'});bg.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});setTimeout(()=>bg.remove(),190)};
     const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
-    bg.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(e.target===bg||b)close();if(!b)return;const a=b.dataset.pc;
+    let barm=0;bg.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b?.dataset.pc==='blk'&&!barm){barm=1;b.textContent=`Emin misin? ${n} sana yazamaz, arayamaz`;b.classList.add('arm');setTimeout(()=>{if(b.isConnected){barm=0;b.textContent='Engelle';b.classList.remove('arm')}},4000);return}
+      if(e.target===bg||b)close();if(!b)return;const a=b.dataset.pc;if(a==='blk'){block(u,n);return}if(a==='unblk'){unblock(u);return}
       if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u));else if(a==='media'){openChat(dmKey(u));setTimeout(()=>Chat.mediaSheet?.(),450)}else if(a==='steam'&&smId)window.Steam?.show(smId,mine?'':n)});
     setTimeout(()=>$('.pcard button',bg)?.focus(),60)}
   document.addEventListener('click',e=>{const a=e.target.closest('.sb-av .ava[data-u],.ch-ha .ava[data-u],.st-me .ava[data-u],.ch-av .ava[data-u],.ch-tyn[data-u]');if(!a)return;if(a.closest('.ch-selm'))return;/* mesajdaki ve “yazıyor” balonundaki fotoğraf/ad → profil kartı */e.preventDefault();e.stopPropagation();if(!ST.user&&a.closest('.ch-av,.ch-tyn')){toast('Profilleri görmek için giriş yap');return}pcard(a.dataset.u)},true);
@@ -282,7 +284,7 @@ const People=(()=>{
   /* Sayfa canlıyken bildirimi HER ZAMAN kendisi gösterir (push gelmeyebilir: servis kotası, kapalı tarayıcı izni). Push da gelirse aynı etiket
      (tp-dm=<uid> / tp-sohbet=<kod>, sw.js ile aynı) → ikinci bildirim birincinin yerine geçer, çift görünmez. */
   const viaPush=()=>false,ntag=(dm,k)=>'tp-'+(dm?'dm='+otherOf(k):'sohbet='+k).slice(0,59);
-  function incoming(k,m){if(Chat.isMine(m.u))return;const dm=String(k).startsWith('dm:'),dnd=ST.me?.st==='dnd',v=/^Sesli/.test(m.t);
+  function incoming(k,m){if(Chat.isMine(m.u)||isBlk(m.u))return;const dm=String(k).startsWith('dm:'),dnd=ST.me?.st==='dnd',v=/^Sesli/.test(m.t);
     if(m.k==='call'&&/^[A-Z0-9]{6}$/.test(m.c)&&Date.now()-m.at<45e3&&!(C.in&&C.code===m.c)){const n=nameOf(m.u)||m.n||'Biri';
       if(dnd){toast(`Cevapsız ${v?'sesli ':''}arama: ${n} (Rahatsız etmeyin açık)`,'Geri ara',()=>call(k,{voice:v}));return}
       if(dm)return ring(k,m);
@@ -329,6 +331,18 @@ const People=(()=>{
   async function accept(u){try{const f=await Chat.db(),b=f.batch(),ts=FSV().serverTimestamp();b.set(fr(f,me(),u),{s:'ok',at:ts});b.set(fr(f,u,me()),{s:'ok',at:ts});await b.commit();toast(`Artık ${nameOf(u)||'o'} ile arkadaşsınız`,'Mesaj yaz',()=>openDM(u))}
     catch(e){console.warn(e);toast('Kabul edilemedi. İstek geri alınmış olabilir.')}}
   async function drop(u,msg){try{const f=await Chat.db(),b=f.batch();b.delete(fr(f,me(),u));b.delete(fr(f,u,me()));await b.commit();if(msg)toast(msg)}catch(e){console.warn(e);toast('Yapılamadı. İnternetini kontrol et.')}}
+  /* 🚫 engelleme (2026-12-09, kullanıcı: “kişi engelleme getir ve engellenenler listesi”):
+     liste bu cihazda `toplanti:blk` {uid:{n,at}} (Yedekleme'ye girer). Engelleyince arkadaşlık İKİ TARAFTAN silinir → sunucu kuralı
+     (özel mesaj yazmak için arkadaş olmak şart) onun sana yazmasını gerçekten durdurur. Yeniden istek gönderirse sessizce silinir;
+     aramaları çalmaz, bildirimleri gelmez, gruplarda mesajları görünmez. Engeli kaldırmak arkadaşlığı geri getirmez (yeniden ekle). */
+  const blk=()=>lsg('toplanti:blk',{})||{},isBlk=u=>!!u&&!!blk()[u];
+  async function block(u,n){if(!u||u===me())return;const B=blk();B[u]={n:String(n||nameOf(u)||'Biri').slice(0,60),at:Date.now()};lss('toplanti:blk',B);
+    if(RG?.m?.u===u)stopRing();if(ST.friends.has(u))await drop(u);
+    if(String(location.hash).includes(u)||ST.open===dmKey(u))location.hash='';ST.skel='';paint();Chat.refresh?.();
+    toast(`${B[u].n} engellendi`,'Geri al',()=>unblock(u,true))}
+  function unblock(u,quiet){const B=blk();const n=B[u]?.n||nameOf(u)||'Biri';delete B[u];lss('toplanti:blk',B);ST.skel='';paint();Chat.refresh?.();
+    if(!quiet)toast(`${n} engeli kaldırıldı — arkadaş olmak için yeniden ekle`);document.dispatchEvent(new Event('tp-blk'))}
+  const blkList=()=>Object.entries(blk()).map(([u,v])=>({u,n:v.n,at:v.at})).sort((a,b)=>b.at-a.at);
   function addLink(h){ST.tab='friends';lss('toplanti:tab','friends');ST.pendAdd=String(h||'').toLowerCase();ST.pa=null;history.replaceState(null,'','#');home();if(ST.user)resolveAdd()}
   async function resolveAdd(){const h=ST.pendAdd;if(!h||!ST.user)return;try{const u=await resolve(h);ST.pa={u,h}}catch(e){ST.pa={err:e.message,h}}paint()}
   const profLink=()=>location.origin+location.pathname.replace(/index\.html$/,'')+'#ekle='+(ST.me?.h||'');
@@ -543,7 +557,7 @@ const People=(()=>{
     Chat.pop(`<div class="pm ft-m" role="menu" aria-label="${esc(nameOf(u)||'Arkadaş')} etiketleri"><p class="ft-mh">${esc(nameOf(u)||'Arkadaş')} · etiketler</p>${all.map(t=>`<button role="menuitemcheckbox" aria-checked="${cur.has(t)}" data-p="ftgl" data-u="${esc(u)}" data-t="${esc(t)}"><span class="ft-ck" aria-hidden="true">${cur.has(t)?'✓':''}</span>${esc(t)}</button>`).join('')}<form class="ft-new" data-u="${esc(u)}"><input class="in" maxlength="20" placeholder="Yeni etiket" aria-label="Yeni etiket"><button class="btn pri">Ekle</button></form><p class="ft-mh">Sadece sende görünür</p></div>`,anchor,'ftp',false)}
   document.addEventListener('submit',e=>{const f=e.target.closest?.('.ft-new');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const u=f.dataset.u;ftSet(u,v,true);ftMenu(u,$(`.fr[data-fu="${CSS.escape(u)}"] [data-p=ftag]`)||f)});
   function rowFriend(u,s){const p=ST.prof.get(u),n=p?.n||'…';
-    const act=s==='in'?`<button class="sb-ok" data-p="accept" data-u="${esc(u)}">Kabul et</button><button class="sb-ib" data-p="decline" data-u="${esc(u)}" aria-label="Reddet" data-tip="Reddet">${ic('x')}</button>`
+    const act=s==='in'?`<button class="sb-ok" data-p="accept" data-u="${esc(u)}">Kabul et</button><button class="sb-ib" data-p="decline" data-u="${esc(u)}" aria-label="Reddet" data-tip="Reddet">${ic('x')}</button><button class="sb-ib sb-blk" data-p="blkreq" data-u="${esc(u)}" aria-label="Engelle" data-tip="Engelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></button>`
       :s==='out'?`<button class="sb-tx" data-p="cancel" data-u="${esc(u)}">Geri al</button>`
       :`<button class="sb-ib" data-p="ftag" data-u="${esc(u)}" aria-label="${esc(n)} için etiket" data-tip="Etiket"><span aria-hidden="true">🏷</span></button><button class="sb-ib" data-p="dm" data-u="${esc(u)}" aria-label="${esc(n)} ile mesajlaş" data-tip="Mesaj">${pi('msg')}</button><button class="sb-ib" data-p="vcall" data-u="${esc(u)}" aria-label="${esc(n)} kişisini görüntülü ara" data-tip="Görüntülü ara">${ic('video')}</button>`;
     return`<div class="sb-r fr" data-fu="${esc(u)}" data-fs="${s}"><button class="sb-rb" data-p="${s==='ok'?'dm':'noop'}" data-u="${esc(u)}" ${s==='ok'?'':'tabindex="-1"'}><span class="sb-av">${avatar(n,u,u)}${s==='ok'?dot(u):''}</span>
@@ -621,6 +635,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     else if(a==='accept')accept(u);
     else if(a==='addu'){b.disabled=true;watchProf(u);request(u).catch(er=>{console.warn(er);b.disabled=false;toast('İstek gönderilemedi.')})}
     else if(a==='decline')drop(u,'İstek silindi');
+    else if(a==='blkreq')block(u);
     else if(a==='cancel')drop(u,'İstek geri alındı');
     else if(a==='signin')signIn();
     else if(a==='apout')signOut();else if(a==='apre')location.reload();else if(a==='apok'||a==='apno')apDo(u,a==='apok',b);else if(a==='apusers')apUsers();else if(a==='apclose'){AP.uo=false;apHome()}else if(a==='apkick')apKick(u,b.dataset.n,b);else if(a==='apunkick'){const K=new Map(lsg('toplanti:kicked',[]));K.delete(u);lss('toplanti:kicked',[...K]);toast('Geri alındı — yeniden istek bırakırsa onaylayabilirsin');apHome()}
@@ -673,6 +688,6 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
   if(window.TP_DENETIM||location.hostname==='localhost')window.__ap={gate:k=>apPaint(k),admin:l=>{ST.user={uid:ADM};AP.reqs=l;home();apHome()},friends:(me,l)=>{ST.user={uid:me};ST.me={n:'Ben',h:'ben'};for(const[u,n,h]of l){ST.friends.set(u,{s:'ok',at:0});ST.prof.set(u,{n,h})}ST.tab='friends';paint()},AP};
-  return{profOf,steamSet,steamOf,clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
+  return{isBlk,block,unblock,blkList,profOf,steamSet,steamOf,clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
     friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,leave,seenTxt:u=>{try{return seenTxt(u)}catch{return''}},handle:u=>ST.prof.get(u)?.hd||ST.prof.get(u)?.h||'',get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

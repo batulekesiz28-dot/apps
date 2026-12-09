@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10p',d:'10 Aralık 2026',t:'Kişi engelleme',items:[
+      ['🚫','Engelle','Profil kartında, kişi bilgisinde ya da gelen arkadaşlık isteğinde “Engelle”: o kişi sana yazamaz, seni arayamaz, isteği gelmez; gruplarda mesajlarını görmezsin.'],
+      ['📋','Engellenenler listesi','Ayarlar › Engellenenler: kimi ne zaman engellediğini gör, tek dokunuşla engeli kaldır.']]},
     {v:'2026.12.10o',d:'10 Aralık 2026',t:'Daha şık silme',items:[
       ['✨','Yeni silme efektleri','Girdap, erime ve cam kırılması kalktı; yerine sade ve şık üç efekt geldi: kenara kayma, bulanıklaşarak sönme ve kart gibi katlanma. Yanma, yok olma (toz) ve neon TV kaldı.'],
       ['🔥','Yanma akıcı','Yanma artık sonunda takılmadan yumuşakça biter; alev balonun köşelerinden taşmaz. Silinen mesajın yerine gelen satır da yavaşça belirir.']]},

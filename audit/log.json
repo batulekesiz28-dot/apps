@@ -10594,5 +10594,17 @@
     "text": "Denetçi Ray düzeninde kenar çubuğu sekmelerini/düğmesini görünmez sayıyor — önceden de vardı, incelenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Toplantı: şikayetler İngilizceye çevriliyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Şikayetler grubu geri açıldı; yönetici kendi Gemini anahtarlarıyla her şikayetin anlaşılır İngilizcesini görüp kopyalayabiliyor."
+   }
+  ]
  }
 ]

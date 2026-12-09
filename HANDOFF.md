@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-08 (Toplantı hata listesi)
-**Son commit:** LUMEN 3 SN (Mokoko isteği): fener + LUMEN çizilir, ışık titremeden yanar, kamera ışığa dalıp sıcak ışıktan uygulamaya geçer (`lumenOut`); toplam ≈2.9 sn.
+**Son commit:** ŞİKAYETLER + GEMİNİ İNGİLİZCE (Mokoko isteği): Şikayetler grubu geri açık; yönetici `gemini.js` bölmesinden anahtar ekler (sadece cihazda), şikayetlerin altında İngilizce, 📋 English. Test `audit/tp-test/gemini.js`.
+**Önceki commit:** LUMEN 3 SN (Mokoko isteği): fener + LUMEN çizilir, ışık titremeden yanar, kamera ışığa dalıp sıcak ışıktan uygulamaya geçer (`lumenOut`); toplam ≈2.9 sn.
 **Önceki commit:** ALTYAZI: yazı kutusu `.cap-x` (chat.css `.cc-x` ile sınıf çakışması altyazıyı 28px'e sıkıştırıyordu).
 **Önceki commit:** HER AÇILIŞTA LUMEN (kullanıcı isteği): intro.js açılışı yeniden açık, her zaman lumen; testlerde (webdriver) oynamaz.
 **Önceki commit:** SOHBET DUVAR KÂĞIDI KALDIRILDI (kullanıcı isteği): sohbet görünümünde sadece yazı tipi + boyut; eski seçilmiş arka planlar yok sayılıyor.

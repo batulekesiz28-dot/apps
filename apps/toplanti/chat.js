@@ -81,7 +81,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
      kod ve buluttaki mesajlar duruyor, CL_OFF=false yapınca geri gelir. Sorun/öneri yine 📣 Şikayetler grubunda. */
   const CL_OFF=true;
   /* 📣 Şikayetler ve öneriler KAPALI (2026-12-08h, kullanıcı: “şikayet ve öneri grubunu kapa”): listede yok, dinlenmez, bağlantıyla açılmaz; kod ve buluttaki mesajlar duruyor, SIK_OFF=false yapınca geri gelir. */
-  const SIK_OFF=true;
+  /* 2026-12-11: Gemini İngilizce bölmesi için (Mokoko isteği) grup yeniden açık. */
+  const SIK_OFF=false;
   /* 2026-12-08: Şikayetler sadece onaylı hesaplara (kurallar okd()) → misafirin listesinde yok; hesap ancak onaydan sonra setMe ile gelir */
   const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST&&!SIK_OFF)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}
@@ -408,7 +409,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       ${!me&&group?`<div class="ch-av">${last?avatar(nm,m.u,m.u):''}</div>`:''}
       <div class="ch-bw">${!me&&group&&first?`<div class="ch-n" style="color:${nameCol(m.u)}">${esc(nm)}${m.u===ADMU?'<i class="ch-adm" title="Yönetici">Yönetici</i>':''}</div>`:''}
         <div class="ch-b" tabindex="0" aria-label="${esc((me?'Sen':nm)+': '+preview(m))}">${m.rp?`<button class="ch-rp${String(m.rp.i).includes('~')?' ch-rpx':''}" data-ch="jump" data-id="${esc(m.rp.i)}">${String(m.rp.i).includes('~')?`<small class="ch-rpg">👥 Gruptan · özel yanıt</small>`:''}<b style="color:${mine(s.msgs.get(m.rp.i)?.u)?'var(--acc)':nameCol(s.msgs.get(m.rp.i)?.u||m.rp.n||'')}">${esc(m.rp.n||'')}</b><span>${esc(m.rp.t)}</span></button>`:''}
-          ${spWrap(m,game||card?'':0,game?Games.card(m,s.code):card?cardHTML(m,me):hist?histHTML(m,hist):plan?planHTML(s,m,plan):poll?pollHTML(s,m,poll):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${ment(hit(cap(m)))}</span>`:''):`<span class="ch-t">${ment(hit(m.t))}</span>${m.sp?'':vidOf(m.t)?lkvHTML(m):lpHTML(m.t)}`)}${s.code===CL?clChip(m):s.code===SIK?skChip(s,m):''}<span class="ch-meta">${pnOn?'<i class="ch-mk" title="Sabitlendi">📌</i>':''}${stOn?'<i class="ch-mk st" title="Yıldızlı">★</i>':''}${m.ed?'<i class="ch-edl" title="Düzenlendi">düzenlendi</i>':''}${m.sp===2?'<i class="ch-18">18+</i>':''}${hm(m.at)}${me?stat(s,m):''}</span></div>
+          ${spWrap(m,game||card?'':0,game?Games.card(m,s.code):card?cardHTML(m,me):hist?histHTML(m,hist):plan?planHTML(s,m,plan):poll?pollHTML(s,m,poll):gif?`<a class="ch-gw" href="${esc(m.t.trim())}" target="_blank" rel="noopener noreferrer" data-ch="gview" data-id="${esc(m.id)}" aria-label="GIF'i büyük aç"><img src="${esc(m.t.trim())}" alt="GIF" loading="lazy" referrerpolicy="no-referrer"></a>`:m.f?fileHTML(s,m)+(cap(m)?`<span class="ch-t">${ment(hit(cap(m)))}</span>`:''):`<span class="ch-t">${ment(hit(m.t))}</span>${m.sp?'':vidOf(m.t)?lkvHTML(m):lpHTML(m.t)}`)}${s.code===CL?clChip(m):s.code===SIK?skChip(s,m)+skEn(m):''}<span class="ch-meta">${pnOn?'<i class="ch-mk" title="Sabitlendi">📌</i>':''}${stOn?'<i class="ch-mk st" title="Yıldızlı">★</i>':''}${m.ed?'<i class="ch-edl" title="Düzenlendi">düzenlendi</i>':''}${m.sp===2?'<i class="ch-18">18+</i>':''}${hm(m.at)}${me?stat(s,m):''}</span></div>
         ${Object.keys(re).length&&!poll&&!plan?`<div class="ch-re">${Object.entries(re).map(([e,n])=>`<button data-ch="re" data-id="${m.id}" data-e="${e}" class="${mineRe===e?'on':''}" aria-label="${e} ${n}${mineRe===e?', senin tepkin':''}">${e}${n>1?`<i>${n}</i>`:''}</button>`).join('')}</div>`:''}</div>
       <div class="ch-act"><button data-ch="qr" data-id="${m.id}" aria-label="Tepki ver">${ti('smile')}</button><button data-ch="reply" data-id="${m.id}" aria-label="Yanıtla">${ti('reply')}</button></div></div>`}
   /* ── bağlantı önizlemesi (Notlar'daki linkCard gibi; WhatsApp/Discord kartı): mesajdaki ilk adres → kapak, site, başlık, açıklama.
@@ -976,6 +977,11 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const tkOf=s=>s.tk||(s.tk=new Map(get('toplanti:tk:'+s.code,[])));
   function skTake(s,c){const T=tkOf(s),o=T.get(c.id);if(o&&o.at>=c.at)return;T.set(c.id,{on:c.t!=='0',at:c.at});put('toplanti:tk:'+s.code,[...T].slice(-300));sched(s.code,true)}
   const skIs=m=>m&&!m.x&&!/^sikayetbot/.test(m.u||'')&&typeof m.t==='string'&&m.t[0]!==CTL;
+  /* 🇬🇧 Gemini (gemini.js `Gem`): açıkken her şikayetin altında anlaşılır İngilizcesi; çeviri gelince yeniden çizilir */
+  const GM=()=>typeof Gem!=='undefined'?Gem:null;
+  function skEn(m){const g=GM();if(!g||!g.on()||!skIs(m)||!String(m.t||'').trim())return'';const t=g.peek(m.id);
+    if(t)return`<span class="sk-en" lang="en"><b>EN</b>${esc(t)}</span>`;g.en(m.id,m.t).then(x=>{if(x)sched(SIK,true)});return'<span class="sk-en ld" lang="en"><b>EN</b>…</span>'}
+  addEventListener('gem-change',()=>{const b=V.host&&$('.sk-bar',V.host);if(b)b._h='';skPaint();if(V.code===SIK)sched(SIK,true)});
   function skChip(s,m){if(!skIs(m))return'';const on=!!tkOf(s).get(m.id)?.on,adm=!!P()?.isAdm?.();
     if(!adm)return on?'<span class="cl-ap ok"><span>🙋 Yönetici aldı</span></span>':'';
     return`<span class="cl-ap sk">${on?'<span>🙋 Aldın</span>':''}<button type="button" class="${on?'no':''}" data-sk="${on?'drop':'take'}" data-id="${esc(m.id)}">${on?'Bırak':'🙋 Al'}</button><button type="button" class="no" data-sk="done" data-id="${esc(m.id)}">✓ Çözüldü</button>${m.u!==ADMU&&m.u!==uid?`<button type="button" class="no kick" data-sk="kick" data-u="${esc(m.u)}" data-n="${esc(nameOf(m))}">⛔ Kov</button>`:''}</span>`}
@@ -1008,10 +1014,13 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const admQ=m=>!!P()?.isAdm?.()&&!isDM(V.code)&&V.code!==CL&&!mine(m.u)&&m.u!==ADMU&&!/^(claudebot|sikayetbot)/.test(m.u||'');
   function skList(){const s=R.get(SIK);if(!s)return[];const T=tkOf(s),h=hidOf(SIK);return[...s.msgs.values()].filter(m=>skIs(m)&&T.get(m.id)?.on&&!h.has(m.id)).sort((a,b)=>(a.at||0)-(b.at||0))}
   function skPaint(){if(V.code!==SIK||!V.host)return;const b=$('.sk-bar',V.host);if(!b)return;const adm=!!P()?.isAdm?.(),L=adm?skList():[];
-    const h=adm?`<span>🙋 <b>Aldıkların: ${L.length}</b>${L.length?'':' — bir şikayette “🙋 Al”a dokun'}</span>${L.length?'<button type="button" class="cc-b" data-sk="copy">📋 Kopyala</button>':''}${(()=>{const k=[...banOf(room(SIK)).values()].filter(x=>x.on).length;return k?`<button type="button" class="cc-b" data-sk="bans">⛔ Kovulanlar: ${k}</button>`:''})()}`:'';if(b._h===h)return;b._h=h;b.innerHTML=h;b.hidden=!h}
+    const h=adm?`<span>🙋 <b>Aldıkların: ${L.length}</b>${L.length?'':' — bir şikayette “🙋 Al”a dokun'}</span>${L.length?'<button type="button" class="cc-b" data-sk="copy">📋 Kopyala</button>':''}${L.length&&GM()?.on()?'<button type="button" class="cc-b" data-sk="copyen">📋 English</button>':''}<button type="button" class="cc-b" data-sk="gem" aria-label="Gemini İngilizce ayarı">🇬🇧 ${GM()?.on()?'EN açık':'Gemini'}</button>${(()=>{const k=[...banOf(room(SIK)).values()].filter(x=>x.on).length;return k?`<button type="button" class="cc-b" data-sk="bans">⛔ Kovulanlar: ${k}</button>`:''})()}`:'';if(b._h===h)return;b._h=h;b.innerHTML=h;b.hidden=!h}
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-sk]');if(!b)return;e.preventDefault();e.stopPropagation();if(!P()?.isAdm?.())return;const a=b.dataset.sk,id=b.dataset.id;
     if(a==='copy'){const t=skList().map((m,i)=>`${i+1}. ${nameOf(m)}: ${String(m.t||'').trim()}${m.f?` (📎 ${m.f.nm||'ek'})`:''}`).join('\n');navigator.clipboard?.writeText(t).then(()=>toast('📋 Aldığın '+skList().length+' şikayet kopyalandı'),()=>toast('Kopyalanamadı'));return}
     if(a==='bans'){skBanMenu(b);return}
+    if(a==='gem'){GM()?.panel();return}
+    if(a==='copyen'){const L=skList();toast('🇬🇧 İngilizceye çevriliyor…');Promise.all(L.map(m=>GM().en(m.id,m.t))).then(E=>{const t=L.map((m,i)=>`${i+1}. ${E[i]||String(m.t||'').trim()}${m.f?` (attachment: ${m.f.nm||'file'})`:''}`).join('\n');
+      navigator.clipboard?.writeText(t).then(()=>toast('📋 '+L.length+' şikayet İngilizce kopyalandı'),()=>toast('Kopyalanamadı'))});return}
     if(a==='kick'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='⛔ Kov'}},4000);return}skKick(b.dataset.u,b.dataset.n,true);return}
     if(a==='done'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='✓ Çözüldü'}},4000);return}sendCtl(SIK,'X',id,id);toast('✓ Çözüldü — herkesten kaldırıldı');return}
     sendCtl(SIK,'T',id,a==='take'?'1':'0');toast(a==='take'?'🙋 Aldın — yazan kişi görür':'Bıraktın')},true);

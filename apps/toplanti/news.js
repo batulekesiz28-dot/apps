@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10g',d:'10 Aralık 2026',t:'Şikayetlerin İngilizcesi',items:[
+      ['🇬🇧','Şikayetler İngilizce','Şikayetler ve öneriler grubu geri açıldı. Yönetici “🇬🇧 Gemini” ile kendi Gemini anahtarlarını ekler (en fazla 6, sadece o cihazda); her şikayetin altında anlaşılır İngilizcesi görünür, “📋 English” aldığın şikayetleri İngilizce kopyalar.']]},
     {v:'2026.12.10f',d:'10 Aralık 2026',t:'Lumen açılışı 3 saniye',items:[
       ['🏮','Daha kısa, sakin açılış','Fener ve LUMEN yazısı çizilerek gelir, ışık yanıp sönmeden sakince yanar; kamera ışığa dalar ve uygulama o ışığın içinden açılır. Hepsi 3 saniyeden kısa.']]},
     {v:'2026.12.10e',d:'10 Aralık 2026',t:'Altyazı düzeldi',items:[

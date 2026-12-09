@@ -324,3 +324,11 @@ html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:co
 html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,#fff 74%,transparent)}
 html.lk-anim{--hm-a:var(--lk-rp,.72)}
 @media (max-width:640px){.uk-pv .ukm{font-size:11px;padding:4px 7px}}
+@media (max-width:640px){html .sb-h .sb-ray{display:none!important}}
+/* Sade ana ekran (2026-12-10, kullanıcı: “yapay zekâ gibi duran arayüzler, basitleştir”): panel içinde kutu yok — hızlı işlemler düz simge+yazı, süreler düz sayı */
+html .hm-qa,html.uk .hm-qa{background:none;box-shadow:none;padding:10px 6px;border-radius:14px}
+html .hm-qa:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);translate:none}
+html .hm-qa>i{background:none;width:28px;height:28px;color:var(--ink2)}
+html .hm-qa>i svg{width:22px;height:22px}
+html .rc-hs{background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px 0;min-width:76px}
+html .rc-home{gap:18px;align-items:center}

@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10l',d:'10 Aralık 2026',t:'Telefonla giriş ve sade menüler',items:[
+      ['📱','Telefonla giriş','Bilgisayarda “Telefonla giriş”e bas, çıkan karekodu telefonla okut, telefonda “Giriş yap”a dokun — bilgisayarda da hesabın açılır. Oturum şifreli geçer.'],
+      ['🧹','Sade menüler','Sağ tık ve basılı tut menüleri artık emojisiz, her satırda aynı boy simge; daha kolay okunuyor.'],
+      ['🏠','Sade ana ekran','Ana ekrandaki kutular kalktı; daha az kalabalık.']]},
     {v:'2026.12.10k',d:'10 Aralık 2026',t:'Hızlı arama ve silme efektleri',items:[
       ['🔎','Google / YouTube çubuğu','Ana ekranın üstünde (telefonda listenin başında) arama çubuğu: Enter Google’da, Shift+Enter ya da kırmızı düğme YouTube’da arar; adres yazarsan doğrudan açar.'],
       ['🔥','5 yeni silme animasyonu','Herkesten silerken mesaj yanabilir, cam gibi kırılabilir, eriyebilir, girdapta kaybolabilir ya da eski TV gibi kapanabilir. Sohbet görünümü › Silme animasyonu (dokununca önizler; “Rastgele” de var).'],

@@ -38,7 +38,7 @@ html.md3 .sb-tabs button[aria-pressed=true]{background:none;color:var(--acc)}
 html.md3 .sb-tabs button[aria-pressed=true]::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
 /* pencereler ve menüler */
 html.md3 .sh,html.md3 .rc-c{border-radius:28px;background:var(--md-sch);box-shadow:var(--md-e3)}
-html.md3 .ch-pop{border-radius:12px;background:var(--md-sch);box-shadow:var(--md-e2)}
+html.md3 .ch-pop:not(.ch-qr){border-radius:12px;background:var(--md-sch);box-shadow:var(--md-e2)}
 html.md3 .tt-c{border-radius:16px;background:var(--md-sch);box-shadow:var(--md-e3)}
 /* bildirim → snackbar (ters renk) */
 html.md3 .toast{border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:var(--md-e3)}

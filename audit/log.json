@@ -10714,5 +10714,17 @@
     "text": "Kenar çubuğunda “Hesapsız kullanıyorsun” yazısı dar alanda kesiliyor (eskiden beri)."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T19:00:00+03:00",
+  "change": "Telefonla giriş (karekod), sade menüler, Şikayetler kapandı",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Bilgisayarda karekodla giriş eklendi; sağ tık menüleri sadeleşti; Şikayetler grubu kapandı, İngilizce çeviri yöneticinin kendi grubuna taşındı."
+   }
+  ]
  }
 ]

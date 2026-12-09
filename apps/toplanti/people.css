@@ -391,3 +391,24 @@ html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h>.sb-ib+.sb-ib{margin
 /* mini bar kenar çubuğunda sadece telefonda (bilgisayarda ana ekranda) */
 .mbar-sb{display:none}
 @media (max-width:640px){.mbar-sb{display:flex;height:46px;margin:0 0 10px}.hm-x .mbar{display:none}}
+
+/* QR ile giriş (qr.js) */
+.sb-qr{display:block;width:100%;margin-top:6px;padding:8px;font-size:13.5px;color:var(--ink2);text-align:center}.sb-qr:hover{color:var(--ink)}
+.st-in2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qr-sh{max-width:440px}.qr-sh .sh-b{padding-top:6px}
+.qr-d{margin:0 0 14px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.qr-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+.qr-im{width:208px;height:208px;flex:none;padding:10px;border-radius:16px;background:#fff;display:grid;place-items:center;color:#555;transition:opacity .25s}
+.qr-im svg{width:100%;height:100%;display:block}.qr-im svg rect[fill="#ffffff"]{fill:#fff}
+.qr-box.ok .qr-im{opacity:.35}
+.qr-kw{display:grid;gap:4px;text-align:center}.qr-kw small{color:var(--ink3);font-size:12.5px}
+.qr-k{font:650 26px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--ink);user-select:all}
+.qr-s{margin:16px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.qr-alt{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+.qr-st{min-height:20px;margin:10px 0 0;font-size:14px;font-weight:600;color:var(--acc)}
+.qr-dv{display:grid;gap:2px;padding:14px 16px;border-radius:14px;background:var(--sf);margin-bottom:12px}.qr-dv b{font-size:16px}.qr-dv small{color:var(--ink3);font-size:13px}
+.qr-w{margin:0 0 16px;padding:10px 12px;border-radius:12px;background:rgba(255,176,32,.12);color:var(--ink);font-size:13.5px;line-height:1.5}
+.qr-a{display:flex;gap:8px;justify-content:flex-end}.qr-a .btn{min-width:110px}
+.qr-f{display:flex;gap:8px}.qr-f .in{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em;font-size:18px;text-align:center}
+.qr-cb{width:100%;margin-top:10px}.qr-v{width:100%;margin-top:10px;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:cover}
+@media (pointer:coarse){.sb-qr,.qr-a .btn,.qr-f .btn{min-height:44px}}

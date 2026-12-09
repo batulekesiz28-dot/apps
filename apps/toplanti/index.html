@@ -390,12 +390,12 @@ body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cbac
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html[data-motion=off] *{transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261217d">
+<link rel="stylesheet" href="chat.css?v=20261218b">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213i">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261217d">
+<link rel="stylesheet" href="people.css?v=20261218b">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -404,8 +404,8 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="look.css?v=20261217c">
 <link rel="stylesheet" href="trailer.css?v=20261212t">
 <link rel="stylesheet" href="steam.css?v=20261216a">
-<link rel="stylesheet" href="material.css?v=20261213h">
-<link rel="stylesheet" href="uikit.css?v=20261217c">
+<link rel="stylesheet" href="material.css?v=20261218b">
+<link rel="stylesheet" href="uikit.css?v=20261218b">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script>/* Denetim modu (denetim.html çerçevesi, ?denetim): giriş yok sayılır (gerçek hesap kullanılmaz), hatalar en baştan toplanır */
 window.TP_DENETIM=/[?&]denetim/.test(location.search);if(window.TP_DENETIM){window.__dErr=[];const P=(k,m)=>__dErr.push({k,m:String(m||'').slice(0,300),at:Date.now()});
@@ -418,21 +418,22 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
 <script src="notify.js?v=20261210m"></script>
+<script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261210a"></script>
 <script src="lookfx.js?v=20261216a"></script>
 <script src="look.js?v=20261217c"></script>
-<script src="news.js?v=20261217e"></script>
+<script src="news.js?v=20261218b"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261217a"></script>
-<script src="chat.js?v=20261217d"></script>
+<script src="chat.js?v=20261218b"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261213i"></script>
 <script src="backup.js?v=20261212b"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261217d"></script>
+<script src="people.js?v=20261218b"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -1287,9 +1288,10 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
     b.innerHTML=u?`<div class="st-me">${avatar(m?.n||'Sen','me',People.uid)}<div><b>${esc(m?.n||u.displayName||'')}</b><small>${m?.h?'@'+esc(m.h)+' · ':''}${esc(u.email||'')}</small></div><button class="btn sm sec" data-p="prof">Profili düzenle</button></div>
       <span class="lb">Durumun</span><div class="st-l" role="radiogroup" aria-label="Durumun">${People.stOpts.map(([k,n,d])=>`<button role="radio" aria-checked="${st===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
       <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Toplantı'nın Windows uygulaması açıkken hangi oyunda olduğun kendiliğinden arkadaşlarına “🎮 … oynuyor” diye görünür (Discord gibi). Oyun kapanınca kalkar.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
+      <div class="opt" style="margin-top:6px"><div><b>Bilgisayarda giriş yap</b><small>Bilgisayarda Toplantı'yı aç, “Telefonla giriş”e bas, çıkan karekodu bu telefonla okut ya da kodu yaz.</small></div><button class="btn sm sec" data-qrp>Kodu gir</button></div>
       <button class="lnk st-tour" data-tour>🧭 Başlangıç rehberini yeniden göster</button>
       <button class="btn sec st-out" data-p="out2">Çıkış yap</button>`
-     :`<p class="hint">Giriş yapmadan da toplantılara katılabilirsin. Google ile girersen arkadaş ekler, onları doğrudan arar ve özel mesaj yazarsın.</p><button class="btn pri" data-p="signin" style="margin-top:14px">Google ile giriş yap</button>
+     :`<p class="hint">Giriş yapmadan da toplantılara katılabilirsin. Google ile girersen arkadaş ekler, onları doğrudan arar ve özel mesaj yazarsın.</p><div class="st-in2"><button class="btn pri" data-p="signin">Google ile giriş yap</button><button class="btn sec" data-qrpc>Telefonla giriş (karekod)</button></div>
       <label class="lb" for="stNm">Görüneceğin ad</label><input class="in" id="stNm" maxlength="40" autocomplete="name" value="${esc(C.name||'')}" placeholder="Adın">
       <button class="lnk st-tour" data-tour>🧭 Başlangıç rehberini yeniden göster</button>`;
     $('#stNm')?.addEventListener('input',e=>{C.name=e.target.value.trim();lss('toplanti:name',C.name)})}
@@ -1346,7 +1348,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='mic'){Bil.play(L.micOn&&L.raw?'off':'on');micSet(!(L.micOn&&L.raw))}
   else if(a==='cam'){Bil.play(L.cam?'off':'on');camSet(!L.cam)}
   else if(a==='share'){if(L.scr){shareStop();return}
-    Chat.pop(`<div class="pm" role="menu">${canShare?`<button role="menuitem" data-a="scr">${ic('share')}Ekranını paylaş</button>`:''}<button role="menuitem" data-a="wsh">${ic('wt')}Birlikte izle</button><button role="menuitem" data-a="wmu"><span class="pm-e" aria-hidden="true">🎵</span>Herkese müzik aç</button>${Watch.on?`<button role="menuitem" class="dan" data-a="wstop">${ic('x')}${Watch.music?'Müziği kapat':'Birlikte izlemeyi bitir'}</button>`:''}</div>`,b,'pmp',true)}
+    Chat.pop(`<div class="pm" role="menu">${canShare?`<button role="menuitem" data-a="scr">${ic('share')}Ekranını paylaş</button>`:''}<button role="menuitem" data-a="wsh">${ic('wt')}Birlikte izle</button><button role="menuitem" data-a="wmu">${Chat.ti('music')}Herkese müzik aç</button>${Watch.on?`<button role="menuitem" class="dan" data-a="wstop">${ic('x')}${Watch.music?'Müziği kapat':'Birlikte izlemeyi bitir'}</button>`:''}</div>`,b,'pmp',true)}
   else if(a==='scr'){Chat.closePop();shareStart()}
   else if(a==='wsh'){Chat.closePop();Watch.sheet()}
   else if(a==='wmu'){Chat.closePop();Watch.sheet(true)}

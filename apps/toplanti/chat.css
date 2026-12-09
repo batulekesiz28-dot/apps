@@ -1012,3 +1012,14 @@ html.emo-wp .ch-re button i{font-family:var(--fontT)}
 .ch-ests button:hover{color:var(--ink)}
 .ch-ests button[aria-checked=true]{background:var(--bg2,#1b1d24);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 @media (max-width:640px){.ch-ests button{height:38px}}
+/* Menüler tek dil (2026-12-10, kullanıcı: “sağ tıkta çıkanlar yapay zekâ gibi duruyor”): her satırda solda aynı boy çizgi simge + yazı; emoji yok, simge zıplaması yok */
+.ch-qm button{justify-content:flex-start;gap:12px}.ch-qm button>svg.i{order:-1}
+:is(.ch-qm,.pm,.ch-pop.ch-qr>.ch-qa) svg.i{width:19px;height:19px;flex:none;color:var(--ink2);transform:none!important}
+:is(.ch-qm,.pm) :is(.ch-qd,.dan) svg.i{color:inherit}
+.ch-pop.ch-qr>.ch-qa>button{gap:12px}
+.ch-gpb{display:flex;align-items:center;gap:12px}
+.tb-r>span svg.i{width:19px;height:19px;color:var(--ink2)}
+.ch-hb svg.i{width:20px;height:20px}
+.sk-bar .cc-b{display:inline-flex;align-items:center;gap:6px}.sk-bar .cc-b svg.i{width:16px;height:16px}
+.sk-en .en-cp{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px -4px -4px 6px;border-radius:8px;color:var(--ink2);vertical-align:middle}.sk-en .en-cp:hover{background:var(--sf2);color:var(--ink)}.sk-en .en-cp svg.i{width:15px;height:15px}
+@media (pointer:coarse){.sk-en .en-cp{width:36px;height:36px}}

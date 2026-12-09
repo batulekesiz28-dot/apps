@@ -12,7 +12,9 @@ const Look=(()=>{
   const ANIM=[['','Sade'],['aurora','Kutup ışığı'],['yildiz','Yıldızlar'],['dalga','Dalga'],['kabarcik','Kabarcık'],['akis','Renk akışı'],['kar','Kar']];
   /* çizimli (canvas) arka planlar — lookfx.js; fareyle etkileşenler 🖱 */
   /* en iyiden zayıfa sıralı (kullanıcı: “galaksi, ışık hızı, takımyıldızı çok iyi, ateş böceği meh”); ilk TOP tanesi görünür, gerisi “Daha fazla göster”de */
-  const FX=[['galaksi','Galaksi'],['warp','Işık hızı'],['ag','Takımyıldız ağı'],['akim','Rüzgâr akımı'],['ipek','İpek dalgalar'],['retro','Retro ufuk'],
+  const FX=[['galaksi','Galaksi'],['warp','Işık hızı'],['ag','Takımyıldız ağı'],
+    /* 2026-12-10 yeni sahneler (lookfx.js) */['kuzey','Kuzey ışıkları'],['karadelik','Kara delik'],['nebula','Bulutsu'],['kayan','Kayan yıldızlar'],['havai','Havai fişek'],['denizanasi','Denizanası'],['koi','Koi gölü'],['kristal','Kristal'],
+    ['akim','Rüzgâr akımı'],['ipek','İpek dalgalar'],['retro','Retro ufuk'],
     ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['bocek','Ateş böcekleri']];
   /* yazı tipi, köşeler, düğme ve balon stili (2026-12-07) — yazı tipleri Google Fonts'tan sadece seçilince iner (Türkçe harfli olanlar) */
   const FONTS=[['','Sistem',''],['inter','Inter','Inter'],['geist','Geist','Geist'],['manrope','Manrope','Manrope'],['outfit','Outfit','Outfit'],['poppins','Poppins','Poppins'],
@@ -48,7 +50,7 @@ const Look=(()=>{
     fetch(gf(fs,'&text='+encodeURIComponent(tx))).then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkfpv';
       st.textContent=css.replace(/font-family:\s*'([^']+)'/g,(m,f)=>`font-family:'lkpv ${f}'`);document.head.append(st)}).catch(()=>{FPV=0})}
   const pvf=f=>f?`'lkpv ${f}','${f}',`:'';
-  const TOP=8,SADE_TOP=['','aurora','dalga'];let MORE=false;
+  const TOP=11,SADE_TOP=['','aurora','dalga'];let MORE=false;
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
@@ -92,7 +94,7 @@ const Look=(()=>{
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
   let FXH=null;/* imleç takibi: genelde kapalı (kullanıcı tercihi); takımyıldız ağında fare sahnenin kendisi (bir yıldız olur, noktaları iter) → orada varsayılan açık, ayrı anahtarla kapanır (şikayet: “takımyıldızında mouse arka planı hareket ettirmiyor”) */
-  const MXD={ag:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
+  const MXD={ag:1,koi:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
   const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn()});
   function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
@@ -132,14 +134,23 @@ const Look=(()=>{
   function layoutFX(){if(!FXH||document.hidden)return;const W=innerWidth,Hh=innerHeight,ob=[];
     for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect();if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top,r:r.right,b:r.bottom});if(ob.length>90)break}
     LookFX.obs(ob);
-    /* odak: kenar çubuğu ve ana panel(ler) dışındaki en uygun boş alan (sağ/sol/alt/üst) — galaksi yatay elips, geniş-alçak alana da sığar */
-    const sb=document.querySelector('.sb');const sr=sb&&sb.offsetWidth&&sb.getBoundingClientRect().right<W*.6?sb.getBoundingClientRect().right:0;
-    const ps=[...document.querySelectorAll('.hm-x,.hm-x>*,.st-p>:last-child,.lk-set,.onb-c,.wd')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>120&&r.height>40&&r.right>sr&&r.left<W&&r.bottom>0&&r.top<Hh);
-    if(!ps.length||(document.querySelector('.ch-list')&&!document.querySelector('.hm-x'))){LookFX.focus(null);return}
-    const U={l:Math.min(...ps.map(r=>r.left)),r:Math.max(...ps.map(r=>r.right)),t:Math.max(0,Math.min(...ps.map(r=>r.top))),b:Math.min(Hh,Math.max(...ps.map(r=>r.bottom)))};
-    const C=[[U.r,0,W,Hh],[sr,0,U.l,Hh],[sr,U.b,W,Hh],[sr,0,W,U.t]].map(([l,t,r,b])=>({l,t,w:r-l,h:b-t})).filter(c=>c.w>40&&c.h>40).map(c=>({...c,sc:Math.min(c.w,c.h*2.2)})).sort((a,b)=>b.sc-a.sc)[0];
-    if(!C||C.sc<Math.min(W,Hh)*.35){LookFX.focus(null);return}
-    LookFX.focus({x:(C.l+C.w/2)/W,y:(C.t+C.h*(C.h>Hh*.6?.55:.6))/Hh,r:Math.min(.72,C.sc/Math.min(W,Hh)*.5)})}
+    /* odak (2026-12-10, kullanıcı: “galaksi sohbetlerin arkasında kalmasın, kendini ayarlasın”): ekran 2:1 hücrelere bölünür (galaksi yatay elips),
+       arayüzün kapattığı hücreler (kenar çubuğu, başlık, mesaj balonları, yazma çubuğu, paneller, ayarlar…) işaretlenir, en büyük BOŞ kare bulunur →
+       sahne oraya kayar ve o boşluğa sığacak kadar küçülür; hiç yer yoksa soluklaşır (a). Eskiden sadece ana ekranda bakılıyordu, sohbette sağ-ortaya düşüyordu. */
+    const u=Math.max(16,Hh/26),cw=u*2,nc=Math.ceil(W/cw),nr=Math.ceil(Hh/u),G=new Uint8Array(nc*nr),pad=14;
+    for(const el of document.querySelectorAll(FOCSEL)){const r=el.getBoundingClientRect();if(r.width<8||r.height<8||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;
+      const c0=Math.max(0,Math.floor((r.left-pad)/cw)),c1=Math.min(nc-1,Math.floor((r.right+pad-1)/cw)),r0=Math.max(0,Math.floor((r.top-pad)/u)),r1=Math.min(nr-1,Math.floor((r.bottom+pad-1)/u));
+      for(let y=r0;y<=r1;y++)G.fill(1,y*nc+c0,y*nc+c1+1)}
+    const D=new Uint16Array(nc*nr),P0=LF.p;let best=0,bx=0,by=0,bd=1e9;
+    for(let y=0;y<nr;y++)for(let x=0;x<nc;x++){const i=y*nc+x;if(G[i])continue;const s=D[i]=x&&y?1+Math.min(D[i-1],D[i-nc],D[i-nc-1]):1;if(s<best)continue;
+      /* eşitlikte bir önceki yere en yakın kare (galaksi zıplamasın) */
+      const cx=(x-s/2+1)*cw,cy=(y-s/2+1)*u,d=P0?Math.hypot(cx-P0.x,cy-P0.y):Math.hypot(cx-W*.72,cy-Hh*.5);if(s>best||d<bd){best=s;bx=x;by=y;bd=d}}
+    const m=Math.min(W,Hh);if(!best){LookFX.focus({x:.5,y:.5,r:.2,a:.25});return}
+    /* galaksi eğik elips: yarı genişlik ≈ .96r, yarı yükseklik ≈ .58r → 2:1 kutuya r ≤ .86·kenar sığar */
+    const cx=(bx-best/2+1)*cw,cy=(by-best/2+1)*u,rad=best*u*.82;LF.p={x:cx,y:cy};
+    LookFX.focus({x:cx/W,y:cy/Hh,r:Math.min(.72,rad/m),a:clamp01(rad/(m*.24))})}
+  const LF={p:null},clamp01=x=>Math.max(.28,Math.min(1,x));
+  const FOCSEL='.sb,.ch-hd,.hm-top,.ch-m .ch-b,.ch-e,.ch-day span,.ch-f,.ch-nm,.ch-rp,.hm-x,.st-p>:last-child,.st-n,.lk-set,.onb-c,.wd,.dock,.cisl,.sh-bg>*';
   setInterval(layoutFX,450);addEventListener('resize',()=>setTimeout(layoutFX,60));document.addEventListener('scroll',()=>{clearTimeout(PT.st);PT.st=setTimeout(layoutFX,60)},{passive:true,capture:true});
   /* Görünüm › Hareket değişince çizimli arka plan yeniden başlasın/dursun */
   new MutationObserver(()=>{if(cfg.anim&&document.body)bgLayer()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});

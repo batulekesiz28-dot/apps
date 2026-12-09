@@ -1,3 +1,5 @@
+**Toplantı arka plan odağı (2026-12-10):** Galaksi gibi tek merkezli sahneler (galaksi, kara delik, kristal) arayüzün ARKASINDA KALMAZ: ekrandaki en büyük boş alana kayar, sığacak kadar küçülür, hiç yer yoksa soluklaşır (look.js `layoutFX` boş kare bulucu). Sohbette de geçerli (kullanıcı: “galaksi sohbetlerin arkasında kalmasın, kendini ayarlasın”).
+
 **Toplantı özel arayüz stilleri (2026-12-10):** Yeni arayüz stili sadece renk/köşe/yazı tipi jetonu olamaz (kullanıcı: “aynı UI'yi alıp rengini değiştirme”). Her stil en az şunları kendine göre değiştirir: zemin sahnesi (`.shell::before/::after`), kenar çubuğu ve başlık, mesaj balonunun biçimi, yazma çubuğu, ana ekran paneli ve yeni mesajın giriş hareketi (chat.js `NA`). **Sadece 4 stil var (kullanıcı kararı 2026-12-10, önceki “Kalsın” kararının yerine):** Material (`md3`), Klasik masaüstü (`retro`), Piksel, Terminal. Vibe, Su, Brütal, Defter, Klasik, Cam, Akıcı, Yumuşak gölge, Pastel, Akış, Yüzen, Odak SİLİNDİ — geri getirme; kayıtlı eski seçim Material’e döner (look.js `uiOf`, index.html <head>). Kenar çubuğu Ray’i stil değil, ayrı aç/kapa olarak duruyor.
 
 

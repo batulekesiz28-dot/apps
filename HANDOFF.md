@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-10 (Toplantı: arayüz stilleri 4'e indi)
-**Son commit:** Toplantı 2026.12.10v — sadece Material, Klasik masaüstü, Piksel, Terminal kaldı (kullanıcı kararı, KARARLAR). Diğer 12 stil uikit.css/look.js/chat.js'ten silindi; eski seçim Material'e döner. Uygulama içi tarayıcıda 4 stil + eski seçim denendi.
+**Son güncelleme:** 2026-12-10 (Toplantı: 8 yeni arka plan + galaksi boşluğa yerleşir)
+**Son commit:** Toplantı 2026.12.10w — lookfx.js'e Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü, Kristal; look.js `layoutFX` en büyük boş alanı bulup galaksi/kara delik/kristali oraya taşır (sohbette de). Uygulama içi tarayıcıda koyu/açık denendi, kare başı ≤5 ms.
+**Önceki commit:** Toplantı 2026.12.10v — sadece Material, Klasik masaüstü, Piksel, Terminal kaldı (kullanıcı kararı, KARARLAR). Diğer 12 stil uikit.css/look.js/chat.js'ten silindi; eski seçim Material'e döner. Uygulama içi tarayıcıda 4 stil + eski seçim denendi.
 **Önceki commit:** 2026.12.10u — Vibe, Su, Klasik masaüstü, Brütal, Defter + Piksel yenilendi (sonradan çoğu silindi).
 **Önceki commit:** Açık temada sohbet renkleri (kart/saat `currentColor` türetme, `html.lk-light:not(.uk) .ch-b`)
 **Önceki commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği.

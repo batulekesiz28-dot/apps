@@ -7,6 +7,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10w',d:'10 Aralık 2026',t:'8 yeni canlı arka plan',items:[
+      ['🌌','Yeni sahneler','Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü ve Kristal. Ayarlar › Kişiselleştir › Arka plan. Boş bir yere dokun ya da basılı tut, sahne tepki versin.'],
+      ['🪐','Galaksi yazıların arkasına geçmiyor','Galaksi, kara delik ve kristal ekrandaki en geniş boş yere kendiliğinden kayıyor, sığacak kadar küçülüyor. Sohbette de mesajların arkasına geçmiyor.']]},
     {v:'2026.12.10v',d:'10 Aralık 2026',t:'Daha az, daha net arayüz',items:[
       ['🧹','Arayüzler sadeleşti','Ayarlar › Kişiselleştir › Stiller artık 4 seçenek: Material, Klasik masaüstü, Piksel ve Terminal. Diğerlerini seçtiysen kendiliğinden Material’e döner.']]},
     {v:'2026.12.10u',d:'10 Aralık 2026',t:'Bambaşka arayüzler',items:[

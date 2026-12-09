@@ -10928,5 +10928,39 @@
     "text": "Bu bilgisayarda Playwright kurulu değil; python3 audit/run.py çalıştırılamadı."
    }
   ]
+ },
+ {
+  "at": "2026-12-10",
+  "change": "Toplantı: 8 yeni canlı arka plan (Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü, Kristal). Galaksi artık sohbetlerin ve panellerin arkasına geçmiyor: en geniş boş yere kayıp küçülüyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Galaksi sohbet açıkken mesaj balonlarının arkasına düşüyordu",
+    "fix": "Boş alan bulucu: galaksi en büyük boş yere geçer, sığmazsa küçülür ve soluklaşır"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kara delik küçük boşlukta çok sönüktü",
+    "fix": "Disk ışıltısı eklendi, parlaklık artırıldı"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Bulutsu bulutları üst üste binince griye dönüyordu",
+    "fix": "Beyaz merkezsiz renkli sis dokusu"
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Playwright yok: run.py çalışmadı; denetim.html (bilgisayar+telefon) ile tarandı. JS hatası yok; kalan bulgular eskiden beri var (Kişiselleştir İleri, tanıtım Geç, rehber balonu düğmeleri kapatıyor)"
+   }
+  ]
  }
 ]

@@ -10,7 +10,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  S.set('toplanti/ENGLSH/msgs/aaaaaaaaaaaa2',{u:ADM.uid,n:ADM.name,t:'telefonda ayarlar sayfası taşıyor yana kayıyor',at:{__ts:now-4*60e3},re:{}});
  const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:800},permissions:['clipboard-read','clipboard-write']});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
+ await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit|mymemory/,r=>r.abort());
  const used=[],bodies=[];
  await ctx.route(/generativelanguage\.googleapis\.com/,async r=>{const u=r.request().url(),k=r.request().headers()['x-goog-api-key'];
    if(/\/models\?/.test(u))return r.fulfill({json:{models:[{name:'models/gemini-9.0-flash',supportedGenerationMethods:['generateContent']}]}});
@@ -26,7 +26,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  for(const k of ['AIzaKOTAxxxxxxxxxxxxxxxxxxxxxxxxxxxxx','AIzaIYIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx']){await p.fill('.gm-f input',k);await p.click('.gm-f button');await p.waitForTimeout(200)}
  ok(await p.locator('.gm-l li code').count()===2,'iki anahtar listede (maskeli: '+await p.locator('.gm-l li code').first().innerText()+')');
  ok(!(await p.locator('.gm-l').innerText()).includes('AIzaIYIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),'anahtar tam gösterilmiyor');
- await p.click('[data-gmn=test]');await p.waitForTimeout(3000);ok(/Çalışıyor/.test(await p.locator('.gm-m').innerText()),'Dene: '+await p.locator('.gm-m').innerText());
+ await p.click('[data-gmn=test]');await p.waitForTimeout(3000);ok(/çalışıyor/i.test(await p.locator('.gm-m').innerText()),'Dene: '+await p.locator('.gm-m').innerText());
  ok(used[0].startsWith('AIzaKOTA')&&used.includes('AIzaIYIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),'kotası dolan anahtardan sonrakine geçti');
  await p.keyboard.press('Escape');await p.waitForTimeout(300);ok(await p.locator('.gm-sh').count()===0,'Esc kapatır');
  await p.waitForTimeout(1500);const en=await p.locator('.sk-en').allInnerTexts();

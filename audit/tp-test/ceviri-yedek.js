@@ -1,0 +1,33 @@
+// İngilizce çeviri hiç takılmasın: anahtar yok → Google Çeviri; AQ. anahtar başlıkla 401 → ?key= ile Gemini; Gemini tamamen 401 → Google Çeviri (hızlı).
+// node audit/tp-test/ceviri-yedek.js   (python3 -m http.server 8811, depo kökünden) — servisler sahte (route)
+const {chromium}=require('playwright');const FF=require('./fakefs.js');
+const U0='http://localhost:8811/apps/toplanti/';
+const ADM={uid:'dRjhSBDffhR8NsPgEnqcB2NVtL83',name:'Fluxus'};
+let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
+const run=async(b,name,key,mode)=>{const S=FF.store(),now=Date.now();
+ S.set('toplanti_ok/'+ADM.uid,{at:{__fv:'ts'}});S.set('toplanti_users/'+ADM.uid,{n:ADM.name,h:'fluxus',on:now});
+ S.set('toplanti/ENGLSH/msgs/aaaaaaaaaaaa1',{u:ADM.uid,n:ADM.name,t:'ekran paylaşınca ses gitmiyo',at:{__ts:now-5*60e3},re:{}});
+ S.set('toplanti/ENGLSH/msgs/aaaaaaaaaaaa2',{u:ADM.uid,n:ADM.name,t:'ayarlar sayfası taşıyor',at:{__ts:now-4*60e3},re:{}});
+ const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit|mymemory/,r=>r.abort());
+ const hit={gtx:0,gem:[],vx:0};
+ await ctx.route(/translate\.googleapis\.com/,r=>{hit.gtx++;const q=new URL(r.request().url()).searchParams.get('q');r.fulfill({headers:{'access-control-allow-origin':'*'},json:[[['GT: '+q,q]]]})});
+ await ctx.route(/aiplatform\.googleapis\.com/,r=>{hit.vx++;r.fulfill({status:401,json:{error:{message:'nope'}}})});
+ await ctx.route(/generativelanguage\.googleapis\.com/,async r=>{const u=r.request().url(),h=r.request().headers()['x-goog-api-key'];
+   if(/\/models\?/.test(u))return r.fulfill({json:{models:[{name:'models/gemini-9.0-flash',supportedGenerationMethods:['generateContent']}]}});
+   const via=h?'h':/[?&]key=/.test(u)?'q':'-';hit.gem.push(via);
+   if(mode==='all401'||(mode==='q'&&via==='h'))return r.fulfill({status:401,json:{error:{message:'Request had invalid authentication credentials. Expected OAuth 2 access token',status:'UNAUTHENTICATED'}}});
+   const arr=JSON.parse(JSON.parse(r.request().postData()).contents[0].parts[0].text);r.fulfill({json:{candidates:[{content:{parts:[{text:JSON.stringify(arr.map(t=>'GM: '+t))}]}}]}})});
+ await p.addInitScript(k=>{for(const [a,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"'],['toplanti:engrp','"ENGLSH"']])localStorage.setItem(a,v);if(k)localStorage.setItem('toplanti:gemk',JSON.stringify([k]))},key);
+ await S.attach(p,ADM);const t0=Date.now();await p.goto(U0+'#sohbet=ENGLSH');
+ await p.waitForFunction(()=>document.querySelectorAll('.sk-en:not(.ld)').length>=2,null,{timeout:20000}).catch(()=>{});
+ const en=await p.locator('.sk-en:not(.ld)').allInnerTexts(),ms=Date.now()-t0;
+ const r={en:en.map(t=>t.replace(/\s+/g,' ').trim()),ms,hit,errs};await ctx.close();return r};
+(async()=>{const b=await chromium.launch();
+ let r=await run(b,'anahtarsız','',null);
+ ok(r.en.length>=2&&r.en.every(t=>/GT: /.test(t)),'anahtar yok → Google Çeviri: '+r.en.join(' | '));ok(!r.hit.gem.length,'anahtarsızken Gemini denenmedi');ok(!r.errs.length,'JS hatası yok '+r.errs.join('|'));
+ r=await run(b,'AQ ?key','AQ.Ab8RN6testtesttesttesttesttest','q');
+ ok(r.en.length>=2&&r.en.every(t=>/GM: /.test(t)),'AQ anahtar başlıkla 401 → ?key= ile Gemini çevirdi: '+r.en.join(' | '));ok(r.hit.gem.includes('h')&&r.hit.gem.includes('q'),'önce başlık sonra ?key= denendi '+r.hit.gem.join(','));
+ r=await run(b,'hepsi 401','AQ.Ab8RN6testtesttesttesttesttest','all401');
+ ok(r.en.length>=2&&r.en.every(t=>/GT: /.test(t)),'Gemini tamamen reddetti → Google Çeviri: '+r.en.join(' | '));ok(r.hit.vx>=1,'Vertex yolu da denendi');ok(r.ms<8000,'çeviri hızlı geldi ('+r.ms+' ms, sayfa yükleme dahil)');ok(!r.errs.length,'JS hatası yok '+r.errs.join('|'));
+ await b.close();console.log(bad?`✗ ${bad} hata`:'✓ hepsi geçti');process.exit(bad?1:0)})();

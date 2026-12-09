@@ -10840,5 +10840,17 @@
     "text": "Parlaklığı artırınca sayfa artık gri/beyaz olmuyor, sadece hafifçe aydınlanıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "İngilizce çeviri her zaman geliyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Gemini çalışmazsa ya da anahtar yoksa İngilizce çeviri anında Google Çeviri ile yapılıyor."
+   }
+  ]
  }
 ]

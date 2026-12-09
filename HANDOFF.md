@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-09 (Toplantı: QR giriş, sade menüler, İngilizce grubu)
-**Son commit:** 2026.12.10s — parlaklık %130'da sayfayı beyazlatmıyor.
+**Son commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği, AQ anahtar için ?key= ve Vertex yolu, takılan “…” yeniden denenir.
+**Önceki commit:** 2026.12.10s — parlaklık %130'da sayfayı beyazlatmıyor.
 **Önceki commit:** 2026.12.10r — saydam arka planlar, DM listeden kaldırma + cihazlar arası, grup silme yeniden budama, okunmamış rozeti eşitleme.
 **Önceki commit:** 2026.12.10q — Gemini İngilizce: birebir çeviri istemi, toplu istek, düşünme kapalı, JSON şema, yeni önbellek.
 **Önceki commit:** Kişi engelleme (`People.block/unblock`, `toplanti:blk`, Ayarlar › Engellenenler `eng`)

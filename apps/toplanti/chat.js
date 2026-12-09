@@ -1105,9 +1105,12 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const enIs=m=>m&&!m.x&&!m.k&&!m.g&&typeof m.t==='string'&&m.t[0]!==CTL&&!!m.t.trim();
   function enLine(m){const g=GM();if(!g||!g.on()||!enIs(m))return'';const t=g.peek(m.id);
     if(t)return`<span class="sk-en" lang="en"><b>EN</b>${esc(t)}<button type="button" class="en-cp" data-enc="${esc(m.id)}" aria-label="İngilizcesini kopyala" data-tip="Kopyala">${ti('paste')}</button></span>`;
-    const c=V.code;g.en(m.id,m.t).then(x=>{if(x&&isEn(c))sched(c,true)});return'<span class="sk-en ld" lang="en"><b>EN</b>…</span>'}
+    const c=V.code;g.en(m.id,m.t).then(x=>{if(x){if(isEn(c))sched(c,true);return}
+      /* çeviri gelmediyse kendiliğinden yeniden dene (5, 15, 40 sn) — “…” takılı kalmasın */
+      const n=ENR.get(m.id)|0;if(n<3){ENR.set(m.id,n+1);setTimeout(()=>{if(isEn(V.code))sched(V.code,true)},[5e3,15e3,40e3][n])}});return'<span class="sk-en ld" lang="en"><b>EN</b>…</span>'}
+  const ENR=new Map();
   function enPaint(){if(!isEn(V.code)||!V.host)return;const b=$('.en-bar',V.host);if(!b)return;const on=!!GM()?.on(),n=list(room(V.code)).filter(enIs).length;
-    const h=`<span><b>İngilizce</b> — mesajların altında; dışarıdan şikayeti buraya da yapıştırabilirsin</span>${on&&n?`<button type="button" class="cc-b" data-en="all">${ti('paste')}Hepsini kopyala</button>`:''}<button type="button" class="cc-b" data-en="gem">${ti('gear')}${on?'Gemini açık':'Gemini anahtarı'}</button>`;
+    const h=`<span><b>İngilizce</b> — mesajların altında; dışarıdan şikayeti buraya da yapıştırabilirsin</span>${on&&n?`<button type="button" class="cc-b" data-en="all">${ti('paste')}Hepsini kopyala</button>`:''}<button type="button" class="cc-b" data-en="gem">${ti('gear')}${on?'Çeviri açık':'Çeviri kapalı'}</button>`;
     if(b._h===h)return;b._h=h;b.innerHTML=h;b.hidden=false}
   /* 2026-12-10 (kullanıcı: “Şikayetler'i kaldır, Mokoko ile Cryptic İngilizce grubuna, sadece benimle; adı Şikayet ve Öneriler”):
      grup adı `ENT`; yönetici açılınca `enInvite` arkadaşlarından adı/kullanıcı adı `ENM`'ye uyanlara BİR KEZ özel mesajla davet kartı yollar (`toplanti:eninv`),

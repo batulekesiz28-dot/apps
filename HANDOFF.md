@@ -5,12 +5,12 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-10 (Toplantı: her arka planda zirve + galaksi büyüdü)
-**Son commit:** Toplantı 2026.12.10.02 — basılı tut zirvesi her arka planda: sade (CSS) arka planlar look.js `HZ` + look.css `--hz`/`.lk-hz`; zayıf sahneler güçlendi; galaksi/fcs/retro en küçük boyut (apps/toplanti/CLAUDE.md ek 72). Başsız Chrome'da 26 arka plan denendi; açık tema + gerçek cihaz DENENMEDİ.
+**Son güncelleme:** 2026-12-10 (Toplantı: mini karakterler piksel oyun görünümü)
+**Son commit:** Toplantı 2026.12.10.03 — mini karakterler piksel oyun görünümü (varsayılan; Yumuşak seçenek), dikenli saç + rüzgârda atkı, dans/zıplama/el sallama/hapşırma/kuyruk kovalama/kaşınma/sıkılma, balon ifadeler (apps/toplanti/CLAUDE.md ek 73). Başsız Chrome PC+telefon denendi; gerçek cihaz DENENMEDİ.
+**Önceki commit:** Toplantı 2026.12.10.02 — basılı tut zirvesi her arka planda: sade (CSS) arka planlar look.js `HZ` + look.css `--hz`/`.lk-hz`; zayıf sahneler güçlendi; galaksi/fcs/retro en küçük boyut (apps/toplanti/CLAUDE.md ek 72). Başsız Chrome'da 26 arka plan denendi; açık tema + gerçek cihaz DENENMEDİ.
 **Önceki commit:** Toplantı 2026.12.10.01 — mini karakterler baştan: vektör chibi çizim, yaylı iskelet, fayda puanlı etkinlik planları, gerçekçi uyku/uyanma, Besle/Uyut düğmeleri yok (apps/toplanti/CLAUDE.md “ek 71”). Başsız Chrome'da PC+telefon, uyku/uyanma, sürükle, menü, RM denendi; gerçek cihaz DENENMEDİ.
 **Önceki commit (main):** 2026.12.09.29 basılı tut zirve/geri dönüş + kara delik (ek 70).
 **Önceki commit:** Yenilikler tarihleri düzeltildi + tarih kuralı (`TZ=Europe/Istanbul date`).
-**Önceki commit:** Sağ tık › Widget ekle 60 ms gecikme; widgets.js `RO` (Ray'de widget kayması).
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
 - **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.

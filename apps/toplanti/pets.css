@@ -54,3 +54,4 @@
 }
 @media(prefers-reduced-motion:reduce){.mk-chips button,.mk-sw button{transition:none}}
 html[data-motion=off] .mk-chips button,html[data-motion=off] .mk-sw button{transition:none}
+.mk-c.px{image-rendering:pixelated}

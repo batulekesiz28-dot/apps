@@ -88,7 +88,7 @@ const Look=(()=>{
     const V={'--bg':bg,'--bg2':bg2,'--ink':ink,'--ink2':a(.76),'--ink3':a(.6),'--sf':a(.06+f*.0),'--sf2':a(.1),'--sf3':a(.15),'--line':a(.09+f*.03),'--line2':a(.17),'--acc':ac,'--acc-ink':lum(ac)>.18?'#0B0C10':'#FFFFFF',/* açık zeminde hata/başarı yazısı okunsun (2026-12-10w) */'--err':mix('#FF7378','#B4232A',f),'--ok':mix('#3DDC84','#167A43',f)};
     for(const k in V)st.setProperty(k,V[k],'important');st.colorScheme=f>.5?'light':'dark';root.dataset.theme=f>.5?'light':'dark';root.classList.toggle('lk-light',f>.5);
     let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=bg;
-    st.filter='';st.setProperty('--lk-br',cfg.br&&Math.abs(cfg.br-1)>.01?cfg.br:1);
+    st.filter='';st.setProperty('--lk-br',cfg.br&&Math.abs(cfg.br-1)>.01?cfg.br:1);root.classList.toggle('lk-fl',(cfg.ab||0)>0||!!(cfg.br&&Math.abs(cfg.br-1)>.01));
     try{window.LookFX?.pal({acc:ac,ink,bg,light:f>.5})}catch{}st.setProperty('--lk-ao',cfg.ao??1);st.setProperty('--lk-dn',cfg.ad??1);st.setProperty('--lk-rp',cfg.rp??.5);st.setProperty('--lk-bl',(cfg.ab??0)+'px');
     const F=fam(cfg.ff);fontLink('lkfont',F?gf([F]):'');if(F)st.setProperty('--fontT',`"${F}",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`,'important');else st.removeProperty('--fontT');
     {const u=uiOf(),U=UIS.find(x=>x[0]===u);root.dataset.lkUi=u;root.classList.toggle('uk',u!=='klasik'&&u!=='md3');root.classList.toggle('uk-ff',!!F);
@@ -99,7 +99,7 @@ const Look=(()=>{
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
   let FXH=null;/* imleç takibi: genelde kapalı (kullanıcı tercihi); takımyıldız ağında fare sahnenin kendisi (bir yıldız olur, noktaları iter) → orada varsayılan açık, ayrı anahtarla kapanır (şikayet: “takımyıldızında mouse arka planı hareket ettirmiyor”) */
   const MXD={ag:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
-  const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn()});
+  const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn(),bl:cfg.ab||0}); /* bl: bulanıkken tuval düşük çözünürlükte çizilir (zaten bulanık görünecek → çok daha az iş) */
   function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
     if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;

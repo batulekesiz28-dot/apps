@@ -173,7 +173,7 @@ const LookFX=(()=>{
     /* 2026-12-08j: imlecin altındaki enerji küresi + halkalar kaldırıldı (kullanıcı: “bu topu kaldır”) — sadece sahnenin kendi tepkisi kalır */}
   /* ── döngü ── */
   const H=new Set();let raf=0,last=0;
-  function size(S){const r=S.cv.getBoundingClientRect(),low=SC[S.n].low||1,dpr=S.thumb?Math.min(2,devicePixelRatio||1):Math.min(1.5,devicePixelRatio||1)/low;
+  function size(S){const r=S.cv.getBoundingClientRect(),low=SC[S.n].low||1,dpr=S.thumb?Math.min(2,devicePixelRatio||1):Math.min(1.5,devicePixelRatio||1)/low/(1+(S.bl||0)/4);
     const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(w===S.w&&h===S.h&&S.dpr===dpr)return false;S.w=w;S.h=h;S.dpr=dpr;S.cv.width=Math.max(1,Math.round(w*dpr));S.cv.height=Math.max(1,Math.round(h*dpr));S.c.setTransform(dpr,0,0,dpr,0,0);S.rect=r;return true}
   function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,st=still();
     for(const S of H){if(!S.cv.isConnected){H.delete(S);continue}if(S.thumb&&now-S.lt<33)continue;const sdt=S.thumb?Math.min(.06,(now-(S.lt||now))/1000):dt;S.lt=now;
@@ -186,8 +186,10 @@ const LookFX=(()=>{
   const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
   document.addEventListener('visibilitychange',kick);
   function mount(cv,n,o={}){if(!SC[n]||!cv)return{stop(){},set(){}};for(const S of H)if(S.cv===cv)H.delete(S);
-    const S={cv,c:cv.getContext('2d'),n,sp:o.sp??1,dn:o.dn??1,mx_on:o.mx!==false,thumb:!!o.thumb,mx:0,my:0,w:0,h:0,ok:0,lt:0};H.add(S);kick();
-    return{stop(){H.delete(S)},set(x){if('sp'in x)S.sp=x.sp;if('dn'in x&&x.dn!==S.dn){S.dn=x.dn;S.ok=0}if('mx'in x)S.mx_on=x.mx!==false;kick()}}}
+    const S={cv,c:cv.getContext('2d'),n,sp:o.sp??1,dn:o.dn??1,bl:o.bl||0,mx_on:o.mx!==false,thumb:!!o.thumb,mx:0,my:0,w:0,h:0,ok:0,lt:0};H.add(S);kick();
+    /* ekran kartı belleği dolunca tarayıcı tuvali boşaltabilir (arka plan “yok oluyordu”) → geri gelince sahne baştan kurulur */
+    if(!cv._lr){cv._lr=1;cv.addEventListener('contextrestored',()=>{for(const X of H)if(X.cv===cv){X.ok=0;X.w=0}kick()})}
+    return{stop(){H.delete(S)},set(x){if('sp'in x)S.sp=x.sp;if('dn'in x&&x.dn!==S.dn){S.dn=x.dn;S.ok=0}if('mx'in x)S.mx_on=x.mx!==false;if('bl'in x)S.bl=x.bl||0;kick()}}}
   addEventListener('resize',kick);
   /* look.js verir: engeller (ekran koordinatlı dikdörtgenler) ve odak (arayüzün kapatmadığı en geniş boş alanın merkezi, 0..1) */
   function setObs(a){OB=Array.isArray(a)?a:[]}

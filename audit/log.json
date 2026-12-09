@@ -10970,5 +10970,62 @@
         "text": "Tanıtım filmi kapalıyken “Hemen başla / Tekrar izle” düğmeleri görünmez ama tıklanabilir (önceden de vardı)"
       }
     ]
+  },
+  {
+    "at": "2026-12-09T19:37:46",
+    "change": "Toplantı: hareketli arka planlar akıcı — Klasik'te ve diğer stillerde takılma giderildi, Kutup ışığı/Renk akışı 6 kare/sn'den akıcıya çıktı, ekran kartı belleği dolunca kaybolan arka plan geri geliyor",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Hareketli arka plan katmanında her karede tam ekran filtre çalışıyordu (bulanıklık 0 olsa bile)",
+        "fix": "Filtre sadece bulanıklık/parlaklık seçiliyse"
+      },
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Klasik'te açılan her pencere arkasını her karede bulanıklaştırıyordu (16 kare/sn)",
+        "fix": "Hareketli zeminde örtüler bulanıklaştırmıyor (54 kare/sn)"
+      },
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Kutup ışığı ve Renk akışı ekranın 1,6 katı katmanı her karede 40–80px bulanıklaştırıyordu",
+        "fix": "Filtresiz yumuşak renk lekeleri"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Ana ekran kartları hareketli zemini her karede yeniden bulanıklaştırıyordu",
+        "fix": "Biraz daha dolu düz zemin"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Ekran kartı belleği dolunca tuval boşalıp arka plan kayboluyordu",
+        "fix": "Tuval geri gelince sahne baştan kurulur"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "open",
+        "text": "Arka plan bulanıklığı ayarı açıkken hâlâ ağır (tuval düşük çözünürlükte çizilerek hafifletildi)"
+      }
+    ]
   }
 ]

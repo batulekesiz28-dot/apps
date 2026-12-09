@@ -14,13 +14,15 @@ html.lk-anim .shell,html.lk-anim body{background:transparent}
 html.lk-anim{background:var(--bg)}
 .lkbg::before,.lkbg::after{content:"";position:absolute;pointer-events:none}
 /* kutup ışığı */
-.lkbg.a-aurora::before{inset:-30%;background:radial-gradient(40% 32% at 30% 30%,var(--c1),transparent 70%),radial-gradient(36% 28% at 72% 40%,var(--c2),transparent 70%),radial-gradient(44% 30% at 50% 78%,var(--c3),transparent 70%);opacity:var(--o);filter:blur(40px);animation:lkAur 26s ease-in-out infinite alternate}
-.lkbg.a-aurora::after{inset:-30%;background:radial-gradient(30% 24% at 60% 20%,var(--c3),transparent 70%),radial-gradient(34% 26% at 20% 70%,var(--c1),transparent 70%);opacity:calc(var(--o)*.8);filter:blur(50px);animation:lkAur 34s ease-in-out -12s infinite alternate-reverse}
+/* filtre YOK (2026-12-10x): ekranın 1,6 katı katmanı her karede 40–50px bulanıklaştırmak 6 kare/sn'ye düşürüyordu; lekelerin kendisi yumuşak geçişli */
+.lkbg.a-aurora::before{inset:-30%;background:radial-gradient(42% 34% at 30% 30%,var(--c1),transparent 72%),radial-gradient(38% 30% at 72% 40%,var(--c2),transparent 72%),radial-gradient(46% 32% at 50% 78%,var(--c3),transparent 72%);opacity:var(--o);will-change:transform;animation:lkAur 26s ease-in-out infinite alternate}
+.lkbg.a-aurora::after{inset:-30%;background:radial-gradient(32% 26% at 60% 20%,var(--c3),transparent 72%),radial-gradient(36% 28% at 20% 70%,var(--c1),transparent 72%);opacity:calc(var(--o)*.8);will-change:transform;animation:lkAur 34s ease-in-out -12s infinite alternate-reverse}
 @keyframes lkAur{0%{transform:translate3d(-6%,-4%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-3%,6%,0) rotate(-6deg) scale(.96)}}
 /* yıldızlar */
 .lkbg.a-yildiz::before,.lkbg.a-yildiz::after{inset:-50% 0 0 0;height:200%;background-image:radial-gradient(1.4px 1.4px at 20px 30px,var(--ink),transparent 60%),radial-gradient(1px 1px at 90px 120px,var(--ink),transparent 60%),radial-gradient(1.8px 1.8px at 160px 60px,var(--c1),transparent 60%),radial-gradient(1px 1px at 230px 170px,var(--ink),transparent 60%),radial-gradient(1.2px 1.2px at 60px 200px,var(--ink),transparent 60%);background-size:260px 240px;opacity:calc(var(--o)*1.6);animation:lkUp 90s linear infinite}
 .lkbg.a-yildiz::after{background-size:380px 330px;opacity:var(--o);animation:lkUp 60s linear infinite,lkTw 4s ease-in-out infinite alternate}
 html.lk-light .lkbg.a-yildiz::before,html.lk-light .lkbg.a-yildiz::after{filter:invert(0);opacity:.35}
+.lkbg.a-yildiz::before,.lkbg.a-yildiz::after{will-change:transform,opacity}
 @keyframes lkUp{to{transform:translate3d(0,25%,0)}}
 @keyframes lkTw{0%{opacity:calc(var(--o)*.4)}100%{opacity:calc(var(--o)*1.4)}}
 /* dalga */
@@ -28,12 +30,13 @@ html.lk-light .lkbg.a-yildiz::before,html.lk-light .lkbg.a-yildiz::after{filter:
 .lkbg.a-dalga::after{bottom:-34%;background:linear-gradient(var(--c3),transparent 70%);border-radius:40%;animation-duration:31s;animation-direction:reverse;opacity:calc(var(--o)*.55)}
 @keyframes lkSpin{to{transform:rotate(360deg)}}
 /* renk akışı */
-.lkbg.a-akis::before{inset:-50%;background:conic-gradient(from 0deg at 50% 50%,var(--c1),var(--c2),var(--c3),var(--c1));opacity:calc(var(--o)*.7);filter:blur(80px);animation:lkSpin 40s linear infinite}
+/* filtresiz: dönen üç yumuşak renk lekesi (eskiden 80px bulanık konik degrade — en ağır arka plandı) */
+.lkbg.a-akis::before{inset:-50%;background:radial-gradient(34% 34% at 36% 38%,var(--c1),transparent 72%),radial-gradient(34% 34% at 64% 40%,var(--c2),transparent 72%),radial-gradient(36% 36% at 50% 66%,var(--c3),transparent 72%);opacity:calc(var(--o)*.9);will-change:transform;animation:lkSpin 40s linear infinite}
 /* kabarcık + kar: 8 parça */
 .lkbg>i{position:absolute;bottom:-12vh;left:calc(var(--x)*1%);width:var(--s);height:var(--s);border-radius:50%;opacity:0;will-change:transform,opacity}
 .lkbg.a-kabarcik>i{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,#fff 70%,var(--c1)),color-mix(in srgb,var(--c1) 60%,transparent) 55%,transparent 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c1) 50%,transparent);animation:lkRise var(--d) linear var(--w) infinite}
-.lkbg.a-kar>i{top:-6vh;bottom:auto;background:var(--ink);filter:blur(.5px);animation:lkFall var(--d) linear var(--w) infinite}
-html.lk-light .lkbg.a-kar>i{background:color-mix(in srgb,var(--acc) 55%,#9aa7c0)}
+.lkbg.a-kar>i{top:-6vh;bottom:auto;background:radial-gradient(circle,var(--ink) 55%,transparent 72%);animation:lkFall var(--d) linear var(--w) infinite}
+html.lk-light .lkbg.a-kar>i{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,#9aa7c0) 55%,transparent 72%)}
 .lkbg>i:nth-child(1){--x:6;--s:34px;--d:19s;--w:-2s}.lkbg>i:nth-child(2){--x:18;--s:16px;--d:14s;--w:-9s}.lkbg>i:nth-child(3){--x:31;--s:46px;--d:24s;--w:-5s}.lkbg>i:nth-child(4){--x:44;--s:12px;--d:12s;--w:-1s}
 .lkbg>i:nth-child(5){--x:57;--s:28px;--d:20s;--w:-14s}.lkbg>i:nth-child(6){--x:69;--s:20px;--d:16s;--w:-7s}.lkbg>i:nth-child(7){--x:81;--s:40px;--d:23s;--w:-17s}.lkbg>i:nth-child(8){--x:92;--s:14px;--d:13s;--w:-4s}
 .lkbg.a-kar>i{--s:7px}.lkbg.a-kar>i:nth-child(3n){--s:4px}.lkbg.a-kar>i:nth-child(4n){--s:9px}
@@ -128,7 +131,9 @@ html.lk-light :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-qr .ch-qrr,.ch-pop.ch-qr>.ch-qa
 html.lk-light :is(.ch-re button,.ch-down){background:color-mix(in srgb,var(--bg2) 70%,#dfe3ec)}
 html.lk-light :is(.ch-re button.on,.ch-qrr button.on){background:color-mix(in srgb,var(--acc) 22%,#fff)}
 /* okunurluk (2026-12-07): arka plan bulanık + üstünde zemin renginde hafif perde; yoğunluk CSS arka planlarında da */
-#lkbg{inset:calc(var(--lk-bl,0px) * -2);filter:blur(var(--lk-bl,0px)) brightness(var(--lk-br,1))}
+/* filtre SADECE seçiliyse (html.lk-fl): blur(0) brightness(1) bile her karede tam ekranı ayrı yüzeye çizdiriyordu → takılma (2026-12-10x) */
+#lkbg{inset:0}
+html.lk-fl #lkbg{inset:calc(var(--lk-bl,0px) * -2);filter:blur(var(--lk-bl,0px)) brightness(var(--lk-br,1))}
 #lkbg>.lk-scr{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 12%,transparent);pointer-events:none}
 html.lk-light #lkbg>.lk-scr{background:color-mix(in srgb,var(--bg) 18%,transparent)}
 #lkbg:not(.a-fx){--o:calc(.34 * var(--lk-dn,1) * var(--lk-ao,1))}html.lk-light #lkbg:not(.a-fx){--o:calc(.22 * var(--lk-dn,1) * var(--lk-ao,1))}
@@ -191,7 +196,7 @@ html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-meta{color:inherit!impo
 .lk-bo .btn{pointer-events:none;width:100%}.lk-bo .lk-pvb{max-width:none;margin:0;align-self:center}
 
 /* okunurluk 2: hareketli arka planda yazılar buzlu camın üstünde (Yazı zemini = --lk-rp) */
-html.lk-anim :is(.hm-x,.st-p>:last-child){background:color-mix(in srgb,var(--bg) calc(var(--lk-rp,.5) * 100%),transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line)}
+html.lk-anim :is(.hm-x,.st-p>:last-child){/* buzlu cam yok: hareketli zeminin üstünde her karede yeniden bulanıklaştırmak takılma yapıyordu → biraz daha dolu düz zemin */background:color-mix(in srgb,var(--bg) calc(min(1,var(--lk-rp,.5) + .22) * 100%),transparent);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line)}
 html.lk-anim .hm-x{padding:18px 26px 22px;margin-top:12px}html.lk-anim .hm-x+.hm-x{margin-top:16px}
 html.lk-anim .st-p>:last-child{padding:0 22px;margin-bottom:12px}
 @media (max-width:760px){html.lk-anim .hm-x{padding:14px 16px}html.lk-anim .st-p>:last-child{padding:0 12px}}
@@ -324,3 +329,6 @@ html[data-motion=off] .lk-pvy i{animation:none}
 html.lk-light:not(.uk) .ch-b{background:color-mix(in srgb,var(--bg2) 35%,#fff);color:var(--ink);box-shadow:0 1px 2px rgba(20,22,40,.08)}
 html.lk-light:not(.uk) .ch-m.me .ch-b{background:color-mix(in srgb,var(--acc) 20%,#fff);color:var(--ink)}
 html.lk-light .lk-pvt{color:#027EB5}
+/* hareketli arka planda tam ekran örtüler arkayı bulanıklaştırmaz (Klasik'te her açılan pencere tüm ekranı her karede bulanıklaştırıyordu) */
+html.lk-anim :is(.sh-bg,.idl){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lk-anim .sh-bg{background:rgba(0,0,0,.62)}

@@ -10804,5 +10804,17 @@
     "text": "Engellenenler listesi bu cihazda tutuluyor (sunucuda kişiye özel serbest alan yok; Yedekleme ile taşınır). Özel mesaj engeli ise sunucuda, her cihazda geçerli."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "İngilizce çeviri hızlandı ve düzeldi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Şikayet ve Öneriler grubundaki İngilizce çeviri artık tam ve doğal; mesajlar toplu ve hızlı çevriliyor."
+   }
+  ]
  }
 ]

@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10q',d:'10 Aralık 2026',t:'Daha iyi İngilizce çeviri',items:[
+      ['🇬🇧','Hızlı ve doğru çeviri','Şikayet ve Öneriler grubundaki İngilizce çeviri artık özet değil, mesajın tam ve doğal çevirisi. Mesajlar toplu ve beklemeden çevriliyor; eski çeviriler yeniden yapılıyor.']]},
     {v:'2026.12.10p',d:'10 Aralık 2026',t:'Kişi engelleme',items:[
       ['🚫','Engelle','Profil kartında, kişi bilgisinde ya da gelen arkadaşlık isteğinde “Engelle”: o kişi sana yazamaz, seni arayamaz, isteği gelmez; gruplarda mesajlarını görmezsin.'],
       ['📋','Engellenenler listesi','Ayarlar › Engellenenler: kimi ne zaman engellediğini gör, tek dokunuşla engeli kaldır.']]},

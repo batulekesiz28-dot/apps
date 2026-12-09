@@ -2,7 +2,7 @@
    Anahtarlar SADECE bu cihazda (localStorage toplanti:gemk) — repoya, buluta, HTML'e yazılmaz. 1–6 anahtar: biri kotaya/hataya takılırsa sıradakine geçer (bekleme süresi).
    Gem.en(id,text) → Promise<string|null>; sonuç toplanti:gemen önbelleğinde (id → metin). Gem.panel(anchor) anahtar bölmesini açar. */
 const Gem=(()=>{
-  const KK='toplanti:gemk',KC='toplanti:gemen',KO='toplanti:gemon',MAX=6;
+  const KK='toplanti:gemk',KC='toplanti:gemen2',KO='toplanti:gemon',MAX=6;
   /* model: en yeni Flash (cc.js ile aynı seçim, toplanti:gemm ortak önbellek) */
   let MODEL=null;
   async function model(k){if(MODEL)return MODEL;let m='';try{m=JSON.parse(localStorage.getItem('toplanti:gemm'))||''}catch{m=localStorage.getItem('toplanti:gemm')||''}
@@ -16,24 +16,39 @@ const Gem=(()=>{
   const keys=()=>{const K=own();let g='';try{g=String(JSON.parse(localStorage.getItem('ai:gemini'))||'')}catch{g=localStorage.getItem('ai:gemini')||''}return g&&KRX.test(g)&&!K.includes(g)?[...K,g]:K};
   let C=null;const cache=()=>C||(C=new Map(get(KC,[])));
   const cool=new Map();let rr=0,busy=0;const Q=[],wait=new Map();
-  const PROMPT='You turn user complaints and suggestions about a Turkish video-call/chat web app called "Toplantı" into clear, plain English for the developers. '+
-    'Keep every concrete detail (what screen, what button, what happened, what they expected, device if mentioned). Fix slang and typos, do not invent anything, do not add advice. '+
-    'If it is already English, just clean it up. Answer with the English text only, at most 3 short sentences.';
+  /* 2026-12-10 (kullanıcı: “çeviri hem çok yavaş hem doğru dürüst çeviremiyor”): ÖZET DEĞİL, birebir doğal çeviri (eski istem “en çok 3 cümle” deyip kısaltıyordu);
+     düşünme KAPALI (`thinkingConfig`: 3.x minimal, 2.5 bütçe 0 — model reddederse `NOTHINK` ile ayarsız), mesajlar 10'arlı TEK istekte (JSON dizi, `responseSchema`),
+     eski kötü çeviriler yeni önbellek anahtarıyla (`KC` gemen2) yeniden çevrilir. */
+  const PROMPT='You are a professional Turkish→English translator. The input is a JSON array of short chat messages: bug reports and suggestions written by users of "Toplantı", a Turkish chat and video-call app (groups, direct messages, calls, screen sharing, camera, microphone, notifications, GIFs, emojis, themes, mini games). '+
+    'Translate EACH message into natural, fluent English that a developer understands immediately. Be faithful: keep every detail, number, name, @handle, quoted text, tone and intent; never summarize, shorten, merge, explain or add anything. '+
+    'Users type fast: understand typos, missing Turkish letters (i/s/g/u/o/c for ı/ş/ğ/ü/ö/ç), joined words, slang and abbreviations (mk, aq, slm, tmm, bi, cok, gelmio = gelmiyor). '+
+    'Useful terms: görüşme/arama = call, ekran paylaşımı = screen sharing, sohbet = chat, grup = group, bildirim = notification, ses = audio/sound, takılıyor/donuyor/kasıyor = lags/freezes, açılmıyor = does not open, gitmiyor/gelmiyor = is not sent/does not arrive, kayıyor/taşıyor = overflows, ayarlar = settings, profil = profile, tema = theme, düğme/buton = button. '+
+    'If a message is already English, return it with spelling fixed. Return ONLY a JSON array of strings with exactly one translation per input, in the same order.';
+  const NOTHINK=new Set(),thinkCfg=M=>NOTHINK.has(M)?null:/gemini-[3-9]/.test(M)?{thinkingLevel:'minimal'}:/2\.5/.test(M)?{thinkingBudget:0}:null;
   let LE='';
-  async function call(text){LE='';const K=keys();if(!K.length)throw new Error('nokey');
-    for(let n=0;n<K.length;n++){const i=(rr+n)%K.length,k=K[i];if((cool.get(k)||0)>Date.now())continue;
-      let r;const M=await model(k);try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},
-        body:JSON.stringify({systemInstruction:{parts:[{text:PROMPT}]},contents:[{role:'user',parts:[{text:String(text).slice(0,4000)}]}],generationConfig:{temperature:.2,maxOutputTokens:600}})})}
+  /* texts: dizi → aynı sırada çeviri dizisi */
+  async function callMany(texts){LE='';const K=keys();if(!K.length)throw new Error('nokey');const inp=JSON.stringify(texts.map(t=>String(t).slice(0,1500)));
+    for(let n=0;n<K.length+1;n++){const i=(rr+n)%K.length,k=K[i];if((cool.get(k)||0)>Date.now())continue;
+      let r;const M=await model(k),tc=thinkCfg(M);const gc={temperature:.15,maxOutputTokens:Math.min(8192,400+texts.length*500),responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'STRING'}}};if(tc)gc.thinkingConfig=tc;
+      try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${M}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},
+        body:JSON.stringify({systemInstruction:{parts:[{text:PROMPT}]},contents:[{role:'user',parts:[{text:inp}]}],generationConfig:gc})})}
       catch(e){LE='bağlantı kurulamadı';cool.set(k,Date.now()+15e3);continue}
-      if(!r.ok){try{const j=await r.clone().json();LE=r.status+' — '+String(j?.error?.message||'').slice(0,160)}catch{LE=String(r.status)}}
+      if(!r.ok){let msg='';try{const j=await r.clone().json();msg=String(j?.error?.message||'')}catch{}LE=r.status+(msg?' — '+msg.slice(0,160):'');
+        if(r.status===400&&tc&&/think/i.test(msg)){NOTHINK.add(M);n--;continue}}
       if(r.status===429||r.status>=500){cool.set(k,Date.now()+(r.status===429?60e3:15e3));continue}
       if(r.status===404){MODEL=null;try{localStorage.removeItem('toplanti:gemm')}catch{}cool.set(k,Date.now()+3e3);continue}
       if(r.status===400||r.status===401||r.status===403){cool.set(k,Date.now()+10*60e3);continue}
       if(!r.ok)continue;rr=(i+1)%K.length;
-      const j=await r.json().catch(()=>null),t=j?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();if(t)return t}
+      const j=await r.json().catch(()=>null),t=(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+      let a=null;try{a=JSON.parse(t.replace(/^```(?:json)?\s*|\s*```$/g,''))}catch{}
+      if(Array.isArray(a)&&a.length===texts.length&&a.every(x=>typeof x==='string'))return a.map(x=>x.trim());
+      if(texts.length===1&&t&&!/^\s*[\[{]/.test(t))return[t];LE='cevap biçimi bozuk';}
     throw new Error('allfail')}
-  function pump(){while(busy<2&&Q.length){const [id,text]=Q.shift();busy++;
-    call(text).then(t=>{const c=cache();c.set(id,t);put(KC,[...c].slice(-600));fire(id,t)},()=>fire(id,null)).finally(()=>{busy--;pump()})}}
+  const call=t=>callMany([t]).then(a=>a[0]);
+  let tm=0;
+  function pump(){clearTimeout(tm);tm=setTimeout(()=>{while(busy<2&&Q.length){const B=Q.splice(0,10);busy++;
+    callMany(B.map(x=>x[1])).then(a=>{const c=cache();B.forEach(([id],i)=>{if(a[i]){c.set(id,a[i]);fire(id,a[i])}else fire(id,null)});put(KC,[...c].slice(-600))},
+      ()=>B.forEach(([id])=>fire(id,null))).finally(()=>{busy--;if(Q.length)pump()})}},60)}
   function fire(id,t){const w=wait.get(id)||[];wait.delete(id);w.forEach(f=>f(t));try{dispatchEvent(new CustomEvent('gem-en',{detail:{id,t}}))}catch{}}
   function en(id,text){const c=cache();if(c.has(id))return Promise.resolve(c.get(id));if(!keys().length||!String(text||'').trim())return Promise.resolve(null);
     return new Promise(res=>{const w=wait.get(id);if(w){w.push(res);return}wait.set(id,[res]);Q.push([id,text]);pump()})}

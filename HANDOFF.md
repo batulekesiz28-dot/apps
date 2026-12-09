@@ -12,7 +12,7 @@
 **Önceki commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği.
 **Önceki commit:** 2026.12.10s — parlaklık %130'da sayfayı beyazlatmıyor.
 
-- **Açık (stiller):** eski jeton stilleri (Cam, Akıcı, Yumuşak gölge, Pastel, Terminal) duruyor — kullanıcı “bunları da kaldır/yenile” derse KARARLAR'daki kurala göre yap. Görüşme ekranı (kutucuk/dock) yeni stillerde sadece jetonla değişiyor, ayrıca bakılmadı.
+- **Açık (stiller):** eski jeton stilleri (Cam, Akıcı, Yumuşak gölge, Pastel, Terminal) kalıyor (kullanıcı “Kalsın” dedi, KARARLAR). Görüşme ekranı (kutucuk/dock) yeni stillerde sadece jetonla değişiyor, ayrıca bakılmadı.
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
 - **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.

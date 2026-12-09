@@ -10646,6 +10646,14 @@
     "sev": "warn",
     "status": "open",
     "text": "Denetçi Ray düzeninde kenar çubuğu sekmelerini görünmez sayıyor ve önizleme yazılarını kesik buluyor — önceden de vardı."
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Toplantı: otomatik test aracı",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Gemini ile çalışan test aracı uygulamayı bilgisayar/telefon/tablet ekranlarında gezip bozuk şeyleri raporluyor."
    }
   ]
  }

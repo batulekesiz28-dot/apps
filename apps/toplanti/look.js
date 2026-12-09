@@ -80,8 +80,8 @@ const Look=(()=>{
   function dayF(){if(cfg.mode==='light')return 1;if(cfg.mode==='dark')return 0;if(cfg.mode==='sys')return matchMedia('(prefers-color-scheme: light)').matches?1:0;
     const w=where(),e=sunEl(new Date(),w.la,w.lo);const x=Math.max(0,Math.min(1,(e+6)/12));return x*x*(3-2*x)}
   function apply(){const P=pre(),acc=cfg.acc||P[3],f=dayF(),root=document.documentElement,st=root.style;
-    /* parlaklık: yazıya filtre KOYMADAN (html'e filter yazıları bulanıklaştırıyordu) — zemin renkleri + hareketli katman */
-    const B=Math.max(.7,Math.min(1.3,cfg.br||1)),bri=h=>Math.abs(B-1)<.01?h:mix(h,B<1?'#000000':'#FFFFFF',B<1?(1-B)*1.4:(B-1)*.9);
+    /* parlaklık: yazıya filtre KOYMADAN; parlatma beyaza en çok %9 karışır (eskiden %27 → %130'da sayfa bembeyaz/gri oluyordu, 2026-12-10) — (html'e filter yazıları bulanıklaştırıyordu) — zemin renkleri + hareketli katman */
+    const B=Math.max(.7,Math.min(1.3,cfg.br||1)),bri=h=>Math.abs(B-1)<.01?h:mix(h,B<1?'#000000':'#FFFFFF',B<1?(1-B)*1.4:(B-1)*.3);
     const bgD=P[2],bgL=mix('#F4F5F9',acc,.07),bg=bri(mix(bgD,bgL,f)),bg2=bri(mix(mix(bgD,'#ffffff',.04),'#FFFFFF',f)),ink=B<.99?mix(mix('#F3F4F8','#14161B',f),'#000000',(1-B)*.5):mix('#F3F4F8','#14161B',f);
     const accL=lum(acc)>.35?mix(acc,'#000000',.32):acc,ac=mix(acc,accL,f),[r,g,b]=rgb(ink);
     const a=x=>`rgba(${r},${g},${b},${x})`;

@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10s',d:'10 Aralık 2026',t:'Parlaklık düzeldi',items:[
+      ['☀️','Parlaklık sayfayı beyazlatmıyor','Parlaklığı artırınca sayfa artık griye/beyaza dönmüyor; zemin sadece hafifçe aydınlanıyor.']]},
     {v:'2026.12.10r',d:'10 Aralık 2026',t:'Daha saydam görünüm, düzgün silme',items:[
       ['✨','Daha saydam arka planlar','Kenar çubuğu, ana ekran kartları ve menüler daha saydam; arkadaki renk ışıması daha belirgin.'],
       ['🗑','Özel sohbetler de kaldırılır','Özel sohbete sağ tıklayıp (telefonda basılı tutup) Listeden kaldır. Bir cihazda kaldırdığın sohbet ve grup öbür cihazdan da kalkar; yeni mesaj gelirse geri gelir.'],

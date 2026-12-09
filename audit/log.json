@@ -10828,5 +10828,17 @@
     "text": "Arka planlar daha saydam. Özel sohbetler de listeden kaldırılabiliyor ve bir cihazda kaldırılan sohbet öbüründe de kalkıyor. Okunan sohbetin rozeti gidiyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Parlaklık sayfayı beyazlatmıyor",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Parlaklığı artırınca sayfa artık gri/beyaz olmuyor, sadece hafifçe aydınlanıyor."
+   }
+  ]
  }
 ]

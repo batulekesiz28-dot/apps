@@ -10852,5 +10852,23 @@
     "text": "Gemini çalışmazsa ya da anahtar yoksa İngilizce çeviri anında Google Çeviri ile yapılıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T21:00:00+03:00",
+  "change": "Toplantı: açık temada okunmayan sohbet renkleri düzeltildi",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Açık temada arama kartının alt yazısı, “Katıl” düğmesi ve mesaj saatleri sabit beyaz renkteydi, açık zeminde görünmüyordu. Artık renkleri balonun kendi yazı renginden türüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Klasik/Material stilinde açık temada balonlar koyu kalıp yazı koyu oluyordu; açık balon + koyu yazı yapıldı. 12 arayüz stili × açık/koyu kontrast taramasında sorun kalmadı."
+   }
+  ]
  }
 ]

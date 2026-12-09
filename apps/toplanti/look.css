@@ -319,3 +319,8 @@ html[data-motion=off] .lk-pvy i{animation:none}
 @container (max-width:780px){.lk-body{grid-template-columns:minmax(0,1fr);gap:16px}.lk-side{position:static}.lk-side .lk-pv{max-width:420px;margin:0 auto;width:100%}}
 .lk-brw{flex-wrap:wrap}.lk-brc{flex:1 1 220px}
 @container (max-width:420px){.lk-brw{flex-direction:column;align-items:stretch}.lk-brw .lk-cal{justify-content:center}}
+
+/* açık tema: sohbet balonları açık zemin + koyu yazı (chat.css koyu sabitleri; uikit stilleri kendi jetonlarını kullanır) */
+html.lk-light:not(.uk) .ch-b{background:color-mix(in srgb,var(--bg2) 35%,#fff);color:var(--ink);box-shadow:0 1px 2px rgba(20,22,40,.08)}
+html.lk-light:not(.uk) .ch-m.me .ch-b{background:color-mix(in srgb,var(--acc) 20%,#fff);color:var(--ink)}
+html.lk-light .lk-pvt{color:#027EB5}

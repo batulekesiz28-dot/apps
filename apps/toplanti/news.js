@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10s',d:'10 Aralık 2026',t:'Açık temada okunaklı sohbet',items:[
+      ['🎨','Renk düzeltmesi','Açık temada arama/davet kartları, “Katıl” düğmesi, mesaj saati ve tikler artık okunuyor; balonlar açık zeminde koyu yazıyla.']]},
     {v:'2026.12.10t',d:'10 Aralık 2026',t:'İngilizce çeviri her zaman çalışır',items:[
       ['🇬🇧','Çeviri artık takılmıyor','Gemini anahtarı çalışmazsa ya da hiç yoksa İngilizce çeviri anında Google Çeviri ile yapılır. Yeni “AQ.” anahtarlar için de iki ayrı bağlanma yolu deneniyor; “Dene” hangi çevirmenin çalıştığını söyler.']]},
     {v:'2026.12.10s',d:'10 Aralık 2026',t:'Parlaklık düzeldi',items:[

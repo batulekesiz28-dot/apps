@@ -35,8 +35,8 @@
 .ch-m.me:not(.last) .ch-b{border-bottom-right-radius:6px}.ch-m.me:not(.first) .ch-b{border-top-right-radius:6px}
 .ch-m.ot.last .ch-b{border-bottom-left-radius:6px}.ch-m.me.last .ch-b{border-bottom-right-radius:6px}
 .ch-t a{color:#9DBBFF;text-decoration:underline;text-underline-offset:2px}
-.ch-meta{float:right;display:inline-flex;align-items:center;gap:3px;margin:8px 0 -3px 10px;font-size:12px;line-height:1;color:rgba(243,244,248,.62);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ch-m.me .ch-meta{color:rgba(243,244,248,.7)}
+.ch-meta{float:right;display:inline-flex;align-items:center;gap:3px;margin:8px 0 -3px 10px;font-size:12px;line-height:1;color:color-mix(in srgb,currentColor 62%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-m.me .ch-meta{color:color-mix(in srgb,currentColor 70%,transparent)}
 .ch-st{display:inline-grid;place-items:center}.ch-st svg.i{width:16px;height:16px;stroke-width:2}
 .ch-st.rd{color:#8EC5FF}.ch-st.err{color:var(--err);width:22px;height:22px;margin:-4px -4px -4px 0}
 .ch-m.hl .ch-b{animation:chHl 1.4s ease}
@@ -153,10 +153,10 @@
 .ch-m.cd .ch-b{min-width:250px}
 .ch-card{display:flex;align-items:center;gap:12px;padding:4px 2px 2px 0}
 .ch-ci{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(122,162,255,.18);color:var(--acc)}.ch-ci svg.i{width:21px;height:21px}
-.ch-m.me .ch-ci{background:rgba(255,255,255,.14);color:#fff}
-.ch-cx{display:flex;flex-direction:column;min-width:0;line-height:1.35}.ch-cx b{font-weight:600;font-size:15px}.ch-cx small{font-size:13px;color:var(--ink2)}
-.ch-cb{display:block;width:100%;height:40px;margin:10px 0 2px;border-radius:11px;background:rgba(255,255,255,.12);font-weight:600;font-size:14.5px;color:var(--ink);transition:background .15s}
-.ch-cb:hover{background:rgba(255,255,255,.2)}
+.ch-m.me .ch-ci{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
+.ch-cx{display:flex;flex-direction:column;min-width:0;line-height:1.35}.ch-cx b{font-weight:600;font-size:15px}.ch-cx small{font-size:13px;color:color-mix(in srgb,currentColor 70%,transparent)}
+.ch-cb{display:block;width:100%;height:40px;margin:10px 0 2px;border-radius:11px;background:color-mix(in srgb,currentColor 12%,transparent);font-weight:600;font-size:14.5px;color:inherit;transition:background .15s}
+.ch-cb:hover{background:color-mix(in srgb,currentColor 20%,transparent)}
 /* grup adı penceresi */
 .ch-pop.ch-rnp{padding:14px;width:min(320px,calc(100vw - 24px))}
 .ch-rn label{display:block;font-size:13px;font-weight:600;color:var(--ink3)}.ch-rn .in{margin:8px 0 10px}.ch-rn .btn{width:100%;height:44px}
@@ -366,7 +366,7 @@
 .ch-vow{position:relative;flex:1;min-width:120px;height:32px;cursor:pointer}
 .ch-vow i{position:absolute;inset:0;-webkit-mask:var(--wv) left center/100% 100% no-repeat;mask:var(--wv) left center/100% 100% no-repeat;background:currentColor;opacity:.4}
 .ch-vow i+i{opacity:1;background:var(--acc);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.ch-m.me .ch-vow i+i{background:#fff}
+.ch-m.me .ch-vow i+i{background:currentColor}
 .ch-vot{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums;min-width:32px}
 .ch-vos{height:24px;padding:0 7px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgb(255 255 255/.14)}
 /* anket */
@@ -536,14 +536,14 @@
 .pl-cal{flex:none;width:48px;height:52px;border-radius:12px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 12px -4px rgba(0,0,0,.5)}
 .pl-cal small{display:block;width:100%;text-align:center;background:#E5484D;color:#fff;font:700 10px/16px system-ui;text-transform:uppercase;letter-spacing:.04em}.pl-cal b{font-size:22px;line-height:34px;font-weight:700}
 .pl-tx{min-width:0;display:flex;flex-direction:column;gap:2px}.pl-tx b{font-size:16px;font-weight:650;line-height:1.25}.pl-tx small{font-size:12.5px;color:var(--ink2)}.pl-tx em{font-style:normal;color:var(--acc);font-weight:600}
-.ch-m.me .pl-tx small{color:rgba(243,244,248,.75)}.ch-m.me .pl-tx em{color:#fff}
+.ch-m.me .pl-tx small{color:color-mix(in srgb,currentColor 75%,transparent)}.ch-m.me .pl-tx em{color:inherit}
 .pl-no{font-size:14px;line-height:1.4;color:var(--ink)}
 .pl-mt{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);font-size:13.5px;font-weight:500}.pl-mt>svg.i{width:18px;height:18px;flex:none}.pl-mt>span{flex:1}.pl-mt small{font-size:12px;color:var(--ink3)}.pl-mt .ch-cb{margin:0;height:34px}
 .pl-rs{display:flex;gap:6px;flex-wrap:wrap}
 .pl-rs button{flex:1 1 auto;min-height:40px;padding:0 10px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);transition:background .15s,scale .2s var(--spring)}
 .pl-rs button:hover{background:rgba(255,255,255,.14)}.pl-rs button:active{scale:.96}.pl-rs button span{font-family:var(--emo);font-size:15px}
 .pl-rs button.on{background:var(--acc);color:var(--acc-ink)}.pl-rs i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:rgba(0,0,0,.25);font-size:11px;line-height:18px}
-.pl-who{font-size:12.5px;color:var(--ink2)}.ch-m.me .pl-who{color:rgba(243,244,248,.75)}
+.pl-who{font-size:12.5px;color:var(--ink2)}.ch-m.me .pl-who{color:color-mix(in srgb,currentColor 75%,transparent)}
 .pl-ics{align-self:flex-start;font-size:12.5px;height:auto;padding:0}
 .ch-plan.past{opacity:.6}
 .ch-plf .pl-ch{display:flex;gap:6px;flex-wrap:wrap}.ch-plf .pl-ch button{height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink2);background:var(--sf)}.ch-plf .pl-ch button:hover{background:var(--sf2);color:var(--ink)}.ch-plf .pl-ch button.on{background:var(--ink);color:var(--bg)}
@@ -552,7 +552,7 @@
 .ch-pop.ch-plp{width:min(360px,calc(100vw - 16px))}
 @media (max-width:640px){.ch-f .ch-pln{display:none}}
 .pl-rs{display:grid;grid-template-columns:repeat(3,1fr)}.pl-rs button{padding:0 6px;font-size:12.5px;gap:4px;white-space:nowrap}
-.ch-m.me .pl-ics{color:#fff;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.ch-m.me .pl-ics{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .pl-mt>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-mt .ch-cb{flex:none;width:auto;padding:0 18px}
 
 /* kendi emojini oluştur (emoji paneli ✨) */

@@ -10870,5 +10870,37 @@
     "text": "Klasik/Material stilinde açık temada balonlar koyu kalıp yazı koyu oluyordu; açık balon + koyu yazı yapıldı. 12 arayüz stili × açık/koyu kontrast taramasında sorun kalmadı."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T22:30:00+03:00",
+  "change": "Toplantı: 5 yeni, gerçekten farklı arayüz (Vibe, Su, Klasik masaüstü, Brütal, Defter) + Piksel yenilendi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Yeni stiller sadece renk değiştirmiyor: zemin, paneller, başlık, mesaj balonu, yazma çubuğu, ana ekran ve yeni mesajın geliş hareketi her stilde farklı. Gece ve gündüz temasında ayrı ayrı denendi (bilgisayar + telefon)."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Büyük emoji mesajlarında bazı stillerde boş bir çerçeve görünüyordu; artık emoji çerçevesiz.",
+    "fix": "html.uk .ch-m.big .ch-b gölgesiz"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Vibe'da gün etiketi 11.5px idi; telefonda okunurluk için 12px yapıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Toplantı Denetçisi'nin hafif uyarıları (mesaj saati 10.5px, parlaklık sürgüsü 28px yüksek, “Geç/İleri” görünmez tıklanabilir) bu değişiklikten önce de vardı; ayrıca ele alınmalı."
+   }
+  ]
  }
 ]

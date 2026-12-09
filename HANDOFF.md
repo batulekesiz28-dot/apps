@@ -5,14 +5,14 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-09 (Toplantı: QR giriş, sade menüler, İngilizce grubu)
-**Son commit:** CLAUDE.md 33k→9k karakter: uzun harita satırları aynen docs/HUB*.md, TEMA-RENK, SHARED, UYGULAMALAR, DENETCI, ONERILER'e taşındı; CLAUDE.md sonunda “Detaylı bilgi” listesi. Yerel yedek `CLAUDE.md.bak` (commit edilmedi).
+**Son güncelleme:** 2026-12-10 (Toplantı: 5 yeni özel arayüz stili)
+**Son commit:** Toplantı 2026.12.10u — Vibe, Su, Klasik masaüstü, Brütal, Defter + Piksel yenilendi (uikit.css “ÖZEL STİLLER”, chat.js `NA` stile göre yeni mesaj hareketi, `audit/tp-test/stiller.js` ekran görüntüsü aracı). Gece/gündüz, PC/telefon görüntülendi; Toplantı Denetçisi ciddi bulgu yok.
+**Önceki commit:** CLAUDE.md 33k→9k karakter: uzun harita satırları docs/ dosyalarına taşındı. Yerel yedek `CLAUDE.md.bak` (commit edilmedi).
 **Önceki commit:** Açık temada sohbet renkleri (kart/saat `currentColor` türetme, `html.lk-light:not(.uk) .ch-b`)
-**Önceki commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği, AQ anahtar için ?key= ve Vertex yolu, takılan “…” yeniden denenir.
+**Önceki commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği.
 **Önceki commit:** 2026.12.10s — parlaklık %130'da sayfayı beyazlatmıyor.
-**Önceki commit:** 2026.12.10r — saydam arka planlar, DM listeden kaldırma + cihazlar arası, grup silme yeniden budama, okunmamış rozeti eşitleme.
-**Önceki commit:** 2026.12.10q — Gemini İngilizce: birebir çeviri istemi, toplu istek, düşünme kapalı, JSON şema, yeni önbellek.
 
+- **Açık (stiller):** eski jeton stilleri (Cam, Akıcı, Yumuşak gölge, Pastel, Terminal) duruyor — kullanıcı “bunları da kaldır/yenile” derse KARARLAR'daki kurala göre yap. Görüşme ekranı (kutucuk/dock) yeni stillerde sadece jetonla değişiyor, ayrıca bakılmadı.
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
 - **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.

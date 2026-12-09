@@ -26,11 +26,18 @@ const Look=(()=>{
     ['kod','Kodcu',{ff:'mono',rd:'sharp',bs:'line',bb:'line',anim:'matrix',p:'orman',acc:''}],['sakin','Sakin',{ff:'manrope',rd:'soft',bs:'soft',bb:'',anim:'ipek',p:'okyanus',acc:''}]];
   /* arayüz stilleri (2026-12-08, uikit.css) — [ad, görünen ad, kısa açıklama, Google Fonts aileleri (css2 family= parçaları)].
      klasik = eski görünüm, md3 = material.css. Yeni stil: buraya + uikit.css'e jetonları + önizleme yazı tipi. */
-  const UIS=[['md3','Material','Google Material 3 — hap düğmeler, dalga',''],['klasik','Klasik','Toplantı’nın önceki görünümü',''],
+  const UIS=[['md3','Material','Google Material 3 — hap düğmeler, dalga',''],
+    /* özel stiller (2026-12-09): zemin sahnesi, paneller, balonlar ve yeni mesaj hareketi bambaşka (uikit.css “ÖZEL STİLLER”, chat.js NA) */
+    ['vibe','Vibe','Gece yarısı lo-fi: süzülen renk sisi, grenli, degrade balonlar','Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700'],
+    ['su','Su','Su altı: ışık huzmeleri, damla balonlar, dalgalı yazma çubuğu','Quicksand:wght@500;600;700'],
+    ['retro','Klasik masaüstü','90’ların pencereleri: kabartmalı düğmeler, başlık çubukları',''],
+    ['brutal','Brütal','Kalın çerçeve, sert gölge, kareli kâğıt, büyük harf','Space+Grotesk:wght@400;500;600;700&family=Archivo+Black'],
+    ['defter','Defter','Çizgili sayfa, yapışkan not balonlar, el yazısı','Patrick+Hand&family=Caveat:wght@500;600;700'],
+    ['klasik','Klasik','Toplantı’nın önceki görünümü',''],
     ['cam','Cam','Buzlu cam, ışık kenarlar, yumuşak renkler','Inter:wght@400;500;600;700'],
     ['fluent','Akıcı','Windows tarzı — ince çizgi, akrilik menü',''],
     ['neu','Yumuşak gölge','Kabarık ve çukur yüzeyler','Manrope:wght@400;500;600;700;800'],
-    ['piksel','Piksel','8-bit oyun ekranı','Pixelify+Sans:wght@400;500;600;700'],
+    ['piksel','Piksel','8-bit oyun: bantlı gökyüzü, sert gölgeli kutular','Pixelify+Sans:wght@400;500;600;700'],
     ['pastel','Pastel','Şeker renkler, tombul ve zıplayan','Nunito:wght@400;600;700;800&family=Baloo+2:wght@600;700;800'],
     ['terminal','Terminal','Tek aralıklı yazı, fosfor çerçeve','JetBrains+Mono:wght@400;500;600;700'],
     ['akis','Akış','Balon yok — Slack/Discord gibi satır satır akan mesajlar','Inter:wght@400;500;600;700'],
@@ -39,7 +46,7 @@ const Look=(()=>{
   const uiOf=()=>{const u=cfg.ui==='ray'?'md3':cfg.ui; /* Ray artık stil değil, ayrı aç/kapa (html.ray) */if(u&&UIS.some(x=>x[0]===u))return u;try{return localStorage.getItem('toplanti:ui')==='klasik'?'klasik':'md3'}catch{return'md3'}};
   /* önizleme kartlarının yazı tipleri: sadece örnek harfler, AYRI adla (lkpv …) — tam yazı tipinin yerine geçmesin */
   let UPV=0;function uiPreviews(){if(UPV)return;UPV=1;const q=UIS.filter(x=>x[3]).map(x=>'family='+x[3].replace(/:wght@[^&]*/g,'').replace(/&family=/g,'&family=')).join('&');
-    fetch('https://fonts.googleapis.com/css2?'+q+'&text='+encodeURIComponent("AaAyşeGörüşelim mi?Olur, 9'da!MesajKatıl>")+'&display=swap').then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkuipv';
+    fetch('https://fonts.googleapis.com/css2?'+q+'&text='+encodeURIComponent("AaAyşeGörüşelim mi?Olur, 9'da!MesajKatıl>AYŞEKATILMESAJaayşe")+'&display=swap').then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkuipv';
       st.textContent=css.replace(/font-family:\s*'([^']+)'/g,(m,f)=>`font-family:'lkpv ${f}'`);document.head.append(st)}).catch(()=>{UPV=0})}
   const secUI=()=>`<div class="lk-uis">${UIS.map(([k,n,d])=>{const on=uiOf()===k;return`<button type="button" class="lk-ui" data-lk="ui" data-v="${k}" aria-pressed="${on}" aria-label="${n} — ${d}">
       <div class="uk-pv" data-ui="${k}" aria-hidden="true"><i class="uks"><b></b><b></b><b></b></i><em class="ukaa">Aa</em><div class="ukh"><i class="uka"></i>Ayşe</div><p class="ukm">Görüşelim mi?</p><p class="ukm me">Olur, 9'da!</p><div class="ukf"><span class="uki">Mesaj</span><span class="ukb">Katıl</span></div></div>

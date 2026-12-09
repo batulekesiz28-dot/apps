@@ -10762,5 +10762,17 @@
     "text": "Grup bilgisi sayfasındaki renkli emojiler (📞📹🔍👤🔕⭐📌🎨🧹🚪) ve kenarlıklı kutular yapay duruyordu; ⋯ menüsündeki gibi tek renk çizgi simgelere ve sade düğmelere çevrildi."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T15:00:00+03:00",
+  "change": "Silme animasyonu her seferinde rastgele",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Mesaj silme efekti artık her seferinde rastgele geliyor; seçme bölümü kaldırıldı."
+   }
+  ]
  }
 ]

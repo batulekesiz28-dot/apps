@@ -332,3 +332,4 @@ Kullanıcı: “Ray modu ile Material'ı birleştir, çok iyi olurlar; sol üste
 - 📣 Şikayet ve Öneriler (2026-12-10m, kullanıcı: “Şikayetler'i kaldır, Mokoko ve Cryptic sadece benimle İngilizce grubunda, adı Şikayet ve Öneriler”): eski SIKAYT kapalı kalır; yöneticinin İngilizce grubu bu adla, üyeler yönetici + Mokoko + Cryptic (otomatik davet, başka kimse eklenmez). İngilizce satırları sadece yöneticide.
 
 **Toplantı (2026-12-10):** Ayar/bilgi sayfalarında satır ve düğme simgesi EMOJİ DEĞİL, ⋯ menüsündeki gibi tek renk çizgi simge (`ti()`/`TICK`). Emoji sadece içerikte (mesaj, tepki, emoji paneli).
+- Silme animasyonu seçilmez, her silmede rastgele (2026-12-10n, kullanıcı: “random gelecek, seçili olmayacak”).

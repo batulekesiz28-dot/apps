@@ -883,9 +883,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       if(p<1||live){requestAnimationFrame(f);if(p>=1&&!el._done){el._done=1;el.style.visibility='hidden';done()}}else{cv.remove();if(!el._done){el._done=1;done()}}};
     requestAnimationFrame(f)}
   /* 🗑 silme animasyonları (2026-12-09, kullanıcı: “mesaj silme için 5 yeni animasyon, mesela yanma”): toz (dust) + yanma, parçalanma,
-     erime, girdap, TV kapanışı; seçim toplanti:delfx (rnd = her seferinde rastgele), Sohbet görünümü panelinden önizlemeli seçilir.
+     erime, girdap, TV kapanışı; HER SİLMEDE RASTGELE (2026-12-10, kullanıcı: “random gelecek, seçili olmayacak”) — seçim yok, art arda aynısı gelmez (`DFL`).
      Hepsi transform/opacity/mask + tek tuval; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
-  const DFX=[['toz','💨','Toz'],['yanma','🔥','Yanma'],['cam','💥','Parçalanma'],['erime','🫠','Erime'],['girdap','🌀','Girdap'],['tv','📺','TV kapanışı'],['rnd','🎲','Rastgele']];
+  const DFX=['toz','yanma','cam','erime','girdap','tv'];let DFL='';
   const fxBg=el=>{const cs=getComputedStyle(el),x=cs.backgroundColor;return!x||/rgba\([^)]*,\s*0\)|transparent/.test(x)?'#5b6070':x};
   function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
@@ -936,7 +936,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     el.animate([{transform:'none',filter:'none',opacity:1},{transform:'translateX(-4px)',filter:'hue-rotate(90deg) saturate(2)',offset:.06},{transform:'translateX(5px)',filter:'hue-rotate(-60deg)',offset:.12},{transform:'none',filter:'none',offset:.18},
       {transform:'scale(1.03,.05)',filter:'brightness(2.4)',offset:.52},{transform:'scale(0,.05)',filter:'brightness(3)',opacity:.9,offset:.86},{transform:'scale(0,0)',filter:'brightness(3)',opacity:0}],{duration:D,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})
       .onfinish=()=>{el.style.visibility='hidden';done()}}
-  function delFx(el,done,k){if(!el||RM()){done();return}k=k||get('toplanti:delfx','toz');if(k==='rnd')k=DFX[Math.random()*6|0][0];let ok=0;const d=()=>{if(!ok){ok=1;done()}};
+  function delFx(el,done,k){if(!el||RM()){done();return}if(!k){const c=DFX.filter(x=>x!==DFL);k=c[Math.random()*c.length|0]}DFL=k;let ok=0;const d=()=>{if(!ok){ok=1;done()}};
     try{({toz:dust,yanma:burn,cam:shatter,erime:melt,girdap:vortex,tv:tvOff}[k]||dust)(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
     if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;delMsg(code,id,1)});return}}
@@ -1607,16 +1607,11 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function lookPicker(anchor){const L=look();
     const p=pop(`<div class="ch-look"><b class="ch-lsh">🎨 Sohbet görünümü</b><small class="ch-lkh">Yazı tipi</small><div class="ch-lkf">${FONT.map(([k,n])=>`<button data-lf="${k}" aria-pressed="${(L.f||'')===k}" style="${k?`font-family:'${k}',var(--font)`:''}">${n}</button>`).join('')}</div>
       <small class="ch-lkh">Yazı boyutu</small><div class="ch-lkz"><span style="font-size:12px">A</span><input type="range" min="13" max="19" step="1" value="${+L.z||15}" aria-label="Yazı boyutu"><span style="font-size:18px">A</span></div>
-      <small class="ch-lkh">Silme animasyonu <em>— dokun, önizle</em></small><div class="ch-dfx">${DFX.map(([k,e,n])=>`<button type="button" data-dfx="${k}" aria-pressed="${get('toplanti:delfx','toz')===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</div>
-      <div class="ch-dfxd"><p class="ch-dfxb">Bu mesaj silinecek 👋</p></div>
       </div>`,anchor,'ch-lkp',false);
     FONT.forEach(f=>{if(f[2]&&!document.querySelector(`link[data-chf="${f[2]}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.chf=f[2];k.href=`https://fonts.googleapis.com/css2?family=${f[2]}:wght@400;600;700&display=swap`;document.head.append(k)}});
     const set=o=>{const l={...look(),...o};delete l.w;delete l.img;put('toplanti:look',l);lookApply()};
     p.addEventListener('click',e=>{const f=e.target.closest('[data-lf]');if(f){set({f:f.dataset.lf});$$('[data-lf]',p).forEach(b=>b.setAttribute('aria-pressed',String(b===f)))}});
     $('input[type=range]',p).addEventListener('input',e=>set({z:+e.target.value}));
-    let busy=0;p.addEventListener('click',e=>{const b=e.target.closest('[data-dfx]');if(!b)return;put('toplanti:delfx',b.dataset.dfx);$$('[data-dfx]',p).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-      const el=$('.ch-dfxb',p);if(!el||busy)return;busy=1;el.getAnimations().forEach(a=>a.cancel());
-      delFx(el,()=>setTimeout(()=>{if(!el.isConnected)return;el.getAnimations().forEach(a=>a.cancel());el.style.cssText='';el._done=0;busy=0;if(!RM())el.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:260,easing:'cubic-bezier(.2,1.2,.4,1)'})},450),b.dataset.dfx)});
 }
 
   /* ── kalıcı sesli oda (Discord gibi): grubun kendi kodunda sesli görüşme; kim içeride, eşleşme kanalındaki “~vc” nabızlarından (40 sn'de bir) ── */

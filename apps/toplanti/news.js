@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10n',d:'10 Aralık 2026',t:'Silmede sürpriz efekt',items:[
+      ['🎲','Rastgele silme animasyonu','Mesajı herkesten silince her seferinde farklı bir efekt geliyor (toz, yanma, cam, erime, girdap, TV). Seçim kaldırıldı; aynı efekt art arda gelmez.']]},
     {v:'2026.12.10m',d:'10 Aralık 2026',t:'Şikayet ve Öneriler grubu',items:[
       ['📣','Şikayet ve Öneriler','Eski Şikayetler grubu kalktı. Yeni “Şikayet ve Öneriler” grubu sadece yönetici, Mokoko ve Cryptic’ten oluşuyor; ikisi gruba kendiliğinden eklenir.'],
       ['🇬🇧','AQ. anahtarları','Gemini’nin yeni “AQ.” ile başlayan anahtarları da kabul ediliyor; Dene’ye basınca çalışmazsa sebebi yazıyor.']]},

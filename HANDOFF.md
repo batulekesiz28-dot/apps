@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-10 (Toplantı: main ile birleştirme + Ray'de widget kayması)
-**Son commit:** `claude/sweet-gates-bzriqj` ← origin/main birleştirildi (iki oturum ayrı yürümüştü: main'de 8 yeni arka plan + stiller 4'e indi; dalda mini karakter, Dışarıda, balon okunurluk, performans, Lumen). widgets.js `RO`/`roWatch`: Ray/kenar çubuğu aç-kapa ana ekranın genişliğini değiştirince widget'lar yeniden yerleşir (eskiden ekran dışına kaçıyordu).
+**Son commit:** Sağ tık / + menüsündeki “Widget ekle” açılıp hemen kapanıyordu → widgets.js menüden gelince 60 ms gecikme (people.js `.pmp` kapanışı). Ayrıca origin/main (2026.12.10x) tekrar birleştirildi.
+**Önceki commit:** `claude/sweet-gates-bzriqj` ← origin/main birleştirildi (iki oturum ayrı yürümüştü: main'de 8 yeni arka plan + stiller 4'e indi; dalda mini karakter, Dışarıda, balon okunurluk, performans, Lumen). widgets.js `RO`/`roWatch`: Ray/kenar çubuğu aç-kapa ana ekranın genişliğini değiştirince widget'lar yeniden yerleşir (eskiden ekran dışına kaçıyordu).
 **Önceki commit (main):** 2026.12.10x Klasik/Piksel/Terminal akıcı (menü arkası bulanıklık kalktı) — “ek 67b”.
 **Önceki commit:** Mini karakterler (`pets.js`+`pets.css`, Gem.vision) — apps/toplanti/CLAUDE.md “ek 68”.
 **Önceki commit (main):** 2026.12.10w 8 yeni canlı arka plan + galaksi boş alana yerleşir — “ek 66b”.

@@ -117,7 +117,7 @@ const Wid=(()=>{
     if(!RMo())el.animate([{rotate:el.style.rotate||'0deg',scale:1.04},{rotate:'0deg',scale:.98,offset:.6},{rotate:'0deg',scale:1}],{duration:420,easing:'cubic-bezier(.2,1.2,.4,1)'});el.style.rotate=''};
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
   document.addEventListener('click',e=>{const x=e.target.closest('.wd [data-wx]');if(x){remove(x.closest('.wd').dataset.wid);return}
-    if(e.target.closest('[data-wgame]')){if(typeof Mayin!=='undefined')Mayin.open();return}const a=e.target.closest('[data-wadd]');if(a){const r=a.getBoundingClientRect();setTimeout(()=>picker({getBoundingClientRect:()=>r}),0);return}});
+    if(e.target.closest('[data-wgame]')){if(typeof Mayin!=='undefined')Mayin.open();return}const a=e.target.closest('[data-wadd]');if(a){const r=a.getBoundingClientRect();/* menüden geldiyse (sağ tık / + menüsü) menü kendini setTimeout ile kapatıyor → o kapanış yeni açılan pencereyi de kapatmasın diye sonra aç */setTimeout(()=>picker({getBoundingClientRect:()=>r}),a.closest('.ch-pop')?60:0);return}});
   /* 2026-12-10 (kullanıcı: “ray modu açılınca widget'lar sağa gidiyor”): Ray/kenar çubuğu aç-kapa pencereyi değil SADECE ana ekranın genişliğini değiştirir →
      resize olayı gelmiyordu, widget'lar eski piksel yerinde kalıp ekran dışına/içeriğin üstüne kayıyordu. Ana ekranın boyutu değişince yeniden yerleşir. */
   let rt2,RW=0;const RO=typeof ResizeObserver!=='undefined'?new ResizeObserver(en=>{const w=Math.round(en[0]?.contentRect.width||0);if(w===RW)return;RW=w;clearTimeout(rt2);rt2=setTimeout(()=>{if(!layer?.isConnected||narrow())return;placeAll();unclash()},80)}):null;

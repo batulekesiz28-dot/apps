@@ -11240,5 +11240,28 @@
         "text": "Başsız Chrome ölçümünde (ana ekran + sohbet; boşta, üstüne gelme, Ray, pencere, kaydırma) dört stil CPU’da eşit; GPU’daki bulanıklık kazancı başsızda görünmüyor, gerçek cihazda denenmedi. Denetçi (bilgisayar): yeni hata yok; eski bulgular duruyor (Anket etiketi çakışması, uzun bağlantı kesiliyor)"
       }
     ]
+  },
+  {
+    "at": "2026-12-10T00:40:00",
+    "change": "Toplantı: ana ekranda sağ tık menüsündeki ve + menüsündeki “Widget ekle” yeniden çalışıyor",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Sağ tık menüsünden “Widget ekle”ye basınca widget penceresi açılıp hemen kapanıyordu",
+        "fix": "Pencere, menü kapandıktan sonra açılıyor"
+      }
+    ]
   }
 ]

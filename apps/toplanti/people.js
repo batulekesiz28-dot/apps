@@ -691,7 +691,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
       if(n){C.name=n;lss('toplanti:name',n)}if(/sohbet=/i.test(v))go('sohbet='+k);else goOda(k,{})}});
   /* sağ tık: grubu listeden kaldır · arkadaşlıktan çıkar */
   /* boş yere sağ tık = ⋯ menüsü (kullanıcı isteği): sohbette sohbetin ⋯ menüsü, başka yerde kısa genel menü. Yazı, bağlantı, görsel, mesaj ve kendi menüsü olan yerler tarayıcıya/kendi menüsüne kalır */
-  const NOCM='input,textarea,select,a,img,video,audio,canvas,iframe,[contenteditable],.ch-b,.ch-m .ch-bw,.sb-r,.ch-pop,.sh-bg,.pcard-bg,.ch-vw,.ms-bg,.memo-bg,.stage,.dock,.cisl,.tile,pre,code,.ch-tx';
+  const NOCM='input,textarea,select,a,img,video,audio,canvas,iframe,[contenteditable],.ch-b,.ch-m .ch-bw,.sb-r,.ch-pop,.sh-bg,.pcard-bg,.ch-vw,.ms-bg,.memo-bg,.stage,.dock,.cisl,.tile,pre,code,.ch-tx,.mk,.mk-bg';
   document.addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.shiftKey||e.target.closest(NOCM))return;const sel=String(getSelection?.()||'');if(sel.trim())return;
     if(document.querySelector('.stage')&&!e.target.closest('#sdc'))return;
     const host=e.target.closest('.ch-host,#sdc');e.preventDefault();

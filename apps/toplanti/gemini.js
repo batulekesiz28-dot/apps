@@ -107,4 +107,14 @@ const Gem=(()=>{
     addEventListener('keydown',function k(e){if(!sh.isConnected){removeEventListener('keydown',k);return}if(e.key==='Escape'){sh.remove();removeEventListener('keydown',k)}});
     setTimeout(()=>sh.querySelector('input[type=password],.gm-x')?.focus(),30)}
   const ch=()=>{try{dispatchEvent(new CustomEvent('gem-change'))}catch{}};
-  return{en,has,peek,on,ready,panel,get count(){return keys().length}}})();
+  /* 🐾 görsel → JSON (mini karakter: pets.js fotoğraftan uyarlama). b64 = base64 JPEG; schema = responseSchema; null/hata → çağıran cihazda analiz yapar */
+  async function vision(prompt,b64,mime,schema){const K=keys();if(!K.length)throw new Error('nokey');const body0=tc=>{const gc={temperature:.2,maxOutputTokens:600,responseMimeType:'application/json'};if(schema)gc.responseSchema=schema;if(tc)gc.thinkingConfig=tc;
+      return JSON.stringify({contents:[{role:'user',parts:[{text:prompt},{inline_data:{mime_type:mime||'image/jpeg',data:b64}}]}],generationConfig:gc})};
+    for(let n=0;n<K.length;n++){const i=(rr+n)%K.length,k=K[i];if((cool.get(k)||0)>Date.now())continue;const M=await model(k);let r;
+      try{r=await ep(k,M,body0(thinkCfg(M)))}catch{cool.set(k,Date.now()+15e3);continue}
+      if(r.status===400&&thinkCfg(M)&&/think/i.test(await r.clone().text().catch(()=>''))){NOTHINK.add(M);try{r=await ep(k,M,body0(null))}catch{continue}}
+      if(r.status===429||r.status>=500){cool.set(k,Date.now()+(r.status===429?60e3:15e3));continue}
+      if(!r.ok)continue;const j=await r.json().catch(()=>null),t=(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+      try{return JSON.parse(t.replace(/^```(?:json)?\s*|\s*```$/g,''))}catch{}}
+    throw new Error('allfail')}
+  return{en,has,peek,on,ready,panel,vision,get count(){return keys().length}}})();

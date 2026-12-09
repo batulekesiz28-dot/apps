@@ -46,6 +46,7 @@ const R=[
  ['🎨','Görünüm ve kişiselleştirme',[
   ['Kişiselleştir sekmeleri','Ayarlar → Kişiselleştir artık sekmeli: Stiller, Renk, Yazı, Şekil, Arka plan, Diğer. Solda canlı önizleme, 🎲 “Şansıma bırak”.'],
   ['Parlaklık','Sol alttaki ☀ düğmesi: kaydırarak hızlıca ayarla. Kişiselleştir → Diğer → Parlaklık’taki kareler de artık parlaklıkla değişir.'],
+  ['Mini karakterler','Ana ekranda “Widget ekle” › Mini karakter ya da sohbette ⋯ › Mini karakter. İnsan, kedi, köpek, tavşan ya da ayı seç; renklerini, saçını, gözlüğünü ayarla ya da “Fotoğraftan oluştur” ile bir fotoğraftaki kişiyi/hayvanı piksel karaktere çevir. Kartların ya da yazma çubuğunun üstüne oturur; dolaşır, acıkınca yer, gece ve yorulunca uyur, yazarken sana bakar. Dokun: sev · sürükle: başka yere koy · sağ tık / basılı tut: besle, uyut, düzenle, kaldır.'],
   ['Widget’lar','Ana ekranda “🧩 Widget ekle”: saat, takvim, not, yaklaşan toplantılar, hava durumu, Mayın Tarlası. Bilgisayarda tutup istediğin yere sürükle — yeri hatırlanır; telefonda sohbet listesinin üstünde kayan sıra. Kaldırmak için ✕.'],
   ['Tema, renk, yazı tipi','Ayarlar → Kişiselleştir. Her bölümün üstünde ne işe yaradığı ve küçük bir önizleme var; seçtiğin anda tüm uygulama değişir.'],
   ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir.'],

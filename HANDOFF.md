@@ -5,13 +5,13 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-09 (Toplantı: arka plan performansı)
-**Son commit:** Hareketli arka plan performansı (kullanıcı: “klasik masaüstünde arka plan yok oluyor, animasyonlar laglı”): #lkbg filtresi sadece `html.lk-fl`'de, örtü/kart backdrop-filter yok, aurora/akış filtresiz, bulanıkken tuval düşük çözünürlük, contextrestored — apps/toplanti/CLAUDE.md “ek 67”.
+**Son güncelleme:** 2026-12-09 (Toplantı: mini karakterler)
+**Son commit:** Mini karakterler (kullanıcı: “sohbette/ana ekranda bir yere koyayım, oturacak, yiyecek, uyuyacak, 2D oyun karakteri gibi; fotoğraftan uyarlansın”): yeni `pets.js`+`pets.css`, Gem.vision, widget menüsü + sohbet ⋯ girişi — apps/toplanti/CLAUDE.md “ek 68”.
+**Önceki commit:** Hareketli arka plan performansı (kullanıcı: “klasik masaüstünde arka plan yok oluyor, animasyonlar laglı”): #lkbg filtresi sadece `html.lk-fl`'de, örtü/kart backdrop-filter yok, aurora/akış filtresiz, bulanıkken tuval düşük çözünürlük, contextrestored — apps/toplanti/CLAUDE.md “ek 67”.
 **Önceki commit:** Balon içi okunurluk: renkli/çizgili/cam balonların içindeki her şey balonun yazı rengine (`--bi`) bağlı (uikit.css sonu), açık temada --err/--ok koyu, vurgu biraz daha koyu — apps/toplanti/CLAUDE.md “ek 66”.
 **Önceki commit:** Dışarıda (3 dk hareketsiz) ekranı kilit ekranı gibi: büyük ince saat, tarih, “Dışarıda · son etkinlik” + tek cümle; ay/zzz/emoji silindi — apps/toplanti/CLAUDE.md “ek 65”.
 **Önceki commit:** Lumen açılışı katmanlı GPU sürümü (bulanıktan netleşen fener + yazı, yumuşak ışık, ışığa dalış) — apps/toplanti/CLAUDE.md “ek 64”.
 **Önceki commit:** CLAUDE.md 33k→9k karakter: uzun harita satırları aynen docs/HUB*.md, TEMA-RENK, SHARED, UYGULAMALAR, DENETCI, ONERILER'e taşındı; CLAUDE.md sonunda “Detaylı bilgi” listesi. Yerel yedek `CLAUDE.md.bak` (commit edilmedi).
-**Önceki commit:** Açık temada sohbet renkleri (kart/saat `currentColor` türetme, `html.lk-light:not(.uk) .ch-b`)
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

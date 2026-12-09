@@ -157,6 +157,14 @@
       D.expect(sh&&!sh.classList.contains('sbx'),'Kenar çubuğu geri açılmıyor','',b2)}},
     {ad:'Yenilikler',run:async D=>{let b=D.v('[data-news]');if(!b){const pl=D.v('[data-p=new]');if(pl){await D.click(pl);b=D.v('[data-news]')}}if(!D.expect(b,'Yenilikler düğmesi görünmüyor'))return;await D.click(b,{wait:700});const m=D.modal();
       if(D.expect(m,'Yenilikler’e basınca pencere açılmıyor','',b)){scan(D,true);await D.closeAll();D.expect(!D.modal(),'Yenilikler penceresi kapanmıyor','',m)}}},
+    {ad:'Mini karakter',run:async D=>{await D.go('');await D.closeAll();if(!D.expect(D.win.Pets,'Mini karakterler yüklenmedi','pets.js yok.'))return;D.win.Pets.create('home');
+      const ed=await until(()=>D.vis(D.q('.mk-bg'))&&D.q('.mk-bg'),2000);if(!D.expect(ed,'Mini karakter penceresi açılmadı'))return;scan(D,true);
+      for(const k of ['insan','kopek','kedi']){const c=D.q(`[data-mkk=${k}]`);if(c)await D.click(c,{wait:120})}const pv=D.q('.mk-pv canvas');D.expect(pv&&pv.width>0,'Karakter önizlemesi çizilmedi','',pv);
+      await D.click(D.q('[data-mke=ok]'),{wait:500});const el=await until(()=>{const e=D.q('.mk');return e&&!e.hidden&&e},3000);if(!D.expect(el,'Eklenen karakter ana ekranda görünmüyor','Oturacak kenar bulunamadı.'))return;
+      const r=el.getBoundingClientRect();if(r.right<0||r.left>D.win.innerWidth||r.bottom<0||r.top>D.win.innerHeight)D.add('ekrandisi','e','Mini karakter ekran dışında','',el);scan(D,false);
+      el.dispatchEvent(new D.win.MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));const m=await until(()=>D.vis(D.q('.mk-m'))&&D.q('.mk-m'),1500);
+      if(D.expect(m,'Mini karakter menüsü açılmadı','Sağ tıkla açılmalıydı.',el)){scan(D,true);const del=D.q('.mk-m [data-mkm=del]');await D.click(del,{wait:150});await D.click(D.q('.mk-m [data-mkm=del]'),{wait:400});
+        D.expect(!D.win.Pets.list().length,'Mini karakter kaldırılamıyor','“Kaldır” iki kez basıldı.')}await D.closeAll()}},
     {ad:'Ayarlar (bütün sekmeler)',run:async D=>{await D.go('ayarlar/ses');const nav=await until(()=>D.qa('.st-n [data-sht]').filter(D.vis).length&&D.qa('.st-n [data-sht]'),3000);
       if(!D.expect(nav,'Ayarlar sayfası açılmıyor','#ayarlar adresi bir şey göstermedi.'))return;
       for(const b of nav){const k=b.dataset.sht;await D.click(b,{wait:650});const h=D.q('#stH');D.step='Ayarlar › '+label(b);

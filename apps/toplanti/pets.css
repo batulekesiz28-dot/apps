@@ -1,0 +1,56 @@
+/* 🐾 Mini karakterler (pets.js) — sınıf öneki mk- */
+.mk-l{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden;contain:strict}
+.mk{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:8px;transform-origin:50% 100%}
+.mk[hidden]{display:none}
+.mk.drag{cursor:grabbing;z-index:2;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.mk-c{display:block;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.mk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* durum çubukları (menü başında) */
+.mk-m{min-width:220px}
+.mk-mh{padding:10px 12px 8px;display:grid;gap:2px}
+.mk-mh b{font-size:15px;font-weight:650;color:var(--ink)}
+.mk-mh small{font-size:12.5px;color:var(--ink2)}
+.mk-st{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;margin-top:8px;font-size:12px;color:var(--ink2)}
+.mk-bar{height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.mk-bar i{display:block;height:100%;width:var(--v);border-radius:inherit;background:var(--acc)}
+.mk-m hr{border:0;height:1px;background:var(--line);margin:4px 0}
+/* düzenleyici */
+.mk-ed{max-width:460px;width:100%}
+.mk-top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.mk-pv{flex:none;width:156px;height:132px;border-radius:16px;background:var(--sf);display:grid;place-items:end center;padding-bottom:10px;overflow:hidden;
+  background-image:linear-gradient(to top,var(--sf2) 0 14px,transparent 14px)}
+.mk-pv canvas{width:144px;height:120px;image-rendering:pixelated;image-rendering:crisp-edges}
+.mk-side{flex:1;min-width:0;display:grid;gap:8px}
+.mk-side .in{height:42px}
+.mk-lb{font-size:12.5px;font-weight:600;color:var(--ink2);margin:0}
+.mk-ph{height:40px;padding:0 14px;font-size:14px;border-radius:12px;cursor:pointer}
+.mk-ph.busy{opacity:.6;pointer-events:none}
+.mk-pst{min-height:1.3em;margin:0;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.mk-sec{margin-bottom:12px;display:grid;gap:7px}
+.mk-sec[hidden]{display:none}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mk-chips button{height:34px;padding:0 13px;border-radius:99px;font-size:13.5px;font-weight:500;background:var(--sf);color:var(--ink2);transition:background .15s,color .15s,scale .2s var(--spring,ease)}
+.mk-chips button:hover{background:var(--sf2);color:var(--ink)}
+.mk-chips button:active{scale:.95}
+.mk-chips button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink,#0B0C10)}
+.mk-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.mk-sw{display:flex;flex-wrap:wrap;gap:6px}
+.mk-sw button,.mk-cc{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:scale .2s var(--spring,ease),box-shadow .15s;position:relative}
+.mk-sw button:hover{scale:1.12}
+.mk-sw button[aria-checked=true]{box-shadow:0 0 0 2px var(--bg2,#121319),0 0 0 4px var(--ink)}
+.mk-cc{display:grid;place-items:center;cursor:pointer;background:conic-gradient(#E5484D,#F5C451,#3DDC84,#5B8DEF,#B794FF,#E5484D)}
+.mk-cc::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
+.mk-cc input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.mk-go{flex:none;display:flex;align-items:center;gap:12px;padding:12px 22px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--line)}
+.mk-wh{flex:1;margin:0;font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.mk-go .btn{flex:none;height:44px;min-width:110px}
+@media(max-width:640px){
+  .mk-top{flex-direction:column;align-items:stretch}.mk-pv{width:100%}
+  .mk-cols{grid-template-columns:1fr}
+  .mk-chips button{height:40px}
+  .mk-sw button,.mk-cc{width:38px;height:38px}
+  .mk-go{gap:10px}.mk-wh{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.mk-chips button,.mk-sw button{transition:none}}
+html[data-motion=off] .mk-chips button,html[data-motion=off] .mk-sw button{transition:none}

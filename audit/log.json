@@ -11027,5 +11027,55 @@
         "text": "Arka plan bulanıklığı ayarı açıkken hâlâ ağır (tuval düşük çözünürlükte çizilerek hafifletildi)"
       }
     ]
+  },
+  {
+    "at": "2026-12-09T20:20:00",
+    "change": "Toplantı: mini karakterler — ana ekrana ya da sohbete küçük piksel karakter (insan, kedi, köpek, tavşan, ayı) koyabilirsin; kenarlara oturur, dolaşır, acıkınca yer, gece uyur, dokununca sevinir; fotoğraftan karakter oluşturulabilir",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Karakterin menüsü açılırken masaüstü sağ tık menüsü de açılıyordu",
+        "fix": "Karakter masaüstü menüsünün dışında tutuldu"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Telefonda karakter penceresinde “Ekle” için kaydırmak gerekiyordu, renk düğmeleri küçüktü",
+        "fix": "Ekle altta sabit, renkler 38px"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Telefonda karakter arama kutusunun yazısını örtüyordu",
+        "fix": "Telefonda sadece düğme satırının sağına ve ekranın dibine oturur"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "open",
+        "text": "Karakter oturduğu kenarın hemen üstündeki yazının bir kısmını örtebilir (sohbette son mesaj)",
+        "fix": "Sürükleyip başka yere koyulabilir"
+      },
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "open",
+        "text": "Tanıtım filmi düğmeleri görünmezken tıklanabilir (eski konu)"
+      }
+    ]
   }
 ]

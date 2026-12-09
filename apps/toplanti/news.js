@@ -7,6 +7,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10y',d:'10 Aralık 2026',t:'Mini karakterler',items:[
+      ['🐾','Kendi küçük karakterin','Widget ekle › Mini karakter (sohbette ⋯ menüsünde). Kartların ya da yazma çubuğunun üstüne oturur, dolaşır, yemek yer, uyur; dokununca sevinir.'],
+      ['📷','Fotoğraftan karakter','“Fotoğraftan oluştur” ile fotoğraftaki kişi ya da hayvan piksel karaktere uyarlanır.'],
+      ['✋','Sürükle, besle','Tutup başka bir yere bırak, düşüp oturur. Sağ tık ya da basılı tut: besle, uyut, düzenle.']]},
     {v:'2026.12.10s',d:'10 Aralık 2026',t:'Açık temada okunaklı sohbet',items:[
       ['🎨','Renk düzeltmesi','Açık temada arama/davet kartları, “Katıl” düğmesi, mesaj saati ve tikler artık okunuyor; balonlar açık zeminde koyu yazıyla.']]},
     {v:'2026.12.10t',d:'10 Aralık 2026',t:'İngilizce çeviri her zaman çalışır',items:[

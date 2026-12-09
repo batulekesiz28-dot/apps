@@ -10750,5 +10750,17 @@
     "text": "Şikayetler kalktı; yöneticinin İngilizce grubu “Şikayet ve Öneriler” oldu, Mokoko ve Cryptic kendiliğinden ekleniyor; Gemini AQ. anahtarları kabul ediliyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T19:40:00+03:00",
+  "change": "Toplantı: grup/kişi bilgisi sayfası sadeleşti — emojiler yerine menüdeki gibi çizgi simgeler",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Grup bilgisi sayfasındaki renkli emojiler (📞📹🔍👤🔕⭐📌🎨🧹🚪) ve kenarlıklı kutular yapay duruyordu; ⋯ menüsündeki gibi tek renk çizgi simgelere ve sade düğmelere çevrildi."
+   }
+  ]
  }
 ]

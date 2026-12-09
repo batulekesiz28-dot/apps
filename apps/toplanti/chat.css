@@ -1023,3 +1023,14 @@ html.emo-wp .ch-re button i{font-family:var(--fontT)}
 .sk-bar .cc-b{display:inline-flex;align-items:center;gap:6px}.sk-bar .cc-b svg.i{width:16px;height:16px}
 .sk-en .en-cp{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px -4px -4px 6px;border-radius:8px;color:var(--ink2);vertical-align:middle}.sk-en .en-cp:hover{background:var(--sf2);color:var(--ink)}.sk-en .en-cp svg.i{width:15px;height:15px}
 @media (pointer:coarse){.sk-en .en-cp{width:36px;height:36px}}
+/* grup/kişi bilgisi: emoji yerine menüdeki gibi çizgi simgeler, renksiz düz satırlar (2026-12-09, kullanıcı: “AI slop gibi duran UI'ları menüdeki gibi yap”) */
+.gi-e svg.i{width:22px;height:22px;color:var(--ink2);stroke-width:1.7}
+.gi-r.dan .gi-e svg.i{color:var(--err)}
+.gi-ac svg.i{width:20px;height:20px;color:var(--acc-ink)}
+.gi-q{gap:6px}
+.gi-q button{gap:6px;padding:12px 4px 10px;border-radius:12px;box-shadow:none;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);font-weight:500}
+.gi-q button svg.i{width:22px;height:22px;color:var(--ink2);stroke-width:1.7}
+.gi-q button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.gi-cam svg.i{width:15px;height:15px}
+.gi-pen svg.i{width:16px;height:16px;color:var(--ink3)}
+.gi-ph svg.i{width:44%;height:44%;color:var(--ink2)}

@@ -1,0 +1,6 @@
+# Denetçi kuralı — ayrıntılar
+
+> CLAUDE.md'den taşındı (token tasarrufu). Durum gezgini ve denetim motoru. Temel adımlar CLAUDE.md “Denetçi kuralı”nda.
+
+**Durum gezgini:** `node audit/states.js [dünya] [durum]` — 11 arayüz × 10 durum (boş, arkada uygulama (+odak gizli çerçevede kalmasın), canlı şarkı+sayaç, ada açık, uygulama içinde, şerit, sağ tık menüsü, kontrol merkezi, sistem, kenar) × telefon/bilgisayar; hub'a dokunan her değişiklikten sonra çalıştır (hata → çıkış kodu 1). Kural `chromeclash`: iki sabit çubuk üst üste binemez.
+Denetim motoru: `audit/engine.js` (hub'daki Denetçi uygulaması da aynısını kullanır). “İnanılmaz katı” eleştirmen: kategori `insan` + puan 22/10/4 (a11y/insan hatası → toplam ≤80, insan uyarısı → ≤94). Kullanıcı şikâyetlerinden kurallar: `textcover`, `buried`, `offscreen`, `textoverlap`, `ghost` (önemliyse), `instant` (JS animasyonlu kaba `data-anim`), `nested`; kaydırılan harita kabına `data-pan`. Kurallar `docs/STANDART.md` “Denetçi — inanılmaz katı”. Arayüzler: `node audit/worlds.js`, Notlar ekranları: `node audit/screens.js`. Denetçi uygulaması kategorileri `Audit.CATS`'ten okur; başka sitedeki uygulamaları (`apps.json` `url`) taramaz; açık konular günlükte her konunun SON durumuna göre (`fixed` düzeltildi, `kabul` bilerek, `open` açık), seviye adları `SEVN` ile.

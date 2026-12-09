@@ -305,3 +305,17 @@ html.lk-light #lkfxl>.lk-rip{background:radial-gradient(circle,color-mix(in srgb
 html[data-motion=off] .lk-pvy i{animation:none}
 @media (max-width:900px){.lk-body{grid-template-columns:1fr}}
 @media (max-width:560px){.onb-stage .lk-pvl .lk-pvb:nth-of-type(3),.onb-stage .lk-pvy{display:none}}
+/* parlaklık kartı (2026-12-09) */
+.lk-brw{display:flex;align-items:center;gap:18px;max-width:620px;padding:12px 16px 10px 12px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.lk-brw .lk-cal{flex:none;margin:0;padding:10px;gap:8px;border-radius:12px}
+.lk-brw .lk-cal i{width:40px;height:40px}
+.lk-brc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lk-brt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)}
+.lk-brv{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.lk-brw .lk-brl{min-height:24px}
+@media (max-width:560px){.lk-brw{flex-direction:column;align-items:stretch;gap:10px}.lk-brw .lk-cal{justify-content:center}}
+/* Kişiselleştir yerleşimi pencereye değil, ayar sütununun genişliğine bakar (kenar çubuğu + ayar menüsü yer kaplıyor) */
+.st-c:has(.lk-body){container-type:inline-size}
+@container (max-width:780px){.lk-body{grid-template-columns:minmax(0,1fr);gap:16px}.lk-side{position:static}.lk-side .lk-pv{max-width:420px;margin:0 auto;width:100%}}
+.lk-brw{flex-wrap:wrap}.lk-brc{flex:1 1 220px}
+@container (max-width:420px){.lk-brw{flex-direction:column;align-items:stretch}.lk-brw .lk-cal{justify-content:center}}

@@ -163,8 +163,12 @@ const Look=(()=>{
     <label class="lk-own"><span>Kendi rengin</span><input type="color" data-lk="acc" value="${cfg.acc||pre()[3]}" aria-label="Vurgu rengi"><button type="button" class="lnk" data-lk="acc0"${cfg.acc?'':' hidden'}>Temanınkine dön</button></label>`;
   const secMode=()=>`<div class="seg lk-seg">${MODES.map(([k,n])=>`<button type="button" data-lk="mode" data-v="${k}" aria-pressed="${cfg.mode===k}">${n}</button>`).join('')}</div>
     ${cfg.mode==='sun'?`<div class="lk-sun"><span>${esc(sunTxt())}</span><button type="button" class="btn sm sec" data-lk="loc">📍 ${cfg.loc?'Konumu yenile':'Konumumu kullan'}</button></div><small class="hint">Bulunduğun yerde güneş batmaya başlayınca ekran yavaş yavaş kararır, doğunca aydınlanır.</small>`:''}`;
-  const secBr=()=>`<div class="lk-cal" aria-hidden="true"><i style="--l:.06"></i><i style="--l:.12"></i><i style="--l:.2"></i><span>Soldaki kare zar zor görünene kadar ayarla</span></div>
-    <input type="range" class="lk-br" data-lk="br" min="0.7" max="1.3" step="0.02" value="${cfg.br}" aria-label="Parlaklık"><div class="lk-brl"><small>Daha koyu</small><button type="button" class="lnk" data-lk="br0">Sıfırla</button><small>Daha parlak</small></div>`;
+  /* parlaklık (2026-12-09, kullanıcı: “parlaklık yeri bozuk”): tek kart — solda oyunlardaki gibi 3 deneme karesi, sağda yüzde + kaydırıcı + uçlar.
+     Eski hâli tam genişlik siyah şerit + ayrı kaydırıcıydı, geniş ekranda dağılıyordu. */
+  const brPct=v=>Math.round((+v||1)*100)+'%';
+  const secBr=()=>`<div class="lk-brw"><div class="lk-cal" aria-hidden="true"><i style="--l:.05"></i><i style="--l:.12"></i><i style="--l:.22"></i></div>
+    <div class="lk-brc"><div class="lk-brt"><span>Soldaki kare zar zor görünsün</span><b class="lk-brv">${brPct(cfg.br)}</b></div>
+    <input type="range" class="lk-br" data-lk="br" min="0.7" max="1.3" step="0.02" value="${cfg.br}" aria-label="Parlaklık"><div class="lk-brl"><small>Daha koyu</small><button type="button" class="lnk" data-lk="br0"${(+cfg.br||1)===1?' hidden':''}>Sıfırla</button><small>Daha parlak</small></div></div></div>`;
   const aBtn=([k,n],fx,x)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}${x&&cfg.anim!==k?' lk-x':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
   const secAnim=(full)=>`<div class="lk-anw${MORE?' more':''}">${window.LookFX?`<b class="lk-sub">Canlı sahneler</b><div class="lk-an">${FX.map((x,i)=>aBtn(x,1,i>=TOP)).join('')}</div><b class="lk-sub">Sade</b>`:''}<div class="lk-an">${ANIM.map(x=>aBtn(x,0,!SADE_TOP.includes(x[0]))).join('')}</div>
     <button type="button" class="lnk lk-more" data-lk="more" aria-expanded="${MORE}">${MORE?'Daha az göster':'Daha fazla göster'}</button></div>
@@ -224,7 +228,7 @@ const Look=(()=>{
     if(!RM())$$(`.lk-main>[data-tab="${v}"]`).forEach((x,i)=>x.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:260,delay:i*45,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'}));
     if(v==='ap')thumbs(w);$('.lk-nav [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:RM()?'auto':'smooth'})}
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
-    if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();return}
+    if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
     if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();return}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();

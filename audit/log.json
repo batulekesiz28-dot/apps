@@ -10726,5 +10726,17 @@
     "text": "Bilgisayarda karekodla giriş eklendi; sağ tık menüleri sadeleşti; Şikayetler grubu kapandı, İngilizce çeviri yöneticinin kendi grubuna taşındı."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T19:10:00+03:00",
+  "change": "Toplantı: Kişiselleştir › Diğer › Parlaklık bölümü toparlandı",
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Parlaklık deneme alanı tam genişlik siyah şerit, kaydırıcı ondan kopuk duruyordu; artık tek kart: solda 3 deneme karesi, sağda yüzde + kaydırıcı. Dar pencerede yana taşma da düzeldi (yerleşim ayar sütununun genişliğine bakıyor)."
+   }
+  ]
  }
 ]

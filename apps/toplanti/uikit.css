@@ -76,7 +76,7 @@ html.uk[data-lk-ui=piksel],.uk-pv[data-ui=piksel]{--pc:color-mix(in srgb,var(--i
   --uk-ifo:inset 3px 3px 0 rgba(0,0,0,.3),0 -3px 0 var(--acc),0 3px 0 var(--acc),-3px 0 0 var(--acc),3px 0 0 var(--acc);
   --uk-bub:var(--bg2);--uk-bubsh:0 -3px 0 var(--pc),0 3px 0 var(--pc),-3px 0 0 var(--pc),3px 0 0 var(--pc);
   --uk-me:var(--acc);--uk-me-ink:var(--acc-ink);--uk-mesh:0 -3px 0 color-mix(in srgb,var(--acc) 50%,#000),0 3px 0 color-mix(in srgb,var(--acc) 50%,#000),-3px 0 0 color-mix(in srgb,var(--acc) 50%,#000),3px 0 0 color-mix(in srgb,var(--acc) 50%,#000);
-  --uk-ava:0;--uk-tex:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1.2px,transparent 1.6px);--uk-texs:14px 14px;--uk-ease:steps(3,end);--uk-dur:.15s}
+  --uk-ava:0;--uk-tex:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1.2px,transparent 1.6px);--uk-texs:14px 14px;--uk-ease:cubic-bezier(.3,0,.2,1);--uk-dur:.12s}
 html.uk[data-lk-ui=piksel] :is(.ava,img){image-rendering:pixelated}
 html.uk[data-lk-ui=piksel] .ch-m{margin-top:6px}
 
@@ -92,6 +92,7 @@ html.uk[data-lk-ui=terminal],.uk-pv[data-ui=terminal]{--tl:color-mix(in srgb,var
 html.lk-light.uk[data-lk-ui=terminal],html.lk-light .uk-pv[data-ui=terminal]{--uk-btn2-ink:color-mix(in srgb,var(--acc) 68%,var(--ink))}
 html.uk[data-lk-ui=terminal] .btn.pri:not([data-bs])::before{content:">";font-weight:700}
 html.uk[data-lk-ui=terminal] :is(.ch-f textarea,.in){caret-color:var(--acc)}
+html.uk[data-lk-ui=terminal] .ch-m.big .ch-meta{box-shadow:none}
 html.uk[data-lk-ui=terminal] .hm-x h1::after{content:"_";color:var(--acc);margin-left:.08em;animation:ukBlink 1.1s steps(1) infinite}
 html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::before{content:"[";color:var(--acc)}
 html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"]";color:var(--acc)}
@@ -105,7 +106,9 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
    sol üstteki ▥ düğmesi (people.js data-p=ray) kapatır → toplanti:ray='0'. */
 @media (min-width:641px){
   html.ray .shell{position:relative}
-  html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s var(--uk-ease,cubic-bezier(.2,.8,.2,1)),box-shadow .22s}
+  html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+  /* 2026-12-11: eskiden stilin --uk-ease'i kullanılıyordu → Klasik'te steps(1,end) = 220 ms hiçbir şey olmayıp sonra sıçrama, Piksel'de 3 kare takılma (kullanıcı “kasma” dedi). Klasik hareketsiz açılır. */
+  html.uk[data-lk-ui=retro].ray .sb{transition:none}
   html.ray .pane{margin-left:76px}
   html.ray .shell.sbx .pane{margin-left:0}
   html.ray .sb:is(:hover,:focus-within,.pin){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}

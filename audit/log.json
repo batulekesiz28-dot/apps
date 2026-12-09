@@ -11199,5 +11199,46 @@
         "fix": "Dallar birleştirildi"
       }
     ]
+  },
+  {
+    "at": "2026-12-11",
+    "change": "Toplantı: Klasik masaüstü, Piksel ve Terminal arayüzleri artık Material kadar akıcı. Pencere ve menülerin arkasındaki tam ekran bulanıklık kalktı, Piksel’in kademeli (takılır gibi) geçişleri yumuşadı, Klasik’te kenar şeridi gecikmeden açılıyor.",
+    "scores": {},
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "hata",
+        "status": "fixed",
+        "text": "Material dışındaki stillerde her pencere/menü açılınca arkada tam ekran bulanıklık vardı; canlı arka planla her karede bütün ekran yeniden işleniyordu (kasma)",
+        "fix": "Material’deki gibi düz karartma örtüsü bütün stillerde (bulanık alan: pencere açıkken 1 ekran → 0)"
+      },
+      {
+        "app": "toplanti",
+        "sev": "uyarı",
+        "status": "fixed",
+        "text": "Klasik masaüstünde Ray kenar şeridi üstüne gelince 0,22 sn hiç açılmıyor, sonra birden sıçrıyordu",
+        "fix": "Klasik’te anında açılır; diğer stillerde yumuşak geçiş"
+      },
+      {
+        "app": "toplanti",
+        "sev": "uyarı",
+        "status": "fixed",
+        "text": "Piksel’de düğme, kenar şeridi ve yeni mesaj geçişleri kademeli (steps) olduğu için 15 kare/sn gibi takılıyordu",
+        "fix": "Yumuşak eğriye çevrildi"
+      },
+      {
+        "app": "toplanti",
+        "sev": "bilgi",
+        "status": "fixed",
+        "text": "Terminal’de sadece emoji olan mesajın saatinde gereksiz çizgi vardı",
+        "fix": "Kaldırıldı"
+      },
+      {
+        "app": "toplanti",
+        "sev": "bilgi",
+        "status": "open",
+        "text": "Başsız Chrome ölçümünde (ana ekran + sohbet; boşta, üstüne gelme, Ray, pencere, kaydırma) dört stil CPU’da eşit; GPU’daki bulanıklık kazancı başsızda görünmüyor, gerçek cihazda denenmedi. Denetçi (bilgisayar): yeni hata yok; eski bulgular duruyor (Anket etiketi çakışması, uzun bağlantı kesiliyor)"
+      }
+    ]
   }
 ]

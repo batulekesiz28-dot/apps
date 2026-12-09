@@ -7,10 +7,10 @@
 
 **Son güncelleme:** 2026-12-10 (Toplantı: main ile birleştirme + Ray'de widget kayması)
 **Son commit:** `claude/sweet-gates-bzriqj` ← origin/main birleştirildi (iki oturum ayrı yürümüştü: main'de 8 yeni arka plan + stiller 4'e indi; dalda mini karakter, Dışarıda, balon okunurluk, performans, Lumen). widgets.js `RO`/`roWatch`: Ray/kenar çubuğu aç-kapa ana ekranın genişliğini değiştirince widget'lar yeniden yerleşir (eskiden ekran dışına kaçıyordu).
+**Önceki commit (main):** 2026.12.10x Klasik/Piksel/Terminal akıcı (menü arkası bulanıklık kalktı) — “ek 67b”.
 **Önceki commit:** Mini karakterler (`pets.js`+`pets.css`, Gem.vision) — apps/toplanti/CLAUDE.md “ek 68”.
 **Önceki commit (main):** 2026.12.10w 8 yeni canlı arka plan + galaksi boş alana yerleşir — “ek 66b”.
 **Önceki commit (main):** 2026.12.10v stiller 4'e indi (Material, Klasik masaüstü, Piksel, Terminal) — “ek 65b”.
-**Önceki commit:** Hareketli arka plan performansı — “ek 67”.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
 - **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.

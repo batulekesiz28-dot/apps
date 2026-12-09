@@ -4,9 +4,10 @@
 html.md3{--md-sc:color-mix(in srgb,var(--acc) 5%,var(--bg2));--md-sch:color-mix(in srgb,var(--acc) 9%,var(--bg2));--md-ton:color-mix(in srgb,var(--acc) 24%,var(--bg2));--md-ton2:color-mix(in srgb,var(--acc) 32%,var(--bg2));
   --md-out:color-mix(in srgb,var(--ink) 34%,transparent);--md-e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);--md-e2:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);--md-e3:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);
   --md-ease:cubic-bezier(.2,0,0,1)}
-/* cam bulanıklığı → düz örtü (Material scrim) */
-html.md3 :is(.sh-bg,.memo-bg,.pcard-bg,.rg-bg,.wa-bg,.ch-vw,.ch-day span,.ch-pl,.ch-lki,.rc-bg){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.md3 :is(.sh-bg,.memo-bg,.pcard-bg,.wa-bg,.rc-bg){background:rgba(0,0,0,.5)}
+/* cam bulanıklığı → düz örtü (Material scrim). 2026-12-11: BÜTÜN arayüz stillerinde (html.uk da) — kullanıcı: “Material'de kasma yok, diğerlerinde aşırı kasma”.
+   Pencere arkasındaki tam ekran backdrop-filter, canlı arka plan/görüntü oynarken her karede bütün ekranı yeniden bulanıklaştırıyordu (ölçüm: pencere açıkken Material 17 ms/kare, diğerleri 21–24). */
+html:is(.md3,.uk) :is(.sh-bg,.memo-bg,.pcard-bg,.rg-bg,.wa-bg,.ch-vw,.ch-day span,.ch-pl,.ch-lki,.rc-bg){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:is(.md3,.uk) :is(.sh-bg,.memo-bg,.pcard-bg,.wa-bg,.rc-bg){background:rgba(0,0,0,.5)}
 html.md3 .ch-day span{background:var(--md-sch)}
 /* odak halkası */
 html.md3 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}

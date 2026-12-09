@@ -83,10 +83,6 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* yeni mesajın giriş hareketi arayüz stiline göre (uikit.css ÖZEL STİLLER): null = hareketsiz (Klasik masaüstü), undefined = varsayılan */
   const NA=r=>{const u=document.documentElement.dataset.lkUi,s=r?1:-1;switch(u){
     case 'piksel':return[[{opacity:0,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:240,easing:'steps(4,end)'}];
-    case 'su':return[[{opacity:0,translate:'0 -22px',scale:'.92 1.08'},{opacity:1,translate:'0 3px',scale:'1.07 .93',offset:.5},{translate:'0 -1px',scale:'.98 1.02',offset:.78},{opacity:1,translate:'0 0',scale:'1 1'}],{duration:560,easing:'cubic-bezier(.3,.7,.4,1)'}];
-    case 'brutal':return[[{opacity:0,scale:1.22,rotate:`${-s*3}deg`},{opacity:1,scale:.97,rotate:'0deg',offset:.6},{opacity:1,scale:1,rotate:'0deg'}],{duration:240,easing:'cubic-bezier(.3,0,.4,1)'}];
-    case 'defter':return[[{opacity:0,translate:`${s*34}px -8px`,rotate:`${s*5}deg`},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:440,easing:'cubic-bezier(.2,1.25,.4,1)'}];
-    case 'vibe':return[[{opacity:0,filter:'blur(8px)',translate:'0 16px',scale:.96},{opacity:1,filter:'blur(0px)',translate:'0 0',scale:1}],{duration:540,easing:'cubic-bezier(.22,1,.36,1)'}];
     case 'retro':return null}};
   const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST&&!SIK_OFF)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}

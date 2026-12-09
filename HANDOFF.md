@@ -5,14 +5,14 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-10 (Toplantı: 5 yeni özel arayüz stili)
-**Son commit:** Toplantı 2026.12.10u — Vibe, Su, Klasik masaüstü, Brütal, Defter + Piksel yenilendi (uikit.css “ÖZEL STİLLER”, chat.js `NA` stile göre yeni mesaj hareketi, `audit/tp-test/stiller.js` ekran görüntüsü aracı). Gece/gündüz, PC/telefon görüntülendi; Toplantı Denetçisi ciddi bulgu yok.
-**Önceki commit:** CLAUDE.md 33k→9k karakter: uzun harita satırları docs/ dosyalarına taşındı. Yerel yedek `CLAUDE.md.bak` (commit edilmedi).
+**Son güncelleme:** 2026-12-10 (Toplantı: arayüz stilleri 4'e indi)
+**Son commit:** Toplantı 2026.12.10v — sadece Material, Klasik masaüstü, Piksel, Terminal kaldı (kullanıcı kararı, KARARLAR). Diğer 12 stil uikit.css/look.js/chat.js'ten silindi; eski seçim Material'e döner. Uygulama içi tarayıcıda 4 stil + eski seçim denendi.
+**Önceki commit:** 2026.12.10u — Vibe, Su, Klasik masaüstü, Brütal, Defter + Piksel yenilendi (sonradan çoğu silindi).
 **Önceki commit:** Açık temada sohbet renkleri (kart/saat `currentColor` türetme, `html.lk-light:not(.uk) .ch-b`)
 **Önceki commit:** 2026.12.10t — İngilizce çeviri: Gemini düşerse Google Çeviri/Chrome/MyMemory yedeği.
 **Önceki commit:** 2026.12.10s — parlaklık %130'da sayfayı beyazlatmıyor.
 
-- **Açık (stiller):** eski jeton stilleri (Cam, Akıcı, Yumuşak gölge, Pastel, Terminal) kalıyor (kullanıcı “Kalsın” dedi, KARARLAR). Görüşme ekranı (kutucuk/dock) yeni stillerde sadece jetonla değişiyor, ayrıca bakılmadı.
+- **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
 - **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.

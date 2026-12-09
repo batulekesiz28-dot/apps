@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10v',d:'10 Aralık 2026',t:'Daha az, daha net arayüz',items:[
+      ['🧹','Arayüzler sadeleşti','Ayarlar › Kişiselleştir › Stiller artık 4 seçenek: Material, Klasik masaüstü, Piksel ve Terminal. Diğerlerini seçtiysen kendiliğinden Material’e döner.']]},
     {v:'2026.12.10u',d:'10 Aralık 2026',t:'Bambaşka arayüzler',items:[
       ['✨','5 yeni arayüz','Ayarlar › Kişiselleştir › Stiller: Vibe (süzülen renk sisi, degrade balonlar), Su (ışık huzmeleri, damla balonlar, dalgalı yazma çubuğu), Klasik masaüstü (90’lar pencereleri), Brütal (kalın çerçeve, sert gölge) ve Defter (çizgili sayfa, yapışkan notlar).'],
       ['👾','Piksel yenilendi','Artık sadece yazı tipi değil: bantlı 8-bit gökyüzü, sert gölgeli kutular, HUD başlık.'],

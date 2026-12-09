@@ -22,7 +22,7 @@ const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',nam
   await p.evaluate(()=>document.querySelectorAll('.nws,.sh-bg').forEach(x=>x.remove()));
   await fn(p);await p.waitForTimeout(1300);
   await p.screenshot({path:path.join(OUT,`${ui}-${tag}.png`)});await ctx.close()};
- const all=ONLY||['md3','klasik'];
+ const all=ONLY||['md3','retro','piksel','terminal'];
  for(const ui of all){
   await shot(ui,'pc','ana',async p=>{});
   await shot(ui,'pc','sohbet',async p=>{await p.evaluate(u=>People.go('dm='+u),B.uid)});

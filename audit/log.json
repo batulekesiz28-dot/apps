@@ -10902,5 +10902,31 @@
     "text": "Toplantı Denetçisi'nin hafif uyarıları (mesaj saati 10.5px, parlaklık sürgüsü 28px yüksek, “Geç/İleri” görünmez tıklanabilir) bu değişiklikten önce de vardı; ayrıca ele alınmalı."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T23:30:00+03:00",
+  "change": "Toplantı: arayüz stilleri 4’e indi — sadece Material, Klasik masaüstü, Piksel ve Terminal kaldı",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Diğer 12 stil (Vibe, Su, Brütal, Defter, Klasik, Cam, Akıcı, Yumuşak gölge, Pastel, Akış, Yüzen, Odak) silindi. Onlardan birini seçmiş olan kişi açınca kendiliğinden Material’e geçer.",
+    "fix": "Uygulama içi tarayıcıda 4 stil tek tek seçildi ve yenilendi, eski “Vibe” seçimi Material’e döndü; konsolda yeni hata yok."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Toplantı Denetçisi (bilgisayar + telefon, sohbet/görüşme kapalı) JS hatası bulmadı; bildirdikleri eskiden de vardı: başlangıç rehberi düğmelerin üstünde duruyor, Kişiselleştir “İleri” ile bitmiyor, tanıtım filminde küçük yazı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Bu bilgisayarda Playwright kurulu değil; python3 audit/run.py çalıştırılamadı."
+   }
+  ]
  }
 ]

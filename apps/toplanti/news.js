@@ -7,6 +7,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10x',d:'11 Aralık 2026',t:'Bütün arayüzler akıcı',items:[
+      ['⚡','Klasik, Piksel ve Terminal artık Material kadar akıcı','Pencere ve menülerin arkasındaki ağır bulanıklık kalktı (canlı arka planla her karede bütün ekranı yeniden işliyordu). Piksel’in takılır gibi görünen kademeli geçişleri yumuşadı; Klasik’te kenar şeridi gecikmeden açılıyor.']]},
     {v:'2026.12.10w',d:'10 Aralık 2026',t:'8 yeni canlı arka plan',items:[
       ['🌌','Yeni sahneler','Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü ve Kristal. Ayarlar › Kişiselleştir › Arka plan. Boş bir yere dokun ya da basılı tut, sahne tepki versin.'],
       ['🪐','Galaksi yazıların arkasına geçmiyor','Galaksi, kara delik ve kristal ekrandaki en geniş boş yere kendiliğinden kayıyor, sığacak kadar küçülüyor. Sohbette de mesajların arkasına geçmiyor.']]},

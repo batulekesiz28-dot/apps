@@ -82,7 +82,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* 2026-12-08: Şikayetler sadece onaylı hesaplara (kurallar okd()) → misafirin listesinde yok; hesap ancak onaydan sonra setMe ile gelir */
   /* yeni mesajın giriş hareketi arayüz stiline göre (uikit.css ÖZEL STİLLER): null = hareketsiz (Klasik masaüstü), undefined = varsayılan */
   const NA=r=>{const u=document.documentElement.dataset.lkUi,s=r?1:-1;switch(u){
-    case 'piksel':return[[{opacity:0,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:240,easing:'steps(4,end)'}];
+    case 'piksel':return[[{opacity:0,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'}];/* steps(4) 15 kare/sn gibi takılıyordu (2026-12-11) */
     case 'retro':return null}};
   const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST&&!SIK_OFF)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}

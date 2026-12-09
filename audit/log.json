@@ -11077,5 +11077,127 @@
         "text": "Tanıtım filmi düğmeleri görünmezken tıklanabilir (eski konu)"
       }
     ]
+  },
+  {
+    "at": "2026-12-10T22:30:00+03:00",
+    "change": "Toplantı: 5 yeni, gerçekten farklı arayüz (Vibe, Su, Klasik masaüstü, Brütal, Defter) + Piksel yenilendi",
+    "scores": {},
+    "items": [
+      {
+        "app": "Toplantı",
+        "sev": "bilgi",
+        "status": "fixed",
+        "text": "Yeni stiller sadece renk değiştirmiyor: zemin, paneller, başlık, mesaj balonu, yazma çubuğu, ana ekran ve yeni mesajın geliş hareketi her stilde farklı. Gece ve gündüz temasında ayrı ayrı denendi (bilgisayar + telefon)."
+      },
+      {
+        "app": "Toplantı",
+        "sev": "uyari",
+        "status": "fixed",
+        "text": "Büyük emoji mesajlarında bazı stillerde boş bir çerçeve görünüyordu; artık emoji çerçevesiz.",
+        "fix": "html.uk .ch-m.big .ch-b gölgesiz"
+      },
+      {
+        "app": "Toplantı",
+        "sev": "uyari",
+        "status": "fixed",
+        "text": "Vibe'da gün etiketi 11.5px idi; telefonda okunurluk için 12px yapıldı."
+      },
+      {
+        "app": "Toplantı",
+        "sev": "uyari",
+        "status": "open",
+        "text": "Toplantı Denetçisi'nin hafif uyarıları (mesaj saati 10.5px, parlaklık sürgüsü 28px yüksek, “Geç/İleri” görünmez tıklanabilir) bu değişiklikten önce de vardı; ayrıca ele alınmalı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T23:30:00+03:00",
+    "change": "Toplantı: arayüz stilleri 4’e indi — sadece Material, Klasik masaüstü, Piksel ve Terminal kaldı",
+    "scores": {},
+    "items": [
+      {
+        "app": "Toplantı",
+        "sev": "bilgi",
+        "status": "fixed",
+        "text": "Diğer 12 stil (Vibe, Su, Brütal, Defter, Klasik, Cam, Akıcı, Yumuşak gölge, Pastel, Akış, Yüzen, Odak) silindi. Onlardan birini seçmiş olan kişi açınca kendiliğinden Material’e geçer.",
+        "fix": "Uygulama içi tarayıcıda 4 stil tek tek seçildi ve yenilendi, eski “Vibe” seçimi Material’e döndü; konsolda yeni hata yok."
+      },
+      {
+        "app": "Toplantı",
+        "sev": "uyari",
+        "status": "open",
+        "text": "Toplantı Denetçisi (bilgisayar + telefon, sohbet/görüşme kapalı) JS hatası bulmadı; bildirdikleri eskiden de vardı: başlangıç rehberi düğmelerin üstünde duruyor, Kişiselleştir “İleri” ile bitmiyor, tanıtım filminde küçük yazı."
+      },
+      {
+        "app": "Toplantı",
+        "sev": "uyari",
+        "status": "open",
+        "text": "Bu bilgisayarda Playwright kurulu değil; python3 audit/run.py çalıştırılamadı."
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10",
+    "change": "Toplantı: 8 yeni canlı arka plan (Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü, Kristal). Galaksi artık sohbetlerin ve panellerin arkasına geçmiyor: en geniş boş yere kayıp küçülüyor.",
+    "scores": {},
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "uyarı",
+        "status": "fixed",
+        "text": "Galaksi sohbet açıkken mesaj balonlarının arkasına düşüyordu",
+        "fix": "Boş alan bulucu: galaksi en büyük boş yere geçer, sığmazsa küçülür ve soluklaşır"
+      },
+      {
+        "app": "toplanti",
+        "sev": "uyarı",
+        "status": "fixed",
+        "text": "Kara delik küçük boşlukta çok sönüktü",
+        "fix": "Disk ışıltısı eklendi, parlaklık artırıldı"
+      },
+      {
+        "app": "toplanti",
+        "sev": "uyarı",
+        "status": "fixed",
+        "text": "Bulutsu bulutları üst üste binince griye dönüyordu",
+        "fix": "Beyaz merkezsiz renkli sis dokusu"
+      },
+      {
+        "app": "toplanti",
+        "sev": "bilgi",
+        "status": "open",
+        "text": "Playwright yok: run.py çalışmadı; denetim.html (bilgisayar+telefon) ile tarandı. JS hatası yok; kalan bulgular eskiden beri var (Kişiselleştir İleri, tanıtım Geç, rehber balonu düğmeleri kapatıyor)"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-10T00:10:00",
+    "change": "Toplantı: Ray açılıp kapanınca widget'lar artık ekran dışına kaçmıyor; iki ayrı çalışmanın değişiklikleri birleştirildi (yeni arka planlar + mini karakterler bir arada)",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "Ray kapatılınca widget'lar ekranın sağ dışına kaçıyor, açılınca yazıların üstüne biniyordu",
+        "fix": "Ana ekranın genişliği değişince widget'lar yeniden yerleşiyor"
+      },
+      {
+        "app": "toplanti",
+        "sev": "error",
+        "status": "fixed",
+        "text": "İki çalışma ayrı dallarda kalmıştı; canlıda son özellikler görünmüyordu",
+        "fix": "Dallar birleştirildi"
+      }
+    ]
   }
 ]

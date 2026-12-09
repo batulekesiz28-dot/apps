@@ -80,6 +80,10 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* 2026-12-11: Gemini İngilizce bölmesi için (Mokoko isteği) grup yeniden açık. */
   const SIK_OFF=true;
   /* 2026-12-08: Şikayetler sadece onaylı hesaplara (kurallar okd()) → misafirin listesinde yok; hesap ancak onaydan sonra setMe ile gelir */
+  /* yeni mesajın giriş hareketi arayüz stiline göre (uikit.css ÖZEL STİLLER): null = hareketsiz (Klasik masaüstü), undefined = varsayılan */
+  const NA=r=>{const u=document.documentElement.dataset.lkUi,s=r?1:-1;switch(u){
+    case 'piksel':return[[{opacity:0,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:240,easing:'steps(4,end)'}];
+    case 'retro':return null}};
   const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST&&!SIK_OFF)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}
     if(uid!==GUEST&&!SIK_OFF&&!a.some(x=>x.c===SIK)){let t=get('toplanti:sikr',0);if(!t){t=Date.now();put('toplanti:sikr',t)}a.push({c:SIK,at:t,read:t})}return a};
@@ -561,7 +565,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       /* yeni mesaj: sadece sona eklenenler (geçmiş yüklenince eski mesajlar toplu oynamasın); aynı anda çok gelirse sırayla */
       const nw=V.seenIds.size?l.filter(m=>!V.seenIds.has(m.id)&&m.at>=V.lastAt-2000):[];
       if(nw.length&&nw.length<=8)nw.forEach((m,i)=>{const e=L.querySelector(`.ch-m[data-id="${CSS.escape(m.id)}"]`);if(!e)return;const r=e.classList.contains('me');
-        e.animate([{opacity:0,translate:r?'14px 10px':'-14px 10px',scale:.94},{opacity:1,translate:r?'-1px -1px':'1px -1px',scale:1.01,offset:.65},{opacity:1,translate:'0 0',scale:1}],{duration:380,delay:i*45,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'})});
+        const na=NA(r);if(na===null)return;const [kf,o]=na||[[{opacity:0,translate:r?'14px 10px':'-14px 10px',scale:.94},{opacity:1,translate:r?'-1px -1px':'1px -1px',scale:1.01,offset:.65},{opacity:1,translate:'0 0',scale:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'}];
+        e.animate(kf,{...o,delay:i*45,fill:'backwards'})});
       /* yeni tepki zıplar, tik değişince (gönderildi → iletildi → görüldü) küçük sıçrama */
       pre.forEach((p,id)=>{const e=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(!e)return;
         $$('.ch-re button',e).forEach(b=>{if(!p.re.has(b.dataset.e+'|'+b.textContent))b.animate([{scale:.3,opacity:0},{scale:1.25,opacity:1,offset:.55},{scale:.95,offset:.8},{scale:1}],{duration:420,easing:'ease-out'})});

@@ -1,6 +1,6 @@
 /* Toplantı — arayüz stilleri (2026-12-08, kullanıcı: “isteyen istediği UI'yi seçebilsin; şimdiki UI'miz olsun, Material olsun, bir sürü güzel UI ekle”).
    Seçim: Ayarlar › Kişiselleştir › Stiller › Arayüz stili → toplanti:theme.ui → html[data-lk-ui=<ad>] (look.js apply; <head>'deki satır erken koyar).
-   klasik = eski görünüm (bu dosyadan hiçbir kural gelmez), md3 = material.css (html.md3). Diğerleri html.uk + jetonlar (--uk-*):
+   2026-12-10: sadece 4 stil kaldı — Material (md3), Klasik masaüstü (retro), Piksel, Terminal; diğerleri SİLİNDİ (KARARLAR). md3 = material.css (html.md3). Diğerleri html.uk + jetonlar (--uk-*):
    bileşen kuralları aşağıda BİR KEZ yazılı, her stil sadece jetonlarını + birkaç imza dokunuşunu verir.
    Renkler hep temadan (--bg --bg2 --ink --acc --acc-ink) karıştırılır → açık/koyu, renk teması ve vurgu rengi her stilde çalışır.
    Kullanıcının Şekil ayarları (köşeler, düğme stili, mesaj balonu: data-lk-rd/bs/bb, !important) her zaman stilin ÜSTÜNDE kalır.
@@ -64,51 +64,6 @@ html.uk .dock .cb:not(.leave):not(:disabled):active{translate:var(--uk-act)}
 
 /* ═════════ STİLLER ═════════ */
 
-/* 1 · Cam — iOS / Liquid Glass benzeri: buzlu, ışık kenarlı, yuvarlak; arkada yumuşak renk lekeleri */
-html.uk[data-lk-ui=cam],.uk-pv[data-ui=cam]{--uk-font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;--uk-fw:600;--uk-ls:-.01em;
-  --uk-rbtn:999px;--uk-r:14px;--uk-rt:999px;--uk-rc:22px;--uk-rp:26px;--uk-rb:20px;
-  --uk-sf:color-mix(in srgb,var(--bg2) 55%,transparent);--uk-sh:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px -14px rgba(0,0,0,.5);
-  --uk-pop:color-mix(in srgb,var(--bg2) 70%,transparent);--uk-psh:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.1),0 30px 70px -20px rgba(0,0,0,.65);--uk-blur:blur(22px) saturate(1.7);
-  --uk-bsh:inset 0 1px 0 rgba(255,255,255,.38),0 8px 22px -10px color-mix(in srgb,var(--acc) 80%,transparent);
-  --uk-btn2:color-mix(in srgb,var(--ink) 10%,transparent);--uk-bsh2:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08);
-  --uk-hov:0 -1px;--uk-in:color-mix(in srgb,var(--ink) 7%,transparent);--uk-ish:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.06);
-  --uk-ifo:inset 0 0 0 1.5px var(--acc),0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);
-  --uk-bub:color-mix(in srgb,var(--bg2) 62%,transparent);--uk-bubsh:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.07);--uk-bblur:blur(14px) saturate(1.5);
-  --uk-me:var(--acc);--uk-me-ink:var(--acc-ink);--uk-mesh:inset 0 1px 0 rgba(255,255,255,.3);
-  --uk-tex:radial-gradient(55% 45% at 10% 15%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 70%),radial-gradient(45% 40% at 92% 85%,color-mix(in srgb,#FF6BD5 22%,transparent),transparent 70%),radial-gradient(40% 35% at 75% 8%,color-mix(in srgb,#5EE7FF 13%,transparent),transparent 70%);
-  --uk-ease:cubic-bezier(.32,.72,0,1);--uk-dur:.32s}
-html.lk-light.uk[data-lk-ui=cam],html.lk-light .uk-pv[data-ui=cam]{--uk-sf:rgba(255,255,255,.55);--uk-sh:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.06),0 10px 30px -16px rgba(30,40,80,.3);
-  --uk-pop:rgba(255,255,255,.72);--uk-psh:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.07),0 30px 70px -24px rgba(30,40,80,.35);
-  --uk-btn2:rgba(255,255,255,.6);--uk-bsh2:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.08);--uk-in:rgba(255,255,255,.55);--uk-ish:inset 0 0 0 1px rgba(0,0,0,.08);
-  --uk-bub:rgba(255,255,255,.66);--uk-bubsh:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.06)}
-
-/* 2 · Akıcı — Fluent tarzı: Segoe, küçük köşeler, ince çerçeve + alt çizgi, akrilik menüler, hızlı yavaşlayan hareket */
-html.uk[data-lk-ui=fluent],.uk-pv[data-ui=fluent]{--uk-font:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;--uk-fh:"Segoe UI Variable Display","Segoe UI",-apple-system,system-ui,sans-serif;--uk-fw:600;
-  --uk-rbtn:4px;--uk-r:4px;--uk-rt:4px;--uk-rc:8px;--uk-rp:8px;--uk-rb:8px;
-  --uk-sf:color-mix(in srgb,var(--ink) 5%,var(--bg2));--uk-sh:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),0 2px 4px rgba(0,0,0,.14);
-  --uk-pop:color-mix(in srgb,color-mix(in srgb,var(--ink) 5%,var(--bg2)) 88%,transparent);--uk-psh:inset 0 0 0 1px color-mix(in srgb,var(--ink) 11%,transparent),0 8px 16px rgba(0,0,0,.3);--uk-blur:blur(30px) saturate(1.25);
-  --uk-bsh:inset 0 -1px 0 rgba(0,0,0,.3),inset 0 0 0 1px color-mix(in srgb,var(--acc) 80%,#fff 10%);--uk-bsha:inset 0 0 0 1px color-mix(in srgb,var(--acc) 80%,#000 10%);
-  --uk-btn2:color-mix(in srgb,var(--ink) 6%,var(--bg2));--uk-bsh2:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ink) 18%,transparent);
-  --uk-in:color-mix(in srgb,var(--ink) 4%,var(--bg2));--uk-ish:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ink) 50%,transparent);
-  --uk-ifo:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),inset 0 -2px 0 var(--acc);
-  --uk-bub:color-mix(in srgb,var(--ink) 7%,var(--bg2));--uk-bubsh:0 1px 2px rgba(0,0,0,.16);--uk-me:color-mix(in srgb,var(--acc) 26%,var(--bg2));--uk-mesh:0 1px 2px rgba(0,0,0,.16);
-  --uk-ava:50%;--uk-ease:cubic-bezier(.1,.9,.2,1);--uk-dur:.167s}
-html.uk[data-lk-ui=fluent] .sb-r.on{box-shadow:inset 3px 0 0 var(--acc)}
-html.uk[data-lk-ui=fluent] .st-n button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--acc)}
-
-/* 3 · Yumuşak gölge — neumorfik: yüzey zeminle aynı, kabartma ve çukur gölgeler */
-html.uk[data-lk-ui=neu],.uk-pv[data-ui=neu]{--nd:color-mix(in srgb,var(--bg) 50%,#000);--nl:color-mix(in srgb,var(--bg) 88%,#fff);
-  --uk-font:Manrope,system-ui,sans-serif;--uk-fw:700;--uk-rbtn:16px;--uk-r:16px;--uk-rt:999px;--uk-rc:24px;--uk-rp:28px;--uk-rb:20px;
-  --uk-sf:var(--bg);--uk-sh:7px 7px 16px var(--nd),-7px -7px 16px var(--nl);--uk-pop:var(--bg);--uk-psh:14px 14px 34px var(--nd),-10px -10px 26px var(--nl);
-  --uk-bsh:5px 5px 12px var(--nd),-5px -5px 12px var(--nl),inset 1px 1px 0 rgba(255,255,255,.28);--uk-bsha:inset 4px 4px 9px rgba(0,0,0,.35),inset -3px -3px 8px rgba(255,255,255,.2);
-  --uk-btn2:var(--bg);--uk-bsh2:5px 5px 12px var(--nd),-5px -5px 12px var(--nl);
-  --uk-in:var(--bg);--uk-ish:inset 4px 4px 9px var(--nd),inset -4px -4px 9px var(--nl);--uk-ifo:inset 4px 4px 9px var(--nd),inset -4px -4px 9px var(--nl),0 0 0 2px color-mix(in srgb,var(--acc) 50%,transparent);
-  --uk-bub:var(--bg);--uk-bubsh:4px 4px 10px var(--nd),-4px -4px 10px var(--nl);--uk-me:var(--acc);--uk-me-ink:var(--acc-ink);--uk-mesh:4px 4px 10px var(--nd),-4px -4px 10px var(--nl);
-  --uk-segon:var(--bg);--uk-ease:cubic-bezier(.2,.8,.2,1);--uk-dur:.25s}
-html.lk-light.uk[data-lk-ui=neu],html.lk-light .uk-pv[data-ui=neu]{--nd:color-mix(in srgb,var(--bg) 80%,#3a4466);--nl:#fff}
-html.uk[data-lk-ui=neu] .sb{border-right:0}
-html.uk[data-lk-ui=neu] :is(.ch-hd,.sb-tabs){border-bottom:0;box-shadow:0 6px 12px -8px var(--nd)}
-
 /* 5 · Piksel — 8-bit: piksel yazı, köşesiz çentikli çerçeve, eğik ışık, basamaklı hareket, nokta ızgara */
 html.uk[data-lk-ui=piksel],.uk-pv[data-ui=piksel]{--pc:color-mix(in srgb,var(--ink) 82%,transparent);
   --uk-font:"Pixelify Sans",ui-monospace,monospace;--uk-fw:600;--uk-ls:.02em;--uk-rbtn:0;--uk-r:0;--uk-rt:0;--uk-rc:0;--uk-rp:0;--uk-rb:0;
@@ -124,20 +79,6 @@ html.uk[data-lk-ui=piksel],.uk-pv[data-ui=piksel]{--pc:color-mix(in srgb,var(--i
   --uk-ava:0;--uk-tex:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1.2px,transparent 1.6px);--uk-texs:14px 14px;--uk-ease:steps(3,end);--uk-dur:.15s}
 html.uk[data-lk-ui=piksel] :is(.ava,img){image-rendering:pixelated}
 html.uk[data-lk-ui=piksel] .ch-m{margin-top:6px}
-
-/* 8 · Pastel — şeker: yuvarlak, açık tonlar, tombul düğme, zıplayan hareket */
-html.uk[data-lk-ui=pastel],.uk-pv[data-ui=pastel]{--p1:color-mix(in srgb,var(--acc) 15%,var(--bg2));--p2:color-mix(in srgb,#FF9EC7 16%,var(--bg2));--pb:color-mix(in srgb,var(--acc) 50%,#fff);
-  --uk-font:Nunito,system-ui,sans-serif;--uk-fh:"Baloo 2",Nunito,system-ui,sans-serif;--uk-fw:800;
-  --uk-rbtn:999px;--uk-r:18px;--uk-rt:999px;--uk-rc:26px;--uk-rp:30px;--uk-rb:22px;
-  --uk-sf:var(--p1);--uk-sh:0 10px 26px -16px color-mix(in srgb,var(--acc) 55%,transparent);--uk-pop:color-mix(in srgb,var(--acc) 9%,var(--bg2));--uk-psh:0 24px 60px -20px color-mix(in srgb,var(--acc) 40%,rgba(0,0,0,.6));
-  --uk-btn:var(--pb);--uk-btn-ink:#1B1530;--uk-bsh:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000 12%),0 10px 20px -8px color-mix(in srgb,var(--acc) 55%,transparent);--uk-bsha:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000 12%);
-  --uk-btn2:var(--p2);--uk-bsh2:0 4px 0 color-mix(in srgb,#FF9EC7 40%,var(--bg));--uk-hov:0 -2px;--uk-act:0 3px;
-  --uk-in:color-mix(in srgb,var(--acc) 7%,var(--bg2));--uk-ish:inset 0 0 0 2px color-mix(in srgb,var(--acc) 20%,transparent);--uk-ifo:inset 0 0 0 2px color-mix(in srgb,var(--acc) 75%,transparent),0 0 0 5px color-mix(in srgb,var(--acc) 15%,transparent);
-  --uk-bub:var(--p2);--uk-me:var(--pb);--uk-me-ink:#1B1530;--uk-segon:var(--pb);
-  --uk-tex:radial-gradient(40% 35% at 85% 12%,color-mix(in srgb,#FF9EC7 16%,transparent),transparent 70%),radial-gradient(45% 40% at 8% 90%,color-mix(in srgb,#8FE3C5 14%,transparent),transparent 70%);
-  --uk-ease:cubic-bezier(.34,1.56,.64,1);--uk-dur:.3s}
-html.uk[data-lk-ui=pastel] .seg button[aria-pressed=true]{color:#1B1530}
-html.uk[data-lk-ui=pastel] .sb{border-right:0}
 
 /* 9 · Terminal — tek aralıklı yazı, köşesiz kutular, fosfor çerçeve, yanıp sönen imleç */
 html.uk[data-lk-ui=terminal],.uk-pv[data-ui=terminal]{--tl:color-mix(in srgb,var(--acc) 45%,transparent);
@@ -159,27 +100,7 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
 /* ═════════ DÜZEN STİLLERİ (2026-12-08 — kullanıcı: “ui'ler birbirinin aynısı, sadece font değişiyor; gerçekten bambaşka bir arayüz istiyoruz”)
    Bunlar renk/köşe değil YERLEŞİMİ değiştirir: mesajların dizilişi, kenar çubuğunun yeri ve biçimi, panellerin ayrık durması. ═════════ */
 
-/* 10 · Akış — Slack/Discord tarzı: balon yok, her mesaj soldan akan satır; senin mesajların vurgu renkli çizgiyle ayrılır */
-html.uk[data-lk-ui=akis],.uk-pv[data-ui=akis]{--uk-font:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;--uk-rbtn:8px;--uk-rt:10px;--uk-rc:12px;--uk-rp:12px;--uk-rb:0;--uk-ava:50%;
-  --uk-bub:transparent;--uk-bub-ink:var(--ink);--uk-bubsh:none;--uk-me:transparent;--uk-me-ink:var(--ink);--uk-mesh:none;--uk-bblur:none}
-html.uk[data-lk-ui=akis] .sb{background:color-mix(in srgb,var(--bg) 86%,#000)}
-html.lk-light.uk[data-lk-ui=akis] .sb{background:color-mix(in srgb,var(--bg) 94%,#000)}
-html.uk[data-lk-ui=akis] .ch-list{padding-inline:8px}
-html.uk[data-lk-ui=akis] :is(.ch-m,.ch-m.me){flex-direction:row;align-items:flex-start;gap:0;margin-top:0;padding:3px 12px 3px 14px;border-radius:6px;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--ink) 16%,transparent)}
-html.uk[data-lk-ui=akis] .ch-m.me{box-shadow:inset 3px 0 0 var(--acc)}
-html.uk[data-lk-ui=akis] .ch-m.first{margin-top:12px}
-html.uk[data-lk-ui=akis] .ch-m:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
-html.uk[data-lk-ui=akis] .ch-av{display:none}
-html.uk[data-lk-ui=akis] :is(.ch-bw,.ch-m.me .ch-bw){flex:1;max-width:none;align-items:flex-start}
-html.uk[data-lk-ui=akis] .ch-m .ch-b{padding:0;min-width:0;border-radius:0;font-size:15px}
-html.uk[data-lk-ui=akis] .ch-n{margin:0 0 3px;font-size:14px}
-html.uk[data-lk-ui=akis] .ch-m.me.first .ch-bw::before{content:"Sen";font-size:14px;font-weight:650;margin-bottom:3px;color:var(--acc)}
-html.uk[data-lk-ui=akis] .ch-m .ch-meta{float:none;margin:0 0 0 10px;vertical-align:1px}
-html.uk[data-lk-ui=akis] .ch-act{align-self:flex-start}
-
 /* 11 · Ray — dar simge şeridi: kenar çubuğu sadece yüzlerden oluşur, üstüne gelince (ya da klavyeyle) tam genişler, sohbet hep geniş */
-html.uk[data-lk-ui=ray],.uk-pv[data-ui=ray]{--uk-font:"Geist",-apple-system,"Segoe UI",system-ui,sans-serif;--uk-rbtn:12px;--uk-rt:14px;--uk-rb:16px;--uk-ava:30%;
-  --uk-bub:color-mix(in srgb,var(--ink) 8%,var(--bg));--uk-me:var(--acc);--uk-me-ink:var(--acc-ink,#fff)}
 /* Ray düzeni artık AYRI bir aç/kapa (2026-12-08w, kullanıcı: “Ray'i Material ile birleştir, sol üste kapatma düğmesi”): html.ray — her stille, varsayılan açık;
    sol üstteki ▥ düğmesi (people.js data-p=ray) kapatır → toplanti:ray='0'. */
 @media (min-width:641px){
@@ -204,46 +125,6 @@ html.uk[data-lk-ui=ray],.uk-pv[data-ui=ray]{--uk-font:"Geist",-apple-system,"Seg
 html .sb-ray{display:none}
 @media (min-width:641px){html .sb-ray{display:grid}html.ray .sb-ray{color:var(--acc)}}
 }
-
-/* 12 · Yüzen — her şey ayrı ada: kenar çubuğu, sohbet, başlık ve yazma alanı zeminden ayrılmış yüzen kartlar */
-html.uk[data-lk-ui=yuzen],.uk-pv[data-ui=yuzen]{--uk-font:"Plus Jakarta Sans",-apple-system,"Segoe UI",system-ui,sans-serif;--uk-rbtn:14px;--uk-rt:20px;--uk-rc:20px;--uk-rp:22px;--uk-rb:20px;--uk-ava:50%;
-  --uk-bub:var(--bg);--uk-bubsh:0 6px 18px -10px rgba(0,0,0,.5);--uk-me:var(--acc);--uk-me-ink:var(--acc-ink,#fff);--uk-mesh:0 8px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
-html.uk[data-lk-ui=yuzen] .shell{padding:12px;gap:12px;background:color-mix(in srgb,var(--bg) 80%,var(--acc))}
-html.uk[data-lk-ui=yuzen] :is(.sb,.pane){border:0;border-radius:24px;background:var(--bg2);box-shadow:0 22px 60px -30px rgba(0,0,0,.55),0 0 0 1px var(--line);overflow:hidden}
-html.uk[data-lk-ui=yuzen] .ch-hd{margin:10px 10px 0;height:56px;border:0;border-radius:18px;background:var(--bg);box-shadow:0 8px 24px -16px rgba(0,0,0,.5)}
-html.uk[data-lk-ui=yuzen] :is(.ch-f,.ch-nm){margin:0 12px 12px;padding:6px 8px;border-radius:26px;background:var(--bg);box-shadow:0 12px 32px -14px rgba(0,0,0,.55),0 0 0 1px var(--line)}
-html.uk[data-lk-ui=yuzen] .ch-f textarea{background:transparent;box-shadow:none}
-@media (max-width:640px){html.uk[data-lk-ui=yuzen] .shell{padding:0;gap:0}html.uk[data-lk-ui=yuzen] :is(.sb,.pane){border-radius:0;box-shadow:none}}
-
-/* 13 · Odak — kitap sayfası gibi: sohbet ortada dar bir sütun, liste SAĞDA ince bir panel, büyük yazı */
-html.uk[data-lk-ui=odak],.uk-pv[data-ui=odak]{--uk-font:"Instrument Sans",-apple-system,"Segoe UI",system-ui,sans-serif;--uk-fh:"Instrument Serif",Georgia,serif;--uk-rbtn:999px;--uk-rt:999px;--uk-rb:22px;--uk-ava:50%;
-  --uk-bub:color-mix(in srgb,var(--ink) 6%,var(--bg));--uk-me:color-mix(in srgb,var(--acc) 22%,var(--bg));--uk-me-ink:var(--ink)}
-@media (min-width:641px){
-  html.uk[data-lk-ui=odak] .shell{flex-direction:row-reverse}
-  html.uk[data-lk-ui=odak] .sb{width:300px;border-right:0;border-left:1px solid var(--line)}
-  html.uk[data-lk-ui=odak] .sbx .sb{margin-left:0;margin-right:-301px}
-  html.uk[data-lk-ui=odak] .ch-list{padding-inline:max(14px,calc((100% - 740px)/2))}
-  html.uk[data-lk-ui=odak] .ch-hd{padding-inline:max(12px,calc((100% - 764px)/2));border-bottom:0}
-  html.uk[data-lk-ui=odak] :is(.ch-f,.ch-nm){padding-inline:max(12px,calc((100% - 764px)/2))}
-  html.uk[data-lk-ui=odak] .ch-ht b{font:400 24px/1.1 var(--uk-fh)}
-}
-html.uk[data-lk-ui=odak] .ch-m .ch-b{font-size:16.5px;line-height:1.5;padding:9px 14px 8px}
-
-/* düzen stillerinin önizlemesi: kenar şeridi .uks */
-.uk-pv .uks{display:none}
-.uk-pv[data-ui=ray]{padding-left:40px}
-.uk-pv[data-ui=ray] .uks{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;inset:0 auto 0 0;width:30px;padding:10px 0;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.uk-pv .uks b{width:16px;height:16px;border-radius:30%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
-.uk-pv[data-ui=ray] .uks b:first-child{background:var(--acc)}
-.uk-pv[data-ui=odak]{padding-right:44px}
-.uk-pv[data-ui=odak] .uks{display:flex;flex-direction:column;gap:7px;position:absolute;inset:0 0 0 auto;width:34px;padding:12px 6px;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-.uk-pv[data-ui=odak] .uks b{width:auto;height:5px;border-radius:3px}
-.uk-pv[data-ui=odak] .ukh{font:400 15px/1 var(--uk-fh)}
-.uk-pv[data-ui=akis] :is(.ukm,.ukm.me){align-self:stretch;max-width:none;margin:0;padding:2px 0 2px 8px;border-radius:0;box-shadow:inset 2px 0 0 color-mix(in srgb,var(--ink) 25%,transparent)}
-.uk-pv[data-ui=akis] .ukm.me{box-shadow:inset 2px 0 0 var(--acc)}
-.uk-pv[data-ui=yuzen]{background:color-mix(in srgb,var(--bg) 80%,var(--acc))}
-.uk-pv[data-ui=yuzen] .ukh{align-self:flex-start;padding:5px 9px;border-radius:12px;background:var(--bg);box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
-.uk-pv[data-ui=yuzen] .ukf{padding:4px;border-radius:16px;background:var(--bg);box-shadow:0 8px 18px -10px rgba(0,0,0,.55)}
 
 /* hareketi azalt */
 @media (prefers-reduced-motion:reduce){html.uk *{--uk-dur:0s}html.uk[data-lk-ui=terminal] .hm-x h1::after{animation:none}}
@@ -272,14 +153,9 @@ html[data-motion=off].uk[data-lk-ui=terminal] .hm-x h1::after{animation:none}
 .uk-pv .ukb{flex:none;height:24px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:var(--uk-fw);text-transform:var(--uk-tt);letter-spacing:var(--uk-ls);
   border-radius:min(var(--uk-rbtn),12px);background:var(--uk-btn);color:var(--uk-btn-ink);box-shadow:var(--uk-bsh)}
 .uk-pv[data-ui=terminal] .ukb::before{content:"> "}
-/* eski görünümlerin önizlemesi (klasik, material) */
-.uk-pv[data-ui=klasik]{--uk-font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--uk-rbtn:11px;--uk-rt:22px;--uk-rb:18px;--uk-bub:#1E2029;--uk-me:#23427A;--uk-me-ink:var(--ink);--uk-ava:50%}
-html.lk-light .uk-pv[data-ui=klasik]{--uk-bub:#E9EBF1;--uk-me:color-mix(in srgb,var(--acc) 22%,#fff)}
+/* Material önizlemesi */
 .uk-pv[data-ui=md3]{--uk-font:Roboto,"Google Sans",var(--fontT);--uk-rbtn:999px;--uk-rt:999px;--uk-rb:18px;--uk-fw:500;--uk-bub:color-mix(in srgb,var(--acc) 9%,var(--bg2));--uk-me:color-mix(in srgb,var(--acc) 30%,var(--bg2));--uk-me-ink:var(--ink);
   --uk-in:color-mix(in srgb,var(--acc) 9%,var(--bg2));--uk-ish:none;--uk-ava:50%}
-/* Klasik açık temada gün çipi / büyük emoji saati koyu zeminde koyu yazıydı (okunmuyordu) */
-html.lk-light:not(.uk):not(.md3) :is(.ch-day span,.ch-m.big .ch-meta){background:color-mix(in srgb,var(--bg2) 80%,#fff);color:var(--ink2)}
-.uk-pv[data-ui=odak] .ukaa{right:44px}
 
 /* ── Ana ekran: yarı saydam cam + yumuşak renk zemini (2026-12-09, kullanıcı: “tamamen siyah arka plan yerine arkası hafif gözüken tatlı menü, daha net menü”).
    Hareketli arka plan seçili değilken (.lk-anim yok) kabuğun arkasında vurgu renginden sabit, hafif renk lekeleri; kenar çubuğu ve
@@ -333,6 +209,121 @@ html .hm-qa>i{background:none;width:28px;height:28px;color:var(--ink2)}
 html .hm-qa>i svg{width:22px;height:22px}
 html .rc-hs{background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px 0;min-width:76px}
 html .rc-home{gap:18px;align-items:center}
+
+/* ═════════ ÖZEL STİLLER (2026-12-09 — kullanıcı: “aynı UI'yi alıp rengini değiştirme; vibe veren, piksel, klasik, su… her biri gerçekten bambaşka olsun”)
+   Bunlar jetondan fazlası: zemin sahnesi (.shell::before/::after), paneller, başlık, mesaj biçimi, yazma çubuğu, ana ekran ve
+   YENİ MESAJIN GİRİŞ HAREKETİ (chat.js NA) stile göre değişir. Renkler yine temadan türer → gece/gündüz ve vurgu rengi çalışır. ═════════ */
+html.uk .ch-m.big .ch-b{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uk:is([data-lk-ui=retro],[data-lk-ui=piksel]) .shell::before{opacity:1}
+
+/* 16 · Klasik masaüstü — 90'lar pencereleri: kabartmalı gri yüzeyler, degrade başlık çubukları, çukur yazı alanları, ipucu kutusu balonlar, hareket yok */
+html.uk[data-lk-ui=retro],.uk-pv[data-ui=retro]{--rf:color-mix(in srgb,var(--bg) 35%,#555a66);--rh:color-mix(in srgb,var(--rf) 62%,#fff);--rs:color-mix(in srgb,var(--rf) 55%,#000);--rk:color-mix(in srgb,var(--rf) 18%,#000);
+  --rl:color-mix(in srgb,var(--rf) 75%,#fff);--rw:color-mix(in srgb,var(--bg) 70%,#1c1f26);
+  --rt:linear-gradient(90deg,color-mix(in oklab,var(--acc) 40%,#000080),color-mix(in oklab,var(--acc) 55%,#1084d0));--rsel:color-mix(in oklab,var(--acc) 40%,#000080);
+  --rd:color-mix(in oklab,var(--acc) 30%,#0a5c5c);
+  --up:inset -1px -1px 0 var(--rk),inset 1px 1px 0 var(--rh),inset -2px -2px 0 var(--rs),inset 2px 2px 0 var(--rl);
+  --dn:inset 1px 1px 0 var(--rs),inset -1px -1px 0 var(--rh),inset 2px 2px 0 var(--rk),inset -2px -2px 0 var(--rl);
+  --uk-font:Tahoma,"Segoe UI",Verdana,"DejaVu Sans",sans-serif;--uk-fh:var(--uk-font);--uk-fw:400;
+  --uk-rbtn:0;--uk-r:0;--uk-rt:0;--uk-rc:0;--uk-rp:0;--uk-rb:0;--uk-ava:0;
+  --uk-sf:var(--rf);--uk-sh:var(--up);--uk-pop:var(--rf);--uk-psh:var(--up),3px 3px 0 rgba(0,0,0,.35);--uk-blur:none;
+  --uk-btn:var(--rf);--uk-btn-ink:var(--ink);--uk-bsh:0 0 0 1px var(--rk),var(--up);--uk-bsha:0 0 0 1px var(--rk),var(--dn);
+  --uk-btn2:var(--rf);--uk-btn2-ink:var(--ink);--uk-bsh2:var(--up);--uk-act:1px 1px;
+  --uk-in:var(--rw);--uk-ish:var(--dn);--uk-ifo:var(--dn);
+  --uk-bub:color-mix(in srgb,#ffffcc 9%,var(--rw));--uk-bub-ink:var(--ink);--uk-bubsh:0 0 0 1px var(--rk),2px 2px 0 rgba(0,0,0,.3);
+  --uk-me:color-mix(in srgb,var(--acc) 22%,var(--rw));--uk-me-ink:var(--ink);--uk-mesh:0 0 0 1px var(--rk),2px 2px 0 rgba(0,0,0,.3);
+  --uk-segon:var(--rw);--uk-ease:steps(1,end);--uk-dur:0s}
+html.lk-light.uk[data-lk-ui=retro],html.lk-light .uk-pv[data-ui=retro]{--rf:color-mix(in srgb,var(--bg) 22%,#c3c3c3);--rh:#fff;--rl:#dfdfdf;--rs:#808080;--rk:#0a0a0a;--rw:#fff;
+  --uk-bub:#ffffe1;--uk-me:color-mix(in srgb,var(--acc) 16%,#fff);--rd:color-mix(in oklab,var(--acc) 30%,#008080)}
+html.uk[data-lk-ui=retro]:not(.lk-anim) .shell::before{background:var(--rd)}
+html.uk[data-lk-ui=retro] :is(.btn,.ch-s,.sb-ok,.ch-eb,.ch-hb,.hm-ib,.sb-ib,.lnk,.cb){transition:none}
+html.uk[data-lk-ui=retro] :is(.btn,.cb,.seg button):focus-visible{outline:1px dotted var(--ink);outline-offset:-5px}
+html.uk[data-lk-ui=retro] .btn{font-weight:400}
+html.uk[data-lk-ui=retro] .btn.pri{font-weight:700}
+html.uk[data-lk-ui=retro] .btn.sec:not(:disabled):active{box-shadow:var(--dn)}
+html.uk[data-lk-ui=retro] *{scrollbar-color:var(--rs) var(--rf)}
+@media (min-width:641px){
+  html.uk[data-lk-ui=retro] .shell{padding:10px;gap:10px}
+  html.uk[data-lk-ui=retro].ray .sb{inset:10px auto 10px 10px}
+  html.uk[data-lk-ui=retro].ray .shell:not(.sbx) .pane{margin-left:86px}
+}
+html.uk[data-lk-ui=retro] :is(.sb,.pane){padding:3px;border:0;background:var(--rf);box-shadow:var(--up),3px 3px 0 rgba(0,0,0,.35)}
+html.uk[data-lk-ui=retro] .sb::before{display:none}
+html.uk[data-lk-ui=retro] :is(.ch-hd,.hm-top,.sb-h){background:var(--rt);color:#fff;border:0}
+html.uk[data-lk-ui=retro] :is(.ch-hd,.hm-top){height:44px;padding:env(safe-area-inset-top) 4px 0 6px}
+html.uk[data-lk-ui=retro] :is(.ch-hd,.hm-top,.sb-h) :is(b,small,h2,.hm-tt,.sb-ti){color:#fff}
+html.uk[data-lk-ui=retro] .ch-ht b,html.uk[data-lk-ui=retro] .hm-tt{font-size:14px;font-weight:700}
+html.uk[data-lk-ui=retro] :is(.ch-hd .ch-hb,.hm-top .hm-ib,.sb-h .sb-ib){width:32px;height:28px;border-radius:0;background:var(--rf);color:var(--ink);box-shadow:var(--up)}
+html.uk[data-lk-ui=retro] :is(.ch-hd .ch-hb,.hm-top .hm-ib,.sb-h .sb-ib):active{box-shadow:var(--dn)}
+html.uk[data-lk-ui=retro] :is(.ch-hd .ch-hb,.hm-top .hm-ib,.sb-h .sb-ib) svg{width:17px;height:17px}
+html.uk[data-lk-ui=retro] :is(.ch-list,.sb-l){margin:3px 0;background:var(--rw);box-shadow:var(--dn)}
+html.uk[data-lk-ui=retro] .sb-r{border-radius:0}
+html.uk[data-lk-ui=retro] .sb-r:hover{background:color-mix(in srgb,var(--rsel) 14%,transparent)}
+html.uk[data-lk-ui=retro] .sb-r.on{background:var(--rsel);box-shadow:none;color:#fff}
+html.uk[data-lk-ui=retro] .sb-r.on :is(b,small,span,i,time){color:#fff}
+html.uk[data-lk-ui=retro] .ch-b{padding:6px 9px 5px}
+html.uk[data-lk-ui=retro] .ch-m{margin-top:5px}
+html.uk[data-lk-ui=retro] .ch-day span{background:var(--rf);box-shadow:var(--up);color:var(--ink);border-radius:0;backdrop-filter:none}
+html.uk[data-lk-ui=retro] .ch-f{padding:6px 4px;background:var(--rf);box-shadow:inset 0 1px 0 var(--rh)}
+html.uk[data-lk-ui=retro] .ch-f .ch-eb{border-radius:0}
+html.uk[data-lk-ui=retro] .ch-f .ch-eb:hover{background:none;box-shadow:var(--up)}
+html.uk[data-lk-ui=retro] .ch-f .ch-eb:active{box-shadow:var(--dn);transform:none}
+html.uk[data-lk-ui=retro] .ch-f :is(.ch-s,.ch-vmb,.ch-recs){border-radius:0}
+html.uk[data-lk-ui=retro] .ch-s:active{transform:none}
+html.uk[data-lk-ui=retro] .hm-x:not(:empty){position:relative;border-radius:0;background:var(--rf);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--up),3px 3px 0 rgba(0,0,0,.35);padding:46px 24px 22px}
+html.uk[data-lk-ui=retro] .hm-x:not(:empty)::before{content:"Toplantı";position:absolute;top:3px;left:3px;right:3px;height:28px;padding:0 9px;display:flex;align-items:center;font:700 13px var(--uk-font);color:#fff;background:var(--rt)}
+html.uk[data-lk-ui=retro] .hm-x~.hm-x:not(:empty)::before{content:"Özet"}
+html.uk[data-lk-ui=retro] .hm-x h1{font-size:24px;font-weight:700}
+html.uk[data-lk-ui=retro] .mbar{border-radius:0;background:var(--rw);box-shadow:var(--dn)}
+html.uk[data-lk-ui=retro] .hm-qa{border-radius:0}
+html.uk[data-lk-ui=retro] .hm-qa:hover{background:none;box-shadow:var(--up)}
+html.uk[data-lk-ui=retro] :is(.ch-qm,.ch-pop) button:hover{background:var(--rsel);color:#fff}
+html.uk[data-lk-ui=retro] .dock{background:var(--rf);box-shadow:var(--up);border-radius:0}
+.uk-pv[data-ui=retro]{background:var(--rf);box-shadow:var(--up);border-radius:0}
+.uk-pv[data-ui=retro] .ukh{margin:-8px -8px 2px;padding:5px 7px;background:var(--rt);color:#fff;font-size:12px}
+.uk-pv[data-ui=retro] .ukaa{top:5px;right:7px;color:#fff;font-size:15px}
+.uk-pv[data-ui=retro] .ukm{font-weight:400}
+
+/* 5b · Piksel — artık sadece yazı tipi değil: bantlı 8-bit gökyüzü + dither, sert gölgeli kutular, HUD başlık, ★ gün etiketi, basamaklı giriş */
+html.uk[data-lk-ui=piksel]:not(.lk-anim) .shell::before{background:repeating-conic-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 0 25%,transparent 0 50%) 0 0/6px 6px,
+  linear-gradient(180deg,var(--bg) 0 44%,color-mix(in srgb,var(--acc) 6%,var(--bg)) 44% 56%,color-mix(in srgb,var(--acc) 11%,var(--bg)) 56% 66%,color-mix(in srgb,var(--acc) 17%,var(--bg)) 66% 75%,
+  color-mix(in srgb,var(--acc) 24%,var(--bg)) 75% 83%,color-mix(in srgb,var(--acc) 32%,var(--bg)) 83% 90%,color-mix(in srgb,var(--acc) 42%,var(--bg)) 90%)}
+html.uk[data-lk-ui=piksel] .sb{border-right:4px solid var(--pc)}
+html.uk[data-lk-ui=piksel] .sb::before{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.uk[data-lk-ui=piksel] .sb-r{border-radius:0}
+html.uk[data-lk-ui=piksel] .sb-r.on{background:var(--acc);color:var(--acc-ink);box-shadow:var(--uk-bsh)}
+html.uk[data-lk-ui=piksel] .sb-r.on :is(b,small,span,time){color:var(--acc-ink)}
+html.uk[data-lk-ui=piksel] .sb-r.on .sb-rt b::before{content:"▶ "}
+html.uk[data-lk-ui=piksel] :is(.ch-hd,.hm-top){border-bottom:4px solid var(--pc);background:var(--bg2)}
+html.uk[data-lk-ui=piksel] .ch-ht b,html.uk[data-lk-ui=piksel] .hm-tt{text-transform:uppercase;letter-spacing:.06em}
+html.uk[data-lk-ui=piksel] .ch-list{padding-inline:20px}
+html.uk[data-lk-ui=piksel] .ch-m{margin-top:9px}
+html.uk[data-lk-ui=piksel] .ch-m.first{margin-top:16px}
+html.uk[data-lk-ui=piksel] .ch-m.ot .ch-b{box-shadow:var(--uk-bubsh),7px 7px 0 rgba(0,0,0,.28)}
+html.uk[data-lk-ui=piksel] .ch-m.me .ch-b{box-shadow:var(--uk-mesh),inset -3px -3px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.28),7px 7px 0 rgba(0,0,0,.28)}
+html.uk[data-lk-ui=piksel] .ch-n{text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+html.uk[data-lk-ui=piksel] .ch-day span{border-radius:0;background:var(--bg);box-shadow:var(--uk-bubsh);backdrop-filter:none;text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+html.uk[data-lk-ui=piksel] .ch-day span::before{content:"★ ";color:var(--acc)}
+html.uk[data-lk-ui=piksel] .ch-day span::after{content:" ★";color:var(--acc)}
+html.uk[data-lk-ui=piksel] .ch-f{border-top:4px solid var(--pc);background:var(--bg2);padding-top:12px}
+html.uk[data-lk-ui=piksel] .ch-f .ch-eb{border-radius:0}
+html.uk[data-lk-ui=piksel] .ch-f .ch-eb:hover{background:var(--acc);color:var(--acc-ink)}
+html.uk[data-lk-ui=piksel] .ch-f :is(.ch-s,.ch-vmb,.ch-recs){border-radius:0}
+html.uk[data-lk-ui=piksel] .ch-f textarea{caret-color:var(--acc)}
+html.uk[data-lk-ui=piksel] .hm-x:not(:empty){border-radius:0;background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--uk-psh)}
+html.uk[data-lk-ui=piksel] .hm-x h1{text-transform:uppercase;letter-spacing:.04em;text-shadow:3px 3px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+html.uk[data-lk-ui=piksel] .mbar{border-radius:0;background:var(--bg);box-shadow:var(--uk-ish)}
+html.uk[data-lk-ui=piksel] .hm-qa{border-radius:0}
+html.uk[data-lk-ui=piksel] .hm-qa:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+html.uk[data-lk-ui=piksel] :is(.ch-qm,.ch-pop) button:hover{background:var(--acc);color:var(--acc-ink)}
+html.uk[data-lk-ui=piksel] .dock{border-radius:0;background:var(--bg2);box-shadow:var(--uk-psh)}
+html.uk[data-lk-ui=piksel] :is(.ch-hd .ava,.sb-av>.ava){box-shadow:0 0 0 3px var(--pc)}
+.uk-pv[data-ui=piksel]{background:repeating-conic-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 0 25%,transparent 0 50%) 0 0/4px 4px,
+  linear-gradient(180deg,var(--bg) 0 50%,color-mix(in srgb,var(--acc) 10%,var(--bg)) 50% 70%,color-mix(in srgb,var(--acc) 22%,var(--bg)) 70% 86%,color-mix(in srgb,var(--acc) 36%,var(--bg)) 86%)}
+.uk-pv[data-ui=piksel] .ukh{text-transform:uppercase}
+
+/* özel stillerde hareketi azalt */
+@media (prefers-reduced-motion:reduce){html.uk .shell::before,html.uk .shell::after{animation:none!important}}
+html[data-motion=off].uk .shell::before,html[data-motion=off].uk .shell::after{animation:none!important}
 /* ── Balon içi okunurluk (2026-12-10w — kullanıcı fotoğrafı: Simsiyah tema + vurgu rengi balonda çeviri satırı/düğmeler görünmüyordu) ──
    Balonun zemini ne olursa olsun (vurgu rengi, gradyan, çizgili, cam ya da arayüz stilinin kendi balonu) içindeki her şey balonun yazı rengini
    (--bi) kullanır: --ink/--ink2/--ink3/--sf/--line burada yeniden tanımlanır. Kök değerler html'de yakalanır (aynı öğede kendine başvuru döngü olur). */

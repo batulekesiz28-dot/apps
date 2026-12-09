@@ -56,7 +56,7 @@ const Wid=(()=>{
     if(ph){const s=h.querySelector('#sbl');if(!s)return;s.before(layer)}else h.append(layer);
     layer.innerHTML=l.map(cardHTML).join('');layer.hidden=!l.length;
     layer.querySelectorAll('.wd').forEach(el=>{const o=l.find(x=>x.id===el.dataset.wid);T[o.k].wire?.(el,o);place(el,o)});
-    if(!ph){unclash();setTimeout(unclash,450)} /* ana ekran yazıları yerine oturduktan sonra */
+    if(!ph){unclash();setTimeout(unclash,450);setTimeout(roWatch,0)} /* ana ekran yazıları yerine oturduktan sonra */
     tick();clearInterval(tmr);tmr=setInterval(tick,1000);
     if(!quiet&&!RMo())layer.querySelectorAll('.wd').forEach((el,i)=>el.animate([{opacity:0,scale:.92,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:380,delay:120+i*60,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'backwards'}))}
   /* telefonda kenar çubuğu yeniden çizilince sıra geri konur (sadece Sohbetler sekmesinde) */
@@ -118,5 +118,9 @@ const Wid=(()=>{
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
   document.addEventListener('click',e=>{const x=e.target.closest('.wd [data-wx]');if(x){remove(x.closest('.wd').dataset.wid);return}
     if(e.target.closest('[data-wgame]')){if(typeof Mayin!=='undefined')Mayin.open();return}const a=e.target.closest('[data-wadd]');if(a){const r=a.getBoundingClientRect();setTimeout(()=>picker({getBoundingClientRect:()=>r}),0);return}});
+  /* 2026-12-10 (kullanıcı: “ray modu açılınca widget'lar sağa gidiyor”): Ray/kenar çubuğu aç-kapa pencereyi değil SADECE ana ekranın genişliğini değiştirir →
+     resize olayı gelmiyordu, widget'lar eski piksel yerinde kalıp ekran dışına/içeriğin üstüne kayıyordu. Ana ekranın boyutu değişince yeniden yerleşir. */
+  let rt2,RW=0;const RO=typeof ResizeObserver!=='undefined'?new ResizeObserver(en=>{const w=Math.round(en[0]?.contentRect.width||0);if(w===RW)return;RW=w;clearTimeout(rt2);rt2=setTimeout(()=>{if(!layer?.isConnected||narrow())return;placeAll();unclash()},80)}):null;
+  const roWatch=()=>{if(!RO)return;RO.disconnect();RW=0;const h=host();if(h)RO.observe(h)};
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const ph=narrow();if(!!layer?.classList.contains('row')!==ph||!layer?.isConnected)mount(null,true);else{placeAll();unclash()}},120)});
   return{mount,side,add,remove,picker,tidy,types:T,list}})();

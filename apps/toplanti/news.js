@@ -11,6 +11,15 @@ const News=(()=>{
       ['🐾','Kendi küçük karakterin','Widget ekle › Mini karakter (sohbette ⋯ menüsünde). Kartların ya da yazma çubuğunun üstüne oturur, dolaşır, yemek yer, uyur; dokununca sevinir.'],
       ['📷','Fotoğraftan karakter','“Fotoğraftan oluştur” ile fotoğraftaki kişi ya da hayvan piksel karaktere uyarlanır.'],
       ['✋','Sürükle, besle','Tutup başka bir yere bırak, düşüp oturur. Sağ tık ya da basılı tut: besle, uyut, düzenle.']]},
+    {v:'2026.12.10w',d:'10 Aralık 2026',t:'8 yeni canlı arka plan',items:[
+      ['🌌','Yeni sahneler','Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü ve Kristal. Ayarlar › Kişiselleştir › Arka plan. Boş bir yere dokun ya da basılı tut, sahne tepki versin.'],
+      ['🪐','Galaksi yazıların arkasına geçmiyor','Galaksi, kara delik ve kristal ekrandaki en geniş boş yere kendiliğinden kayıyor, sığacak kadar küçülüyor. Sohbette de mesajların arkasına geçmiyor.']]},
+    {v:'2026.12.10v',d:'10 Aralık 2026',t:'Daha az, daha net arayüz',items:[
+      ['🧹','Arayüzler sadeleşti','Ayarlar › Kişiselleştir › Stiller artık 4 seçenek: Material, Klasik masaüstü, Piksel ve Terminal. Diğerlerini seçtiysen kendiliğinden Material’e döner.']]},
+    {v:'2026.12.10u',d:'10 Aralık 2026',t:'Bambaşka arayüzler',items:[
+      ['✨','5 yeni arayüz','Ayarlar › Kişiselleştir › Stiller: Vibe (süzülen renk sisi, degrade balonlar), Su (ışık huzmeleri, damla balonlar, dalgalı yazma çubuğu), Klasik masaüstü (90’lar pencereleri), Brütal (kalın çerçeve, sert gölge) ve Defter (çizgili sayfa, yapışkan notlar).'],
+      ['👾','Piksel yenilendi','Artık sadece yazı tipi değil: bantlı 8-bit gökyüzü, sert gölgeli kutular, HUD başlık.'],
+      ['🎬','Her stilin kendi hareketi','Yeni mesaj her stilde başka gelir: Su’da damla gibi düşer, Brütal’da çarpar, Defter’de kâğıt gibi kayar, Piksel’de kare kare.']]},
     {v:'2026.12.10s',d:'10 Aralık 2026',t:'Açık temada okunaklı sohbet',items:[
       ['🎨','Renk düzeltmesi','Açık temada arama/davet kartları, “Katıl” düğmesi, mesaj saati ve tikler artık okunuyor; balonlar açık zeminde koyu yazıyla.']]},
     {v:'2026.12.10t',d:'10 Aralık 2026',t:'İngilizce çeviri her zaman çalışır',items:[

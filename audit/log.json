@@ -11263,5 +11263,28 @@
         "fix": "Pencere, menü kapandıktan sonra açılıyor"
       }
     ]
+  },
+  {
+    "at": "2026-12-09T23:45:00+03:00",
+    "change": "Toplantı: Yenilikler'deki yanlış tarihler düzeldi — 10 ve 11 Aralık görünen bütün yenilikler aslında bugün (9 Aralık) geldi; sürüm numaraları da gerçek tarihe göre",
+    "scores": {
+      "toplanti telefon": {
+        "before": 80,
+        "after": 80
+      },
+      "toplanti masaüstü": {
+        "before": 94,
+        "after": 94
+      }
+    },
+    "items": [
+      {
+        "app": "toplanti",
+        "sev": "warn",
+        "status": "fixed",
+        "text": "Yenilikler'de 9 Aralık'ta gelen özellikler 10–11 Aralık tarihli görünüyordu, aynı sürüm numarası iki kez kullanılmıştı",
+        "fix": "Tarihler commit saatlerinden düzeltildi, sürümler 2026.12.09.01–28; tarih kuralı CLAUDE.md'ye yazıldı"
+      }
+    ]
   }
 ]

@@ -1,94 +1,97 @@
 /* Yenilikler (geliştirici notları, 2026-12-10): her yeni sürümde bir kez kendiliğinden açılır (toplanti:news = görülen son sürüm),
    sonra ana sayfadaki “📰 Yenilikler”, + menüsü ve Ayarlar › Kişiselleştir'den açılır. Yeni sürüm çıkınca LOG'un BAŞINA ekle.
    İlk kez açan (kurulum ekranını gören) kullanıcıya gösterilmez — sadece görüldü sayılır. */
+/* TARİH KURALI (2026-12-09, kullanıcı: “9 Aralık'tayken 11 Aralık'ta özellik gelmiş gibi yanlış tarihler”): d = BUGÜNÜN gerçek tarihi
+   (`TZ=Europe/Istanbul date +%-d` — kullanıcı Türkiye'de; makine UTC olabilir), v = 'YYYY.MM.DD.NN' aynı gün sıra numarası (bir öncekinden +1).
+   Tarihi asla tahmin etme, ileri atma ya da önceki kaydın tarihini kopyalama. */
 const News=(()=>{
   /* daha önce kullanmış mı? (bu dosya yüklenirken bakılır — yepyeni tarayıcıda henüz hiçbir toplanti: kaydı yok; kendiliğinden yazılanlar sayılmaz) */
   const AUTO=/^toplanti:(uid|back|relay|turnauto|news|onb|tour|intro|intro:last|trailer|trlsnd|theme)$/; /* intro:last (intro.js) ve theme (look.js) bu dosyadan ÖNCE kendiliğinden yazılır — sayılsaydı herkes “eski kullanıcı” olurdu */
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.10y',d:'10 Aralık 2026',t:'Mini karakterler',items:[
+    {v:'2026.12.09.28',d:'9 Aralık 2026',t:'Mini karakterler',items:[
       ['🐾','Kendi küçük karakterin','Widget ekle › Mini karakter (sohbette ⋯ menüsünde). Kartların ya da yazma çubuğunun üstüne oturur, dolaşır, yemek yer, uyur; dokununca sevinir.'],
       ['📷','Fotoğraftan karakter','“Fotoğraftan oluştur” ile fotoğraftaki kişi ya da hayvan piksel karaktere uyarlanır.'],
       ['✋','Sürükle, besle','Tutup başka bir yere bırak, düşüp oturur. Sağ tık ya da basılı tut: besle, uyut, düzenle.']]},
-    {v:'2026.12.10x',d:'11 Aralık 2026',t:'Bütün arayüzler akıcı',items:[
+    {v:'2026.12.09.27',d:'9 Aralık 2026',t:'Bütün arayüzler akıcı',items:[
       ['⚡','Klasik, Piksel ve Terminal artık Material kadar akıcı','Pencere ve menülerin arkasındaki ağır bulanıklık kalktı (canlı arka planla her karede bütün ekranı yeniden işliyordu). Piksel’in takılır gibi görünen kademeli geçişleri yumuşadı; Klasik’te kenar şeridi gecikmeden açılıyor.']]},
-    {v:'2026.12.10w',d:'10 Aralık 2026',t:'8 yeni canlı arka plan',items:[
+    {v:'2026.12.09.26',d:'9 Aralık 2026',t:'8 yeni canlı arka plan',items:[
       ['🌌','Yeni sahneler','Kuzey ışıkları, Kara delik, Bulutsu, Kayan yıldızlar, Havai fişek, Denizanası, Koi gölü ve Kristal. Ayarlar › Kişiselleştir › Arka plan. Boş bir yere dokun ya da basılı tut, sahne tepki versin.'],
       ['🪐','Galaksi yazıların arkasına geçmiyor','Galaksi, kara delik ve kristal ekrandaki en geniş boş yere kendiliğinden kayıyor, sığacak kadar küçülüyor. Sohbette de mesajların arkasına geçmiyor.']]},
-    {v:'2026.12.10v',d:'10 Aralık 2026',t:'Daha az, daha net arayüz',items:[
+    {v:'2026.12.09.25',d:'9 Aralık 2026',t:'Daha az, daha net arayüz',items:[
       ['🧹','Arayüzler sadeleşti','Ayarlar › Kişiselleştir › Stiller artık 4 seçenek: Material, Klasik masaüstü, Piksel ve Terminal. Diğerlerini seçtiysen kendiliğinden Material’e döner.']]},
-    {v:'2026.12.10u',d:'10 Aralık 2026',t:'Bambaşka arayüzler',items:[
+    {v:'2026.12.09.24',d:'9 Aralık 2026',t:'Bambaşka arayüzler',items:[
       ['✨','5 yeni arayüz','Ayarlar › Kişiselleştir › Stiller: Vibe (süzülen renk sisi, degrade balonlar), Su (ışık huzmeleri, damla balonlar, dalgalı yazma çubuğu), Klasik masaüstü (90’lar pencereleri), Brütal (kalın çerçeve, sert gölge) ve Defter (çizgili sayfa, yapışkan notlar).'],
       ['👾','Piksel yenilendi','Artık sadece yazı tipi değil: bantlı 8-bit gökyüzü, sert gölgeli kutular, HUD başlık.'],
       ['🎬','Her stilin kendi hareketi','Yeni mesaj her stilde başka gelir: Su’da damla gibi düşer, Brütal’da çarpar, Defter’de kâğıt gibi kayar, Piksel’de kare kare.']]},
-    {v:'2026.12.10s',d:'10 Aralık 2026',t:'Açık temada okunaklı sohbet',items:[
+    {v:'2026.12.09.23',d:'9 Aralık 2026',t:'Açık temada okunaklı sohbet',items:[
       ['🎨','Renk düzeltmesi','Açık temada arama/davet kartları, “Katıl” düğmesi, mesaj saati ve tikler artık okunuyor; balonlar açık zeminde koyu yazıyla.']]},
-    {v:'2026.12.10t',d:'10 Aralık 2026',t:'İngilizce çeviri her zaman çalışır',items:[
+    {v:'2026.12.09.22',d:'9 Aralık 2026',t:'İngilizce çeviri her zaman çalışır',items:[
       ['🇬🇧','Çeviri artık takılmıyor','Gemini anahtarı çalışmazsa ya da hiç yoksa İngilizce çeviri anında Google Çeviri ile yapılır. Yeni “AQ.” anahtarlar için de iki ayrı bağlanma yolu deneniyor; “Dene” hangi çevirmenin çalıştığını söyler.']]},
-    {v:'2026.12.10s',d:'10 Aralık 2026',t:'Parlaklık düzeldi',items:[
+    {v:'2026.12.09.21',d:'9 Aralık 2026',t:'Parlaklık düzeldi',items:[
       ['☀️','Parlaklık sayfayı beyazlatmıyor','Parlaklığı artırınca sayfa artık griye/beyaza dönmüyor; zemin sadece hafifçe aydınlanıyor.']]},
-    {v:'2026.12.10r',d:'10 Aralık 2026',t:'Daha saydam görünüm, düzgün silme',items:[
+    {v:'2026.12.09.20',d:'9 Aralık 2026',t:'Daha saydam görünüm, düzgün silme',items:[
       ['✨','Daha saydam arka planlar','Kenar çubuğu, ana ekran kartları ve menüler daha saydam; arkadaki renk ışıması daha belirgin.'],
       ['🗑','Özel sohbetler de kaldırılır','Özel sohbete sağ tıklayıp (telefonda basılı tutup) Listeden kaldır. Bir cihazda kaldırdığın sohbet ve grup öbür cihazdan da kalkar; yeni mesaj gelirse geri gelir.'],
       ['🔔','Okunmamış rozeti takılmıyor','Okuduğun sohbetin rozeti artık gidiyor; bir cihazda okuduğun sohbet öbüründe de okundu sayılıyor.']]},
-    {v:'2026.12.10q',d:'10 Aralık 2026',t:'Daha iyi İngilizce çeviri',items:[
+    {v:'2026.12.09.19',d:'9 Aralık 2026',t:'Daha iyi İngilizce çeviri',items:[
       ['🇬🇧','Hızlı ve doğru çeviri','Şikayet ve Öneriler grubundaki İngilizce çeviri artık özet değil, mesajın tam ve doğal çevirisi. Mesajlar toplu ve beklemeden çevriliyor; eski çeviriler yeniden yapılıyor.']]},
-    {v:'2026.12.10p',d:'10 Aralık 2026',t:'Kişi engelleme',items:[
+    {v:'2026.12.09.18',d:'9 Aralık 2026',t:'Kişi engelleme',items:[
       ['🚫','Engelle','Profil kartında, kişi bilgisinde ya da gelen arkadaşlık isteğinde “Engelle”: o kişi sana yazamaz, seni arayamaz, isteği gelmez; gruplarda mesajlarını görmezsin.'],
       ['📋','Engellenenler listesi','Ayarlar › Engellenenler: kimi ne zaman engellediğini gör, tek dokunuşla engeli kaldır.']]},
-    {v:'2026.12.10o',d:'10 Aralık 2026',t:'Daha şık silme',items:[
+    {v:'2026.12.09.17',d:'9 Aralık 2026',t:'Daha şık silme',items:[
       ['✨','Yeni silme efektleri','Girdap, erime ve cam kırılması kalktı; yerine sade ve şık üç efekt geldi: kenara kayma, bulanıklaşarak sönme ve kart gibi katlanma. Yanma, yok olma (toz) ve neon TV kaldı.'],
       ['🔥','Yanma akıcı','Yanma artık sonunda takılmadan yumuşakça biter; alev balonun köşelerinden taşmaz. Silinen mesajın yerine gelen satır da yavaşça belirir.']]},
-    {v:'2026.12.10n',d:'10 Aralık 2026',t:'Silmede sürpriz efekt',items:[
+    {v:'2026.12.09.16',d:'9 Aralık 2026',t:'Silmede sürpriz efekt',items:[
       ['🎲','Rastgele silme animasyonu','Mesajı herkesten silince her seferinde farklı bir efekt geliyor (toz, yanma, cam, erime, girdap, TV). Seçim kaldırıldı; aynı efekt art arda gelmez.']]},
-    {v:'2026.12.10m',d:'10 Aralık 2026',t:'Şikayet ve Öneriler grubu',items:[
+    {v:'2026.12.09.15',d:'9 Aralık 2026',t:'Şikayet ve Öneriler grubu',items:[
       ['📣','Şikayet ve Öneriler','Eski Şikayetler grubu kalktı. Yeni “Şikayet ve Öneriler” grubu sadece yönetici, Mokoko ve Cryptic’ten oluşuyor; ikisi gruba kendiliğinden eklenir.'],
       ['🇬🇧','AQ. anahtarları','Gemini’nin yeni “AQ.” ile başlayan anahtarları da kabul ediliyor; Dene’ye basınca çalışmazsa sebebi yazıyor.']]},
-    {v:'2026.12.10l',d:'10 Aralık 2026',t:'Telefonla giriş ve sade menüler',items:[
+    {v:'2026.12.09.14',d:'9 Aralık 2026',t:'Telefonla giriş ve sade menüler',items:[
       ['📱','Telefonla giriş','Bilgisayarda “Telefonla giriş”e bas, çıkan karekodu telefonla okut, telefonda “Giriş yap”a dokun — bilgisayarda da hesabın açılır. Oturum şifreli geçer.'],
       ['🧹','Sade menüler','Sağ tık ve basılı tut menüleri artık emojisiz, her satırda aynı boy simge; daha kolay okunuyor.'],
       ['🏠','Sade ana ekran','Ana ekrandaki kutular kalktı; daha az kalabalık.']]},
-    {v:'2026.12.10k',d:'10 Aralık 2026',t:'Hızlı arama ve silme efektleri',items:[
+    {v:'2026.12.09.13',d:'9 Aralık 2026',t:'Hızlı arama ve silme efektleri',items:[
       ['🔎','Google / YouTube çubuğu','Ana ekranın üstünde (telefonda listenin başında) arama çubuğu: Enter Google’da, Shift+Enter ya da kırmızı düğme YouTube’da arar; adres yazarsan doğrudan açar.'],
       ['🔥','5 yeni silme animasyonu','Herkesten silerken mesaj yanabilir, cam gibi kırılabilir, eriyebilir, girdapta kaybolabilir ya da eski TV gibi kapanabilir. Sohbet görünümü › Silme animasyonu (dokununca önizler; “Rastgele” de var).'],
       ['😀','WhatsApp / Discord emojileri','Emoji panelinin üstünden seç: WhatsApp tarzı yuvarlak emojiler ya da Discord’un emojileri. Gereksiz Karanlık mizah ve Yeni kategorileri kaldırıldı, Bayraklar eklendi.'],
       ['🎨','Daha iyi önizleme','Kişiselleştir’deki önizleme artık gerçek bir sohbet gibi: saat, mavi tik, vurgu, tepki ve yazıyor balonu; sayfa geniş ekranda da rahat.'],
       ['⚙️','Ayarlar simgesi düzeldi','Dişli simgesi artık düzgün ve simetrik.']]},
-    {v:'2026.12.10j',d:'10 Aralık 2026',t:'Daha düzgün ekranlar',items:[
+    {v:'2026.12.09.12',d:'9 Aralık 2026',t:'Daha düzgün ekranlar',items:[
       ['📐','Görüşme çubuğu sığıyor','Tablet ve dar pencerede sığmayan görüşme düğmeleri artık “Diğer” menüsüne geçiyor; hiçbir düğme ekrandan taşmıyor.'],
       ['🎨','Sakin arka plan','Ana ekrandaki renkli parlama artık sadece seçtiğin temanın renginden; renk karmaşası yok.'],
       ['👆','Telefonda kolay dokunma','Parlaklık çubuğu, mesaj tikleri ve emoji sekmeleri parmakla rahat basılacak kadar büyüdü.'],
       ['🧭','Rehber kartı ekranda','Başlangıç rehberi hedefi ekranın altında kalınca önce oraya kayıyor; kart artık taşmıyor.']]},
-    {v:'2026.12.10i',d:'10 Aralık 2026',t:'Otomatik test aracı',items:[
+    {v:'2026.12.09.11',d:'9 Aralık 2026',t:'Otomatik test aracı',items:[
       ['🧪','Gemini test aracı','Bilgisayarda çalışan bir test aracı uygulamayı gerçek kullanıcı gibi bilgisayar, telefon ve tablet ekranında durmadan gezer; bozuk, taşan, tepki vermeyen her şeyi raporlar, istenirse Şikayetler grubuna yazar. 5-6 Gemini anahtarını sırayla kullanır.']]},
-    {v:'2026.12.10h',d:'10 Aralık 2026',t:'Tek gösterimlik fotoğraf ve renkli vurgu',items:[
+    {v:'2026.12.09.10',d:'9 Aralık 2026',t:'Tek gösterimlik fotoğraf ve renkli vurgu',items:[
       ['①','Tek gösterimlik fotoğraf','Fotoğraf seçince küçük “1” düğmesine bas: karşı taraf onu sadece bir kez açabilir. Sen “Açıldı” bilgisini görürsün.'],
       ['🖍️','Vurguda renk seçimi','Yazıyı seçip V’ye basınca altı renk çıkar: sarı, yeşil, mavi, mor, kırmızı, turuncu.'],
       ['✍️','Kim yazıyor','Grup listesinde artık “Mokoko yazıyor…” gibi yazanın adı görünüyor. Yazıyor balonundaki fotoğrafa ya da ada dokununca profili açılır.'],
       ['✅','Şikayet gruplarında durum','Adında “şikayet” ya da “öneri” geçen gruplarda yönetici her mesajı “Yapıldı” ya da “Yapılmadı” diye işaretler; herkes görür.'],
       ['👤','Adın kesilmiyor','Kenar çubuğunun üstünde adın artık tam görünüyor.']]},
-    {v:'2026.12.10g',d:'10 Aralık 2026',t:'Şikayetlerin İngilizcesi',items:[
+    {v:'2026.12.09.09',d:'9 Aralık 2026',t:'Şikayetlerin İngilizcesi',items:[
       ['🇬🇧','Şikayetler İngilizce','Şikayetler ve öneriler grubu geri açıldı. Yönetici “🇬🇧 Gemini” ile kendi Gemini anahtarlarını ekler (en fazla 6, sadece o cihazda); her şikayetin altında anlaşılır İngilizcesi görünür, “📋 English” aldığın şikayetleri İngilizce kopyalar.']]},
-    {v:'2026.12.10f',d:'10 Aralık 2026',t:'Lumen açılışı 3 saniye',items:[
+    {v:'2026.12.09.08',d:'9 Aralık 2026',t:'Lumen açılışı 3 saniye',items:[
       ['🏮','Daha kısa, sakin açılış','Fener ve LUMEN yazısı çizilerek gelir, ışık yanıp sönmeden sakince yanar; kamera ışığa dalar ve uygulama o ışığın içinden açılır. Hepsi 3 saniyeden kısa.']]},
-    {v:'2026.12.10e',d:'10 Aralık 2026',t:'Altyazı düzeldi',items:[
+    {v:'2026.12.09.07',d:'9 Aralık 2026',t:'Altyazı düzeldi',items:[
       ['💬','Altyazı kesilmiyor','Canlı altyazıda yazı dar bir sütuna sıkışıp kelimeler kesiliyordu; artık satırın tamamını kullanıyor.']]},
-    {v:'2026.12.10d',d:'10 Aralık 2026',t:'Lumen açılışı geri geldi',items:[
+    {v:'2026.12.09.06',d:'9 Aralık 2026',t:'Lumen açılışı geri geldi',items:[
       ['🏮','Her açılışta Lumen','Uygulama her açıldığında fener çizilir, LUMEN yazısı belirir, ışık yanar. Geçmek için dokun ya da bir tuşa bas.']]},
-    {v:'2026.12.10c',d:'10 Aralık 2026',t:'Sohbet arka planı seçimi kalktı',items:[
+    {v:'2026.12.09.05',d:'9 Aralık 2026',t:'Sohbet arka planı seçimi kalktı',items:[
       ['🧹','Sohbetlerde ayrı duvar kâğıdı yok','Sohbet artık seçtiğin temanın arka planını gösteriyor. Sohbet görünümünde yazı tipi ve yazı boyutu duruyor.']]},
-    {v:'2026.12.10b',d:'10 Aralık 2026',t:'Açık görüşmeye üstten katıl',items:[
+    {v:'2026.12.09.04',d:'9 Aralık 2026',t:'Açık görüşmeye üstten katıl',items:[
       ['📞','Arkadaşın görüşmedeyse üstte “Görüşmeye katıl”','Çıkmış olsan da, hiç girmemiş olsan da: sohbetindeki görüşmede biri varken üstte çıkar, dokun ve katıl.'],
       ['🔁','Ara’ya basınca aynı görüşme','Arkadaşın hâlâ görüşmedeyse yeni arama açılmaz, doğrudan ona katılırsın.']]},
-    {v:'2026.12.10a',d:'10 Aralık 2026',t:'Arkadaşların Steam’ine bak',items:[
+    {v:'2026.12.09.03',d:'9 Aralık 2026',t:'Arkadaşların Steam’ine bak',items:[
       ['🎮','Steam profilin arkadaşlarına açık','Bir arkadaşının fotoğrafına dokun → “Steam profili ve başarımlar”: seviyesi, rozetleri, oyunları ve her oyundaki başarımları.'],
       ['🔒','İstersen kapat','Ayarlar › Steam › “Arkadaşlarım görsün” anahtarı. Sadece arkadaşların görür.'],
       ['✨','Arka plana tıklama sadeleşti','Havai fişek gibi halkalar ve kıvılcımlar yok; dokunduğun yerde kısa, yumuşak bir ışık ve sahnenin kendi tepkisi.']]},
-    {v:'2026.12.09b',d:'9 Aralık 2026',t:'Steam yeniden çalışıyor',items:[
+    {v:'2026.12.09.02',d:'9 Aralık 2026',t:'Steam yeniden çalışıyor',items:[
       ['🎮','Steam’e ulaşılamadı hatası düzeldi','Profilin, seviyen, rozetlerin ve oyun sayın yine görünüyor; aracı servisler kapanınca yedek yoldan okunuyor.'],
       ['🏆','Başarımlar','Steam başarım sayfasını değiştirdi; uygulama yeni sayfayı okuyor, açtığın başarımlar tarihleriyle görünüyor.']]},
-    {v:'2026.12.09a',d:'9 Aralık 2026',t:'Düzeltmeler',items:[
+    {v:'2026.12.09.01',d:'9 Aralık 2026',t:'Düzeltmeler',items:[
       ['👋','Arkadaş ekleme bağlantısı','Birinin “beni ekle” bağlantısını açınca Ekle kartı artık görünüyor (dar kenar şeridinde gizli kalıyordu); kenar şeridi kart kapanana kadar açık durur.'],
       ['📰','Yenilikler','Son sürümlerin maddeleri bozuk görünüyordu, düzeldi; maddelerin açıklamaları da artık görünüyor.']]},
     {v:'2026.12.08z',d:'8 Aralık 2026',t:'Ada her zaman görüşmeye götürür',items:[

@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-09 (Toplantı sohbet istekleri)
-**Son commit:** 2026.12.10j — kalite turu 1: görüşme çubuğu sığdırma (dockFit), sakin arka plan, telefonda dokunma alanları, rehber kartı, denetim Ray/misafir uyumu
+**Son güncelleme:** 2026-12-09 (Toplantı: mini bar, silme efektleri, emoji)
+**Son commit:** 2026.12.10k — Google/YouTube mini bar (`mbarHTML`), 5 yeni silme animasyonu (`delFx`, `toplanti:delfx`), emoji paneli WhatsApp(Noto)/Discord(Twemoji) seçimi + gereksiz kategoriler silindi, Kişiselleştir önizlemesi gerçek sohbet gibi, dişli simgesi düzeldi
+**Önceki commit:** 2026.12.10j — kalite turu 1: görüşme çubuğu sığdırma (dockFit), sakin arka plan, telefonda dokunma alanları, rehber kartı, denetim Ray/misafir uyumu
 **Önceki commit:** GEMİNİ TEST ARACI (Mokoko isteği): `tools/gemini-tester/test.js` — sahte hesaplarla ya da canlıda misafir olarak uygulamayı cihaz cihaz gezer, Gemini (5-6 anahtar, sırayla) + otomatik denetimlerle bulguları `rapor/`a yazar, `--bildir` ile Şikayetler'e.
 **Önceki commit:** SOHBET: ① tek gösterimlik fotoğraf (`VON`/`VOE`, `voHTML`/`voOpen`, tepside `.ch-vot`), renkli vurgu `==🟩x==` (`HLC`/`hlSel`/`.ch-fmc`), listede “X yazıyor…” (`peek().typing` = adlar, `tyName`), yazıyor balonu/mesaj fotoğrafı → profil, şikayet/öneri grubunda ✅/❌ (`skGrp`/`ykChip`, ctl T y|n|0), başlıkta ad kesilmiyor.
 **Önceki commit:** ŞİKAYETLER + GEMİNİ İNGİLİZCE (Mokoko isteği): Şikayetler grubu geri açık; yönetici `gemini.js` bölmesinden anahtar ekler (sadece cihazda), şikayetlerin altında İngilizce, 📋 English. Test `audit/tp-test/gemini.js`.

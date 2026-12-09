@@ -185,8 +185,14 @@ const Look=(()=>{
   /* her bölümün altındaki küçük canlı örnek: ayar değişince hemen görünür */
   const mini=(note='')=>`<div class="lk-mini" aria-hidden="true">${pvBg()}<p class="lk-pvb">Akşam görüşelim mi? 🎮</p><p class="lk-pvb me">Olur, 9'da arıyorum!</p><span class="btn pri sm">Katıl</span>${note?`<small>${note}</small>`:''}</div>`;
   const how=(w,t)=>`<p class="lk-how"><b>${w}</b> ${t}</p>`;
-  const secPrev=(bg)=>`<div class="lk-pv${bg?' bg':''}" aria-hidden="true">${bg?pvBg():''}<div class="lk-pvh"><span class="lk-pva">A</span><b>Ayşe</b><small>çevrimiçi</small></div>
-    <div class="lk-pvl"><p class="lk-pvb">Akşam görüşelim mi? 🎮</p><p class="lk-pvb me">Olur, 9'da arıyorum!</p></div>
+  /* canlı önizleme (2026-12-09, kullanıcı: “önizlemeyi düzelt, hâlâ iyi değil”): gerçek bir sohbet penceresi gibi — başlık, gün, gelen/giden
+     balon (saat, tik), vurgu, tepki, yazıyor, yazma kutusu ve düğmeler. Sınıflar lk-pv* (sohbetin gerçek sınıflarını KULLANMA, kurallar karışır). */
+  const secPrev=(bg)=>`<div class="lk-pv${bg?' bg':''}" aria-hidden="true">${bg?pvBg():''}<div class="lk-pvh"><span class="lk-pva">A</span><span class="lk-pvn"><b>Ayşe</b><small><i></i>çevrimiçi</small></span><span class="lk-pvic">${ic('video')}</span></div>
+    <div class="lk-pvl"><span class="lk-pvd">Bugün</span>
+      <p class="lk-pvb">Akşam görüşelim mi? <span class="lk-pve">🍿</span><time>20:41</time></p>
+      <p class="lk-pvb me">Olur, 9'da arıyorum!<time>20:42 <span class="lk-pvt">✓✓</span></time></p>
+      <p class="lk-pvb">Sonra <mark>film</mark> de izleriz<time>20:43</time><span class="lk-pvr">❤️ 1</span></p>
+      <p class="lk-pvb lk-pvy"><i></i><i></i><i></i></p></div>
     <div class="lk-pvf"><span class="in lk-pvi">Mesaj</span><span class="lk-pvs">➤</span></div><div class="lk-pvc"><span class="btn pri sm">Katıl</span><span class="btn sec sm">Sonra</span></div></div>`;
   const segOf=(k,L)=>`<div class="seg lk-seg lk-sg-${k}">${L.map(([v,n])=>`<button type="button" data-lk="${k}" data-v="${v}" aria-pressed="${(cfg[k]||'')===v}"${k==='rd'?` data-rd="${v}"`:''}>${n}</button>`).join('')}</div>`;
   const secFont=()=>`<div class="lk-ff">${FONTS.map(([k,n,f])=>`<button type="button" class="lk-f${(cfg.ff||'')===k?' on':''}" data-lk="ff" data-v="${k}" aria-pressed="${(cfg.ff||'')===k}" style="font-family:${pvf(f)}var(--fontT)"><b>Aa</b><span>${n}</span></button>`).join('')}</div>`;

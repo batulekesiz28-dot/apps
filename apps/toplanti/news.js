@@ -7,6 +7,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10k',d:'10 Aralık 2026',t:'Hızlı arama ve silme efektleri',items:[
+      ['🔎','Google / YouTube çubuğu','Ana ekranın üstünde (telefonda listenin başında) arama çubuğu: Enter Google’da, Shift+Enter ya da kırmızı düğme YouTube’da arar; adres yazarsan doğrudan açar.'],
+      ['🔥','5 yeni silme animasyonu','Herkesten silerken mesaj yanabilir, cam gibi kırılabilir, eriyebilir, girdapta kaybolabilir ya da eski TV gibi kapanabilir. Sohbet görünümü › Silme animasyonu (dokununca önizler; “Rastgele” de var).'],
+      ['😀','WhatsApp / Discord emojileri','Emoji panelinin üstünden seç: WhatsApp tarzı yuvarlak emojiler ya da Discord’un emojileri. Gereksiz Karanlık mizah ve Yeni kategorileri kaldırıldı, Bayraklar eklendi.'],
+      ['🎨','Daha iyi önizleme','Kişiselleştir’deki önizleme artık gerçek bir sohbet gibi: saat, mavi tik, vurgu, tepki ve yazıyor balonu; sayfa geniş ekranda da rahat.'],
+      ['⚙️','Ayarlar simgesi düzeldi','Dişli simgesi artık düzgün ve simetrik.']]},
     {v:'2026.12.10j',d:'10 Aralık 2026',t:'Daha düzgün ekranlar',items:[
       ['📐','Görüşme çubuğu sığıyor','Tablet ve dar pencerede sığmayan görüşme düğmeleri artık “Diğer” menüsüne geçiyor; hiçbir düğme ekrandan taşmıyor.'],
       ['🎨','Sakin arka plan','Ana ekrandaki renkli parlama artık sadece seçtiğin temanın renginden; renk karmaşası yok.'],

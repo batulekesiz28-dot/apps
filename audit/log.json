@@ -10672,5 +10672,47 @@
     "text": "Görüşme çubuğu tablette taşmıyor (sığmayanlar Diğer menüsünde); ana ekran ışıması tek renk; telefonda parlaklık, mesaj tiki ve emoji sekmeleri büyüdü; Kişiselleştir önizlemesi kesilmiyor; rehber kartı ekran dışına taşmıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-10T18:30:00+03:00",
+  "change": "Toplantı: Google/YouTube arama çubuğu, 5 yeni mesaj silme animasyonu, WhatsApp/Discord emoji seçimi, daha iyi Kişiselleştir önizlemesi, düzgün ayarlar simgesi",
+  "scores": {
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ayarlar (dişli) simgesi yamuktu, simetrik çizildi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kişiselleştir önizlemesinde 🎮 balonun kenarında kesiliyordu ve önizleme küçüktü; gerçek sohbet görünümüne çevrildi, sayfa geniş ekranda 1120px'e kadar açılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Telefonda ana ekran gizli olduğu için arama çubuğu kenar listesinin başına da kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "kabul",
+    "text": "WhatsApp'ın kendi emoji çizimleri Meta'ya ait, kopyalanamaz; en yakın ücretsiz takım (Google Noto) kullanıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Kenar çubuğunda “Hesapsız kullanıyorsun” yazısı dar alanda kesiliyor (eskiden beri)."
+   }
+  ]
  }
 ]

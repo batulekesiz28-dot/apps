@@ -29,12 +29,8 @@ const Chat=(()=>{
   let GSV=null;const gsv=()=>{if(!GSV){const l=get('toplanti:gifsv',[]);GSV=Array.isArray(l)?l.filter(x=>x&&isGif(x.u)):[]}return GSV};
   const gsvHas=u=>gsv().some(x=>x.u===u);
   function gsvToggle(x){const l=gsv(),on=l.some(y=>y.u===x.u);GSV=on?l.filter(y=>y.u!==x.u):[{u:x.u,p:/^https:\/\//.test(x.p||'')?x.p:x.u,w:+x.w||0,h:+x.h||0},...l].slice(0,120);put('toplanti:gifsv',GSV);toast(on?'Kayıtlı GIF’lerden çıkarıldı':'GIF kaydedildi ⭐ — emoji ve GIF panelinde');return!on}
-  const EMO=[['Karanlık mizah','💀','💀 ☠️ 🥀 ⚰️ 🪦 🕯️ 🖤 🩸 🔪 🗡️ 🪓 🔫 💣 🧨 ⛓️ 🪤 🧷 💊 💉 🧪 ☢️ ☣️ 🚬 🍷 🥃 🌑 🌚 🦇 🕷️ 🕸️ 🐍 🦂 🐀 🦴 🧠 🫀 🫁 🩻 👁️ 👻 🧛 🧟 🧌 👹 👺 🤡 😈 👿 💔 🫠 🫥 😶‍🌫️ 🙃 🙂 😐 😑 🫤 😬 😵 😵‍💫 🤐 🤕 🤒 🤢 🤮 🥴 😩 😫 😭 🧍 🚶 🏃 🪑 🧯 🚑 ⚠️ 🚫 ⛔ 📉 🗿 🤌 🫡 🏴‍☠️ 🎃 🧻 🫗 🪚 🔨 🪝 🧹 🗑️ 🚽 💩 🌋 🌪️ 🔥 🥶 🥵 🪫 📵 🛐 🧞 🫵 🤝 🙏'],['Yeni','🫠','🫠 🫢 🫣 🫡 🫥 🫤 🥹 🫨 🙂‍↔️ 🙂‍↕️ 🫩 🫶 🫰 🫵 🫱 🫲 🫳 🫴 🫷 🫸 🩷 🩵 🩶 🪿 🫎 🪼 🐦‍⬛ 🐦‍🔥 🍋‍🟩 🍄‍🟫 ⛓️‍💥 🫛 🫚 🪭 🪮 🪇 🪈 🛜 🪯 🧌 🪸 🪷 🫧 🪬 🫗 🫙 🛝 🛞 🪫 🩼 🩻 🫦 🫄 🫅 🧑‍🧑‍🧒 🏃‍➡️ 🚶‍➡️ 🧎‍➡️'],['Yüzler','😀','😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊'],
-    ['Eller ve insanlar','👋','👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💪 👀 👁️ 👄 🧠 👶 🧒 👦 👧 🧑 👨 👩 🧓 👴 👵 🙋 🙆 🙅 🤷 🤦 🙇 💃 🕺 🧘 🏃 🚶 👫 👪 💏 💑'],
-    ['Kalpler ve semboller','❤️','❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💯 💢 💥 💫 💦 💨 💬 💭 💤 ✨ ⭐ 🌟 🔥 ⚡ ✅ ❌ ❓ ❗ ⚠️ 🚫 ♻️ 🆗 🆕 🔔 🎵 🎶 ➕ ➖ ✔️ 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪'],
-    ['Hayvanlar ve doğa','🐶','🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🐬 🐳 🦈 🐠 🌸 🌹 🌻 🌷 🌱 🌲 🌴 🍀 🍁 🍂 🌍 🌙 ☀️ ⛅ 🌧️ ⛈️ ❄️ 🌈 🌊'],
-    ['Yiyecek ve içecek','🍔','🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥕 🌽 🌶️ 🥒 🥦 🧄 🧅 🥔 🍞 🥐 🥖 🧀 🥚 🍳 🥞 🥓 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🥙 🥗 🍝 🍜 🍲 🍛 🍣 🍱 🍤 🍚 🍰 🎂 🧁 🍩 🍪 🍫 🍬 🍭 🍦 ☕ 🍵 🧃 🥤 🧋 🍺 🍷 🥂'],
-    ['Etkinlik, eşya, yolculuk','⚽','⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🥊 🏆 🥇 🎮 🕹️ 🎲 ♟️ 🎯 🎳 🎸 🎹 🥁 🎤 🎧 🎬 🎨 🎉 🎊 🎈 🎁 🎀 🎄 🎃 📱 💻 ⌨️ 🖥️ 📷 📸 🎥 📺 💡 🔋 📚 📖 ✏️ 📝 📌 📎 🔑 🔒 💰 💳 ⏰ ⌛ 📅 ✈️ 🚗 🚕 🚌 🚲 🛵 🚀 🛸 🚢 🏠 🏫 🏥 🏖️ 🏔️ 🗽 🗼 🌋 🇹🇷']];
+  /* emoji kategorileri WhatsApp sırasıyla (2026-12-09, kullanıcı: “gereksiz emojileri kaldır” → Karanlık mizah ve Yeni kaldırıldı) */
+  const EMO=[['Yüzler','😀','😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊 🥹 🫠 🫡 🫢 🫣 🫥 🫤 🫨'],['Eller ve insanlar','👋','👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💪 👀 👁️ 👄 🧠 👶 🧒 👦 👧 🧑 👨 👩 🧓 👴 👵 🙋 🙆 🙅 🤷 🤦 🙇 💃 🕺 🧘 🏃 🚶 👫 👪 💏 💑'],['Hayvanlar ve doğa','🐶','🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🐬 🐳 🦈 🐠 🌸 🌹 🌻 🌷 🌱 🌲 🌴 🍀 🍁 🍂 🌍 🌙 ☀️ ⛅ 🌧️ ⛈️ ❄️ 🌈 🌊'],['Yiyecek ve içecek','🍔','🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥕 🌽 🌶️ 🥒 🥦 🧄 🧅 🥔 🍞 🥐 🥖 🧀 🥚 🍳 🥞 🥓 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🥙 🥗 🍝 🍜 🍲 🍛 🍣 🍱 🍤 🍚 🍰 🎂 🧁 🍩 🍪 🍫 🍬 🍭 🍦 ☕ 🍵 🧃 🥤 🧋 🍺 🍷 🥂'],['Etkinlik, eşya, yolculuk','⚽','⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🥊 🏆 🥇 🎮 🕹️ 🎲 ♟️ 🎯 🎳 🎸 🎹 🥁 🎤 🎧 🎬 🎨 🎉 🎊 🎈 🎁 🎀 🎄 🎃 📱 💻 ⌨️ 🖥️ 📷 📸 🎥 📺 💡 🔋 📚 📖 ✏️ 📝 📌 📎 🔑 🔒 💰 💳 ⏰ ⌛ 📅 ✈️ 🚗 🚕 🚌 🚲 🛵 🚀 🛸 🚢 🏠 🏫 🏥 🏖️ 🏔️ 🗽 🗼 🌋 🇹🇷'],['Kalpler ve semboller','❤️','❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💯 💢 💥 💫 💦 💨 💬 💭 💤 ✨ ⭐ 🌟 🔥 ⚡ ✅ ❌ ❓ ❗ ⚠️ 🚫 ♻️ 🆗 🆕 🔔 🎵 🎶 ➕ ➖ ✔️ 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪'],['Bayraklar','🏁','🏁 🚩 🎌 🏴 🏳️ 🏳️‍🌈 🏴‍☠️ 🇹🇷 🇦🇿 🇰🇨 🇺🇸 🇬🇧 🇩🇪 🇫🇷 🇮🇹 🇪🇸 🇳🇱 🇧🇪 🇨🇭 🇦🇹 🇬🇷 🇵🇹 🇸🇪 🇳🇴 🇩🇰 🇫🇮 🇵🇱 🇺🇦 🇷🇺 🇯🇵 🇰🇷 🇨🇳 🇮🇳 🇸🇦 🇦🇪 🇶🇦 🇪🇬 🇲🇦 🇧🇷 🇦🇷 🇲🇽 🇨🇦 🇦🇺 🇪🇺 🇺🇳']];
   const recent=()=>{const r=get('toplanti:emo',[]);return(Array.isArray(r)?r:[]).concat(['👍','❤️','😂','😊','🙏','🔥','😍','😭','👏','🎉','😅','🤔']).filter((e,i,a)=>a.indexOf(e)===i).slice(0,24)};
   /* favori emojiler (kullanıcı: “favori emojiler gelmeli”): panelde sağ tık / basılı tut → ekle-çıkar, en üstte ilk sekme · toplanti:emofav */
 /* taslak (kullanıcı: “yazıp çıkınca taslak kalsın”): sohbet başına toplanti:draft:<kod> {t,at}; çıkınca/yazarken kaydedilir, gönderince silinir */
@@ -712,10 +708,17 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const D=await ekLoad(),l=D.by[i];b.hidden=true;h.hidden=true;r.hidden=false;
     r.innerHTML=`<div class="ch-ekt"><button class="lnk" data-ekx>‹ Geri</button><span>${ekChar(D.e[i])} ile ${l.length} karışım</span></div><div class="ch-aiv">${l.map(([a,c,d])=>{const u=ekUrl(D,a,c,d);return`<button data-aig="${esc(u)}" aria-label="${ekChar(D.e[a])} + ${ekChar(D.e[c])} çıkartmasını gönder"><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>`}).join('')}</div>`;
     $('.ch-aie',p).scrollIntoView({block:'start'})}
+  /* emoji görünümü (2026-12-09, kullanıcı: “WP emojilerini getir, WP / Discord diye ayır”): wp = yuvarlak, gölgeli Google Noto emojileri
+     (WhatsApp'a en yakın ücretsiz takım — WhatsApp'ın kendi çizimleri Meta'nın, kopyalanamaz), dc = Twemoji (Discord'un kullandığı takımın kendisi).
+     html.emo-wp → --font/--emo'ya Noto eklenir (rakamlar yazı tipinden gelsin diye Noto SONDA). toplanti:emostyle */
+  function emoStyle(k){k=k==='dc'?'dc':'wp';const h=document.documentElement;h.classList.toggle('emo-wp',k==='wp');
+    if(k==='wp'&&!document.getElementById('emowpf')){const l=document.createElement('link');l.id='emowpf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap';document.head.append(l)}return k}
+  emoStyle(get('toplanti:emostyle','wp'));
   function emojiPicker(anchor,onPick,gifs){const FVH='<p class="ch-eph">Bir emojiye sağ tıkla ya da basılı tut → favorilerine eklenir, hep burada durur.</p>',fvB=()=>{const l=efav();return l.length?`<div>${l.map(e=>`<button data-emo="${e}" aria-label="${e}">${e}</button>`).join('')}</div>`:FVH};
     const cats=[['Favoriler','💖',''],['Son kullanılanlar','🕘',recent().join(' ')],...EMO],sv=gifs?gsv():[];
     const svH=()=>sv.length?`<div class="ch-epgf">${sv.map(x=>`<button data-gif="${esc(x.u)}" aria-label="Kayıtlı GIF gönder" title="Gönder · sağ tık: kayıtlılardan çıkar"><img src="${esc(x.p)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:'<p class="ch-eph">GIF panelinde ☆ ile kaydettiğin GIF’ler burada çıkar.</p>';
-    const p=pop(`<div class="ch-eps0">${ti('search')}<input type="search" placeholder="Emoji ara" aria-label="Emoji ara" enterkeyhint="search" autocomplete="off" spellcheck="false"></div>
+    const est=()=>document.documentElement.classList.contains('emo-wp')?'wp':'dc';
+    const p=pop(`<div class="ch-ests" role="radiogroup" aria-label="Emoji görünümü"><button type="button" data-est="wp" role="radio" aria-checked="${est()==='wp'}">WhatsApp</button><button type="button" data-est="dc" role="radio" aria-checked="${est()==='dc'}">Discord</button></div><div class="ch-eps0">${ti('search')}<input type="search" placeholder="Emoji ara" aria-label="Emoji ara" enterkeyhint="search" autocomplete="off" spellcheck="false"></div>
       <div class="ch-ept" role="tablist">${cats.map(([n,g],i)=>`<button data-ept="${i}" aria-label="${n}" title="${n}" ${i?'':'aria-pressed="true"'}>${g}</button>`).join('')}${gifs?'<button data-ept="g" aria-label="Kayıtlı GIF’ler" title="Kayıtlı GIF’ler">⭐</button><button data-ept="ai" aria-label="Kendi emojini oluştur" title="Kendi emojini oluştur">✨</button>':''}</div>
       <div class="ch-epg">${cats.map(([n,,l],i)=>`<div class="ch-eps" data-eps="${i}"><b>${n}</b>${i?`<div>${l.split(' ').map(e=>`<button data-emo="${e}" aria-label="${e}">${e}</button>`).join('')}</div>`:`<span class="ch-efv">${fvB()}</span>`}</div>`).join('')}${gifs?`<div class="ch-eps" data-eps="g"><b>Kayıtlı GIF’ler</b>${svH()}</div><div class="ch-eps ch-aie" data-eps="ai"><b>Emoji karıştır ✨</b><p class="ch-eph ch-ekh">Bir emoji seç → onunla yapılabilen bütün karışık çıkartmalar çıkar. Dokun, gönderilir.</p><div class="ch-ekb"><p class="ch-eph">Yükleniyor…</p></div><div class="ch-ekr" hidden></div></div>`:''}</div>
       <div class="ch-epr" hidden></div>`,anchor,'ch-ep');
@@ -725,7 +728,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       const l=emoFind(D,q);r.innerHTML=l.length?`<div>${l.map(e=>`<button data-emo="${e}" aria-label="${e}">${e}</button>`).join('')}</div>`:`<p class="ch-eph">“${esc(q)}” için emoji yok</p>`;r.scrollTop=0}
     let dt=0;inp.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(find,60)});
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-emo]',r)?.click()}else if(e.key==='Escape'&&inp.value){e.preventDefault();e.stopPropagation();inp.value='';find()}});
-    p.addEventListener('click',e=>{const t=e.target.closest('[data-ept]');if(t){if(t.dataset.ept==='ai')ekFill(p);const s=$(`[data-eps="${t.dataset.ept}"]`,p);g.scrollTo({top:s.offsetTop-g.offsetTop,behavior:RM()?'auto':'smooth'});return}
+    p.addEventListener('click',e=>{const sb=e.target.closest('[data-est]');if(sb){const k=emoStyle(sb.dataset.est);put('toplanti:emostyle',k);$$('[data-est]',p).forEach(x=>x.setAttribute('aria-checked',String(x.dataset.est===k)));return}
+      const t=e.target.closest('[data-ept]');if(t){if(t.dataset.ept==='ai')ekFill(p);const s=$(`[data-eps="${t.dataset.ept}"]`,p);g.scrollTo({top:s.offsetTop-g.offsetTop,behavior:RM()?'auto':'smooth'});return}
       const gf=e.target.closest('[data-gif]');if(gf){send(V.code,gf.dataset.gif,V.rp,sx());spSet(0);setReply(null);closePop();return}
       const ai=e.target.closest('[data-aig]');if(ai){send(V.code,ai.dataset.aig,V.rp,sx());spSet(0);setReply(null);closePop();return}
       const ek=e.target.closest('[data-ek]');if(ek){ekShow(p,+ek.dataset.ek);return}if(e.target.closest('[data-ekx]')){ekShow(p,-1);return}
@@ -878,8 +882,64 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       for(const q of P){if(q.a<=0)continue;live++;q.w+=dt*6;q.vx+=Math.sin(q.w)*8;q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;c.globalAlpha=Math.max(0,q.a);c.fillStyle=q.c;c.fillRect(q.x,q.y,q.s,q.s)}
       if(p<1||live){requestAnimationFrame(f);if(p>=1&&!el._done){el._done=1;el.style.visibility='hidden';done()}}else{cv.remove();if(!el._done){el._done=1;done()}}};
     requestAnimationFrame(f)}
+  /* 🗑 silme animasyonları (2026-12-09, kullanıcı: “mesaj silme için 5 yeni animasyon, mesela yanma”): toz (dust) + yanma, parçalanma,
+     erime, girdap, TV kapanışı; seçim toplanti:delfx (rnd = her seferinde rastgele), Sohbet görünümü panelinden önizlemeli seçilir.
+     Hepsi transform/opacity/mask + tek tuval; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
+  const DFX=[['toz','💨','Toz'],['yanma','🔥','Yanma'],['cam','💥','Parçalanma'],['erime','🫠','Erime'],['girdap','🌀','Girdap'],['tv','📺','TV kapanışı'],['rnd','🎲','Rastgele']];
+  const fxBg=el=>{const cs=getComputedStyle(el),x=cs.backgroundColor;return!x||/rgba\([^)]*,\s*0\)|transparent/.test(x)?'#5b6070':x};
+  function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
+    Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
+  function burn(el,done){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1500,850+r.height*5),T0=performance.now(),P=[];let hid=0;
+    const edge=(x,t)=>Math.sin(x*.09+t*.006)*3.2+Math.sin(x*.31-t*.011)*1.8+Math.sin(x*.023+1.7)*4;
+    const f=now=>{const t=now-T0,p=Math.min(1,t/D),fy=p*(r.height+14)-6;
+      el.style.webkitMaskImage=el.style.maskImage=`linear-gradient(0deg,transparent ${fy-2}px,#000 ${fy+5}px)`;
+      c.clearRect(0,0,W,H);c.globalCompositeOperation='source-over';
+      if(p<1){const y0=pad+r.height-fy;c.beginPath();for(let x=0;x<=r.width;x+=4)c.lineTo(pad+x,y0+edge(x,t));
+        c.lineCap='round';c.lineJoin='round';c.strokeStyle='rgba(35,18,8,.75)';c.lineWidth=7;c.stroke();
+        c.globalCompositeOperation='lighter';c.shadowColor='#ff7a00';c.shadowBlur=14;c.strokeStyle='#ff8a1e';c.lineWidth=3;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffe7a0';c.lineWidth=1.2;c.stroke();
+        for(let i=0;i<3;i++){const x=Math.random()*r.width;P.push({x:pad+x,y:y0+edge(x,t),vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.5+Math.random()*.6,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
+      const dt=1/60;let live=0;c.globalCompositeOperation='lighter';
+      for(const q of P){if(q.a<=0)continue;live++;q.vy-=(q.k==='s'?30:60)*dt;q.vx+=(Math.random()-.5)*30*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;const a=Math.max(0,q.a);
+        if(q.k==='s'){c.globalCompositeOperation='source-over';c.fillStyle=`rgba(120,120,125,${a*.18})`;c.beginPath();c.arc(q.x,q.y,q.s*3+(1-a)*10,0,6.28);c.fill();c.globalCompositeOperation='lighter'}
+        else{c.fillStyle=a>.6?`rgba(255,230,150,${a})`:`rgba(255,${90+a*120|0},20,${a})`;c.beginPath();c.arc(q.x,q.y,q.s*(.5+a*.5),0,6.28);c.fill()}}
+      if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
+      if(p<1||live)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
+  function shatter(el,done){const par=el.parentNode;if(!par){done();return}if(getComputedStyle(par).position==='static')par.style.position='relative';
+    const w=el.offsetWidth,h=el.offsetHeight,ox=el.offsetLeft,oy=el.offsetTop,cols=Math.max(3,Math.min(5,Math.round(w/55))),rows=Math.max(2,Math.min(3,Math.round(h/28))),pt=[];
+    for(let j=0;j<=rows;j++){pt.push([]);for(let i=0;i<=cols;i++){const ex=i===0||i===cols,ey=j===0||j===rows;pt[j].push([i*w/cols+(ex?0:(Math.random()-.5)*w/cols*.6),j*h/rows+(ey?0:(Math.random()-.5)*h/rows*.6)])}}
+    const tris=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=pt[j][i],b=pt[j][i+1],c2=pt[j+1][i+1],d=pt[j+1][i];if(Math.random()<.5)tris.push([a,b,c2],[a,c2,d]);else tris.push([a,b,d],[b,c2,d])}
+    const hx=w*.75,hy=h*.45,D=950;
+    el.animate([{translate:'0 0'},{translate:'-2px 0'},{translate:'2px 0'},{translate:'0 0'}],{duration:110});
+    setTimeout(()=>{for(const t of tris){const cl=el.cloneNode(true);cl.removeAttribute('data-ch');cl.setAttribute('aria-hidden','true');
+        Object.assign(cl.style,{position:'absolute',left:ox+'px',top:oy+'px',width:w+'px',height:h+'px',margin:'0',boxSizing:'border-box',clipPath:`polygon(${t.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')})`,pointerEvents:'none',zIndex:5});
+        par.append(cl);const cx=(t[0][0]+t[1][0]+t[2][0])/3,cy=(t[0][1]+t[1][1]+t[2][1])/3,dx=cx-hx,dy=cy-hy,L=Math.hypot(dx,dy)||1,sp=90+Math.random()*120,vx=dx/L*sp,vy=dy/L*sp-120-Math.random()*80,rot=(Math.random()-.5)*540,K=[];
+        for(let k=0;k<=6;k++){const tt=k/6*D/1000,x=vx*tt,y=vy*tt+900*tt*tt/2;K.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(rot*k/6).toFixed(1)}deg)`,opacity:k<3?1:1-(k-2)/4})}
+        cl.style.transformOrigin=`${cx}px ${cy}px`;cl.animate(K,{duration:D,easing:'linear',fill:'forwards'}).onfinish=()=>cl.remove();setTimeout(()=>cl.remove(),D+400)}
+      el.style.visibility='hidden';setTimeout(done,D-150)},110)}
+  function melt(el,done){const r=el.getBoundingClientRect(),bg=fxBg(el),{cv,c,W,H}=fxCanvas(r,30,180),D=1150,T0=performance.now(),dr=[];let hid=0;
+    for(let i=0,n=Math.max(4,Math.min(9,Math.round(r.width/30)));i<n;i++)dr.push({x:30+8+Math.random()*(r.width-16),w:3+Math.random()*5,st:.15+Math.random()*.35,sp:.6+Math.random()*.8});
+    el.style.transformOrigin='50% 100%';
+    el.animate([{transform:'none',filter:'none',opacity:1},{transform:'scale(1.02,.9) skewX(-2deg)',offset:.3},{transform:'scale(1.08,.35) skewX(2deg)',filter:'blur(1.2px)',opacity:.85,offset:.75},{transform:'scale(1.14,0)',filter:'blur(2px)',opacity:0}],{duration:D,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});
+    const f=now=>{const t=(now-T0)/D;c.clearRect(0,0,W,H);c.fillStyle=bg;let live=0;
+      for(const d of dr){const k=Math.max(0,(t-d.st)/ (1-d.st+.35));if(k<=0){live++;continue}const len=Math.min(1,k*1.4)*60*d.sp,top=30+r.height*(1-Math.min(1,t)*.95);
+        const drop=k>.7?(k-.7)*420*d.sp:0,a=Math.max(0,1-Math.max(0,k-.9)*3);if(a>0)live++;c.globalAlpha=a;
+        c.beginPath();c.roundRect(d.x-d.w/2,top-4,d.w,len+4,d.w/2);c.fill();c.beginPath();c.arc(d.x,top+len+drop,d.w*.75,0,6.28);c.fill()}
+      if(t>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
+      if(t<1.6&&live)requestAnimationFrame(f);else{cv.remove();if(!hid){hid=1;el.style.visibility='hidden';done()}}};requestAnimationFrame(f)}
+  function vortex(el,done){const r=el.getBoundingClientRect(),bg=fxBg(el),fg=getComputedStyle(el).color,{cv,c,W,H}=fxCanvas(r,60),D=950,T0=performance.now(),cx=W/2,cy=H/2,P=[];
+    for(let i=0;i<70;i++){const x=60+Math.random()*r.width-cx,y=60+Math.random()*r.height-cy;P.push({r:Math.hypot(x,y),a:Math.atan2(y,x),d:Math.random()*.35,s:1.5+Math.random()*2.5,c:Math.random()<.25?fg:bg})}
+    el.animate([{transform:'none',filter:'none',opacity:1},{transform:'rotate(-12deg) scale(.95)',offset:.2},{transform:'rotate(380deg) scale(0)',filter:'blur(3px)',opacity:0}],{duration:D,easing:'cubic-bezier(.55,0,.85,.35)',fill:'forwards'});
+    const f=now=>{const t=(now-T0)/D;c.clearRect(0,0,W,H);
+      for(const q of P){const k=Math.min(1,Math.max(0,(t-q.d)/(1-q.d*.6)));if(k<=0||k>=1)continue;const e=k*k,rr=q.r*(1-e),ang=q.a+e*9;c.globalAlpha=Math.min(1,(1-k)*2);c.fillStyle=q.c;c.beginPath();c.arc(cx+Math.cos(ang)*rr,cy+Math.sin(ang)*rr,q.s*(1-e*.6),0,6.28);c.fill()}
+      if(t<1.25)requestAnimationFrame(f);else{cv.remove()}};requestAnimationFrame(f);setTimeout(()=>{el.style.visibility='hidden';done()},D)}
+  function tvOff(el,done){const D=760;el.style.transformOrigin='50% 50%';
+    el.animate([{transform:'none',filter:'none',opacity:1},{transform:'translateX(-4px)',filter:'hue-rotate(90deg) saturate(2)',offset:.06},{transform:'translateX(5px)',filter:'hue-rotate(-60deg)',offset:.12},{transform:'none',filter:'none',offset:.18},
+      {transform:'scale(1.03,.05)',filter:'brightness(2.4)',offset:.52},{transform:'scale(0,.05)',filter:'brightness(3)',opacity:.9,offset:.86},{transform:'scale(0,0)',filter:'brightness(3)',opacity:0}],{duration:D,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})
+      .onfinish=()=>{el.style.visibility='hidden';done()}}
+  function delFx(el,done,k){if(!el||RM()){done();return}k=k||get('toplanti:delfx','toz');if(k==='rnd')k=DFX[Math.random()*6|0][0];let ok=0;const d=()=>{if(!ok){ok=1;done()}};
+    try{({toz:dust,yanma:burn,cam:shatter,erime:melt,girdap:vortex,tv:tvOff}[k]||dust)(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
-    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+1200;dust(b,()=>{V.pd=0;delMsg(code,id,1)});return}}
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;delMsg(code,id,1)});return}}
     const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))
@@ -1238,7 +1298,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
         ${dm||cl?'':`<div class="gi-sec gi-d">${d.t?`<button type="button" class="gi-dt" data-gi="desc"><span>${esc(d.t)}</span><small>${d.n?esc(d.n)+' · ':''}${d.at?esc(when(d.at)):''} · düzenlemek için dokun</small></button>`:`<button type="button" class="gi-dt gi-dadd" data-gi="desc">＋ Grup açıklaması ekle<small>Grubun ne için olduğunu yaz — herkes görür</small></button>`}</div>`}
         <div class="gi-sec"><button type="button" class="gi-mh" data-gi="media"><b>Medya, bağlantılar ve dosyalar</b><i>${med.length+nf+nl} ›</i></button>
           ${med.length?`<div class="gi-ms">${med.slice(0,6).map(m=>{const gif=!m.f,src=gif?m.t.trim():(m.local&&isImg(m.f)?m.local:m.f.th);return`<button type="button" data-gim="${m.id}" aria-label="Fotoğrafı aç"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`}).join('')}</div>`:''}</div>
-        <div class="gi-sec">${row('mute','🔕','Bildirimleri sessize al',muteTxt(code))}${row('star','⭐','Yıldızlı mesajlar')}${row('pins','📌','Sabitlenen mesajlar')}${row('look','🎨','Sohbet görünümü','Duvar kâğıdı, yazı boyutu')}</div>
+        <div class="gi-sec">${row('mute','🔕','Bildirimleri sessize al',muteTxt(code))}${row('star','⭐','Yıldızlı mesajlar')}${row('pins','📌','Sabitlenen mesajlar')}${row('look','🎨','Sohbet görünümü','Yazı tipi, boyut, silme animasyonu')}</div>
         ${dm?'':cl?clSec():`<div class="gi-sec"><h3 class="gi-h">${mem.length} katılımcı</h3>
           ${P()?.signed?`<button type="button" class="gi-r" data-gi="add"><span class="gi-e gi-ac">＋</span><span class="gi-x"><b>Katılımcı ekle</b><small>Arkadaşlarına davet gönder</small></span></button>`:''}
           <button type="button" class="gi-r" data-gi="link"><span class="gi-e gi-ac">🔗</span><span class="gi-x"><b>Bağlantıyla davet et</b><small>${esc(chatLink(code).replace(/^https?:\/\//,''))}</small></span></button>
@@ -1518,11 +1578,16 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function lookPicker(anchor){const L=look();
     const p=pop(`<div class="ch-look"><b class="ch-lsh">🎨 Sohbet görünümü</b><small class="ch-lkh">Yazı tipi</small><div class="ch-lkf">${FONT.map(([k,n])=>`<button data-lf="${k}" aria-pressed="${(L.f||'')===k}" style="${k?`font-family:'${k}',var(--font)`:''}">${n}</button>`).join('')}</div>
       <small class="ch-lkh">Yazı boyutu</small><div class="ch-lkz"><span style="font-size:12px">A</span><input type="range" min="13" max="19" step="1" value="${+L.z||15}" aria-label="Yazı boyutu"><span style="font-size:18px">A</span></div>
+      <small class="ch-lkh">Silme animasyonu <em>— dokun, önizle</em></small><div class="ch-dfx">${DFX.map(([k,e,n])=>`<button type="button" data-dfx="${k}" aria-pressed="${get('toplanti:delfx','toz')===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</div>
+      <div class="ch-dfxd"><p class="ch-dfxb">Bu mesaj silinecek 👋</p></div>
       </div>`,anchor,'ch-lkp',false);
     FONT.forEach(f=>{if(f[2]&&!document.querySelector(`link[data-chf="${f[2]}"]`)){const k=document.createElement('link');k.rel='stylesheet';k.dataset.chf=f[2];k.href=`https://fonts.googleapis.com/css2?family=${f[2]}:wght@400;600;700&display=swap`;document.head.append(k)}});
     const set=o=>{const l={...look(),...o};delete l.w;delete l.img;put('toplanti:look',l);lookApply()};
     p.addEventListener('click',e=>{const f=e.target.closest('[data-lf]');if(f){set({f:f.dataset.lf});$$('[data-lf]',p).forEach(b=>b.setAttribute('aria-pressed',String(b===f)))}});
     $('input[type=range]',p).addEventListener('input',e=>set({z:+e.target.value}));
+    let busy=0;p.addEventListener('click',e=>{const b=e.target.closest('[data-dfx]');if(!b)return;put('toplanti:delfx',b.dataset.dfx);$$('[data-dfx]',p).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      const el=$('.ch-dfxb',p);if(!el||busy)return;busy=1;el.getAnimations().forEach(a=>a.cancel());
+      delFx(el,()=>setTimeout(()=>{if(!el.isConnected)return;el.getAnimations().forEach(a=>a.cancel());el.style.cssText='';el._done=0;busy=0;if(!RM())el.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:260,easing:'cubic-bezier(.2,1.2,.4,1)'})},450),b.dataset.dfx)});
 }
 
   /* ── kalıcı sesli oda (Discord gibi): grubun kendi kodunda sesli görüşme; kim içeride, eşleşme kanalındaki “~vc” nabızlarından (40 sn'de bir) ── */

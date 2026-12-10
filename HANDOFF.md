@@ -9,7 +9,7 @@
 **Son commit:** Toplantı 2026.12.10.04 — Cloudflare veri deposu (tools/push-relay/store.js Durable Object + apps/toplanti/cfs.js), taşıma tasi.js, kur.ps1 8 adım; relay.json'da db:1 olana kadar uygulama Firestore'da kalır
 **Önceki commit:** Toplantı 2026.12.10.03 — mini karakterler piksel oyun görünümü, dikenli saç + atkı, bol animasyon
 **Önceki commit:** Toplantı 2026.12.10.02 — basılı tut zirvesi her arka planda
-- **BEKLEYEN (kullanıcıda):** tek satır `powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/batulekesiz28-dot/apps/main/tools/push-relay/kolay.ps1 | iex"`; kullanıcı “bitti” deyince `tools/push-relay/relay.json`'a `"db":1` ekle + push (eski yol: `kur.ps1`) → Cloudflare'e yayınlar, Firebase verisini taşır, `relay.json` db:1 yazıp push eder. Bir saat sonra bir kez daha (eksikleri toplar). Canlıda ilk gün `CFS.errs` (konsol) ile reddedilen istek var mı bak.
+- **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
 - **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.

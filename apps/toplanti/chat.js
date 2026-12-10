@@ -55,11 +55,34 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* ── bulut (Firebase compat: uygulama + giriş + veritabanı) ── */
   let fbP=null,dbP=null,FS=null,fbErr='';
   const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('yüklenemedi'));document.head.append(s)});
-  function fb(){return fbP||(fbP=(async()=>{const b='https://www.gstatic.com/firebasejs/10.12.2/';
+  /* Veri nerede? (2026-12-10) Cloudflare (tools/push-relay/store.js, istemci cfs.js) ya da eski Firebase Firestore.
+     tools/push-relay/relay.json {db:1} → Cloudflare (kur.ps1 taşıma bitince yazar; herkes AYNI anda geçer diye her açılışta taze okunur,
+     çevrimdışıysa son bilinen `toplanti:dbm`). Deneme: ?cfdb=ws://127.0.0.1:8799/db (wrangler dev). Giriş (Google) her iki durumda Firebase Auth. */
+  let dbmP=null;
+  function dbMode(){return dbmP||(dbmP=(async()=>{const q=new URLSearchParams(location.search).get('cfdb');
+    if(q&&/^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(q)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return q;/* sadece yerelde: kimlik jetonu başka sunucuya gitmesin */
+    let m=null;try{m=JSON.parse(localStorage.getItem('toplanti:dbm')||'null')}catch{}
+    try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),m?2500:6000);
+      const r=await fetch(new URL('../../tools/push-relay/relay.json',location.href).href,{cache:'no-store',signal:ac.signal});clearTimeout(tm);
+      const j=r.ok?await r.json():{};m={u:j.db&&/^https:\/\/[a-z0-9.-]+$/.test((j.url||'').replace(/\/+$/,''))?j.url.replace(/\/+$/,'').replace(/^https/,'wss')+'/db':''};
+      try{localStorage.setItem('toplanti:dbm',JSON.stringify(m))}catch{}}catch{}
+    if(!m?.u)setTimeout(dbWatch,6e5);return m?.u||''})())}
+  /* Firebase'deyken (geçiş öncesi açılmış, günlerce açık kalan sekme/EXE) 10 dk'da bir bak: geçiş olduysa görüşme yokken
+     sayfa arkadayken yenile → herkes aynı depoda buluşur */
+  async function dbWatch(){try{const r=await fetch(new URL('../../tools/push-relay/relay.json',location.href).href,{cache:'no-store'});const j=r.ok?await r.json():{};
+      if(!j.db){setTimeout(dbWatch,6e5);return}localStorage.removeItem('toplanti:dbm')}catch{setTimeout(dbWatch,6e5);return}
+    const go=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload();else setTimeout(go,3e4)};go()}
+  function fb(){return fbP||(fbP=(async()=>{const b='https://www.gstatic.com/firebasejs/10.12.2/',cf=await dbMode();
     if(!window.firebase)await loadJs(b+'firebase-app-compat.js');
-    await Promise.all([firebase.auth?0:loadJs(b+'firebase-auth-compat.js'),firebase.firestore?0:loadJs(b+'firebase-firestore-compat.js')]);
+    await Promise.all([firebase.auth?0:loadJs(b+'firebase-auth-compat.js'),firebase.firestore||cf?0:loadJs(b+'firebase-firestore-compat.js'),cf&&typeof CFS==='undefined'?loadJs('cfs.js?v=20261210a'):0]);
     try{return firebase.app('toplanti')}catch{return firebase.initializeApp(FB,'toplanti')}})().catch(e=>{fbP=null;throw e}))}
-  function db(){return dbP||(dbP=(async()=>{const app=await fb();
+  function db(){return dbP||(dbP=(async()=>{const app=await fb(),cf=await dbMode();
+    if(cf){/* Cloudflare: Firestore'la aynı yüzey; firebase.firestore.FieldValue/Timestamp kullanan eski kod için kısayol */
+      const au=app.auth();let last='';const tok=async()=>{try{last=(await au.currentUser?.getIdToken())||''}catch{last=''}return last};
+      const f=CFS.make(cf,{token:tok});
+      au.onIdTokenChanged?.(async u=>{let t='';try{t=(await u?.getIdToken())||''}catch{}if(t!==last)f.rehi()});
+      if(!firebase.firestore)try{firebase.firestore=Object.assign(()=>f,{Timestamp:CFS.Timestamp,FieldValue:CFS.FieldValue})}catch{}
+      FS=firebase.firestore?.FieldValue||CFS.FieldValue;fbErr='';paintHead();return f}
     const f=app.firestore();try{await f.enablePersistence({synchronizeTabs:true})}catch{}FS=firebase.firestore.FieldValue;fbErr='';paintHead();return f})().catch(e=>{dbP=null;fbErr='Sohbet sunucusuna bağlanılamadı. İnternetini kontrol et.';paintHead();throw e}))}
   const col=(f,k,c)=>isDM(k)?f.collection('toplanti_dm').doc(k.slice(3)).collection(c):f.collection('toplanti').doc(k).collection(c);
 

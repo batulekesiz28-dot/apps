@@ -1,12 +1,13 @@
 // İki kullanıcı (ayrı tarayıcı bağlamı) + sahte Firestore (fakefs.js) ile sohbet testi. İnternet gerekmez.
 // node audit/tp-test/sohbet.js [tel]   (python3 -m http.server 8811, depo kökünden)
-const {chromium}=require('playwright');const FF=require('./fakefs.js');
-const URL='http://localhost:8811/apps/toplanti/';
+// Cloudflare veri deposuyla: CFDB=ws://127.0.0.1:8799/db node audit/tp-test/sohbet.js (wrangler dev; ayrıntı cfstore.js)
+const {chromium}=require('playwright');const FF=require(process.env.CFDB?'./cfstore.js':'./fakefs.js');
+const URL='http://localhost:8811/apps/toplanti/'+(process.env.CFDB?'?cfdb='+encodeURIComponent(process.env.CFDB):'');
 const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'},Cu={uid:'usercccccccccccc3',name:'Cem Test'};
 const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
 (async()=>{const S=FF.store();const now=Date.now();
- for(const u of [A,B,Cu]){S.set('toplanti_ok/'+u.uid,{at:{__fv:'ts'}});S.set('toplanti_users/'+u.uid,{n:u.name,h:u.name.split(' ')[0].toLowerCase(),on:now});S.set('toplanti_handles/'+u.name.split(' ')[0].toLowerCase(),{u:u.uid})}
- S.set(`toplanti_users/${A.uid}/friends/${B.uid}`,{s:'ok'});S.set(`toplanti_users/${B.uid}/friends/${A.uid}`,{s:'ok'});
+ for(const u of [A,B,Cu]){S.set('toplanti_ok/'+u.uid,{at:{__fv:'ts'}});S.set('toplanti_users/'+u.uid,{n:u.name,h:u.name.split(' ')[0].toLowerCase().replace(/ş/g,'s'),on:now});S.set('toplanti_handles/'+u.name.split(' ')[0].toLowerCase().replace(/ş/g,'s'),{u:u.uid})}
+ S.set(`toplanti_users/${A.uid}/friends/${B.uid}`,{s:'ok'});S.set(`toplanti_users/${B.uid}/friends/${A.uid}`,{s:'ok'});await S.flush?.();
  const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
  const mk=async(u)=>{const ctx=await b.newContext(process.argv[2]==='tel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];p.cons=[];
   p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|net::/.test(m.text()))p.cons.push(m.text())});
@@ -22,12 +23,12 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  await pa.evaluate(u=>People.go('dm='+u),B.uid);await pb.evaluate(u=>People.go('dm='+u),A.uid);await pa.waitForTimeout(1500);
  ok(await pa.locator('.ch-f textarea').count()===1,'A özel sohbeti açtı');ok(await pb.locator('.ch-f textarea').count()===1,'B özel sohbeti açtı');
  await send(pa,'merhaba ayşe');await pb.waitForTimeout(600);
- ok(S.list(DMP+'/msgs').some(x=>x.d.t==='merhaba ayşe'),'mesaj buluta yazıldı');
+ ok((await S.list(DMP+'/msgs')).some(x=>x.d.t==='merhaba ayşe'),'mesaj buluta yazıldı');
  ok((await msgs(pb)).some(t=>t.includes('merhaba ayşe')),'B mesajı gördü');
  ok((await msgs(pa)).filter(t=>t.includes('merhaba ayşe')).length===1,'A tek kopya görüyor');
  await send(pb,'selam ali');await pa.waitForTimeout(600);
  ok((await msgs(pa)).some(t=>t.includes('selam ali')),'A cevabı gördü');
- const seenA=S.get(DMP+'/seen/'+B.uid);ok(!!seenA?.at,'B okundu bilgisi yazdı');
+ const seenA=(await S.get(DMP+'/seen/'+B.uid));ok(!!seenA?.at,'B okundu bilgisi yazdı');
  await pa.waitForTimeout(800);
  ok(await pa.evaluate(()=>{const l=[...document.querySelectorAll('.ch-m.me,.ch-m.mine')];return l.length?!!l.at(-1).querySelector('.ch-st'):null})!==false,'A tikleri var');
  const row=(p,t)=>p.locator(`.ch-list .ch-b[aria-label$=": ${t}"]`).last();
@@ -37,7 +38,7 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  ok((await row(pa,'merhaba ayşe').evaluate(e=>e.closest('.ch-m').innerText)).includes(qe),'tepki karşıya ulaştı '+qe);
  // yanıtla
  await menu(pb,'merhaba ayşe');await pb.locator('[data-qa=reply]').click();await send(pb,'yanıt bu');await pa.waitForTimeout(700);
- ok(S.list(DMP+'/msgs').some(x=>x.d.t==='yanıt bu'&&x.d.rp),'yanıt alıntıyla yazıldı');
+ ok((await S.list(DMP+'/msgs')).some(x=>x.d.t==='yanıt bu'&&x.d.rp),'yanıt alıntıyla yazıldı');
  ok(await row(pa,'yanıt bu').evaluate(e=>/merhaba ayşe/.test(e.closest('.ch-m').innerText)),'A alıntıyı görüyor');
  // düzenle
  await menu(pa,'merhaba ayşe');await pa.locator('[data-qa=edit]').click();await pa.waitForTimeout(300);
@@ -48,7 +49,7 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  await send(pa,'silinecek mesaj');await pb.waitForTimeout(500);ok((await msgs(pb)).some(t=>t.includes('silinecek')),'B silinecek mesajı gördü');
  await menu(pa,'silinecek mesaj');await pa.locator('[data-qa=del]').click();await pa.waitForTimeout(250);await pa.locator('[data-qa=del]').click().catch(()=>{});await pa.waitForTimeout(2200);
  ok(!(await msgs(pa)).some(t=>t.includes('silinecek')),'A’da silindi');ok(!(await msgs(pb)).some(t=>t.includes('silinecek')),'B’de silindi');
- ok(S.list(DMP+'/msgs').some(x=>x.d.x===true),'bulutta boşaltıldı');
+ ok((await S.list(DMP+'/msgs')).some(x=>x.d.x===true),'bulutta boşaltıldı');
  // okunmamış
  await pa.evaluate(()=>People.go(''));await pa.waitForTimeout(800);await send(pb,'okunmadı mı');await pa.waitForTimeout(1000);
  const un=await pa.evaluate(()=>[...document.querySelectorAll('.sb-l i')].map(e=>e.textContent.trim()).filter(Boolean));
@@ -85,12 +86,13 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  const pc=await mk(Cu);await close(pc);await pc.evaluate(()=>{location.hash='ekle=ali'});await pc.waitForTimeout(1500);
  ok(await pc.locator('[data-p=paAdd]').isVisible(),'Cem: @ali bulundu, Ekle düğmesi görünüyor');
  await pc.locator('[data-p=paAdd]').click();await pc.waitForTimeout(800);
- ok(S.get(`toplanti_users/${Cu.uid}/friends/${A.uid}`)?.s==='out'&&S.get(`toplanti_users/${A.uid}/friends/${Cu.uid}`)?.s==='in','istek iki tarafa yazıldı');
+ ok((await S.get(`toplanti_users/${Cu.uid}/friends/${A.uid}`))?.s==='out'&&(await S.get(`toplanti_users/${A.uid}/friends/${Cu.uid}`))?.s==='in','istek iki tarafa yazıldı');
  await pa.evaluate(()=>{People.go('');document.querySelector('[data-p=tab][data-t=friends],[data-tab=friends]')?.click()});await pa.waitForTimeout(1000);
  const acc=pa.locator('[data-p=accept]');ok(await acc.count()>0,'Ali isteği görüyor');
  if(await acc.count()){await acc.first().click();await pa.waitForTimeout(900);
-  ok(S.get(`toplanti_users/${Cu.uid}/friends/${A.uid}`)?.s==='ok'&&S.get(`toplanti_users/${A.uid}/friends/${Cu.uid}`)?.s==='ok','kabul edildi, iki taraf arkadaş')}
+  ok((await S.get(`toplanti_users/${Cu.uid}/friends/${A.uid}`))?.s==='ok'&&(await S.get(`toplanti_users/${A.uid}/friends/${Cu.uid}`))?.s==='ok','kabul edildi, iki taraf arkadaş')}
  ok(!pc.errs.length,'Cem sayfa hatası yok '+pc.errs.join(';'));
+ if(process.env.CFDB)for(const p of [pa,pb])console.log('sunucu reddi',JSON.stringify(await p.evaluate(()=>typeof CFS!=='undefined'?CFS.errs:'CFS yok')));
  console.log('errA',pa.errs,pa.cons,'errB',pb.errs,pb.cons);ok(!pa.errs.length&&!pb.errs.length,'sayfa hatası yok');
  console.log(bad?`${bad} HATA`:'HEPSİ GEÇTİ');process.exitCode=bad?1:0;
  await b.close()})();

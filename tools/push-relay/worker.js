@@ -12,6 +12,8 @@
    Push içeriği ntfy biçimindedir ({event:'message',message:{…}}) → sw.js (tpPush) değişmeden gösterir.
    Konu (tp + 18–40 harf) şifre gibidir: bilen bildirim atabilir; profildeki “nt” alanı sadece arkadaşlara açıktır.
    Gizli: VAPID_PRIV (JWK, wrangler secret). KV: SUBS. */
+import{Store}from'./store.js';
+export{Store};
 const ORIGINS=[/^https:\/\/batulekesiz28-dot\.github\.io$/,/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
 const TOPIC=/^tp[a-z0-9]{18,40}$/;
 const enc=new TextEncoder();
@@ -67,10 +69,18 @@ async function runDue(env){const priv=JSON.parse(env.VAPID_PRIV),m0=Math.floor(D
   return n}
 export default{async scheduled(ev,env,ctx){ctx.waitUntil(runDue(env))},
   async fetch(req,env){const o=req.headers.get('Origin')||'';const okO=ORIGINS.some(r=>r.test(o));
-  const H={'Access-Control-Allow-Origin':okO?o:'https://batulekesiz28-dot.github.io','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400','Vary':'Origin','Content-Type':'application/json'};
+  const H={'Access-Control-Allow-Origin':okO?o:'https://batulekesiz28-dot.github.io','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type,X-Admin','Access-Control-Max-Age':'86400','Vary':'Origin','Content-Type':'application/json'};
   const J=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:H});
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:H});
-  const u=new URL(req.url),priv=JSON.parse(env.VAPID_PRIV);
+  const u=new URL(req.url);
+  /* Veri deposu (2026-12-10, Firestore yerine): GET /db WebSocket → Store(main) (store.js). /db/stats durum; POST /db/import taşıma, /db/export okuma (gizli DB_ADMIN, X-Admin başlığı). */
+  if(u.pathname.startsWith('/db')&&env.DB){const main=env.DB.get(env.DB.idFromName('main'));
+    if(u.pathname==='/db'){if(!okO)return new Response('origin',{status:403});if(req.headers.get('Upgrade')!=='websocket')return J({ok:true,db:1});return main.fetch(req)}
+    if(u.pathname==='/db/stats')return J(await (await main.fetch('https://m/stats')).json());
+    if((u.pathname==='/db/import'||u.pathname==='/db/export')&&req.method==='POST'){if(!env.DB_ADMIN||req.headers.get('X-Admin')!==env.DB_ADMIN)return J({err:'admin'},403);
+      return J(await (await main.fetch('https://m/'+u.pathname.slice(4),{method:'POST',body:await req.text()})).json())}
+    return J({err:'yok'},404)}
+  const priv=JSON.parse(env.VAPID_PRIV);
   /* Steam (2026-12-08g, isteğe bağlı): GET /steam?fn=sum|games|ach|level|badges&id=<steamID64>&app=<appid> → Steam Web API (anahtar sunucuda).
      Gizli: STEAM_KEY (https://steamcommunity.com/dev/apikey → wrangler secret put STEAM_KEY). Yoksa {none:true} → uygulama herkese açık profil XML'ine düşer. */
   if(u.pathname==='/steam'){if(!okO)return J({err:'origin'},403);if(!env.STEAM_KEY)return J({none:true});

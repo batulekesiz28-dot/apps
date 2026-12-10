@@ -79,7 +79,7 @@ const R=[
   ['GIF, çıkartma, efekt','Sohbet çubuğundaki GIF düğmesi; görüşmede Efektler ile ses efektleri. Boş bir yere basılı tutunca ekranda dalga ve patlama efekti çıkar.'],
   ['Birlikte izle','Görüşmede “Birlikte izle”: herkes aynı videoyu aynı anda izler; biri durdurunca herkeste durur.']]],
  ['🔒','Gizlilik ve veriler',[
-  ['Mesajlarım nerede?','Mesajlar uygulamanın sunucusunda (Firebase) tutulur; görüşmeler kişiden kişiye doğrudan bağlanır. Kullanım süresi, etiketler ve yıl özeti sadece senin cihazında durur.'],
+  ['Mesajlarım nerede?','Mesajlar uygulamanın sunucusunda (Cloudflare; geçişten önce Firebase) tutulur, giriş Google hesabınla; görüşmeler kişiden kişiye doğrudan bağlanır. Kullanım süresi, etiketler ve yıl özeti sadece senin cihazında durur.'],
   ['Yedekleme','Ayarlar → Yedekleme: mesajlarını dosya olarak dışa aktar, başka cihazda içe aktar.'],
   ['Yapay zekâya ne gider?','Sadece sen açarsan: konu bulma (son birkaç mesaj), sesli mesajı yazıya dökme ve yıl hikâyesi (sadece sayılar ve konu başlıkları). Konu bulmayı “Sadece bu cihazda” ya da “Kapalı” yapabilirsin.']]],
  ['🔔','Bildirimler',[

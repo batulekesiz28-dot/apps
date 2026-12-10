@@ -11447,5 +11447,45 @@
     "text": "Tanıtım filmindeki görünmez “Hemen başla / Tekrar izle” düğmeleri (eskiden beri)"
    }
   ]
+ },
+ {
+  "at": "2026-12-10T17:20:00+03:00",
+  "change": "Toplantı'nın sunucusu Cloudflare'e taşınmaya hazır: mesajlar, kişiler ve arama bağlantısı ücretsiz, daha hızlı yeni sunucuda; eski mesajlar kurulumda kopyalanır, giriş yine Google ile.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yeni sunucu yerelde denendi: iki kişi sohbet, tepki, yanıt, düzenleme, silme, okunmamış, yazıyor, DM araması, grup, arkadaşlık — hepsi geçti, sunucu hiçbir isteği haksız reddetmedi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Güvenlik kuralları sunucuda da aynı: bozuk mesaj, elle zaman, başkasının adı, arkadaş olmadan DM, başkasının DM'ini okuma reddediliyor (30 deneme geçti)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Canlıya geçiş kullanıcının bilgisayarında kur.ps1 ile yapılacak (Cloudflare girişi gerekiyor); o zamana kadar uygulama eskisi gibi Firebase'de."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Tanıtım filmi düğmeleri görünmezken tıklanabilir (eski bulgu, bu değişiklikle ilgisiz)."
+   }
+  ]
  }
 ]

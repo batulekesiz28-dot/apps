@@ -1,7 +1,9 @@
-﻿# Toplantı bildirim aktarıcısını Cloudflare'e kurar (ücretsiz, bir kez). Uygulama kapalıyken de bildirim gelmesi için.
+﻿# Toplantı sunucusunu Cloudflare'e kurar (ücretsiz): bildirim aktarıcısı + 2026-12-10'dan beri VERİ DEPOSU (sohbet, kişiler, arama sinyali —
+# Firebase Firestore'un yerine; giriş yine Google/Firebase). Tekrar çalıştırmak güvenli: sadece eksikleri tamamlar.
 # Çalıştır (repo kökünde):  powershell -ExecutionPolicy Bypass -File tools\push-relay\kur.ps1
-# Ne yapar: Cloudflare girişi → KV deposu → aktarıcıyı yayınla → gizli anahtar (sadece Cloudflare'de durur, diske yazılmaz)
-#           → relay.json (adres + açık anahtar) → git push. Tekrar çalıştırmak güvenli: var olanı yeniden kurmaz.
+# Ne yapar: Cloudflare girişi → KV deposu → yayınla (veri deposu dahil) → gizli anahtarlar (sadece Cloudflare'de, diske yazılmaz)
+#           → relay.json → Firebase'deki eski veriyi taşı (tasi.js; ilk kez hepsi, sonra sadece eksikler) → relay.json'a db:1 → git push
+#           → 3 dk sonra geç kalan eski cihazların yazdıklarını da toplar.
 $ErrorActionPreference = 'Continue'
 Set-Location $PSScriptRoot
 $env:WRANGLER_SEND_METRICS = 'false'
@@ -11,7 +13,7 @@ function Dur($t) { Write-Host ''; Write-Host "DURDU: $t" -ForegroundColor Red; W
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Dur 'Node.js yok. https://nodejs.org adresinden kur, sonra bu komutu tekrar çalıştır.' }
 
-Adim "1/6 Cloudflare girişi"
+Adim "1/8 Cloudflare girişi"
 $who = (& npx @W whoami | Out-String)
 if ($who -notmatch 'logged in') {
   Write-Host "Tarayıcı açılacak: Cloudflare hesabınla giriş yap ve 'Allow' düğmesine bas."
@@ -21,7 +23,7 @@ if ($who -notmatch 'logged in') {
 }
 Write-Host 'Giriş tamam.' -ForegroundColor Green
 
-Adim "2/6 Abonelik deposu (KV)"
+Adim "2/8 Abonelik deposu (KV)"
 $toml = Get-Content wrangler.toml -Raw
 if ($toml -notmatch 'kv_namespaces') {
   $list = (& npx @W kv namespace list | Out-String)
@@ -38,11 +40,11 @@ if ($toml -notmatch 'kv_namespaces') {
 }
 Write-Host 'Depo tamam.' -ForegroundColor Green
 
-Adim "3/6 Aktarıcıyı yayınla (ilk kez soru sorarsa: workers.dev alt adı için kısa bir ad yaz, Enter)"
+Adim "3/8 Sunucuyu yayınla (ilk kez soru sorarsa: workers.dev alt adı için kısa bir ad yaz, Enter)"
 & npx @W deploy
 if ($LASTEXITCODE) { Dur 'Yayınlanamadı.' }
 
-Adim "4/6 Gizli anahtar"
+Adim "4/8 Gizli anahtarlar"
 $sec = (& npx @W secret list | Out-String)
 if ($sec -notmatch 'VAPID_PRIV') {
   $jwk = & node -e "crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']).then(k=>crypto.subtle.exportKey('jwk',k.privateKey)).then(j=>process.stdout.write(JSON.stringify({kty:j.kty,crv:j.crv,x:j.x,y:j.y,d:j.d})))"
@@ -51,8 +53,12 @@ if ($sec -notmatch 'VAPID_PRIV') {
   if ($LASTEXITCODE) { Dur 'Gizli anahtar kaydedilemedi.' }
   $jwk = $null
 } else { Write-Host 'Anahtar zaten var (değiştirilmedi).' }
+# veri deposu yönetici anahtarı: her çalıştırmada yeni (sadece taşıma için; hiçbir yere yazılmaz)
+$adm = & node -e "process.stdout.write(require('crypto').randomBytes(24).toString('hex'))"
+$adm | & npx @W secret put DB_ADMIN
+if ($LASTEXITCODE) { Dur 'DB_ADMIN kaydedilemedi.' }
 
-Adim "5/6 Adres ve deneme"
+Adim "5/8 Adres ve deneme"
 $dep = (& npx @W deploy | Out-String)
 $url = $null
 if ($dep -match '(https://toplanti-push\.[a-z0-9-]+\.workers\.dev)') { $url = $Matches[1] }
@@ -63,16 +69,49 @@ for ($i = 0; $i -lt 15 -and -not $key; $i++) {
 }
 if (-not $key) { Dur "Aktarıcı cevap vermedi: $url/key" }
 Write-Host "Aktarıcı çalışıyor: $url" -ForegroundColor Green
-[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'relay.json'), "{`"url`":`"$url`",`"key`":`"$key`"}`n")
+$db = $null
+for ($i = 0; $i -lt 10 -and -not $db; $i++) {
+  try { $db = (Invoke-RestMethod "$url/db/stats" -TimeoutSec 10) } catch { Start-Sleep -Seconds 2 }
+}
+if ($null -eq $db.docs) { Dur "Veri deposu cevap vermedi: $url/db/stats" }
+Write-Host "Veri deposu çalışıyor ($($db.docs) belge)." -ForegroundColor Green
+$rj = Join-Path $PSScriptRoot 'relay.json'
+$was = $false
+try { $was = [bool]((Get-Content $rj -Raw | ConvertFrom-Json).db) } catch {}
 
-Adim "6/6 Siteye gönder (git)"
+Adim "6/8 Eski veriyi Firebase'den taşı"
+$fbc = Join-Path $HOME '.config\configstore\firebase-tools.json'
+if (-not (Test-Path $fbc) -or -not ((Get-Content $fbc -Raw) -match 'refresh_token')) {
+  Write-Host "Tarayıcı açılacak: Firebase'e (site sahibi Google hesabınla) giriş yap."
+  & npx -y firebase-tools login
+}
+$env:DB_ADMIN = $adm
+if ($was) { Write-Host 'Geçiş zaten yapılmış: sadece eksik belgeler alınıyor.'; & node tasi.js $url --yeni }
+else { & node tasi.js $url }
+$ok = -not $LASTEXITCODE
+Remove-Item Env:DB_ADMIN -ErrorAction SilentlyContinue
+if (-not $ok) { Dur 'Taşıma bitmedi. Uygulama hâlâ Firebase kullanıyor (hiçbir şey bozulmadı). Bu pencerenin yazısını Claude''a gönder.' }
+
+Adim "7/8 Uygulamayı yeni sunucuya geçir (git)"
+[IO.File]::WriteAllText($rj, "{`"url`":`"$url`",`"key`":`"$key`",`"db`":1}`n")
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 & git -C $root pull --rebase --autostash
 & git -C $root add tools/push-relay/relay.json tools/push-relay/wrangler.toml
-& git -C $root commit -m "Toplantı: bildirim aktarıcısı kuruldu (relay.json)"
+& git -C $root commit -m "Toplantı: Cloudflare sunucusu kuruldu (relay.json db:1)"
 & git -C $root push
-if ($LASTEXITCODE) { Dur 'Git gönderemedi. Aktarıcı kuruldu; Claude relay.json dosyasını gönderebilir.' }
+if ($LASTEXITCODE) { Dur 'Git gönderemedi. Sunucu kuruldu ve veri taşındı; Claude relay.json dosyasını gönderebilir.' }
+
+if (-not $was) {
+  Adim "8/8 Geç kalan cihazlar (3 dk bekleniyor — site güncellenirken eski sürümde yazılanlar da alınsın)"
+  Start-Sleep -Seconds 180
+  $adm = & node -e "process.stdout.write(require('crypto').randomBytes(24).toString('hex'))"
+  $adm | & npx @W secret put DB_ADMIN | Out-Null
+  $env:DB_ADMIN = $adm
+  & node tasi.js $url --yeni
+  Remove-Item Env:DB_ADMIN -ErrorAction SilentlyContinue
+}
 
 Write-Host ''
-Write-Host 'BİTTİ ✓  Birkaç dakika içinde site güncellenir.' -ForegroundColor Green
+Write-Host 'BİTTİ ✓  Birkaç dakika içinde site güncellenir; açık Toplantı pencereleri arka plandayken kendiliğinden yenilenip yeni sunucuya geçer.' -ForegroundColor Green
+Write-Host 'Bir saat kadar sonra bu komutu BİR KEZ daha çalıştır: o arada eski sürümde kalmış cihazların yazdıklarını da alır.'
 Write-Host 'Her cihazda: Toplantı → Ayarlar → Bildirimler → "Toplantı kapalıyken de" açık olsun (açıksa kendiliğinden yeni aktarıcıya geçer).'

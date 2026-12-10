@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.10.04',d:'10 Aralık 2026',t:'Yeni, daha hızlı sunucu (Cloudflare)',items:[
+      ['⚡','Mesajlar daha hızlı','Sohbet, kişiler ve arama bağlantısı artık Cloudflare’in sunucusunda: mesaj tek bir açık bağlantıdan anında gider, yazdığın an ekranda görünür. Ücretsiz ve günlük kotası çok daha geniş.'],
+      ['🔒','Aynı güvenlik kuralları','Kim neyi okuyup yazabilir, hepsi eskisiyle birebir aynı: özel mesajları sadece ikiniz görürsünüz, grup kodu bilmeyen giremez. Giriş yine Google hesabınla.'],
+      ['📦','Eski mesajlar da geliyor','Geçişte bütün eski mesajlar, fotoğraflar, arkadaşlar ve gruplar yeni sunucuya kopyalanır; hiçbir şey kaybolmaz. Açık Toplantı pencereleri arka plandayken kendiliğinden yenilenip geçer.']]},
     {v:'2026.12.10.03',d:'10 Aralık 2026',t:'Mini karakterler oyundan çıkmış gibi',items:[
       ['👾','Piksel oyun görünümü','Mini karakterler artık düz renkli, keskin pikselli küçük oyun karakterleri: tek gölge tonu, kesintisiz dış çizgi, piksel gözler. Eski yumuşak çizim istersen Düzenle › Görünüm › Yumuşak.'],
       ['🧣','Dikenli saç ve atkı','Yeni saç: Dikenli. Yeni aksesuar: Atkı — yürürken, zıplarken, sürüklerken rüzgârda dalgalanır. Yeni karakter bu küçük kahramanla başlar.'],

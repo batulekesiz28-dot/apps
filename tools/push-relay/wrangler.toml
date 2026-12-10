@@ -11,3 +11,12 @@ id = "3c3202ca20be400aac6feb9b578612c1"
 # planlı hatırlatmalar: dakikada bir (KV q:<dakika> kovası)
 [triggers]
 crons = ["* * * * *"]
+
+# veri deposu (2026-12-10, Firestore yerine): Durable Object + SQLite (ücretsiz katman)
+[[durable_objects.bindings]]
+name = "DB"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]

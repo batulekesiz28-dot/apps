@@ -4,6 +4,9 @@
 # Ne yapar: Cloudflare girişi → KV deposu → yayınla (veri deposu dahil) → gizli anahtarlar (sadece Cloudflare'de, diske yazılmaz)
 #           → relay.json → Firebase'deki eski veriyi taşı (tasi.js; ilk kez hepsi, sonra sadece eksikler) → relay.json'a db:1 → git push
 #           → 3 dk sonra geç kalan eski cihazların yazdıklarını da toplar.
+# Kolay yol (klasör bulmadan, tek satır): kolay.ps1 bu dosyayı geçici klasöre indirip -Kolay ile çalıştırır → git adımı yok,
+# sonunda kullanıcı Claude'a “bitti” der, relay.json'daki db:1'i Claude gönderir.
+param([switch]$Kolay)
 $ErrorActionPreference = 'Continue'
 Set-Location $PSScriptRoot
 $env:WRANGLER_SEND_METRICS = 'false'
@@ -92,6 +95,14 @@ $ok = -not $LASTEXITCODE
 Remove-Item Env:DB_ADMIN -ErrorAction SilentlyContinue
 if (-not $ok) { Dur 'Taşıma bitmedi. Uygulama hâlâ Firebase kullanıyor (hiçbir şey bozulmadı). Bu pencerenin yazısını Claude''a gönder.' }
 
+if ($Kolay) {
+  Write-Host ''
+  Write-Host 'BİTTİ ✓  Sunucu kuruldu, eski veriler taşındı.' -ForegroundColor Green
+  if ($was) { Write-Host 'Eksik kalan mesajlar da alındı. Başka bir şey yapmana gerek yok.' }
+  else { Write-Host "Son adım: Claude'a sadece “bitti” yaz — uygulamayı yeni sunucuya o geçirecek." -ForegroundColor Yellow
+         Write-Host 'Geçişten bir saat kadar sonra aynı satırı BİR KEZ daha yapıştır (arada yazılan mesajları da alır).' }
+  exit 0
+}
 Adim "7/8 Uygulamayı yeni sunucuya geçir (git)"
 [IO.File]::WriteAllText($rj, "{`"url`":`"$url`",`"key`":`"$key`",`"db`":1}`n")
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path

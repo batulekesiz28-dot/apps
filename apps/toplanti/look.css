@@ -84,7 +84,7 @@ html.lk-light .lk-cal{background:#fff}
 .lk-ctl input[type=range]{width:100%;accent-color:var(--acc)}
 .lk-ctl .lk-tg{grid-template-columns:1fr auto}.lk-ctl .lk-tg small{display:block;font-size:12px;color:var(--ink3)}
 .lk-ctl>.lnk{justify-self:start}
-.onb-b .lk-an{max-height:min(46vh,380px);overflow:auto;padding:4px}
+.onb-b .lk-anw{max-height:min(46vh,380px);overflow:auto;padding:4px}
 html:not(.lk-light) .lkbg.a-fx{--o-fx:1}html.lk-light .lkbg.a-fx{--o-fx:.85}
 .lk-a.on{color:var(--ink)}.lk-a.on>.lkbg{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .lk-tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px}
@@ -146,9 +146,10 @@ html.lk-light #lkbg>.lk-hz{opacity:calc(var(--hz,0) * .6)}
 .onb.peek::after{content:"Geri dönmek için dokun";position:fixed;left:50%;bottom:28px;translate:-50% 0;padding:8px 14px;border-radius:99px;background:color-mix(in srgb,var(--bg2) 80%,transparent);color:var(--ink2);font-size:13px;backdrop-filter:blur(10px)}
 /* sade arka planlarda tıklama dalgası */
 @keyframes lkRip{from{scale:.2;opacity:.9}to{scale:var(--s,18);opacity:0}}
-/* sıralı liste: zayıflar “Daha fazla göster”de */
-.lk-anw:not(.more) .lk-a.lk-x{display:none}
-.lk-more{display:block;margin-top:10px}
+/* 2026-12-12b kategoriler alt alta: küçük büyük harf etiket + sayı, kutu/çizgi yok */
+.lk-cat+.lk-cat{margin-top:22px}
+.lk-ct{display:flex;align-items:baseline;gap:8px;margin:0 0 10px 6px;font-size:12px;font-weight:650;letter-spacing:.09em;color:var(--ink3)}
+.lk-ct small{font-size:12px;font-weight:500;letter-spacing:0;opacity:.7}
 
 /* ── yazı tipi / köşeler / düğme / balon stilleri (2026-12-07) ── */
 html[data-lk-rd=sharp] :is(.btn,.in,.seg,.seg button,.ch-b,.lk-pvb,.pm,.ch-pop>.pm,.ch-qm,.ch-qa,.sh,.onb-c,.lk-t,.lk-t>i,.lk-a,.lk-a>.lkbg,.lk-f,.lk-pc,.lk-pc>i,.lk-pv,.sb-r,.ch-f textarea,.ch-ta,.sb-ok,.hm-new,.tb-ed,.lk-cal,.sb-tabs,.sb-tabs button,.ch-ep,.ch-gp){border-radius:4px!important}

@@ -11,12 +11,20 @@ const Look=(()=>{
     ['mor','Mor','#0F0A1A','#B794FF'],['gul','Gül','#170A12','#FF7EB6'],['altin','Altın','#13100A','#F5C451'],['amoled','Simsiyah','#000000','#E9E9EE']];
   const ANIM=[['','Sade'],['aurora','Kutup ışığı'],['yildiz','Yıldızlar'],['dalga','Dalga'],['kabarcik','Kabarcık'],['akis','Renk akışı'],['kar','Kar']];
   /* çizimli (canvas) arka planlar — lookfx.js; fareyle etkileşenler 🖱 */
-  /* en iyiden zayıfa sıralı (kullanıcı: “galaksi, ışık hızı, takımyıldızı çok iyi, ateş böceği meh”); ilk TOP tanesi görünür, gerisi “Daha fazla göster”de */
   const FX=[['galaksi','Galaksi'],['warp','Işık hızı'],['ag','Takımyıldız ağı'],
     /* 2026-12-12 yeni sahneler */['okyanus','Okyanus'],['sehir','Gece şehri'],['bulut','Bulutlar'],['ates','Kamp ateşi'],['sonbahar','Sonbahar'],['lav','Lav lambası'],
     /* 2026-12-10 yeni sahneler (lookfx.js) */['kuzey','Kuzey ışıkları'],['karadelik','Kara delik'],['nebula','Bulutsu'],['kayan','Kayan yıldızlar'],['havai','Havai fişek'],['denizanasi','Denizanası'],['koi','Koi gölü'],['kristal','Kristal'],
     ['akim','Rüzgâr akımı'],['ipek','İpek dalgalar'],['retro','Retro ufuk'],
-    ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['bocek','Ateş böcekleri']];
+    ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['bocek','Ateş böcekleri'],
+    /* 2026-12-12b sade + etkileşimli */['izgara','Nokta ızgarası'],['pusula','Pusula'],['zen','Zen bahçesi'],['halka','Halkalar'],['kure','Yüzen küreler'],
+    /* 2026-12-12b evren (galaksi tarzı, ayrıntılı) */['sarmal','Sarmal gökada'],['carpisma','Gökada çarpışması'],['kuasar','Kuasar'],['kume','Yıldız kümesi'],['yorunge','Gezegenler']];
+  /* 2026-12-12b (kullanıcı: “arka planları kategorile, alt alta koy, EVREN SADE gibi etiketlerle”): seçici kategori kategori, alt alta.
+     Her anahtar (FX + ANIM) bir kategoride olmalı — yeni sahne eklerken buraya da ekle (eklenmezse son kategoriye düşer). */
+  const CATS=[['EVREN',['galaksi','sarmal','carpisma','kuasar','kume','yorunge','karadelik','nebula','warp','ag','kayan']],
+    ['SADE',['','izgara','pusula','zen','halka','kure','aurora','dalga','akis','yildiz','kabarcik','kar']],
+    ['DOĞA',['okyanus','bulut','kuzey','sonbahar','sakura','koi','denizanasi','yagmur','ates','bocek']],
+    ['ŞEHİR VE NEON',['sehir','retro','havai','matrix']],
+    ['SOYUT',['lav','kristal','akiskan','akim','ipek','bokeh']]];
   /* yazı tipi, köşeler, düğme ve balon stili (2026-12-07) — yazı tipleri Google Fonts'tan sadece seçilince iner (Türkçe harfli olanlar) */
   const FONTS=[['','Sistem',''],['inter','Inter','Inter'],['geist','Geist','Geist'],['manrope','Manrope','Manrope'],['outfit','Outfit','Outfit'],['poppins','Poppins','Poppins'],
     ['nunito','Nunito','Nunito'],['quick','Quicksand','Quicksand'],['grotesk','Space Grotesk','Space Grotesk'],['lora','Lora','Lora'],['playfair','Playfair','Playfair Display'],['mono','JetBrains Mono','JetBrains Mono']];
@@ -51,7 +59,6 @@ const Look=(()=>{
     fetch(gf(fs,'&text='+encodeURIComponent(tx))).then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');st.id='lkfpv';
       st.textContent=css.replace(/font-family:\s*'([^']+)'/g,(m,f)=>`font-family:'lkpv ${f}'`);document.head.append(st)}).catch(()=>{FPV=0})}
   const pvf=f=>f?`'lkpv ${f}','${f}',`:'';
-  const TOP=17,SADE_TOP=['','aurora','dalga'];let MORE=false;
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
@@ -95,7 +102,7 @@ const Look=(()=>{
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
   let FXH=null;/* imleç takibi: genelde kapalı (kullanıcı tercihi); takımyıldız ağında fare sahnenin kendisi (bir yıldız olur, noktaları iter) → orada varsayılan açık, ayrı anahtarla kapanır (şikayet: “takımyıldızında mouse arka planı hareket ettirmiyor”) */
-  const MXD={ag:1,koi:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
+  const MXD={ag:1,koi:1,izgara:1,pusula:1,zen:1,halka:1,kure:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
   const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn(),bl:cfg.ab||0}); /* bl: bulanıkken tuval düşük çözünürlükte çizilir (zaten bulanık görünecek → çok daha az iş) */
   function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
@@ -185,7 +192,7 @@ const Look=(()=>{
   const secBr=()=>`<div class="lk-brw"><div class="lk-cal" aria-hidden="true"><i style="--l:.05"></i><i style="--l:.12"></i><i style="--l:.22"></i></div>
     <div class="lk-brc"><div class="lk-brt"><span>Soldaki kare zar zor görünsün</span><b class="lk-brv">${brPct(cfg.br)}</b></div>
     <input type="range" class="lk-br" data-lk="br" min="0.7" max="1.3" step="0.02" value="${cfg.br}" aria-label="Parlaklık"><div class="lk-brl"><small>Daha koyu</small><button type="button" class="lnk" data-lk="br0"${(+cfg.br||1)===1?' hidden':''}>Sıfırla</button><small>Daha parlak</small></div></div></div>`;
-  const aBtn=([k,n],fx,x)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}${x&&cfg.anim!==k?' lk-x':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
+  const aBtn=([k,n],fx)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
   /* 📷 kendi fotoğrafın arka plan (2026-12-12, kullanıcı: “dışarıdan istediğimiz fotoğrafı arka plan yap”): cihazda kalır (toplanti:bgimg, en çok 1920 px JPEG),
      cfg.anim='foto'. Belirginlik/bulanıklık/yazı zemini ayarları aynen çalışır; hareket açıksa çok yavaş yakınlaşıp kayar (Ken Burns). */
   const bgImg=()=>{try{return localStorage.getItem('toplanti:bgimg')||''}catch{return''}};
@@ -232,8 +239,10 @@ const Look=(()=>{
     FP.n=0;FP.t0=performance.now();const tick=now=>{FP.raf=requestAnimationFrame(tick);FP.n++;const d=now-FP.t0;if(d>=500){const f=Math.round(FP.n*1000/d);FP.n=0;FP.t0=now;FP.el.textContent=f+' FPS';FP.el.dataset.q=f>=50?'ok':f>=30?'mid':'low'}};FP.raf=requestAnimationFrame(tick)}
   const secFps=()=>`<div class="lk-tg"><span>FPS sayacı<small>Ekranın saniyede kaç kare çizdiğini sağ altta gösterir (60 = akıcı)</small></span><button type="button" class="sw" role="switch" data-lk="fps" aria-checked="${!!cfg.fps}" aria-label="FPS sayacı"></button></div>`;
   function repaint(){if($('.lk-set'))paintSet($('.lk-set'))}
-  const secAnim=(full)=>`<div class="lk-anw${MORE?' more':''}">${window.LookFX?`<b class="lk-sub">Canlı sahneler</b><div class="lk-an">${FX.map((x,i)=>aBtn(x,1,i>=TOP)).join('')}</div><b class="lk-sub">Sade</b>`:''}<div class="lk-an">${ANIM.map(x=>aBtn(x,0,!SADE_TOP.includes(x[0]))).join('')}</div>
-    <button type="button" class="lnk lk-more" data-lk="more" aria-expanded="${MORE}">${MORE?'Daha az göster':'Daha fazla göster'}</button></div>
+  function catList(){const fx=!!window.LookFX,nm=new Map([...(fx?FX:[]),...ANIM]),seen=new Set(),out=CATS.map(([t,ks])=>[t,ks.filter(k=>nm.has(k)&&!seen.has(k)&&seen.add(k))]);
+    const rest=[...nm.keys()].filter(k=>!seen.has(k));if(rest.length)out[out.length-1][1].push(...rest);
+    return out.filter(c=>c[1].length).map(([t,ks])=>[t,ks.map(k=>[k,nm.get(k)])])}
+  const secAnim=(full)=>`<div class="lk-anw">${catList().map(([t,a])=>`<section class="lk-cat" aria-label="${t}"><h4 class="lk-ct">${t}<small>${a.length}</small></h4><div class="lk-an">${a.map(x=>aBtn(x,isFx(x[0]))).join('')}</div></section>`).join('')}</div>
     ${full?secPhoto()+secAu():''}
     ${full&&cfg.anim?`<div class="lk-ctl">
       <label><span>Belirginlik</span><input type="range" data-lk="ao" min="0.2" max="1" step="0.05" value="${cfg.ao??1}" aria-label="Arka planın belirginliği"></label>
@@ -296,7 +305,7 @@ const Look=(()=>{
     if(k==='bgimg'){bgPick(t.files?.[0]);t.value=''}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
+    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
     else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
     else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});

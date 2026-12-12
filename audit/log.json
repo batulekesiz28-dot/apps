@@ -11749,5 +11749,40 @@
     "text": "Klasik masaüstü akıcılığı sadece test tarayıcısında ölçüldü (60 fps); gerçek bilgisayarda denenmedi"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T19:55:00+03:00",
+  "change": "Toplantı: arka planlar kategori kategori alt alta (EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT) + 5 sade etkileşimli + 5 ayrıntılı evren arka planı",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Yeni 10 sahne 1366px'de 58–62 kare/sn, konsol hatası yok",
+    "fix": "Pusula sahnesi sahne adını (S.n) eziyordu → S.nd"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Telefonda ana ekran listesinin arkasında canlı arka plan görünmüyor (eskiden de böyle)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "open",
+    "text": "“Görünmez ama tıklanabilir: Hemen başla / Tekrar izle” (tanıtım filmi) ve Daha fazla sekmeleri denetimde açılmıyor — bu işten önce de vardı"
+   }
+  ]
  }
 ]

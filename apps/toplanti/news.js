@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.07',d:'12 Aralık 2026',t:'Arka planlar kategorili + 10 yeni sahne',items:[
+      ['🗂️','Arka planlar kategori kategori','Kişiselleştir › Arka plan artık alt alta başlıklarla: EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT. “Daha fazla göster”e basmadan hepsini görürsün.'],
+      ['✨','5 yeni sade ve etkileşimli arka plan','Nokta ızgarası, Pusula, Zen bahçesi, Halkalar, Yüzen küreler. Az renkli ve sakin; fareyi gezdirince tepki verir (noktalar kayar, iğneler döner, kum çizgileri imlecin etrafından akar, küreleri itebilirsin). Tıkla ya da basılı tut.'],
+      ['🌌','5 yeni ayrıntılı evren sahnesi','Sarmal gökada (tıkla → süpernova), Gökada çarpışması (iki gökada çarpışıp birleşir), Kuasar (dönen disk ve jetler), Yıldız kümesi (3B döner), Gezegenler (tıkla → kuyruklu yıldız). Fareyle bakış açısı değişir, basılı tutunca hızlanır.']]},
     {v:'2026.12.12.06',d:'12 Aralık 2026',t:'Daha basit: kurulum her şeyi soruyor, 6 yeni canlı arka plan',items:[
       ['👋','İlk açılışta her şey ayarlanır','Kurulum artık arayüz, tema, renk, arka plan, yazı boyutu, mikrofon (ses seviyesi göstergesiyle), kamera (önizlemeyle), hoparlör, gürültü engelleme, bildirimler ve ana ekranda ne görüneceğini adım adım soruyor. Bitince Ayarlar’a girmene gerek kalmıyor.'],
       ['🧹','Ana ekran sadeleşti','Arama çubuğu ve kullanım özeti artık sen istersen çıkıyor (kurulumda seçilir). “Widget ekle”, “Tanıtımı izle” ve “Windows uygulaması” bağlantıları ana ekrandan kalktı; widget sağ tık / + menüsünde, tanıtım Rehber’de, indirme sağ üstteki simgede.'],

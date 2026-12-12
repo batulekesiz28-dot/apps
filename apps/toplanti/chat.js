@@ -837,7 +837,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   let RG=(o=>o&&Date.now()-o.at<(o.ok?864e5:72e5)?o.ok:null)(get('toplanti:gifrly2',null));
   async function rgProbe(){try{const R=await rlyUrl();if(!R)throw 0;const r=await tmo(fetch(`${R}/gif?q=&page=1`).then(x=>x.ok?x.json():{}),4000);RG=!!(r&&kparse(r.data).length)}catch{RG=false}put('toplanti:gifrly2',{ok:RG,at:Date.now()});return RG}
   /* hangi yoldan: {k:anahtar} | {srv:1} | null */
-  async function gsrc(){const k=gkey();if(k)return{k};const j=await rlyCfg();if(typeof j.klipy==='string'&&/^[\w-]{16,80}$/.test(j.klipy))return{k:j.klipy};if(RG==null)await rgProbe();return RG?{srv:1}:null}
+  async function gsrc(){const k=gkey();if(k)return{k};const j=await rlyCfg();if(typeof j.klipy==='string'&&/^[\w.~-]{8,200}$/.test(j.klipy))return{k:j.klipy};if(RG==null)await rgProbe();return RG?{srv:1}:null}
   /* KLIPY cevabı → {u gönderilen (md gif), p önizleme (sm webp), w,h,t,id}; liste.nx = devamı var mı */
   const kparse=d=>{const l=Array.isArray(d)?d:Array.isArray(d?.data)?d.data:[];const o=l.filter(x=>x&&x.type!=='ad'&&x.file).map(x=>{const F=x.file,m=F.md||F.hd||F.sm||{},v=F.sm||F.xs||m,g=m.gif||{},pg=v.gif||g,pw=v.webp||pg;
       return{u:String(g.url||''),p:String(pw.url||g.url||''),w:+pg.width||+g.width||200,h:+pg.height||+g.height||150,t:String(x.title||''),id:String(x.slug||x.id||'')}}).filter(x=>/^https:\/\/(?:[\w-]+\.)*klipy\.com\//.test(x.u));

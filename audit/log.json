@@ -12016,5 +12016,28 @@
     "fix": "Kullanıcı partner.klipy.com'dan anahtar alıp panele yapıştıracak."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T23:45",
+  "change": "Toplantı'da mesaj silinince (yanma, toz…) boşluk birden kapanmıyor; üstteki mesajlar yumuşakça yerine iniyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   },
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Silme efekti bitince üstteki mesajlar tek karede aşağı zıplıyordu.",
+    "fix": "Satır 0,3 saniyede kapanıyor; ölçümde karede en çok 6 px kayma, sonradan zıplama yok (telefon + bilgisayar)."
+   }
+  ]
  }
 ]

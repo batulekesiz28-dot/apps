@@ -585,7 +585,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     return`<div class="ch-e"><div class="ch-eic">${ic('chat')}</div><b>Henüz mesaj yok</b><p>İlk mesajı sen yaz. Mesajlar kaydedilir; bağlantıyı bilen herkes bu sohbeti görebilir.</p>${V.mode==='full'?`<button class="btn sec" data-ch="invite">${ic('copy')}Sohbet bağlantısını kopyala</button>`:''}</div>`}
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;
     /* mesajdan yazı seçerken liste yeniden çizilmesin (seçim kaybolup kopyalanamıyordu) — seçim bitince çizilir */
-    const sel=getSelection();if(!force&&sel&&!sel.isCollapsed&&sel.anchorNode&&L.contains(sel.anchorNode)){V.selWait=1;return}V.selWait=0;if(!force&&V.pd&&Date.now()-V.pd<1500){V.pdWait=1;return}V.pdWait=0;V.mrx=mentRx(s);pinBar(s);
+    const sel=getSelection();if(!force&&sel&&!sel.isCollapsed&&sel.anchorNode&&L.contains(sel.anchorNode)){V.selWait=1;return}V.selWait=0;if(!force&&(V.pd&&Date.now()-V.pd<1500||V.dz&&Date.now()<V.dz)){V.pdWait=1;return}V.pdWait=0;V.mrx=mentRx(s);pinBar(s);
     const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<24,l=list(s).filter(m=>!hd.has(m.id));let h='',pd='';
     /* WhatsApp gibi: sadece son V.win (50) mesaj çizilir; yukarı kaydırınca 50 daha (older) */
     const off=Math.max(0,l.length-(V.win||(V.win=50)));
@@ -900,7 +900,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
      Herkesten sil: sadece kendi mesajın; belge kalır, içi boşalır (x:true) → herkeste “Bu mesaj silindi”. Kurallar sadece yazana izin verir.
      Benden sil: sadece bu cihazda gizler (toplanti:hid:<sohbet>, en çok 500), 6 sn geri alınabilir. */
   const hidOf=code=>new Set(get('toplanti:hid:'+code,[]));
-  function hideMsg(code,id){const h=[...hidOf(code)].filter(x=>x!==id);h.push(id);put('toplanti:hid:'+code,h.slice(-2000));paint(true);
+  function hideMsg(code,id){const h=[...hidOf(code)].filter(x=>x!==id);h.push(id);put('toplanti:hid:'+code,h.slice(-2000));const r=code===V.code&&V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);r?shut([r],()=>{V.dz=0;paint(true)}):paint(true);
     toast('Mesaj senden silindi','Geri al',()=>{put('toplanti:hid:'+code,[...hidOf(code)].filter(x=>x!==id));paint(true)})}
   /* 💨 herkesten sil (2026-12-08j, kullanıcı: “mesaj partiküllerine ayrılıp yok olsun”): balon soldan sağa silinirken silinen kenardan
      tozlar kopup sağ yukarı uçar (balonun renginden + yazı renginden), sonra mesaj gerçekten silinir. Hareket azaltılmışsa hemen siler. */
@@ -1000,12 +1000,19 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       .onfinish=()=>{el.style.visibility='hidden';done()}}
   function delFx(el,done,k){if(!el||RM()){done();return}if(!DFX.includes(k))k=DFX[Math.random()*DFX.length|0];let ok=0;const d=()=>{if(!ok){ok=1;done()}};
     try{({toz:dust,yanma:burn,kul:ash,buhar:steam,tv:tvOff}[k])(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
+  /* efekt bitince satır yumuşakça kapanır (kullanıcı: “silme bitince yukarıdan mesaj animasyonsuz düşüyor”): satırın yüksekliği/boşlukları 0'a iner,
+     üstteki mesajlar akarak yerine gelir; ancak ondan sonra liste yeniden çizilir (aynı düzen → zıplama yok). V.dz = bu sürede çizim bekler (pointerup V.pd'yi sıfırlasa da). */
+  function shut(els,done){const rs=[...new Set(els.map(e=>e?.closest?.('.ch-m')).filter(Boolean))];if(!rs.length||RM()){done();return}let ok=0;const d=()=>{if(!ok){ok=1;done()}};V.dz=Date.now()+700;
+    for(const r of rs){const c=getComputedStyle(r),h=r.offsetHeight;r.style.overflow='hidden';r.style.pointerEvents='none';
+      r.animate([{height:h+'px',marginTop:c.marginTop,marginBottom:c.marginBottom,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,opacity:1},
+        {height:'0px',marginTop:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0}],{duration:320,easing:'cubic-bezier(.32,0,.18,1)',fill:'forwards'}).onfinish=d}
+    setTimeout(d,520)}
   /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
-  function delSeen(code,ids){if(code!==V.code||RM())return;const L=V.el?.list;if(!L)return;const lr=L.getBoundingClientRect();let n=0;
-    for(const id of ids){const b=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`),r=b?.getBoundingClientRect();if(!r||r.bottom<lr.top||r.top>lr.bottom||b._del)continue;b._del=1;n++;
-      V.pd=Date.now()+2600;delFx(b,()=>{if(--n>0)return;V.pd=0;sched(code)},fxOf(id))}}
+  function delSeen(code,ids){if(code!==V.code||RM())return;const L=V.el?.list;if(!L)return;const lr=L.getBoundingClientRect();let n=0;const bs=[];
+    for(const id of ids){const b=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`),r=b?.getBoundingClientRect();if(!r||r.bottom<lr.top||r.top>lr.bottom||b._del)continue;b._del=1;n++;bs.push(b);
+      V.pd=Date.now()+2600;V.dz=Date.now()+3200;delFx(b,()=>{if(--n>0)return;shut(bs,()=>{V.pd=0;V.dz=0;sched(code)})},fxOf(id))}}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
-    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){b._del=1;V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;sched(code)},fxOf(id));delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; çizim efekt bitene kadar bekler (V.pd) */
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){b._del=1;V.pd=Date.now()+2600;V.dz=Date.now()+3200;delFx(b,()=>shut([b],()=>{V.pd=0;V.dz=0;sched(code)}),fxOf(id));delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; çizim efekt bitene kadar bekler (V.pd) */
     const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))

@@ -354,3 +354,17 @@ html.lk-au #lkbg.a-foto>i.lk-ph,html.lk-au #lkbg:not(.a-fx)>b.lk-hz{filter:brigh
 .lk-fps[data-q=mid]{color:#F5C451}.lk-fps[data-q=low]{color:#FF7378}
 @media (prefers-reduced-motion:reduce){.lkbg.a-foto>i.lk-ph,.lk-aud{animation:none}html.lk-au #lkbg{transform:none}}
 html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
+/* ── ilk açılış kurulumu: cihaz/bildirim/ana ekran adımları (2026-12-12) ── */
+.onb .lk-tg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.onb .lk-tg:last-child{border-bottom:0}.onb .lk-tg small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3);line-height:1.35}
+.onb-sp{height:14px}
+.onb-dl{display:grid;gap:6px;margin-bottom:12px;font-size:13px;color:var(--ink2)}.onb-dl select{width:100%}
+.onb-lv{height:10px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:2px 0 14px}
+.onb-lv i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--acc));transform-origin:0 50%;transform:scaleX(.02);transition:transform 80ms linear}
+.onb-em{margin:0 0 12px;font-size:13px;color:var(--err,#ff7378)}
+.onb-cv{position:relative;aspect-ratio:16/9;max-height:260px;margin:0 auto 14px;border-radius:16px;overflow:hidden;background:var(--sf2)}
+.onb-cam{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.onb-cv .onb-em{position:absolute;inset:auto 12px 12px}
+.onb-ok{color:var(--ok);font-weight:600;white-space:nowrap}
+.onb-bp{margin-top:-2px}
+@media (prefers-reduced-motion:reduce){.onb-lv i{transition:none}}

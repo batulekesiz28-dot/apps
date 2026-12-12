@@ -402,17 +402,17 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="widgets.css?v=20261213i">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261220a">
+<link rel="stylesheet" href="people.css?v=20261212b">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
-<link rel="stylesheet" href="look.css?v=20261212a">
+<link rel="stylesheet" href="look.css?v=20261212b">
 <link rel="stylesheet" href="trailer.css?v=20261212t">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
-<link rel="stylesheet" href="uikit.css?v=20261220g">
+<link rel="stylesheet" href="uikit.css?v=20261220h">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script>/* Denetim modu (denetim.html çerçevesi, ?denetim): giriş yok sayılır (gerçek hesap kullanılmaz), hatalar en baştan toplanır */
 window.TP_DENETIM=/[?&]denetim/.test(location.search);if(window.TP_DENETIM){window.__dErr=[];const P=(k,m)=>__dErr.push({k,m:String(m||'').slice(0,300),at:Date.now()});
@@ -427,13 +427,13 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="notify.js?v=20261210m"></script>
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261210a"></script>
-<script src="lookfx.js?v=20261212a"></script>
-<script src="look.js?v=20261212a"></script>
-<script src="news.js?v=20261212c"></script>
+<script src="lookfx.js?v=20261212b"></script>
+<script src="look.js?v=20261212b"></script>
+<script src="news.js?v=20261212d"></script>
 <script src="trailer.js?v=20261212t"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="chat.js?v=20261220j"></script>
+<script src="chat.js?v=20261220k"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -441,7 +441,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="backup.js?v=20261212b"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261220e"></script>
+<script src="people.js?v=20261220f"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -532,6 +532,7 @@ const talker=(n,key)=>{let h=0;for(const c of String(key||n))h=(h*31+c.charCodeA
 const S=Object.assign({ns:'ai',ec:'auto',aq:'hq',camQ:720,scrMode:'motion',scrRes:1080,mic:'',cam:'',spk:''},lsg('toplanti:cfg',{}));
 document.documentElement.classList.toggle('tk-off',S.tk!==true);
 const save=()=>lss('toplanti:cfg',S);
+window.tpCfg={S,save}; /* look.js ilk açılış kurulumu ses/kamera seçimini buraya yazar */
 const NSM=[['off','Kapalı','Mikrofon olduğu gibi gider.'],['std','Standart','Hafif model (RNNoise) arka plan uğultusunu siler; zayıf bilgisayarda bile akıcı.'],
   ['ai','Yapay zekâ','Klavye, fan, trafik, köpek, kafe uğultusu… arka plan seslerini yapay zekâ ayıklar; sesin doğal kalır.'],
   ['max','En güçlü','Sadece senin sesin gider: iki kat yapay zekâ temizliği + yalnız insan sesi aralığı + konuşmadığında mikrofon tamamen susar. Klavye, fan, müzik, TV, köpek… geçmez.']];
@@ -1223,11 +1224,16 @@ function settings(tab){SH.tab=tab||SH.tab;$('.sh-bg')?.remove();const bg=documen
   setTimeout(()=>$(`[data-sht="${SH.tab}"]`,bg)?.focus(),30)}
 function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;outAnim(bg)}
 /* ayarlar sayfası (#ayarlar[/sekme]) — Teams'in Ayarlar'ı gibi sağ bölmede, solda sekmeler; görüşmedeyken aynı ayarlar pencere olarak açılır */
+const SHT_MAIN=['kis','ses','gor','bil','hes'];
 const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildirimler','bell'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user'],['eng','Engellenenler','ban'],['yed','Yedekleme','dl'],['stm','Steam','game'],['reh','Rehber','book']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shm]');if(!b)return;const n=b.closest('.st-n'),on=!n.classList.contains('mo');SH.more=on;n.classList.toggle('mo',on);b.setAttribute('aria-expanded',String(on));b.querySelector('span').textContent=on?'Daha az':'Daha fazla';b.querySelector('b').textContent=on?'−':'+'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ub]');if(!b)return;e.preventDefault();People.unblock?.(b.dataset.ub)});
 document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng')});
 function setPage(tab){SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
-  People.page('Ayarlar',`<div class="st-p"><nav class="st-n" aria-label="Ayar bölümleri">${SHT.map(([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`).join('')}</nav>
+  /* 2026-12-12 sadeleştirme (kullanıcı: “karışık olanları gider, herkes anlasın”): sık kullanılan 5 sekme görünür, gerisi “Daha fazla”nın altında */
+  const bt=([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`,more=SH.more||!SHT_MAIN.includes(SH.tab);
+  People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}
+    <button class="st-mo" data-shm aria-expanded="${more}"><span>${more?'Daha az':'Daha fazla'}</span><b aria-hidden="true">${more?'−':'+'}</b></button>${SHT.filter(x=>!SHT_MAIN.includes(x[0])).map(bt).join('')}</nav>
     <div class="st-c"><h1 id="stH"></h1><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
 /* görüşme dışında ayarlar sayfasında mikrofon/kamera önizlemesi (sayfadan çıkınca kapanır) */
 async function stPrev(){if(C.in||!SH.page)return;
@@ -1241,15 +1247,16 @@ function shAnim(){const b=$('#shb');if(!b||SH.lastA===SH.tab+'|'+!!$('.st-p'))re
 function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[data-sht]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sht===SH.tab));clearTimeout(SH.t);
   const pg=!!$('.st-p');if(pg){$('#stH').textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';if(location.hash!=='#ayarlar/'+SH.tab)history.replaceState(null,'','#ayarlar/'+SH.tab);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
   if(SH.tab==='ses'){const music=S.aq==='music';
-    b.innerHTML=`<div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Tek dokunuşla yayın kalitesi: yapay zekâ gürültü temizliği, kelime aralarında oda yankısını kısma (ses “odada” değil “ağzının dibinde” gelir), yakın mikrofon sıcaklığı, parlak ve net üst sesler, “s/ş” yumuşatma, radyo seviyesi. Karşındaki seni yanındaymışsın gibi duyar. En iyi sonuç için kulaklık kullan.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
-      <div class="opt"><div><b>Önce / sonra dinle</b><small>5 saniye konuş: önce mikrofonunun ham sesi, sonra karşı tarafa giden işlenmiş ses çalar — farkı kendin duy.</small></div><button class="btn sm" data-a="abt" id="abB">Karşılaştır</button></div>
-      <div class="opt"><div><b>🎧 360° ses</b><small>Herkesin sesi ekrandaki yerinden gelir: soldaki soldan, sağdaki sağdan. Kalabalık görüşmede kimin konuştuğunu kulağınla ayırırsın. Kulaklıkla gerçek 3B.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
-      <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
-      <p class="hint">%100'ün üstü herkesi yükseltir (en çok %300) — kulaklıkla kullan, hoparlörde yankı yapabilir. Tek kişiyi yükseltmek için görüşmede Kişiler panelindeki çubuk.</p>
-      <label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
+    b.innerHTML=`<label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
       <div class="meter" style="margin-top:10px" aria-hidden="true"><i id="shMeter"></i></div>
       <label class="lb" for="ss">Hoparlör</label><select class="in" id="ss" data-dev="spk" ${'setSinkId' in HTMLMediaElement.prototype?'':'disabled'}></select>
       <span class="lb">Gürültü engelleme</span><div class="seg" role="group" aria-label="Gürültü engelleme">${NSM.map(([k,n])=>`<button data-ns="${k}" aria-pressed="${S.ns===k}">${n}</button>`).join('')}</div><p class="hint" id="nsH2"></p>
+      <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
+      <p class="hint">%100'ün üstü herkesi yükseltir (en çok %300) — kulaklıkla kullan, hoparlörde yankı yapabilir. Tek kişiyi yükseltmek için görüşmede Kişiler panelindeki çubuk.</p>
+      <h3 class="st-adv">Gelişmiş</h3>
+      <div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Tek dokunuşla yayın kalitesi: yapay zekâ gürültü temizliği, kelime aralarında oda yankısını kısma (ses “odada” değil “ağzının dibinde” gelir), yakın mikrofon sıcaklığı, parlak ve net üst sesler, “s/ş” yumuşatma, radyo seviyesi. Karşındaki seni yanındaymışsın gibi duyar. En iyi sonuç için kulaklık kullan.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
+      <div class="opt"><div><b>Önce / sonra dinle</b><small>5 saniye konuş: önce mikrofonunun ham sesi, sonra karşı tarafa giden işlenmiş ses çalar — farkı kendin duy.</small></div><button class="btn sm" data-a="abt" id="abB">Karşılaştır</button></div>
+      <div class="opt"><div><b>🎧 360° ses</b><small>Herkesin sesi ekrandaki yerinden gelir: soldaki soldan, sağdaki sağdan. Kalabalık görüşmede kimin konuştuğunu kulağınla ayırırsın. Kulaklıkla gerçek 3B.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
       <span class="lb">Yankı önleme</span><div class="seg" role="group" aria-label="Yankı önleme">${ECM.map(([k,n])=>`<button data-ec="${k}" aria-pressed="${S.ec===k}">${n}</button>`).join('')}</div><p class="hint" id="ecH"></p>
       <span class="lb">Ses kalitesi</span><div class="seg" role="group" aria-label="Ses kalitesi">${AQM.map(([k,n])=>`<button data-aq="${k}" aria-pressed="${S.aq===k}">${n}</button>`).join('')}</div>
       <p class="hint ${music?'warn':''}">${esc((AQM.find(x=>x[0]===S.aq)||[])[2])}</p>

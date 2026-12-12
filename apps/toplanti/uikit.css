@@ -107,8 +107,8 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
 @media (min-width:641px){
   html.ray .shell{position:relative}
   html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
-  /* 2026-12-11: eskiden stilin --uk-ease'i kullanılıyordu → Klasik'te steps(1,end) = 220 ms hiçbir şey olmayıp sonra sıçrama, Piksel'de 3 kare takılma (kullanıcı “kasma” dedi). Klasik hareketsiz açılır. */
-  html.uk[data-lk-ui=retro].ray .sb{transition:none}
+  /* 2026-12-11: eskiden stilin --uk-ease'i kullanılıyordu → Klasik'te steps(1,end) = 220 ms hiçbir şey olmayıp sonra sıçrama (kullanıcı “kasma” dedi).
+     2026-12-12: Klasik de diğerleri gibi yumuşak açılır (hareketsiz = “bir anda sıçrıyor, kasıyor” — kullanıcı) */
   html.ray .pane{margin-left:76px}
   html.ray .shell.sbx .pane{margin-left:0}
   html.ray .sb:is(:hover,:has(:focus-visible),.pin){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
@@ -236,11 +236,10 @@ html.uk[data-lk-ui=retro],.uk-pv[data-ui=retro]{--rf:color-mix(in srgb,var(--bg)
   --uk-in:var(--rw);--uk-ish:var(--dn);--uk-ifo:var(--dn);
   --uk-bub:color-mix(in srgb,#ffffcc 9%,var(--rw));--uk-bub-ink:var(--ink);--uk-bubsh:0 0 0 1px var(--rk),2px 2px 0 rgba(0,0,0,.3);
   --uk-me:color-mix(in srgb,var(--acc) 22%,var(--rw));--uk-me-ink:var(--ink);--uk-mesh:0 0 0 1px var(--rk),2px 2px 0 rgba(0,0,0,.3);
-  --uk-segon:var(--rw);--uk-ease:steps(1,end);--uk-dur:0s}
+  --uk-segon:var(--rw);--uk-ease:cubic-bezier(.2,.8,.2,1);--uk-dur:.12s}
 html.lk-light.uk[data-lk-ui=retro],html.lk-light .uk-pv[data-ui=retro]{--rf:color-mix(in srgb,var(--bg) 22%,#c3c3c3);--rh:#fff;--rl:#dfdfdf;--rs:#808080;--rk:#0a0a0a;--rw:#fff;
   --uk-bub:#ffffe1;--uk-me:color-mix(in srgb,var(--acc) 16%,#fff);--rd:color-mix(in oklab,var(--acc) 30%,#008080)}
 html.uk[data-lk-ui=retro]:not(.lk-anim) .shell::before{background:var(--rd)}
-html.uk[data-lk-ui=retro] :is(.btn,.ch-s,.sb-ok,.ch-eb,.ch-hb,.hm-ib,.sb-ib,.lnk,.cb){transition:none}
 html.uk[data-lk-ui=retro] :is(.btn,.cb,.seg button):focus-visible{outline:1px dotted var(--ink);outline-offset:-5px}
 html.uk[data-lk-ui=retro] .btn{font-weight:400}
 html.uk[data-lk-ui=retro] .btn.pri{font-weight:700}

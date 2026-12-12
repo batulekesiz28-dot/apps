@@ -401,6 +401,105 @@ const LookFX=(()=>{
           Rr*=1+Math.min(.25,q.sv*.07)+(q.main?S.he*.16:0);q.px=X;q.py=Y;q.pr=Rr;const col=cols[q.k],col2=mixc(cols[(q.k+1)%4],P.bg,.3),a=q.main?[q.a[0]+S.my*.6,q.a[1]+S.mx*.8,q.a[2]]:q.a;
           if(q.main){const r=Rr*1.9;c.globalAlpha=(P.light?.14:.2)*A;c.drawImage(glow(col,1),X-r,Y-r,r*2,r*2);c.globalAlpha=1;this.wire(c,S,POLY.okta,X,Y,Rr*.45,a.map(v=>-v*1.3),cols[(q.k+2)%4],col2,A*.8,S.thumb?.5:1.1)}
           this.wire(c,S,POLY[q.t],X,Y,Rr,a,col,col2,A,(S.thumb?.5:1)*(q.main?1.4:1))}
+        c.globalCompositeOperation='source-over'}},
+    /* ── 2026-12-12 yeni sahneler (kullanıcı: “daha fazla canlı arka plan ekle”) ── */
+    /* Okyanus: ay ışığında katman katman dalgalar + ayın suda titreyen yansıması. Tıkla → o noktadan yayılan dalga; basılı tut → dalgalar kabarır, ay parlar */
+    okyanus:{op:1,click(S,x){(S.rp||(S.rp=[])).push({x,t:0});if(S.rp.length>5)S.rp.shift()},init(S){S.st=Array.from({length:cnt(S,90,20)},()=>({x:R(),y:R(),s:R()*1.3+.4,f:R()*TAU}));S.rp=S.rp||[]},
+      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,hz=h*.56;c.clearRect(0,0,w,h);
+        const sk=c.createLinearGradient(0,0,0,hz);sk.addColorStop(0,css(P.bg,0));sk.addColorStop(1,css(mixc(P.acc,P.bg,.5),P.light?.22:.38));c.fillStyle=sk;c.fillRect(0,0,w,hz);
+        for(const s of S.st){c.fillStyle=css(P.light?P.acc:P.white,(.3+.3*Math.sin(T*1.4+s.f))*(P.light?.35:1));c.fillRect(s.x*w,s.y*hz*.92,s.s,s.s)}
+        const mr=Math.min(w,h)*(.055+e*.015)*(S.thumb?1.3:1),mx=F.x,my=Math.max(mr*1.6,Math.min(hz-mr*2,F.y-F.r*.35)),mc=mixc(P.warm,P.white,.55);
+        c.globalAlpha=(P.light?.25:.4)+e*.35;c.drawImage(glow(P.warm,1),mx-mr*6,my-mr*6,mr*12,mr*12);c.globalAlpha=1;c.fillStyle=css(mc,.95);c.beginPath();c.arc(mx,my,mr,0,TAU);c.fill();
+        S.rp=S.rp.filter(r=>(r.t+=dt)<3.2);const bump=x=>{let v=0;for(const r of S.rp){const d=Math.abs(x-r.x),k=1-r.t/3.2;v+=Math.sin(d*.045-r.t*7)*Math.exp(-d/260)*34*k*k}return v};
+        const NL=S.thumb?4:6,step=S.thumb?8:14;
+        for(let L=0;L<NL;L++){const u=L/(NL-1),y0=hz+Math.pow(u,1.5)*(h-hz)*.92,amp=(3+u*14)*(1+e*1.8)*(S.thumb?.5:1),sp=(.5+u*.9)*S.sp,col=mixc(mixc(P.bg,P.acc,.1+u*.12),[0,0,0],P.light?0:u*.25);
+          c.fillStyle=css(col,P.light?.55:.9);c.beginPath();c.moveTo(0,h);let px=0,py=0;
+          for(let x=-step;x<=w+step;x+=step){const y=y0+Math.sin(x*.012/(.5+u)+T*sp+L*1.7)*amp+Math.sin(x*.031+T*sp*1.6+L)*amp*.35+(L===NL-1?0:bump(x)*u);c.lineTo(x,y);if(x===-step){px=x;py=y}}
+          c.lineTo(w+step,h);c.closePath();c.fill();
+          c.strokeStyle=css(mixc(P.acc,P.white,.5),(P.light?.25:.18)*(1+e));c.lineWidth=1;c.beginPath();
+          for(let x=-step;x<=w+step;x+=step){const y=y0+Math.sin(x*.012/(.5+u)+T*sp+L*1.7)*amp+Math.sin(x*.031+T*sp*1.6+L)*amp*.35+(L===NL-1?0:bump(x)*u);x===-step?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
+        c.globalCompositeOperation=P.light?'source-over':'lighter';const N=S.thumb?10:22;
+        for(let i=0;i<N;i++){const u=i/N,y=hz+4+Math.pow(u,1.25)*(h-hz),ww=mr*(.5+u*3.2)*(.55+.45*Math.sin(T*2.2+i*1.9)),a=(1-u)*(.35+e*.3)*(P.light?.6:1);
+          c.fillStyle=css(mc,a);c.fillRect(mx-ww/2+Math.sin(T*1.3+i)*mr*.4,y,ww,Math.max(1.2,2+u*3))}
+        c.globalCompositeOperation='source-over'}},
+    /* Sonbahar: rüzgârda savrulan akçaağaç yaprakları, balonların üstüne konup kayar. Tıkla → yapraklar savrulur; basılı tut → hortum */
+    sonbahar:{op:1,click(S,x,y){for(const p of S.p){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<320){const f=(1-d/320)*300;p.kx=(p.kx||0)+dx/d*f;p.ky=(p.ky||0)+dy/d*f-70;p.va+=(R()-.5)*6}}},
+      init(S){S.p=Array.from({length:cnt(S,38,8)},()=>this.mk(S,true))},
+      mk(S,any){return{x:R()*S.w,y:any?R()*S.h:-30,s:(R()*10+15)*(S.thumb?.5:1),v:R()*26+36,a:R()*TAU,va:(R()-.5)*1.8,f:R()*TAU,vf:R()*1.4+.7,sw:R()*TAU,k:Math.floor(R()*4)}},
+      leaf(c,s){c.beginPath();c.moveTo(0,-s);c.lineTo(s*.28,-s*.45);c.lineTo(s*.85,-s*.62);c.lineTo(s*.55,-s*.1);c.lineTo(s*.9,s*.22);c.lineTo(s*.3,s*.3);c.lineTo(s*.12,s*.75);
+        c.lineTo(-s*.12,s*.75);c.lineTo(-s*.3,s*.3);c.lineTo(-s*.9,s*.22);c.lineTo(-s*.55,-s*.1);c.lineTo(-s*.85,-s*.62);c.lineTo(-s*.28,-s*.45);c.closePath()},
+      frame(S,dt,t){const c=S.c,{w,h}=S,T=t*S.sp;c.clearRect(0,0,w,h);const gust=(Math.sin(T*.27)*.5+Math.sin(T*.71)*.3+.25)*S.sp;
+        const C=[[214,92,38],[236,152,46],[188,52,44],[168,118,42]].map(x=>mixc(x,P.warm,.12));
+        for(const p of S.p){if(p.kx||p.ky){p.x+=p.kx*dt;p.y+=p.ky*dt;const k=Math.pow(.12,dt);p.kx*=k;p.ky*=k;if(Math.abs(p.kx)+Math.abs(p.ky)<2)p.kx=p.ky=0}p.sw+=dt;
+          if(p.ld){p.ld-=dt;const o=p.lo;p.x+=p.sd*dt*(p.ld<1?40:5);if(!o||p.ld<=0||p.x<o.l-4||p.x>o.r+4){p.ld=0;p.lo=null}else{p.y=o.t-p.s*.35;p.f=1.57}}
+          else{const y0=p.y;p.y+=p.v*dt*S.sp;p.x+=(Math.sin(p.sw*1.3)*26+gust*70)*dt*S.sp;p.a+=p.va*dt*S.sp*(1+gust);p.f+=p.vf*dt*S.sp;const o=hitTop(obs(S),p.x,y0,p.y);if(o&&!p.kx&&R()<.6){p.ld=2+R()*4;p.lo=o;p.sd=R()<.5?-1:1;p.y=o.t-p.s*.35}}
+          if(p.y>h+30||p.x>w+40||p.x<-60)Object.assign(p,this.mk(S,false),{x:R()*w*1.2-w*.3});
+          const[px,py]=disp(S,p.x,p.y,Math.max(w,h)*.55,.55,4);c.save();c.translate(px,py);c.rotate(p.a+S.he*t*5);c.scale(Math.max(.2,Math.abs(Math.cos(p.f))),1);const s=p.s*(1+S.he*.4);
+          this.leaf(c,s);c.fillStyle=css(C[p.k],.92);c.fill();c.strokeStyle=css(mixc(C[p.k],[60,20,10],.45),.55);c.lineWidth=Math.max(.6,s*.07);c.beginPath();c.moveTo(0,-s*.8);c.lineTo(0,s*1.05);c.stroke();c.restore()}}},
+    /* Lav lambası: yavaşça yükselip alçalan, birleşip ayrılan sıvı damlalar (alan + eşik). Tıkla → yeni sıcak damla; basılı tut → damlalar tutulan yerde toplanır ve büyür */
+    lav:{op:.95,low:4,click(S,x,y){(S.ex||(S.ex=[])).push({x,y,t:0});if(S.ex.length>6)S.ex.shift()},
+      init(S){S.b=Array.from({length:7},(_,i)=>({x:.15+R()*.7,p:R()*TAU,f:.05+R()*.07,r:.07+R()*.07,q:R()*TAU,k:i%3}));S.ex=S.ex||[]},
+      frame(S,dt,t){const c=S.c,W=S.cv.width,H=S.cv.height,{w,h}=S,T=t*S.sp,e=S.he;if(!W||!H)return;
+        if(!S.id||S.id.width!==W||S.id.height!==H)S.id=c.createImageData(W,H);const d=S.id.data,k=W/w,m=Math.min(w,h)*k,B=[];
+        for(const b of S.b){let x=(b.x*w+Math.sin(T*b.f*1.7+b.q)*w*.08),y=h*(.5-.42*Math.sin(T*b.f+b.p));[x,y]=disp(S,x,y,Math.max(w,h)*.7,.6);B.push([x*k,y*k,(m*b.r*(1+e*.35))**2,b.k])}
+        S.ex=S.ex.filter(q=>(q.t+=dt)<6);for(const q of S.ex){const a=Math.min(1,q.t*2)*(1-q.t/6);B.push([q.x*k,(q.y-q.t*h*.06)*k,(m*.09*a)**2,0])}
+        const ca=[P.acc,P.c2,P.warm],hi=mixc(P.warm,P.white,.35),L=P.light;
+        for(let y=0,i=0;y<H;y++){const vy=y/H;for(let x=0;x<W;x++,i+=4){let f=0,cr=0,cg=0,cb=0;
+            for(const b of B){const dx=x-b[0],dy=y-b[1],v=b[2]/(dx*dx+dy*dy+1);f+=v;const cc=ca[b[3]];cr+=cc[0]*v;cg+=cc[1]*v;cb+=cc[2]*v}
+            if(f<.25){d[i+3]=0;continue}const n=1/f;let r=cr*n,g=cg*n,bl=cb*n;
+            if(f>=1){const s=Math.min(1,(f-1)*.5);r+=(hi[0]-r)*s*.55;g+=(hi[1]-g)*s*.55;bl+=(hi[2]-bl)*s*.55;r*=.85+.15*vy;d[i]=r;d[i+1]=g;d[i+2]=bl;d[i+3]=L?215:235}
+            else{const g0=((f-.25)/.75)**2*(L?90:120),k2=f>.82?(f-.82)/.18:0;d[i]=r;d[i+1]=g;d[i+2]=bl;d[i+3]=g0+((L?215:235)-g0)*k2*k2}}}
+        c.putImageData(S.id,0,0)}},
+    /* Gece şehri: üç katman bina silueti yavaşça kayar, pencereler yanıp söner, çatılarda kırmızı ışık, ara sıra uçak. Tıkla → o binanın bütün ışıkları yanar; basılı tut → şehir aydınlanır */
+    sehir:{op:1,click(S,x){const L=S.L[2];if(!L)return;for(const b of L.b){const X=this.bx(S,L,b);if(x>=X&&x<=X+b.w){b.fl=2.5;break}}},
+      bx(S,L,b){const TW=L.tw;return((b.x-L.off)%TW+TW)%TW-120},
+      init(S){const{w,h}=S,s=S.thumb?.45:1;S.L=[.42,.6,.8].map((hf,li)=>{const b=[];let x=0;const TW=w+240;
+          while(x<TW){const bw=(26+R()*60)*s*(1+li*.25),bh=h*(.12+R()*.3)*(1+li*.35)*(S.thumb?.8:1),ww=Math.max(2,4*s),gx=Math.max(4,9*s),gy=Math.max(5,11*s),cols=Math.max(1,Math.floor((bw-gx*.6)/gx)),rows=Math.max(1,Math.floor((bh-gy)/gy));
+            b.push({x,w:bw,h:bh,ww,gx,gy,cols,rows,on:Array.from({length:cols*rows},()=>R()<.32),ant:R()<.25,fl:0});x+=bw+(R()*8*s)}
+          return{b,tw:TW,off:R()*TW,v:(4+li*7)*s,c:li}});S.pl=null;S.st=Array.from({length:cnt(S,60,14)},()=>({x:R(),y:R()*.5,f:R()*TAU}))},
+      frame(S,dt,t){const c=S.c,{w,h}=S,e=S.he,T=t*S.sp;c.clearRect(0,0,w,h);
+        const sk=c.createLinearGradient(0,0,0,h);sk.addColorStop(0,css(P.bg,0));sk.addColorStop(.6,css(mixc(P.acc,P.bg,.55),P.light?.15:.25+e*.2));sk.addColorStop(1,css(mixc(P.warm,P.acc,.4),P.light?.2:.35+e*.3));c.fillStyle=sk;c.fillRect(0,0,w,h);
+        if(!P.light)for(const s of S.st){c.fillStyle=css(P.white,.25+.25*Math.sin(T*1.2+s.f));c.fillRect(s.x*w,s.y*h,1.2,1.2)}
+        const wc=mixc([255,205,120],P.warm,.3);
+        for(const L of S.L){L.off+=L.v*dt*S.sp;const col=mixc(mixc(P.bg,[0,0,0],P.light?0:.35),P.acc,.14-L.c*.05),bc=P.light?mixc(P.bg,P.ink,.12+L.c*.1):col;
+          for(const b of L.b){const X=this.bx(S,L,b)-S.mx*(L.c+1)*8;if(X>w+10||X+b.w<-10)continue;const Y=h-b.h;b.fl=Math.max(0,b.fl-dt);
+            c.fillStyle=css(bc,P.light?.6:.96);c.fillRect(X,Y,b.w,b.h);
+            if(b.ant&&L.c===2){c.fillRect(X+b.w*.5-1,Y-b.h*.12,2,b.h*.12);if(Math.sin(T*3+b.x)>.2){c.fillStyle=css([255,60,60],.9);c.fillRect(X+b.w*.5-1.5,Y-b.h*.12-2,3,3)}}
+            if(L.c===0&&!b.fl)continue;
+            for(let r=0;r<b.rows;r++)for(let q=0;q<b.cols;q++){const j=r*b.cols+q;if(R()<.0008*S.sp)b.on[j]=!b.on[j];const lit=b.on[j]||b.fl>0||((j*7919+b.x)%100)/100<e*.9;if(!lit)continue;
+              c.fillStyle=css(wc,(L.c===2?.85:.55)*(b.fl>0?1:.8+.2*Math.sin(T+j)));c.fillRect(X+b.gx*.6+q*b.gx,Y+b.gy*.8+r*b.gy,b.ww,b.ww*1.3)}}}
+        if(!S.pl&&!S.thumb&&R()<dt*.04)S.pl={x:-30,y:h*(.1+R()*.25),v:40+R()*30};
+        if(S.pl){const p=S.pl;p.x+=p.v*dt*S.sp;if(p.x>w+30)S.pl=null;else{c.fillStyle=css(P.white,.8);c.fillRect(p.x,p.y,2,2);if(Math.sin(T*8)>0){c.fillStyle=css([255,70,70],.95);c.fillRect(p.x-6,p.y,2,2)}}}}},
+    /* Bulutlar: gün batımı gökyüzünde katman katman yumuşak bulutlar süzülür, güneş boşlukta. Tıkla → küçük bir bulut doğar; basılı tut → rüzgâr hızlanır, güneş altın rengine döner */
+    bulut:{op:1,click(S,x,y){S.c0.push(this.mk(S,x,y,2));if(S.c0.length>40)S.c0.shift()},
+      mk(S,x,y,z){const n=5+Math.floor(R()*5),s=(z===2?.7:z===1?1:1.4)*(S.thumb?.45:1);return{x,y,z,s,a:z===2?0:1,p:Array.from({length:n},(_,i)=>({dx:(i-n/2)*40*s+(R()-.5)*22*s,dy:-Math.sin(i/(n-1||1)*Math.PI)*30*s+(R()-.5)*8*s,r:(42+R()*44)*s}))}},
+      init(S){const{w,h}=S;S.c0=[];for(let i=0;i<cnt(S,14,5);i++){const z=i%3;S.c0.push(this.mk(S,R()*w,h*(.12+R()*.6),z))}},
+      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he;c.clearRect(0,0,w,h);
+        const sk=c.createLinearGradient(0,0,0,h);sk.addColorStop(0,css(mixc(P.acc,P.bg,.55),P.light?.2:.35));sk.addColorStop(.7,css(mixc(P.c2,P.warm,.5),P.light?.18:.28));sk.addColorStop(1,css(mixc(P.warm,[255,190,120],e*.5),P.light?.25:.4+e*.2));c.fillStyle=sk;c.fillRect(0,0,w,h);
+        const sr=F.r*(.32+e*.12),sc=mixc(P.warm,[255,200,90],.4+e*.4);c.globalAlpha=(P.light?.4:.55)+e*.35;c.drawImage(glow(sc,1),F.x-sr*2.4,F.y-sr*2.4,sr*4.8,sr*4.8);c.globalAlpha=1;
+        const wind=(10+e*e*80)*S.sp,lit=mixc(P.white,sc,.25),sh=mixc(P.c2,P.bg,.45);
+        S.c0.sort((a,b)=>b.z-a.z);
+        for(const q of S.c0){q.a=Math.min(1,q.a+dt*.8);q.x+=wind*dt*(1+(2-q.z)*.6);if(q.x>w+200){q.x=-200;q.y=h*(.12+R()*.6)}
+          /* bulut bir kez küçük tuvale çizilir (her karede onlarca büyük leke çizmek kare düşürüyordu) */
+          if(!q.cv||q.pv!==PV){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of q.p){x0=Math.min(x0,p.dx-p.r*1.2);x1=Math.max(x1,p.dx+p.r*1.2);y0=Math.min(y0,p.dy-p.r*1.2);y1=Math.max(y1,p.dy+p.r*1.2)}
+            const k=.5,cv=q.cv||document.createElement('canvas');cv.width=Math.ceil((x1-x0)*k);cv.height=Math.ceil((y1-y0)*k);const g=cv.getContext('2d');g.scale(k,k);g.translate(-x0,-y0);
+            for(const p of q.p){const r=p.r;g.globalAlpha=(P.light?.45:.32)*(q.z===0?1:q.z===1?.8:.6);g.drawImage(haze(sh),p.dx-r*1.15,p.dy-r*.9,r*2.3,r*2.3);g.globalAlpha=(P.light?.7:.55)*(q.z===0?1:.8);g.drawImage(haze(lit),p.dx-r,p.dy-r*1.15,r*2,r*2)}
+            q.cv=cv;q.ox=x0;q.oy=y0;q.cw=x1-x0;q.ch=y1-y0;q.pv=PV}
+          const sc2=1+e*.1;c.globalAlpha=q.a;c.drawImage(q.cv,q.x+q.ox*sc2-S.mx*(3-q.z)*10,q.y+q.oy*sc2,q.cw*sc2,q.ch*sc2)}
+        c.globalAlpha=1}},
+    /* Kamp ateşi: boşluğun dibinde titreyen alev, yükselip sönen kıvılcımlar. Tıkla → o noktadan kıvılcım fışkırır; basılı tut → ateş harlanır */
+    ates:{op:1,click(S,x,y){for(let i=0;i<34;i++)S.sp2.push(this.mk(S,x,y,1))},
+      mk(S,x,y,b){const a=-Math.PI/2+(R()-.5)*(b?1.6:.6),v=(b?160:60)+R()*(b?240:90);return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,L:1.6+R()*2.4,s:R()*2.6+1.4,w:R()*TAU}},
+      init(S){S.sp2=[];S.acc=0;S.em=Array.from({length:cnt(S,40,10)},()=>({x:R(),y:R(),v:R()*.02+.01,f:R()*TAU,s:R()*1.5+.8}))},
+      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,s=S.thumb?.5:1;c.clearRect(0,0,w,h);const fx=F.x,fy=h-6*s,fr=Math.min(w,h)*(.15+e*.08)*(S.thumb?1.4:1);
+        c.globalCompositeOperation=P.light?'source-over':'lighter';
+        const fl=1+.08*Math.sin(T*9)+.06*Math.sin(T*13.7);c.globalAlpha=(P.light?.3:.5)*(1+e*.6);c.drawImage(glow([255,120,40],1),fx-fr*4*fl,fy-fr*3.2*fl,fr*8*fl,fr*6*fl);
+        for(let i=0;i<5;i++){const k=i/4,x=fx+Math.sin(T*(3+i)+i*2)*fr*.18,yy=fy-fr*(.4+k*1.1)*fl*(1+e*.5),r=fr*(1.1-k*.6);c.globalAlpha=(P.light?.35:.55)*(1-k*.5);c.drawImage(glow(mixc([255,90,30],[255,230,140],k),.8),x-r,yy-r,r*2,r*2)}
+        c.globalAlpha=1;for(const m of S.em){m.y-=m.v*dt*S.sp;if(m.y<0){m.y=1;m.x=R()}const X=m.x*w+Math.sin(T*.6+m.f)*20,Y=m.y*h,a=(.25+.25*Math.sin(T*2+m.f))*(1-m.y*.6)*(1+e);c.fillStyle=css([255,150,70],a*(P.light?.7:1));c.fillRect(X,Y,m.s*s,m.s*s)}
+        S.acc+=dt*(45+e*120)*S.dn*S.sp*(S.thumb?.5:1);while(S.acc>1){S.acc--;S.sp2.push(this.mk(S,fx+(R()-.5)*fr*.9,fy-fr*.5,0))}
+        if(S.sp2.length>600)S.sp2.splice(0,S.sp2.length-600);
+        S.sp2=S.sp2.filter(p=>{p.l+=dt;if(p.l>p.L)return false;p.w+=dt*3;p.vx+=Math.sin(p.w)*30*dt;p.vy-=12*dt;p.vx*=Math.pow(.5,dt);p.vy*=Math.pow(.75,dt);p.x+=p.vx*dt*S.sp;p.y+=p.vy*dt*S.sp;
+          const u=p.l/p.L,col=mixc([255,230,150],[255,70,30],Math.min(1,u*1.4));c.fillStyle=css(col,(1-u)*(P.light?.8:1));const z=p.s*s*(1-u*.5);c.fillRect(p.x,p.y,z,z);return true});
         c.globalCompositeOperation='source-over'}}
   };
   /* tıklama: halka + kıvılcımlar (her sahnede) + sahnenin kendi tepkisi SC[ad].click */

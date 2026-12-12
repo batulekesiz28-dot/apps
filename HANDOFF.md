@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: mini karakter = kullanıcının resmi)
-**Son commit:** Toplantı 2026.12.12.05 — varsayılan karakter elle çizim yerine kullanıcının resminden kesilmiş kareler (`pet-hero.png`, `tools/pet-hero/make.py`, pets.js `heroImg/heroDraw`)
+**Son güncelleme:** 2026-12-12 (Toplantı: sadeleştirme + kurulum + 6 arka plan + Klasik akıcı)
+**Son commit:** Toplantı 2026.12.12.06 — kurulum tüm ana ayarları soruyor (ses/kamera/bildirim/ana ekran), ana ekran + Ayarlar sade (5 sekme + Daha fazla), 6 yeni canlı sahne, Klasik masaüstü yumuşak geçiş
+- **Açık (bu iş):** Klasik takılması sadece başsız tarayıcıda ölçüldü (60 fps); kullanıcının makinesinde hâlâ takılırsa hangi ekranda olduğunu sor. Bu dal main'e birleşmeden canlıda görünmez.
+**Önceki commit:** Toplantı 2026.12.12.05 — varsayılan karakter elle çizim yerine kullanıcının resminden kesilmiş kareler (`pet-hero.png`, `tools/pet-hero/make.py`, pets.js `heroImg/heroDraw`)
 - **Açık (bu iş):** Resim sadece varsayılan renklerde (dikenli + atkı + HERO renkleri); kullanıcı rengini değiştirirse eski elle çizim sprite çıkar. Resimden yeniden renklendirme yok.
 **Önceki commit:** Toplantı 2026.12.12.04 — oturum tazeleme, grup yöneticisi, fotoğraf/müzik arka plan, FPS
 **Önceki commit:** Toplantı 2026.12.12.03 — menüler açık kalır, geri tuşu, medya tüm sohbetler, geçmiş aynı sohbette, misafir onayı
@@ -22,7 +24,6 @@
 - **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
 **Son commit:** görüşme adasına dokununca her zaman görüşmeye dönülür (aynı adres hatası düzeltildi).
-**Önceki commit (Hesap B):** silinen grup başka cihazda geri gelmiyor (canlı bulut listesi), telefonda ataç, arka plan okunurluğu/tıklama/sıralama
 
 **Bekçi işi (8 Aralık, Google Claude):** “Claude'a yaz” bilgi sayfasına “Kim kaç tane yazdı” (chat.js `clTally`: 🐞/💡 mesajlarını kişi başına sayar, botlar hariç; görülen mesajlar `toplanti:clsay`'de birikir → yüklenen mesaj penceresinden eski olanlar da sayılır, ama sadece o cihazın gördükleri). Gerçek grupta denenmedi (giriş + bulut gerekiyor).
 

@@ -11707,5 +11707,47 @@
     "text": "Resim sadece varsayılan renkli karakterde; rengi değiştirilen karakter eski çizimle görünür"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T18:30:00+03:00",
+  "change": "Toplantı daha basit: ilk açılış kurulumu ses, kamera, bildirim dahil her şeyi soruyor; ana ekran ve Ayarlar sadeleşti; 6 yeni canlı arka plan; Klasik masaüstü artık akıcı",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Açılış filmindeki “Hemen başla / Tekrar izle” görünmezken tıklanabiliyor (eskiden beri, bu işle ilgisiz)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bulutlar arka planı 37 fps'de kalıyordu",
+    "fix": "Her bulut bir kez çizilip saklanıyor → 60 fps"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bildirim izni reddedilmişken kurulum yine “İzin ver” gösteriyordu",
+    "fix": "Düğme sadece izin henüz sorulmadıysa çıkar"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Klasik masaüstü akıcılığı sadece test tarayıcısında ölçüldü (60 fps); gerçek bilgisayarda denenmedi"
+   }
+  ]
  }
 ]

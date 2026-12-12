@@ -107,7 +107,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* yeni mesajın giriş hareketi arayüz stiline göre (uikit.css ÖZEL STİLLER): null = hareketsiz (Klasik masaüstü), undefined = varsayılan */
   const NA=r=>{const u=document.documentElement.dataset.lkUi,s=r?1:-1;switch(u){
     case 'piksel':return[[{opacity:0,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'}];/* steps(4) 15 kare/sn gibi takılıyordu (2026-12-11) */
-    case 'retro':return null}};
+    case 'retro':return[[{opacity:0,translate:`${s*8}px 4px`},{opacity:1,translate:'0 0'}],{duration:170,easing:'cubic-bezier(.2,.8,.2,1)'}]/* 2026-12-12: hareketsiz giriş “kasıyor” gibi görünüyordu */}};
   const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST&&!SIK_OFF)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}
     if(uid!==GUEST&&!SIK_OFF&&!a.some(x=>x.c===SIK)){let t=get('toplanti:sikr',0);if(!t){t=Date.now();put('toplanti:sikr',t)}a.push({c:SIK,at:t,read:t})}return a};

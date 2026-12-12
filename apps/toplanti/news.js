@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.06',d:'12 Aralık 2026',t:'Daha basit: kurulum her şeyi soruyor, 6 yeni canlı arka plan',items:[
+      ['👋','İlk açılışta her şey ayarlanır','Kurulum artık arayüz, tema, renk, arka plan, yazı boyutu, mikrofon (ses seviyesi göstergesiyle), kamera (önizlemeyle), hoparlör, gürültü engelleme, bildirimler ve ana ekranda ne görüneceğini adım adım soruyor. Bitince Ayarlar’a girmene gerek kalmıyor.'],
+      ['🧹','Ana ekran sadeleşti','Arama çubuğu ve kullanım özeti artık sen istersen çıkıyor (kurulumda seçilir). “Widget ekle”, “Tanıtımı izle” ve “Windows uygulaması” bağlantıları ana ekrandan kalktı; widget sağ tık / + menüsünde, tanıtım Rehber’de, indirme sağ üstteki simgede.'],
+      ['⚙️','Ayarlar kısaldı','Ayarlarda önce 5 ana sekme (Kişiselleştir, Ses, Görüntü, Bildirimler, Hesap) görünür; gerisi “Daha fazla”da. Ses sayfasında temel ayarlar üstte, ince ayarlar “Gelişmiş” başlığı altında.'],
+      ['🌊','6 yeni canlı arka plan','Okyanus (ay ışığı ve dalgalar), Gece şehri (tıklayınca bina yanar), Bulutlar (gün batımı), Kamp ateşi (kıvılcımlar), Sonbahar (yapraklar balonlara konar), Lav lambası. Hepsi fareye ve basılı tutmaya tepki verir.'],
+      ['🖥️','Klasik masaüstü akıcı','Klasik masaüstü stilinde menüler, pencereler ve sohbet geçişleri anında sıçramak yerine kısa ve yumuşak açılıyor; takılma hissi gitti.']]},
     {v:'2026.12.12.05',d:'12 Aralık 2026',t:'Mini karakter artık attığın resmin kendisi',items:[
       ['🧣','Karakter = senin resmin','Mini karakter artık elle çizilmiyor: attığın resimdeki karakter kesilip kullanılıyor. Yürüme, oturma, el sallama, göz kırpma, mutlu gözler ve uyuma pozları o resimden üretildi; atkının ucu rüzgârda kıpırdar. Varsayılan (dikenli saç + kırmızı atkı) karakterde görünür.']]},
     {v:'2026.12.12.04',d:'12 Aralık 2026',t:'Yeni mini karakter, grup yöneticisi, fotoğraflı ve müzikli arka plan',items:[

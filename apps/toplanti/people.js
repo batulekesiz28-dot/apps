@@ -64,7 +64,11 @@ const People=(()=>{
     try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();
       if(window.TP_DENETIM){onUser(null);return} /* denetim: gerçek hesap kullanılmaz, misafir gibi */
       ST.auth.getRedirectResult().catch(authErr);ST.auth.onAuthStateChanged(onUser)}
-    catch(e){console.warn('giriş',e);ST.ready=true;paint()}}
+    catch(e){console.warn('giriş',e);authRetry()}}
+  /* açılışta Firebase/sunucu yüklenemedi (ağ dalgası): hemen “giriş yap” gösterme — “Bağlanıyor…” kalır, artan aralıkla yeniden dener;
+     4 denemeden sonra misafir görünümüne düşer ama denemeyi sürdürür (kullanıcı: “sürekli giriş istiyor”) */
+  let arN=0;function authRetry(){arN++;if(arN>=4&&!ST.ready){ST.ready=true;paint()}
+    setTimeout(async()=>{if(ST.auth)return;try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();ST.auth.getRedirectResult().catch(authErr);ST.auth.onAuthStateChanged(onUser)}catch(e){console.warn('giriş',e);authRetry()}},Math.min(30e3,1500*2**arN))}
   function authErr(e){if(!e||/cancelled|closed-by-user|popup-closed/.test(e.code||''))return;console.warn('giriş',e);
     toast(e.code==='auth/unauthorized-domain'?'Bu adreste giriş açık değil.':e.code==='auth/network-request-failed'?'İnternet bağlantısı yok, giriş yapılamadı.':'Giriş yapılamadı: '+(e.message||e.code))}
   async function signIn(){if(!ST.auth){toast('Bağlanılamadı. İnternetini kontrol et.');return}const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
@@ -480,7 +484,7 @@ const People=(()=>{
       if(add){if(!sel.length){toast('En az bir arkadaş seç');return}const t=Chat.titleOf(code);sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+t,null,{k:'inv',c:code}));if($('.gp-hs input',bg)?.checked&&Chat.histSend)setTimeout(()=>sel.forEach(u=>Chat.histSend(code,dmKey(u),50)),600);outAnim(bg);toast(sel.length>1?`${sel.length} arkadaşına davet gönderildi`:`${nameOf(sel[0])} davet edildi`);return}
       if(b.dataset.gp==='em'){const L=['👥','🎮','📚','⚽','🎵','💼','🍕','🔥','💀','🚀','🏠','❤️'];b.textContent=L[(L.indexOf(b.textContent)+1)%L.length];return}
       const c=newCode(),em=$('[data-gp=em]',bg)?.textContent||'👥',n0=($('#gpN',bg)?.value||'').trim(),n=(n0||(sel.length?sel.slice(0,3).map(u=>(nameOf(u)||'').split(' ')[0]).filter(Boolean).join(', ')+(sel.length>3?' +'+(sel.length-3):''):'')).slice(0,57);
-      const nm=n?(em!=='👥'&&!bg._pic?em+' ':'')+n:'';Chat.track(c);if(nm)Chat.setName(c,nm);if(bg._pic)Chat.setPic(c,bg._pic);
+      const nm=n?(em!=='👥'&&!bg._pic?em+' ':'')+n:'';Chat.track(c);Chat.claimOwn?.(c);if(nm)Chat.setName(c,nm);if(bg._pic)Chat.setPic(c,bg._pic);
       sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+(nm||'Yeni grup'),null,{k:'inv',c}));bg.remove();go('sohbet='+c);
       const lk=location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;navigator.clipboard?.writeText(lk).then(()=>toast(sel.length?`Grup kuruldu · ${sel.length} kişiye davet gitti · bağlantı kopyalandı`:'Grup kuruldu · bağlantı kopyalandı — gönder, katılsınlar'),()=>toast('Grup kuruldu'))});
     const phl=$('.gp-ph',bg);if(phl){const fi=$('input',phl);phl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
@@ -683,7 +687,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     if(a==='ftag'){ftMenu(u,b);return}
     if(a==='ftgl'){const on=b.getAttribute('aria-checked')!=='true';ftSet(u,b.dataset.t,on);ftMenu(u,$(`.fr[data-fu="${CSS.escape(u)}"] [data-p=ftag]`)||b);return}
     if(a==='ftf'){ST.ftf=b.dataset.t||'';lss('toplanti:ftf',ST.ftf);paint();return}
-    if(a==='tab'){ST.q='';ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();if(MOBILE===false&&!document.documentElement.classList.contains('ray'))$('#faq')?.focus()}
+    if(a==='tab'){ST.q='';ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();/* sekme değişince satırlar sırayla belirir (kullanıcı: “her şey animasyonlu olsun”) */if(!RM())[...document.querySelectorAll('#sbl>*')].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,delay:i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));if(MOBILE===false&&!document.documentElement.classList.contains('ray'))$('#faq')?.focus()}
     else if(a==='open'){const k=b.dataset.k;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k)}
     else if(a==='dm')openDM(u);
     else if(a==='ray'){const H=document.documentElement,on=!H.classList.contains('ray');H.classList.toggle('ray',on);try{localStorage.setItem('toplanti:ray',on?'1':'0')}catch{}toast(on?'Ray modu açık — liste dar şerit, üstüne gelince açılır':'Ray modu kapalı — liste hep açık');$('.sb')?.blur?.();document.activeElement?.blur?.();paint()}

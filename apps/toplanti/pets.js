@@ -18,7 +18,7 @@
    Kayıt: toplanti:pets [{id,n,s:{k tür,c renkler,hs saç,gl gözlük,ht şapka},sc 'home'|'chat',code ('*'|oda),pk tünek,fx 0..1,h açlık,e enerji,m keyif,t son,zz uyuyor}] — SADECE bu cihazda. */
 const Pets=(()=>{
   const KEY='toplanti:pets',MAXN=6;
-  const ld=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch{return[]}};
+  const ld=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?heroFix(v):[]}catch{return[]}};
   let L=ld(),dirty=0,lastSave=0;const save=()=>{dirty=0;lastSave=performance.now();try{localStorage.setItem(KEY,JSON.stringify(L))}catch{}};
   const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
@@ -43,7 +43,9 @@ const Pets=(()=>{
     kopek:{k:'#C98B55',h:'#7A4B2A',s:'#3DDC84',p:'#C98B55',e:'#1B1424'},tavsan:{k:'#F4F1EE',h:'#FFB3C4',s:'#7AA2FF',p:'#F4F1EE',e:'#1B1424'},ayi:{k:'#8B5A3C',h:'#C99A6E',s:'#F5C451',p:'#8B5A3C',e:'#1B1424'}};
   const spec0=k=>({k,c:{...DEF[k]},hs:'kisa',gl:false,ht:''});
   /* yeni karakterin varsayılanı: dikenli saçlı, kırmızı atkılı küçük kahraman (kullanıcının örnek görseli) */
-  const HERO=()=>({k:'insan',st:'px',c:{k:'#F2C29B',h:'#3B3350',s:'#4F6BD8',p:'#2E3046',e:'#1B1424',f:'#E0413F'},hs:'diken',gl:false,ht:'',sf:true});
+  const HERO=()=>({k:'insan',st:'px',c:{k:'#FBE0D0',h:'#43363F',s:'#3B3144',p:'#2A2231',e:'#0D0810',f:'#C42A3A'},hs:'diken',gl:false,ht:'',sf:true});
+  /* eski varsayılan kahraman renkleri (mavi palto) → örnek görseldeki renkler */
+  function heroFix(L){for(const p of L){const c=p&&p.s&&p.s.c;if(c&&[c.k,c.h,c.s,c.p,c.e,c.f].join('|')==='#F2C29B|#3B3350|#4F6BD8|#2E3046|#1B1424|#E0413F')p.s.c={k:'#FBE0D0',h:'#43363F',s:'#3B3144',p:'#2A2231',e:'#0D0810',f:'#C42A3A'}}return L}
   const PX=sp=>sp&&sp.st!=='vec';
   /* palet (renk hesapları önbellekte; her karede metin ayrıştırma yok) */
   const PALS=new Map();
@@ -184,8 +186,173 @@ const Pets=(()=>{
       const hx=0,hy=1,bx=-fd,by=lerp(-.18,-1.1,up),dx=lerp(hx,bx,w),dy=lerp(hy,by,w),base=Math.atan2(dy,dx);
       for(let i=1;i<=n;i++){const a=base+Math.sin(t*(7+w*5)-i*1.05+ph)*(.12+.42*w)*(i/n+.35)*(-fd)+(1-w)*fd*.08*i;x+=Math.cos(a)*L;y+=Math.sin(a)*L;T.lineTo(x,y)}
       tube(c,T,wd,ph?P.sfD:P.sf,P.sfO)}}
+  /* ── piksel insan: elle çizilmiş sprite (kullanıcının örnek görseli: dikenli saç, kırmızı atkı, koyu palto) ──
+     Harfler renk rolü: o çizgi · H/h/d saç (orta/açık/koyu) · S/s ten · b allık · E göz · R/r/L atkı · C/c/l palto · K/k el · P pantolon · B bot · W taban · T/t şapka · G gözlük · M ağız
+     Izgara: 20 sütun (orta 9.5), 27 satır (0–13 kafa, 14–26 gövde); sola bakan hâli çizilir, sağa bakınca aynalanır. */
+  const SH={diken:[
+"........oo.........",
+".......ohho.o......",
+"...o..ohHHoohoo....",
+"..oho.oHhHHHHHHo...",
+".oHHooHHHHHhHHHHo..",
+".ohHHHHhHHHHHHHHo..",
+"ooHHHHHHHHHHhHHHHo.",
+"ohHHhHHHHHHHHHHHHoo",
+".oHHHHHHHHHHHHHHHho",
+"ohHHHdHHdHHHdHHdHHo",
+".oHHdHdSdSSSSdSdHHo",
+".ohHdSSSSSSSSSSdHo.",
+"ohHHdSSSSSSSSSSdHHo",
+".oHdddSSSSSSSSdddo."],kisa:[
+"...................",
+"...................",
+"......ooooooo......",
+"....ooHHHHHHhoo....",
+"...oHHHHHHHHHHHo...",
+"..oHHhHHHHHHHHHHo..",
+"..oHHHHHHHHHHHHHo..",
+".oHHHHHHHHHHHHHHHo.",
+".oHhHHHHHHHHHHHHHo.",
+".oHHHdHHHHHHHdHHHo.",
+".oHHdSSdSSSSdSSdHo.",
+".oHdSSSSSSSSSSSdHo.",
+".oHdSSSSSSSSSSSdHo.",
+"..odSSSSSSSSSSSdo.."],kivircik:[
+"...................",
+"....oo..oo..oo.....",
+"...oHHooHHooHHo....",
+"..oHHhHHHHhHHHHoo..",
+".oHhHHHHHHHHHhHHHo.",
+"oHHHHHhHHHHHHHHHHo.",
+".oHHHHHHHHHHHHHhHHo",
+"oHHhHHHHHHHHHHHHHo.",
+".oHHHHHHHHHHHHHHHHo",
+"oHHHdHHdHHHdHHdHHo.",
+".oHHdSSSSSSSSSdHHHo",
+"oHHdSSSSSSSSSSSdHo.",
+".oHdSSSSSSSSSSSdHHo",
+"..odSSSSSSSSSSSdo.."]};
+  const SB={/* atkılı üst gövde (14–17) ve atkısız yaka */sf:[
+"...ooRRRRRRRRRRoo.",
+"...oRLLRRRRRRLRRo.",
+"...orRRRRRRRRRRro.",
+"....orrrrrrrrrro.."],no:[
+"...ooCCCCSSCCCCoo.",
+"...oClCCCCoCCCCCo.",
+"...oCCCCCCoCCCCCo.",
+"....oCCCCCCCCCCo.."],t:[
+".....oCCClCCCCo...",
+".....oCCCCCCCCo...",
+".....oCCCCCCCCo...",
+".....oCCCCCCCCo...",
+".....oCCCCCCCCo...",
+".....ocCCCCCCco..."]};
+  /* atkı ucu: 0 dalgalı · 1 rüzgârda düz · 2 sakin, sarkık */
+  const STL=[[
+"ooo.......",
+"RRRoo.....",
+"RLRRRooo..",
+"rRRRLRRRo.",
+".orRRRRrRo",
+"..oorrooro",
+"....oo..o."],[
+"ooo.......",
+"RRRoooo...",
+"RLRRRRRooo",
+"rRRRLRRRRo",
+".orrrRRrro",
+"..ooorroo.",
+"......oo.."],[
+"ooo....",
+"RRRoo..",
+"RLRRRo.",
+"rRRRRRo",
+".orRRro",
+"..orRRo",
+"..orrro",
+"...ooo."]];
+  /* kollar (sol kol; sağ kol aynası) — [satır, sütun, desen] */
+  const SA={down:[[17,2,'oco'],[18,2,'oCco'],[19,2,'oCco'],[20,2,'oKko'],[21,2,'oKKo'],[22,3,'ooo']],
+    up:[[12,1,'oo'],[13,0,'oKKo'],[14,0,'oKko'],[15,0,'oCco'],[16,0,'oCco'],[17,1,'oCco'],[18,2,'oco']],
+    out:[[15,0,'oo'],[16,0,'oKko'],[17,0,'oKCco'],[18,1,'occco'],[19,2,'ooo']]};
+  const SPC=new Map();
+  function spPal(sp){const C=sp.c,S=C.k,h=C.h,f=C.f||'#C42A3A',s=C.s,p=C.p,T=sp.ht||'#2C2433';
+    return{o:'#140d15',H:h,h:tint(h,.15),d:shade(h,.37),S,s:mix(S,'#a8604c',.16),b:mix(S,'#f0566a',.36),E:C.e||'#1B1424',R:f,r:shade(f,.32),L:tint(f,.17),
+      C:s,c:shade(s,.33),l:tint(s,.1),K:S,k:mix(S,'#a8604c',.22),P:p,B:shade(p,.38),W:tint(p,.45),T,t:shade(T,.3),G:'#1b1424',M:'#6b2737'}}
+  /* durum → ızgara (önbellekli): g[y][x] harf ya da '' */
+  function spGrid(sp,v){const W=26,H=32,T0=4,g=Array.from({length:H},()=>Array(W).fill(''));
+    const put=(y,x,s)=>{for(let i=0;i<s.length;i++){const ch=s[i];if(ch==='.')continue;const yy=y+T0,xx=x+i;if(yy>=0&&yy<H&&xx>=0&&xx<W)g[yy][xx]=ch}};
+    const mir=(y,x,s)=>put(y,19-x-s.length+1,[...s].reverse().join(''));
+    const hs=sp.hs||'kisa',sit=v.sit?2:0,hd=v.hd+sit,bd=sit;
+    /* uzun saç: gövdenin arkasında omuzlara dökülür */
+    if(hs==='uzun')for(let y=12;y<=20;y++){const n=y>18?y-18:0,q=y===20?'oooo':'oHHo';put(y+hd,1+n,q);mir(y+hd,1+n,q)}
+    /* bacaklar */
+    if(v.sit)put(26,4,'oBBBBooBBBBo');
+    else{const L=v.leg;/* 0 duruş · 1 ön bacak havada · 2 arka bacak havada */
+      if(L===1){put(24,4,'oBBBo');put(25,4,'oWWWo')}else{put(24,5,'oPPPo');put(25,5,'oBBBo');put(26,5,'oWWWo')}
+      if(L===2){put(24,12,'oBBBo');put(25,12,'oWWWo')}else{put(24,10,'oPPPo');put(25,11,'oBBBo');put(26,11,'oWWWo')}}
+    /* gövde */
+    SB.t.forEach((r,i)=>put(18+i+bd,0,r));
+    (sp.sf?SB.sf:SB.no).forEach((r,i)=>put(14+i+bd,0,r));
+    /* kollar */
+    const arm=(st,dy,R)=>{for(const [y,x,s] of SA[st]){const yy=y+(st==='down'?dy:0)+bd;R?mir(yy,x,s):put(yy,x,s)}};
+    if(v.aL!=='up'&&v.aL!=='out')arm('down',v.dL,0);if(v.aR!=='up'&&v.aR!=='out')arm('down',v.dR,1);
+    /* atkı ucu (yatarken yok) */
+    if(sp.sf&&v.tl>=0)STL[v.tl].forEach((r,i)=>put(14+i+bd,15,r));
+    /* kafa */
+    const base=SH[hs]||SH.kisa;let rows=base;
+    if(hs==='kel')rows=SH.kisa.map(r=>r.replace(/[Hhd]/g,'S'));
+    rows.forEach((r,i)=>put(i+hd,0,r));
+    if(hs==='kuyruk'){const P=[[5,16,'oo'],[6,16,'oHHo'],[7,17,'HHHo'],[8,17,'hHHo'],[9,18,'HHo'],[10,18,'HHo'],[11,18,'Ho'],[12,18,'o']];for(const [y,x,s] of P)put(y+hd,x,s)}
+    if(hs==='topuz'&&!sp.ht){put(hd-1,8,'oooo');put(hd,7,'oHHhHo');put(hd+1,7,'oHHHHo')}
+    /* şapka (bere) */
+    if(sp.ht){put(hd+1,7,'oooooo');put(hd+2,5,'ooTTTTTToo');put(hd+3,4,'oTTTTTTTTTTo');put(hd+4,3,'oTTTTTTTTTTTTo');put(hd+5,3,'oTTTTTTTTTTTTo');put(hd+6,1,'otttttttttttttttto');put(hd+7,1,'otttttttttttttttto')}
+    /* gözler */
+    /* allık (gözden önce: aşağı bakan göz üstüne biner) */
+    if(v.bl){put(13+hd,8,'b');put(13+hd,11,'b')}if(v.bl>1){put(13+hd,7,'b');put(13+hd,12,'b')}
+    const ey=10+hd+v.sy,gl=sp.gl?1:0;
+    for(const ex0 of [7,12]){const ex=ex0+v.sx;
+      if(v.eye==='hap'){put(ey+1+gl,ex-1,'E.E');put(ey+gl,ex,'E')}
+      else if(v.eye==='cl'){put(ey+2,ex-1,'EEE')}
+      else if(v.eye==='half'){put(ey+1+gl,ex,'E');put(ey+2,ex,'E')}
+      else{for(let j=gl;j<3;j++)put(ey+j,ex,'E')}}
+    if(gl){put(10+hd,5,'GGGGGGGGGG');for(const x of [6,8,11,13]){put(11+hd,x,'G');put(12+hd,x,'G')}}
+    /* ağız (atkı ağzı örter) */
+    if(!sp.sf&&!v.sit&&v.mo)put(13+hd,9,v.mo>1?'MM':'M');
+    /* kalkık kollar en üstte */
+    if(v.aL==='up'||v.aL==='out')arm(v.aL,0,0);if(v.aR==='up'||v.aR==='out')arm(v.aR,0,1);
+    return{g,W,H,T0}}
+  /* ızgarayı bir tuvale (renkli, aynalı/yatık) çiz — önbellek */
+  /* tuval 32×32: ızgara orta çizgisi (9.5) tuvalde 15.5'e düşer; sola bakan x=i+6, sağa bakan x=25-i */
+  function spCanvas(sp,v,fd,lie){const key=JSON.stringify(sp)+JSON.stringify(v)+fd+lie;let o=SPC.get(key);if(o)return o;if(SPC.size>90)SPC.clear();
+    const {g,W,H}=spGrid(sp,v),P=spPal(sp),cv=document.createElement('canvas'),m=fd>0;
+    cv.width=32;cv.height=32;const x=cv.getContext('2d');let x0=1e9,x1=-1,y0=1e9,y1=-1;
+    for(let y=0;y<H;y++)for(let i=0;i<W;i++){const ch=g[y][i];if(!ch)continue;let px=m?25-i:i+6,py=y;
+      if(lie){/* yatış: baş bakış yönüne */px=m?H-1-y:y;py=25-i}
+      if(px<0||py<0||px>=cv.width||py>=cv.height)continue;x.fillStyle=P[ch]||'#ff00ff';x.fillRect(px,py,1,1);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
+    o={cv,x0,x1,y0,y1,cols:Object.values(P)};SPC.set(key,o);return o}
+  /* rig → sprite durumu */
+  function spState(sp,r,X,fd){const af=clamp(Math.abs(r.f),0,1),lie=r.lie>.5,sit=!lie&&(r.sit>.55||r.crouch>.6);
+    const o=Math.min(r.eye,X.blink),lxu=fd>0?-r.lx:r.lx;
+    const eye=r.hap>.45&&o>.3?'hap':o<.3?'cl':o<.72?'half':'op';
+    const sx=clamp(Math.round((af>.5?-1:0)+lxu*1.2),-1,1),sy=r.ly>.5?1:r.ly<-.6?-1:0;
+    const a=Math.abs(X.la||0)>.12&&!sit&&!lie?(X.la>0?1:2):0;
+    const up=v=>v>1.75?'up':v>1.15?'out':'down',aN=up(r.aN),aF=up(r.aF);
+    const sw=Math.abs(X.asw||0)>.18?(X.asw>0?1:-1):0;
+    const wind=X.wind||0,t=X.t||0,tl=lie?-1:wind>.45?(Math.floor(t*(4+wind*6))%2):sit?2:[0,0,1,0][Math.floor(t*.9)%4];
+    const hd=lie?0:(r.hy>2.6?1:0)+(!sit&&a===0&&(X.br||0)<-.42?1:0);
+    return{eye,sx,sy,leg:a,aL:aN,aR:aF,dL:-sw,dR:sw,tl,hd,sit,bl:r.blush>.55?2:1,mo:r.mo>.55?2:r.mo>.25?1:0}}
+  /* drawChar'ın piksel insan dalı: ızgarayı doğrudan düşük çözünürlüklü tuvale basar (1 sanat pikseli = 1 LO pikseli) */
+  function drawSpr(c,sp,r,X){const fd=r.f>=0?1:-1,m=c.getTransform(),ppu=m.a,ox=Math.round(m.e),oy=Math.round(m.f),s=Math.max(1,Math.round(ppu/.55));
+    const lie=r.lie>.5,v=spState(sp,r,X,fd),o=spCanvas(sp,v,fd,lie);
+    const lift=Math.round(((r.jy||0)+(X.bob||0))*ppu);
+    let dx,dy;if(lie){dx=ox-Math.round((o.x0+o.x1+1)/2)*s;dy=oy-(o.y1+1)*s}
+    else{dx=ox-16*s;dy=oy-31*s-lift}
+    c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.drawImage(o.cv,dx,dy,o.cv.width*s,o.cv.height*s);c.restore();
+    if(X.apple){/* elma yakın elde (birim koordinata çevir) */const hx=lie?0:fd>0?5.5:-6.5,hy=lie?-6:25+v.dL-31+.5;
+      drawApple(c,(hx*s)/ppu+fd*1.5,(hy*s-lift)/ppu,X.apple)}}
   /* bütün karakter — yer noktası 0,0 */
-  function drawChar(c,sp,r,X){const P=pal(sp),k=sp.k,an=k!=='insan',fd=r.f>=0?1:-1,af=clamp(Math.abs(r.f),0,1);X0.fd=fd;X0.af=af;
+  function drawChar(c,sp,r,X){if(FLAT&&sp.k==='insan'){drawSpr(c,sp,r,X);return}const P=pal(sp),k=sp.k,an=k!=='insan',fd=r.f>=0?1:-1,af=clamp(Math.abs(r.f),0,1);X0.fd=fd;X0.af=af;
     /* yer gölgesi */
     if(X.sh!=null&&!FLAT){const sh=X.sh;c.fillStyle=`rgba(18,12,28,${(.2*(1-Math.min(1,r.jy/30))*sh.a).toFixed(3)})`;c.fill(E(-fd*r.lie*2,sh.y+.4,(13.5+r.lie*13)*sh.s,2.8*sh.s))}
     c.save();c.translate(0,-(r.jy+X.bob));
@@ -288,10 +455,11 @@ const Pets=(()=>{
   const QM=new Map();
   function pcols(sp,ex){const key=JSON.stringify(sp)+'|'+(ex.food||'')+(ex.bf?'b':'');let q=QM.get(key);if(q)return q;if(QM.size>30)QM.clear();
     const P=pal(sp),S=new Set(PXC);for(const v of Object.values(P))if(typeof v==='string')S.add(v.toLowerCase());for(const v of Object.values(P.far))S.add(v.toLowerCase());
+    const SPX=sp.k==='insan'?Object.values(spPal(sp)).map(v=>v.toLowerCase()):[];for(const v of SPX)S.add(v);
     if(ex.food)for(const v of FOODC[ex.food]||[])S.add(v);if(ex.bf)for(const v of BFC)S.add(v);
     const hx=[...S].filter(h=>/^#[0-9a-f]{6}$/.test(h)),K=a=>a[0]<<16|a[1]<<8|a[2];
     /* dış çizgi renkleri (zaten çizgi olanın dışına ikinci çizgi konmaz) + çizgisiz parçacıklar */
-    const ol=new Set(hx.map(h=>K(rgb(olc(h)))));ol.add(K(rgb('#1b1424')));for(const h of ['#b8afc6','#ffe58a'])ol.add(K(rgb(h)));
+    const ol=new Set(hx.map(h=>K(rgb(olc(h)))));ol.add(K(rgb('#1b1424')));for(const h of SPX)ol.add(K(rgb(h)));/* sprite kendi çizgisini taşır */for(const h of ['#b8afc6','#ffe58a'])ol.add(K(rgb(h)));
     q={cols:hx.map(rgb),m:new Map(),ol,om:new Map()};QM.set(key,q);return q}
   /* her saydam pikselin yanında dolu (çizgi olmayan) piksel varsa → o rengin koyusu: kesintisiz 1 piksel dış çizgi */
   function edge(d,w,h,q){const A=new Uint8Array(w*h);for(let i=0;i<w*h;i++)A[i]=d[i*4+3]?1:0;

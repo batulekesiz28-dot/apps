@@ -356,3 +356,11 @@ html.uk:is([data-lk-ui=cam],[data-lk-ui=neu],[data-lk-ui=piksel],[data-lk-ui=pas
 /* balonun kendi yazı rengine bağlanan parçalar: durum yazıları (✅/❌ anlamı taşır) ve alıntıdaki kişi rengi (satır içi renk) */
 :is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b :is(.cl-ap,.cl-ap.ok,.cl-ap.red,.cl-ap.sk,.sk-en.ld){color:var(--ink)}
 :is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b .ch-rp b{color:var(--ink)}
+/* 2026-12-12 ekran geçişi (View Transitions, index.html hashchange): sadece ana alan (#app; adı yalnız geçiş sırasında verilir — kalıcı olsa cam efektleri arka planı bulandıramazdı) değişir; kenar çubuğu ve arka plan sabit kalır */
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(tp-main){animation:tpVtO .14s ease-in both}
+::view-transition-new(tp-main){animation:tpVtI .26s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(tp-main){animation-duration:.26s}
+@keyframes tpVtO{to{opacity:0}}
+@keyframes tpVtI{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

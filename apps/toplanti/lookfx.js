@@ -415,6 +415,11 @@ const LookFX=(()=>{
     /* 2026-12-10 (kullanıcı: “tıklayınca çıkan animasyonlar çok kötü”): çift halka + saçılan kıvılcım havai fişeği kaldırıldı.
        Yerine dokunduğun yerde kısa, yumuşak bir ışık (halka/çizgi yok) + sahnenin kendi doğal tepkisi (SC[ad].click). */
     S.fx=(S.fx||[]).filter(f=>f.soft).slice(-3);S.fx.push({soft:1,x,y,R:Math.min(90,Math.min(S.w,S.h)*.12),t:0,T:.6,c:P.acc,a:P.light?.22:.32});try{SC[S.n].click?.(S,x,y,k)}catch(e){console.warn('lookfx',e)}}kick()}
+  /* 🔊 müzik ritmi (look.js AU): vuruşta sahnenin kendi tepkisi (yumuşak) + merkezde kısa ışık; ses seviyesi sahneyi hızlandırır */
+  let AUL=0;function level(l){AUL=Math.max(0,Math.min(1,+l||0));if(AUL)kick()}
+  function beat(k=.6){if(still())return;for(const S of H){if(S.thumb||!S.rect)continue;const x=S.w*(S.gx??(FOC.set?FOC.x:.5)),y=S.h*(S.gy??(FOC.set?FOC.y:.5));
+      S.fx=(S.fx||[]).filter(f=>f.soft).slice(-2);S.fx.push({soft:1,x,y,R:Math.min(S.w,S.h)*(.18+.14*k),t:0,T:.42,c:P.acc,a:(P.light?.12:.2)*k});
+      try{const sc=SC[S.n];if(sc.beat)sc.beat(S,k);else if(S.n==='galaksi')S.kv=(S.kv||0)+.8*k;else sc.click?.(S,x,y,k*.3)}catch(e){console.warn('lookfx',e)}}kick()}
   function hold(x,y){if(still())return;HD.on=1;HD.x=x;HD.y=y;HD.t0=performance.now();HD.em=0;kick()}
   function holdMove(x,y){if(HD.on){HD.x=x;HD.y=y}}
   function release(cancel){if(!HD.on)return 0;const k=hk(),ms=performance.now()-HD.t0;HD.on=0;if(!cancel&&ms<220)burst(HD.x,HD.y,0);return k} /* uzun basıştan sonra büyük halka patlaması yok */
@@ -430,7 +435,7 @@ const LookFX=(()=>{
       if(size(S)||S.pv!==PV||!S.ok){S.pv=PV;try{SC[S.n].init(S)}catch(e){console.warn('lookfx',e)}S.ok=1}
       const r=S.cv.getBoundingClientRect();S.rect=r;const on=!S.thumb&&S.mx_on&&M.t&&now-M.t<8000;S.mon=on;S.px=on?M.x-r.left:S.w/2;S.py=on?M.y-r.top:S.h/2;
       const tx=on?(M.x/innerWidth-.5):0,ty=on?(M.y/innerHeight-.5):0;S.mx+=(tx-S.mx)*Math.min(1,dt*2);S.my+=(ty-S.my)*Math.min(1,dt*2);
-      try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,sdt,t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}}catch(e){console.warn('lookfx',e);H.delete(S)}}
+      try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,S.thumb?sdt:sdt*(1+AUL*1.4),t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}}catch(e){console.warn('lookfx',e);H.delete(S)}}
     if(st){for(const S of H)if(S.done)H.delete(S)}
     if(H.size&&!document.hidden)raf=requestAnimationFrame(tick)}
   const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
@@ -445,5 +450,5 @@ const LookFX=(()=>{
   function setObs(a){OB=Array.isArray(a)?a:[]}
   /* r artık küçülebilir (boşluk darsa sahne de küçülür), a = yer yoksa soluklaşma (look.js layoutFX boş kare bulucu) */
   function focus(f){if(!f){FOC.set=0;FOC.a=1;return}FOC.x=clamp(f.x,.04,.96);FOC.y=clamp(f.y,.06,.94);FOC.r=clamp(f.r,.1,.75);FOC.a=clamp(f.a??1,.5,1);FOC.set=1}
-  return{mount,burst,hold,holdMove,release,holding:()=>!!HD.on,obs:setObs,focus,pal,has:n=>!!SC[n],op:n=>SC[n]?.op??1,kick}})();
+  return{mount,burst,beat,level,hold,holdMove,release,holding:()=>!!HD.on,obs:setObs,focus,pal,has:n=>!!SC[n],op:n=>SC[n]?.op??1,kick}})();
 window.LookFX=LookFX;

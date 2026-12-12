@@ -11629,5 +11629,55 @@
     "text": "Toplantı Denetçisi (audit/toplanti.js) bu ortamda Firebase engelli olduğu için çalışmadı (önceden de aynı)"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T15:55:00+03:00",
+  "change": "Toplantı: mini karakter attığın görselin aynısı oldu, giriş artık kendiliğinden düşmüyor, grubu kuran yönetici, atılan kişi üstten de kalkar, görüşmeden çıkınca sohbete dönüş, kendi fotoğrafın ve müziğe göre oynayan arka plan, FPS sayacı, ekran geçiş animasyonları",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Bir saat sonra oturum sunucuda sessizce bitiyor, “giriş yap / sunucu kabul etmedi” hataları çıkıyordu",
+    "fix": "Oturum bitmeden tazeleniyor, reddedilen istek tazelenip yeniden deneniyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Açılışta bağlantı kopuksa hemen “Giriş yap” görünüyordu",
+    "fix": "“Bağlanıyor…” kalıp yeniden deniyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Mini karakter örnek görsele benzemiyordu (mavi palto, oranlar yanlış)",
+    "fix": "Elle çizilmiş piksel sprite, eski varsayılan renkler göçürüldü"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Gruptan atılan kişi üstteki profil resimlerinde kalıyordu",
+    "fix": "Atılanlar üye listelerinden çıkarılıyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Tanıtım filmi kapalıyken “Hemen başla” ve “Tekrar izle” görünmez ama tıklanabilir (önceden de vardı)"
+   }
+  ]
  }
 ]

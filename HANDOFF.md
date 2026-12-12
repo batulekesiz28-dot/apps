@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: 6 madde — menüler, geri tuşu, medya, geçmiş kartı, misafir onayı)
-**Son commit:** Toplantı 2026.12.12.03 — mesaj gelince menü kapanmaz, geri tuşu pop'u kapatır, sağ tık zemini hemen, medya tüm sohbetler + eski, 📜 geçmiş aynı sohbette, misafir onayı (`ONAYMS`)
+**Son güncelleme:** 2026-12-12 (Toplantı: yeni piksel karakter, oturum tazeleme, grup yöneticisi, fotoğraf/müzik arka plan, FPS)
+**Son commit:** Toplantı 2026.12.12.04 — karakter elle çizilmiş sprite (`drawSpr`), cfs.js oturum tazeleme, grubu kuran yönetici (ctl `O`), atılan üstten düşer, görüşme sonu son sohbete, Kişiselleştir: fotoğraf + müzik ritmi + FPS, ekran geçişleri
+- **Açık (bu iş):** Oturum tazeleme gerçek Cloudflare sunucusunda denenmedi (sadece sahte soketle); kullanıcı yine “giriş istiyor” derse konsolda `CFS.errs`. Eski gruplarda yönetici = ilk mesajı yazan Google hesabı (misafirse kimse). Müzik ritmi her açılışta yeniden başlatılır (tarayıcı izni).
+**Önceki commit:** Toplantı 2026.12.12.03 — menüler açık kalır, geri tuşu, medya tüm sohbetler, geçmiş aynı sohbette, misafir onayı
 **Önceki commit:** Toplantı 2026.12.12.02 — paint(force) artık kaydırmaz (`V.toEnd`)
 - **Açık (bu iş):** “Mesaj büyütme her seferinde ana menüye atıyor” birebir yakalanamadı; bulunan tek yol (telefonda Sohbet görünümü/yazı boyutu açıkken geri tuşu) düzeltildi. Kullanıcı tekrar görürse hangi düğmeye bastığını sor. Misafir isteği yöneticiye telefon bildirimi göndermiyor (sadece uygulamada liste + toast).
 **Önceki commit:** Toplantı Cloudflare geçişi (relay.json db:1), kolay.ps1 tek satır kurulum

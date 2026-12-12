@@ -33,6 +33,21 @@ const CFS=(()=>{
 
   function make(url,opt={}){
     let ws=null,ready=false,seq=0,lseq=0,auto=0,retry=0,timer=null,uid=null,closed=false;
+    /* oturum tazeleme (2026-12-12, “sürekli giriş istiyor / sunucu hataları”): Firebase jetonu 1 saatte biter, sunucu o soketteki kimliği sessizce düşürür
+       → sonraki okuma/yazmalar “izin yok” alıyordu. Artık: bitmeden 4 dk önce aynı sokette yeniden tanıtılır; “izin yok” gelirse ve elde giriş jetonu varsa
+       (süre dolmuş, sunucu jetonu o an doğrulayamamış ya da giriş açılışta sokete yetişmemiş) önce yeniden tanıtılır, istek BİR kez daha gönderilir. */
+    let hiTok='',tExp=0,rt=null,reTry=0,reP=null;
+    const jexp=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000||0}catch{return 0}};
+    function arm(tok,u){clearTimeout(rt);hiTok=tok||'';tExp=tok?jexp(tok):0;if(!tok){reTry=0;return}
+      if(!u){if(reTry<6)rt=setTimeout(()=>reauth(true),Math.min(30e3,1500*2**reTry++));return}
+      reTry=0;if(tExp)rt=setTimeout(()=>reauth(true),Math.max(5e3,tExp-Date.now()-4*60e3))}
+    function reauth(force){if(reP)return reP;if(!ws||!ready)return Promise.resolve(false);
+      return reP=(async()=>{let tok='';try{tok=(await opt.token?.(force))||''}catch{}
+        if(!tok||!ready)return false;const i=++seq;
+        return await new Promise(res=>{const to=setTimeout(()=>{REQ.delete(i);res(false)},8000);
+          REQ.set(i,{o:{op:'hi'},res:r=>{clearTimeout(to);uid=r?.uid||null;arm(tok,uid);res(!!uid)},rej:()=>{clearTimeout(to);res(false)}});send({i,op:'hi',tok})})})().finally(()=>{reP=null})}
+    /* “izin yok” girişten mi? elde jeton var ve (soket misafir | jeton farklı | süresi bitiyor) */
+    async function authStale(){if(!opt.token)return false;let t='';try{t=(await opt.token())||''}catch{}return!!t&&(!uid||t!==hiTok||(tExp&&Date.now()>tExp-5*60e3))}
     const REQ=new Map();/* i → {o,res,rej,to} */const OUT=[];/* hazır olmadan gönderilecekler */
     const LIS=new Map();/* lid → dinleyici */const PEND=[];/* iyimser yazmalar {id,ws,t} */
     const send=o=>{try{ws.send(JSON.stringify(o));return true}catch{return false}};
@@ -41,7 +56,7 @@ const CFS=(()=>{
     function conn(){if(closed||ws&&ws.readyState<2)return;clearTimeout(timer);ready=false;
       let me;try{me=ws=new WebSocket(url)}catch{return later()}
       me.onopen=async()=>{if(ws!==me)return;let tok='';try{tok=(await opt.token?.())||''}catch{}
-        const i=++seq;REQ.set(i,{o:{op:'hi'},res:r=>{uid=r?.uid||null;ready=true;retry=0;
+        const i=++seq;REQ.set(i,{o:{op:'hi'},res:r=>{uid=r?.uid||null;ready=true;retry=0;arm(tok,uid);
           resub();
           /* yanıt gelmemiş istekler (kopan bağlantıdakiler dahil) yeniden */
           const ids=new Set(OUT.splice(0));for(const [k,r] of REQ)if(r.o.op!=='hi'&&(ids.has(k)||r.sent))ids.add(k);
@@ -50,8 +65,12 @@ const CFS=(()=>{
       me.onmessage=e=>{if(ws!==me)return;let m;try{m=JSON.parse(e.data)}catch{return}
         if(m.op==='snap'){const l=LIS.get(m.lid);if(l)l.srv(m);return}
         if(m.op==='resub'){resub();return}
-        if(m.i<0){const l=LIS.get(-m.i);if(l&&m.r!==undefined)l.full(m.r);else if(l&&m.err){l.on=false;LIS.delete(l.lid);l.ecb?.(err(m.err))}return}
-        const r=REQ.get(m.i);if(!r)return;if(m.i&&r.o.op==='listen'&&m.r!==undefined){const l=LIS.get(r.o.lid);if(l)l.full(m.r)}
+        if(m.i<0){const l=LIS.get(-m.i);if(l&&m.r!==undefined){l.re=0;l.full(m.r)}else if(l&&m.err){
+            if(/permission-denied|unauthenticated/.test(m.err)&&!l.re){l.re=1;authStale().then(st=>st?reauth(true):false).then(ok=>{if(ok&&l.on&&ready)send({op:'listen',lid:l.lid,q:l.q,i:-l.lid});else if(l.on){l.on=false;LIS.delete(l.lid);l.ecb?.(err(m.err))}});return}
+            l.on=false;LIS.delete(l.lid);l.ecb?.(err(m.err))}return}
+        const r=REQ.get(m.i);if(!r)return;
+        if(m.err&&/permission-denied|unauthenticated/.test(m.err)&&!r.re&&r.o.op!=='hi'){r.re=1;/* önce oturumu tazele, sonra aynı isteği bir kez daha */
+          authStale().then(st=>st?reauth(true):false).then(ok=>{if(REQ.get(m.i)!==r)return;if(ok&&ready){send(r.o);return}REQ.delete(m.i);clearTimeout(r.to);r.rej(err(m.err))});return}if(m.i&&r.o.op==='listen'&&m.r!==undefined){const l=LIS.get(r.o.lid);if(l)l.full(m.r)}
         REQ.delete(m.i);clearTimeout(r.to);if(m.err){ERR.push([Date.now(),m.err,r.o.op,r.o.path||r.o.q?.path||r.o.ws?.map(w=>w.t+':'+w.path).join(',')||'']);if(ERR.length>40)ERR.shift();r.rej(err(m.err))}else r.res(m.r)};
       me.onclose=()=>{if(ws!==me)return;ready=false;for(const r of REQ.values())if(r.o.op!=='hi')r.sent=1;for(const [k,r] of REQ)if(r.o.op==='hi')REQ.delete(k);later()};
       me.onerror=()=>{}}
@@ -59,7 +78,9 @@ const CFS=(()=>{
     function resub(){for(const l of LIS.values())if(l.on&&l.got)send({op:'listen',lid:l.lid,q:l.q,i:-l.lid})}
     function later(){if(closed)return;clearTimeout(timer);const d=Math.min(10000,400*2**retry++)*(0.7+Math.random()*.6);timer=setTimeout(conn,d)}
     if(typeof addEventListener==='function'){addEventListener('online',()=>{retry=0;if(!ws||ws.readyState>1)conn()});
-      addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(!ws||ws.readyState>1)){retry=0;conn()}})}
+      addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(!ws||ws.readyState>1){retry=0;conn()}
+        /* arkadaki sekmede zamanlayıcı gecikmiş olabilir: jeton bitmek üzereyse hemen tazele */
+        else if(ready&&hiTok&&tExp&&Date.now()>tExp-5*60e3)reauth(true)})}
     /* dinlemeye cevap: sunucu ilk sonucu (listen yanıtı) ya da farkları (snap) yollar */
     function listener(q,cb,ecb,meta){const lid=++lseq;let base=q.kind==='doc'?null:new Map(),ids=[],prev=null,prevJ='',dead=false;
       const l={lid,q,on:true,ecb,
@@ -118,8 +139,8 @@ const CFS=(()=>{
         try{await W(wl,pre);return v}catch(e){if(e.code!=='aborted'||n>=4)throw e;await new Promise(r=>setTimeout(r,60+Math.random()*200))}}}
     const fs={collection:p=>colRef(p),doc:p=>docRef(p),batch,runTransaction,enablePersistence:async()=>{},settings(){},
       /* giriş değişti / jeton yenilendi: sunucuya yeniden tanıt (dinlemeler yeni izinle yeniden kurulur) */
-      rehi(){const o=ws;ws=null;ready=false;try{o?.close(4000,'rehi')}catch{}for(const r of REQ.values())if(r.o.op!=='hi')r.sent=1;conn()},
-      get uid(){return uid},get online(){return ready},ping:()=>req({op:'ping'},8000),close(){closed=true;clearTimeout(timer);try{ws?.close()}catch{}}};
+      rehi(){clearTimeout(rt);const o=ws;ws=null;ready=false;try{o?.close(4000,'rehi')}catch{}for(const r of REQ.values())if(r.o.op!=='hi')r.sent=1;conn()},
+      get uid(){return uid},reauth,get online(){return ready},ping:()=>req({op:'ping'},8000),close(){closed=true;clearTimeout(timer);try{ws?.close()}catch{}}};
     conn();return fs}
   return{make,Timestamp,FieldValue,errs:ERR}})();
 if(typeof module!=='undefined')module.exports=CFS;

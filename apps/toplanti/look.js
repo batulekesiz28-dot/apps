@@ -100,7 +100,8 @@ const Look=(()=>{
     const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
     if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;
       if(isFx(cfg.anim)){l.className='lkbg a-fx';l.innerHTML='<canvas></canvas><b class="lk-scr"></b>';const cv=l.firstChild;cv.style.setProperty('--o-fx',LookFX.op(cfg.anim));FXH=LookFX.mount(cv,cfg.anim,fxo())}
-      else{l.className='lkbg a-'+cfg.anim;l.innerHTML=(pt?parts(cfg.anim):'')+'<b class="lk-hz"></b><b class="lk-scr"></b>'}}
+      else{l.className='lkbg a-'+cfg.anim;l.innerHTML=(cfg.anim==='foto'?'<i class="lk-ph"></i>':pt?parts(cfg.anim):'')+'<b class="lk-hz"></b><b class="lk-scr"></b>'}}
+    if(cfg.anim==='foto'){const ph=l.querySelector('.lk-ph'),u=bgImg();if(ph&&ph._u!==u){ph._u=u;ph.style.backgroundImage=u?`url("${u}")`:''}}
     else if(FXH){FXH.set(fxo());LookFX.kick()}}
   /* kar / kabarcık: tane sayısı yoğunluğa, hız ayara göre (rastgele yer, boy, süre) */
   function parts(a){const n=Math.round(10*(cfg.ad??1)),sp=cfg.as??1,R=Math.random;let h='';
@@ -184,8 +185,55 @@ const Look=(()=>{
     <div class="lk-brc"><div class="lk-brt"><span>Soldaki kare zar zor görünsün</span><b class="lk-brv">${brPct(cfg.br)}</b></div>
     <input type="range" class="lk-br" data-lk="br" min="0.7" max="1.3" step="0.02" value="${cfg.br}" aria-label="Parlaklık"><div class="lk-brl"><small>Daha koyu</small><button type="button" class="lnk" data-lk="br0"${(+cfg.br||1)===1?' hidden':''}>Sıfırla</button><small>Daha parlak</small></div></div></div>`;
   const aBtn=([k,n],fx,x)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}${x&&cfg.anim!==k?' lk-x':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
+  /* 📷 kendi fotoğrafın arka plan (2026-12-12, kullanıcı: “dışarıdan istediğimiz fotoğrafı arka plan yap”): cihazda kalır (toplanti:bgimg, en çok 1920 px JPEG),
+     cfg.anim='foto'. Belirginlik/bulanıklık/yazı zemini ayarları aynen çalışır; hareket açıksa çok yavaş yakınlaşıp kayar (Ken Burns). */
+  const bgImg=()=>{try{return localStorage.getItem('toplanti:bgimg')||''}catch{return''}};
+  const secPhoto=()=>{const u=bgImg();return`<div class="lk-phw"><b class="lk-sub">Kendi fotoğrafın</b><div class="lk-phr">
+      ${u?`<button type="button" class="lk-a${cfg.anim==='foto'?' on':''}" data-lk="anim" data-v="foto" aria-pressed="${cfg.anim==='foto'}"><i class="lkbg mini a-foto"><i class="lk-ph" style="background-image:url('${u}')"></i></i><span>Fotoğrafım</span></button>`:''}
+      <label class="btn sec lk-phb" tabindex="0" role="button">📷 ${u?'Başka fotoğraf':'Fotoğraf seç'}<input type="file" accept="image/*" data-lk="bgimg" hidden></label>
+      ${u?`<button type="button" class="lnk" data-lk="bgx">Kaldır</button>`:''}</div><small class="lk-how">Bilgisayarından ya da telefonundan bir fotoğraf seç; buraya sürükleyip bırakabilir ya da yapıştırabilirsin (Ctrl+V). Sadece bu cihazda kalır.</small></div>`};
+  function bgPick(file){if(!file||!/^image\//.test(file.type||'')){toast2('Bu bir fotoğraf değil');return}const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{URL.revokeObjectURL(url);let d='';for(const [mx,q] of [[1920,.85],[1440,.78],[1080,.7]]){const k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);
+        try{localStorage.setItem('toplanti:bgimg',d);set({anim:'foto'});toast2('🖼️ Arka plan fotoğrafın oldu');return}catch{}}
+      toast2('Fotoğraf çok büyük, kaydedilemedi')};
+    im.onerror=()=>{URL.revokeObjectURL(url);toast2('Fotoğraf açılamadı')};im.src=url}
+  /* Kişiselleştir açıkken fotoğraf sürükle-bırak / yapıştır */
+  document.addEventListener('dragover',e=>{if(e.target.closest?.('.lk-set')&&[...(e.dataTransfer?.items||[])].some(i=>i.type.startsWith('image/'))){e.preventDefault()}});
+  document.addEventListener('drop',e=>{if(!e.target.closest?.('.lk-set'))return;const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();bgPick(f)}});
+  document.addEventListener('paste',e=>{if(!document.querySelector('.lk-set')||e.target.closest?.('input,textarea,[contenteditable]'))return;const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();bgPick(f)}});
+  /* 🔊 müziğe göre oynasın (2026-12-12, kullanıcı: “hoparlörümü algılasın, arkadaki canlı galaksi ritimle oynasın”): bilgisayar sesi (ekran paylaşımında
+     “sistem sesini paylaş”, Chrome/Edge) ya da mikrofon. Bas enerjisi → vuruş: sahne kendi tıklama tepkisini verir (galaksi döner/parlar) + arka plan hafifçe nabız atar;
+     ses seviyesi sahnenin hızını artırır. Ses hiçbir yere gönderilmez; sadece bu sekmede ölçülür. Hareket kapalıysa çalışmaz. */
+  const AU={on:'',st:null,ctx:null,an:null,raf:0,avg:0,lb:0,env:0,lv:0};
+  const secAu=()=>`<div class="lk-auw"><b class="lk-sub">Müziğe göre oynasın</b><div class="lk-phr">${AU.on?`<span class="lk-aul" aria-live="polite"><i class="lk-aud" aria-hidden="true"></i>${AU.on==='sys'?'Bilgisayar sesi dinleniyor':'Mikrofon dinleniyor'}</span><button type="button" class="btn sec" data-lk="au0">Durdur</button>`
+      :`<button type="button" class="btn sec" data-lk="au" data-v="sys" data-tip="Paylaşım penceresinde bir sekme ya da ekran seç, “Sistem sesini paylaş”ı aç">🔊 Bilgisayar sesi</button><button type="button" class="btn sec" data-lk="au" data-v="mic">🎤 Mikrofon</button>`}</div>
+      <small class="lk-how">Çalan müziğin ritmiyle arka plan (özellikle Galaksi) nabız atar, vuruşlarda parlar. Bilgisayar sesi: açılan pencerede ekranı/sekmeyi seç ve <b>sistem sesini paylaş</b>ı işaretle.</small></div>`;
+  async function auStart(m){auStop(1);let st;
+    try{if(m==='sys'){st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:false},systemAudio:'include',selfBrowserSurface:'include'});
+        st.getVideoTracks().forEach(t=>t.stop());if(!st.getAudioTracks().length){toast2('Ses gelmedi — paylaşırken “sistem sesini paylaş”ı işaretle ya da Mikrofon’u dene');return}}
+      else st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    catch(e){toast2(/NotAllowed|Permission/.test(e?.name||'')?'İzin verilmedi':'Ses alınamadı');return}
+    const C=new (window.AudioContext||window.webkitAudioContext)(),src=C.createMediaStreamSource(new MediaStream(st.getAudioTracks())),an=C.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.55;src.connect(an);
+    Object.assign(AU,{on:m,st,ctx:C,an,avg:0,lb:0,env:0,lv:0,buf:new Uint8Array(an.frequencyBinCount)});st.getAudioTracks()[0].addEventListener('ended',()=>auStop());
+    document.documentElement.classList.add('lk-au');auLoop();repaint();toast2(m==='sys'?'🔊 Müzik dinleniyor — arka plan ritimle oynayacak':'🎤 Ortam sesi dinleniyor')}
+  function auStop(quiet){cancelAnimationFrame(AU.raf);AU.raf=0;try{AU.st?.getTracks().forEach(t=>t.stop())}catch{}try{AU.ctx?.close()}catch{}const was=AU.on;Object.assign(AU,{on:'',st:null,ctx:null,an:null});
+    document.documentElement.style.setProperty('--lk-bt',0);document.documentElement.classList.remove('lk-au');try{window.LookFX?.level?.(0)}catch{}if(was&&!quiet)repaint()}
+  function auLoop(){AU.raf=requestAnimationFrame(auLoop);if(!AU.an||document.hidden)return;const b=AU.buf,a=AU.an;a.getByteFrequencyData(b);
+    /* bas: ~40–180 Hz (örnekleme 48k, 1024 → kutu ≈ 47 Hz) */const hz=AU.ctx.sampleRate/a.fftSize;let lo=0,n=0,all=0;for(let i=1;i<b.length;i++){const f=i*hz;if(f<180&&f>35){lo+=b[i];n++}if(f<5000)all+=b[i]}
+    lo=n?lo/n/255:0;all=all/(5000/hz)/255;AU.avg=AU.avg*.96+lo*.04;AU.lv=AU.lv*.85+all*.15;const now=performance.now();
+    if(lo>.18&&lo>AU.avg*1.28&&now-AU.lb>210){AU.lb=now;const k=Math.min(1,(lo-AU.avg)*3+.35);AU.env=Math.max(AU.env,k);if(!RM())try{window.LookFX?.beat?.(k)}catch{}}
+    AU.env*=.9;if(!RM()){document.documentElement.style.setProperty('--lk-bt',AU.env.toFixed(3));try{window.LookFX?.level?.(Math.min(1,AU.lv*2.2))}catch{}}}
+  /* ⏱ FPS sayacı (kullanıcı 2026-12-12): Diğer → açılır; sağ alt köşede küçük, tıklanmaz rozet. Kapalıyken hiçbir döngü çalışmaz. */
+  const FP={raf:0,n:0,t0:0,el:null};
+  function fpsOn(on){cancelAnimationFrame(FP.raf);FP.raf=0;if(!on){FP.el?.remove();FP.el=null;return}
+    if(!FP.el){FP.el=document.createElement('div');FP.el.className='lk-fps';FP.el.setAttribute('aria-hidden','true');FP.el.textContent='— FPS';document.body.append(FP.el)}
+    FP.n=0;FP.t0=performance.now();const tick=now=>{FP.raf=requestAnimationFrame(tick);FP.n++;const d=now-FP.t0;if(d>=500){const f=Math.round(FP.n*1000/d);FP.n=0;FP.t0=now;FP.el.textContent=f+' FPS';FP.el.dataset.q=f>=50?'ok':f>=30?'mid':'low'}};FP.raf=requestAnimationFrame(tick)}
+  const secFps=()=>`<div class="lk-tg"><span>FPS sayacı<small>Ekranın saniyede kaç kare çizdiğini sağ altta gösterir (60 = akıcı)</small></span><button type="button" class="sw" role="switch" data-lk="fps" aria-checked="${!!cfg.fps}" aria-label="FPS sayacı"></button></div>`;
+  function repaint(){if($('.lk-set'))paintSet($('.lk-set'))}
   const secAnim=(full)=>`<div class="lk-anw${MORE?' more':''}">${window.LookFX?`<b class="lk-sub">Canlı sahneler</b><div class="lk-an">${FX.map((x,i)=>aBtn(x,1,i>=TOP)).join('')}</div><b class="lk-sub">Sade</b>`:''}<div class="lk-an">${ANIM.map(x=>aBtn(x,0,!SADE_TOP.includes(x[0]))).join('')}</div>
     <button type="button" class="lnk lk-more" data-lk="more" aria-expanded="${MORE}">${MORE?'Daha az göster':'Daha fazla göster'}</button></div>
+    ${full?secPhoto()+secAu():''}
     ${full&&cfg.anim?`<div class="lk-ctl">
       <label><span>Belirginlik</span><input type="range" data-lk="ao" min="0.2" max="1" step="0.05" value="${cfg.ao??1}" aria-label="Arka planın belirginliği"></label>
       <label><span>Yazı zemini</span><input type="range" data-lk="rp" min="0" max="1" step="0.02" value="${cfg.rp??.5}" aria-label="Yazıların arkasındaki buzlu zemin"></label>
@@ -199,7 +247,7 @@ const Look=(()=>{
   const secPack=()=>`<div class="lk-pk">${PACKS.map(([k,n,o])=>{const P=PRE.find(x=>x[0]===(o.p||cfg.p))||pre(),on=['ff','rd','bs','bb'].every(x=>(cfg[x]||'')===(o[x]||''))&&(!o.anim||cfg.anim===o.anim);
       return`<button type="button" class="lk-pc${on?' on':''}" data-lk="pack" data-v="${k}" aria-pressed="${on}" style="--tb:${P[2]};--ta:${P[3]};font-family:${pvf(fam(o.ff))}var(--fontT)" data-rd="${o.rd||''}" data-bs="${o.bs||''}"><i><b>Aa</b><em></em></i><span>${n}</span></button>`}).join('')}</div>`;
   /* önizlemenin arkasında seçili hareketli arka plan (canlı) — “sohbetlerinin arkasında böyle görünür” */
-  const pvBg=()=>!cfg.anim?'':`<div class="lk-pvbg" style="opacity:${cfg.ao??1}">${isFx(cfg.anim)?`<canvas data-fx="${cfg.anim}"></canvas>`:`<div class="lkbg a-${cfg.anim}">${cfg.anim==='kar'||cfg.anim==='kabarcik'?parts(cfg.anim):''}</div>`}</div>`;
+  const pvBg=()=>!cfg.anim?'':`<div class="lk-pvbg" style="opacity:${cfg.ao??1}">${cfg.anim==='foto'?`<div class="lkbg a-foto"><i class="lk-ph" style="background-image:url('${bgImg()}')"></i></div>`:isFx(cfg.anim)?`<canvas data-fx="${cfg.anim}"></canvas>`:`<div class="lkbg a-${cfg.anim}">${cfg.anim==='kar'||cfg.anim==='kabarcik'?parts(cfg.anim):''}</div>`}</div>`;
   /* her bölümün altındaki küçük canlı örnek: ayar değişince hemen görünür */
   const mini=(note='')=>`<div class="lk-mini" aria-hidden="true">${pvBg()}<p class="lk-pvb">Akşam görüşelim mi? 🎮</p><p class="lk-pvb me">Olur, 9'da arıyorum!</p><span class="btn pri sm">Katıl</span>${note?`<small>${note}</small>`:''}</div>`;
   const how=(w,t)=>`<p class="lk-how"><b>${w}</b> ${t}</p>`;
@@ -234,7 +282,7 @@ const Look=(()=>{
       ${sec('gr','Köşeler',segOf('rd',RDS))}${sec('gr','Düğme stili',secBtn())}${sec('gr','Mesaj balonun',secBub(),'<p class="lk-how">Sadece senin gönderdiğin mesajlar.</p>')}
       ${sec('ap','Hareketli arka plan',secAnim(1),'<p class="lk-how">Boş bir yere dokun → patlar; <b>basılı tut</b> → enerji dolar, bırakınca büyük patlama.</p>')}
       ${sec('dg2','Parlaklık',secBr(),'<p class="lk-how">Soldaki kare zar zor görünene kadar kaydır. Sol alttaki ☀ düğmesinden de hızlıca ayarlarsın.</p>')}
-      ${sec('dg2','Dil · Language',secLang())}${sec('dg2','Araç çubukları',secTb())}
+      ${sec('dg2','Performans',secFps())}${sec('dg2','Dil · Language',secLang())}${sec('dg2','Araç çubukları',secTb())}
       <section class="lk-s" data-tab="dg2"><button type="button" class="btn sec" data-lk="onb">✨ Kurulumu yeniden göster</button> <button type="button" class="btn sec" data-lk="news">📰 Yenilikler</button></section></div></div></div>`;
     try{Chat.tb.wire(el)}catch{}thumbs(el);const sc=el.closest('.st-p,.sh-b,main');if(sc&&sy!=null)sc.scrollTop=sy}
   function tabGo(v){LT=v;try{sessionStorage.setItem('toplanti:lkt',v)}catch{}const w=$('.lk-set .lk-set')||$('.lk-set');if(!w)return;
@@ -243,12 +291,16 @@ const Look=(()=>{
     if(v==='ap')thumbs(w);$('.lk-nav [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:RM()?'auto':'smooth'})}
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
     if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
-    if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();return}}
+    if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();return}
+    if(k==='bgimg'){bgPick(t.files?.[0]);t.value=''}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
     else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='more'){MORE=!MORE;const w=t.closest('.lk-anw');w?.classList.toggle('more',MORE);t.textContent=MORE?'Daha az göster':'Daha fazla göster';t.setAttribute('aria-expanded',MORE)}else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
-    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true)}
+    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
+    else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
+  document.addEventListener('change',e=>{if(e.target.matches?.('[data-lk=bgimg]'))onInput(e)});
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.lk-phb')){e.preventDefault();e.target.querySelector('input')?.click()}});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});
 
   /* ── ilk açılış: oyun tarzı kurulum ── */
@@ -295,5 +347,6 @@ const Look=(()=>{
       put('toplanti:onb',1);if(!RM())bg.animate([{opacity:1},{opacity:0}],{duration:240}).finished.then(()=>bg.remove());else bg.remove();
       try{if(typeof People!=='undefined'&&!location.hash)People.home()}catch{}})}
   apply();document.addEventListener('DOMContentLoaded',()=>{apply();setTimeout(()=>{if(!/oda=|bitti/.test(location.hash))onboard()},900)});
-  return{apply,set,get cfg(){return cfg},settings:paintSet,onboard,sunEl,PRE,ANIM}})();
+  if(cfg.fps)setTimeout(()=>fpsOn(true),0);
+  return{apply,set,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM}})();
 window.Look=Look;

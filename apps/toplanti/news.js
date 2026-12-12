@@ -10,6 +10,16 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.04',d:'12 Aralık 2026',t:'Yeni mini karakter, grup yöneticisi, fotoğraflı ve müzikli arka plan',items:[
+      ['🧣','Mini karakter baştan çizildi','Attığın karakterin aynısı: büyük dikenli saç, kırmızı atkı (ucu rüzgârda dalgalanır), koyu palto, botlar. Yürürken adım atar, oturur, uzanıp uyur, el sallar, göz kırpar. Eski mavi paltolu karakterin de kendiliğinden bu renklere geçti.'],
+      ['🔐','Giriş artık düşmüyor','Bir saat sonra oturum sessizce bitiyor, “giriş yap / sunucu kabul etmedi” hataları çıkıyordu. Artık oturum arkada kendiliğinden tazelenir; bir istek reddedilirse önce tazelenip yeniden denenir. Açılışta bağlantı kopuksa “Giriş yap” yerine “Bağlanıyor…” kalır.'],
+      ['👑','Grubu kuran yöneticidir','Yeni grubu kuran kişi o grubun yöneticisi olur: kişiyi gruptan atar, mesajı herkesten kaldırır, grubu kapatır. Üye listesinde 👑 ile görünür.'],
+      ['🚪','Atılan kişi üstten de kalkar','Gruptan atılan kişi sohbetin üstündeki profil resimlerinden ve “X ve sen” yazısından da silinir.'],
+      ['↩️','Görüşmeden çıkınca sohbete dön','Görüşmeden çıkınca bitiş ekranı yerine en son açık olan sohbete dönersin; süre ve “Yeniden katıl” küçük bildirimde.'],
+      ['🖼️','Kendi fotoğrafın arka plan','Kişiselleştir › Arka plan › Fotoğraf seç (sürükle-bırak ya da Ctrl+V de olur). Fotoğraf yavaşça yakınlaşıp kayar.'],
+      ['🔊','Müziğe göre oynayan arka plan','Kişiselleştir › Arka plan › Müziğe göre oynasın: bilgisayar sesini ya da mikrofonu dinler, galaksi ritimle nabız atar ve vuruşlarda parlar.'],
+      ['⏱','FPS sayacı','Kişiselleştir › Diğer › Performans: sağ altta saniyedeki kare sayısı.'],
+      ['✨','Daha akıcı geçişler','Ekranlar arasında yumuşak geçiş; Sohbetler/Gruplar/Arkadaşlar sekmesi değişince satırlar sırayla belirir.']]},
     {v:'2026.12.12.03',d:'12 Aralık 2026',t:'Menüler açık kalır, medya her sohbetten, misafir onayı',items:[
       ['📌','Mesaj gelince hiçbir şey kapanmaz','Biri yazınca açık olan sağ tık menüsü, + ve ⋯ menüleri artık kendiliğinden kapanmaz. Yeni gelen bildirime yanlışlıkla basınca da başka sohbete atılmazsın.'],
       ['↩️','Geri tuşu sohbetten çıkarmaz','Telefonda Sohbet görünümü (yazı boyutu) gibi küçük bir pencere açıkken geri tuşu önce o pencereyi kapatır, ana menüye atmaz.'],

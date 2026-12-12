@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: silme sonrası yumuşak kapanma)
-**Son commit:** Toplantı 2026.12.12.15 — silme efekti bitince satır yumuşak kapanır (`shut`, `V.dz`; ek 89).
+**Son güncelleme:** 2026-12-12 (Toplantı: GIF önbelleği)
+**Son commit:** Toplantı — GIF sonuçları cihazda önbellek (`kgif`/`kgif0`, `toplanti:gifc`), arama 600 ms (ek 88 sonu).
+- **Açık:** KLIPY anahtarı relay.json'da (kullanıcı ekledi). Production anahtarı (video) istenmedi → saatte 100 istek. Gerçek KLIPY API'siyle buradan denenemedi; kullanıcı GIF gelmiyor derse önce konsoldaki istek/cevaba bak.
 **Önceki commit:** Toplantı 2026.12.12.14 — GIF kaynağı KLIPY (ek 88).
 - **Açık:** KLIPY anahtarı kullanıcıda (panele yapıştıracak / relay.json `klipy`). Gerçek API ile HİÇ denenmedi. Onay alınca sınırsız anahtar.
 **Önceki commit:** Toplantı 2026.12.12.13 — her yerde animasyon `anim.js`+`anim.css` (ek 87).

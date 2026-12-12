@@ -11,6 +11,7 @@ const News=(()=>{
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
     {v:'2026.12.12.15',d:'12 Aralık 2026',t:'Silinen mesajın boşluğu yumuşak kapanır',items:[
+      ['🎞️','GIF’ler hafızada','Açtığın GIF kategorileri ve aramalar cihazında saklanıyor: tekrar açınca anında gelir, KLIPY’nin saatlik sınırı dolsa bile son sonuçlar görünür.'],
       ['🔥','Silme sonrası zıplama yok','Yanma, toz gibi silme efekti bitince boşluk artık birden kapanmıyor: üstteki mesajlar akarak yerine iniyor. “Benden sil” de aynı.']]},
     {v:'2026.12.12.14',d:'12 Aralık 2026',t:'GIF’ler artık KLIPY’den',items:[
       ['🎞️','KLIPY’ye geçtik','GIF’ler artık KLIPY’den geliyor (Tenor’u kuran ekibin ücretsiz GIF servisi). Arama, trend, kaydırınca devamı, kayıtlılar ve son gönderilenler aynen çalışıyor.'],

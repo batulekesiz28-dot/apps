@@ -842,10 +842,18 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const kparse=d=>{const l=Array.isArray(d)?d:Array.isArray(d?.data)?d.data:[];const o=l.filter(x=>x&&x.type!=='ad'&&x.file).map(x=>{const F=x.file,m=F.md||F.hd||F.sm||{},v=F.sm||F.xs||m,g=m.gif||{},pg=v.gif||g,pw=v.webp||pg;
       return{u:String(g.url||''),p:String(pw.url||g.url||''),w:+pg.width||+g.width||200,h:+pg.height||+g.height||150,t:String(x.title||''),id:String(x.slug||x.id||'')}}).filter(x=>/^https:\/\/(?:[\w-]+\.)*klipy\.com\//.test(x.u));
     o.nx=typeof d?.has_next==='boolean'?d.has_next:o.length>=20;return o};
-  async function kgif(q,off,sig,src){const s=src||await gsrc();if(!s)throw new Error('nokey');const qq=q?trEn(q)||q:'',pg=(off/24|0)+1;
+  async function kgif0(q,off,sig,src){const s=src||await gsrc();if(!s)throw new Error('nokey');const qq=q?trEn(q)||q:'',pg=(off/24|0)+1;
     if(s.srv){const R=await rlyUrl();const r=await fetch(`${R}/gif?q=${encodeURIComponent(qq)}&page=${pg}&cid=${kcid()}`,{signal:sig});if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('net');const j=await r.json();if(j.none){RG=false;put('toplanti:gifrly2',{ok:false,at:Date.now()});throw new Error('nokey')}return kparse(j.data)}
     const u=`${KB}${encodeURIComponent(s.k)}/gifs/${qq?'search':'trending'}?`+new URLSearchParams({...(qq?{q:qq}:{}),page:pg,per_page:24,format_filter:'gif',locale:'tr',content_filter:'medium',customer_id:kcid()});
     const r=await fetch(u,{signal:sig});if(r.status===401||r.status===403)throw new Error('key');if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('net');const j=await r.json();if(j&&j.result===false)throw new Error('key');return kparse(j.data)}
+  /* önbellek (test anahtarı saatte 100 istek — kullanıcı production için video çekmek istemedi): aynı arama/kategori/sayfa cihazda saklanır
+     (trend 2 saat, arama 3 gün, en çok 50 kayıt `toplanti:gifc`); sınır dolar ya da ağ giderse süresi geçmiş kayıt da gösterilir. */
+  const GC='toplanti:gifc',gcGet=()=>{const o=get(GC,{});return o&&typeof o==='object'?o:{}};
+  async function kgif(q,off,sig,src){const qq=q?trEn(q)||q:'',k=low(qq)+'|'+((off/24|0)+1),c=gcGet()[k],ttl=qq?2592e5:72e5,mk=e=>{const l=e.l.slice();l.nx=e.nx;return l};
+    if(c&&Date.now()-c.at<ttl)return mk(c);
+    try{const l=await kgif0(q,off,sig,src);const o=gcGet();o[k]={at:Date.now(),l:l.map(({u,p,w,h,t,id})=>({u,p,w,h,t:t.slice(0,60),id})),nx:l.nx};
+      const ks=Object.keys(o);if(ks.length>50)ks.sort((a,b)=>o[a].at-o[b].at).slice(0,ks.length-50).forEach(x=>delete o[x]);try{put(GC,o)}catch{}return l}
+    catch(e){if(c&&e.name!=='AbortError'&&e.message!=='key'&&e.message!=='nokey')return mk(c);throw e}}
   /* paylaşım sayacı (KLIPY): gönderilen GIF; sonucu beklenmez */
   async function kshare(id,q){if(!id)return;try{const s=await gsrc();if(!s?.k)return;fetch(`${KB}${encodeURIComponent(s.k)}/gifs/share/${encodeURIComponent(id)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q||'',customer_id:kcid()})}).catch(()=>{})}catch{}}
   const grc=()=>{const l=get('toplanti:gifrc',[]);return Array.isArray(l)?l.filter(x=>x&&isGif(x.u)):[]};
@@ -880,9 +888,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       catch(e){if(q!==S.seq||e.name==='AbortError')return;if(e.message==='key'&&gkey()){put('toplanti:klipy','');S.src=null;put0(keyCard(1))}else if(e.message==='nokey'){S.src=null;put0(keyCard())}
         else put0(e.message==='limit'?'<p>KLIPY sınırı doldu, biraz sonra tekrar dene.</p>':'<p>Yüklenemedi — internetini kontrol et.</p>')}}
     const pick=i=>{S.cat=i;put('toplanti:gifk',GCAT[i][2]);$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===i&&!S.q)))};
-    let dt=0;inp.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{S.q=inp.value.trim();$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===S.cat&&!S.q)));load()},350)});
+    let dt=0;inp.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{const v=inp.value.trim();if(v.length===1)return;S.q=v;$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===S.cat&&!S.q)));load()},600)});
     p.addEventListener('submit',async e=>{const f=e.target.closest('.ch-gkf');if(!f)return;e.preventDefault();const k=f.k.value.trim(),btn=$('button',f);if(!k){f.k.focus();return}btn.disabled=true;btn.textContent='Deneniyor…';
-      try{await kgif('',0,undefined,{k});put('toplanti:klipy',k);S.src={k};toast('GIF\'ler bağlandı ✓');load()}catch(err){btn.disabled=false;btn.textContent='Bağla';toast(err.message==='key'?'Anahtar geçersiz — tekrar kopyala':'Denenemedi — internetini kontrol et')}});
+      try{await kgif0('',0,undefined,{k});put('toplanti:klipy',k);S.src={k};toast('GIF\'ler bağlandı ✓');load()}catch(err){btn.disabled=false;btn.textContent='Bağla';toast(err.message==='key'?'Anahtar geçersiz — tekrar kopyala':'Denenemedi — internetini kontrol et')}});
     p.addEventListener('click',e=>{const t=e.target.closest('[data-gtg]');if(t){inp.value='';S.q='';pick(+t.dataset.gtg);load();return}
       const b=e.target.closest('[data-gif]');if(!b)return;const x={u:b.dataset.gif,p:b.dataset.gp,w:b.dataset.w,h:b.dataset.h};
       if(e.target.closest('[data-gst]')){e.preventDefault();const on=gsvToggle(x),st=$('[data-gst]',b);st.textContent=on?'★':'☆';st.classList.toggle('on',on);if(!on&&S.cat===1&&!S.q)b.remove();return}

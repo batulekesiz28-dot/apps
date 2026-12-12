@@ -12039,5 +12039,28 @@
     "fix": "Satır 0,3 saniyede kapanıyor; ölçümde karede en çok 6 px kayma, sonradan zıplama yok (telefon + bilgisayar)."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T23:59",
+  "change": "Toplantı'da GIF sonuçları cihazda saklanıyor: aynı kategori/arama tekrar açılınca KLIPY'ye gitmeden anında geliyor, saatlik sınır dolsa bile son sonuçlar görünüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   },
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ücretsiz KLIPY anahtarı saatte 100 istekle sınırlı; her panel açılışı istek harcıyordu.",
+    "fix": "Önbellek: tekrar açılışta 0 istek; sınır dolunca (429) eski sonuçlar gösteriliyor (telefon + bilgisayar denendi)."
+   }
+  ]
  }
 ]

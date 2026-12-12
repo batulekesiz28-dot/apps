@@ -148,6 +148,17 @@ html.lk-light #lkbg>.lk-hz{opacity:calc(var(--hz,0) * .6)}
 @keyframes lkRip{from{scale:.2;opacity:.9}to{scale:var(--s,18);opacity:0}}
 /* 2026-12-12b kategoriler alt alta: küçük büyük harf etiket + sayı, kutu/çizgi yok */
 .lk-cat+.lk-cat{margin-top:22px}
+/* ★ favori arka planlar (2026-12-12): yıldız sadece üstüne gelince / odakta / favoriyse görünür; dokunmatikte hep görünür */
+.lk-aw{position:relative;display:grid}.lk-aw>.lk-a{width:100%}
+.lk-fv{position:absolute;top:8px;right:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgb(0 0 0/.42);color:#fff;
+  opacity:0;scale:.85;transition:opacity .16s,scale .2s var(--spring),background .15s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lk-fv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.lk-aw:hover>.lk-fv,.lk-fv:focus-visible,.lk-aw:has(>.lk-a:focus-visible)>.lk-fv,.lk-aw.fav>.lk-fv{opacity:1;scale:1}
+.lk-fv:hover{background:rgb(0 0 0/.62)}.lk-fv:active{scale:.88}
+.lk-aw.fav>.lk-fv{color:#ffc83d}.lk-aw.fav>.lk-fv svg{fill:currentColor;stroke:currentColor}
+@media (hover:none){.lk-fv,.lk-fv:hover{opacity:1;scale:1;top:2px;right:2px;width:40px;height:40px;background:none}
+  .lk-fv::before{content:'';position:absolute;inset:7px;border-radius:50%;background:rgb(0 0 0/.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.lk-fv svg{position:relative}
+  .lk-aw:not(.fav)>.lk-fv{opacity:.85}}
 .lk-ct{display:flex;align-items:baseline;gap:8px;margin:0 0 10px 6px;font-size:12px;font-weight:650;letter-spacing:.09em;color:var(--ink3)}
 .lk-ct small{font-size:12px;font-weight:500;letter-spacing:0;opacity:.7}
 

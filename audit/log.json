@@ -11871,5 +11871,41 @@
     "text": "Fragmandaki görünmez düğmeler (Hemen başla, Tekrar izle) — önceden vardı, bu işle ilgisiz."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T22:00+03:00",
+  "change": "Toplantı: arka planları favorilere ekleyebilirsin. Kutunun köşesindeki yıldıza bas (ya da sağ tıkla); favoriler Arka plan sekmesinin en üstünde toplanır, “Şansıma bırak” onlardan seçer.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda yıldıza dokununca arkasında büyük koyu daire kalıyordu.",
+    "fix": "Dokunmatikte üstüne gelme rengi kapatıldı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Toplantı Denetçisi “Daha fazla” altındaki ayar sekmelerini açamıyor ve 12 adımlı kurulumu “İleri” ile bitiremiyor (bu değişiklikten önce de aynı).",
+    "fix": "Denetçinin adımları yeni Ayarlar düzenine göre güncellenmeli."
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Tanıtım filmindeki “Hemen başla” ve “Tekrar izle” görünmezken tıklanabilir (eskiden beri)."
+   }
+  ]
  }
 ]

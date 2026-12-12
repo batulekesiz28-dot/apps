@@ -197,7 +197,12 @@ const Look=(()=>{
   const secBr=()=>`<div class="lk-brw"><div class="lk-cal" aria-hidden="true"><i style="--l:.05"></i><i style="--l:.12"></i><i style="--l:.22"></i></div>
     <div class="lk-brc"><div class="lk-brt"><span>Soldaki kare zar zor görünsün</span><b class="lk-brv">${brPct(cfg.br)}</b></div>
     <input type="range" class="lk-br" data-lk="br" min="0.7" max="1.3" step="0.02" value="${cfg.br}" aria-label="Parlaklık"><div class="lk-brl"><small>Daha koyu</small><button type="button" class="lnk" data-lk="br0"${(+cfg.br||1)===1?' hidden':''}>Sıfırla</button><small>Daha parlak</small></div></div></div>`;
-  const aBtn=([k,n],fx)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
+  /* ★ favori arka planlar (2026-12-12, kullanıcı: “favori arka planlarımızı seçme getir”): her kutunun köşesinde yıldız (sağ tık / F de olur);
+     favoriler seçicinin en üstünde FAVORİLER kategorisinde toplanır (kendi kategorilerinde de kalır), 🎲 2+ favori varsa onlardan seçer. Cihazda `toplanti:bgfav`. */
+  const favs=()=>{try{const a=JSON.parse(localStorage.getItem('toplanti:bgfav')||'[]');return Array.isArray(a)?a:[]}catch{return[]}};
+  const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+  const aBtn=([k,n],fx)=>{const f=favs().includes(k);return`<div class="lk-aw${f?' fav':''}" data-fk="${k}">${aBtn0([k,n],fx)}<button type="button" class="lk-fv" data-lk="fav" data-v="${k}" aria-pressed="${f}" aria-label="${n}: ${f?'favorilerden çıkar':'favorilere ekle'}" data-tip="${f?'Favorilerden çıkar':'Favorilere ekle'}">${STAR}</button></div>`};
+  const aBtn0=([k,n],fx)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
   /* 📷 kendi fotoğrafın arka plan (2026-12-12, kullanıcı: “dışarıdan istediğimiz fotoğrafı arka plan yap”): cihazda kalır (toplanti:bgimg, en çok 1920 px JPEG),
      cfg.anim='foto'. Belirginlik/bulanıklık/yazı zemini ayarları aynen çalışır; hareket açıksa çok yavaş yakınlaşıp kayar (Ken Burns). */
   const bgImg=()=>{try{return localStorage.getItem('toplanti:bgimg')||''}catch{return''}};
@@ -285,7 +290,18 @@ const Look=(()=>{
   function catList(){const fx=!!window.LookFX,nm=new Map([...(fx?FX:[]),...ANIM]),seen=new Set(),out=CATS.map(([t,ks])=>[t,ks.filter(k=>nm.has(k)&&!seen.has(k)&&seen.add(k))]);
     const rest=[...nm.keys()].filter(k=>!seen.has(k));if(rest.length)out[out.length-1][1].push(...rest);
     return out.filter(c=>c[1].length).map(([t,ks])=>[t,ks.map(k=>[k,nm.get(k)])])}
-  const secAnim=(full)=>`<div class="lk-anw">${catList().map(([t,a])=>`<section class="lk-cat" aria-label="${t}"><h4 class="lk-ct">${t}<small>${a.length}</small></h4><div class="lk-an">${a.map(x=>aBtn(x,isFx(x[0]))).join('')}</div></section>`).join('')}</div>
+  const catSec=([t,a],fv)=>`<section class="lk-cat${fv?' lk-fcat':''}" aria-label="${t}"><h4 class="lk-ct">${t}<small>${a.length}</small></h4><div class="lk-an">${a.map(x=>aBtn(x,isFx(x[0]))).join('')}</div></section>`;
+  const favCat=()=>{const nm=new Map(catList().flatMap(c=>c[1])),a=favs().filter(k=>nm.has(k)).map(k=>[k,nm.get(k)]);return a.length?catSec(['FAVORİLER',a],1):''};
+  function favToggle(k){const a=favs(),i=a.indexOf(k),on=i<0;on?a.push(k):a.splice(i,1);try{localStorage.setItem('toplanti:bgfav',JSON.stringify(a))}catch{}
+    const n=new Map(catList().flatMap(c=>c[1])).get(k)||k;
+    $$(`.lk-aw[data-fk="${CSS.escape(k)}"]`).forEach(w=>{w.classList.toggle('fav',on);const b=w.querySelector('.lk-fv');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',`${n}: ${on?'favorilerden çıkar':'favorilere ekle'}`);b.dataset.tip=on?'Favorilerden çıkar':'Favorilere ekle';
+      if(on&&!RM())b.animate([{scale:.6},{scale:1.25},{scale:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.4)'})});
+    $$('.lk-anw').forEach(w=>{const old=w.querySelector('.lk-fcat'),h=favCat();if(old)old.querySelectorAll('canvas').forEach(c=>{c._h?.stop();c._h=null});
+      if(!h){if(old&&!RM())old.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=()=>old.remove();else old?.remove();return}
+      const t=document.createElement('template');t.innerHTML=h;const sec=t.content.firstElementChild;old?old.replaceWith(sec):w.prepend(sec);thumbs(sec);
+      if(on&&!RM())sec.querySelector(`.lk-aw[data-fk="${CSS.escape(k)}"]`)?.animate([{opacity:0,scale:.85},{opacity:1,scale:1}],{duration:280,easing:'cubic-bezier(.2,.9,.3,1)'})});
+    if(on)toast2('★ Favorilere eklendi — en üstte')}
+  const secAnim=(full)=>`<div class="lk-anw">${favCat()}${catList().map(c=>catSec(c)).join('')}</div>
     ${full?secPhoto()+secAu():''}
     ${full&&cfg.anim?`<div class="lk-ctl">
       <label><span>Belirginlik</span><input type="range" data-lk="ao" min="0.2" max="1" step="0.05" value="${cfg.ao??1}" aria-label="Arka planın belirginliği"></label>
@@ -350,12 +366,16 @@ const Look=(()=>{
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
     else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
-    else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
+    else if(k==='fav')favToggle(v);
+    else if(k==='rnd'){const all0=[...(window.LookFX?FX:[]),...ANIM.slice(1)],fv=all0.filter(x=>favs().includes(x[0])),all=fv.length>1?fv:all0,pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
     else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='aup'){if(AU.el){AU.el.paused?AU.el.play().catch(()=>{}):AU.el.pause()}}else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('change',e=>{if(e.target.matches?.('[data-lk=bgimg]'))onInput(e)});
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.lk-phb')){e.preventDefault();e.target.querySelector('input')?.click()}});
   document.addEventListener('click',e=>{if(e.target.closest('.lk-set,.onb'))onClick(e)});
+  /* favori kısayolları: arka plan kutusunda sağ tık ya da F */
+  document.addEventListener('contextmenu',e=>{const w=e.target.closest?.('.lk-set .lk-aw,.onb .lk-aw');if(!w)return;e.preventDefault();favToggle(w.dataset.fk)});
+  document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const w=e.target.closest?.('.lk-set .lk-aw,.onb .lk-aw');if(w){e.preventDefault();favToggle(w.dataset.fk)}}});
 
   /* ── ilk açılış: oyun tarzı kurulum ── */
   const OB={i:0,d:1,noName:false};

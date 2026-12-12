@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.11',d:'12 Aralık 2026',t:'Favori arka planlar',items:[
+      ['⭐','Sevdiğin arka planları işaretle','Kişiselleştir › Arka plan: bir kutunun üstüne gelince köşesinde yıldız çıkar (telefonda hep görünür). Yıldıza bas, sağ tıkla ya da kutu seçiliyken F’ye bas — arka plan en üstteki FAVORİLER bölümüne eklenir. Tekrar basınca çıkar.'],
+      ['🎲','Şansıma bırak favorilerden seçer','En az iki favorin varsa “Şansıma bırak” sadece onların arasından seçer.']]},
     {v:'2026.12.12.10',d:'12 Aralık 2026',t:'Kuasar daha gerçekçi',items:[
       ['🕳️','Işık kara deliğin etrafında bükülüyor','Kuasar arka planında diskin arka tarafı, kütle çekimi yüzünden kara deliğin üstünden kemer gibi (altından da ince bir halka olarak) görünüyor; filmlerdeki kara delik görüntüsü gibi. Yaklaşan taraf daha parlak ve mavimsi, uzaklaşan taraf sönük ve kızıl.'],
       ['🌀','Gaz içeri akıyor, jetler ışık sütunu','Diskteki gaz kara deliğe yaklaştıkça hızlanıp iz bırakıyor ve sarmal çizerek içine düşüyor. Jetler artık parlak, sarmal iplikli ışık sütunları. Tıklayınca çekirdek parlıyor, basılı tutunca her şey hızlanıyor; müziğe göre oynasın açıksa çekirdek ritimle atıyor.']]},

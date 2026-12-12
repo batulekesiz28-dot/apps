@@ -201,7 +201,7 @@ html .hm-x+.hm-x{margin-top:16px}
 .hm-more .lnk{color:var(--ink3);font-size:13px;font-weight:500}
 .hm-more .lnk:hover{color:var(--ink)}
 /* açılır menüler de buzlu cam (Material / Klasik; diğer arayüz stilleri kendi --uk-pop camını kullanır) */
-html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,var(--bg2) 60%,transparent);
+html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,var(--bg2) 80%,transparent);
   backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
 html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,#fff 74%,transparent)}
 html.lk-anim{--hm-a:var(--lk-rp,.5)}

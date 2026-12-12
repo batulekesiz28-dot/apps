@@ -1,3 +1,11 @@
+**Toplantı misafir onayı (2026-12-12, kullanıcı: “misafirler de benim onayımı almalı”):** Hesapsız (misafir) kullanıcı da uygulamayı ancak yönetici onaylayınca kullanır (eski karar “misafir toplantı aynen sürer” KALKTI). Misafir adını yazıp istek bırakır; yönetici hesap istekleriyle aynı “Onay bekleyenler” listesinde onaylar/reddeder. Karar, sadece yöneticinin yazabildiği mesaj olarak `toplanti/ONAYMS/msgs` odasında durur (sunucu kuralı değişmedi). Onay cihazda hatırlanır.
+
+**Toplantı açık menüler (2026-12-12):** Karşıdan mesaj gelmesi açık hiçbir şeyi (menü, pencere, sekme) kapatmaz ve başka ekrana götürmez; menüler sadece kullanıcı kendisi kaydırınca kapanır. Telefonda geri tuşu önce açık küçük pencereyi kapatır.
+
+**Toplantı medya (2026-12-12):** Medya/bağlantılar/dosyalar varsayılan olarak BÜTÜN sohbetlerden toplanır ve buluttaki eski mesajları da kapsar; “Bu sohbet” seçeneği durur.
+
+**Toplantı sohbet geçmişi kartı (2026-12-12):** 📜 geçmiş kartı yeni sohbet açmaz; aynı sohbette, mesaj listesinin yerinde balonlar hâlinde açılır ve satırlar yanıtlanabilir/kopyalanabilir.
+
 **Toplantı sohbet kaydırma (2026-12-12):** Sohbet kendiliğinden en alta atlamaz. En alta sadece: kendin gönderince, sohbeti açınca, aşağı ok düğmesiyle ya da zaten en alttaysan (yeni mesaj gelince orada kalırsın). Çeviri, tepki, ✅/❌, başkasının mesajı okuduğun yeri DEĞİŞTİRMEZ.
 
 **Toplantı silme efektleri (2026-12-12):** Herkesten silmede efekt resmi/“entelektüel” olur: toz (parçalanma), yanma, kül (yanık delik + kor + kül), buhar, TV kapanışı. Kayma/sönme/katlanma gibi sıradan geçişler YOK (kullanıcı: “gereksiz”). Efekt mesaj kimliğinden seçilir ve sohbeti açık olan herkes aynı efekti aynı anda görür; silinen mesaj iz bırakmaz (ek 31 kararı geçerli).

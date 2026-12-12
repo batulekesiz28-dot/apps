@@ -11566,5 +11566,68 @@
     "fix": "Yeniden çizim kaydırmıyor; okuduğun yer korunuyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T15:25:00+03:00",
+  "change": "Toplantı: mesaj gelince menüler kapanmıyor, geri tuşu sohbetten atmıyor, sağ tık menüsünün zemini hemen geliyor, Medya bütün sohbetleri ve eski mesajları gösteriyor, sohbet geçmişi aynı sohbette açılıyor, misafirler de yönetici onayıyla giriyor",
+  "scores": {
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   },
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Biri mesaj atınca açık sağ tık, + ve ⋯ menüleri kapanıyordu",
+    "fix": "Menü sadece kullanıcı kaydırınca kapanıyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda Sohbet görünümü (yazı boyutu) açıkken geri tuşu sohbetten ana menüye atıyordu",
+    "fix": "Geri tuşu önce küçük pencereyi kapatıyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Sağ tık menüsünün zemini animasyon bitince geliyordu",
+    "fix": "Saydamlık zeminli parçaya taşındı"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Medya sadece açık sohbeti ve yüklü mesajları gösteriyordu",
+    "fix": "Bütün sohbetler + buluttaki eski mesajlar"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Misafirler onaysız girebiliyordu",
+    "fix": "Misafir onay perdesi + yönetici listesi"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Tanıtım filmi kapalıyken “Hemen başla” ve “Tekrar izle” görünmez ama tıklanabilir (önceden de vardı)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Toplantı Denetçisi (audit/toplanti.js) bu ortamda Firebase engelli olduğu için çalışmadı (önceden de aynı)"
+   }
+  ]
  }
 ]

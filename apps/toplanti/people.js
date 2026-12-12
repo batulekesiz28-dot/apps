@@ -82,9 +82,9 @@ const People=(()=>{
   /* ── Onaylı kayıt (2026-12-08, kullanıcı: “siteye yeni kayıt olan her kullanıcı önce bana istek gelsin, onaylarsam devam etsin; yönetici sadece ben”).
      toplanti_ok/<uid> = onaylı hesap (sadece yönetici yazar), toplanti_req/<uid> = bekleyen istek {n,e,ph,at; s:'no' = reddedildi}.
      Onaysız hesap uygulamayı göremez (.apg perdesi), istek kendiliğinden gider + yöneticinin telefonuna bildirim; onaylanınca perde kendiliğinden kalkar.
-     Kurallar (docs/firestore.rules okd()) profil, arkadaş, özel mesaj ve 📣 Şikayetler'i onaysız hesaba kapatır. Hesapsız (misafir) toplantı aynen sürer. */
+     Kurallar (docs/firestore.rules okd()) profil, arkadaş, özel mesaj ve 📣 Şikayetler'i onaysız hesaba kapatır. Misafir de onay ister (2026-12-12, guestGate aşağıda). */
   const ADM='dRjhSBDffhR8NsPgEnqcB2NVtL83';
-  const AP={ok:null,reqs:[],boot:false,un:[],rq:false,sent:false,users:null,uo:false};
+  const AP={ok:null,reqs:[],areqs:[],greqs:[],boot:false,gboot:false,un:[],rq:false,sent:false,users:null,uo:false};
   const isAdm=()=>ST.user?.uid===ADM;
   /* 🤖 Claude'a yaz (chat.js CL): yönetici hep üye ve üyeleri canlı listeler; diğerleri sadece kendi üyelik belgesini dinler (toplanti_cl/<uid>, sadece yönetici yazar). */
   const CLM=new Map();
@@ -92,9 +92,9 @@ const People=(()=>{
     ST.un.push(f.collection('toplanti_cl').doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;Chat.setCl?.(d.exists)},()=>Chat.setCl?.(false)))}
   async function clSet(u,on){if(!isAdm()||!u)throw new Error('yetki');const f=await Chat.db(),r=f.collection('toplanti_cl').doc(u);if(on)await r.set({n:(nameOf(u)||'').slice(0,60),at:FSV().serverTimestamp()});else await r.delete()}
   const pinK=k=>k===Chat.CL?2:k===Chat.SIK?1:0;
-  function apStop(){AP.un.forEach(f=>{try{f()}catch{}});AP.un=[];AP.reqs=[];AP.boot=false;AP.rq=false;AP.sent=false}
+  function apStop(){AP.un.forEach(f=>{try{f()}catch{}});AP.un=[];AP.reqs=[];AP.areqs=[];AP.greqs=[];AP.gboot=false;AP.boot=false;AP.rq=false;AP.sent=false}
   function onUser(u){stopAll();apStop();$('.apg')?.remove();ST.user=u||null;ST.ready=true;ST.me=null;AP.ok=null;
-    if(!u){Chat.setCl?.(false);Chat.setMe(null);paint();return}
+    if(!u){Chat.setCl?.(false);Chat.setMe(null);paint();guestGate();return}
     if(u.uid===ADM){AP.ok=true;startUser(u);apAdmin();return}
     Chat.setMe(null);paint();let started=false;
     Chat.db().then(f=>{AP.un.push(f.collection('toplanti_ok').doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;
@@ -107,21 +107,57 @@ const People=(()=>{
     try{await f.collection('toplanti_req').doc(u.uid).set({n,e:u.email||'',ph,at:FSV().serverTimestamp()})}catch(e){console.warn('istek gönderilemedi',e);AP.sent=false;apPaint('err');return}
     /* yöneticinin telefonuna/masaüstüne bildirim (profilindeki bildirim konusu) */
     try{const a=await users(f).doc(ADM).get(),nt=a.data()?.nt;if(nt&&typeof Bil!=='undefined')Bil.ping(nt,{title:'🔐 Yeni katılma isteği',body:`${n} Toplantı’ya katılmak istiyor — onayla ya da reddet`,url:location.origin+location.pathname+'#',prio:4,key:'apreq',gap:0})}catch{}}
+  /* ── Misafir onayı (2026-12-12, kullanıcı: “misafirler de benim onayımı almalı”; KARARLAR): hesapsız kişi de .apg perdesini görür, adını yazıp istek bırakır.
+     Kanal: oda GROOM'un mesajları (misafir yazabilir, herkes okuyabilir). İstek = {u:misafirKimliği, t:'istek'}; karar = {u:ADM, t:'onay:<kimlik>'|'ret:<kimlik>'}.
+     Kurallardaki whoOK yüzünden u=ADM (büyük harfli kimlik) yazısını SADECE giriş yapmış yönetici yapabilir → karar sahte olamaz; sunucuya yeni kural/yayın gerekmez.
+     Onaylanan kimlik bu cihazda toplanti:gok (perde bir daha çıkmaz; yönetici sonradan reddederse geri gelir). Yerelde (localhost) testler bozulmasın diye kapalı; ?gonay ile açılır. */
+  const GROOM='ONAYMS',GA={id:'',n:''};
+  const gOff=()=>!!window.TP_DENETIM||(location.hostname==='localhost'||location.hostname==='127.0.0.1')&&!/[?&]gonay\b/.test(location.search);
+  const gRef=f=>f.collection('toplanti').doc(GROOM).collection('msgs');
+  /* istekleri ve kararları kimliğe göre topla: {id:{n,req,dec,k}} — en son olan geçerli */
+  function gScan(sn){const M=new Map();sn.forEach(d=>{const x=d.data({serverTimestamps:'estimate'})||{},at=x.at?.toMillis?.()||Date.now(),t=String(x.t||'');
+      let id='',dec='';if(x.u===ADM){const r=/^(onay|ret):([a-z0-9]{12,32})$/.exec(t);if(!r)return;id=r[2];dec=r[1]==='onay'?'ok':'no'}else if(t==='istek'&&/^[a-z0-9]{12,32}$/.test(x.u||''))id=x.u;else return;
+      const o=M.get(id)||{n:'',req:0,dec:0,k:''};if(dec){if(at>o.dec){o.dec=at;o.k=dec}}else if(at>o.req){o.req=at;o.n=String(x.n||'').slice(0,40)}M.set(id,o)});return M}
+  function guestGate(){if(gOff()||ST.user)return;const id=Chat.myId?.()||'';if(!/^[a-z0-9]{12,32}$/.test(id))return;GA.id=id;GA.n=String(lsg('toplanti:name','')||'').slice(0,40);
+    const was=lsg('toplanti:gok','')===id;if(!was)apPaint('gform');
+    Chat.db().then(f=>{if(ST.user)return;AP.un.push(gRef(f).orderBy('at','desc').limit(500).onSnapshot(sn=>{if(ST.user)return;const o=gScan(sn).get(id);
+      if(o?.k&&o.dec>=o.req){if(o.k==='ok'){const fresh=lsg('toplanti:gok','')!==id;lss('toplanti:gok',id);gLift(fresh)}else{lss('toplanti:gok','');apPaint('gno')}}
+      else if(o?.req){GA.n=o.n||GA.n;apPaint('gwait')}else if(lsg('toplanti:gok','')!==id)apPaint('gform')},e=>{console.warn('misafir onayı',e);if(lsg('toplanti:gok','')!==id)apPaint('err')}))}).catch(()=>{if(!was)apPaint('err')})}
+  function gLift(fresh){const g=$('.apg');if(!g)return;g.classList.add('out');setTimeout(()=>g.remove(),RM()?0:380);if(fresh)toast('Onaylandın — hoş geldin ✓')}
+  async function gSend(n){n=String(n||'').replace(/\s+/g,' ').trim().slice(0,40);if(!n){$('#gnm')?.focus();return}GA.n=n;lss('toplanti:name',n);
+    const b=$('[data-gp=send]');if(b)b.disabled=true;
+    try{const f=await Chat.db();await gRef(f).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).set({u:GA.id,n,t:'istek',at:FSV().serverTimestamp(),re:{}});apPaint('gwait')}
+    catch(e){console.warn('misafir isteği',e);if(b)b.disabled=false;apPaint('err')}}
+  /* yönetici: misafir istekleri de “Onay bekleyenler”e düşer (hesap istekleriyle aynı liste, “Misafir · hesapsız”) */
+  function apGuests(f){AP.un.push(gRef(f).orderBy('at','desc').limit(500).onSnapshot(sn=>{const prev=new Set(AP.greqs.map(r=>r.u)),l=[];
+      gScan(sn).forEach((o,id)=>{if(o.req&&o.req>o.dec)l.push({u:id,n:o.n||'Misafir',e:'Misafir · hesapsız',ph:'',at:o.req,g:1})});AP.greqs=l;
+      if(AP.gboot)l.filter(r=>!prev.has(r.u)).forEach(r=>{toast(`🔐 ${r.n} (misafir) katılmak istiyor`,'Gör',()=>go(''),12000);
+        try{if(document.visibilityState!=='visible'&&typeof Bil!=='undefined')Bil.show?.({title:'🔐 Misafir onay istiyor',body:`${r.n} hesapsız katılmak istiyor`,tag:'apreq-'+r.u})}catch{}});
+      AP.gboot=true;apMerge()},e=>console.warn('misafir istekleri',e)))}
+  function apMerge(){AP.reqs=[...AP.areqs,...AP.greqs].sort((a,b)=>a.at-b.at);apHome()}
   function apPaint(k){if(isAdm()||AP.ok)return;let g=$('.apg');if(!g){g=document.createElement('div');g.className='apg';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','apgT');document.body.append(g)}
     if(g.dataset.k===k)return;g.dataset.k=k;const u=ST.user||{},nm=esc(u.displayName||''),em=esc(u.email||'');
     const T={wait:['⏳','Onay bekleniyor','Toplantı’ya yeni katılan her hesap önce yönetici tarafından onaylanıyor. İsteğin gönderildi — onaylanınca bu ekran kendiliğinden açılır, sayfayı açık tutman gerekmez.'],
       no:['✋','İsteğin onaylanmadı','Yönetici bu hesabı onaylamadı. Başka bir hesapla giriş yapabilirsin.'],
-      err:['⚠️','İstek gönderilemedi','Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.']}[k];
+      err:['⚠️','İstek gönderilemedi','Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.'],
+      gform:['🔐','Yönetici onayı gerekiyor','Toplantı’yı hesapsız (misafir) kullanmak için de yöneticinin onayı gerekiyor. Adını yaz, istek gönder — onaylanınca bu ekran kendiliğinden açılır.'],
+      gwait:['⏳','Onay bekleniyor','İsteğin yöneticiye gitti. Onaylanınca bu ekran kendiliğinden açılır.'],
+      gno:['✋','İsteğin onaylanmadı','Yönetici bu misafir isteğini onaylamadı. İstersen yeniden isteyebilir ya da Google hesabınla giriş yapabilirsin.']}[k];const gk=k[0]==='g'||k==='err'&&!ST.user;
     g.innerHTML=`<div class="apg-c"><div class="apg-ic" aria-hidden="true">${T[0]}</div><h2 id="apgT">${T[1]}</h2><p>${T[2]}</p>
-      ${nm||em?`<div class="apg-me">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span><b>${nm}</b><small>${em}</small></span></div>`:''}
-      <div class="apg-f"><button type="button" class="btn sec" data-p="apout">Çıkış yap</button>${k==='err'?'<button type="button" class="btn pri" data-p="apre">Tekrar dene</button>':''}</div></div>`;
+      ${k==='gform'?`<form class="apg-g" data-gp="form"><input class="in" id="gnm" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Adın" value="${esc(GA.n)}" required><button type="submit" class="btn pri" data-gp="send">İstek gönder</button></form>`:''}
+      ${gk&&k!=='gform'&&GA.n?`<div class="apg-me"><span><b>${esc(GA.n)}</b><small>Misafir · hesapsız</small></span></div>`:''}
+      ${!gk&&(nm||em)?`<div class="apg-me">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span><b>${nm}</b><small>${em}</small></span></div>`:''}
+      <div class="apg-f">${gk?`${k==='gno'?'<button type="button" class="btn pri" data-gp="again">Yeniden iste</button>':''}<button type="button" class="btn sec" data-gp="in">Google ile giriş yap</button>`:'<button type="button" class="btn sec" data-p="apout">Çıkış yap</button>'}${k==='err'?'<button type="button" class="btn pri" data-p="apre">Tekrar dene</button>':''}</div></div>`;
+    if(!g.dataset.gw){g.dataset.gw=1;g.addEventListener('submit',e=>{if(!e.target.closest('[data-gp=form]'))return;e.preventDefault();gSend($('#gnm',g)?.value)});
+      g.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(!b)return;if(b.dataset.gp==='in')signIn();else if(b.dataset.gp==='again')gSend(GA.n||lsg('toplanti:name',''))})}
+    if(k==='gform'){setTimeout(()=>$('#gnm',g)?.focus({preventScroll:true}),60);return}
     setTimeout(()=>g.querySelector('.btn.pri,.btn')?.focus({preventScroll:true}),60)}
   /* yönetici: bekleyen istekler canlı → ana ekranda “Onay bekleyenler”, yeni gelende bildirim */
-  function apAdmin(){Chat.db().then(f=>{AP.un.push(f.collection('toplanti_req').onSnapshot(s=>{const prev=new Set(AP.reqs.map(r=>r.u));AP.reqs=[];
-      s.forEach(d=>{const x=d.data();if(x.s!=='no')AP.reqs.push({u:d.id,n:String(x.n||''),e:String(x.e||''),ph:String(x.ph||''),at:x.at?.toMillis?.()||Date.now()})});AP.reqs.sort((a,b)=>a.at-b.at);
-      if(AP.boot)AP.reqs.filter(r=>!prev.has(r.u)).forEach(r=>{toast(`🔐 ${r.n} Toplantı’ya katılmak istiyor`,'Gör',()=>go(''),12000);
+  function apAdmin(){Chat.db().then(f=>{apGuests(f);AP.un.push(f.collection('toplanti_req').onSnapshot(s=>{const prev=new Set(AP.areqs.map(r=>r.u));AP.areqs=[];
+      s.forEach(d=>{const x=d.data();if(x.s!=='no')AP.areqs.push({u:d.id,n:String(x.n||''),e:String(x.e||''),ph:String(x.ph||''),at:x.at?.toMillis?.()||Date.now()})});AP.areqs.sort((a,b)=>a.at-b.at);
+      if(AP.boot)AP.areqs.filter(r=>!prev.has(r.u)).forEach(r=>{toast(`🔐 ${r.n} Toplantı’ya katılmak istiyor`,'Gör',()=>go(''),12000);
         try{if(document.visibilityState!=='visible'&&typeof Bil!=='undefined')Bil.show?.({title:'🔐 Yeni katılma isteği',body:`${r.n} Toplantı’ya katılmak istiyor`,tag:'apreq-'+r.u})}catch{}});
-      AP.boot=true;const K=new Map(lsg('toplanti:kicked',[]));AP.reqs.filter(r=>K.has(r.u)).forEach(r=>f.collection('toplanti_req').doc(r.u).update({s:'no'}).catch(()=>{}));AP.reqs=AP.reqs.filter(r=>!K.has(r.u));apHome()},e=>console.warn('istekler',e)))}).catch(()=>{})}
+      AP.boot=true;const K=new Map(lsg('toplanti:kicked',[]));AP.areqs.filter(r=>K.has(r.u)).forEach(r=>f.collection('toplanti_req').doc(r.u).update({s:'no'}).catch(()=>{}));AP.areqs=AP.areqs.filter(r=>!K.has(r.u));apMerge()},e=>console.warn('istekler',e)))}).catch(()=>{})}
   function apHTML(){if(!isAdm())return'<div id="aph"></div>';const tm=t=>new Date(t).toLocaleString('tr',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     if(!AP.reqs.length)return`<div id="aph" class="aph">${apUsersHTML()}</div>`;
     return`<div id="aph" class="aph"><h2 class="hm-h">Onay bekleyenler <span class="aph-n">${AP.reqs.length}</span></h2>${AP.reqs.map(r=>`<div class="aph-r"><span class="aph-av" aria-hidden="true">${r.ph?`<img src="${esc(r.ph)}" alt="" referrerpolicy="no-referrer">`:esc((r.n[0]||'?').toLocaleUpperCase('tr'))}</span>
@@ -145,6 +181,8 @@ const People=(()=>{
     catch(e){b.disabled=false;toast('Atılamadı: '+(e.code||e.message))}}
   function apHome(){const h=$('#aph');if(h)h.outerHTML=apHTML();paint()}
   async function apDo(u,ok,b){const r=AP.reqs.find(x=>x.u===u);if(b)b.disabled=true;try{const f=await Chat.db();
+      if(r?.g){await gRef(f).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).set({u:ADM,n:(ST.me?.n||'Yönetici').slice(0,40),t:(ok?'onay:':'ret:')+u,at:FSV().serverTimestamp(),re:{}});
+        AP.greqs=AP.greqs.filter(x=>x.u!==u);apMerge();toast(`${r.n} (misafir) ${ok?'onaylandı ✓':'reddedildi'}`);return}
       if(ok){const bt=f.batch();bt.set(f.collection('toplanti_ok').doc(u),{n:(r?.n||'').slice(0,60),at:FSV().serverTimestamp()});bt.delete(f.collection('toplanti_req').doc(u));await bt.commit();toast(`${r?.n||'Hesap'} onaylandı ✓`)}
       else{await f.collection('toplanti_req').doc(u).update({s:'no'});toast(`${r?.n||'Hesap'} reddedildi`)}}catch(e){if(b)b.disabled=false;toast('Yapılamadı: '+(e.code||e.message))}}
   function startUser(u){Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
@@ -242,7 +280,7 @@ const People=(()=>{
     const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
     let barm=0;bg.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b?.dataset.pc==='blk'&&!barm){barm=1;b.textContent=`Emin misin? ${n} sana yazamaz, arayamaz`;b.classList.add('arm');setTimeout(()=>{if(b.isConnected){barm=0;b.textContent='Engelle';b.classList.remove('arm')}},4000);return}
       if(e.target===bg||b)close();if(!b)return;const a=b.dataset.pc;if(a==='blk'){block(u,n);return}if(a==='unblk'){unblock(u);return}
-      if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u));else if(a==='media'){openChat(dmKey(u));setTimeout(()=>Chat.mediaSheet?.(),450)}else if(a==='steam'&&smId)window.Steam?.show(smId,mine?'':n)});
+      if(a==='edit')profileSheet(false);else if(a==='dm')openChat(dmKey(u));else if(a==='voice')call(dmKey(u),{voice:1});else if(a==='vcall')call(dmKey(u));else if(a==='media'){openChat(dmKey(u));setTimeout(()=>Chat.mediaSheet?.('','here'),450)}else if(a==='steam'&&smId)window.Steam?.show(smId,mine?'':n)});
     setTimeout(()=>$('.pcard button',bg)?.focus(),60)}
   document.addEventListener('click',e=>{const a=e.target.closest('.sb-av .ava[data-u],.ch-ha .ava[data-u],.st-me .ava[data-u],.ch-av .ava[data-u],.ch-tyn[data-u]');if(!a)return;if(a.closest('.ch-selm'))return;/* mesajdaki ve “yazıyor” balonundaki fotoğraf/ad → profil kartı */e.preventDefault();e.stopPropagation();if(!ST.user&&a.closest('.ch-av,.ch-tyn')){toast('Profilleri görmek için giriş yap');return}pcard(a.dataset.u)},true);
   function callState(on){if(!ST.user||!ST.me)return;Chat.db().then(f=>users(f).doc(me()).update(on?{on:FSV().serverTimestamp(),cl:FSV().serverTimestamp()}:{cl:FSV().delete()})).catch(()=>{})}

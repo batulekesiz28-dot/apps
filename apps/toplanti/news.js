@@ -10,6 +10,13 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.03',d:'12 Aralık 2026',t:'Menüler açık kalır, medya her sohbetten, misafir onayı',items:[
+      ['📌','Mesaj gelince hiçbir şey kapanmaz','Biri yazınca açık olan sağ tık menüsü, + ve ⋯ menüleri artık kendiliğinden kapanmaz. Yeni gelen bildirime yanlışlıkla basınca da başka sohbete atılmazsın.'],
+      ['↩️','Geri tuşu sohbetten çıkarmaz','Telefonda Sohbet görünümü (yazı boyutu) gibi küçük bir pencere açıkken geri tuşu önce o pencereyi kapatır, ana menüye atmaz.'],
+      ['⚡','Menü zemini hemen gelir','Mesaja sağ tıklayınca menünün arka planı artık animasyon bitmeden, anında görünür.'],
+      ['🖼️','Medya bütün sohbetlerden','Medya, bağlantılar ve dosyalar artık bütün sohbetlerini birlikte gösterir; eski mesajlardakiler de gelir. Üstten “Bu sohbet” seçilebilir. Başka sohbetteki bir şeye dokununca o sohbete gidilir.'],
+      ['📜','Sohbet geçmişi aynı sohbette','“Sohbeti gönder” ile gelen geçmişte “Sohbette aç”a dokun: mesajlar aynı sohbette balon olarak açılır, birine dokunup yanıtlayabilir ya da kopyalayabilirsin.'],
+      ['🔐','Misafirler de onayla girer','Hesapsız (misafir) girenler de önce adını yazıp istek gönderir; yönetici “Onay bekleyenler”den onaylayınca açılır.']]},
     {v:'2026.12.12.02',d:'12 Aralık 2026',t:'Sohbet kendi kendine aşağı inmiyor',items:[
       ['📍','Okuduğun yerde kalırsın','Yukarıda eski mesajları okurken biri yazınca, ✅ Yapıldı’ya basınca, tepki verince ya da çeviri gelince sohbet artık en alta atlamaz. En alta sadece sen mesaj gönderince, sohbeti açınca ya da aşağı ok düğmesine basınca iner. Zaten en alttaysan yeni mesajlar gelince orada kalırsın.']]},
     {v:'2026.12.12.01',d:'12 Aralık 2026',t:'Şikâyetlerden 5 düzeltme',items:[

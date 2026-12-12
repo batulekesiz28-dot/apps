@@ -511,6 +511,10 @@
 .mh{width:min(420px,100%);height:100%;display:flex;flex-direction:column;background:#14151B;box-shadow:-20px 0 60px -20px rgba(0,0,0,.8),inset 1px 0 0 var(--line)}
 .mh-h{display:flex;align-items:center;gap:8px;padding:10px 12px calc(6px);padding-top:calc(10px + env(safe-area-inset-top))}.mh-h b{font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mh-h .sd-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.mh-h .sd-x:hover{background:var(--sf2);color:var(--ink)}.mh-h svg.i{width:20px;height:20px}
+.mh-sc{display:flex;margin:0 12px 6px;padding:3px;border-radius:12px;background:var(--sf)}
+.mh-sc button{flex:1;height:32px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2);transition:background .15s,color .15s}.mh-sc button:hover{color:var(--ink)}
+.mh-sc button[aria-checked=true]{background:var(--sf2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mh-ld{margin:8px 14px 0;font-size:12.5px;color:var(--ink3)}
 .mh-tb{display:flex;gap:4px;padding:4px 12px 10px;border-bottom:1px solid var(--line)}
 .mh-tb button{flex:1;height:38px;border-radius:19px;font-size:13.5px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px}
 .mh-tb button i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink3)}.mh-tb button:hover{background:var(--sf)}
@@ -905,6 +909,15 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 .ch-hs:not(.open) .ch-hsl li:nth-child(n+5){display:none}
 .ch-hsl li{overflow-wrap:anywhere}.ch-hsl time{font-size:11px;opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}.ch-hsl b{font-weight:650}
 .ch-hsx{align-self:flex-start;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;color:inherit;background:rgba(255,255,255,.1)}.ch-hsx:hover{background:rgba(255,255,255,.16)}
+.ch-hv{flex:1;min-height:0;display:flex;flex-direction:column}
+.ch-hvh{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ch-hvh>span{display:flex;flex-direction:column;min-width:0}.ch-hvh b{font-size:14.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-hvh small{font-size:12px;color:var(--ink3)}
+.ch-hvx{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.ch-hvx:hover,.ch-hvx:focus-visible{background:var(--sf2);color:var(--ink)}
+.ch-hvl{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.ch-hvm{display:flex}.ch-hvm.me{justify-content:flex-end}
+.ch-hvb{max-width:min(78%,560px);display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 11px;border-radius:16px;background:var(--sf2);color:var(--ink);text-align:left;font-size:var(--ch-z,15px);line-height:1.4;transition:background .15s}
+.ch-hvm.me .ch-hvb{background:color-mix(in srgb,var(--acc) 30%,var(--sf2))}.ch-hvb:hover,.ch-hvb:focus-visible{background:var(--sf)}
+.ch-hvb b{font-size:12.5px;font-weight:650}.ch-hvb span{overflow-wrap:anywhere;white-space:pre-wrap}.ch-hvb time{align-self:flex-end;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
 .ch-hsp{max-width:300px}.ch-hsp .ch-lkh{display:block;margin:2px 12px 6px;white-space:normal}
 /* grup bilgisi: yönetici üyeyi atar (2026-12-08h) */
 .gi-pw{display:flex;align-items:center;padding-right:14px}.gi-pw>.gi-p{flex:1;min-width:0}.gi-pw:hover{background:var(--sf)}.gi-pw>.gi-p:hover{background:none}

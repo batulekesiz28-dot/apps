@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: arka planlar kategorili + 10 yeni sahne)
-**Son commit:** Toplantı 2026.12.12.07 — Kişiselleştir › Arka plan alt alta kategoriler (EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT; “Daha fazla göster” kalktı), 5 sade-etkileşimli (izgara, pusula, zen, halka, kure) + 5 evren (sarmal, carpisma, kuasar, kume, yorunge) sahne. Yeni sahne → `FX` + `CATS`.
+**Son güncelleme:** 2026-12-12 (Toplantı: gerçekçi gezegenler)
+**Son commit:** Toplantı 2026.12.12.08 — Gezegenler sahnesi gerçek dokulu küreler (ptex/psph/pring, ek 82).
+**Önceki commit:** Toplantı 2026.12.12.07 — Kişiselleştir › Arka plan alt alta kategoriler (EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT; “Daha fazla göster” kalktı), 5 sade-etkileşimli (izgara, pusula, zen, halka, kure) + 5 evren (sarmal, carpisma, kuasar, kume, yorunge) sahne. Yeni sahne → `FX` + `CATS`.
 - **Açık (bu iş):** Telefonda ana ekran listesinin arkasında hiçbir canlı arka plan görünmüyor (eskiden de böyle, galaksi dahil) — dokunulmadı. Açık renk temada evren sahneleri soluk (galaksi gibi 'lighter').
 **Önceki commit:** Toplantı 2026.12.12.06 — kurulum tüm ana ayarları soruyor (ses/kamera/bildirim/ana ekran), ana ekran + Ayarlar sade (5 sekme + Daha fazla), 6 yeni canlı sahne, Klasik masaüstü yumuşak geçiş
 - **Açık (bu iş):** Klasik takılması sadece başsız tarayıcıda ölçüldü (60 fps); kullanıcının makinesinde hâlâ takılırsa hangi ekranda olduğunu sor. Bu dal main'e birleşmeden canlıda görünmez.

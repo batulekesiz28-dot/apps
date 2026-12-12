@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.08',d:'12 Aralık 2026',t:'Gezegenler artık gerçekçi',items:[
+      ['🪐','Gerçek görünüşlü Güneş sistemi','Gezegenler arka planındaki 8 gezegen gerçek yüzeyleriyle çiziliyor: Merkür kraterli, Venüs bulutlu, Dünya kıtalar, bulutlar ve gece şehir ışıklarıyla (yanında Ay), Mars kutup başlıklı, Jüpiter bantlı ve Büyük Kırmızı Lekeli, Satürn bantlı halkalı, Uranüs yan yatık, Neptün koyu lekeli. Her biri kendi ekseninde döner; Güneş\'in önünden geçerken hilal gibi görünür.']]},
     {v:'2026.12.12.07',d:'12 Aralık 2026',t:'Arka planlar kategorili + 10 yeni sahne',items:[
       ['🗂️','Arka planlar kategori kategori','Kişiselleştir › Arka plan artık alt alta başlıklarla: EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT. “Daha fazla göster”e basmadan hepsini görürsün.'],
       ['✨','5 yeni sade ve etkileşimli arka plan','Nokta ızgarası, Pusula, Zen bahçesi, Halkalar, Yüzen küreler. Az renkli ve sakin; fareyi gezdirince tepki verir (noktalar kayar, iğneler döner, kum çizgileri imlecin etrafından akar, küreleri itebilirsin). Tıkla ya da basılı tut.'],

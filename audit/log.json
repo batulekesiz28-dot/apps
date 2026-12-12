@@ -11784,5 +11784,34 @@
     "text": "“Görünmez ama tıklanabilir: Hemen başla / Tekrar izle” (tanıtım filmi) ve Daha fazla sekmeleri denetimde açılmıyor — bu işten önce de vardı"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T20:40:00+03:00",
+  "change": "Toplantı: Gezegenler arka planı gerçekçi (dokulu, dönen, evreli gezegenler; Dünya'da kıta, bulut, şehir ışıkları; Satürn'de bantlı halka)",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yüzey haritaları ilk açılışta 70 ms takılma yapıyordu",
+    "fix": "harita kare başına 5 ms'lik parçalarla üretiliyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Başsız tarayıcıda bu sahne 2× ekranda ~50 kare/sn (diğerleri 60)"
+   }
+  ]
  }
 ]

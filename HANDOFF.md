@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: bilgisayar sesi izinsiz + arka plan büyük)
-**Son commit:** Toplantı 2026.12.12.09 — bilgisayar sesi ekran paylaşımısız (Toplanti.exe audio.go + Jarvis `AUD`), Müzik çal, ana ekranda sahne büyük ve yazıların arkasında (ek 83).
+**Son güncelleme:** 2026-12-12 (Toplantı: kuasar gerçekçi)
+**Son commit:** Toplantı 2026.12.12.10 — Kuasar sahnesi: bükülmüş ışık kemeri (Interstellar görünümü), Doppler dokulu disk (`qdisk`), içe akan gaz izleri, ışık sütunu jetler (ek 84).
+- **Açık (bu iş):** Başsız yazılım çizimde eskisinden biraz yavaş (~40/53 kare/sn); gerçek makinede takılırsa iz sayısını azalt.
+**Önceki commit:** Toplantı 2026.12.12.09 — bilgisayar sesi ekran paylaşımısız (Toplanti.exe audio.go + Jarvis `AUD`), Müzik çal, ana ekranda sahne büyük ve yazıların arkasında (ek 83).
 - **Açık (bu iş):** Windows'ta GERÇEK hoparlör ölçeri denenmedi (Linux'ta sadece derlendi / sahte ölçerle uçtan uca denendi). Kullanıcı exe'yi yeniden indirmeli. Çalışmazsa önce Jarvis yolunu sor.
 **Önceki commit:** Toplantı 2026.12.12.08 — Gezegenler sahnesi gerçek dokulu küreler (ptex/psph/pring, ek 82).
 **Önceki commit:** Toplantı 2026.12.12.07 — Kişiselleştir › Arka plan alt alta kategoriler (EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT; “Daha fazla göster” kalktı), 5 sade-etkileşimli (izgara, pusula, zen, halka, kure) + 5 evren (sarmal, carpisma, kuasar, kume, yorunge) sahne. Yeni sahne → `FX` + `CATS`.
@@ -15,11 +17,6 @@
 - **Açık (bu iş):** Klasik takılması sadece başsız tarayıcıda ölçüldü (60 fps); kullanıcının makinesinde hâlâ takılırsa hangi ekranda olduğunu sor. Bu dal main'e birleşmeden canlıda görünmez.
 **Önceki commit:** Toplantı 2026.12.12.05 — varsayılan karakter elle çizim yerine kullanıcının resminden kesilmiş kareler (`pet-hero.png`, `tools/pet-hero/make.py`, pets.js `heroImg/heroDraw`)
 - **Açık (bu iş):** Resim sadece varsayılan renklerde (dikenli + atkı + HERO renkleri); kullanıcı rengini değiştirirse eski elle çizim sprite çıkar. Resimden yeniden renklendirme yok.
-**Önceki commit:** Toplantı 2026.12.12.04 — oturum tazeleme, grup yöneticisi, fotoğraf/müzik arka plan, FPS
-**Önceki commit:** Toplantı 2026.12.12.03 — menüler açık kalır, geri tuşu, medya tüm sohbetler, geçmiş aynı sohbette, misafir onayı
-**Önceki commit:** Toplantı 2026.12.12.02 — paint(force) artık kaydırmaz (`V.toEnd`)
-- **Açık (bu iş):** “Mesaj büyütme her seferinde ana menüye atıyor” birebir yakalanamadı; bulunan tek yol (telefonda Sohbet görünümü/yazı boyutu açıkken geri tuşu) düzeltildi. Kullanıcı tekrar görürse hangi düğmeye bastığını sor. Misafir isteği yöneticiye telefon bildirimi göndermiyor (sadece uygulamada liste + toast).
-**Önceki commit:** Toplantı Cloudflare geçişi (relay.json db:1), kolay.ps1 tek satır kurulum
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 

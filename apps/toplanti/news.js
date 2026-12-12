@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.10',d:'12 Aralık 2026',t:'Kuasar daha gerçekçi',items:[
+      ['🕳️','Işık kara deliğin etrafında bükülüyor','Kuasar arka planında diskin arka tarafı, kütle çekimi yüzünden kara deliğin üstünden kemer gibi (altından da ince bir halka olarak) görünüyor; filmlerdeki kara delik görüntüsü gibi. Yaklaşan taraf daha parlak ve mavimsi, uzaklaşan taraf sönük ve kızıl.'],
+      ['🌀','Gaz içeri akıyor, jetler ışık sütunu','Diskteki gaz kara deliğe yaklaştıkça hızlanıp iz bırakıyor ve sarmal çizerek içine düşüyor. Jetler artık parlak, sarmal iplikli ışık sütunları. Tıklayınca çekirdek parlıyor, basılı tutunca her şey hızlanıyor; müziğe göre oynasın açıksa çekirdek ritimle atıyor.']]},
     {v:'2026.12.12.09',d:'12 Aralık 2026',t:'Bilgisayar sesi ekran paylaşımı olmadan + arka plan büyüdü',items:[
       ['🔊','Bilgisayar sesi artık ekran paylaşımı istemiyor','Kişiselleştir › Arka plan › Müziğe göre oynasın › Bilgisayar sesi: Toplantı\'nın Windows uygulamasında ya da bilgisayarında Jarvis açıkken hoparlörünü doğrudan dinler, hiçbir pencere açılmaz. Ses kaydedilmez, sadece ne kadar yüksek olduğu ölçülür. Windows uygulamasını bir kez yeniden indirmen gerekir; Jarvis kendini günceller.'],
       ['🎵','Müzik çal','Müzik dosyanı seç, Toplantı’nın içinde çalsın ve arka plan ritmine göre oynasın. Hiç izin istemez; duraklatabilirsin.'],

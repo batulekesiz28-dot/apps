@@ -11842,5 +11842,34 @@
     "text": "Bilgisayar sesi Windows'ta gerçek hoparlörle denenmedi (bu makine Linux)"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T21:20+03:00",
+  "change": "Kuasar arka planı daha gerçekçi: ışık kara deliğin üstünden kemer gibi bükülüyor, yaklaşan taraf parlak, gaz içeri akıp iz bırakıyor, jetler ışık sütunu.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Kuasar test makinesinde (ekran kartısız) eskisinden biraz yavaş çiziliyor; gerçek bilgisayarda sorun beklenmiyor.",
+    "fix": "Takılırsa disk izlerinin sayısı azaltılacak."
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Fragmandaki görünmez düğmeler (Hemen başla, Tekrar izle) — önceden vardı, bu işle ilgisiz."
+   }
+  ]
  }
 ]

@@ -104,6 +104,17 @@ const LookFX=(()=>{
   const PRB=[[1.24,1.52,.16,[150,136,112]],[1.52,1.95,.78,[222,204,168]],[1.95,2.02,.05,[150,140,120]],[2.02,2.26,.55,[200,184,150]],[2.26,2.29,.08,[150,140,120]],[2.29,2.32,.42,[196,180,148]]];
   function pring(c,X,Y,r,q,sb,front,lit){c.save();c.translate(X,Y);c.rotate(q);c.scale(1,Math.max(.04,sb));
     for(const[a,b,al,col]of PRB){c.strokeStyle=css(mixc(col,[0,0,0],.55*(1-lit)),al);c.lineWidth=(b-a)*r;c.beginPath();c.arc(0,0,(a+b)/2*r,front?0:Math.PI,front?Math.PI:TAU);c.stroke()}c.restore()}
+  /* 2026-12-12 kuasar diski dokusu: yüzden bakılan disk (iç kenar .15), sıcaklık rengi içten dışa (beyaz-sıcak → tema sıcak → tema soğuk), ince türbülans halkaları,
+     Doppler ışınlaması (yaklaşan +x tarafı parlak ve mavimsi, uzaklaşan sönük ve kızıl). Tema renkleri değişince bir kez yeniden üretilir (~8 ms). */
+  const QD={};
+  function qdisk(hot,mid,out,blu,red){const k=[hot,mid,out,blu,red].join('|');if(QD.k===k)return QD.cv;const N=320,cv=document.createElement('canvas');cv.width=cv.height=N;
+    const x=cv.getContext('2d'),id=x.createImageData(N,N),d=id.data,h=N/2,mx=(a,b,t)=>mixc(a,b,clamp(t,0,1));
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i+.5-h)/h,Y=(j+.5-h)/h,r=Math.hypot(X,Y),o=(j*N+i)*4;if(r<.15||r>1){d[o+3]=0;continue}
+      const ca=X/r,t=(r-.15)/.85,edge=clamp((r-.15)/.03,0,1),fall=Math.pow(.17/Math.max(.17,r),1.6)*(1-t*t*t),
+        rg=.7+.3*(.5+.5*(Math.sin(r*97)*.5+Math.sin(r*41+1.3)*.3+Math.sin(r*173+.4)*.2)),bm=Math.pow(1+.5*ca,2)/1.5;
+      let col=t<.1?mx(hot,mid,t/.1):mx(mid,out,(t-.1)/.55);col=ca>0?mx(col,blu,ca*.35):mx(col,red,-ca*.45);
+      d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=clamp(edge*fall*rg*bm,0,1)*255}
+    x.putImageData(id,0,0);QD.k=k;QD.cv=cv;return cv}
   const SC={
     /* Galaksi: üç kollu sarmal, merkez yavaş döner; dış kollar daha yavaş (gerçek galaksi gibi) */
     galaksi:{op:.95,click(S){S.kv=(S.kv||0)+2.2},init(S){const n=cnt(S,1600,250);S.st=Array.from({length:n},()=>{const r=Math.pow(R(),1.7),arm=Math.floor(R()*3);return{r,a:arm*TAU/3+r*5.2+(R()-.5)*(.9-r*.5),z:R(),s:R()*1.3+.3}});
@@ -660,28 +671,46 @@ const LookFX=(()=>{
         for(const p of S.p){const X=ox+p.x*U,Y=oy+p.y*U*.64;if(X<-20||Y<-20||X>w+20||Y>h+20)continue;const v=Math.hypot(p.vx,p.vy);
           c.globalAlpha=fa*Math.min(1,.45+v*.35+e*.3);c.fillStyle=css((p.g?C1:C0)[p.k<.7?0:1],1);c.fillRect(X,Y,p.s*1.2,p.s*1.2)}
         c.globalCompositeOperation='source-over';c.globalAlpha=1}},
-    /* Kuasar: dönen yığılma diski (yaklaşan taraf mavi-parlak, uzaklaşan kızıl), ortada karanlık gölge + foton halkası, iki yandan sarmal fışkıran jetler ve uçlarında ışık lobları.
-       Tıkla → jetlerden parlak düğüm fırlar; basılı tut → disk hızlanır, jetler güçlenir */
-    kuasar:{op:1,click(S){S.kn.push({s:0,d:1},{s:0,d:-1});if(S.kn.length>8)S.kn.splice(0,2);S.fl=1},
-      init(S){const n=cnt(S,1300,240);S.d=Array.from({length:n},()=>{const r=.16+Math.pow(R(),1.5)*.84;return{r,a:R()*TAU,s:R()*1.1+.5,p:R()*TAU}});
+    /* Kuasar: dönen yığılma diski (yaklaşan taraf mavi-parlak, uzaklaşan kızıl; Doppler ışınlaması), gaz sarmal çizerek içe akar ve iç kenarda yutulur,
+       ortada karanlık gölge + foton halkası; diskin arka yarısı kütle çekimiyle bükülüp gölgenin üstünden (ve ince bir halka olarak altından) görünür (Interstellar/EHT görünümü).
+       İki yandan sarmal ışık sütunu jetler, uçlarında ışık lobları. Tıkla → jetlerden parlak düğüm fırlar, çekirdek parlar; basılı tut → disk hızlanır, gaz daha hızlı düşer; müzik → çekirdek atar */
+    kuasar:{op:1,beat(S,k){S.fl=Math.min(1.6,(S.fl||0)+.45*k)},click(S){S.kn.push({s:0,d:1},{s:0,d:-1});if(S.kn.length>8)S.kn.splice(0,2);S.fl=Math.min(1.6,(S.fl||0)+1)},
+      init(S){const n=cnt(S,1300,240);S.nr=()=>.17+Math.pow(R(),1.5)*.83;S.d=Array.from({length:n},()=>({r:S.nr(),a:R()*TAU,f:1,z:R()*1.3+.6}));
         S.j=Array.from({length:cnt(S,460,100)},()=>({s:R(),v:.22+R()*.3,ph:R()*TAU,d:R()<.5?1:-1,o:(R()-.5)*.6}));S.kn=S.kn||[];S.fl=0;
         S.bg=Array.from({length:cnt(S,150,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}))},
-      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,rad=F.r*.82*(1+e*.08),pa=-.32+S.mx*.4,ci=Math.max(.12,.22+S.my*.18),cp=Math.cos(pa),sp=Math.sin(pa),jx=-sp,jy=cp;c.clearRect(0,0,w,h);
+      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,rad=F.r*.82*(1+e*.08),pa=-.32+S.mx*.4,ci=Math.max(.12,.22+S.my*.18),cp=Math.cos(pa),sp=Math.sin(pa),jx=-sp,jy=cp,sh=rad*.11;c.clearRect(0,0,w,h);
         for(const b of S.bg){c.fillStyle=css(P.ink,(.2+.2*Math.sin(T*1.4+b.p))*F.a);c.fillRect(b.x*w,b.y*h,b.s,b.s)}
-        S.fl=(S.fl||0)*Math.pow(.2,dt);const L=1+e*.8+S.fl*.5;c.globalCompositeOperation='lighter';c.globalAlpha=F.a*.2;const hr=rad*3.2;c.drawImage(haze(mixc(P.acc,P.c2,.4)),F.x-hr,F.y-hr*.8,hr*2,hr*1.6);
+        S.fl=(S.fl||0)*Math.pow(.2,dt);const L=1+e*.8+S.fl*.5,hot=mixc(P.warm,P.white,.6),mid=mixc(P.warm,P.white,.12),out=mixc(P.c2,P.acc,.35),blue=mixc(P.acc,[200,225,255],.55),red=mixc(P.c2,[255,110,60],.45);
+        c.globalCompositeOperation='lighter';c.globalAlpha=F.a*.2;const hr=rad*3.2;c.drawImage(haze(mixc(P.acc,P.c2,.4)),F.x-hr,F.y-hr*.8,hr*2,hr*1.6);
         const JL=rad*2.3;for(const d of[1,-1]){const ex=F.x+jx*JL*d*-1,ey=F.y+jy*JL*d*-1,lr=rad*(.55+.08*Math.sin(T*1.3+d)+e*.2);c.globalAlpha=F.a*(d>0?.42:.28)*L;c.drawImage(haze(mixc(P.c2,P.acc,.5)),ex-lr,ey-lr,lr*2,lr*2)}
-        const pt=(r,a)=>{const x=Math.cos(a)*r*rad,y=Math.sin(a)*r*rad*ci;return[F.x+x*cp-y*sp,F.y+x*sp+y*cp]},hot=mixc(P.warm,P.white,.5),blue=mixc(P.acc,[190,215,255],.5),red=mixc(P.c2,[255,120,70],.4);
-        const disk=front=>{for(const p of S.d){const sa=Math.sin(p.a);if(front?sa<0:sa>=0)continue;const[X,Y]=pt(p.r,p.a),dop=Math.cos(p.a);c.fillStyle=css(p.r<.3?hot:dop>0?blue:red,1);
-            c.globalAlpha=F.a*Math.min(1,(.35+.65*(1-p.r))*(1+dop*.55)*L*.8);const z=p.s*(p.r<.3?1.6:1.2);c.fillRect(X,Y,z,z)}};
-        for(const p of S.d)p.a+=(.55/Math.pow(p.r,1.5)*(1+e*1.8)+S.fl*.8)*dt*S.sp;
-        const band=front=>{c.save();c.translate(F.x,F.y);c.rotate(pa);c.scale(1,ci);if(front){c.beginPath();c.rect(-rad*1.1,0,rad*2.2,rad*1.1);c.clip()}const g=c.createRadialGradient(0,0,rad*.1,0,0,rad);
-          g.addColorStop(0,css(hot,0));g.addColorStop(.12,css(hot,Math.min(1,.7*L)));g.addColorStop(.3,css(mixc(P.warm,P.c2,.4),.35*L));g.addColorStop(.7,css(mixc(P.acc,P.c2,.5),.1*L));g.addColorStop(1,css(P.acc,0));c.fillStyle=g;c.globalAlpha=F.a*(front?.8:1);c.beginPath();c.arc(0,0,rad,0,TAU);c.fill();c.restore()};
+        /* jet ışık sütunu: tabanda dar ve parlak, uca doğru açılıp sönen ince huzme + iki sarmal iplik */
+        const jg=glow(mixc(P.c3,P.white,.45),.5);c.save();c.translate(F.x,F.y);c.rotate(pa);
+        for(const d of[1,-1]){const N=8,k0=(d>0?.4:.24)*L;for(let i=0;i<N;i++){const s=(i+.5)/N,wd=rad*(.018+.075*s)*(1+e*.3),ln=JL/N*2.8;c.globalAlpha=F.a*Math.pow(1-s,1.4)*k0;c.drawImage(jg,-wd,-d*s*JL-ln/2,wd*2,ln)}
+          c.lineWidth=1;c.strokeStyle=css(mixc(P.c3,P.white,.3),1);for(const ph of[0,Math.PI]){c.globalAlpha=F.a*(d>0?.22:.12)*L;c.beginPath();for(let i=0;i<=28;i++){const s=i/28,x=Math.sin(s*15-T*4*d+ph)*rad*(.008+s*.06);i?c.lineTo(x,-d*s*JL*.9):c.moveTo(x,0)}c.stroke()}}
+        c.restore();
+        const pt=(r,a)=>{const x=Math.cos(a)*r*rad,y=Math.sin(a)*r*rad*ci;return[F.x+x*cp-y*sp,F.y+x*sp+y*cp]},lp=(R0,a)=>{const x=Math.cos(a)*R0,y=Math.sin(a)*R0;return[F.x+x*cp-y*sp,F.y+x*sp+y*cp]};
+        /* gaz: her parça yörüngesinde kısa bir iz (hızına göre uzar) bırakır; renk/saydamlık kovalarına toplanıp toplu çizilir. Arka yarının iç kısmı bükülmüş görüntü olarak da çizilir */
+        const COL=[hot,blue,red,mid];let B,LB;const add=(arr,k,p0,p2)=>{const q=arr[k]||(arr[k]=new Path2D());q.moveTo(p0[0],p0[1]);q.lineTo(p2[0],p2[1])},
+          flush=(arr,m,lw)=>{for(let k=0;k<arr.length;k++)if(arr[k]){c.strokeStyle=css(COL[k/4|0],1);c.globalAlpha=Math.min(1,F.a*((k%4)+.6)/4*m);c.lineWidth=k<4?lw*1.35:lw;c.stroke(arr[k])}};
+        const disk=front=>{B=[];LB=[];for(const p of S.d){const sa=Math.sin(p.a);if(front?sa<0:sa>=0)continue;const dop=Math.cos(p.a),ck=p.r<.27?0:dop>.25?1:dop<-.25?2:3,
+            al=Math.min(1,(.3+.7*(1-p.r))*Math.pow(1+dop*.5,2)/1.3*L*.8*p.f),lv=Math.min(3,al*4|0),k=ck*4+lv,ln=Math.min(.45,.028/Math.pow(p.r,1.5)*(1+e*1.8)+.008);
+            if(p.r<.42)add(B,k,pt(p.r,p.a-ln),pt(p.r,p.a));else{const[X,Y]=pt(p.r,p.a);c.fillStyle=css(COL[ck],1);c.globalAlpha=F.a*al;const z=p.z;c.fillRect(X,Y,z,z)}
+            if(!front&&p.r<.45){const u=(p.r-.17)/.28,R1=sh*(1.08+u*.9),R2=sh*(1.03+u*.25);add(LB,k,lp(R1,p.a-ln),lp(R1,p.a));if(p.r<.3)add(LB,k,lp(R2,-p.a+ln),lp(R2,-p.a))}}
+          flush(B,.75,.85)};
+        for(const p of S.d){p.a+=(.55/Math.pow(p.r,1.5)*(1+e*1.8)+S.fl*.8)*dt*S.sp;p.r-=dt*S.sp*.011*(1+e*3)/Math.sqrt(p.r);if(p.f<1)p.f=Math.min(1,p.f+dt*.7);if(p.r<.17){p.r=S.nr();p.a=R()*TAU;p.f=0}}
+        const DS=qdisk(hot,mid,out,blue,red),band=front=>{c.save();c.translate(F.x,F.y);c.rotate(pa);c.scale(1,ci);const N=DS.width;c.globalAlpha=Math.min(1,F.a*.95*L);front?c.drawImage(DS,0,N/2,N,N/2,-rad,0,rad*2,rad):c.drawImage(DS,0,0,N,N/2,-rad,-rad,rad*2,rad);c.restore()};
         band(false);disk(false);
-        for(const q of S.j){q.s+=q.v*dt*S.sp*(1+e*1.4);if(q.s>1){q.s=0;q.ph=R()*TAU}const s=q.s,tw=Math.sin(q.ph+s*16-T*3)*rad*(.015+s*.1),ax=-q.d*s*JL,x=F.x+jx*ax+cp*tw+cp*q.o*rad*s*.08,y=F.y+jy*ax+sp*tw+sp*q.o*rad*s*.08;
+        for(const q of S.j){q.s+=q.v*dt*S.sp*(1+e*1.4);if(q.s>1){q.s=0;q.ph=R()*TAU}const s=q.s,tw=Math.sin(q.ph+s*16-T*3)*rad*(.012+s*.07),ax=-q.d*s*JL,x=F.x+jx*ax+cp*tw+cp*q.o*rad*s*.06,y=F.y+jy*ax+sp*tw+sp*q.o*rad*s*.06;
           c.globalAlpha=F.a*Math.pow(1-s,.6)*(q.d>0?.85:.45)*L;c.fillStyle=css(s<.25?P.white:mixc(P.acc,P.c3,s),1);const z=1.6-s*.6;c.fillRect(x,y,z,z)}
         S.kn=S.kn.filter(k=>(k.s+=dt*.45*S.sp)<1);for(const k of S.kn){const ax=-k.d*k.s*JL,r=rad*(.08+k.s*.12);c.globalAlpha=F.a*(1-k.s)*(k.d>0?1:.6);c.drawImage(glow(mixc(P.c3,P.white,.4),.5),F.x+jx*ax-r,F.y+jy*ax-r,r*2,r*2)}
-        c.globalCompositeOperation='source-over';c.globalAlpha=F.a;const sh=rad*.1;c.fillStyle=css(P.light?mixc(P.bg,[0,0,0],.75):[0,0,0],1);c.beginPath();c.arc(F.x,F.y,sh,0,TAU);c.fill();
-        c.globalCompositeOperation='lighter';c.strokeStyle=css(hot,Math.min(1,.6*L));c.lineWidth=1.4;c.beginPath();c.arc(F.x,F.y,sh*1.08,0,TAU);c.stroke();
+        c.globalAlpha=Math.min(1,F.a*(.16+S.fl*.45+e*.2));const cr=sh*3.4;c.drawImage(glow(hot,.6),F.x-cr,F.y-cr,cr*2,cr*2);
+        c.globalCompositeOperation='source-over';c.globalAlpha=F.a;c.fillStyle=css(P.light?mixc(P.bg,[0,0,0],.75):[0,0,0],1);c.beginPath();c.arc(F.x,F.y,sh,0,TAU);c.fill();
+        c.globalCompositeOperation='lighter';
+        /* bükülmüş ışık: gölgenin üstünde geniş kemer, altında ince halka; yaklaşan taraf parlak */
+        c.save();c.translate(F.x,F.y);c.rotate(pa);const N=DS.width,AS=sh*1.02/.15;c.globalAlpha=Math.min(1,F.a*1.1*L);c.drawImage(DS,0,0,N,N/2,-AS,-AS,AS*2,AS);
+        c.strokeStyle=css(mid,1);for(const[wd,al]of[[sh*.22,.16],[sh*.07,.4]]){c.lineWidth=wd;c.globalAlpha=Math.min(1,F.a*al*L);c.beginPath();c.arc(0,0,sh*1.04+wd/2,.08,Math.PI-.08);c.stroke()}c.restore();
+        flush(LB,.85,.9);
+        c.strokeStyle=css(hot,1);c.globalAlpha=Math.min(1,F.a*.75*L);c.lineWidth=1.3;c.beginPath();c.arc(F.x,F.y,sh*1.03,0,TAU);c.stroke();
         band(true);disk(true);c.globalCompositeOperation='source-over';c.globalAlpha=1}},
     /* Yıldız kümesi: binlerce yıldızlı küresel küme 3B döner (önde olanlar büyük/parlak, kırmızı devler, mavi yıldızlar), imleç bakış açısını çevirir.
        Tıkla → şok dalgası kümeden geçer; basılı tut → küme sıkışır, hızlı döner, çekirdek parlar */

@@ -1044,3 +1044,8 @@ html[data-motion=off] .ch-gsk i{animation:none}
 .ch-gp .ch-gk{box-sizing:border-box;min-width:0;max-width:100%}.ch-gkf input{width:0}
 .ch-gpg .ch-gkf .btn{aspect-ratio:auto;width:auto;line-height:normal;display:inline-flex;align-items:center}
 
+/* GIF'lerim: üstte ekle satırı (tam genişlik), kendi GIF'lerinde ✕ */
+.ch-gp .ch-gpg>.ch-gmy{flex:1 1 100%;display:flex;align-items:center;gap:10px;padding:4px 2px 6px}
+.ch-gmy small{font-size:12px;line-height:1.35;color:var(--ink2)}
+.ch-gpg .ch-gmy .btn{flex:none;aspect-ratio:auto;width:auto;height:36px;padding:0 14px;line-height:normal;display:inline-flex;align-items:center;white-space:nowrap}
+.ch-gdl{font-size:13px}

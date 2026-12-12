@@ -28,7 +28,7 @@ const Chat=(()=>{
   /* kayıtlı GIF'ler (bu cihazda, en çok 120): {u gönderilen, p önizleme, w,h} */
   let GSV=null;const gsv=()=>{if(!GSV){const l=get('toplanti:gifsv',[]);GSV=Array.isArray(l)?l.filter(x=>x&&isGif(x.u)):[]}return GSV};
   const gsvHas=u=>gsv().some(x=>x.u===u);
-  function gsvToggle(x){const l=gsv(),on=l.some(y=>y.u===x.u);GSV=on?l.filter(y=>y.u!==x.u):[{u:x.u,p:/^https:\/\//.test(x.p||'')?x.p:x.u,w:+x.w||0,h:+x.h||0},...l].slice(0,120);put('toplanti:gifsv',GSV);toast(on?'Kayıtlı GIF’lerden çıkarıldı':'GIF kaydedildi ⭐ — emoji ve GIF panelinde');return!on}
+  function gsvToggle(x){const l=gsv(),on=l.some(y=>y.u===x.u);GSV=on?l.filter(y=>y.u!==x.u):[{u:x.u,p:/^https:\/\//.test(x.p||'')?x.p:x.u,w:+x.w||0,h:+x.h||0,t:String(x.t||'').slice(0,60)},...l].slice(0,120);put('toplanti:gifsv',GSV);toast(on?'Kayıtlı GIF’lerden çıkarıldı':'GIF kaydedildi ⭐ — emoji ve GIF panelinde');return!on}
   /* emoji kategorileri WhatsApp sırasıyla (2026-12-09, kullanıcı: “gereksiz emojileri kaldır” → Karanlık mizah ve Yeni kaldırıldı) */
   const EMO=[['Yüzler','😀','😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊 🥹 🫠 🫡 🫢 🫣 🫥 🫤 🫨'],['Eller ve insanlar','👋','👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💪 👀 👁️ 👄 🧠 👶 🧒 👦 👧 🧑 👨 👩 🧓 👴 👵 🙋 🙆 🙅 🤷 🤦 🙇 💃 🕺 🧘 🏃 🚶 👫 👪 💏 💑'],['Hayvanlar ve doğa','🐶','🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🐬 🐳 🦈 🐠 🌸 🌹 🌻 🌷 🌱 🌲 🌴 🍀 🍁 🍂 🌍 🌙 ☀️ ⛅ 🌧️ ⛈️ ❄️ 🌈 🌊'],['Yiyecek ve içecek','🍔','🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥕 🌽 🌶️ 🥒 🥦 🧄 🧅 🥔 🍞 🥐 🥖 🧀 🥚 🍳 🥞 🥓 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🥙 🥗 🍝 🍜 🍲 🍛 🍣 🍱 🍤 🍚 🍰 🎂 🧁 🍩 🍪 🍫 🍬 🍭 🍦 ☕ 🍵 🧃 🥤 🧋 🍺 🍷 🥂'],['Etkinlik, eşya, yolculuk','⚽','⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🥊 🏆 🥇 🎮 🕹️ 🎲 ♟️ 🎯 🎳 🎸 🎹 🥁 🎤 🎧 🎬 🎨 🎉 🎊 🎈 🎁 🎀 🎄 🎃 📱 💻 ⌨️ 🖥️ 📷 📸 🎥 📺 💡 🔋 📚 📖 ✏️ 📝 📌 📎 🔑 🔒 💰 💳 ⏰ ⌛ 📅 ✈️ 🚗 🚕 🚌 🚲 🛵 🚀 🛸 🚢 🏠 🏫 🏥 🏖️ 🏔️ 🗽 🗼 🌋 🇹🇷'],['Kalpler ve semboller','❤️','❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💯 💢 💥 💫 💦 💨 💬 💭 💤 ✨ ⭐ 🌟 🔥 ⚡ ✅ ❌ ❓ ❗ ⚠️ 🚫 ♻️ 🆗 🆕 🔔 🎵 🎶 ➕ ➖ ✔️ 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪'],['Bayraklar','🏁','🏁 🚩 🎌 🏴 🏳️ 🏳️‍🌈 🏴‍☠️ 🇹🇷 🇦🇿 🇰🇨 🇺🇸 🇬🇧 🇩🇪 🇫🇷 🇮🇹 🇪🇸 🇳🇱 🇧🇪 🇨🇭 🇦🇹 🇬🇷 🇵🇹 🇸🇪 🇳🇴 🇩🇰 🇫🇮 🇵🇱 🇺🇦 🇷🇺 🇯🇵 🇰🇷 🇨🇳 🇮🇳 🇸🇦 🇦🇪 🇶🇦 🇪🇬 🇲🇦 🇧🇷 🇦🇷 🇲🇽 🇨🇦 🇦🇺 🇪🇺 🇺🇳']];
   const recent=()=>{const r=get('toplanti:emo',[]);return(Array.isArray(r)?r:[]).concat(['👍','❤️','😂','😊','🙏','🔥','😍','😭','👏','🎉','😅','🤔']).filter((e,i,a)=>a.indexOf(e)===i).slice(0,24)};
@@ -822,8 +822,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
      (uygulama anahtarı tarayıcıda durmak için yapılmıştır) → aktarıcının /gif yolu (sunucuda KLIPY_KEY). Hiçbiri yoksa bağlama kartı.
      Düzen: üstte arama, altında tek emoji şeridi (🕘 son gönderilenler, ⭐ kayıtlı, 🔥 trend, ruh halleri), iki sütun taş duvar ızgara (her GIF kendi oranında,
      kısa sütuna eklenir → sayfa eklenince kaymaz), kaydırınca 24'er devam. Kayıtlı = toplanti:gifsv (☆), son gönderilen = toplanti:gifrc. */
-  const GCAT=[['🕘','Son gönderilenler','*rc'],['⭐','Kayıtlı','*sv'],['🔥','Trend',''],['😂','Gülme','lol'],['😍','Aşk','love'],['😢','Üzgün','sad'],['😡','Sinir','angry'],['😱','Şok','omg'],
-    ['👏','Alkış','applause'],['👍','Tamam','thumbs up'],['🙄','Göz devirme','eye roll'],['🤦','Facepalm','facepalm'],['💃','Dans','dance'],['🥳','Kutlama','celebrate'],['😴','Uyku','sleepy'],
+  const GCAT=[['🕘','Son gönderilenler','*rc'],['⭐','Kayıtlı','*sv'],['📁','GIF\'lerim','*my'],['🔥','Trend',''],['😂','Gülme','lol'],['😍','Aşk','love'],['😢','Üzgün','sad'],['😡','Sinir','angry'],['😱','Şok','omg'],
+    ['👏','Alkış','applause'],['👍','Tamam','thumbs up'],['🙄','Göz devirme','eye roll'],['🤦','Facepalm','facepalm'],['💃','Dans','dance'],['🥳','Kutlama','celebrate'],
     ['🤔','Düşünme','thinking'],['👋','Selam','hello'],['🙏','Teşekkür','thank you'],['🐱','Kedi','cat'],['💀','Öldüm','dead']];
   const gkey=()=>String(get('toplanti:klipy','')||'').trim();
   const KB='https://api.klipy.com/api/v1/',kcid=()=>{let c=get('toplanti:kcid','');if(!/^\w{12,}$/.test(c)){c=Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>x.toString(16).padStart(2,'0')).join('');put('toplanti:kcid',c)}return c};
@@ -857,16 +857,37 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* paylaşım sayacı (KLIPY): gönderilen GIF; sonucu beklenmez */
   async function kshare(id,q){if(!id)return;try{const s=await gsrc();if(!s?.k)return;fetch(`${KB}${encodeURIComponent(s.k)}/gifs/share/${encodeURIComponent(id)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q||'',customer_id:kcid()})}).catch(()=>{})}catch{}}
   const grc=()=>{const l=get('toplanti:gifrc',[]);return Array.isArray(l)?l.filter(x=>x&&isGif(x.u)):[]};
-  function grcAdd(x){put('toplanti:gifrc',[{u:x.u,p:/^https:\/\//.test(x.p||'')?x.p:x.u,w:+x.w||0,h:+x.h||0},...grc().filter(y=>y.u!==x.u)].slice(0,40))}
+  function grcAdd(x){put('toplanti:gifrc',[{u:x.u,p:/^https:\/\//.test(x.p||'')?x.p:x.u,w:+x.w||0,h:+x.h||0,t:String(x.t||'').slice(0,60)},...grc().filter(y=>y.u!==x.u)].slice(0,40))}
+  /* GIF'lerim (2026-12-12, kullanıcı: “gifleri depola, klipy olmadan da kullandırt”) — KLIPY'ye HİÇ bağlı değil:
+     1) kendi GIF dosyaların: IndexedDB `toplanti-gif`/`g` {id,n ad,b blob,w,h,at} (en çok 8 MB/GIF, sadece image/gif — prep webp'i jpg yapar, animasyon gider);
+        gönderince sohbete DOSYA olarak gider (bizim depoda saklanır, alıcıda kendiliğinden oynar `aGif`).
+     2) sohbetlerde gelip giden GIF bağlantıları (önbellekteki mesajlar + açık odalar) → `toplanti:gifch` (en çok 300) — arama sınırı harcamaz.
+     KLIPY içeriğini toplu indirip barındırmak YOK (KLIPY kuralları + telif). Aramada önce `localHits` (kendi GIF adı, kayıtlı/son gönderilen başlıkları). */
+  const MG=(()=>{let D=null;const db=()=>D||(D=new Promise((ok,no)=>{const r=indexedDB.open('toplanti-gif',1);r.onupgradeneeded=()=>r.result.createObjectStore('g',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+    const tx=(m,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction('g',m),r=f(t.objectStore('g'));t.oncomplete=()=>ok(r?.result);t.onerror=()=>no(t.error)}));const U=new Map();
+    return{all:()=>tx('readonly',s=>s.getAll()).then(l=>(l||[]).sort((a,b)=>b.at-a.at)).catch(()=>[]),get:id=>tx('readonly',s=>s.get(id)),add:o=>tx('readwrite',s=>s.put(o)),
+      del:id=>{const u=U.get(id);if(u){URL.revokeObjectURL(u);U.delete(id)}return tx('readwrite',s=>s.delete(id))},url:o=>{let u=U.get(o.id);if(!u){u=URL.createObjectURL(o.b);U.set(o.id,u)}return u}}})();
+  async function mgAdd(files){let n=0;for(const f of files){if(f.type!=='image/gif'){toast(`${f.name}: sadece GIF dosyası`);continue}if(f.size>8388608){toast(`${f.name}: en çok 8 MB`);continue}
+      let w=0,h=0;try{const b=await createImageBitmap(f);w=b.width;h=b.height;b.close?.()}catch{}
+      await MG.add({id:Date.now().toString(36)+cid(6),n:String(f.name||'gif').replace(/\.gif$/i,'').slice(0,80),b:f,w,h,at:Date.now()});n++}return n}
+  const gAt=m=>+m.at||m.at?.toMillis?.()||0;
+  function gch(){const old=get('toplanti:gifch',[]),seen=new Set(),out=[],fr=[];const push=(u,w,h)=>{u=String(u||'').trim();if(!isGif(u)||seen.has(u))return;seen.add(u);out.push({u,p:u,w:+w||0,h:+h||0})};
+    const take=m=>{if(m&&!m.x&&!m.sp&&typeof m.t==='string'&&isGif(m.t.trim()))fr.push(m)};
+    for(const r of rooms())for(const m of get('toplanti:msgs:'+r.c,[]))take(m);for(const s of R.values())for(const m of s.msgs.values())take(m);
+    fr.sort((a,b)=>gAt(b)-gAt(a)).forEach(m=>push(m.t));for(const x of Array.isArray(old)?old:[])push(x.u,x.w,x.h);const l=out.slice(0,300);put('toplanti:gifch',l);return l}
+  async function localHits(q){const ws=[low(q),low(trEn(q)||'')].filter(Boolean).map(x=>x.split(/\s+/).filter(Boolean)),ok=t=>{const L=low(t||'');return!!L&&ws.some(w=>w.length&&w.every(x=>L.includes(x)))},seen=new Set(),o=[];
+    for(const x of await MG.all())if(ok(x.n))o.push({u:'idb:'+x.id,p:MG.url(x),w:x.w,h:x.h,t:x.n,my:1});
+    for(const x of [...gsv(),...grc()])if(ok(x.t)&&!seen.has(x.u)){seen.add(x.u);o.push(x)}return o.slice(0,24)}
   const keyCard=bad=>`<div class="ch-gk"><b>GIF'leri bağla</b><p>${bad?'Kayıtlı KLIPY anahtarı artık çalışmıyor. ':''}GIF'ler KLIPY'den gelir (Tenor'u kuranların ücretsiz GIF servisi). Bir kez ücretsiz anahtar alman yeterli:</p>
     <ol><li><a href="https://partner.klipy.com/api-keys" target="_blank" rel="noopener">partner.klipy.com</a>'da hesap aç → <b>API Keys</b> → <b>Add Platform</b></li><li>Verilen anahtarı buraya yapıştır:</li></ol>
     <form class="ch-gkf"><input name="k" placeholder="KLIPY uygulama anahtarı" autocomplete="off" spellcheck="false" aria-label="KLIPY uygulama anahtarı"><button class="btn sm pri">Bağla</button></form><small>Anahtar bu cihazda saklanır. Herkes için açmak istersen Claude'a söyle.</small></div>`;
-  function gifPicker(anchor){const cur0=get('toplanti:gifk',null),idx=Math.max(0,GCAT.findIndex(c=>c[2]===cur0)),cur=cur0==null?(grc().length?0:2):idx;
+  function gifPicker(anchor){const cur0=get('toplanti:gifk',null),idx=Math.max(0,GCAT.findIndex(c=>c[2]===cur0)),cur=cur0==null?(grc().length?0:GCAT.findIndex(c=>c[2]==='')):idx;
     const p=pop(`<div class="ch-gps">${ti('search')}<input type="search" placeholder="Search KLIPY · Türkçe de olur" aria-label="GIF ara" enterkeyhint="search"></div>
       <div class="ch-gtg" role="tablist" aria-label="GIF türü">${GCAT.map(([e,n],i)=>`<button type="button" role="tab" data-gtg="${i}" aria-pressed="${i===cur}" aria-label="${n}" data-tip="${n}">${e}</button>`).join('')}</div><div class="ch-gpg" aria-live="polite"></div>
       <div class="ch-gpn"><span class="ch-pg">Powered by <b>KLIPY</b></span> · dokun, gönder · ☆ kaydet</div>`,anchor,'ch-gp');
     const g=$('.ch-gpg',p),inp=$('.ch-gps input',p);let S={q:'',cat:cur,off:0,more:false,busy:false,ac:null,list:[],shown:0,seq:0,src:null,hc:[0,0]};
-    const cell=x=>{const on=gsvHas(x.u);return`<button data-gif="${esc(x.u)}" data-gp="${esc(x.p)}" data-gid="${esc(x.id||'')}" data-w="${x.w|0}" data-h="${x.h|0}" aria-label="${esc(x.t||'GIF')} gönder" style="aspect-ratio:${x.w&&x.h?x.w+'/'+x.h:'4/3'}"><img src="${esc(x.p)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ch-gst${on?' on':''}" data-gst role="button" aria-label="${on?'Kayıtlılardan çıkar':'Kaydet'}" title="${on?'Kayıtlılardan çıkar':'Kaydet'}">${on?'★':'☆'}</span></button>`};
+    const cell=x=>{const on=gsvHas(x.u);if(x.my)return`<button data-gif="${esc(x.u)}" data-gp="" data-w="${x.w|0}" data-h="${x.h|0}" aria-label="${esc(x.t||'GIF')} gönder" style="aspect-ratio:${x.w&&x.h?x.w+'/'+x.h:'4/3'}"><img src="${esc(x.p)}" alt="" loading="lazy" decoding="async"><span class="ch-gst ch-gdl" data-gdel role="button" aria-label="GIF'lerimden sil" title="GIF'lerimden sil">✕</span></button>`;
+      return`<button data-gif="${esc(x.u)}" data-gp="${esc(x.p)}" data-gt="${esc((x.t||'').slice(0,60))}" data-gid="${esc(x.id||'')}" data-w="${x.w|0}" data-h="${x.h|0}" aria-label="${esc(x.t||'GIF')} gönder" style="aspect-ratio:${x.w&&x.h?x.w+'/'+x.h:'4/3'}"><img src="${esc(x.p)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ch-gst${on?' on':''}" data-gst role="button" aria-label="${on?'Kayıtlılardan çıkar':'Kaydet'}" title="${on?'Kayıtlılardan çıkar':'Kaydet'}">${on?'★':'☆'}</span></button>`};
     const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{root:g,rootMargin:'240px'});
     const sent=()=>{let s=$('.ch-gsn',g);if(!s){s=document.createElement('i');s.className='ch-gsn';g.append(s)}io.observe(s);return s};
     function put0(html){g.innerHTML=html;g.scrollTop=0;S.hc=[0,0]}
@@ -874,26 +895,35 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     function add(l){$('.ch-gsn',g)?.remove();let cs=$$('.ch-gcl',g);if(cs.length!==2){g.insertAdjacentHTML('beforeend','<div class="ch-gcl"></div><div class="ch-gcl"></div>');cs=$$('.ch-gcl',g);S.hc=[0,0]}
       const h=['',''];for(const x of l){const r=x.w&&x.h?x.h/x.w:.75,i=S.hc[0]<=S.hc[1]?0:1;S.hc[i]+=r+.04;h[i]+=cell(x)}
       cs[0].insertAdjacentHTML('beforeend',h[0]);cs[1].insertAdjacentHTML('beforeend',h[1]);if(S.more)sent()}
-    const local=()=>!S.q&&S.cat<2;
+    const ck=()=>GCAT[S.cat][2],local=()=>!S.q&&ck()[0]==='*';
     async function more(){if(S.busy||!S.more)return;S.busy=true;const q=S.seq;
       try{if(!local()){const l=await kgif(S.q||GCAT[S.cat][2],S.off,S.ac?.signal,S.src);if(q!==S.seq)return;S.off+=24;S.more=l.nx&&S.off<480;add(l)}
         else{const l=S.list.slice(S.shown,S.shown+16);S.shown+=l.length;S.more=S.shown<S.list.length;add(l)}}
       catch(e){if(q===S.seq&&e.name!=='AbortError')S.more=false}finally{if(q===S.seq)S.busy=false}}
     function show(l,empty){S.list=l;S.shown=0;put0(l.length?'':empty);S.more=!!l.length;if(l.length)more()}
     async function load(){S.ac?.abort();S.ac=new AbortController();const q=++S.seq;S.off=0;S.shown=0;S.busy=false;S.more=true;
-      if(local()){show(S.cat===0?grc():gsv(),S.cat===0?'<p class="ch-gse">Henüz GIF göndermedin.<br>Gönderdiklerin burada birikir.</p>':'<p class="ch-gse">Henüz kayıtlı GIF yok.<br>Beğendiğin GIF\'in köşesindeki ☆ ile kaydet — burada ve emoji panelinde çıkar.</p>');return}
+      if(local()&&ck()==='*my'){const mine=(await MG.all()).map(x=>({u:'idb:'+x.id,p:MG.url(x),w:x.w,h:x.h,t:x.n,my:1}));if(q!==S.seq||!p.isConnected)return;const l=[...mine,...gch()];S.list=l;S.shown=0;
+        put0(`<div class="ch-gmy"><button type="button" class="btn sm pri" data-gadd>＋ GIF ekle</button><small>Kendi GIF'lerin bu cihazda saklanır, KLIPY'siz çalışır. Altında sohbetlerde gelip giden GIF'ler.</small><input type="file" accept="image/gif" multiple hidden></div>`+(l.length?'':'<p class="ch-gse">Henüz GIF yok.<br>“GIF ekle” ile telefonundan ya da bilgisayarından GIF seç.</p>'));S.more=!!l.length;if(l.length)more();return}
+      if(local()){show(ck()==='*rc'?grc():gsv(),ck()==='*rc'?'<p class="ch-gse">Henüz GIF göndermedin.<br>Gönderdiklerin burada birikir.</p>':'<p class="ch-gse">Henüz kayıtlı GIF yok.<br>Beğendiğin GIF\'in köşesindeki ☆ ile kaydet — burada ve emoji panelinde çıkar.</p>');return}
       put0('<div class="ch-gsk" aria-label="Yükleniyor">'+'<i></i>'.repeat(8)+'</div>');
-      try{S.src=S.src||await gsrc();if(q!==S.seq||!p.isConnected)return;if(!S.src){put0(keyCard());return}
-        const l=await kgif(S.q||GCAT[S.cat][2],0,S.ac.signal,S.src);if(q!==S.seq||!p.isConnected)return;S.off=24;S.more=l.nx;put0('');l.length?add(l):put0('<p>Bulunamadı — başka bir kelime dene.</p>')}
-      catch(e){if(q!==S.seq||e.name==='AbortError')return;if(e.message==='key'&&gkey()){put('toplanti:klipy','');S.src=null;put0(keyCard(1))}else if(e.message==='nokey'){S.src=null;put0(keyCard())}
+      const lh=S.q?await localHits(S.q):[];if(q!==S.seq||!p.isConnected)return;if(lh.length){put0('');add(lh)}
+      try{S.src=S.src||await gsrc();if(q!==S.seq||!p.isConnected)return;if(!S.src){if(!lh.length)put0(keyCard());return}
+        const l0=await kgif(S.q||GCAT[S.cat][2],0,S.ac.signal,S.src),l=l0.filter(x=>!lh.some(y=>y.u===x.u));if(q!==S.seq||!p.isConnected)return;S.off=24;S.more=l0.nx;if(!lh.length)put0('');l.length?add(l):lh.length||put0('<p>Bulunamadı — başka bir kelime dene.</p>')}
+      catch(e){if(q!==S.seq||e.name==='AbortError')return;if(lh.length){S.more=false;return}if(e.message==='key'&&gkey()){put('toplanti:klipy','');S.src=null;put0(keyCard(1))}else if(e.message==='nokey'){S.src=null;put0(keyCard())}
         else put0(e.message==='limit'?'<p>KLIPY sınırı doldu, biraz sonra tekrar dene.</p>':'<p>Yüklenemedi — internetini kontrol et.</p>')}}
     const pick=i=>{S.cat=i;put('toplanti:gifk',GCAT[i][2]);$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===i&&!S.q)))};
     let dt=0;inp.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{const v=inp.value.trim();if(v.length===1)return;S.q=v;$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===S.cat&&!S.q)));load()},600)});
+    p.addEventListener('change',async e=>{const i=e.target.closest('.ch-gmy input');if(!i||!i.files.length)return;const n=await mgAdd([...i.files]);i.value='';if(n){toast(`${n} GIF eklendi 📁`);if(ck()==='*my'&&!S.q)load()}});
     p.addEventListener('submit',async e=>{const f=e.target.closest('.ch-gkf');if(!f)return;e.preventDefault();const k=f.k.value.trim(),btn=$('button',f);if(!k){f.k.focus();return}btn.disabled=true;btn.textContent='Deneniyor…';
       try{await kgif0('',0,undefined,{k});put('toplanti:klipy',k);S.src={k};toast('GIF\'ler bağlandı ✓');load()}catch(err){btn.disabled=false;btn.textContent='Bağla';toast(err.message==='key'?'Anahtar geçersiz — tekrar kopyala':'Denenemedi — internetini kontrol et')}});
     p.addEventListener('click',e=>{const t=e.target.closest('[data-gtg]');if(t){inp.value='';S.q='';pick(+t.dataset.gtg);load();return}
-      const b=e.target.closest('[data-gif]');if(!b)return;const x={u:b.dataset.gif,p:b.dataset.gp,w:b.dataset.w,h:b.dataset.h};
-      if(e.target.closest('[data-gst]')){e.preventDefault();const on=gsvToggle(x),st=$('[data-gst]',b);st.textContent=on?'★':'☆';st.classList.toggle('on',on);if(!on&&S.cat===1&&!S.q)b.remove();return}
+      if(e.target.closest('[data-gadd]')){$('.ch-gmy input',p)?.click();return}
+      const b=e.target.closest('[data-gif]');if(!b)return;
+      if(b.dataset.gif.startsWith('idb:')){e.preventDefault();const id=b.dataset.gif.slice(4);
+        if(e.target.closest('[data-gdel]')){MG.del(id).then(()=>{b.remove();toast('GIF\'lerimden silindi')});return}
+        MG.get(id).then(o=>{if(!o)return;sendFiles(V.code,[new File([o.b],(o.n||'gif')+'.gif',{type:'image/gif'})]);setReply(null);b.animate?.([{scale:.9},{scale:1}],{duration:180})});return}
+      const x={u:b.dataset.gif,p:b.dataset.gp,w:b.dataset.w,h:b.dataset.h,t:b.dataset.gt};
+      if(e.target.closest('[data-gst]')){e.preventDefault();const on=gsvToggle(x),st=$('[data-gst]',b);st.textContent=on?'★':'☆';st.classList.toggle('on',on);if(!on&&ck()==='*sv'&&!S.q)b.remove();return}
       grcAdd(x);kshare(b.dataset.gid,S.q||GCAT[S.cat][2]);send(V.code,x.u,V.rp,sx());spSet(0);setReply(null);b.animate?.([{scale:.9},{scale:1}],{duration:180})});
     load();if(!MOBILE)setTimeout(()=>inp.focus(),30);return p}
   const liveX=()=>V.call&&V.code&&isDM(V.code)?{k:'live',c:V.call}:undefined;

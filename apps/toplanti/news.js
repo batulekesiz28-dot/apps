@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.16',d:'12 Aralık 2026',t:'📁 GIF’lerim — KLIPY’siz GIF arşivin',items:[
+      ['📁','Kendi GIF’lerin','GIF panelinde 📁 sekmesi: “GIF ekle” ile telefonundan ya da bilgisayarından GIF seç; cihazında saklanır, dokununca sohbete gider. KLIPY olmasa da çalışır.'],
+      ['💬','Sohbetlerden gelenler','Sohbetlerde gelip giden GIF’ler de aynı sekmede birikir; arama sınırı harcamadan tekrar gönderebilirsin.'],
+      ['🔎','Önce kendi arşivin','Aramada önce kendi GIF’lerin ve kaydettiklerin çıkar; KLIPY’nin sınırı dolsa bile onlar görünür.']]},
     {v:'2026.12.12.15',d:'12 Aralık 2026',t:'Silinen mesajın boşluğu yumuşak kapanır',items:[
       ['🎞️','GIF’ler hafızada','Açtığın GIF kategorileri ve aramalar cihazında saklanıyor: tekrar açınca anında gelir, KLIPY’nin saatlik sınırı dolsa bile son sonuçlar görünür.'],
       ['🔥','Silme sonrası zıplama yok','Yanma, toz gibi silme efekti bitince boşluk artık birden kapanmıyor: üstteki mesajlar akarak yerine iniyor. “Benden sil” de aynı.']]},

@@ -12062,5 +12062,35 @@
     "fix": "Önbellek: tekrar açılışta 0 istek; sınır dolunca (429) eski sonuçlar gösteriliyor (telefon + bilgisayar denendi)."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T00:20",
+  "change": "Toplantı GIF paneline 📁 GIF'lerim eklendi: kendi GIF'lerini ekleyip KLIPY'siz gönderebiliyorsun, sohbetlerde gelen GIF'ler de orada; aramada önce kendi arşivin çıkıyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   },
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "GIF'ler tamamen KLIPY'ye bağlıydı; sınır dolunca ya da KLIPY olmadan GIF gönderilemiyordu.",
+    "fix": "📁 GIF'lerim: ekle, gönder, aramada bul, sil, yenileyince kalıyor (telefon + bilgisayar denendi)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“GIF ekle” düğmesi ezik görünüyordu, emoji şeridi telefonda üçüncü satıra taşıyordu.",
+    "fix": "Düğme düzeldi; şerit 2 satır."
+   }
+  ]
  }
 ]

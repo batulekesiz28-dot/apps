@@ -351,8 +351,29 @@ const Pets=(()=>{
     c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.drawImage(o.cv,dx,dy,o.cv.width*s,o.cv.height*s);c.restore();
     if(X.apple){/* elma yakın elde (birim koordinata çevir) */const hx=lie?0:fd>0?5.5:-6.5,hy=lie?-6:25+v.dL-31+.5;
       drawApple(c,(hx*s)/ppu+fd*1.5,(hy*s-lift)/ppu,X.apple)}}
+  /* ── kullanıcının resmindeki karakter (2026-12-12, kullanıcı: “resimdekini kullan, onun varyantını üret”) ──
+     pet-hero.png = tools/pet-hero/make.py'nin resimden kestiği kareler (yarım çözünürlük, kare HI.fw×HI.fh):
+     satır 0 gövde [duruş, yürü A, yürü B, oturuş, el sallama] · satır 1 atkı ucu [normal, yukarı, aşağı, dalga] · satır 2 göz [kapalı, mutlu].
+     Varsayılan karakter (dikenli + atkılı, HERO renkleri, şapka/gözlük yok) bu resimle çizilir; başka seçimler drawSpr ızgarasıyla. */
+  const HI={fw:135,fh:140,ax:52,ay:130.5,h:115.5,U:58,img:null,ok:0,src:new URL('pet-hero.png?v=1',document.currentScript?.src||location.href).href},
+    HDY=[0,-1.5,-1.5,8.5,0];let HQ=null;
+  function heroImg(sp){if(sp.k!=='insan'||sp.hs!=='diken'||!sp.sf||sp.ht||sp.gl)return false;const h=HERO().c,c=sp.c||{},U=v=>String(v||'').toUpperCase();
+    if(U(c.h)!==U(h.h)||U(c.f)!==U(h.f)||U(c.s)!==U(h.s))return false;
+    if(!HI.img){HI.img=new Image();HI.img.onload=()=>{HI.ok=1;try{kick()}catch{}};HI.img.src=HI.src}return HI.ok===1}
+  /* resim karakteri: doğrudan ana tuvale (aygıt pikseli), yumuşak ölçekle — resmin kendi görünüşü korunur */
+  function heroDraw(c,us,gx,gy,sp,r,X){const fd=r.f>=0?1:-1,lie=r.lie>.5,v=spState(sp,r,X,fd),s=HI.U*us/HI.h,{fw,fh,ax,ay}=HI;
+    const f=lie?0:v.sit?3:(v.aL==='up'||v.aR==='up'||v.aL==='out'||v.aR==='out')?4:v.leg===1?1:v.leg===2?2:0;
+    const ei=lie||v.eye==='cl'?0:v.eye==='hap'?1:-1,wind=X.wind||0,t=X.t||0;
+    const ti=lie?-1:v.sit?2:wind>.45?(Math.floor(t*(4+wind*6))%2?1:3):[0,0,3,0][Math.floor(t*.9)%4];
+    const lift=lie?0:((r.jy||0)+(X.bob||0))*us;
+    c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+    let oy=-ay;if(lie){c.translate(Math.round(gx),Math.round(gy-39*s));c.rotate(fd*Math.PI/2);oy=-(ay-HI.h/2)}
+    else{c.translate(Math.round(gx),Math.round(gy-lift));if(fd>0)c.scale(-1,1)}
+    const D=(i,j,dy)=>c.drawImage(HI.img,i*fw,j*fh,fw,fh,-ax*s,(oy+dy)*s,fw*s,fh*s);
+    if(ti>=0)D(ti,1,HDY[f]);D(f,0,0);if(ei>=0)D(ei,2,HDY[f]);c.restore()}
   /* bütün karakter — yer noktası 0,0 */
-  function drawChar(c,sp,r,X){if(FLAT&&sp.k==='insan'){drawSpr(c,sp,r,X);return}const P=pal(sp),k=sp.k,an=k!=='insan',fd=r.f>=0?1:-1,af=clamp(Math.abs(r.f),0,1);X0.fd=fd;X0.af=af;
+  function drawChar(c,sp,r,X){if(FLAT&&sp.k==='insan'){if(heroImg(sp)){HQ={sp,r,X};if(X.apple){const fd=r.f>=0?1:-1,lie=r.lie>.5;
+      drawApple(c,lie?0:fd>0?11:-11,lie?-8:-12.5+(r.sit>.55?4:0)-((r.jy||0)+(X.bob||0)),X.apple)}return}drawSpr(c,sp,r,X);return}const P=pal(sp),k=sp.k,an=k!=='insan',fd=r.f>=0?1:-1,af=clamp(Math.abs(r.f),0,1);X0.fd=fd;X0.af=af;
     /* yer gölgesi */
     if(X.sh!=null&&!FLAT){const sh=X.sh;c.fillStyle=`rgba(18,12,28,${(.2*(1-Math.min(1,r.jy/30))*sh.a).toFixed(3)})`;c.fill(E(-fd*r.lie*2,sh.y+.4,(13.5+r.lie*13)*sh.s,2.8*sh.s))}
     c.save();c.translate(0,-(r.jy+X.bob));
@@ -472,11 +493,12 @@ const Pets=(()=>{
   /* us: birim başına aygıt pikseli, (ax,ay): yer noktası (aygıt pikseli), Pz: sanat pikseli kaç aygıt pikseli */
   function pxDraw(c,us,ax,ay,Pz,sp,draw,X,r,ex){const ppu=us/Pz,w=Math.ceil(CW*ppu)+4,h=Math.ceil(CH*ppu)+4,ox=Math.round(AX*ppu)+2,oy=Math.round(AY*ppu)+2;
     const x=lo(w,h);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(ppu,0,0,ppu,ox,oy);
-    FLAT=1;OWU=1/ppu;try{draw(x)}finally{FLAT=0}
+    HQ=null;FLAT=1;OWU=1/ppu;try{draw(x)}finally{FLAT=0}
     const im=x.getImageData(0,0,w,h),q=pcols(sp,ex);quant(im.data,q);edge(im.data,w,h,q);x.putImageData(im,0,0);
     const dx=Math.round(ax)-ox*Pz,dy=Math.round(ay)-oy*Pz;
     if(X.sh){/* yer gölgesi: 3 satırlık yarı saydam piksel elips */const sh=X.sh,fd=r.f>=0?1:-1,a=.22*(1-Math.min(1,r.jy/30))*sh.a,rx=(13.5+r.lie*13)*sh.s*ppu,cx=ox+Math.round(-fd*r.lie*2*ppu),cy=oy+Math.round(sh.y*ppu);
       c.fillStyle=`rgba(18,12,28,${a.toFixed(3)})`;for(const j of [-1,0,1]){const hw=Math.max(1,Math.round(rx*(j?.72:1)));c.fillRect(dx+(cx-hw)*Pz,dy+(cy+j)*Pz,hw*2*Pz,Pz)}}
+    if(HQ){const q=HQ;HQ=null;heroDraw(c,us,ax,ay,q.sp,q.r,q.X)}
     c.imageSmoothingEnabled=false;c.drawImage(LO.c,0,0,w,h,dx,dy,w*Pz,h*Pz)}
   /* ── ihtiyaçlar ── canlıyken hızlı (izlerken hayat görünsün), uygulama kapalıyken yavaş (age) */
   const HR=3600e3,night=()=>{const h=new Date().getHours();return h>=23||h<7};

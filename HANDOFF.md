@@ -5,9 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: yeni piksel karakter, oturum tazeleme, grup yöneticisi, fotoğraf/müzik arka plan, FPS)
-**Son commit:** Toplantı 2026.12.12.04 — karakter elle çizilmiş sprite (`drawSpr`), cfs.js oturum tazeleme, grubu kuran yönetici (ctl `O`), atılan üstten düşer, görüşme sonu son sohbete, Kişiselleştir: fotoğraf + müzik ritmi + FPS, ekran geçişleri
-- **Açık (bu iş):** Oturum tazeleme gerçek Cloudflare sunucusunda denenmedi (sadece sahte soketle); kullanıcı yine “giriş istiyor” derse konsolda `CFS.errs`. Eski gruplarda yönetici = ilk mesajı yazan Google hesabı (misafirse kimse). Müzik ritmi her açılışta yeniden başlatılır (tarayıcı izni).
+**Son güncelleme:** 2026-12-12 (Toplantı: mini karakter = kullanıcının resmi)
+**Son commit:** Toplantı 2026.12.12.05 — varsayılan karakter elle çizim yerine kullanıcının resminden kesilmiş kareler (`pet-hero.png`, `tools/pet-hero/make.py`, pets.js `heroImg/heroDraw`)
+- **Açık (bu iş):** Resim sadece varsayılan renklerde (dikenli + atkı + HERO renkleri); kullanıcı rengini değiştirirse eski elle çizim sprite çıkar. Resimden yeniden renklendirme yok.
+**Önceki commit:** Toplantı 2026.12.12.04 — oturum tazeleme, grup yöneticisi, fotoğraf/müzik arka plan, FPS
 **Önceki commit:** Toplantı 2026.12.12.03 — menüler açık kalır, geri tuşu, medya tüm sohbetler, geçmiş aynı sohbette, misafir onayı
 **Önceki commit:** Toplantı 2026.12.12.02 — paint(force) artık kaydırmaz (`V.toEnd`)
 - **Açık (bu iş):** “Mesaj büyütme her seferinde ana menüye atıyor” birebir yakalanamadı; bulunan tek yol (telefonda Sohbet görünümü/yazı boyutu açıkken geri tuşu) düzeltildi. Kullanıcı tekrar görürse hangi düğmeye bastığını sor. Misafir isteği yöneticiye telefon bildirimi göndermiyor (sadece uygulamada liste + toast).

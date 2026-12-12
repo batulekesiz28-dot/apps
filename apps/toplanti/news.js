@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.05',d:'12 Aralık 2026',t:'Mini karakter artık attığın resmin kendisi',items:[
+      ['🧣','Karakter = senin resmin','Mini karakter artık elle çizilmiyor: attığın resimdeki karakter kesilip kullanılıyor. Yürüme, oturma, el sallama, göz kırpma, mutlu gözler ve uyuma pozları o resimden üretildi; atkının ucu rüzgârda kıpırdar. Varsayılan (dikenli saç + kırmızı atkı) karakterde görünür.']]},
     {v:'2026.12.12.04',d:'12 Aralık 2026',t:'Yeni mini karakter, grup yöneticisi, fotoğraflı ve müzikli arka plan',items:[
       ['🧣','Mini karakter baştan çizildi','Attığın karakterin aynısı: büyük dikenli saç, kırmızı atkı (ucu rüzgârda dalgalanır), koyu palto, botlar. Yürürken adım atar, oturur, uzanıp uyur, el sallar, göz kırpar. Eski mavi paltolu karakterin de kendiliğinden bu renklere geçti.'],
       ['🔐','Giriş artık düşmüyor','Bir saat sonra oturum sessizce bitiyor, “giriş yap / sunucu kabul etmedi” hataları çıkıyordu. Artık oturum arkada kendiliğinden tazelenir; bir istek reddedilirse önce tazelenip yeniden denenir. Açılışta bağlantı kopuksa “Giriş yap” yerine “Bağlanıyor…” kalır.'],

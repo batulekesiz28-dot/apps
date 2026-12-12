@@ -11679,5 +11679,33 @@
     "text": "Tanıtım filmi kapalıyken “Hemen başla” ve “Tekrar izle” görünmez ama tıklanabilir (önceden de vardı)"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T16:20:00+03:00",
+  "change": "Toplantı: mini karakter artık attığın resmin kendisi — yürüme, oturma, el sallama, göz kırpma ve uyuma pozları o resimden üretildi",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Açılış filmindeki “Hemen başla / Tekrar izle” görünmezken tıklanabiliyor (eskiden beri, bu işle ilgisiz)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Resim sadece varsayılan renkli karakterde; rengi değiştirilen karakter eski çizimle görünür"
+   }
+  ]
  }
 ]

@@ -9,7 +9,7 @@ const run=async(b,name,key,mode)=>{const S=FF.store(),now=Date.now();
  S.set('toplanti/ENGLSH/msgs/aaaaaaaaaaaa1',{u:ADM.uid,n:ADM.name,t:'ekran paylaşınca ses gitmiyo',at:{__ts:now-5*60e3},re:{}});
  S.set('toplanti/ENGLSH/msgs/aaaaaaaaaaaa2',{u:ADM.uid,n:ADM.name,t:'ayarlar sayfası taşıyor',at:{__ts:now-4*60e3},re:{}});
  const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit|mymemory/,r=>r.abort());
+ await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit|mymemory/,r=>r.abort());
  const hit={gtx:0,gem:[],vx:0};
  await ctx.route(/translate\.googleapis\.com/,r=>{hit.gtx++;const q=new URL(r.request().url()).searchParams.get('q');r.fulfill({headers:{'access-control-allow-origin':'*'},json:[[['GT: '+q,q]]]})});
  await ctx.route(/aiplatform\.googleapis\.com/,r=>{hit.vx++;r.fulfill({status:401,json:{error:{message:'nope'}}})});

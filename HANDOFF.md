@@ -5,18 +5,17 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: her yerde animasyon)
-**Son commit:** Toplantı 2026.12.12.13 — `anim.js`+`anim.css`: basma+dalga, kayan seçim, yaylı pencere/menü, GIF/emoji kademeli + uçma, ⭐ patlaması, + döner (ek 87, KARARLAR “bol hareket”).
-- **Açık (bu iş):** Yok. Kullanıcı daha fazla isterse: mesaj gönder/al, okunmamış rozeti, görüşme dock'u.
+**Son güncelleme:** 2026-12-12 (Toplantı: GIF → KLIPY)
+**Son commit:** Toplantı 2026.12.12.14 — GIF kaynağı KLIPY (`kgif/kparse/kshare`, aktarıcı `/gif` KLIPY_KEY), GIPHY kodu silindi (ek 88).
+- **Açık (bu iş):** Kullanıcı KLIPY anahtarını alıyor (partner.klipy.com). Panele yapıştıracak; herkes için istenirse `relay.json` `"klipy":"<anahtar>"` ya da `wrangler secret put KLIPY_KEY` + worker yeniden yayın. Gerçek API ile HİÇ denenmedi (buradan erişilemiyor).
+**Önceki commit:** Toplantı 2026.12.12.13 — her yerde animasyon `anim.js`+`anim.css` (ek 87).
 **Önceki commit:** Toplantı 2026.12.12.12 — sohbete özel arka plan, favoriler ayarlarıyla, 🔀 karıştır, GIF sadece GIPHY, açık temada evren “mürekkep” (ek 86).
-- **Açık:** GIPHY anahtarı YOK → GIF panelinde yapıştır ya da `wrangler secret put GIPHY_KEY`.
 **Önceki commit:** Toplantı 2026.12.12.11 — favori arka planlar: kutu köşesinde ★ (sağ tık / F), en üstte FAVORİLER, 🎲 favorilerden seçer (`toplanti:bgfav`, ek 85).
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.
 **Önceki commit:** Toplantı 2026.12.12.10 — Kuasar sahnesi: bükülmüş ışık kemeri (Interstellar görünümü), Doppler dokulu disk (`qdisk`), içe akan gaz izleri, ışık sütunu jetler (ek 84).
 - **Açık (bu iş):** Başsız yazılım çizimde eskisinden biraz yavaş (~40/53 kare/sn); gerçek makinede takılırsa iz sayısını azalt.
 **Önceki commit:** Toplantı 2026.12.12.09 — bilgisayar sesi ekran paylaşımısız (Toplanti.exe audio.go + Jarvis `AUD`), Müzik çal, ana ekranda sahne büyük ve yazıların arkasında (ek 83).
 - **Açık (bu iş):** Windows'ta GERÇEK hoparlör ölçeri denenmedi (Linux'ta sadece derlendi / sahte ölçerle uçtan uca denendi). Kullanıcı exe'yi yeniden indirmeli. Çalışmazsa önce Jarvis yolunu sor.
-**Önceki commit:** Toplantı 2026.12.12.08 — Gezegenler sahnesi gerçek dokulu küreler (ptex/psph/pring, ek 82).
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 

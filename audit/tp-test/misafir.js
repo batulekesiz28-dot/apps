@@ -5,7 +5,7 @@ const ADM={uid:'dRjhSBDffhR8NsPgEnqcB2NVtL83',name:'Yönetici Test'};const D=req
 (async()=>{const S=FF.store();S.set('toplanti_users/'+ADM.uid,{n:ADM.name,h:'fluxus',on:Date.now()});S.set('toplanti_handles/fluxus',{u:ADM.uid});
  const b=await chromium.launch();
  const mk=async(u,q,tel)=>{const ctx=await b.newContext(tel?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
-  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|reddit|pollinations|wikimedia/,r=>r.abort());
+  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|reddit|pollinations|wikimedia/,r=>r.abort());
   await p.addInitScript(()=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"']])localStorage.setItem(k,v)});
   await S.attach(p,u);await p.goto('http://localhost:8811/apps/toplanti/'+q);await p.waitForTimeout(2500);return p};
  const pa=await mk(ADM,'',false),pg=await mk(null,'?gonay#oda=ABCDEF',true);

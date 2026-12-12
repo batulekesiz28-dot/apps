@@ -10,7 +10,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  S.set('toplanti/ENGLSH/msgs/aaaaaaaaaaaa2',{u:ADM.uid,n:ADM.name,t:'telefonda ayarlar sayfası taşıyor yana kayıyor',at:{__ts:now-4*60e3},re:{}});
  const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:800},permissions:['clipboard-read','clipboard-write']});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit|mymemory/,r=>r.abort());
+ await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit|mymemory/,r=>r.abort());
  const used=[],bodies=[];
  await ctx.route(/generativelanguage\.googleapis\.com/,async r=>{const u=r.request().url(),k=r.request().headers()['x-goog-api-key'];
    if(/\/models\?/.test(u))return r.fulfill({json:{models:[{name:'models/gemini-9.0-flash',supportedGenerationMethods:['generateContent']}]}});

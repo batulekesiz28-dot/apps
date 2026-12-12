@@ -15,7 +15,7 @@ const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',nam
  const errs=[];
  const shot=async(ui,vp,tag,fn)=>{const tel=vp==='tel';const ctx=await b.newContext(tel?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1366,height:800}});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(ui+' '+tag+': '+e.message));
-  await ctx.route(/workers\.dev|ntfy\.sh|giphy|meme-api|wikimedia|reddit|firebase|gstatic\.com\/firebasejs/,r=>r.abort());
+  await ctx.route(/workers\.dev|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit|firebase|gstatic\.com\/firebasejs/,r=>r.abort());
   await p.addInitScript(([ui,light])=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"'],['toplanti:permAsk',String(Date.now())],
     ['toplanti:theme',JSON.stringify({ui,mode:light?'light':'dark',v:4})]])localStorage.setItem(k,v)},[ui,LIGHT]);
   await S.attach(p,A);await p.goto(URL);await p.waitForTimeout(2200);

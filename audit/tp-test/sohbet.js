@@ -11,7 +11,7 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
  const mk=async(u)=>{const ctx=await b.newContext(process.argv[2]==='tel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];p.cons=[];
   p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|net::/.test(m.text()))p.cons.push(m.text())});
-  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
+  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit/,r=>r.abort());
   await p.addInitScript(()=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"']])localStorage.setItem(k,v)});
   await S.attach(p,u);await p.goto(URL);await p.waitForTimeout(2500);return p};
  const pa=await mk(A),pb=await mk(B);

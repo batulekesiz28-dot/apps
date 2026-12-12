@@ -10,7 +10,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  const b=await chromium.launch();
  const mk=async(u,tel)=>{const ctx=await b.newContext(tel?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];
   p.on('pageerror',e=>p.errs.push(e.message));
-  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
+  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit/,r=>r.abort());
   await p.addInitScript(()=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"'],['toplanti:csync','1']])localStorage.setItem(k,v)});
   await S.attach(p,u);await p.goto(URL);await p.waitForTimeout(2500);await p.evaluate(()=>document.querySelectorAll('.nws,.sh-bg').forEach(x=>x.remove()));return p};
  const pc=await mk(A),ph=await mk(A,true),pb=await mk(B);

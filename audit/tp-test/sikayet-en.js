@@ -9,7 +9,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  for(const u of [MO,CR,AY]){S.set(`toplanti_users/${ADM.uid}/friends/${u.uid}`,{s:'ok'});S.set(`toplanti_users/${u.uid}/friends/${ADM.uid}`,{s:'ok'})}
  const b=await chromium.launch();const used=[];
  const mk=async u=>{const ctx=await b.newContext({viewport:{width:1280,height:800},permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
-  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
+  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit/,r=>r.abort());
   await ctx.route(/generativelanguage\.googleapis\.com/,r=>{const u=r.request().url();if(/\/models\?/.test(u))return r.fulfill({json:{models:[{name:'models/gemini-9.0-flash',supportedGenerationMethods:['generateContent']}]}});
    used.push(r.request().headers()['x-goog-api-key']);r.fulfill({json:{candidates:[{content:{parts:[{text:'The app freezes.'}]}}]}})});
   await p.addInitScript(()=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"']])localStorage.setItem(k,v)});

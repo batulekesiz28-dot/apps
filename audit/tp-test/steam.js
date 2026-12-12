@@ -10,7 +10,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  for(const[x,y]of[[A,B],[B,A]])S.set(`toplanti_users/${x.uid}/friends/${y.uid}`,{s:'ok'});
  const b=await chromium.launch();
  const mk=async(u,ls={})=>{const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
-  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
+  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit/,r=>r.abort());
   await p.addInitScript(ls=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"'],...Object.entries(ls)])localStorage.setItem(k,v)},ls);
   await S.attach(p,u);await p.goto(URL);await p.waitForTimeout(5000);await p.evaluate(()=>document.querySelectorAll('.nws,.sh-bg').forEach(x=>x.remove()));return p};
  const pa=await mk(A,{'toplanti:steam':JSON.stringify({id:SID,at:now})});

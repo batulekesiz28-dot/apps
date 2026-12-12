@@ -6,7 +6,7 @@ const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',nam
  S.set(`toplanti_users/${A.uid}/friends/${B.uid}`,{s:'ok'});S.set(`toplanti_users/${B.uid}/friends/${A.uid}`,{s:'ok'});
  for(let i=0;i<120;i++)S.set(`toplanti_dm/${A.uid}_${B.uid}/msgs/m${String(i).padStart(4,'0')}`,{u:i%2?A.uid:B.uid,n:'x',t:'mesaj '+i+' biraz uzunca bir metin',at:{__ts:Date.now()-(120-i)*6e4},re:{}});
  const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
- const ctx=await b.newContext({viewport:{width:1280,height:800}});await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit|open-meteo|geojs/,r=>r.abort());
+ const ctx=await b.newContext({viewport:{width:1280,height:800}});await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit|open-meteo|geojs/,r=>r.abort());
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2026.12.09a"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"']])localStorage.setItem(k,v);
   const si=setInterval,st=setTimeout;window.__T={iv:new Map(),to:0};let n=0;

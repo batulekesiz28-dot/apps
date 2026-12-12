@@ -11986,5 +11986,35 @@
     "text": "Tanıtım filmindeki “Hemen başla” ve “Tekrar izle” görünmezken tıklanabilir (eskiden beri)."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T23:20",
+  "change": "Toplantı'da GIF'ler artık KLIPY'den geliyor (GIPHY kaldırıldı). İlk açılışta ücretsiz KLIPY anahtarı yapıştırılıyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   },
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "GIF kaynağı değişti: KLIPY ile arama, trend, kaydırınca devamı ve gönderme denendi (sahte KLIPY cevabıyla, telefon + bilgisayar).",
+    "fix": "Reklam öğeleri süzülüyor, yanlış anahtarda kart kalıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek KLIPY anahtarı henüz girilmedi; anahtar girilene kadar GIF panelinde bağlama kartı çıkar.",
+    "fix": "Kullanıcı partner.klipy.com'dan anahtar alıp panele yapıştıracak."
+   }
+  ]
  }
 ]

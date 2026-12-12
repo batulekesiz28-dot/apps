@@ -95,12 +95,14 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(runDue(env))},
     if(t.host!=='steamcommunity.com'||!/^\/(id\/[\w-]{2,32}|profiles\/\d{17})\/(stats\/\d{1,10}\/(achievements\/)?)?$/.test(t.pathname)||[...t.searchParams.keys()].some(k=>!['xml','l','tab'].includes(k)))return J({err:'p'},400);
     try{const r=await fetch(t.href,{headers:{'Accept-Language':'tr,en;q=.8','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36'},cf:{cacheTtl:300}});
       return new Response(await r.text(),{status:r.ok?200:502,headers:{...H,'Content-Type':'text/plain; charset=utf-8'}})}catch{return J({err:'net'},502)}}
-  /* GIF (2026-12-08i, isteğe bağlı): GET /gif?q=<arama>&off=<n> → GIPHY (anahtar sunucuda, herkes için tek anahtar). Boş q = trend.
-     Gizli: GIPHY_KEY (https://developers.giphy.com → Create an App → API → wrangler secret put GIPHY_KEY). Yoksa {none:true} → uygulama anahtarsız aramaya düşer. */
-  if(u.pathname==='/gif'){if(!okO)return J({err:'origin'},403);if(!env.GIPHY_KEY)return J({none:true});
-    const q=(u.searchParams.get('q')||'').slice(0,80),off=Math.min(4975,Math.max(0,parseInt(u.searchParams.get('off')||'0',10)||0)),A='https://api.giphy.com/v1/gifs/',k='api_key='+env.GIPHY_KEY+'&limit=24&offset='+off+'&rating=pg-13';
-    try{const r=await fetch(q?A+'search?'+k+'&lang=tr&q='+encodeURIComponent(q):A+'trending?'+k,{cf:{cacheTtl:600}});if(!r.ok)return J({err:r.status},r.status===429?429:502);const j=await r.json();
-      return J({data:(j.data||[]).map(x=>({title:String(x.title||''),images:{fixed_width_small:x.images?.fixed_width_small,fixed_width:x.images?.fixed_width,downsized:x.images?.downsized}}))})}catch{return J({err:'net'},502)}}
+  /* GIF (2026-12-12, isteğe bağlı): GET /gif?q=<arama>&page=<n>&cid=<cihaz kimliği> → KLIPY (anahtar sunucuda, herkes için tek anahtar). Boş q = trend.
+     Gizli: KLIPY_KEY (https://partner.klipy.com → API Keys → Add Platform → wrangler secret put KLIPY_KEY). Yoksa {none:true} → uygulama bağlama kartı gösterir.
+     Cevap {data:<KLIPY data nesnesi>} (data.data liste, data.has_next) — istemci chat.js `kparse`. */
+  if(u.pathname==='/gif'){if(!okO)return J({err:'origin'},403);if(!env.KLIPY_KEY)return J({none:true});
+    const q=(u.searchParams.get('q')||'').slice(0,80),pg=Math.min(40,Math.max(1,parseInt(u.searchParams.get('page')||'1',10)||1)),cid=(u.searchParams.get('cid')||'').replace(/\W/g,'').slice(0,40);
+    const P=new URLSearchParams({page:pg,per_page:24,format_filter:'gif',locale:'tr',content_filter:'medium'});if(q)P.set('q',q);if(cid)P.set('customer_id',cid);
+    try{const r=await fetch(`https://api.klipy.com/api/v1/${encodeURIComponent(env.KLIPY_KEY)}/gifs/${q?'search':'trending'}?${P}`,{cf:{cacheTtl:600}});if(!r.ok)return J({err:r.status},r.status===429?429:502);const j=await r.json();
+      if(j&&j.result===false)return J({none:true});return J({data:j.data||{}})}catch{return J({err:'net'},502)}}
   if(u.pathname==='/key')return J({key:b64u(cat(new Uint8Array([4]),ub64(priv.x),ub64(priv.y)))});
   if(u.pathname==='/turn'){if(!okO)return J({err:'origin'},403);if(!env.TURN_KEY_ID||!env.TURN_KEY_TOKEN)return J({none:true});
     try{const r=await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,{method:'POST',headers:{Authorization:'Bearer '+env.TURN_KEY_TOKEN,'content-type':'application/json'},body:JSON.stringify({ttl:43200})});

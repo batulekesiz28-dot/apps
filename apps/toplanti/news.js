@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.14',d:'12 Aralık 2026',t:'GIF’ler artık KLIPY’den',items:[
+      ['🎞️','KLIPY’ye geçtik','GIF’ler artık KLIPY’den geliyor (Tenor’u kuran ekibin ücretsiz GIF servisi). Arama, trend, kaydırınca devamı, kayıtlılar ve son gönderilenler aynen çalışıyor.'],
+      ['🔑','Bir kez bağla','GIF paneli ilk açılışta anahtar ister: partner.klipy.com’da ücretsiz anahtar al, panele yapıştır, bitti.']]},
     {v:'2026.12.12.13',d:'12 Aralık 2026',t:'Her yerde canlı animasyon',items:[
       ['✨','Her dokunuş canlı','Düğmeler basınca hafifçe içeri çöker ve dokunduğun yerden ışık dalgası yayılır. Seçili sekme yeni yerine kayarak geçer.'],
       ['🎞️','GIF paneli akıyor','Kategori şeridi açılırken sırayla belirir, GIF’ler bulanıktan netleşerek dökülür, yüklenirken ışıltı geçer. GIF’e basınca yazma kutusuna uçar; ⭐ kaydedince yıldız patlaması çıkar.'],

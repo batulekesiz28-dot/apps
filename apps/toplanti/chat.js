@@ -17,7 +17,7 @@ const Chat=(()=>{
   const isDM=k=>String(k).startsWith('dm:');
   const QUICK=['👍','❤️','😂','😮','😢','🙏'];
   /* sadece bir resim/GIF bağlantısı olan mesaj → resim olarak gösterilir */
-  const GIFRX=/^https:\/\/(i\.redd\.it|(?:external-)?preview\.redd\.it|upload\.wikimedia\.org|i\.imgur\.com|media\d?\.giphy\.com|i\.giphy\.com|www\.gstatic\.com(?=\/android\/keyboard\/emojikitchen\/))\/[^\s<>"']+$/i;
+  const GIFRX=/^https:\/\/(i\.redd\.it|(?:external-)?preview\.redd\.it|upload\.wikimedia\.org|i\.imgur\.com|media\d?\.giphy\.com|i\.giphy\.com|(?:[\w-]+\.)*klipy\.com|www\.gstatic\.com(?=\/android\/keyboard\/emojikitchen\/))\/[^\s<>"']+$/i;
   const isGif=t=>GIFRX.test(String(t||'').trim());
   /* Windows 10 dahil her yerde emoji = Twemoji (index.html @font-face; eski Noto yükleyici kaldırıldı) */
   /* spoiler / +18 (Discord gibi): işaret metnin içinde → kurallar ve eski sürümler bozulmaz.
@@ -814,43 +814,51 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if($('.ch-aie',p)){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();ekFill(p)}},{root:g});io.observe($('.ch-aie',p))}
     g.addEventListener('scroll',()=>{let cur=0;$$('[data-eps]',p).forEach(s=>{if(s.offsetTop-g.offsetTop<=g.scrollTop+20)cur=s.dataset.eps});if(cur==='ai')ekFill(p);$('[data-ept]',p).forEach(t=>t.setAttribute('aria-pressed',t.dataset.ept===String(cur)))},{passive:true});
     setTimeout(()=>(MOBILE?$('[data-emo]',p):inp)?.focus(),30);if(!MOBILE)emoDict().catch(()=>{});return p}
-  /* GIF paneli — WhatsApp gibi (2026-12-12, kullanıcı: “gifleri düzelt, reddit kullanma, whatsapptaki gibi olsun”): kaynak SADECE GIPHY (WhatsApp'ın kaynağı;
-     Tenor'un API'si 30 Haziran 2026'da kapandı). Reddit / meme-api / Wikimedia araması SİLİNDİ. Anahtar sırası `gsrc()`: cihazdaki anahtar (toplanti:giphy) →
-     relay.json `giphy` (GIPHY web anahtarı tarayıcıda açık durmak için yapılmıştır) → aktarıcının /gif yolu (sunucuda GIPHY_KEY). Hiçbiri yoksa bağlama kartı.
+  /* GIF paneli — KLIPY (2026-12-12, kullanıcı: “klipy api geçiyoruz”; önce GIPHY'ydi, Reddit/meme-api/Wikimedia ondan da önce SİLİNDİ).
+     KLIPY = Tenor'u kuran ekibin ücretsiz GIF API'si (Tenor 30 Haziran 2026'da kapandı). Uç: api.klipy.com/api/v1/<uygulama anahtarı>/gifs/search|trending
+     ?q&page&per_page&format_filter=gif&locale=tr&content_filter=medium&customer_id → {result,data:{data:[{type gif|ad,slug,title,file:{hd,md,sm,xs:{gif,webp,mp4:{url,width,height}}}}],has_next}};
+     reklam öğeleri (type 'ad') atılır. Gönderince POST …/gifs/share/<slug> (KLIPY'nin paylaşım sayacı). customer_id = cihaza özel rastgele kimlik (toplanti:kcid; kişisel bilgi DEĞİL).
+     Kural: arama kutusunda “Search KLIPY” yazısı ZORUNLU (KLIPY attribution). Anahtar sırası `gsrc()`: cihaz (toplanti:klipy) → relay.json `klipy`
+     (uygulama anahtarı tarayıcıda durmak için yapılmıştır) → aktarıcının /gif yolu (sunucuda KLIPY_KEY). Hiçbiri yoksa bağlama kartı.
      Düzen: üstte arama, altında tek emoji şeridi (🕘 son gönderilenler, ⭐ kayıtlı, 🔥 trend, ruh halleri), iki sütun taş duvar ızgara (her GIF kendi oranında,
      kısa sütuna eklenir → sayfa eklenince kaymaz), kaydırınca 24'er devam. Kayıtlı = toplanti:gifsv (☆), son gönderilen = toplanti:gifrc. */
   const GCAT=[['🕘','Son gönderilenler','*rc'],['⭐','Kayıtlı','*sv'],['🔥','Trend',''],['😂','Gülme','lol'],['😍','Aşk','love'],['😢','Üzgün','sad'],['😡','Sinir','angry'],['😱','Şok','omg'],
     ['👏','Alkış','applause'],['👍','Tamam','thumbs up'],['🙄','Göz devirme','eye roll'],['🤦','Facepalm','facepalm'],['💃','Dans','dance'],['🥳','Kutlama','celebrate'],['😴','Uyku','sleepy'],
     ['🤔','Düşünme','thinking'],['👋','Selam','hello'],['🙏','Teşekkür','thank you'],['🐱','Kedi','cat'],['💀','Öldüm','dead']];
-  const gkey=()=>String(get('toplanti:giphy','')||'').trim();
+  const gkey=()=>String(get('toplanti:klipy','')||'').trim();
+  const KB='https://api.klipy.com/api/v1/',kcid=()=>{let c=get('toplanti:kcid','');if(!/^\w{12,}$/.test(c)){c=Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>x.toString(16).padStart(2,'0')).join('');put('toplanti:kcid',c)}return c};
   const tmo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r([]),ms))]);
-  /* Türkçe kelime → İngilizce (küçük sözlük); GIPHY Türkçeyi de anlar ama İngilizce sonuçlar çok daha zengin */
+  /* Türkçe kelime → İngilizce (küçük sözlük); KLIPY Türkçeyi de anlar ama İngilizce sonuçlar çok daha zengin */
   const TRG={gul:'laugh',gulme:'laughing',gulmek:'laughing',kahkaha:'laughing',haha:'haha',komik:'funny',agla:'cry',aglama:'crying',aglamak:'crying',uzgun:'sad',uzuldum:'sad',mutlu:'happy',sevinc:'happy',sok:'shocked',soktayim:'shocked',saskin:'surprised',kizgin:'angry',sinir:'angry',sinirli:'angry',ofke:'rage',ask:'love',sevgi:'love',seviyorum:'i love you',kalp:'heart',opucuk:'kiss',opmek:'kiss',sarilma:'hug',saril:'hug',evet:'yes',hayir:'no',tamam:'ok',olur:'ok',merhaba:'hello',selam:'hi',gule:'bye',gorusuruz:'bye',tesekkur:'thank you',tesekkurler:'thanks',sagol:'thanks',alkis:'applause',bravo:'clapping',tebrik:'congratulations',tebrikler:'congrats',dans:'dance',kutlama:'celebrate',parti:'party',dogum:'birthday',uyku:'sleepy',uykulu:'sleepy',yorgun:'tired',sikildim:'bored',sikici:'boring',korku:'scared',korktum:'scared',utanc:'embarrassed',utandim:'embarrassed',kedi:'cat',kopek:'dog',bebek:'baby',yemek:'food',kahve:'coffee',cay:'tea',para:'money',zengin:'rich',oyun:'gaming',kazandik:'we won',kazandim:'winning',kaybettim:'fail',basarisiz:'fail',yok:'nope',bilmiyorum:'shrug',bekle:'waiting',bekliyorum:'waiting',hadi:'come on',lutfen:'please',ozur:'sorry',pardon:'sorry',aferin:'good job',harika:'awesome',super:'awesome',efsane:'epic',dusunuyorum:'thinking',dusun:'thinking',dusunme:'thinking',sessiz:'shh',ates:'fire',patlama:'explosion',kos:'running',kac:'run away',dustu:'fall',sarhos:'drunk',bira:'beer',gunaydin:'good morning',iyigeceler:'good night',vay:'wow',oha:'omg',olamaz:'oh no',neden:'why',anladim:'i see',spor:'sports',futbol:'football',gol:'goal',dur:'stop',git:'go away',gel:'come here',bak:'look',saka:'joke',yalan:'lie',sus:'shut up',salak:'stupid',zeki:'smart',havali:'cool',ciddi:'serious',sikinti:'awkward',garip:'weird',tatli:'cute',sirin:'cute',cilgin:'crazy',deli:'crazy',goz:'eye',devirme:'roll',oldum:'dead',olum:'dead',palyaco:'clown'};
   const trEn=q=>{let n=0;const o=low(q).split(/\s+/).filter(Boolean).map(x=>{const t=TRG[x]||TRG[x.replace(/(lar|ler|dim|tim|im|um|iyor|uyor|yor|mak|mek|di|ti)$/,'')];if(t){n++;return t}return x});return n?o.join(' '):''};
   let RCFG=null;const rlyCfg=()=>RCFG||(RCFG=fetch(new URL('../../tools/push-relay/relay.json',location.href),{cache:'no-store'}).then(r=>r.json()).catch(()=>({})));
   async function rlyUrl(){const R=get('toplanti:relay',null);if(R?.url)return R.url.replace(/\/+$/,'');const j=await rlyCfg();return/^https:\/\//.test(j.url||'')?j.url.replace(/\/+$/,''):''}
   /* sunucu yolu çalışıyor mu (1 gün hatırlanır, olmuyorsa 2 saat) */
-  let RG=(o=>o&&Date.now()-o.at<(o.ok?864e5:72e5)?o.ok:null)(get('toplanti:gifrly',null));
-  async function rgProbe(){try{const R=await rlyUrl();if(!R)throw 0;const r=await tmo(fetch(`${R}/gif?q=&off=0`).then(x=>x.ok?x.json():{}),4000);RG=!!(r&&Array.isArray(r.data)&&r.data.length)}catch{RG=false}put('toplanti:gifrly',{ok:RG,at:Date.now()});return RG}
+  let RG=(o=>o&&Date.now()-o.at<(o.ok?864e5:72e5)?o.ok:null)(get('toplanti:gifrly2',null));
+  async function rgProbe(){try{const R=await rlyUrl();if(!R)throw 0;const r=await tmo(fetch(`${R}/gif?q=&page=1`).then(x=>x.ok?x.json():{}),4000);RG=!!(r&&kparse(r.data).length)}catch{RG=false}put('toplanti:gifrly2',{ok:RG,at:Date.now()});return RG}
   /* hangi yoldan: {k:anahtar} | {srv:1} | null */
-  async function gsrc(){const k=gkey();if(k)return{k};const j=await rlyCfg();if(typeof j.giphy==='string'&&/^\w{16,64}$/.test(j.giphy))return{k:j.giphy};if(RG==null)await rgProbe();return RG?{srv:1}:null}
-  const gparse=j=>(j.data||[]).map(x=>{const im=x.images||{},p=im.fixed_width||im.fixed_width_downsampled||im.fixed_width_small||{},s=im.fixed_width||im.downsized||im.original||{};
-      return{u:String(s.url||'').split('?')[0],p:String(p.webp||p.url||'').split('?')[0],w:+p.width||200,h:+p.height||150,t:x.title||''}}).filter(x=>/^https:\/\/(media\d?|i)\.giphy\.com\//.test(x.u));
-  async function giphy(q,off,sig,src){const s=src||await gsrc();if(!s)throw new Error('nokey');const qq=q?trEn(q)||q:'';
-    if(s.srv){const R=await rlyUrl();const r=await fetch(`${R}/gif?q=${encodeURIComponent(qq)}&off=${off|0}`,{signal:sig});if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('net');const j=await r.json();if(j.none){RG=false;put('toplanti:gifrly',{ok:false,at:Date.now()});throw new Error('nokey')}return gparse(j)}
-    const k=encodeURIComponent(s.k),u=qq?`https://api.giphy.com/v1/gifs/search?api_key=${k}&q=${encodeURIComponent(qq)}&limit=24&offset=${off}&rating=pg-13&lang=tr`:`https://api.giphy.com/v1/gifs/trending?api_key=${k}&limit=24&offset=${off}&rating=pg-13`;
-    const r=await fetch(u,{signal:sig});if(r.status===401||r.status===403)throw new Error('key');if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('net');return gparse(await r.json())}
+  async function gsrc(){const k=gkey();if(k)return{k};const j=await rlyCfg();if(typeof j.klipy==='string'&&/^[\w-]{16,80}$/.test(j.klipy))return{k:j.klipy};if(RG==null)await rgProbe();return RG?{srv:1}:null}
+  /* KLIPY cevabı → {u gönderilen (md gif), p önizleme (sm webp), w,h,t,id}; liste.nx = devamı var mı */
+  const kparse=d=>{const l=Array.isArray(d)?d:Array.isArray(d?.data)?d.data:[];const o=l.filter(x=>x&&x.type!=='ad'&&x.file).map(x=>{const F=x.file,m=F.md||F.hd||F.sm||{},v=F.sm||F.xs||m,g=m.gif||{},pg=v.gif||g,pw=v.webp||pg;
+      return{u:String(g.url||''),p:String(pw.url||g.url||''),w:+pg.width||+g.width||200,h:+pg.height||+g.height||150,t:String(x.title||''),id:String(x.slug||x.id||'')}}).filter(x=>/^https:\/\/(?:[\w-]+\.)*klipy\.com\//.test(x.u));
+    o.nx=typeof d?.has_next==='boolean'?d.has_next:o.length>=20;return o};
+  async function kgif(q,off,sig,src){const s=src||await gsrc();if(!s)throw new Error('nokey');const qq=q?trEn(q)||q:'',pg=(off/24|0)+1;
+    if(s.srv){const R=await rlyUrl();const r=await fetch(`${R}/gif?q=${encodeURIComponent(qq)}&page=${pg}&cid=${kcid()}`,{signal:sig});if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('net');const j=await r.json();if(j.none){RG=false;put('toplanti:gifrly2',{ok:false,at:Date.now()});throw new Error('nokey')}return kparse(j.data)}
+    const u=`${KB}${encodeURIComponent(s.k)}/gifs/${qq?'search':'trending'}?`+new URLSearchParams({...(qq?{q:qq}:{}),page:pg,per_page:24,format_filter:'gif',locale:'tr',content_filter:'medium',customer_id:kcid()});
+    const r=await fetch(u,{signal:sig});if(r.status===401||r.status===403)throw new Error('key');if(r.status===429)throw new Error('limit');if(!r.ok)throw new Error('net');const j=await r.json();if(j&&j.result===false)throw new Error('key');return kparse(j.data)}
+  /* paylaşım sayacı (KLIPY): gönderilen GIF; sonucu beklenmez */
+  async function kshare(id,q){if(!id)return;try{const s=await gsrc();if(!s?.k)return;fetch(`${KB}${encodeURIComponent(s.k)}/gifs/share/${encodeURIComponent(id)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q||'',customer_id:kcid()})}).catch(()=>{})}catch{}}
   const grc=()=>{const l=get('toplanti:gifrc',[]);return Array.isArray(l)?l.filter(x=>x&&isGif(x.u)):[]};
   function grcAdd(x){put('toplanti:gifrc',[{u:x.u,p:/^https:\/\//.test(x.p||'')?x.p:x.u,w:+x.w||0,h:+x.h||0},...grc().filter(y=>y.u!==x.u)].slice(0,40))}
-  const keyCard=bad=>`<div class="ch-gk"><b>GIF'leri bağla</b><p>${bad?'Kayıtlı GIPHY anahtarı artık çalışmıyor. ':''}GIF'ler WhatsApp'taki gibi GIPHY'den gelir. Bir kez ücretsiz anahtar alman yeterli:</p>
-    <ol><li><a href="https://developers.giphy.com/dashboard/?create=true" target="_blank" rel="noopener">developers.giphy.com</a>'da hesap aç → <b>Create an App</b> → <b>API</b></li><li>Verilen anahtarı buraya yapıştır:</li></ol>
-    <form class="ch-gkf"><input name="k" placeholder="GIPHY API anahtarı" autocomplete="off" spellcheck="false" aria-label="GIPHY API anahtarı"><button class="btn sm pri">Bağla</button></form><small>Anahtar bu cihazda saklanır. Herkes için açmak istersen Claude'a söyle.</small></div>`;
+  const keyCard=bad=>`<div class="ch-gk"><b>GIF'leri bağla</b><p>${bad?'Kayıtlı KLIPY anahtarı artık çalışmıyor. ':''}GIF'ler KLIPY'den gelir (Tenor'u kuranların ücretsiz GIF servisi). Bir kez ücretsiz anahtar alman yeterli:</p>
+    <ol><li><a href="https://partner.klipy.com/api-keys" target="_blank" rel="noopener">partner.klipy.com</a>'da hesap aç → <b>API Keys</b> → <b>Add Platform</b></li><li>Verilen anahtarı buraya yapıştır:</li></ol>
+    <form class="ch-gkf"><input name="k" placeholder="KLIPY uygulama anahtarı" autocomplete="off" spellcheck="false" aria-label="KLIPY uygulama anahtarı"><button class="btn sm pri">Bağla</button></form><small>Anahtar bu cihazda saklanır. Herkes için açmak istersen Claude'a söyle.</small></div>`;
   function gifPicker(anchor){const cur0=get('toplanti:gifk',null),idx=Math.max(0,GCAT.findIndex(c=>c[2]===cur0)),cur=cur0==null?(grc().length?0:2):idx;
-    const p=pop(`<div class="ch-gps">${ti('search')}<input type="search" placeholder="GIPHY'de ara — Türkçe de olur" aria-label="GIF ara" enterkeyhint="search"></div>
+    const p=pop(`<div class="ch-gps">${ti('search')}<input type="search" placeholder="Search KLIPY · Türkçe de olur" aria-label="GIF ara" enterkeyhint="search"></div>
       <div class="ch-gtg" role="tablist" aria-label="GIF türü">${GCAT.map(([e,n],i)=>`<button type="button" role="tab" data-gtg="${i}" aria-pressed="${i===cur}" aria-label="${n}" data-tip="${n}">${e}</button>`).join('')}</div><div class="ch-gpg" aria-live="polite"></div>
-      <div class="ch-gpn"><span class="ch-pg">Powered by <b>GIPHY</b></span> · dokun, gönder · ☆ kaydet</div>`,anchor,'ch-gp');
+      <div class="ch-gpn"><span class="ch-pg">Powered by <b>KLIPY</b></span> · dokun, gönder · ☆ kaydet</div>`,anchor,'ch-gp');
     const g=$('.ch-gpg',p),inp=$('.ch-gps input',p);let S={q:'',cat:cur,off:0,more:false,busy:false,ac:null,list:[],shown:0,seq:0,src:null,hc:[0,0]};
-    const cell=x=>{const on=gsvHas(x.u);return`<button data-gif="${esc(x.u)}" data-gp="${esc(x.p)}" data-w="${x.w|0}" data-h="${x.h|0}" aria-label="${esc(x.t||'GIF')} gönder" style="aspect-ratio:${x.w&&x.h?x.w+'/'+x.h:'4/3'}"><img src="${esc(x.p)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ch-gst${on?' on':''}" data-gst role="button" aria-label="${on?'Kayıtlılardan çıkar':'Kaydet'}" title="${on?'Kayıtlılardan çıkar':'Kaydet'}">${on?'★':'☆'}</span></button>`};
+    const cell=x=>{const on=gsvHas(x.u);return`<button data-gif="${esc(x.u)}" data-gp="${esc(x.p)}" data-gid="${esc(x.id||'')}" data-w="${x.w|0}" data-h="${x.h|0}" aria-label="${esc(x.t||'GIF')} gönder" style="aspect-ratio:${x.w&&x.h?x.w+'/'+x.h:'4/3'}"><img src="${esc(x.p)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="ch-gst${on?' on':''}" data-gst role="button" aria-label="${on?'Kayıtlılardan çıkar':'Kaydet'}" title="${on?'Kayıtlılardan çıkar':'Kaydet'}">${on?'★':'☆'}</span></button>`};
     const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{root:g,rootMargin:'240px'});
     const sent=()=>{let s=$('.ch-gsn',g);if(!s){s=document.createElement('i');s.className='ch-gsn';g.append(s)}io.observe(s);return s};
     function put0(html){g.innerHTML=html;g.scrollTop=0;S.hc=[0,0]}
@@ -860,7 +868,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       cs[0].insertAdjacentHTML('beforeend',h[0]);cs[1].insertAdjacentHTML('beforeend',h[1]);if(S.more)sent()}
     const local=()=>!S.q&&S.cat<2;
     async function more(){if(S.busy||!S.more)return;S.busy=true;const q=S.seq;
-      try{if(!local()){const l=await giphy(S.q||GCAT[S.cat][2],S.off,S.ac?.signal,S.src);if(q!==S.seq)return;S.off+=24;S.more=l.length===24&&S.off<480;add(l)}
+      try{if(!local()){const l=await kgif(S.q||GCAT[S.cat][2],S.off,S.ac?.signal,S.src);if(q!==S.seq)return;S.off+=24;S.more=l.nx&&S.off<480;add(l)}
         else{const l=S.list.slice(S.shown,S.shown+16);S.shown+=l.length;S.more=S.shown<S.list.length;add(l)}}
       catch(e){if(q===S.seq&&e.name!=='AbortError')S.more=false}finally{if(q===S.seq)S.busy=false}}
     function show(l,empty){S.list=l;S.shown=0;put0(l.length?'':empty);S.more=!!l.length;if(l.length)more()}
@@ -868,17 +876,17 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       if(local()){show(S.cat===0?grc():gsv(),S.cat===0?'<p class="ch-gse">Henüz GIF göndermedin.<br>Gönderdiklerin burada birikir.</p>':'<p class="ch-gse">Henüz kayıtlı GIF yok.<br>Beğendiğin GIF\'in köşesindeki ☆ ile kaydet — burada ve emoji panelinde çıkar.</p>');return}
       put0('<div class="ch-gsk" aria-label="Yükleniyor">'+'<i></i>'.repeat(8)+'</div>');
       try{S.src=S.src||await gsrc();if(q!==S.seq||!p.isConnected)return;if(!S.src){put0(keyCard());return}
-        const l=await giphy(S.q||GCAT[S.cat][2],0,S.ac.signal,S.src);if(q!==S.seq||!p.isConnected)return;S.off=24;S.more=l.length===24;put0('');l.length?add(l):put0('<p>Bulunamadı — başka bir kelime dene.</p>')}
-      catch(e){if(q!==S.seq||e.name==='AbortError')return;if(e.message==='key'&&gkey()){put('toplanti:giphy','');S.src=null;put0(keyCard(1))}else if(e.message==='nokey'){S.src=null;put0(keyCard())}
-        else put0(e.message==='limit'?'<p>GIPHY saatlik sınırı doldu, biraz sonra tekrar dene.</p>':'<p>Yüklenemedi — internetini kontrol et.</p>')}}
+        const l=await kgif(S.q||GCAT[S.cat][2],0,S.ac.signal,S.src);if(q!==S.seq||!p.isConnected)return;S.off=24;S.more=l.nx;put0('');l.length?add(l):put0('<p>Bulunamadı — başka bir kelime dene.</p>')}
+      catch(e){if(q!==S.seq||e.name==='AbortError')return;if(e.message==='key'&&gkey()){put('toplanti:klipy','');S.src=null;put0(keyCard(1))}else if(e.message==='nokey'){S.src=null;put0(keyCard())}
+        else put0(e.message==='limit'?'<p>KLIPY sınırı doldu, biraz sonra tekrar dene.</p>':'<p>Yüklenemedi — internetini kontrol et.</p>')}}
     const pick=i=>{S.cat=i;put('toplanti:gifk',GCAT[i][2]);$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===i&&!S.q)))};
     let dt=0;inp.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{S.q=inp.value.trim();$$('[data-gtg]',p).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gtg===S.cat&&!S.q)));load()},350)});
     p.addEventListener('submit',async e=>{const f=e.target.closest('.ch-gkf');if(!f)return;e.preventDefault();const k=f.k.value.trim(),btn=$('button',f);if(!k){f.k.focus();return}btn.disabled=true;btn.textContent='Deneniyor…';
-      try{await giphy('',0,undefined,{k});put('toplanti:giphy',k);S.src={k};toast('GIF\'ler bağlandı ✓');load()}catch(err){btn.disabled=false;btn.textContent='Bağla';toast(err.message==='key'?'Anahtar geçersiz — tekrar kopyala':'Denenemedi — internetini kontrol et')}});
+      try{await kgif('',0,undefined,{k});put('toplanti:klipy',k);S.src={k};toast('GIF\'ler bağlandı ✓');load()}catch(err){btn.disabled=false;btn.textContent='Bağla';toast(err.message==='key'?'Anahtar geçersiz — tekrar kopyala':'Denenemedi — internetini kontrol et')}});
     p.addEventListener('click',e=>{const t=e.target.closest('[data-gtg]');if(t){inp.value='';S.q='';pick(+t.dataset.gtg);load();return}
       const b=e.target.closest('[data-gif]');if(!b)return;const x={u:b.dataset.gif,p:b.dataset.gp,w:b.dataset.w,h:b.dataset.h};
       if(e.target.closest('[data-gst]')){e.preventDefault();const on=gsvToggle(x),st=$('[data-gst]',b);st.textContent=on?'★':'☆';st.classList.toggle('on',on);if(!on&&S.cat===1&&!S.q)b.remove();return}
-      grcAdd(x);send(V.code,x.u,V.rp,sx());spSet(0);setReply(null);b.animate?.([{scale:.9},{scale:1}],{duration:180})});
+      grcAdd(x);kshare(b.dataset.gid,S.q||GCAT[S.cat][2]);send(V.code,x.u,V.rp,sx());spSet(0);setReply(null);b.animate?.([{scale:.9},{scale:1}],{duration:180})});
     load();if(!MOBILE)setTimeout(()=>inp.focus(),30);return p}
   const liveX=()=>V.call&&V.code&&isDM(V.code)?{k:'live',c:V.call}:undefined;
   const sx=()=>V.sp?{...(liveX()||{}),sp:V.sp}:liveX();

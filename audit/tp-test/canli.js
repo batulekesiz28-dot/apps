@@ -11,7 +11,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  const beat=()=>S.set(`toplanti/${CODE}/sig/b${Date.now()}`,{f:'peerbbbb',to:'~vc',z:JSON.stringify({n:B.name,u:B.uid}),at:{__fv:'ts'}});
  const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
  const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|meme-api|wikimedia|reddit/,r=>r.abort());
+ await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|giphy|klipy|meme-api|wikimedia|reddit/,r=>r.abort());
  await p.addInitScript(([dm,t])=>{for(const [k,v] of [['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ben"'],['toplanti:rooms',JSON.stringify([{c:dm,at:t,read:t}])]])localStorage.setItem(k,v)},[DMK,now]);
  await S.attach(p,A);await p.goto(URL);await p.waitForTimeout(5000);await p.evaluate(()=>document.querySelectorAll('.nws,.sh-bg').forEach(x=>x.remove()));
  ok(await p.locator('#cback').count()===0,'kimse yokken hap yok');

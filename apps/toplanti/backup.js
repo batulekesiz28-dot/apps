@@ -1,9 +1,9 @@
 /* Toplantı — elle mesaj yedekleme (kullanıcı: “ayarlara manuel mesaj yedekleme ekle”). Ayarlar → Yedekleme.
    Dışa aktar: bu cihazdaki sohbetler (mesajlar, sohbet listesi, grup adı/açıklaması/fotoğrafı, sabitlenen/yıldızlı/gizlenen) ve istenirse ayarlar → tek .json dosyası.
    Geri yükle: dosyayı seç → mesajlar mevcutlarla BİRLEŞTİRİLİR (aynı mesaj iki kez olmaz, hiçbiri silinmez), diğerleri yazılır, sayfa yenilenir.
-   Gizli anahtarlar (GIPHY anahtarı, bildirim belirteci vb.) dosyaya asla yazılmaz. */
+   Gizli anahtarlar (KLIPY anahtarı, bildirim belirteci vb.) dosyaya asla yazılmaz. */
 const Yedek=(()=>{
-  const P='toplanti:',SECRET=/giphy|push|token|key|secret|cred|fcm/i;
+  const P='toplanti:',SECRET=/giphy|klipy|kcid|push|token|key|secret|cred|fcm/i;
   const CHAT=/^toplanti:(msgs|rooms|gname|gdesc|gpic|pins|star|hid|sh|mute|lvc|wa|walist)(:|$)/;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const keys=()=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P)&&!SECRET.test(k))o.push(k)}return o.sort()};

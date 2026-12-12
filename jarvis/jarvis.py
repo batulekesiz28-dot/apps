@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.12.07a"
+VERSION = "2026.12.12a"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -4878,6 +4878,16 @@ async def handler(ws):
                 BAR["q"].put({"t": "_drawset", **{k2: v for k2, v in m["set"].items() if k2 in ("fade", "col", "tool", "w")}})
             else:
                 BAR["q"].put({"t": "_draw", "on": m.get("on")})
+        elif k == "aud":  # Toplantı: bilgisayar sesine göre oynayan arka plan — {on:true|false}
+            if not m.get("on"):
+                AUD["subs"].discard(sess)
+            elif not WIN or MOCK:
+                await sess.send(t="aud", none=True)
+            elif sess not in AUD["subs"]:
+                AUD["subs"].add(sess)
+                if AUD["thr"] is None:
+                    AUD["thr"] = threading.Thread(target=_aud_thread, daemon=True); AUD["thr"].start()
+                asyncio.create_task(aud_loop(sess))
         elif k == "game":  # Toplantı: şu an oynanan oyun (arkadaşlara "oynuyor" durumu)
             await sess.send(t="game", name=await asyncio.to_thread(game_now))
         elif k == "rc":  # Toplantı uzaktan kontrolü (izin Toplantı'da paylaşan kişiden alınır)
@@ -4896,6 +4906,7 @@ async def handler(ws):
                 except Exception as ex:
                     log("uzaktan kontrol: " + str(ex))
     RCTL.stop(sess)
+    AUD["subs"].discard(sess)
     SESS.discard(sess)
     if sess.task and not sess.task.done():
         sess.task.cancel()
@@ -4907,6 +4918,75 @@ def ui_html():
         if p.exists():
             return p.read_bytes()
     return f'<meta charset=utf-8><meta http-equiv=refresh content="0;url={HUB}apps/jarvis/"><p>Jarvis çalışıyor.</p>'.encode()
+
+
+# ── Bilgisayar sesi → Toplantı arka planı (2026-12-12, kullanıcı: “ekran paylaşımı istiyor, başka çözüm bul”) ──
+# Windows'un hoparlör ölçeri (IAudioMeterInformation::GetPeakValue, varsayılan çıkış) ctypes COM ile ~100 kez/sn okunur (ek paket YOK),
+# abone oturumlara ~30 kez/sn {t:'aud', lv}. SES KAYDEDİLMEZ, sadece seviye. Aygıt değişirse 5 sn'de bir yeniden alınır.
+AUD = {"subs": set(), "pk": 0.0, "thr": None}
+
+
+def _aud_thread():
+    import ctypes, uuid
+    from ctypes import POINTER, c_void_p, c_float, c_int, c_ulong, c_long, WINFUNCTYPE
+
+    class GUID(ctypes.Structure):
+        _fields_ = [("b", ctypes.c_ubyte * 16)]
+
+    def guid(s):
+        g = GUID(); ctypes.memmove(g.b, uuid.UUID(s).bytes_le, 16); return g
+
+    def fn(p, i, *at):
+        return WINFUNCTYPE(c_long, c_void_p, *at)(ctypes.cast(p, POINTER(POINTER(c_void_p))).contents[i])
+
+    def rel(p):
+        if p:
+            WINFUNCTYPE(c_ulong, c_void_p)(ctypes.cast(p, POINTER(POINTER(c_void_p))).contents[2])(p)
+
+    ole = ctypes.windll.ole32
+    ole.CoInitializeEx(None, 0)
+    CLS, IEN, IMT = guid("BCDE0395-E52F-467C-8E3D-C4579291692E"), guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), guid("C02216F6-8C67-4B5B-9D00-D008E73E0064")
+
+    def open_meter():
+        en, dev, mt = c_void_p(), c_void_p(), c_void_p()
+        if ole.CoCreateInstance(ctypes.byref(CLS), None, 23, ctypes.byref(IEN), ctypes.byref(en)) or not en.value:
+            return None
+        try:
+            if fn(en, 4, c_int, c_int, POINTER(c_void_p))(en, 0, 1, ctypes.byref(dev)) or not dev.value:
+                return None
+            try:
+                if fn(dev, 3, POINTER(GUID), c_ulong, c_void_p, POINTER(c_void_p))(dev, ctypes.byref(IMT), 23, None, ctypes.byref(mt)):
+                    return None
+                return mt
+            finally:
+                rel(dev)
+        finally:
+            rel(en)
+
+    mt, t0, v = None, 0.0, c_float()
+    try:
+        while AUD["subs"]:
+            if mt is None or time.time() - t0 > 5:
+                rel(mt); mt, t0 = open_meter(), time.time()
+            if mt is not None and fn(mt, 3, POINTER(c_float))(mt, ctypes.byref(v)) == 0:
+                AUD["pk"] = max(AUD["pk"], float(v.value))
+            else:
+                rel(mt); mt = None
+            time.sleep(0.01)
+    finally:
+        rel(mt); AUD["thr"] = None
+        try: ole.CoUninitialize()
+        except Exception: pass
+
+
+async def aud_loop(sess):
+    while sess in AUD["subs"]:
+        lv, AUD["pk"] = AUD["pk"], 0.0
+        try:
+            await sess.send(t="aud", lv=round(lv, 3))
+        except Exception:
+            AUD["subs"].discard(sess); break
+        await asyncio.sleep(1 / 30)
 
 
 async def on_conn(r, w):

@@ -11813,5 +11813,34 @@
     "text": "Başsız tarayıcıda bu sahne 2× ekranda ~50 kare/sn (diğerleri 60)"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T21:30:00+03:00",
+  "change": "Toplantı: bilgisayar sesi ekran paylaşımı istemeden (Windows uygulaması ya da Jarvis), Müzik çal seçeneği; arka plan ana ekranda büyük ve yazıların arkasında",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ana ekran kartının buzlu camı arka planı bulanık ve sönük gösteriyordu",
+    "fix": "canlı arka planda ana ekran kartında bulanıklık yok, zemin yarı saydam"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Bilgisayar sesi Windows'ta gerçek hoparlörle denenmedi (bu makine Linux)"
+   }
+  ]
  }
 ]

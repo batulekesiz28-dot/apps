@@ -201,6 +201,9 @@ html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-meta{color:inherit!impo
 
 /* okunurluk 2: hareketli arka planda yazılar buzlu camın üstünde (Yazı zemini = --lk-rp) */
 html.lk-anim :is(.hm-x,.st-p>:last-child){/* buzlu cam yok: hareketli zeminin üstünde her karede yeniden bulanıklaştırmak takılma yapıyordu → biraz daha dolu düz zemin */background:color-mix(in srgb,var(--bg) calc(min(1,var(--lk-rp,.5) + .22) * 100%),transparent);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line)}
+/* 2026-12-12b ana ekranda canlı arka plan yazıların ARKASINDA görünür: kart zemini “Yazı zemini” ayarının yarısı kadar dolu, yazılar ince gölgeyle okunur */
+html.lk-anim #pane .hm-x{background:color-mix(in srgb,var(--bg) calc(var(--lk-rp,.5) * 70%),transparent);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lk-anim:not(.lk-light) #pane .hm-x :is(h1,h2,h3,p,span,small,b,a,label,.hm-d){text-shadow:0 1px 3px rgba(0,0,0,.6)}
 html.lk-anim .hm-x{padding:18px 26px 22px;margin-top:12px}html.lk-anim .hm-x+.hm-x{margin-top:16px}
 html.lk-anim .st-p>:last-child{padding:0 22px;margin-bottom:12px}
 @media (max-width:760px){html.lk-anim .hm-x{padding:14px 16px}html.lk-anim .st-p>:last-child{padding:0 12px}}
@@ -369,3 +372,5 @@ html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
 .onb-ok{color:var(--ok);font-weight:600;white-space:nowrap}
 .onb-bp{margin-top:-2px}
 @media (prefers-reduced-motion:reduce){.onb-lv i{transition:none}}
+
+.lk-auq{margin:10px 0 0;line-height:1.5}.lk-auq .lnk{display:inline;padding:0;min-height:0;margin-left:4px}

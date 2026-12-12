@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.09',d:'12 Aralık 2026',t:'Bilgisayar sesi ekran paylaşımı olmadan + arka plan büyüdü',items:[
+      ['🔊','Bilgisayar sesi artık ekran paylaşımı istemiyor','Kişiselleştir › Arka plan › Müziğe göre oynasın › Bilgisayar sesi: Toplantı\'nın Windows uygulamasında ya da bilgisayarında Jarvis açıkken hoparlörünü doğrudan dinler, hiçbir pencere açılmaz. Ses kaydedilmez, sadece ne kadar yüksek olduğu ölçülür. Windows uygulamasını bir kez yeniden indirmen gerekir; Jarvis kendini günceller.'],
+      ['🎵','Müzik çal','Müzik dosyanı seç, Toplantı’nın içinde çalsın ve arka plan ritmine göre oynasın. Hiç izin istemez; duraklatabilirsin.'],
+      ['🌌','Arka plan ana ekranda büyük','Galaksi ve benzerleri ana ekranda artık küçülüp kenara kaçmıyor: ortada, büyük ve yazıların arkasından görünüyor. Sohbette de eskisi kadar küçülmüyor. Yazıların arkasındaki zemini Kişiselleştir › Arka plan › Yazı zemini ile ayarlayabilirsin.']]},
     {v:'2026.12.12.08',d:'12 Aralık 2026',t:'Gezegenler artık gerçekçi',items:[
       ['🪐','Gerçek görünüşlü Güneş sistemi','Gezegenler arka planındaki 8 gezegen gerçek yüzeyleriyle çiziliyor: Merkür kraterli, Venüs bulutlu, Dünya kıtalar, bulutlar ve gece şehir ışıklarıyla (yanında Ay), Mars kutup başlıklı, Jüpiter bantlı ve Büyük Kırmızı Lekeli, Satürn bantlı halkalı, Uranüs yan yatık, Neptün koyu lekeli. Her biri kendi ekseninde döner; Güneş\'in önünden geçerken hilal gibi görünür.']]},
     {v:'2026.12.12.07',d:'12 Aralık 2026',t:'Arka planlar kategorili + 10 yeni sahne',items:[

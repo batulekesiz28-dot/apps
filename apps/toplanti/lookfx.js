@@ -48,7 +48,7 @@ const LookFX=(()=>{
   function fcs(S,dt,wx=.72){const wide=!S.thumb&&S.w>1000,fx=S.thumb?.5:FOC.set?FOC.x:wide?wx:.5,fy=S.thumb?.5:FOC.set?FOC.y:.5,fr=S.thumb?.62:FOC.set?FOC.r:wide?.68:.6,k=S.fx0==null||S.thumb?1:Math.min(1,dt*1.5);
     const fa=S.thumb||!FOC.set?1:FOC.a;S.fx0=S.fx0==null?fx:S.fx0+(fx-S.fx0)*k;S.fy0=S.fy0==null?fy:S.fy0+(fy-S.fy0)*k;S.fr0=S.fr0==null?fr:S.fr0+(fr-S.fr0)*k;S.fa0=S.fa0==null?fa:S.fa0+(fa-S.fa0)*k;
     /* 2026-12-10 (kullanıcı: “bazen çok küçük kalabiliyor, büyüt”): boşluk dar olsa da en az kısa kenarın %34'ü */
-    return{x:S.w*S.fx0,y:S.h*S.fy0,r:Math.min(S.w,S.h)*Math.max(S.fr0,S.thumb?0:.34),a:S.fa0}}
+    return{x:S.w*S.fx0,y:S.h*S.fy0,r:Math.min(S.w,S.h)*Math.max(S.fr0,S.thumb?0:.42),a:S.fa0}}
   const adiff=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
   const ridge=(n,amp,seed)=>Array.from({length:n+1},(_,i)=>{const u=i/n;return Math.max(0,Math.sin(u*9+seed)*.5+Math.sin(u*23+seed*2)*.3+Math.sin(u*3.1+seed)*.6)*amp+amp*.15});
   const hills=(c,arr,w,h,col,off=0)=>{c.fillStyle=col;c.beginPath();c.moveTo(-40,h);arr.forEach((v,i)=>c.lineTo(-40+i/(arr.length-1)*(w+80)+off,h-v*h));c.lineTo(w+40,h);c.closePath();c.fill()};

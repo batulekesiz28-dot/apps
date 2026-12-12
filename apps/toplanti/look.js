@@ -152,6 +152,11 @@ const Look=(()=>{
   function layoutFX(){if(!FXH||document.hidden)return;const W=innerWidth,Hh=innerHeight,ob=[];
     for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect();if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top,r:r.right,b:r.bottom});if(ob.length>90)break}
     LookFX.obs(ob);
+    /* 2026-12-12b (kullanıcı: “çok fazla küçültüyor, daha büyük olsun; ana sayfada yazıların arkasından görünsün”): ANA EKRANDA sahne boşluk aramaz —
+       sağ bölmenin ortasında, büyük ve tam parlak, yazıların arkasında durur (kartın zemini look.css'te yarı saydam). Sohbette boşluk bulucu devam eder ama daha az küçülür. */
+    const home=document.querySelector('#pane .hm-x');
+    if(home&&home.getClientRects().length){const pr=$('#pane')?.getBoundingClientRect()||{left:0,width:W},m0=Math.min(W,Hh),cx=pr.left+pr.width/2,rad=Math.min(pr.width*.44,Hh*.5);LF.p={x:cx,y:Hh*.5};
+      LookFX.focus({x:cx/W,y:.5,r:Math.min(.75,rad/m0),a:1});return}
     /* odak (2026-12-10, kullanıcı: “galaksi sohbetlerin arkasında kalmasın, kendini ayarlasın”): ekran 2:1 hücrelere bölünür (galaksi yatay elips),
        arayüzün kapattığı hücreler (kenar çubuğu, başlık, mesaj balonları, yazma çubuğu, paneller, ayarlar…) işaretlenir, en büyük BOŞ kare bulunur →
        sahne oraya kayar ve o boşluğa sığacak kadar küçülür; hiç yer yoksa soluklaşır (a). Eskiden sadece ana ekranda bakılıyordu, sohbette sağ-ortaya düşüyordu. */
@@ -165,9 +170,9 @@ const Look=(()=>{
       const cx=(x-s/2+1)*cw,cy=(y-s/2+1)*u,d=P0?Math.hypot(cx-P0.x,cy-P0.y):Math.hypot(cx-W*.72,cy-Hh*.5);if(s>best||d<bd){best=s;bx=x;by=y;bd=d}}
     const m=Math.min(W,Hh);if(!best){LookFX.focus({x:.5,y:.5,r:.2,a:.25});return}
     /* galaksi eğik elips: yarı genişlik ≈ .96r, yarı yükseklik ≈ .58r → 2:1 kutuya r ≤ .86·kenar sığar */
-    const cx=(bx-best/2+1)*cw,cy=(by-best/2+1)*u,rad=best*u*.82;LF.p={x:cx,y:cy};
-    LookFX.focus({x:cx/W,y:cy/Hh,r:Math.min(.72,rad/m),a:clamp01(rad/(m*.24))})}
-  const LF={p:null},clamp01=x=>Math.max(.28,Math.min(1,x));
+    const cx=(bx-best/2+1)*cw,cy=(by-best/2+1)*u,rad=Math.max(best*u*1.05,m*.36);LF.p={x:cx,y:cy};/* boşluğa tam sığdırmaz: biraz taşabilir (kullanıcı: çok küçülüyordu) */
+    LookFX.focus({x:cx/W,y:cy/Hh,r:Math.min(.75,rad/m),a:clamp01(rad/(m*.2))})}
+  const LF={p:null},clamp01=x=>Math.max(.5,Math.min(1,x));
   const FOCSEL='.sb,.ch-hd,.hm-top,.ch-m .ch-b,.ch-e,.ch-day span,.ch-f,.ch-nm,.ch-rp,.hm-x,.st-p>:last-child,.st-n,.lk-set,.onb-c,.wd,.dock,.cisl,.sh-bg>*';
   setInterval(layoutFX,450);addEventListener('resize',()=>setTimeout(layoutFX,60));document.addEventListener('scroll',()=>{clearTimeout(PT.st);PT.st=setTimeout(layoutFX,60)},{passive:true,capture:true});
   /* Görünüm › Hareket değişince çizimli arka plan yeniden başlasın/dursun */
@@ -210,27 +215,65 @@ const Look=(()=>{
   document.addEventListener('dragover',e=>{if(e.target.closest?.('.lk-set')&&[...(e.dataTransfer?.items||[])].some(i=>i.type.startsWith('image/'))){e.preventDefault()}});
   document.addEventListener('drop',e=>{if(!e.target.closest?.('.lk-set'))return;const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();bgPick(f)}});
   document.addEventListener('paste',e=>{if(!document.querySelector('.lk-set')||e.target.closest?.('input,textarea,[contenteditable]'))return;const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();bgPick(f)}});
-  /* 🔊 müziğe göre oynasın (2026-12-12, kullanıcı: “hoparlörümü algılasın, arkadaki canlı galaksi ritimle oynasın”): bilgisayar sesi (ekran paylaşımında
-     “sistem sesini paylaş”, Chrome/Edge) ya da mikrofon. Bas enerjisi → vuruş: sahne kendi tıklama tepkisini verir (galaksi döner/parlar) + arka plan hafifçe nabız atar;
-     ses seviyesi sahnenin hızını artırır. Ses hiçbir yere gönderilmez; sadece bu sekmede ölçülür. Hareket kapalıysa çalışmaz. */
-  const AU={on:'',st:null,ctx:null,an:null,raf:0,avg:0,lb:0,env:0,lv:0};
-  const secAu=()=>`<div class="lk-auw"><b class="lk-sub">Müziğe göre oynasın</b><div class="lk-phr">${AU.on?`<span class="lk-aul" aria-live="polite"><i class="lk-aud" aria-hidden="true"></i>${AU.on==='sys'?'Bilgisayar sesi dinleniyor':'Mikrofon dinleniyor'}</span><button type="button" class="btn sec" data-lk="au0">Durdur</button>`
-      :`<button type="button" class="btn sec" data-lk="au" data-v="sys" data-tip="Paylaşım penceresinde bir sekme ya da ekran seç, “Sistem sesini paylaş”ı aç">🔊 Bilgisayar sesi</button><button type="button" class="btn sec" data-lk="au" data-v="mic">🎤 Mikrofon</button>`}</div>
-      <small class="lk-how">Çalan müziğin ritmiyle arka plan (özellikle Galaksi) nabız atar, vuruşlarda parlar. Bilgisayar sesi: açılan pencerede ekranı/sekmeyi seç ve <b>sistem sesini paylaş</b>ı işaretle.</small></div>`;
-  async function auStart(m){auStop(1);let st;
+  /* 🔊 müziğe göre oynasın (2026-12-12, kullanıcı: “hoparlörümü algılasın, arkadaki canlı galaksi ritimle oynasın”). Bas enerjisi → vuruş: sahne kendi tıklama
+     tepkisini verir (galaksi döner/parlar) + arka plan hafifçe nabız atar; ses seviyesi sahnenin hızını artırır. Ses hiçbir yere gönderilmez. Hareket kapalıysa çalışmaz.
+     2026-12-12b (kullanıcı: “bilgisayar sesi için ekran paylaşımı istiyor, başka çözüm bul”): tarayıcı sistem sesini YALNIZCA ekran paylaşımıyla verir, o yüzden
+     “Bilgisayar sesi” önce izinsiz yolları dener: 1) Toplanti.exe (`tpNative` {t:'aud',on}) 2) Jarvis çekirdeği (ws 8765, aynı mesaj) — ikisi de Windows'un hoparlör
+     ölçerini (IAudioMeterInformation, ses KAYDEDİLMEZ, sadece seviye) ~30 kez/sn `{t:'aud',lv}` gönderir. İkisi de yoksa açıklama + son çare ekran paylaşımı (`shr`).
+     “Müzik çal” (`file`): müzik dosyasını uygulamanın içinde çalar ve doğrudan dinler — hiç izin istemez. Mikrofon izni tarayıcıda bir kez verilir, hatırlanır. */
+  const AU={on:'',st:null,ctx:null,an:null,raf:0,avg:0,lb:0,env:0,lv:0,ws:null,el:null,nm:''};
+  const AUN={nat:'Bilgisayar sesi dinleniyor (Windows uygulaması)',jv:'Bilgisayar sesi dinleniyor (Jarvis)',sys:'Bilgisayar sesi dinleniyor (paylaşım)',mic:'Mikrofon dinleniyor',file:'Çalıyor'};
+  const secAu=()=>`<div class="lk-auw"><b class="lk-sub">Müziğe göre oynasın</b><div class="lk-phr">${AU.on?`<span class="lk-aul" aria-live="polite"><i class="lk-aud" aria-hidden="true"></i>${AUN[AU.on]}${AU.on==='file'&&AU.nm?': '+esc(AU.nm):''}</span>${AU.on==='file'?`<button type="button" class="btn sec" data-lk="aup">${AU.el?.paused?'▶ Devam':'⏸ Duraklat'}</button>`:''}<button type="button" class="btn sec" data-lk="au0">Durdur</button>`
+      :`<button type="button" class="btn sec" data-lk="au" data-v="pc" data-tip="Ekran paylaşımı istemez: Windows uygulamasında ya da Jarvis açıkken hoparlörünü doğrudan dinler">🔊 Bilgisayar sesi</button><label class="btn sec" data-tip="İzin istemez: seçtiğin müzik burada çalar">🎵 Müzik çal<input type="file" accept="audio/*" multiple hidden data-lk="aufile"></label><button type="button" class="btn sec" data-lk="au" data-v="mic">🎤 Mikrofon</button>`}</div>
+      ${AU.why?`<p class="lk-how lk-auq" role="status">${AU.why}</p>`:''}
+      <small class="lk-how">Çalan müziğin ritmiyle arka plan nabız atar, vuruşlarda parlar. <b>Bilgisayar sesi</b> ekran paylaşımı istemez: Toplantı'nın Windows uygulamasında ya da bilgisayarında Jarvis açıkken kendiliğinden çalışır. <b>Müzik çal</b> hiç izin istemez.</small></div>`;
+  /* izinsiz bilgisayar sesi: Windows uygulaması ya da Jarvis; olmazsa null + AU.why */
+  const AUDV='2026.12.12a';
+  function auPC(){return new Promise(res=>{let ws,done=0;const fin=v=>{if(done)return;done=1;clearTimeout(t);if(!v){try{ws?.close()}catch{}}res(v)};
+    const t=setTimeout(()=>fin(null),2500);
+    try{ws=typeof jvSock==='function'?jvSock():new WebSocket('ws://127.0.0.1:8765')}catch{fin(null);return}
+    ws.onerror=()=>fin(null);ws.onclose=()=>{if(!done)fin(null);else if(AU.ws===ws&&AU.on)auStop()};
+    ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+      if(m.t==='hello'){if(String(m.v||'')<AUDV){AU.old=m.native?'nat':'jv';fin(null);return}ws.send(JSON.stringify({t:'auth',token:(()=>{try{return localStorage.getItem('jarvis:token')||''}catch{return''}})()}))}
+      else if(m.t==='need_pair'){AU.old='pair';fin(null)}
+      else if(m.t==='ready')ws.send(JSON.stringify({t:'aud',on:true}));
+      else if(m.t==='aud'){if(m.none){AU.old='none';fin(null);return}if(!done)fin(ws);if(typeof m.lv==='number'&&AU.ws===ws)auFeed(m.lv)}}})}
+  function auFeed(lv){if(document.hidden)return;const v=Math.min(1,lv*1.25);auBeat(v,v,.12)}
+  async function auStart(m){auStop(1);AU.why='';AU.old='';let st;
+    if(m==='pc'){toast2('🔊 Bilgisayar sesi aranıyor…');const ws=await auPC();
+      if(ws){AU.ws=ws;Object.assign(AU,{on:typeof NATIVE!=='undefined'&&NATIVE?'nat':'jv',avg:0,lb:0,env:0,lv:0});document.documentElement.classList.add('lk-au');repaint();toast2('🔊 Müzik dinleniyor — ekran paylaşımı yok');return}
+      const nat=typeof NATIVE!=='undefined'&&NATIVE;
+      AU.why=AU.old==='nat'?'Windows uygulaman eski sürüm: Toplanti.exe\'yi yeniden indirip aç, bilgisayar sesini izinsiz dinlesin.'
+        :AU.old==='jv'?'Jarvis eski sürüm: Jarvis penceresini kapatıp aç, kendini güncellesin.'
+        :AU.old==='pair'?'Jarvis bu tarayıcıyla eşleşmemiş: Jarvis uygulamasını bir kez açıp eşleştir.'
+        :AU.old==='none'?'Jarvis bu bilgisayarda hoparlörü dinleyemiyor (sadece Windows).'
+        :nat?'Windows uygulaması hoparlöre ulaşamadı.':'Ekran paylaşımı olmadan bilgisayar sesi için Toplantı\'nın <b>Windows uygulamasını</b> (sağ üstteki indirme simgesi) ya da <b>Jarvis</b>\'i aç. Ya da <b>Müzik çal</b>\'ı kullan.';
+      AU.why+=` <button type="button" class="lnk" data-lk="au" data-v="sys">Yine de ekran paylaşımıyla dene</button>`;repaint();return}
     try{if(m==='sys'){st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:false},systemAudio:'include',selfBrowserSurface:'include'});
-        st.getVideoTracks().forEach(t=>t.stop());if(!st.getAudioTracks().length){toast2('Ses gelmedi — paylaşırken “sistem sesini paylaş”ı işaretle ya da Mikrofon’u dene');return}}
+        st.getVideoTracks().forEach(t=>t.stop());if(!st.getAudioTracks().length){toast2('Ses gelmedi — paylaşırken “sistem sesini paylaş”ı işaretle ya da Müzik çal’ı dene');return}}
       else st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
     catch(e){toast2(/NotAllowed|Permission/.test(e?.name||'')?'İzin verilmedi':'Ses alınamadı');return}
-    const C=new (window.AudioContext||window.webkitAudioContext)(),src=C.createMediaStreamSource(new MediaStream(st.getAudioTracks())),an=C.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.55;src.connect(an);
-    Object.assign(AU,{on:m,st,ctx:C,an,avg:0,lb:0,env:0,lv:0,buf:new Uint8Array(an.frequencyBinCount)});st.getAudioTracks()[0].addEventListener('ended',()=>auStop());
+    const C=new (window.AudioContext||window.webkitAudioContext)(),src=C.createMediaStreamSource(new MediaStream(st.getAudioTracks()));auAn(C,src);
+    Object.assign(AU,{on:m,st});st.getAudioTracks()[0].addEventListener('ended',()=>auStop());
     document.documentElement.classList.add('lk-au');auLoop();repaint();toast2(m==='sys'?'🔊 Müzik dinleniyor — arka plan ritimle oynayacak':'🎤 Ortam sesi dinleniyor')}
-  function auStop(quiet){cancelAnimationFrame(AU.raf);AU.raf=0;try{AU.st?.getTracks().forEach(t=>t.stop())}catch{}try{AU.ctx?.close()}catch{}const was=AU.on;Object.assign(AU,{on:'',st:null,ctx:null,an:null});
+  function auAn(C,src){const an=C.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.55;src.connect(an);Object.assign(AU,{ctx:C,an,avg:0,lb:0,env:0,lv:0,buf:new Uint8Array(an.frequencyBinCount)});return an}
+  /* 🎵 müzik çal: dosyalar sırayla (sonra başa döner), uygulamanın içinde çalar ve doğrudan ölçülür */
+  function auFiles(files){files=[...(files||[])].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|ogg|opus|wav|flac|webm)$/i.test(f.name));if(!files.length){toast2('Bu bir müzik dosyası değil');return}
+    auStop(1);AU.why='';const el=new Audio(),C=new (window.AudioContext||window.webkitAudioContext)(),src=C.createMediaElementSource(el);const an=auAn(C,src);an.connect(C.destination);
+    let i=0;const play=()=>{const f=files[i%files.length];try{URL.revokeObjectURL(el.src)}catch{}el.src=URL.createObjectURL(f);AU.nm=f.name.replace(/\.[^.]+$/,'');el.play().catch(()=>{});repaint()};
+    el.addEventListener('ended',()=>{i++;play()});el.addEventListener('play',repaint);el.addEventListener('pause',repaint);
+    Object.assign(AU,{on:'file',el});document.documentElement.classList.add('lk-au');play();auLoop();toast2('🎵 Çalıyor — arka plan ritimle oynayacak')}
+  function auStop(quiet){cancelAnimationFrame(AU.raf);AU.raf=0;try{AU.st?.getTracks().forEach(t=>t.stop())}catch{}try{AU.ctx?.close()}catch{}
+    if(AU.ws){const ws=AU.ws;AU.ws=null;try{ws.send(JSON.stringify({t:'aud',on:false}))}catch{}try{ws.close()}catch{}}
+    if(AU.el){try{AU.el.pause();URL.revokeObjectURL(AU.el.src)}catch{}AU.el=null}
+    const was=AU.on;Object.assign(AU,{on:'',st:null,ctx:null,an:null,nm:''});
     document.documentElement.style.setProperty('--lk-bt',0);document.documentElement.classList.remove('lk-au');try{window.LookFX?.level?.(0)}catch{}if(was&&!quiet)repaint()}
   function auLoop(){AU.raf=requestAnimationFrame(auLoop);if(!AU.an||document.hidden)return;const b=AU.buf,a=AU.an;a.getByteFrequencyData(b);
     /* bas: ~40–180 Hz (örnekleme 48k, 1024 → kutu ≈ 47 Hz) */const hz=AU.ctx.sampleRate/a.fftSize;let lo=0,n=0,all=0;for(let i=1;i<b.length;i++){const f=i*hz;if(f<180&&f>35){lo+=b[i];n++}if(f<5000)all+=b[i]}
-    lo=n?lo/n/255:0;all=all/(5000/hz)/255;AU.avg=AU.avg*.96+lo*.04;AU.lv=AU.lv*.85+all*.15;const now=performance.now();
-    if(lo>.18&&lo>AU.avg*1.28&&now-AU.lb>210){AU.lb=now;const k=Math.min(1,(lo-AU.avg)*3+.35);AU.env=Math.max(AU.env,k);if(!RM())try{window.LookFX?.beat?.(k)}catch{}}
+    auBeat(n?lo/n/255:0,all/(5000/hz)/255,.18)}
+  /* vuruş: bas (ya da hoparlör ölçerinin tepe değeri) ortalamasının belirgin üstüne çıkınca */
+  function auBeat(lo,all,th){AU.avg=AU.avg*.96+lo*.04;AU.lv=AU.lv*.85+all*.15;const now=performance.now();
+    if(lo>th&&lo>AU.avg*1.28&&now-AU.lb>210){AU.lb=now;const k=Math.min(1,(lo-AU.avg)*3+.35);AU.env=Math.max(AU.env,k);if(!RM())try{window.LookFX?.beat?.(k)}catch{}}
     AU.env*=.9;if(!RM()){document.documentElement.style.setProperty('--lk-bt',AU.env.toFixed(3));try{window.LookFX?.level?.(Math.min(1,AU.lv*2.2))}catch{}}}
   /* ⏱ FPS sayacı (kullanıcı 2026-12-12): Diğer → açılır; sağ alt köşede küçük, tıklanmaz rozet. Kapalıyken hiçbir döngü çalışmaz. */
   const FP={raf:0,n:0,t0:0,el:null};
@@ -302,12 +345,13 @@ const Look=(()=>{
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
     if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
     if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();return}
-    if(k==='bgimg'){bgPick(t.files?.[0]);t.value=''}}
+    if(k==='bgimg'){bgPick(t.files?.[0]);t.value=''}
+    if(k==='aufile'){auFiles(t.files);t.value=''}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
     else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v});else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx')set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});else if(k==='a0')set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});
     else if(k==='rnd'){const all=[...(window.LookFX?FX:[]),...ANIM.slice(1)],pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:''})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
-    else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
+    else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='aup'){if(AU.el){AU.el.paused?AU.el.play().catch(()=>{}):AU.el.pause()}}else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('change',e=>{if(e.target.matches?.('[data-lk=bgimg]'))onInput(e)});
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.lk-phb')){e.preventDefault();e.target.querySelector('input')?.click()}});

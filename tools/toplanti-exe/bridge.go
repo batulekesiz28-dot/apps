@@ -10,7 +10,7 @@ import (
 	"unsafe"
 )
 
-const appVer = "2026.12.09b"
+const appVer = "2026.12.12a"
 
 var emitFn func(m map[string]any)
 
@@ -63,6 +63,11 @@ func handle(src, s string) []map[string]any {
 		out = append(out, map[string]any{"t": "hello", "v": appVer, "os": "windows", "native": true})
 	case "auth":
 		out = append(out, map[string]any{"t": "ready", "v": appVer})
+	case "aud": // bilgisayar sesi seviyesi (audio.go) — {on:true|false}
+		audSet(m.On != nil && *m.On)
+		if m.On == nil || !*m.On {
+			out = append(out, map[string]any{"t": "aud", "off": true})
+		}
 	case "game":
 		out = append(out, map[string]any{"t": "game", "name": gameNow()})
 	case "draw":

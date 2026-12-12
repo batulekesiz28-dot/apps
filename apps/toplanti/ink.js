@@ -71,7 +71,7 @@ NSock.prototype._go=function(m){if(this.readyState!==1)return;if(m.t==='rc')this
 NSock.prototype.send=function(s){let m;try{m=JSON.parse(s)}catch{return}this._go(m)};
 NSock.prototype.close=function(){if(this.readyState===3)return;if(this._rc)this._go({t:'rc',e:'stop'});this.readyState=3;NSock.all.delete(this);this.onclose?.({})};
 window.__tpNativeEv=m=>NSock.all.forEach(s=>s.onmessage?.({data:JSON.stringify(m)}));
-if(NATIVE)addEventListener('pagehide',()=>{try{window.tpNative('{"t":"rc","e":"stop"}')}catch{}});
+if(NATIVE)addEventListener('pagehide',()=>{try{window.tpNative('{"t":"rc","e":"stop"}');window.tpNative('{"t":"aud","on":false}')}catch{}});
 const jvSock=()=>NATIVE?new NSock():new WebSocket('ws://127.0.0.1:8765');
 const EXE_URL='../../download/Toplanti.exe';
 function getExe(){const a=document.createElement('a');a.href=EXE_URL;a.download='Toplanti.exe';document.body.append(a);a.click();a.remove();

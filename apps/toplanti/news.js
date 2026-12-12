@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.13',d:'12 Aralık 2026',t:'Her yerde canlı animasyon',items:[
+      ['✨','Her dokunuş canlı','Düğmeler basınca hafifçe içeri çöker ve dokunduğun yerden ışık dalgası yayılır. Seçili sekme yeni yerine kayarak geçer.'],
+      ['🎞️','GIF paneli akıyor','Kategori şeridi açılırken sırayla belirir, GIF’ler bulanıktan netleşerek dökülür, yüklenirken ışıltı geçer. GIF’e basınca yazma kutusuna uçar; ⭐ kaydedince yıldız patlaması çıkar.'],
+      ['➕','Artı menüsü ve emojiler','+ düğmesi açılınca döner, menü öğeleri sırayla gelir; emoji paneli dalga gibi açılır, seçtiğin emoji yazma kutusuna uçar.'],
+      ['🔎','Arama ve pencereler','Aramada sonuçlar kademeli gelir, sayaç zıplar. Pencereler yaylı açılır, ana ekran girişte sırayla belirir. Hareketi azalt açıksa hepsi kapalı.']]},
     {v:'2026.12.12.12',d:'12 Aralık 2026',t:'Sohbete özel arka plan, favori ayarları, GIF’ler WhatsApp gibi',items:[
       ['🎨','Her sohbete kendi arka planı','Sohbetin üstündeki palet düğmesine bas: o sohbet için ayrı bir arka plan seç (Ayşe’yle Sakura, oyun grubunda Matrix gibi). Sadece o sohbet açıkken görünür; “Genel arka planı kullan” ile geri dönersin. İstemezsen düğmeyi araç çubuğu düzenlemeden gizleyebilirsin.'],
       ['⭐','Favoriler ayarlarıyla saklanır','Favori bir arka planın hızını, yoğunluğunu, belirginliğini, bulanıklığını değiştirdiysen o hâliyle kaydedilir; favoriyi her seçtiğinde aynı ayarlarla gelir.'],

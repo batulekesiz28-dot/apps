@@ -11950,5 +11950,41 @@
     "text": "Tanıtım filmindeki “Hemen başla” ve “Tekrar izle” görünmezken tıklanabilir (eskiden beri)."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T22:50",
+  "change": "Toplantı'da her yerde animasyon: düğmelerde basma ve ışık dalgası, kayan seçim, yaylı pencereler, GIF ve emoji panelleri akarak açılıyor, + menüsü dönüyor, arama sonuçları kademeli.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   },
+   "toplanti bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bazı menüler ve paneller tak diye beliriyordu.",
+    "fix": "Hepsi yumuşak açılıyor (hareket taraması: PC 14, telefon 11 deneme, animasyonsuz 0)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Komut öneri şeridi ve arama boş ekranı animasyonsuzdu.",
+    "fix": "İlk açılışta kademeli geliyor, yazarken tekrar oynamıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Tanıtım filmindeki “Hemen başla” ve “Tekrar izle” görünmezken tıklanabilir (eskiden beri)."
+   }
+  ]
  }
 ]

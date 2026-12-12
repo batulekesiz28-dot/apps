@@ -34,6 +34,8 @@
 
 **Toplantı bilgisayar sesi (2026-12-12):** “Müziğe göre oynasın › Bilgisayar sesi” ekran paylaşımı İSTEMEZ: Windows uygulaması (Toplanti.exe) ya da Jarvis, Windows'un hoparlör ölçerinden sadece SEVİYE gönderir (ses kaydedilmez). İkisi yoksa açıklama + isteğe bağlı “ekran paylaşımıyla dene”. “Müzik çal” dosyayı uygulamada çalar (izinsiz).
 
+**Toplantı bol hareket (2026-12-12):** Toplantı'da “süs animasyon yok” kuralı KALKTI — kullanıcı: “her şeyde animasyon olsun, en üst seviyeye çıkana kadar durma”. Ortak katman `apps/toplanti/anim.js`+`anim.css`: basma + dalga, kayan seçim hapı, yaylı pencere/menü açılışı, kademeli liste/GIF/emoji, GIF/emoji yazma kutusuna uçar, ⭐ patlaması. Sadece transform/opacity; hareketi azalt ve `data-motion=off` hepsini kapatır. Yeniden çizimde (liste her yazışta güncellenince) tekrar oynamaz.
+
 **Toplantı GIF kaynağı (2026-12-12):** GIF'ler SADECE GIPHY'den (WhatsApp'ın kaynağı). Reddit / meme-api / Wikimedia araması SİLİNDİ (kullanıcı: “reddit kullanma, whatsapptaki gibi olsun”). Anahtar: cihaz (`toplanti:giphy`) → `relay.json` `giphy` → aktarıcı `/gif` (GIPHY_KEY). Anahtar yoksa bağlama kartı. Panel: emoji şeridi (🕘 son, ⭐ kayıtlı, 🔥 trend, ruh halleri) + iki sütun taş duvar.
 
 **Toplantı sohbete özel arka plan (2026-12-12):** Sohbet başlığında ayrı palet düğmesi (araç çubuğundan gizlenebilir) → o sohbete arka plan (`toplanti:chatbg`, cihazda). Sadece tam ekran sohbet açıkken; görüşmedeki yan sohbette genel arka plan. Favoriler ayarlarıyla saklanır (`toplanti:bgfavo`), 2+ favoride “Karıştır” (her açılışta / saatte bir, `cfg.fsh`). Açık temada gece göğü sahneleri “mürekkep” kipinde (lookfx `INK`).

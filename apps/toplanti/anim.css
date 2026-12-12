@@ -1,0 +1,47 @@
+/* Toplantı hareket katmanı (2026-12-12) — anim.js ile birlikte. Sadece transform/opacity (birkaç küçük öğede filter/box-shadow).
+   Yapı sınıfları her zaman; süs hareketleri sadece hareket açıkken (sistem “hareketi azalt” değil + html[data-motion] off değil). */
+
+/* anim.js'in geçici katmanları */
+.an-rp{position:fixed;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict}
+.an-rp>i{position:absolute;border-radius:50%;background:currentColor;opacity:0}
+.an-sp{position:fixed;z-index:2147483001;width:6px;height:6px;border-radius:50%;pointer-events:none;box-shadow:0 0 8px currentColor}
+.an-fly{position:fixed;z-index:2147483001;pointer-events:none;display:grid;place-items:center;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px -10px rgb(0 0 0/.6)}
+.an-fly img{width:100%;height:100%;object-fit:cover}
+.an-fly span{font-size:30px;line-height:1;font-family:var(--emo,inherit)}.an-fly span img{width:32px;height:32px}
+/* kayan seçili vurgu: kayarken asıl düğmenin zemini saydam, altında hap kayar */
+.an-gl{position:relative}.an-gl>*{position:relative;z-index:1}.an-gl>.an-pill{position:absolute;z-index:0;pointer-events:none}
+.an-gl>[aria-pressed=true],.an-gl>[aria-selected=true]{background:transparent!important;box-shadow:none!important}
+
+@media (prefers-reduced-motion:no-preference){
+html:not([data-motion=off]){
+  /* GIF: yüklenene kadar bulanık ve büyük, gelince netleşir; üstüne gelince yakınlaşır */
+  .ch-gcl>button img{transition:opacity .45s ease,scale .6s cubic-bezier(.2,.9,.3,1),filter .45s ease}
+  .ch-gcl>button.an-ld img{opacity:0;scale:1.1;filter:blur(10px)}
+  @media (hover:hover){.ch-gcl>button:hover img{scale:1.08}}
+  /* yüklenirken iskelette ışık süzülür, arama simgesi nabız atar */
+  .ch-gsk i{position:relative;overflow:hidden}
+  .ch-gsk i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.14) 50%,transparent 70%);translate:-100% 0;animation:anSheen 1.15s ease-in-out infinite}
+  .ch-gp:has(.ch-gsk) .ch-gps svg{animation:anPulse .8s ease-in-out infinite alternate}
+  /* + menüsü açıkken + → × */
+  [data-ch=plus] svg{transition:rotate .35s cubic-bezier(.34,1.56,.64,1)}[data-ch=plus].an-open svg{rotate:135deg}
+  /* sohbette aramada bulunan mesaj parlar */
+  .ch-m.qc .ch-b{animation:anHit .9s ease-out}
+  /* başlık / kenar çubuğu simgeleri üstüne gelince kıpırdar */
+  @media (hover:hover){
+    .ch-hb:hover>svg,.sb-acts button:hover svg,.st-n button:hover svg,.lk-nav button:hover svg{animation:anWig .55s ease}
+    .sb-r .sb-av{transition:scale .3s cubic-bezier(.34,1.56,.64,1)}.sb-r:hover .sb-av{scale:1.08}
+    .lk-a>.lkbg.mini{transition:translate .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.lk-a:hover>.lkbg.mini{translate:0 -3px}
+  }
+  /* anahtar basılıyken topuz uzar (iOS gibi) */
+  .sw::after{transition:translate .3s cubic-bezier(.34,1.56,.64,1),width .2s ease}
+  .sw:active::after{width:28px}.sw[aria-checked=true]:active::after{translate:12px 0}
+  /* klavye odağı halkası içeri doğru oturur */
+  :focus-visible{animation:anFocus .28s ease-out}
+  /* sohbet balonu sağ tıkta / basılı tutulunca hafif kalkar */
+  .ch-m:has(.ch-b:active) .ch-b{scale:.985}
+}}
+@keyframes anSheen{to{translate:100% 0}}
+@keyframes anPulse{to{scale:1.18;opacity:.6}}
+@keyframes anHit{0%{scale:1;box-shadow:0 0 0 0 rgb(232 197 71/.7),0 0 0 2px #E8C547}25%{scale:1.035}60%{box-shadow:0 0 0 12px rgb(232 197 71/0),0 0 0 2px #E8C547}100%{scale:1;box-shadow:0 0 0 0 rgb(232 197 71/0),0 0 0 2px #E8C547}}
+@keyframes anWig{30%{rotate:-12deg;scale:1.14}60%{rotate:8deg}100%{rotate:0deg;scale:1}}
+@keyframes anFocus{from{outline-offset:6px}}

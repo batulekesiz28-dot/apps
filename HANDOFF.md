@@ -5,9 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: sohbet arka planı, GIF, açık tema)
-**Son commit:** Toplantı 2026.12.12.12 — sohbete özel arka plan (başlıkta palet), favoriler ayarlarıyla, 🔀 karıştır, GIF sadece GIPHY (Reddit silindi, WhatsApp düzeni), açık temada evren “mürekkep” kipi (ek 86).
-- **Açık (bu iş):** GIPHY anahtarı YOK → kullanıcı ya GIF panelinde anahtarı yapıştırmalı (o cihaz) ya da `wrangler secret put GIPHY_KEY` (herkes). GIPHY buradan erişilemediği için sahte cevapla denendi.
+**Son güncelleme:** 2026-12-12 (Toplantı: her yerde animasyon)
+**Son commit:** Toplantı 2026.12.12.13 — `anim.js`+`anim.css`: basma+dalga, kayan seçim, yaylı pencere/menü, GIF/emoji kademeli + uçma, ⭐ patlaması, + döner (ek 87, KARARLAR “bol hareket”).
+- **Açık (bu iş):** Yok. Kullanıcı daha fazla isterse: mesaj gönder/al, okunmamış rozeti, görüşme dock'u.
+**Önceki commit:** Toplantı 2026.12.12.12 — sohbete özel arka plan, favoriler ayarlarıyla, 🔀 karıştır, GIF sadece GIPHY, açık temada evren “mürekkep” (ek 86).
+- **Açık:** GIPHY anahtarı YOK → GIF panelinde yapıştır ya da `wrangler secret put GIPHY_KEY`.
 **Önceki commit:** Toplantı 2026.12.12.11 — favori arka planlar: kutu köşesinde ★ (sağ tık / F), en üstte FAVORİLER, 🎲 favorilerden seçer (`toplanti:bgfav`, ek 85).
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.
 **Önceki commit:** Toplantı 2026.12.12.10 — Kuasar sahnesi: bükülmüş ışık kemeri (Interstellar görünümü), Doppler dokulu disk (`qdisk`), içe akan gaz izleri, ışık sütunu jetler (ek 84).
@@ -15,12 +17,6 @@
 **Önceki commit:** Toplantı 2026.12.12.09 — bilgisayar sesi ekran paylaşımısız (Toplanti.exe audio.go + Jarvis `AUD`), Müzik çal, ana ekranda sahne büyük ve yazıların arkasında (ek 83).
 - **Açık (bu iş):** Windows'ta GERÇEK hoparlör ölçeri denenmedi (Linux'ta sadece derlendi / sahte ölçerle uçtan uca denendi). Kullanıcı exe'yi yeniden indirmeli. Çalışmazsa önce Jarvis yolunu sor.
 **Önceki commit:** Toplantı 2026.12.12.08 — Gezegenler sahnesi gerçek dokulu küreler (ptex/psph/pring, ek 82).
-**Önceki commit:** Toplantı 2026.12.12.07 — Kişiselleştir › Arka plan alt alta kategoriler (EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT; “Daha fazla göster” kalktı), 5 sade-etkileşimli (izgara, pusula, zen, halka, kure) + 5 evren (sarmal, carpisma, kuasar, kume, yorunge) sahne. Yeni sahne → `FX` + `CATS`.
-- **Açık (bu iş):** Telefonda ana ekran listesinin arkasında hiçbir canlı arka plan görünmüyor (eskiden de böyle, galaksi dahil) — dokunulmadı. Açık renk temada evren sahneleri soluk (galaksi gibi 'lighter').
-**Önceki commit:** Toplantı 2026.12.12.06 — kurulum tüm ana ayarları soruyor (ses/kamera/bildirim/ana ekran), ana ekran + Ayarlar sade (5 sekme + Daha fazla), 6 yeni canlı sahne, Klasik masaüstü yumuşak geçiş
-- **Açık (bu iş):** Klasik takılması sadece başsız tarayıcıda ölçüldü (60 fps); kullanıcının makinesinde hâlâ takılırsa hangi ekranda olduğunu sor. Bu dal main'e birleşmeden canlıda görünmez.
-**Önceki commit:** Toplantı 2026.12.12.05 — varsayılan karakter elle çizim yerine kullanıcının resminden kesilmiş kareler (`pet-hero.png`, `tools/pet-hero/make.py`, pets.js `heroImg/heroDraw`)
-- **Açık (bu iş):** Resim sadece varsayılan renklerde (dikenli + atkı + HERO renkleri); kullanıcı rengini değiştirirse eski elle çizim sprite çıkar. Resimden yeniden renklendirme yok.
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 

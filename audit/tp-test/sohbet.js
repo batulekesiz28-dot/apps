@@ -89,7 +89,7 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  ok((await S.get(`toplanti_users/${Cu.uid}/friends/${A.uid}`))?.s==='out'&&(await S.get(`toplanti_users/${A.uid}/friends/${Cu.uid}`))?.s==='in','istek iki tarafa yazıldı');
  await pa.evaluate(()=>{People.go('');document.querySelector('[data-p=tab][data-t=friends],[data-tab=friends]')?.click()});await pa.waitForTimeout(1000);
  const acc=pa.locator('[data-p=accept]');ok(await acc.count()>0,'Ali isteği görüyor');
- if(await acc.count()){await acc.first().click();await pa.waitForTimeout(900);
+ if(await acc.count()){await pa.mouse.move(30,300);await pa.waitForTimeout(400);/* Ray dar şeritte satır düğmeleri gizli → önce kenar çubuğunun üstüne gel */await acc.first().click();await pa.waitForTimeout(900);
   ok((await S.get(`toplanti_users/${Cu.uid}/friends/${A.uid}`))?.s==='ok'&&(await S.get(`toplanti_users/${A.uid}/friends/${Cu.uid}`))?.s==='ok','kabul edildi, iki taraf arkadaş')}
  ok(!pc.errs.length,'Cem sayfa hatası yok '+pc.errs.join(';'));
  if(process.env.CFDB)for(const p of [pa,pb])console.log('sunucu reddi',JSON.stringify(await p.evaluate(()=>typeof CFS!=='undefined'?CFS.errs:'CFS yok')));

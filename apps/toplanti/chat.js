@@ -126,10 +126,10 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function watch(code,lim){const s=room(code);if(code===SIK&&(uid===GUEST||SIK_OFF)||code===CL&&!clOn)return s;if(s.un&&s.lim>=lim)return s;s.lim=lim;
     db().then(f=>{if(s.lim!==lim)return;try{s.un?.()}catch{}
       s.un=col(f,code,'msgs').orderBy('at','desc').limit(lim).onSnapshot({includeMetadataChanges:true},snap=>{
-        s.more=snap.size>=lim;const fresh=[];snap.docChanges().forEach(ch=>{if(ch.type==='removed')return;const d=ch.doc.data({serverTimestamps:'estimate'});const ct=ctlOf(d.t);if(ct){ctlAdd(s,{...ct,u:String(d.u||''),n:String(d.n||''),at:d.at?.toMillis?.()||Date.now(),mid:ch.doc.id});return}
+        s.more=snap.size>=lim;const fresh=[],gone=[];snap.docChanges().forEach(ch=>{if(ch.type==='removed')return;const d=ch.doc.data({serverTimestamps:'estimate'});const ct=ctlOf(d.t);if(ct){ctlAdd(s,{...ct,u:String(d.u||''),n:String(d.n||''),at:d.at?.toMillis?.()||Date.now(),mid:ch.doc.id});return}
           const sp0=spl(d.t),m={id:ch.doc.id,u:String(d.u||''),n:String(d.n||''),t:sp0.t,sp:sp0.sp,at:d.at?.toMillis?.()||Date.now(),re:d.re||{},rp:d.rp||null,k:String(d.k||''),c:String(d.c||''),f:fOK(d.f),g:d.k==='game'&&d.g&&typeof d.g==='object'?d.g:null,x:d.x===true,pend:ch.doc.metadata.hasPendingWrites&&!(s.msgs.get(ch.doc.id)&&!s.msgs.get(ch.doc.id).pend)};if(m.x){m.t='';m.f=m.g=m.rp=null;m.k=m.c='';m.re={}}
-          const old=s.msgs.get(m.id);if(old&&m.g&&JSON.stringify(old.g)!==JSON.stringify(m.g))try{typeof Games!=='undefined'&&Games.changed(code,m,old)}catch{}edApply(s,m);if(!old&&!mine(m.u)){fresh.push(m);if(m.k==='inv')enAuto(code,m)}s.msgs.set(m.id,m);s.fail.delete(m.id);if(!mine(m.u))s.ty.delete(m.u)});
-        const first=!s.loaded;s.loaded=true;s.retry=0;save(s);sched(code);
+          const old=s.msgs.get(m.id);if(old&&m.x&&!old.x&&!old.pend)gone.push(m.id);if(old&&m.g&&JSON.stringify(old.g)!==JSON.stringify(m.g))try{typeof Games!=='undefined'&&Games.changed(code,m,old)}catch{}edApply(s,m);if(!old&&!mine(m.u)){fresh.push(m);if(m.k==='inv')enAuto(code,m)}s.msgs.set(m.id,m);s.fail.delete(m.id);if(!mine(m.u))s.ty.delete(m.u)});
+        const first=!s.loaded;s.loaded=true;s.retry=0;save(s);if(gone.length)delSeen(code,gone);sched(code);
         /* ilk anlık görüntüde sadece az önce gelen arama çalar; sonrakilerde her yeni mesaj */
         fresh.filter(m=>(isDM(code)||!skHide(s,m))&&(first?(m.k==='call'&&Date.now()-m.at<45e3):m.at>s.boot-5000)).forEach(m=>{try{Chat.onIncoming?.(code,m)}catch{}})},
         e=>{console.warn('sohbet',e);s.un=null;s.lim=0;
@@ -296,9 +296,17 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const img=new Image();img.alt='';img.draggable=false;img.src=u;$('.ch-vwi',v).replaceChildren(img);
     const L=lsg('toplanti:vo',[]);if(!L.includes(m.id))lss('toplanti:vo',[...L,m.id].slice(-500));m.re={...m.re,[uid]:VOE};
     db().then(f=>col(f,code,'msgs').doc(m.id).update({['re.'+uid]:VOE})).catch(()=>{})}
+  /* hareketli resim (GIF/animasyonlu WebP): küçük resim donuk → tam dosya kendiliğinden indirilip balonda OYNAR (kullanıcı: “tıklanmadan gif oynamıyor”).
+     8 MB'a kadar; ekrana yaklaşınca (`agWake`, paint sonu). */
+  const aGif=f=>/^image\/(gif|webp|apng)$/i.test(f?.ty||'')&&(f.sz|0)<=8388608;
+  let AGIO=null;
+  function agWake(L,code){const im=L.querySelectorAll('img[data-agif]');if(!im.length)return;
+    AGIO||=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target;AGIO.unobserve(i);const id=i.dataset.agif,m=[...room(i._c).msgs.values()].find(x=>x.f?.id===id);if(!m)return;
+      blobOf(i._c,m.f).then(u=>{document.querySelectorAll(`img[data-agif="${CSS.escape(id)}"]`).forEach(x=>{x.src=u;x.removeAttribute('data-agif')})}).catch(()=>{})}),{rootMargin:'300px'});
+    im.forEach(i=>{i._c=code;AGIO.observe(i)})}
   function fileHTML(s,m){const f=m.f,up=UP.has(m.id),prog=up?`<span class="ch-up"><i style="width:${Math.round(UP.get(m.id)*100)}%"></i></span>`:'';if(isVo(f))return voHTML(s,m)+prog;if(isVm(f)){const tx=txOf(m);return vmHTML(s,m)+(tx?`<button type="button" class="ch-vtx" data-ch="vtx" aria-expanded="false" data-tip="Yazıya dökülmüş hâli — dokun: tamamı"><span>${esc(tx)}</span></button>`:'')+prog}
     if((isImg(f)||isVid(f))&&f.th){const r=f.w&&f.h?Math.max(.5,Math.min(1.8,f.h/f.w)):.75;
-      return`<button class="ch-ph${isVid(f)?' vid':''}" data-ch="view" data-id="${m.id}" style="aspect-ratio:1/${r.toFixed(3)}" aria-label="${isVid(f)?'Videoyu':'Fotoğrafı'} aç: ${esc(f.nm)}"><img src="${m.local&&isImg(f)?m.local:f.th}" alt="" loading="lazy">${isVid(f)?'<span class="ch-pl"></span>':''}${prog}</button>`}
+      return`<button class="ch-ph${isVid(f)?' vid':''}" data-ch="view" data-id="${m.id}" style="aspect-ratio:1/${r.toFixed(3)}" aria-label="${isVid(f)?'Videoyu':'Fotoğrafı'} aç: ${esc(f.nm)}"><img src="${m.local&&isImg(f)?m.local:aGif(f)&&URLS.get(f.id)||f.th}" alt="" loading="lazy"${aGif(f)&&!m.local&&!URLS.has(f.id)?` data-agif="${esc(f.id)}"`:''}>${isVid(f)?'<span class="ch-pl"></span>':''}${prog}</button>`}
     return`<span class="ch-fl"><span class="ch-fi">${ti('file')}<em>${esc((f.nm.match(/\.([a-z0-9]{1,5})$/i)||[,''])[1].toUpperCase())}</em></span><span class="ch-fx"><b>${esc(f.nm)}</b><small>${kb(f.sz)}${up?' · gönderiliyor…':''}</small></span>
       ${up?'':`<button class="ch-fd" data-ch="dl" data-id="${m.id}" aria-label="${esc(f.nm)} indir" data-tip="İndir">${ti('dl')}</button>`}${prog}</span>`}
   /* görüşmedeki veri kanalından gelen mesaj (bulut yavaşsa / yoksa) */
@@ -583,6 +591,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     else{const pk=lkPark();V.lastH=l.length?h:'';const keep=oty&&tyk.length&&oty.dataset.k===tyKey?oty:null;
       L.innerHTML=l.length?h+(keep?'':tyh):(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
     if(V.sel)$$('.ch-m[data-id]',L).forEach(e=>e.classList.toggle('sel',V.sel.has(e.dataset.id)));
+    agWake(L,s.code);
     if(window.War)War.decorate(s.code,L);
     if(mo){
       /* yeni mesaj: sadece sona eklenenler (geçmiş yüklenince eski mesajlar toplu oynamasın); aynı anda çok gelirse sırayla */
@@ -915,12 +924,13 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       if(p<1||live){requestAnimationFrame(f);if(p>=1&&!el._done){el._done=1;el.style.visibility='hidden';done()}}else{cv.remove();if(!el._done){el._done=1;done()}}};
     requestAnimationFrame(f)}
   /* 🗑 silme animasyonları (2026-12-09, kullanıcı: “mesaj silme için 5 yeni animasyon, mesela yanma”): toz (dust) + yanma, parçalanma,
-     erime, girdap, TV kapanışı; HER SİLMEDE RASTGELE (2026-12-10, kullanıcı: “random gelecek, seçili olmayacak”) — seçim yok, art arda aynısı gelmez (`DFL`).
+     erime, girdap, TV kapanışı; HER SİLMEDE RASTGELE (2026-12-10, kullanıcı: “random gelecek, seçili olmayacak”) — seçim yok; 2026-12-12 sonrası mesaj kimliğinden (`fxOf`).
      Hepsi transform/opacity/mask + tek tuval; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
-  /* 2026-12-10 (kullanıcı: “girdap tarzı olanlar kaliteye yakışmamış; resmi duracak kaliteli animasyonlar; yanma, yok olma ve neon kalsın”):
-     cam/erime/girdap SİLİNDİ → kayma (iOS kaydırarak silme), sönme (Apple tarzı bulanıklaşarak çekilme), katlanma (kart gibi katlanıp kapanma).
-     Bitince yerine gelen “Bu mesaj silindi” satırı yumuşakça belirir (`DJ` → `.ch-dj`), ani sıçrama yok. */
-  const DFX=['toz','yanma','tv','kayma','sonme','katla'];let DFL='';const DJ=new Map();
+  /* 2026-12-12 (kullanıcı şikâyeti: “gereksiz silme animasyonları yerine yanma, yok olma tarzı daha entelektüel şeyler”):
+     kayma/sönme/katlanma SİLİNDİ → kül (yanık delik büyür, kenarı kor, kül pulları savrulur) + buhar (yukarıdan buharlaşıp sis olur).
+     Efekt mesaj kimliğinden seçilir (`fxOf`) → silen ve karşı taraf AYNI efekti görür (sunucuya ek alan yazmadan). */
+  const DFX=['toz','yanma','kul','buhar','tv'];const DJ=new Map();
+  const fxOf=id=>{let h=2166136261;for(const ch of String(id))h=Math.imul(h^ch.charCodeAt(0),16777619);return DFX[(h>>>0)%DFX.length]};
   function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
   function burn(el,done){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1500,850+r.height*5),T0=performance.now(),P=[];let hid=0;
@@ -940,24 +950,66 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
         else{c.fillStyle=a>.6?`rgba(255,230,150,${a})`:`rgba(255,${90+a*120|0},20,${a})`;c.beginPath();c.arc(q.x,q.y,q.s*(.5+a*.5),0,6.28);c.fill()}}
       if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
       if(p<1||live)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
-  /* resmi geçişler: sadece transform/opacity/filter, yumuşak eğriler (Material “emphasized” / iOS) */
-  function slideAway(el,done){const me=!!el.closest('.ch-m.me'),dx=(me?1:-1)*Math.min(260,el.offsetWidth*.6+60);
-    el.animate([{transform:'none',opacity:1},{transform:`translateX(${-dx*.04}px)`,opacity:1,offset:.18},{transform:`translateX(${dx}px)`,opacity:0}],{duration:460,easing:'cubic-bezier(.3,0,.8,.15)',fill:'forwards'})
-      .onfinish=()=>{el.style.visibility='hidden';done()}}
-  function fadeAway(el,done){el.style.transformOrigin=el.closest('.ch-m.me')?'100% 50%':'0 50%';
-    el.animate([{transform:'none',filter:'blur(0)',opacity:1},{transform:'translateY(-4px) scale(.94)',filter:'blur(6px)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,0,0,1)',fill:'forwards'})
-      .onfinish=()=>{el.style.visibility='hidden';done()}}
-  function foldAway(el,done){el.style.transformOrigin='50% 0';
-    el.animate([{transform:'perspective(600px) rotateX(0)',filter:'brightness(1)',opacity:1},{transform:'perspective(600px) rotateX(-35deg)',filter:'brightness(.85)',opacity:1,offset:.45},{transform:'perspective(600px) rotateX(-90deg)',filter:'brightness(.6)',opacity:0}],{duration:480,easing:'cubic-bezier(.4,0,.7,.2)',fill:'forwards'})
-      .onfinish=()=>{el.style.visibility='hidden';done()}}
+  /* çözülme (kül/buhar): balon küçük bir gürültü haritasıyla (`N`, iki oktav değer gürültüsü + yön eğilimi `o.dir`) maskelenir —
+     maske 3 px hücreli küçük tuval, her karede dataURL (balon boyu kadar, ucuz); kenar bandı ve kopan hücreler üst tuvalde çizilir. */
+  function dissolve(el,done,o){const r=el.getBoundingClientRect();if(!r.width||!r.height){done();return}
+    const cs=getComputedStyle(el),tr=x=>!x||/rgba\([^)]*,\s*0\)|transparent/.test(x),bg=tr(cs.backgroundColor)?'#5b6070':cs.backgroundColor,
+      pad=110,{cv,c,W,H}=fxCanvas(r,pad),S=3,gw=Math.max(2,Math.ceil(r.width/S)),gh=Math.max(2,Math.ceil(r.height/S)),N=new Float32Array(gw*gh),G=new Uint8Array(gw*gh),
+      rad=Math.min(18,r.height/2),inside=(x,y)=>{const dx=x<rad?rad-x:x>r.width-rad?x-(r.width-rad):0,dy=y<rad?rad-y:y>r.height-rad?y-(r.height-rad):0;return dx*dx+dy*dy<=rad*rad};
+    const oct=k=>{const nx=Math.ceil(gw/k)+2,g=Float32Array.from({length:nx*(Math.ceil(gh/k)+2)},Math.random);
+      return(x,y)=>{const fx=x/k,fy=y/k,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),i=iy*nx+ix,A=g[i],B=g[i+1],C=g[i+nx],D=g[i+nx+1];return A+(B-A)*sx+(C-A)*sy+(A-B-C+D)*sx*sy}};
+    const n1=oct(7),n2=oct(2.4);let lo=1e9,hi=-1e9;
+    for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const v=n1(x,y)*.6+n2(x,y)*.4+o.dir((x+.5)/gw,(y+.5)/gh,r);N[y*gw+x]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+    for(let i=0;i<N.length;i++)N[i]=(N[i]-lo)/(hi-lo||1);
+    const sm=()=>{const k=document.createElement('canvas');k.width=gw;k.height=gh;const x=k.getContext('2d');return{k,x,d:x.createImageData(gw,gh)}},M=sm(),A=sm(),Gl=sm(),
+      BD=.13,D=o.dur(r),T0=performance.now(),P=[],bw=gw*S,bh=gh*S;let hid=0;
+    el.style.willChange='mask-image';el.style.webkitMaskSize=el.style.maskSize=`${bw}px ${bh}px`;el.style.webkitMaskRepeat=el.style.maskRepeat='no-repeat';
+    /* kenar iki küçük resimde: A = kömür/buğu (hafif bulanık), Gl = kor ışığı (bulanık + 'lighter'); büyütülürken yumuşar → piksel görünmez */
+    const lay=(L,blur,op)=>{L.x.putImageData(L.d,0,0);c.globalCompositeOperation=op;c.filter=`blur(${blur*cv.width/W}px)`;c.drawImage(L.k,pad,pad,bw,bh);c.filter='none'};
+    const f=now=>{const p=Math.min(1,(now-T0)/D),e=p*(1.15-.15*p),th=e*(1+BD)-BD,md=M.d.data,ad=A.d.data,gd=Gl.d.data;
+      c.clearRect(0,0,W,H);
+      if(p<1){
+        for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x,j=i*4,v=N[i],a=v<th?0:v<th+BD?(v-th)/BD:1;md[j+3]=a*255|0;ad[j+3]=gd[j+3]=0;
+          if(!G[i]&&v<th){G[i]=1;const px=x*S+S/2,py=y*S+S/2;if(inside(px,py)&&Math.random()<o.rate)P.push(o.spawn(pad+px,pad+py,bg))}
+          else if(v>=th&&v<th+BD*o.edge&&inside(x*S+S/2,y*S+S/2))o.rim(ad,gd,j,1-(v-th)/(BD*o.edge))}
+        M.x.putImageData(M.d,0,0);el.style.webkitMaskImage=el.style.maskImage=`url(${M.k.toDataURL()})`;
+        c.imageSmoothingEnabled=true;lay(A,S*.5,'source-over');if(o.glow){lay(Gl,S*.9,'lighter');c.globalAlpha=.5;c.drawImage(Gl.k,pad,pad,bw,bh);c.globalAlpha=1}o.frame?.(el,p)}
+      c.globalCompositeOperation='source-over';
+      const dt=1/60;let live=0;
+      for(const q of P){if(q.a<=0)continue;live++;q.t+=dt;q.vx+=(Math.sin(q.t*q.wf+q.ph)*q.tu)*dt;q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;q.ro+=q.vr*dt;o.draw(c,q,Math.max(0,q.a))}
+      if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
+      if(p<1||live)requestAnimationFrame(f);else cv.remove()};
+    requestAnimationFrame(f)}
+  const px4=(d,j,R,G,B,A)=>{d[j]=R;d[j+1]=G;d[j+2]=B;d[j+3]=A};
+  /* kül: rastgele bir noktada tutuşur, yanık delik genişler; kenar kömürleşir (koyu) + kor (turuncu), kopan yerden kül pulları dönerek yükselir, arada kıvılcım */
+  function ash(el,done){const ix=.15+Math.random()*.7,iy=.3+Math.random()*.4;
+    dissolve(el,done,{dur:r=>Math.min(1700,1100+r.width*1.2),edge:1.6,rate:.35,
+      dir:(x,y,r)=>Math.hypot((x-ix)*r.width,(y-iy)*r.height)/Math.max(r.width,r.height)*1.35,
+      glow:1,rim:(ad,gd,j,k)=>{px4(ad,j,26,15,9,Math.min(235,k*290)|0);if(k>.74)px4(gd,j,255,60+k*100|0,12,Math.min(255,(k-.74)*800)|0)},
+      spawn:(x,y)=>{const em=Math.random()<.1;return em?{x,y,vx:(Math.random()-.5)*26,vy:-(50+Math.random()*80),g:-16,tu:50,wf:7,ph:Math.random()*6,t:0,a:1,l:.4+Math.random()*.45,s:.7+Math.random()*.6,ro:0,vr:0,em:1}
+        :{x,y,vx:(Math.random()-.3)*26,vy:-(16+Math.random()*40),g:-8,tu:38,wf:2.5+Math.random()*2,ph:Math.random()*6,t:0,a:1,l:.9+Math.random()*.9,s:1.2+Math.random()*1.8,ro:Math.random()*6.28,vr:(Math.random()-.5)*9,c:Math.random()<.5?'64,60,62':'104,98,96'}},
+      draw:(c,q,a)=>{if(q.em){c.globalCompositeOperation='lighter';c.fillStyle=`rgba(255,${110+a*110|0},40,${a})`;c.beginPath();c.arc(q.x,q.y,q.s,0,6.28);c.fill();c.globalCompositeOperation='source-over';return}
+        c.fillStyle=`rgba(${q.c},${a*.75})`;const w=q.s*Math.abs(Math.cos(q.ro))+.3;c.fillRect(q.x-w/2,q.y-q.s/2,w,q.s*.7)}})}
+  /* buhar: üstten aşağı, gürültülü bir sınırla buharlaşır; sınırda ince ak buğu, kopan yerden balon renginde yumuşak sis tanecikleri yavaşça yükselip dağılır */
+  function steam(el,done){
+    dissolve(el,done,{dur:r=>Math.min(1500,1000+r.height*4),edge:1.2,rate:.22,
+      dir:(x,y)=>y*.85,
+      rim:(ad,gd,j,k)=>px4(ad,j,255,255,255,k*70|0),
+      spawn:(x,y,bg)=>({x,y,vx:(Math.random()-.5)*12,vy:-(12+Math.random()*26),g:-5,tu:22,wf:1.5+Math.random()*1.5,ph:Math.random()*6,t:0,a:1,l:.8+Math.random()*.8,s:.6+Math.random()*.9,ro:0,vr:0,c:Math.random()<.4?'#fff':bg}),
+      draw:(c,q,a)=>{c.globalAlpha=a*a*.3;c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.s+(1-a)*4,0,6.28);c.fill();c.globalAlpha=1},
+      frame:(el,p)=>{el.style.filter=`blur(${(p*p*1.6).toFixed(2)}px)`}})}
   function tvOff(el,done){const D=760;el.style.transformOrigin='50% 50%';
     el.animate([{transform:'none',filter:'none',opacity:1},{transform:'translateX(-4px)',filter:'hue-rotate(90deg) saturate(2)',offset:.06},{transform:'translateX(5px)',filter:'hue-rotate(-60deg)',offset:.12},{transform:'none',filter:'none',offset:.18},
       {transform:'scale(1.03,.05)',filter:'brightness(2.4)',offset:.52},{transform:'scale(0,.05)',filter:'brightness(3)',opacity:.9,offset:.86},{transform:'scale(0,0)',filter:'brightness(3)',opacity:0}],{duration:D,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})
       .onfinish=()=>{el.style.visibility='hidden';done()}}
-  function delFx(el,done,k){if(!el||RM()){done();return}if(!k){const c=DFX.filter(x=>x!==DFL);k=c[Math.random()*c.length|0]}DFL=k;let ok=0;const d=()=>{if(!ok){ok=1;done()}};
-    try{({toz:dust,yanma:burn,tv:tvOff,kayma:slideAway,sonme:fadeAway,katla:foldAway}[k]||dust)(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
+  function delFx(el,done,k){if(!el||RM()){done();return}if(!DFX.includes(k))k=DFX[Math.random()*DFX.length|0];let ok=0;const d=()=>{if(!ok){ok=1;done()}};
+    try{({toz:dust,yanma:burn,kul:ash,buhar:steam,tv:tvOff}[k])(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,2400)}
+  /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
+  function delSeen(code,ids){if(code!==V.code||RM())return;const L=V.el?.list;if(!L)return;const lr=L.getBoundingClientRect();let n=0;
+    for(const id of ids){const b=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`),r=b?.getBoundingClientRect();if(!r||r.bottom<lr.top||r.top>lr.bottom||b._del)continue;b._del=1;n++;
+      V.pd=Date.now()+2600;delFx(b,()=>{if(--n>0)return;V.pd=0;sched(code)},fxOf(id))}}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
-    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;DJ.set(id,Date.now());delMsg(code,id,1)});return}}
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){b._del=1;V.pd=Date.now()+2600;delFx(b,()=>{V.pd=0;sched(code)},fxOf(id));delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; çizim efekt bitene kadar bekler (V.pd) */
     const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))

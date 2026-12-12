@@ -35,6 +35,8 @@ exports.store=()=>{
   get:path=>clone(D.get(path)),
   list:path=>run({kind:'q',path}),
   async attach(page,user){const p=page;
+   /* relay.json db:1 → uygulama Cloudflare'e bağlanırdı; sahte Firestore testinde veri deposu kapalı görünsün */
+   await p.route(/push-relay\/relay\.json/,r=>r.fulfill({contentType:'application/json',body:'{}'}));
    await p.exposeBinding('__fs',async(_s,o)=>{S.log.push(o.op+' '+(o.path||o.q?.path||o.ws?.map(w=>w.t+':'+w.path).join(',')||''));
     if(o.op==='get')return run({kind:'doc',path:o.path});
     if(o.op==='query')return run(o.q);

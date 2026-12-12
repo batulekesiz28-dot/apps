@@ -645,7 +645,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     if(a==='ftag'){ftMenu(u,b);return}
     if(a==='ftgl'){const on=b.getAttribute('aria-checked')!=='true';ftSet(u,b.dataset.t,on);ftMenu(u,$(`.fr[data-fu="${CSS.escape(u)}"] [data-p=ftag]`)||b);return}
     if(a==='ftf'){ST.ftf=b.dataset.t||'';lss('toplanti:ftf',ST.ftf);paint();return}
-    if(a==='tab'){ST.q='';ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();if(MOBILE===false)$('#faq')?.focus()}
+    if(a==='tab'){ST.q='';ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();if(MOBILE===false&&!document.documentElement.classList.contains('ray'))$('#faq')?.focus()}
     else if(a==='open'){const k=b.dataset.k;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k)}
     else if(a==='dm')openDM(u);
     else if(a==='ray'){const H=document.documentElement,on=!H.classList.contains('ray');H.classList.toggle('ray',on);try{localStorage.setItem('toplanti:ray',on?'1':'0')}catch{}toast(on?'Ray modu açık — liste dar şerit, üstüne gelince açılır':'Ray modu kapalı — liste hep açık');$('.sb')?.blur?.();document.activeElement?.blur?.();paint()}

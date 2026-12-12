@@ -5,10 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-10 (Toplantı: veri Cloudflare'e taşındı — sunucu tarafı + istemci + taşıma aracı hazır)
-**Son commit:** Toplantı 2026.12.10.04 — Cloudflare veri deposu (tools/push-relay/store.js Durable Object + apps/toplanti/cfs.js), taşıma tasi.js, kur.ps1 8 adım; relay.json'da db:1 olana kadar uygulama Firestore'da kalır
-**Önceki commit:** Toplantı 2026.12.10.03 — mini karakterler piksel oyun görünümü, dikenli saç + atkı, bol animasyon
-**Önceki commit:** Toplantı 2026.12.10.02 — basılı tut zirvesi her arka planda
+**Son güncelleme:** 2026-12-12 (Toplantı: şikâyet listesinden 5 düzeltme)
+**Son commit:** Toplantı 2026.12.12.01 — GIF tıklamadan oynar, Ray tıklayınca açık kalmaz, Arkadaşlar dar şeritte avatar, silme efektleri kül/buhar (kayma/sönme/katlanma silindi), karşı taraf da silme efektini görür
+**Önceki commit:** Toplantı Cloudflare geçişi (relay.json db:1), kolay.ps1 tek satır kurulum
+**Önceki commit:** Toplantı 2026.12.10.04 — Cloudflare veri deposu (store.js + cfs.js + tasi.js)
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 

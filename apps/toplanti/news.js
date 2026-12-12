@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.01',d:'12 Aralık 2026',t:'Şikâyetlerden 5 düzeltme',items:[
+      ['🔥','Yeni silme efektleri: kül ve buhar','Kayma, sönme ve katlanma kalktı. Yerine iki yeni efekt geldi: “kül” (mesajda yanık bir delik açılır, kenarı kor gibi parlar, kül pulları savrulur) ve “buhar” (mesaj yukarıdan buharlaşıp sise dönüşür). Toz, yanma ve TV kapanışı duruyor.'],
+      ['👀','Sildiğini karşı taraf da görür','Bir mesajı herkesten silince sohbeti açık olan herkes aynı efekti aynı anda görür; mesaj artık birden yok olmaz.'],
+      ['🎞️','GIF’ler kendiliğinden oynar','Gönderilen GIF dosyaları ekrana gelince tıklamadan hareket eder.'],
+      ['📌','Ray kenar çubuğu açık kalmıyor','Kenar çubuğunda bir şeye tıklayıp fareyi çekince çubuk yine daralır; tıklamayı beklemez.'],
+      ['👥','Arkadaşlar sekmesi dar şeritte','Ray daraltılmışken Arkadaşlar sekmesinde “Mesaj” düğmesi yerine kişinin fotoğrafı görünür.']]},
     {v:'2026.12.10.04',d:'10 Aralık 2026',t:'Yeni, daha hızlı sunucu (Cloudflare)',items:[
       ['⚡','Mesajlar daha hızlı','Sohbet, kişiler ve arama bağlantısı artık Cloudflare’in sunucusunda: mesaj tek bir açık bağlantıdan anında gider, yazdığın an ekranda görünür. Ücretsiz ve günlük kotası çok daha geniş.'],
       ['🔒','Aynı güvenlik kuralları','Kim neyi okuyup yazabilir, hepsi eskisiyle birebir aynı: özel mesajları sadece ikiniz görürsünüz, grup kodu bilmeyen giremez. Giriş yine Google hesabınla.'],

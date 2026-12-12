@@ -11487,5 +11487,61 @@
     "text": "Tanıtım filmi düğmeleri görünmezken tıklanabilir (eski bulgu, bu değişiklikle ilgisiz)."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T14:40:00+03:00",
+  "change": "Toplantı: şikâyet listesindeki 5 madde — GIF'ler tıklamadan oynuyor, Ray kenar çubuğu tıklayınca açık kalmıyor, Arkadaşlar sekmesi dar şeritte fotoğraf gösteriyor, yeni silme efektleri (kül, buhar), silme efekti karşı tarafta da görünüyor",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Gelen GIF dosyası tıklanana kadar donuk duruyordu",
+    "fix": "Ekrana gelince gerçek dosya yükleniyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ray kenar çubuğu tıklandıktan sonra fare çekilse de açık kalıyordu",
+    "fix": "Sadece klavye odağı açık tutuyor; sekme değişince arama kutusuna odak verilmiyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Arkadaşlar sekmesinde dar şeritte fotoğraf yerine Mesaj düğmesi çıkıyordu",
+    "fix": "Düğmeler gizli, fotoğraf ortalı"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Silinen mesaj karşı tarafta animasyonsuz birden kayboluyordu",
+    "fix": "Karşı taraf aynı efekti görüyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Sohbette tepki şeridinde iki emoji etiketi üst üste biniyor (önceden de vardı)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Tanıtım filmi düğmeleri görünmezken tıklanabilir (önceden de vardı)"
+   }
+  ]
  }
 ]

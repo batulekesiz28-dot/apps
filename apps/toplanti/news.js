@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.02',d:'12 Aralık 2026',t:'Sohbet kendi kendine aşağı inmiyor',items:[
+      ['📍','Okuduğun yerde kalırsın','Yukarıda eski mesajları okurken biri yazınca, ✅ Yapıldı’ya basınca, tepki verince ya da çeviri gelince sohbet artık en alta atlamaz. En alta sadece sen mesaj gönderince, sohbeti açınca ya da aşağı ok düğmesine basınca iner. Zaten en alttaysan yeni mesajlar gelince orada kalırsın.']]},
     {v:'2026.12.12.01',d:'12 Aralık 2026',t:'Şikâyetlerden 5 düzeltme',items:[
       ['🔥','Yeni silme efektleri: kül ve buhar','Kayma, sönme ve katlanma kalktı. Yerine iki yeni efekt geldi: “kül” (mesajda yanık bir delik açılır, kenarı kor gibi parlar, kül pulları savrulur) ve “buhar” (mesaj yukarıdan buharlaşıp sise dönüşür). Toz, yanma ve TV kapanışı duruyor.'],
       ['👀','Sildiğini karşı taraf da görür','Bir mesajı herkesten silince sohbeti açık olan herkes aynı efekti aynı anda görür; mesaj artık birden yok olmaz.'],

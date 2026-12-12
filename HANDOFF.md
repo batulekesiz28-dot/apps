@@ -5,10 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: şikâyet listesinden 5 düzeltme)
-**Son commit:** Toplantı 2026.12.12.01 — GIF tıklamadan oynar, Ray tıklayınca açık kalmaz, Arkadaşlar dar şeritte avatar, silme efektleri kül/buhar (kayma/sönme/katlanma silindi), karşı taraf da silme efektini görür
+**Son güncelleme:** 2026-12-12 (Toplantı: sohbet kendi kendine en alta atlamıyor)
+**Son commit:** Toplantı 2026.12.12.02 — paint(force) artık kaydırmaz; en alta sadece gönderince/açınca/ok düğmesi/zaten alttaysan (`V.toEnd`)
+**Önceki commit:** Toplantı 2026.12.12.01 — GIF, Ray, Arkadaşlar avatar, silme efektleri kül/buhar + karşı tarafta da görünür
 **Önceki commit:** Toplantı Cloudflare geçişi (relay.json db:1), kolay.ps1 tek satır kurulum
-**Önceki commit:** Toplantı 2026.12.10.04 — Cloudflare veri deposu (store.js + cfs.js + tasi.js)
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 

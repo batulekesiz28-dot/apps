@@ -177,7 +177,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function send(code,text,rp,x){if(zOn(code)&&uid!==ADMU){toast('🔒 Bu grup yönetici tarafından kapatıldı — yazılamaz.');return}if(!isDM(code)&&skBanned(room(code),uid)){toast('⛔ Bu gruptan çıkarıldın — yazamazsın.');return}text=String(text||'').replace(/\s+$/,'').replace(/^\s*\n/,'');if(!text.trim())return;if(code===CL&&!CLRX.test(text)){if(V.code===CL)clNudge('Bu grupta sadece 🐞 sorun ve 💡 öneri yazılır.');return}const sp=x?.sp===2?2:x?.sp===1?1:0;text=text.slice(0,sp?3990:4000);
     const s=room(code),id=Date.now().toString(36)+cid(8),n=myName();
     const m={id,u:uid,n,t:text,at:Date.now(),re:{},rp:rp?{i:rp.id,n:(rp.xn||nameOf(rp)||'').slice(0,40),t:preview(rp).slice(0,300)}:null,k:x?.k||'',c:x?.c||'',f:x?.f||null,g:x?.g||null,sp,pend:true};if(x?.local)m.local=x.local;s.msgs.set(id,m);
-    if(roomOf(code)||!(V.mode==='side'&&V.code===code))track(code,{at:Date.now(),read:Math.max(roomOf(code)?.read||0,Date.now())});sched(code,true);
+    if(roomOf(code)||!(V.mode==='side'&&V.code===code))track(code,{at:Date.now(),read:Math.max(roomOf(code)?.read||0,Date.now())});if(code===V.code)V.toEnd=1;sched(code,true);
     try{Chat.onSend?.(code,m)}catch{}
     if(!x?.later){try{window.chatDC?.(code,{t:'chat',id,u:uid,n,text:spw(text,sp),rp:m.rp,k:m.k,c:m.c,f:m.f,g:m.g})}catch{}write(code,m)}typing(code,false);return id}
   function write(code,m){const s=room(code);s.fail.delete(m.id);sched(code);
@@ -492,7 +492,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       const t=m('og:title')||doc.title||'',img=m('og:image');if(t||img)return{t:t.trim().slice(0,160),d:(m('og:description')||m('description')).trim().slice(0,180),img:img&&new URL(img,u).href,site:m('og:site_name')}}}catch{}
     return{no:1}}
   function lpLoad(u){if(LPQ.has(u))return;LPQ.set(u,lpFetch(u).then(d=>{LP.delete(u);LP.set(u,d);lpSave();
-    document.querySelectorAll('.ch-lp').forEach(e=>{if(e.dataset.lp!==u)return;const l=e.closest('.ch-list'),end=l&&l.scrollHeight-l.scrollTop-l.clientHeight<120;if(d.no){e.remove();return}e.innerHTML=lpInner(u,d);e.classList.add('lpin');
+    document.querySelectorAll('.ch-lp').forEach(e=>{if(e.dataset.lp!==u)return;const l=e.closest('.ch-list'),end=l&&l.scrollHeight-l.scrollTop-l.clientHeight<24;if(d.no){e.remove();return}e.innerHTML=lpInner(u,d);e.classList.add('lpin');
       if(end){const f=()=>{l.scrollTop=l.scrollHeight};f();e.querySelector('img')?.addEventListener('load',f,{once:true})}})}))}
   document.addEventListener('click',e=>{const y=e.target.closest('.ch-lpm[data-lpy]');if(!y)return;e.preventDefault();e.stopPropagation();const id=y.dataset.lpy;
     if(typeof VP==='undefined'){y.outerHTML=`<div class="ch-lpm yt on"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe></div>`;return}
@@ -562,7 +562,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;
     /* mesajdan yazı seçerken liste yeniden çizilmesin (seçim kaybolup kopyalanamıyordu) — seçim bitince çizilir */
     const sel=getSelection();if(!force&&sel&&!sel.isCollapsed&&sel.anchorNode&&L.contains(sel.anchorNode)){V.selWait=1;return}V.selWait=0;if(!force&&V.pd&&Date.now()-V.pd<1500){V.pdWait=1;return}V.pdWait=0;V.mrx=mentRx(s);pinBar(s);
-    const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<80,l=list(s).filter(m=>!hd.has(m.id));let h='',pd='';
+    const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<24,l=list(s).filter(m=>!hd.has(m.id));let h='',pd='';
     /* WhatsApp gibi: sadece son V.win (50) mesaj çizilir; yukarı kaydırınca 50 daha (older) */
     const off=Math.max(0,l.length-(V.win||(V.win=50)));
     try{if(s.code!==CL&&typeof Recap!=='undefined')Recap.seen(s.code,l)}catch{} /* 💬 konu algılama (recap.js) */
@@ -606,7 +606,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       const sn=$('.ch-sn',L);if(sn&&sn.textContent!==preSn)sn.animate([{opacity:0,translate:'0 -4px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
       const ty=$('.ch-tyb',L);if(ty&&!hadTy)ty.animate([{opacity:0,scale:.6,translate:'-8px 6px'},{opacity:1,scale:1,translate:'0 0'}],{duration:300,easing:'cubic-bezier(.2,1.3,.3,1)'})}
     V.seenIds=new Set(l.map(m=>m.id));V.lastAt=l.reduce((a,m)=>Math.max(a,m.at||0),0);
-    if(atEnd||force)L.scrollTop=L.scrollHeight;else{L.scrollTop=before;const ae=anc&&L.querySelector(`.ch-m[data-id="${CSS.escape(anc[0])}"]`);if(ae)L.scrollTop+=ae.getBoundingClientRect().top-L.getBoundingClientRect().top-anc[1]}
+    /* en alta SADECE: zaten en alttaysan, kendin gönderince ya da sohbeti açınca (`V.toEnd`) — yeniden çizim (force: çeviri, ✅ Yapıldı, tepki…) kaydırmaz (2026-12-12 şikâyet) */
+    if(atEnd||V.toEnd){V.toEnd=0;L.scrollTop=L.scrollHeight}else{L.scrollTop=before;const ae=anc&&L.querySelector(`.ch-m[data-id="${CSS.escape(anc[0])}"]`);if(ae)L.scrollTop+=ae.getBoundingClientRect().top-L.getBoundingClientRect().top-anc[1]}
     V.el.down.hidden=L.scrollHeight-L.scrollTop-L.clientHeight<120;
     const u=unread(V.code);V.el.down.querySelector('i').textContent=u?u:'';
     if(L.scrollHeight-L.scrollTop-L.clientHeight<120)markRead(V.code);
@@ -680,7 +681,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const nm=$('.ch-nm',host);nm?.addEventListener('submit',e=>{e.preventDefault();const v=$('input',nm).value.trim();if(!v){$('input',nm).focus();return}C.name=v;put('toplanti:name',v);nm.remove();V.el.f.hidden=false;ta.focus()});
     V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);if(L.scrollTop<160)older();if(!POP?.matches('.ch-gp,.ch-ep')&&Date.now()-(V.kp||0)>400)closePop()},{passive:true});
     V.att=[];V.sel=null;V.el.selb=$('.ch-selb',host);lookApply();vcWatch(code);
-    paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
+    V.toEnd=1;paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
   /* gönderilecek dosyalar tepsisi */
   function trayAdd(files){const l=[...files].filter(Boolean);if(!l.length)return;V.att=V.att||[];
     for(const f of l){if(f.size>MAXF){toast(`${f.name||'Dosya'} çok büyük (en çok 25 MB).`);continue}if(V.att.length>=10){toast('Bir seferde en çok 10 dosya');break}V.att.push({f,u:/^(image|video)\//.test(f.type)?URL.createObjectURL(f):'',v:/^video\//.test(f.type)})}trayPaint();V.el.ta?.focus()}

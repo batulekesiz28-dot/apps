@@ -11543,5 +11543,28 @@
     "text": "Tanıtım filmi düğmeleri görünmezken tıklanabilir (önceden de vardı)"
    }
   ]
+ },
+ {
+  "at": "2026-12-12T14:50:00+03:00",
+  "change": "Toplantı: sohbet artık kendi kendine en alta atlamıyor — sadece sen gönderince, sohbeti açınca ya da aşağı ok düğmesiyle iner",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "✅ Yapıldı'ya basınca, biri yazınca, tepki ya da çeviri gelince sohbet en alta atlıyordu",
+    "fix": "Yeniden çizim kaydırmıyor; okuduğun yer korunuyor"
+   }
+  ]
  }
 ]

@@ -1,3 +1,5 @@
+**Toplantı sohbet kaydırma (2026-12-12):** Sohbet kendiliğinden en alta atlamaz. En alta sadece: kendin gönderince, sohbeti açınca, aşağı ok düğmesiyle ya da zaten en alttaysan (yeni mesaj gelince orada kalırsın). Çeviri, tepki, ✅/❌, başkasının mesajı okuduğun yeri DEĞİŞTİRMEZ.
+
 **Toplantı silme efektleri (2026-12-12):** Herkesten silmede efekt resmi/“entelektüel” olur: toz (parçalanma), yanma, kül (yanık delik + kor + kül), buhar, TV kapanışı. Kayma/sönme/katlanma gibi sıradan geçişler YOK (kullanıcı: “gereksiz”). Efekt mesaj kimliğinden seçilir ve sohbeti açık olan herkes aynı efekti aynı anda görür; silinen mesaj iz bırakmaz (ek 31 kararı geçerli).
 
 **Toplantı arka plan odağı (2026-12-10):** Galaksi gibi tek merkezli sahneler (galaksi, kara delik, kristal) arayüzün ARKASINDA KALMAZ: ekrandaki en büyük boş alana kayar, sığacak kadar küçülür, hiç yer yoksa soluklaşır (look.js `layoutFX` boş kare bulucu). Sohbette de geçerli (kullanıcı: “galaksi sohbetlerin arkasında kalmasın, kendini ayarlasın”).

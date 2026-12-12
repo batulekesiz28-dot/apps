@@ -385,3 +385,17 @@ html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
 @media (prefers-reduced-motion:reduce){.onb-lv i{transition:none}}
 
 .lk-auq{margin:10px 0 0;line-height:1.5}.lk-auq .lnk{display:inline;padding:0;min-height:0;margin-left:4px}
+
+/* 🖼 sohbet arka planı seçicisi + 🔀 favorileri karıştır + favori ipucu (2026-12-12) */
+.lk-cbg .sh{width:min(720px,calc(100vw - 16px));max-height:min(86vh,820px);display:flex;flex-direction:column}
+.lk-cbg .sh-b{overflow:auto;overscroll-behavior:contain}
+.lk-cbg .sh-h b small{display:block;font-size:12.5px;font-weight:500;color:var(--ink3);margin-top:2px}
+.lk-cbg .lk-how{margin:0 6px 12px;font-size:13px;color:var(--ink3)}
+.lk-cgen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0 0 18px;padding:12px 14px;border-radius:14px;text-align:left;background:var(--sf);color:var(--ink);transition:background .15s,box-shadow .15s}
+.lk-cgen:hover{background:var(--sf2)}.lk-cgen b{font-size:14.5px;font-weight:600}.lk-cgen small{font-size:12.5px;color:var(--ink3)}
+.lk-cgen[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.lk-cbg .lk-fsh{display:none}
+.lk-fsh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:-2px 0 12px 6px;font-size:13px;color:var(--ink2)}
+.lk-fsh .seg{flex-wrap:nowrap;max-width:100%}.lk-fsh .seg button{flex:0 0 auto;padding:0 12px;font-size:12.5px;white-space:nowrap}
+.lk-cbg .sh-h b{flex:1;font-size:19px;font-weight:650}
+.lk-fvh{font-size:12.5px;color:var(--ink3)}

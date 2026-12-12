@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-12 (Toplantı: favori arka planlar)
-**Son commit:** Toplantı 2026.12.12.11 — favori arka planlar: kutu köşesinde ★ (sağ tık / F), en üstte FAVORİLER, 🎲 favorilerden seçer (`toplanti:bgfav`, ek 85).
+**Son güncelleme:** 2026-12-12 (Toplantı: sohbet arka planı, GIF, açık tema)
+**Son commit:** Toplantı 2026.12.12.12 — sohbete özel arka plan (başlıkta palet), favoriler ayarlarıyla, 🔀 karıştır, GIF sadece GIPHY (Reddit silindi, WhatsApp düzeni), açık temada evren “mürekkep” kipi (ek 86).
+- **Açık (bu iş):** GIPHY anahtarı YOK → kullanıcı ya GIF panelinde anahtarı yapıştırmalı (o cihaz) ya da `wrangler secret put GIPHY_KEY` (herkes). GIPHY buradan erişilemediği için sahte cevapla denendi.
+**Önceki commit:** Toplantı 2026.12.12.11 — favori arka planlar: kutu köşesinde ★ (sağ tık / F), en üstte FAVORİLER, 🎲 favorilerden seçer (`toplanti:bgfav`, ek 85).
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.
 **Önceki commit:** Toplantı 2026.12.12.10 — Kuasar sahnesi: bükülmüş ışık kemeri (Interstellar görünümü), Doppler dokulu disk (`qdisk`), içe akan gaz izleri, ışık sütunu jetler (ek 84).
 - **Açık (bu iş):** Başsız yazılım çizimde eskisinden biraz yavaş (~40/53 kare/sn); gerçek makinede takılırsa iz sayısını azalt.

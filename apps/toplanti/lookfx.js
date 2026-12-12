@@ -9,7 +9,22 @@ const LookFX=(()=>{
   const css=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
   let P=null,PV=0;
   function pal(o){const acc=rgb(o.acc),ink=rgb(o.ink||'#f3f4f8'),bg=rgb(o.bg||'#0b0c10');
-    P={acc,ink,bg,light:!!o.light,c2:mixc(acc,[255,95,162],.55),c3:mixc(acc,[60,224,192],.5),warm:mixc(acc,[255,214,120],.6),white:[255,255,255]};PV++}
+    P={acc,ink,bg,light:!!o.light,c2:mixc(acc,[255,95,162],.55),c3:mixc(acc,[60,224,192],.5),warm:mixc(acc,[255,214,120],.6),white:[255,255,255]};
+    PD=P.light?{...P,acc:deep(P.acc),c2:deep(P.c2),c3:deep(P.c3),warm:deep(mixc(P.warm,[230,140,40],.5)),white:mixc(ink,acc,.3)}:P;PV++}
+  /* 2026-12-12 (kullanıcı: “açık temada evren sahneleri soluk”): gece göğü sahneleri ışığı TOPLAYARAK ('lighter') çizer → açık zeminde açık renk = görünmez.
+     Açık temada INK sahneleri “mürekkep” kipinde çizilir: renkler kendi tonlarının koyu-doygun hâli (PD, deep()), 'lighter' → 'multiply' (üst üste binen yer koyulaşır).
+     Sahne kodu değişmez: döngü çizim sırasında P'yi PD ile değiştirir, tuval bağlamında globalCompositeOperation ayarlayıcısı 'lighter'ı çevirir (inkCtx). */
+  let PD=null;const INK=new Set(['galaksi','sarmal','carpisma','kume','kuasar','warp','nebula']);
+  function deep(c){let[r,g,b]=c.map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,S0=0;
+    if(d){S0=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+    const L=clamp(l*.62,.3,.44),S=Math.max(S0,.62),C=(1-Math.abs(2*L-1))*S,X=C*(1-Math.abs(h/60%2-1)),m=L-C/2;
+    const q=h<60?[C,X,0]:h<120?[X,C,0]:h<180?[0,C,X]:h<240?[0,X,C]:h<300?[X,0,C]:[C,0,X];return q.map(v=>Math.round((v+m)*255))}
+  const GCO=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'globalCompositeOperation');
+  /* mürekkep kipinde ince parçacıklar açık zeminde yine silik kalıyordu → kare bitince tuval kendi üstüne bir kez daha basılır (örtücülük ~2 kat).
+     İz bırakan (tuvali her karede silmeyen) sahnelerde YAPILMAZ — birikir (INKT). */
+  const INKT=new Set(['warp']);
+  function inkBoost(S){const c=S.c;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=.85;c.globalCompositeOperation='source-over';c.drawImage(S.cv,0,0);c.restore()}
+  function inkCtx(c){if(c.__ik||!GCO)return;c.__ik=1;Object.defineProperty(c,'globalCompositeOperation',{configurable:true,get(){return GCO.get.call(this)},set(v){GCO.set.call(this,this.__ink&&v==='lighter'?'multiply':v)}})}
   pal({acc:'#7aa2ff'});
   const M={x:-1e4,y:-1e4,t:0};
   addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;M.t=performance.now()},{passive:true});
@@ -680,8 +695,8 @@ const LookFX=(()=>{
         S.bg=Array.from({length:cnt(S,150,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}))},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,rad=F.r*.82*(1+e*.08),pa=-.32+S.mx*.4,ci=Math.max(.12,.22+S.my*.18),cp=Math.cos(pa),sp=Math.sin(pa),jx=-sp,jy=cp,sh=rad*.11;c.clearRect(0,0,w,h);
         for(const b of S.bg){c.fillStyle=css(P.ink,(.2+.2*Math.sin(T*1.4+b.p))*F.a);c.fillRect(b.x*w,b.y*h,b.s,b.s)}
-        S.fl=(S.fl||0)*Math.pow(.2,dt);const L=1+e*.8+S.fl*.5,hot=mixc(P.warm,P.white,.6),mid=mixc(P.warm,P.white,.12),out=mixc(P.c2,P.acc,.35),blue=mixc(P.acc,[200,225,255],.55),red=mixc(P.c2,[255,110,60],.45);
-        c.globalCompositeOperation='lighter';c.globalAlpha=F.a*.2;const hr=rad*3.2;c.drawImage(haze(mixc(P.acc,P.c2,.4)),F.x-hr,F.y-hr*.8,hr*2,hr*1.6);
+        S.fl=(S.fl||0)*Math.pow(.2,dt);const L=1+e*.8+S.fl*.5,hot=mixc(P.warm,P.white,.6),mid=mixc(P.warm,P.white,.12),out=mixc(P.c2,P.acc,.35),blue=P.light?mixc(P.acc,[20,50,150],.4):mixc(P.acc,[200,225,255],.55),red=P.light?mixc(P.c2,[160,40,10],.4):mixc(P.c2,[255,110,60],.45);
+        c.globalCompositeOperation='lighter';c.globalAlpha=F.a*(P.light?.07:.2);const hr=rad*3.2;c.drawImage(haze(mixc(P.acc,P.c2,.4)),F.x-hr,F.y-hr*.8,hr*2,hr*1.6);
         const JL=rad*2.3;for(const d of[1,-1]){const ex=F.x+jx*JL*d*-1,ey=F.y+jy*JL*d*-1,lr=rad*(.55+.08*Math.sin(T*1.3+d)+e*.2);c.globalAlpha=F.a*(d>0?.42:.28)*L;c.drawImage(haze(mixc(P.c2,P.acc,.5)),ex-lr,ey-lr,lr*2,lr*2)}
         /* jet ışık sütunu: tabanda dar ve parlak, uca doğru açılıp sönen ince huzme + iki sarmal iplik */
         const jg=glow(mixc(P.c3,P.white,.45),.5);c.save();c.translate(F.x,F.y);c.rotate(pa);
@@ -698,7 +713,7 @@ const LookFX=(()=>{
             if(!front&&p.r<.45){const u=(p.r-.17)/.28,R1=sh*(1.08+u*.9),R2=sh*(1.03+u*.25);add(LB,k,lp(R1,p.a-ln),lp(R1,p.a));if(p.r<.3)add(LB,k,lp(R2,-p.a+ln),lp(R2,-p.a))}}
           flush(B,.75,.85)};
         for(const p of S.d){p.a+=(.55/Math.pow(p.r,1.5)*(1+e*1.8)+S.fl*.8)*dt*S.sp;p.r-=dt*S.sp*.011*(1+e*3)/Math.sqrt(p.r);if(p.f<1)p.f=Math.min(1,p.f+dt*.7);if(p.r<.17){p.r=S.nr();p.a=R()*TAU;p.f=0}}
-        const DS=qdisk(hot,mid,out,blue,red),band=front=>{c.save();c.translate(F.x,F.y);c.rotate(pa);c.scale(1,ci);const N=DS.width;c.globalAlpha=Math.min(1,F.a*.95*L);front?c.drawImage(DS,0,N/2,N,N/2,-rad,0,rad*2,rad):c.drawImage(DS,0,0,N,N/2,-rad,-rad,rad*2,rad);c.restore()};
+        const DS=qdisk(hot,mid,out,blue,red),band=front=>{c.save();c.translate(F.x,F.y);c.rotate(pa);c.scale(1,ci);const N=DS.width;c.globalAlpha=Math.min(1,F.a*(P.light?1.6:.95)*L);front?c.drawImage(DS,0,N/2,N,N/2,-rad,0,rad*2,rad):c.drawImage(DS,0,0,N,N/2,-rad,-rad,rad*2,rad);c.restore()};
         band(false);disk(false);
         for(const q of S.j){q.s+=q.v*dt*S.sp*(1+e*1.4);if(q.s>1){q.s=0;q.ph=R()*TAU}const s=q.s,tw=Math.sin(q.ph+s*16-T*3)*rad*(.012+s*.07),ax=-q.d*s*JL,x=F.x+jx*ax+cp*tw+cp*q.o*rad*s*.06,y=F.y+jy*ax+sp*tw+sp*q.o*rad*s*.06;
           c.globalAlpha=F.a*Math.pow(1-s,.6)*(q.d>0?.85:.45)*L;c.fillStyle=css(s<.25?P.white:mixc(P.acc,P.c3,s),1);const z=1.6-s*.6;c.fillRect(x,y,z,z)}
@@ -792,12 +807,13 @@ const LookFX=(()=>{
   function size(S){const r=S.cv.getBoundingClientRect(),low=SC[S.n].low||1,dpr=S.thumb?Math.min(2,devicePixelRatio||1):Math.min(1.5,devicePixelRatio||1)/low/(1+(S.bl||0)/4);
     const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(w===S.w&&h===S.h&&S.dpr===dpr)return false;S.w=w;S.h=h;S.dpr=dpr;S.cv.width=Math.max(1,Math.round(w*dpr));S.cv.height=Math.max(1,Math.round(h*dpr));S.c.setTransform(dpr,0,0,dpr,0,0);S.rect=r;return true}
   function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,st=still();
-    for(const S of H){if(!S.cv.isConnected){H.delete(S);continue}if(S.thumb&&now-S.lt<33)continue;const sdt=S.thumb?Math.min(.06,(now-(S.lt||now))/1000):dt;S.lt=now;
+    const P0=P;for(const S of H){if(!S.cv.isConnected){H.delete(S);continue}if(S.thumb&&now-S.lt<33)continue;const sdt=S.thumb?Math.min(.06,(now-(S.lt||now))/1000):dt;S.lt=now;
+      const ik=P0.light&&INK.has(S.n);P=ik?PD:P0;if(ik)inkCtx(S.c);S.c.__ink=ik;
       if(size(S)||S.pv!==PV||!S.ok){S.pv=PV;try{SC[S.n].init(S)}catch(e){console.warn('lookfx',e)}S.ok=1}
       const r=S.cv.getBoundingClientRect();S.rect=r;const on=!S.thumb&&S.mx_on&&M.t&&now-M.t<8000;S.mon=on;S.px=on?M.x-r.left:S.w/2;S.py=on?M.y-r.top:S.h/2;
       const tx=on?(M.x/innerWidth-.5):0,ty=on?(M.y/innerHeight-.5):0;S.mx+=(tx-S.mx)*Math.min(1,dt*2);S.my+=(ty-S.my)*Math.min(1,dt*2);
-      try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,S.thumb?sdt:sdt*(1+AUL*1.4),t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}}catch(e){console.warn('lookfx',e);H.delete(S)}}
-    if(st){for(const S of H)if(S.done)H.delete(S)}
+      try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,S.thumb?sdt:sdt*(1+AUL*1.4),t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}if(ik&&!INKT.has(S.n))inkBoost(S)}catch(e){console.warn('lookfx',e);H.delete(S)}}
+    P=P0;if(st){for(const S of H)if(S.done)H.delete(S)}
     if(H.size&&!document.hidden)raf=requestAnimationFrame(tick)}
   const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
   document.addEventListener('visibilitychange',kick);

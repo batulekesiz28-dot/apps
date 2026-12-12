@@ -11907,5 +11907,48 @@
     "text": "Tanıtım filmindeki “Hemen başla” ve “Tekrar izle” görünmezken tıklanabilir (eskiden beri)."
    }
   ]
+ },
+ {
+  "at": "2026-12-12T22:25+03:00",
+  "change": "Toplantı: her sohbete kendi arka planı (başlıktaki palet düğmesi), favoriler ayarlarıyla saklanıyor, favorileri karıştır, GIF'ler WhatsApp gibi (sadece GIPHY, Reddit kaldırıldı), açık temada evren arka planları belirgin.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 94
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 80
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "GIF bağlama kartındaki “Bağla” düğmesi telefonda kesiliyordu.",
+    "fix": "GIF ızgarasının düğme kuralı bu düğmeye uygulanmıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Karıştır seçenekleri dar yerde alt alta diziliyordu.",
+    "fix": "Tek satır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "GIF'ler için GIPHY anahtarı gerekiyor; anahtar girilene kadar GIF panelinde bağlama kartı çıkar.",
+    "fix": "Kullanıcı anahtar alıp yapıştıracak ya da sunucuya ekleyecek."
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "open",
+    "text": "Tanıtım filmindeki “Hemen başla” ve “Tekrar izle” görünmezken tıklanabilir (eskiden beri)."
+   }
+  ]
  }
 ]

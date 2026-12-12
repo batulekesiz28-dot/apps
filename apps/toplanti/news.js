@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.12.12',d:'12 Aralık 2026',t:'Sohbete özel arka plan, favori ayarları, GIF’ler WhatsApp gibi',items:[
+      ['🎨','Her sohbete kendi arka planı','Sohbetin üstündeki palet düğmesine bas: o sohbet için ayrı bir arka plan seç (Ayşe’yle Sakura, oyun grubunda Matrix gibi). Sadece o sohbet açıkken görünür; “Genel arka planı kullan” ile geri dönersin. İstemezsen düğmeyi araç çubuğu düzenlemeden gizleyebilirsin.'],
+      ['⭐','Favoriler ayarlarıyla saklanır','Favori bir arka planın hızını, yoğunluğunu, belirginliğini, bulanıklığını değiştirdiysen o hâliyle kaydedilir; favoriyi her seçtiğinde aynı ayarlarla gelir.'],
+      ['🔀','Favorileri karıştır','İki ya da daha fazla favorin varsa FAVORİLER başlığının altında “Karıştır” çıkar: her açılışta ya da saatte bir favorilerinden biri kendiliğinden gelir.'],
+      ['🖼️','GIF’ler WhatsApp gibi','GIF’ler artık sadece GIPHY’den (WhatsApp’ın kullandığı yer) geliyor, Reddit kaldırıldı. Üstte emoji şeridi: 🕘 son gönderdiklerin, ⭐ kayıtlıların, 🔥 trend ve ruh halleri. GIF’ler iki sütunda kendi boylarıyla dizilir.'],
+      ['🌌','Açık temada evren arka planları belirgin','Galaksi, sarmal gökada, çarpışma, yıldız kümesi, kuasar, ışık hızı ve bulutsu açık temada artık soluk değil: aynı sahne kâğıda basılmış yıldız haritası gibi koyu ve renkli çiziliyor.']]},
     {v:'2026.12.12.11',d:'12 Aralık 2026',t:'Favori arka planlar',items:[
       ['⭐','Sevdiğin arka planları işaretle','Kişiselleştir › Arka plan: bir kutunun üstüne gelince köşesinde yıldız çıkar (telefonda hep görünür). Yıldıza bas, sağ tıkla ya da kutu seçiliyken F’ye bas — arka plan en üstteki FAVORİLER bölümüne eklenir. Tekrar basınca çıkar.'],
       ['🎲','Şansıma bırak favorilerden seçer','En az iki favorin varsa “Şansıma bırak” sadece onların arasından seçer.']]},

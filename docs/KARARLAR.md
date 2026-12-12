@@ -34,6 +34,10 @@
 
 **Toplantı bilgisayar sesi (2026-12-12):** “Müziğe göre oynasın › Bilgisayar sesi” ekran paylaşımı İSTEMEZ: Windows uygulaması (Toplanti.exe) ya da Jarvis, Windows'un hoparlör ölçerinden sadece SEVİYE gönderir (ses kaydedilmez). İkisi yoksa açıklama + isteğe bağlı “ekran paylaşımıyla dene”. “Müzik çal” dosyayı uygulamada çalar (izinsiz).
 
+**Toplantı GIF kaynağı (2026-12-12):** GIF'ler SADECE GIPHY'den (WhatsApp'ın kaynağı). Reddit / meme-api / Wikimedia araması SİLİNDİ (kullanıcı: “reddit kullanma, whatsapptaki gibi olsun”). Anahtar: cihaz (`toplanti:giphy`) → `relay.json` `giphy` → aktarıcı `/gif` (GIPHY_KEY). Anahtar yoksa bağlama kartı. Panel: emoji şeridi (🕘 son, ⭐ kayıtlı, 🔥 trend, ruh halleri) + iki sütun taş duvar.
+
+**Toplantı sohbete özel arka plan (2026-12-12):** Sohbet başlığında ayrı palet düğmesi (araç çubuğundan gizlenebilir) → o sohbete arka plan (`toplanti:chatbg`, cihazda). Sadece tam ekran sohbet açıkken; görüşmedeki yan sohbette genel arka plan. Favoriler ayarlarıyla saklanır (`toplanti:bgfavo`), 2+ favoride “Karıştır” (her açılışta / saatte bir, `cfg.fsh`). Açık temada gece göğü sahneleri “mürekkep” kipinde (lookfx `INK`).
+
 **Toplantı favori arka planlar (2026-12-12):** Arka plan kutusunun köşesinde yıldız (üstüne gelince/odakta/favoriyse görünür, dokunmatikte hep), sağ tık ya da F de favoriye ekler. Favoriler en üstte FAVORİLER kategorisinde (kendi kategorilerinde de kalır), cihazda `toplanti:bgfav`; 🎲 Şansıma bırak 2+ favori varsa onlardan seçer. Kullanıcı: “favori arka planlarımızı seçme getir”.
 
 **Toplantı arka plan seçicisi kategorili (2026-12-12):** Kişiselleştir › Arka plan alt alta kategoriler: EVREN, SADE, DOĞA, ŞEHİR VE NEON, SOYUT (büyük harf küçük etiket + sayı, kutu/çizgi yok). “Daha fazla göster” ve en-iyiden-zayıfa sıralama KALKTI — hepsi görünür. SADE kategorisinde sakin ama imlece tepki veren sahneler (imleç takibi varsayılan açık). Kullanıcı: “kategorile, alt alta koy, EVREN SADE tarzında etiketlerle”.

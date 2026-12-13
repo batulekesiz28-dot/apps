@@ -1292,6 +1292,9 @@ let metaT=0;const saveMeta=()=>{GX.poke=true;setTimeout(()=>window.Worlds?.regro
 function setSync(s){sync=s;const d=$('#sDot');d.classList.toggle('warn',s==='pending');d.classList.toggle('err',s==='error');statusText()}
 
 /* ── App state ────────────────────────────────────────────── */
+/* Gizli uygulamalar (2026-12-13): iPhone'daki “Ana ekrandan kaldır” gibi — ana ekrandan/arayüzlerden kalkar, Ctrl+K aramasında bulunur.
+   allPub = apps.json'un tamamı, pub = görünenler. Gizlenenin yeri/kümesi/bağlantıları silinmez, geri getirince yerinde durur. */
+const HID=new Set(store.get('appshell:hidden',[]));let allPub=[];const visPub=()=>allPub.filter(a=>!HID.has(a.key));
 let pub=[],drafts=[],query='',manifest={ok:false,why:''},booted=false,justDragged=false;
 let orbits=store.get('appshell:orbits',{});     // star id → {r,a} pinned orbit (dragged stars)
 let wstar=store.get('appshell:wstar',null);     // widget star pinned world position
@@ -1310,7 +1313,7 @@ let linkDrag=null,hoverLink=-1,hoverNode=null;
 const toPub=a=>({key:'p:'+a.slug,kind:'pub',slug:a.slug,name:a.name||a.slug,icon:a.icon||'',color:a.color||'gray',desc:a.desc||'',group:a.group||'',groupColor:a.groupColor||'',ai:!!a.ai,win:!!a.win,url:a.url||a.file||`apps/${a.slug}/`});
 const toDraft=d=>({key:'d:'+d.id,kind:'draft',id:d.id,name:d.name,icon:d.icon||'',color:d.color||colorKeys[hash(d.id)%colorKeys.length],html:d.html,order:d.order??0});
 const rawDraft=d=>({id:d.id,name:d.name,icon:d.icon||'',color:d.color,html:d.html,order:d.order??0,ts:Date.now()});
-const find=k=>pub.find(a=>a.key===k)||drafts.find(a=>a.key===k);
+const find=k=>allPub.find(a=>a.key===k)||drafts.find(a=>a.key===k);
 const tooBig=html=>S.kind==='cloud'&&new Blob([html]).size>MAX_BYTES;
 const pairKey=(a,b)=>a<b?[a,b]:[b,a];
 const hasLink=(a,b)=>{const[x,y]=pairKey(a,b);return links.some(l=>l[0]===x&&l[1]===y)};
@@ -1322,8 +1325,8 @@ async function loadManifest(){
   if(location.protocol==='file:'){manifest={ok:false,why:'file'};return}
   try{const r=await fetch('apps.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);const j=await r.json();
     if(j.title){$('#brand').textContent=j.title;document.title=j.title}
-    pub=(j.apps||[]).filter(a=>a&&a.slug).map(toPub);manifest={ok:true,why:''};
-  }catch{manifest={ok:false,why:'missing'};pub=[]}
+    allPub=(j.apps||[]).filter(a=>a&&a.slug).map(toPub);pub=visPub();manifest={ok:true,why:''};
+  }catch{manifest={ok:false,why:'missing'};pub=allPub=[]}
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -1543,7 +1546,7 @@ function updateNode(n,a){const changed=n.a.name!==a.name||n.a.icon!==a.icon||n.a
 function removeNode(key,quiet){const n=nodes.get(key);if(!n)return;nodes.delete(key);if(hoverNode===n)hoverNode=null;
   if(!quiet)ripple(n.ax,n.ay,1.3);
   anim(n.el,[{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(6px)'}],{duration:380,easing:EASE,fill:'forwards'}).finished.then(()=>n.el.remove(),()=>n.el.remove());
-  delete pos[key];delete members[key];const before=links.length;links=links.filter(l=>l[0]!==key&&l[1]!==key);if(before!==links.length&&booted)saveMeta();}
+  if(HID.has(key))return;delete pos[key];delete members[key];const before=links.length;links=links.filter(l=>l[0]!==key&&l[1]!==key);if(before!==links.length&&booted)saveMeta();}
 function place(n){const off=n.x<-140||n.x>M.W+140||n.y<-160||n.y>M.H+160;if(off!==n.off){n.off=off;n.el.style.visibility=off?'hidden':''}if(off)return;const s=`translate3d(${(n.x-32).toFixed(1)}px,${(n.y-32).toFixed(1)}px,0) rotate(${n.rot.toFixed(2)}deg) scale(${(n.sc*cam.z).toFixed(3)})`;if(s!==n.ps){n.el.style.transform=s;n.ps=s}}
 function syncNodes(){
   const list=[...pub,...drafts],keys=new Set(list.map(a=>a.key));
@@ -3147,7 +3150,7 @@ function installSheet(){const win=/Windows/i.test(navigator.userAgent),mob=match
     ${mob?'':`<section><h3>2 · AppShell.exe</h3><p>Küçük bir başlatıcı (1,6 MB, kurulum yok): çift tıkla, AppShell Chrome ya da Edge ile kendi penceresinde açılsın. İstersen masaüstüne ya da görev çubuğuna sabitle.</p>
       <p class="gom-n">Windows “bilgisayarınızı korudu” derse <b>Ek bilgi → Yine de çalıştır</b>. <b>Akıllı Uygulama Denetimi</b> açıksa imzasız programları hiç açtırmaz — o zaman 1. yolu kullan, aynı şey.</p></section>`}
     <section><h3>Tek tek uygulamalar</h3><p>Her uygulama kendi simgesi ve penceresiyle ayrı da yüklenebilir (Notlar, Study Log, Galeri…). <b>Yükle</b> yeni sekmede açar, oradaki “Yükle”ye basarsın${mob||!win?'':'; <b>.exe</b> doğrudan o uygulamayı açan başlatıcıyı indirir'}.</p>
-      <div class="inst-l">${pub.filter(ownSlug).map(a=>{const sl=ownSlug(a),ic=miniIcon(a);return`<div class="inst-r"><span class="inst-i" style="${ic.style}">${ic.html}</span><b>${esc(a.name)}</b><button class="btn ghost" data-iapp="${sl}">Yükle</button>${mob||!win?'':`<button class="btn ghost" data-iexa="${sl}">.exe</button>`}</div>`}).join('')}</div></section></div>`,
+      <div class="inst-l">${allPub.filter(ownSlug).map(a=>{const sl=ownSlug(a),ic=miniIcon(a);return`<div class="inst-r"><span class="inst-i" style="${ic.style}">${ic.html}</span><b>${esc(a.name)}</b><button class="btn ghost" data-iapp="${sl}">Yükle</button>${mob||!win?'':`<button class="btn ghost" data-iexa="${sl}">.exe</button>`}</div>`}).join('')}</div></section></div>`,
     `${mob||!win?'':'<button class="btn ghost" data-iexe>AppShell.exe indir</button>'}<span class="grow"></span>${instEvt?'<button class="btn solid" data-ipwa>Uygulama olarak yükle</button>':'<button class="btn solid" data-iok>Tamam</button>'}`,
     s=>s.addEventListener('click',async e=>{if(e.target.closest('[data-iok]'))return closeSheet();const ia=e.target.closest('[data-iapp]');if(ia)return instApp(ia.dataset.iapp);const ix=e.target.closest('[data-iexa]');if(ix)return exeApp(ix.dataset.iexa);if(e.target.closest('[data-iexe]')){const a=document.createElement('a');a.href='download/AppShell.exe';a.download='AppShell.exe';document.body.appendChild(a);a.click();a.remove();toast('AppShell.exe iniyor — indirilenlerden çift tıkla');return}
       if(e.target.closest('[data-ipwa]')&&instEvt){const ev=instEvt;instEvt=null;ev.prompt();try{const r=await ev.userChoice;if(r.outcome!=='accepted')toast('Yükleme iptal edildi')}catch{}closeSheet();instPaint()}}))}
@@ -3521,31 +3524,40 @@ const SVI={open:'<path d="M3 8h10M9 4l4 4-4 4"/>',split:'<rect x="2.5" y="3.5" w
   world:'<circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/>',moon:'<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>',brush:'<path d="M9.5 2.5l4 4-6 6H3.5v-4z"/><path d="M8 4l4 4"/>',
   cc:'<rect x="2.5" y="2.5" width="11" height="11" rx="3"/><circle cx="6" cy="6.5" r="1.3"/><path d="M8.5 6.5h2.5M5 10h2.5"/><circle cx="10" cy="10" r="1.3"/>',sys:'<rect x="2.5" y="3" width="11" height="8" rx="1.5"/><path d="M6 13.5h4M8 11v2.5"/>',
   calm:'<path d="M2.5 9.5c2-2 3.5-2 5.5 0s3.5 2 5.5 0M2.5 6c2-2 3.5-2 5.5 0s3.5 2 5.5 0"/>',fit:'<path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/>',apps:'<rect x="2.5" y="3.5" width="5" height="9" rx="1.5"/><rect x="9.5" y="3.5" width="4" height="9" rx="1.5"/>',dice:'<rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><circle cx="5.7" cy="5.7" r=".9"/><circle cx="10.3" cy="10.3" r=".9"/><circle cx="8" cy="8" r=".9"/>'};
+SVI.hide='<path d="M2.5 8s2-4 5.5-4 5.5 4 5.5 4-2 4-5.5 4-5.5-4-5.5-4z"/><path d="M3 13L13 3"/>';SVI.unhide='<path d="M2.5 8s2-4 5.5-4 5.5 4 5.5 4-2 4-5.5 4-5.5-4-5.5-4z"/><circle cx="8" cy="8" r="1.8"/>';SVI.hidden=SVI.hide;
 SVI.jarvis='<circle cx="8" cy="8" r="5.5"/><path d="M5.3 8.6a2.8 2.8 0 0 0 5.4 0M6 6.2h.01M10 6.2h.01"/>';
 const mItem=(k,l,kb,ic,cls='')=>`<button class="mi${cls}" data-mk="${k}" role="menuitem"><svg viewBox="0 0 16 16" class="si">${SVI[ic||k]||''}</svg>${l}${kb?`<span class="k">${kb}</span>`:''}</button>`;
 // uygulama işlemleri: menüde gösterilecek liste (galaksi showMenu ve arayüzler WG.menu kullanır)
 const ownSlug=a=>{const m=String(a?.url||'').match(/^(?:\.\/)?apps\/([a-z0-9-]+)\/?(?:[?#].*)?$/);return m?m[1]:null}; /* bu repodaki uygulama → ayrı yüklenebilir (kendi manifesti var) */
 function appActs(a){const t=tabOf(a.key),f=curTab()&&!W.min?curTab():mru().find(x=>x.key!==a.key),url=a.url&&a.kind!=='draft';
   return[['open',t?'Öne getir':'Aç','↵'],...(f&&f.key!==a.key&&!a.win?[['split',`${f.app.name} ile yan yana`,'Alt+S']]:[]),...(a.win?[]:[['mini','Mini pencerede aç','Alt+M']]),
-    ...(url?[['tab','Tarayıcıda yeni sekmede aç',''],['link','Adresi kopyala','']]:[]),...(ownSlug(a)?[['inst','Ayrı uygulama olarak indir','']]:[]),...(t?[['reload','Yeniden yükle',''],['close','Kapat','⇧Esc']]:[])]}
+    ...(url?[['tab','Tarayıcıda yeni sekmede aç',''],['link','Adresi kopyala','']]:[]),...(ownSlug(a)?[['inst','Ayrı uygulama olarak indir','']]:[]),...(a.kind==='pub'&&a.key!==BH_KEY?[[HID.has(a.key)?'unhide':'hide',HID.has(a.key)?'Ana ekranda göster':'Gizle','']]:[]),...(t?[['reload','Yeniden yükle',''],['close','Kapat','⇧Esc']]:[])]}
 function appAct(a,k){const n=nodes.get(a.key),t=tabOf(a.key);
   if(k==='open')return t?switchTo(a.key):openApp(a,n?.el);
   if(k==='tab')return window.open(a.url,'_blank','noopener');
   if(k==='inst')return instApp(ownSlug(a));
+  if(k==='hide'||k==='unhide')return setHidden(a.key,k==='hide');
   if(k==='link')return copy(new URL(a.url,location.href).href,'Adres kopyalandı');
   if(k==='close'&&t)return closeTab(a.key);
   if(k==='reload'&&t){dropFrame(t);return switchTo(a.key)}
   if(k==='mini'){if(t)switchTo(a.key);else openApp(a,n?.el);setTimeout(()=>{if(curTab()?.key===a.key)floFromFull()},t?420:900);return}
   if(k==='split'){const f=curTab()&&!W.min?curTab():mru().find(x=>x.key!==a.key);if(!f)return;
     if(!t)openApp(a,n?.el);setTimeout(()=>{switchTo(f.key);setTimeout(()=>{if(tabOf(a.key))splitWith(a.key)},380)},t?60:700)}}
+function setHidden(key,on,quiet){const a=find(key);if(!a||key===BH_KEY||HID.has(key)===on)return;on?HID.add(key):HID.delete(key);hidRefresh();
+  if(!quiet)toast(on?`${a.name} gizlendi · aramada yine bulunur`:`${a.name} ana ekranda`,()=>setHidden(key,!on,true))}
+function hidRefresh(fromSync){if(!fromSync)store.set('appshell:hidden',[...HID]);pub=visPub();if(!booted)return;syncNodes();GX.key='';GX.poke=true;statusText();wake();
+  setTimeout(()=>{window.Worlds?.regroup?.();window.Worlds?.rebuild?.()},0)}
+function hiddenMenu(x,y){const L=[...HID].map(find).filter(Boolean);if(!L.length)return;
+  popMenu(x,y,`<p class="m-h">Gizli uygulamalar</p>`+L.map(a=>{const m=miniIcon(a);return`<button class="mi" data-hk="${esc(a.key)}" role="menuitem" title="Ana ekranda göster"><span class="mini" style="${m.style}">${m.html}</span>${esc(a.name)}<span class="k">Göster</span></button>`}).join('')+(L.length>1?'<div class="msep"></div>'+mItem('all','Hepsini göster','','unhide'):''),
+    e=>{const b=e.target.closest('[data-hk],[data-mk]');if(!b)return;hideMenu();if(b.dataset.hk)setHidden(b.dataset.hk,false);else{const was=[...HID];HID.clear();hidRefresh();toast('Gizli uygulamalar ana ekranda',()=>{was.forEach(k=>HID.add(k));hidRefresh()})}})}
 function appMenuAt(key,x,y){const a=find(key);if(!a)return;
   popMenu(x,y,`<p class="m-h">${esc(a.name)}</p>`+appActs(a).map(([k,l,kb])=>mItem(k,esc(l),kb,k,k==='close'?' danger':'')).join(''),e=>{const b=e.target.closest('[data-mk]');if(!b)return;hideMenu();appAct(a,b.dataset.mk)})}
 function deskMenu(x,y){const inW=document.body.classList.contains('inworld'),open=TABS.length;
   const I=[['search','Ara ya da komut çalıştır','Ctrl+K'],['jarvis','Jarvis\'e sor','Alt+J'],'-',['note','Yeni not',''],['task','Bugünün görevleri',''],['bell','Hatırlatıcı kur',''],'-',['widget','Widget ekle',''],['world','Arayüz değiştir','⇧⌘U'],['dice','Rastgele arayüz','R'],['moon','Tema',''],['brush','Kişiselleştir…',''],'-',
-    ...(open?[['apps',`Açık uygulamalar (${open})`,'⇧Tab']]:[]),['cc','Kontrol merkezi','Alt+A'],['sys','Sistem ve ekran süresi',''],['calm','Sakin mod',''],...(inW?[]:[['fit','Hepsini ekrana sığdır','']])];
+    ...(open?[['apps',`Açık uygulamalar (${open})`,'⇧Tab']]:[]),['cc','Kontrol merkezi','Alt+A'],['sys','Sistem ve ekran süresi',''],['calm','Sakin mod',''],...(inW?[]:[['fit','Hepsini ekrana sığdır','']]),...(HID.size?[['hidden',`Gizli uygulamalar (${HID.size})`,'']]:[])];
   popMenu(x,y,I.map(i=>i==='-'?'<div class="msep"></div>':mItem(i[0],i[1],i[2])).join(''),e=>{const b=e.target.closest('[data-mk]');if(!b)return;hideMenu();const k=b.dataset.mk;
     ({search:()=>palette(),jarvis:()=>window.JV?.open(),note:()=>openNotes('#new'),task:()=>window.DayCard?window.DayCard.open('plan'):openNotes('#tasks'),bell:()=>window.Notify?.open(),widget:()=>widgetGallery(),world:()=>window.Worlds?.picker(),
-      dice:()=>window.Worlds?.random?window.Worlds.random():window.Worlds?.picker(),moon:()=>themeMenu(),brush:()=>themeStudio(),apps:()=>switcher(false,0),cc:()=>window.OS?.open(),sys:()=>window.OSX?.open('ekran'),calm:()=>calm(true),fit:()=>fitAll()})[k]?.()})}
+      dice:()=>window.Worlds?.random?window.Worlds.random():window.Worlds?.picker(),moon:()=>themeMenu(),brush:()=>themeStudio(),apps:()=>switcher(false,0),cc:()=>window.OS?.open(),sys:()=>window.OSX?.open('ekran'),calm:()=>calm(true),fit:()=>fitAll(),hidden:()=>hiddenMenu(x,y)})[k]?.()})}
 function hideMenu(){if(!menuEl)return;const m=menuEl;menuEl=null;anim(m,[{opacity:1},{opacity:0,transform:'scale(.97)'}],{duration:120,easing:EASE}).finished.then(()=>m.remove(),()=>m.remove())}
 addEventListener('pointerdown',e=>{if(menuEl&&!e.target.closest('.menu'))hideMenu()},true);
 addEventListener('blur',hideMenu);
@@ -3597,6 +3609,7 @@ function palette(){
     {ic:UI.zoom,l:'Görüntü: yüksek kalite'+(!PERF.auto&&!TIER?' ✓':''),run:()=>{PERF.auto=false;localStorage.setItem('appshell:perf','fixed');setTier(0)}},
     {ic:UI.zoom,l:'Görüntü: hafif mod (eski cihazlar)'+(!PERF.auto&&TIER===2?' ✓':''),run:()=>{PERF.auto=false;localStorage.setItem('appshell:perf','fixed');setTier(2)}},
     {ic:UI.fs,l:document.fullscreenElement?'Tam ekrandan çık':'Tarayıcı tam ekranı',k:'F',run:toggleFS},
+    ...(HID.size?[{ic:UI.zoom,l:`Gizli uygulamalar (${HID.size})`,sub:'Ana ekranda yeniden göster',run:()=>hiddenMenu(innerWidth/2-120,innerHeight/3)}]:[]),
     {ic:UI.key,l:'Klavye kısayolları',k:'?',run:shortcuts},
     {ic:UI.bell||UI.chk,l:'Hatırlatıcı kur',sub:'Kendine bildirim · tarayıcı ve telefon',run:()=>window.Notify?.open()},
     {ic:UI.bell||UI.chk,l:'Kendime bildirim gönder',sub:'Hemen · telefonuna da (ntfy)',run:()=>window.Notify?.open(true)},
@@ -3609,8 +3622,8 @@ function palette(){
   ];
   const draw=()=>{
     query=inp.value;applyFilter();const q=inp.value.trim().toLocaleLowerCase('tr');
-    const apps=[...pub,...drafts].filter(a=>!q||a.name.toLocaleLowerCase('tr').includes(q)||(a.desc||'').toLocaleLowerCase('tr').includes(q))
-      .map(a=>({app:a,l:a.name,sub:[groupOf(a.key)&&groups[groupOf(a.key)].name,a.kind==='draft'?'taslak':a.desc].filter(Boolean).join(' · '),run:()=>openApp(a,nodes.get(a.key)?.el)}));
+    const apps=[...(q?allPub:pub),...drafts].filter(a=>!q||a.name.toLocaleLowerCase('tr').includes(q)||(a.desc||'').toLocaleLowerCase('tr').includes(q))
+      .map(a=>({app:a,l:a.name,sub:[HID.has(a.key)&&'gizli',groupOf(a.key)&&groups[groupOf(a.key)].name,a.kind==='draft'?'taslak':a.desc].filter(Boolean).join(' · '),run:()=>openApp(a,nodes.get(a.key)?.el)}));
     const cm=cmds().filter(c=>!q||c.l.toLocaleLowerCase('tr').includes(q));
     if(q.split(/\s+/).length>=3){const raw=inp.value.trim();cm.unshift({ic:UI.plus,l:`Netleştir: “${raw.length>48?raw.slice(0,46)+'…':raw}”`,k:'↵',run:()=>{const a=find('p:netlestir');if(a)openApp({...a,url:a.url+'#q='+encodeURIComponent(raw)},nodes.get(a.key)?.el)}})}
     const lo=x=>String(x||'').toLocaleLowerCase('tr');let notes=[],libs=[],rec=[];
@@ -3905,7 +3918,7 @@ window.HUB={flash:o=>islFlash(o),
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.key==='u'||e.key==='U')){e.preventDefault();window.Worlds?.picker()}});
 </script>
 <link rel="stylesheet" href="ui/worlds.css?v=20261126a">
-<script src="ui/worlds.js?v=20261124b"></script>
+<script src="ui/worlds.js?v=20261213a"></script>
 <link rel="stylesheet" href="ui/day.css?v=20261129b">
 <script src="apps/notlar/tasks.js?v=20261120a"></script>
 <script src="ui/day.js?v=20261120c"></script>
@@ -3921,9 +3934,9 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.key==='
    Cihaza özel olanlar (yerleşim, konumlar, köşe/kenar hareketleri, performans kademesi, yakınlaştırma) eşitlenmez. */
 (()=>{if(!window.PrefSync||CLOUD===false)return;let later=false;
   document.addEventListener('visibilitychange',()=>{if(later&&document.hidden&&!W.app)location.reload()});
-  PrefSync.start({name:'hub',keys:['appshell:theme','appshell:look','appshell:motion','appshell:skin','appshell:a11y','appshell:night','appshell:lastDark','appshell:lastLight','appshell:profiles','notlar:theme'],strip:{'appshell:a11y':['zoom']},delay:4000,
+  PrefSync.start({name:'hub',keys:['appshell:theme','appshell:look','appshell:motion','appshell:skin','appshell:a11y','appshell:night','appshell:lastDark','appshell:lastLight','appshell:profiles','appshell:hidden','notlar:theme'],strip:{'appshell:a11y':['zoom']},delay:4000,
     token:async()=>{try{const u=window.firebase?.apps?.length?firebase.auth().currentUser:null;return u&&(u.email||'').toLowerCase()===OWNER?await u.getIdToken():''}catch{return''}},
-    apply:ks=>{try{applyTheme(store.get('appshell:theme',document.documentElement.dataset.theme));applyLook();applyMotion(store.get('appshell:motion','full'))}catch{}
+    apply:ks=>{if(ks.includes('appshell:hidden')){HID.clear();store.get('appshell:hidden',[]).forEach(k=>HID.add(k));hidRefresh(true)}try{applyTheme(store.get('appshell:theme',document.documentElement.dataset.theme));applyLook();applyMotion(store.get('appshell:motion','full'))}catch{}
       if(ks.some(k=>/a11y|night|profiles/.test(k)))later=true;toast('⇄ Görünüm öbür cihazınla eşitlendi')}})})();
 </script>
 <link rel="stylesheet" href="ui/jarvis.css?v=20261126a"><script src="ui/jarvis.js?v=20261126a"></script>

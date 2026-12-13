@@ -953,5 +953,5 @@ function topBtn(){const t=document.getElementById('themeBtn');if(!t||document.ge
   b.innerHTML='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/></svg>';b.onclick=e=>{e.stopPropagation();picker()};t.before(b)}
 function boot(){topBtn();if(started)return refresh();started=true;const w=rnd()?randWorld():read();if(w!=='galaksi'&&R[w])apply(w)}
 topBtn();
-window.Worlds={boot,refresh,regroup,picker,set,random:()=>set(randWorld()),get:()=>cur,list:WORLDS.map(w=>w[0])};
+window.Worlds={boot,refresh,regroup,rebuild,picker,set,random:()=>set(randWorld()),get:()=>cur,list:WORLDS.map(w=>w[0])};
 })();

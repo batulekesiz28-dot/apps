@@ -5,14 +5,14 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı ayar kayması + geç gelen mesajlar)
-**Son commit:** Ayarlar'da anahtara basınca uygulama yukarı kayıyordu (`.tb-r` relative + `.shell` clip); mesaj gecikmesi/sadece bildirim → cfs.js canlılık yoklaması (`probe/kick`, ek 95).
+**Son güncelleme:** 2026-12-13 (Hub: uygulama gizleme)
+**Son commit:** Hub'da uygulama gizleme: sağ tık › Gizle (`setHidden`, `appshell:hidden`, PrefSync), geri getirme boş masaüstü sağ tık › Gizli uygulamalar; Ctrl+K'da gizliler bulunur. Ayrıntı docs/HUB.md, KARARLAR.
+**Önceki commit:** Ayarlar'da anahtara basınca uygulama yukarı kayıyordu (`.tb-r` relative + `.shell` clip); mesaj gecikmesi/sadece bildirim → cfs.js canlılık yoklaması (`probe/kick`, ek 95).
 - **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.
 **Önceki commit:** Toplantı ana ekranında “Çevrimiçi arkadaşlar” boş kutu kalıyordu (sadece açılışta çiziliyordu) → `hmSideSync` her `paint()`'te günceller, boşken gizli (ek 94).
 **Önceki commit:** Toplantı telefonda Sade görünüm varsayılan (WhatsApp gibi: düz arka plan, süs/şerit yok, düz başlık simgeleri), + › “Zengin görünüm” ile önceki dolu hâl; Kişiselleştir › Stiller › Telefon görünümü. Ayrıntı apps/toplanti/CLAUDE.md ek 93.
 **Önceki commit:** Ayarlar telefon ↔ bilgisayar eşitleniyor (`shared/prefsync.js`, sahibin `hub/prefs-toplanti` / `hub/prefs-hub` belgesi, REST; sadece sahip hesabı) + Toplantı telefon düzeni: alt çubuk Sohbetler·Arkadaşlar·Ayarlar, yüzen “Yeni toplantı”, + › Kodla katıl, yazma çubuğunda hep + ve emoji, üstte ⋯·sesli·görüntülü. Ayrıntı apps/toplanti/CLAUDE.md ek 92, KARARLAR.
 **Önceki commit:** Telefon turu — Toplantı arka planları telefonda 30 kare/sn + 1× piksel + uyarlamalı (lookfx `Q/adapt`), görünmeyen tuval/mini karakter çizilmez (hub'da arkadaki Toplantı %9→%0), izin hatası telefona göre (`permHow`, ayarlarda `.perr`), telefonda yazarken kutu geniş (chat.css sonu + `plusMenu`), tanıtım filmi görünmez düğme; hub: telefonda TIER 1, çerçeveye web-share/clipboard-read/geolocation/speaker-selection, durum çubuğu `.sp` çakışması. Denetçi: ayarlarda “Daha fazla”, kurulum 20 adım.
-**Önceki commit:** Notlar — üstte “Program” sekmesi (`#program`, `renderProgram`): `apps/notlar/program.html` (kullanıcının 336 günlük öğrenme programı, masaüstü dosyasının aynısı) iframe'de; tema `data-th`, boy içeriğe göre. Görevler'e eklenen 336 `T_ogr_` görev silindi (kullanıcı istemedi).
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.
 - **Açık:** KLIPY anahtarı kullanıcıda (panele yapıştıracak / relay.json `klipy`). Gerçek API ile HİÇ denenmedi. Onay alınca sınırsız anahtar.
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.

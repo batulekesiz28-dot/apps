@@ -12352,5 +12352,27 @@
     "text": "Gerçek sunucu ve telefonla denenmedi (sahte sunucuyla denendi)"
    }
   ]
+ },
+ {
+  "at": "2026-12-13T21:57:00+03:00",
+  "change": "AppShell: istediğin uygulamayı gizleyebilirsin. Uygulamaya sağ tık › Gizle. Gizlenen ana ekrandan ve bütün arayüzlerden kalkar ama silinmez; Ctrl+K ile aratınca yine açılır. Geri getirmek için boş yere sağ tık › Gizli uygulamalar.",
+  "scores": {
+   "hub masaüstü": {
+    "before": 100,
+    "after": 100
+   },
+   "hub telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "hub",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Uygulama gizleme yoktu; sağ tık menüsüne “Gizle” eklendi, galakside ve 10 arayüzde denendi, yenileyince gizli kalıyor, geri getirince eski yerinde."
+   }
+  ]
  }
 ]

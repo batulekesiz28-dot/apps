@@ -12587,5 +12587,34 @@
     "fix": "Bütün süreler kısaldı: açılış ~0,45 sn."
    }
   ]
+ },
+ {
+  "at": "2026-12-14T00:29",
+  "change": "Toplantı: soldaki şerit (Ray) en eski hâline döndü.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ray için yapılan yeni animasyonlar beğenilmedi.",
+    "fix": "Hepsi geri alındı, ilk hâli geri geldi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "İlk hâldeki küçük takılma (genişlik geçişi) duruyor — kullanıcı bu hâli istedi."
+   }
+  ]
  }
 ]

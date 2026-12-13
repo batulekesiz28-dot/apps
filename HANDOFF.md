@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı: Ray hızlandı)
-**Son commit:** Ray animasyonları kısaldı (açılış ~0,45 sn, kapanış ~0,57 sn; önce ~1 sn) — kullanıcı “aşırı geç geliyorlar” dedi. Ayrıntı ek 101.
+**Son güncelleme:** 2026-12-13 (Toplantı: Ray en eski hâline döndü)
+**Son commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl (`:hover` + genişlik geçişi). Yenilikler kutu düğmesi kaldı. KARARLAR “Toplantı Ray şeridi”.
+**Önceki commit:** Ray hızlandırma (geri alındı).
+- **Açık:** GitHub Pages yayını df09b75 için kuyrukta takılı kaldı (40+ dk, iptal edilemedi); bu commit yeni yayın başlatır.
 **Önceki commit:** Ray v3 sıralı animasyon (ek 100).
 **Önceki commit:** Ray v2 — fare konumuyla aç/kapa, widget kayması (ek 99).
 **Önceki commit:** Ray clip-path ile açılıyor (ek 98) — kapanırken yarım yazı + takılı kalabiliyordu, v2 düzeltti.

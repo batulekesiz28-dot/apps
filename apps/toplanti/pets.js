@@ -719,7 +719,9 @@ const Pets=(()=>{
     b.x=clamp(b.x,n.x-66*k,n.x+66*k);b.y=clamp(b.y,n.y-(AY-6)*k,n.y-6*k)}
   /* ── kare döngüsü ── */
   let run=0,lastT=0;
-  function frame(now){run=0;if(document.hidden)return;const rm=RM(),dt=Math.min(.05,(now-(lastT||now))/1000)||0;lastT=now;const s=scope(),k=KS(),t=now/1000;let any=false;const LN={};
+  /* hub'da arkadaki sekmeyken (çerçeve gizli) çizme — telefonda boşa işlemci yiyordu; 0,7 sn'de bir bakar */
+  const away=()=>{try{const f=window.frameElement;return !!f&&(f.hidden||!f.getClientRects().length)}catch{return false}};
+  function frame(now){run=0;if(document.hidden)return;if(away()){run=setTimeout(()=>{run=0;kick()},700);return}const rm=RM(),dt=Math.min(.05,(now-(lastT||now))/1000)||0;lastT=now;const s=scope(),k=KS(),t=now/1000;let any=false;const LN={};
     for(const p of L){const vis=showing(p,s);let n=LIVE.get(p.id);
       if(!vis){if(n){n.el.hidden=true;n.away=1}continue}
       const pcs=LN[p.sc]||(LN[p.sc]=perches(p.sc).map(pc=>({pc,ln:line(pc)})));
@@ -836,14 +838,14 @@ const Pets=(()=>{
   function preview(cv,getSp){const n={r:{...RIG0},W:{},face:1,vx:0,ph:0,amp:0,P:[],food:null,bf:null,drag:null,fall:null,bl:{nx:0,t0:-1,dbl:0},et:{nx:0,t0:-1,s:1},tf:{nx:0,t0:-1},sw:0,k:1,x:0,y:0,plan:[],cur:null,ov:null};
     const SEQ=()=>[H('stand',1900,'look'),H('stand',1800,'wave'),H('stand',1200,'happy'),H('sit',900),H('sit',2800,'groom'),H('stand',2000,'stretch',{rs:.6}),H('stand',3200,'dance'),H('stand',2100,'hop'),{k:'turn',pose:'stand',d:520}];
     let last=0,raf=0;const c=cv.getContext('2d');
-    const step=now=>{if(!cv.isConnected)return;raf=requestAnimationFrame(step);const dt=Math.min(.05,(now-(last||now))/1000)||0;last=now;const sp=getSp(),p={s:sp,e:1,h:0,m:1,zz:0},rm=RM();
+    let dead=0;const step=now=>{if(!cv.isConnected||dead)return;if(away()||!cv.getClientRects().length){setTimeout(()=>{if(!dead)raf=requestAnimationFrame(step)},700);return} /* görünmüyorsa çizme */raf=requestAnimationFrame(step);const dt=Math.min(.05,(now-(last||now))/1000)||0;last=now;const sp=getSp(),p={s:sp,e:1,h:0,m:1,zz:0},rm=RM();
       if(!n.cur||now-n.cur.t0>=n.cur.d){if(!n.plan.length)n.plan=SEQ();const s=n.plan.shift();s.t0=now;if(s.k==='turn')n.face=-n.face;if(s.a==='look')s.lk={x:0,y:0,nx:now};if(s.a==='happy')hearts(n,2);if(s.a==='dance'){s.nt=0;s.fl=now}n.cur=s}
       const W=n.W,s=n.cur;Object.assign(W,RIG0);pose(W,s.pose||'stand');if(s.a)act(W,n,p,s,clamp((now-s.t0)/s.d,0,1),now,rm,1);rig(n,W,dt,rm);if(!rm)parts(p,n,dt,now,rm);
       const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||156,h=cv.clientHeight||132;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
       const sc=Math.min(w/100,h/86);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
       const X=extras(n,p,now,now/1000,rm,null);X.sh={y:0,s:1,a:1};const draw=cc=>{drawChar(cc,sp,n.r,X);if(n.P.length)drawParts(cc,n.P,now/1000);if(n.emo)drawEmo(cc,n,now)};
       if(PX(sp))pxDraw(c,sc*dpr,w/2*dpr,(h-14)*dpr,Math.max(2,Math.round(2.9*dpr)),sp,draw,X,n.r,{});else{c.setTransform(dpr*sc,0,0,dpr*sc,w/2*dpr,(h-14)*dpr);draw(c)}};
-    raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf)}
+    raf=requestAnimationFrame(step);return()=>{dead=1;cancelAnimationFrame(raf)}}
   const SW={k:['#FFE0C7','#F2C29B','#D9A27A','#B97B52','#8D5A3B','#5C3A28'],h:['#1B1424','#4A2F25','#8B5A2B','#D9A441','#F4E3B5','#E5484D','#7AA2FF','#B794FF','#E9E9EE'],
     s:['#5B8DEF','#E5484D','#3DDC84','#F5C451','#B794FF','#FF7EB6','#2C2433','#F4F1EE','#FF8A3D'],p:['#34405A','#2C2433','#6B4F3A','#5B8DEF','#8E8E99','#F4F1EE'],
     f:['#F2A65A','#F4F1EE','#8E8E99','#2C2433','#C98B55','#8B5A3C','#FFE3C2','#D9A441']};

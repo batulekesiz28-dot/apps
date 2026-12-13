@@ -126,8 +126,8 @@
       D.expect(D.q('#app')&&D.q('#app').children.length,'Uygulama açılmadı','#app boş kaldı.')}},
     {ad:'İlk açılış (Kişiselleştir)',run:async D=>{const o=await until(()=>D.vis(D.q('.onb'))&&D.q('.onb'),3500);if(!o){D.add('not','i','İlk açılışta Kişiselleştir penceresi çıkmadı','Yeni kullanıcıya gösterilmesi bekleniyordu.');return}
       const inp=o.querySelector('input:not([type=hidden])');if(inp)await D.type(inp,'Denetçi');
-      for(let i=0;i<10&&D.vis(D.q('.onb'));i++){const nx=D.find(/^(İleri|Bitir|Başla|Tamam)/i,D.q('.onb'))||D.q('.onb [data-ob=next]');if(!nx)break;await D.click(nx,{wait:520});scan(D,false)}
-      if(D.vis(D.q('.onb'))){D.add('calismadi','e','Kişiselleştir penceresi “İleri” ile bitirilemiyor','10 basıştan sonra hâlâ açık.',D.q('.onb'));await D.closeAll()}}},
+      for(let i=0;i<20&&D.vis(D.q('.onb'));i++){ /* kurulum 12 adım (2026-12-12) */const nx=D.find(/^(İleri|Bitir|Başla|Tamam)/i,D.q('.onb'))||D.q('.onb [data-ob=next]');if(!nx)break;await D.click(nx,{wait:520});scan(D,false)}
+      if(D.vis(D.q('.onb'))){D.add('calismadi','e','Kişiselleştir penceresi “İleri” ile bitirilemiyor','20 basıştan sonra hâlâ açık.',D.q('.onb'));await D.closeAll()}}},
     {ad:'Yenilikler / başlangıç rehberi',run:async D=>{for(let i=0;i<8;i++){const m=await until(()=>D.modal(),i?1500:4000);if(!m)break;scan(D,true);
       if(m.matches('.tt')){/* rehberi sonuna kadar gez: her adımda kart ekranda mı, hedef görünüyor mu */let n=0;
         while(D.vis(D.q('.tt'))&&n++<10){const c=D.q('.tt-c'),r=c&&c.getBoundingClientRect();if(r&&(r.bottom>D.win.innerHeight+2||r.right>D.win.innerWidth+2||r.top<-2||r.left<-2))D.add('ekrandisi','w','Rehber kartı ekrandan taşıyor',`Adım: ${c.querySelector('b')?.textContent}`,c);
@@ -167,7 +167,8 @@
         D.expect(!D.win.Pets.list().length,'Mini karakter kaldırılamıyor','“Kaldır” iki kez basıldı.')}await D.closeAll()}},
     {ad:'Ayarlar (bütün sekmeler)',run:async D=>{await D.go('ayarlar/ses');const nav=await until(()=>D.qa('.st-n [data-sht]').filter(D.vis).length&&D.qa('.st-n [data-sht]'),3000);
       if(!D.expect(nav,'Ayarlar sayfası açılmıyor','#ayarlar adresi bir şey göstermedi.'))return;
-      for(const b of nav){const k=b.dataset.sht;await D.click(b,{wait:650});const h=D.q('#stH');D.step='Ayarlar › '+label(b);
+      const mo=D.q('.st-n [data-shm]');if(mo&&!D.q('.st-n.mo'))await D.click(mo,{wait:300}); /* seyrek sekmeler “Daha fazla”nın arkasında */
+      for(const b of D.qa('.st-n [data-sht]')){const k=b.dataset.sht;await D.click(b,{wait:650});const h=D.q('#stH');D.step='Ayarlar › '+label(b);
         D.expect(b.getAttribute('aria-pressed')==='true','Ayar sekmesine basınca açılmıyor','',b);D.expect(D.q('#shb')&&D.q('#shb').children.length,`“${label(b)}” ayar sekmesi boş`,'',b);
         scan(D,true);if(D.m){/* telefonda sekme şeridi ve içerik */}}}},
     {ad:'Sohbet',opt:'chat',run:async D=>{let code='';for(let i=0;i<6;i++)code+=ALPH[Math.floor(Math.random()*ALPH.length)];D.code=code;

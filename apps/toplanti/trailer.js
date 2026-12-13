@@ -276,7 +276,7 @@ const Trailer=(()=>{
   function paintBtn(){const b=EL&&$(EL,'[data-trl=play]');if(b)b.innerHTML=ended?ICO.replay:paused?ICO.play:ICO.pause;EL?.classList.toggle('paused',paused||ended)}
   function frame(){if(!EL)return;const t=Math.min(T,(M?.currentTime||0)/1000);
     $$(EL,'.trl-seg i').forEach((e,k)=>{const a=CH[k][0],b=k<CH.length-1?CH[k+1][0]:T;e.style.scale=`${Math.max(0,Math.min(1,(t-a)/(b-a)))} 1`});
-    $(EL,'.trl-dot').style.left=(t/T*100)+'%';$(EL,'.trl-tm').textContent=`${fmt(t)} / ${fmt(T)}`;const c=CH[chOf(t)][1],n=$(EL,'.trl-chn');if(n.textContent!==`· ${c}`)n.textContent=`· ${c}`;
+    $(EL,'.trl-dot').style.left=(t/T*100)+'%';EL.classList.toggle('cta-on',t>=71.2||ended); /* son kart görünmeden düğmeleri basılmasın (film boyunca görünmez “Hemen başla” filmi kapatıyordu) */$(EL,'.trl-tm').textContent=`${fmt(t)} / ${fmt(T)}`;const c=CH[chOf(t)][1],n=$(EL,'.trl-chn');if(n.textContent!==`· ${c}`)n.textContent=`· ${c}`;
     const pb=$(EL,'.trl-pb');pb.setAttribute('aria-valuenow',t.toFixed(0));pb.setAttribute('aria-valuetext',`${fmt(t)} — ${c}`);raf=requestAnimationFrame(frame)}
   function go(){if(!M)return;let t=(M.currentTime||0)/1000;if(ended||t>=T-.05){t=0;ended=false}
     for(const a of AN){const end=a.effect.getComputedTiming().endTime;a.currentTime=t*1000;if(t*1000<end)a.play();else a.pause()}

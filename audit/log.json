@@ -12117,5 +12117,90 @@
     "text": "İlerleme (bitirilen günler) cihaza kayıtlı, buluta değil: telefon ve bilgisayar ayrı tutar."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T20:50",
+  "change": "Telefon turu: takılmalar, hatalar ve izin engelleri düzeltildi. Toplantı'nın hareketli arka planları telefonda daha hafif çiziliyor ve telefon zorlanırsa kendiliğinden kaliteyi düşürüyor; AppShell'de başka uygulamaya geçince Toplantı arkada çizmeyi bırakıyor. Telefonda yazma kutusu genişledi. Mikrofon/kamera izni kapalıysa nereden açılacağı yazıyor. AppShell'in içinden açılan uygulamalarda Paylaş, panodan yapıştır ve konum artık engellenmiyor. Ana ekrandaki alt yazı ekranın ortasına kaymıyor.",
+  "scores": {
+   "hub telefon": {
+    "before": 94,
+    "after": 100
+   },
+   "toplanti telefon": {
+    "before": 80,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 94,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Hareketli arka planlar (galaksi, kuasar, gezegenler) yavaş telefonda işlemciyi %100 dolduruyordu → telefonda 30 kare/sn, 1× çözünürlük, zorlanınca kendiliğinden düşen kalite (ölçüm: %100 → %45–75).",
+    "fix": "lookfx.js LOWDEV/Q/adapt"
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "AppShell'de başka uygulamaya geçince Toplantı arkada saniyede 60 kare çizmeye devam ediyordu (arka plan + mini karakter) → görünmezken çizmiyor (%9 → %0).",
+    "fix": "lookfx.js tick görünürlük, pets.js away()"
+   },
+   {
+    "app": "hub",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ana ekranın alt durum yazısı telefonda ekranın ortasına kayıyordu (başka bir arayüzün stili bulaşıyordu).",
+    "fix": ".status .sp sıfırlandı, telefonda kısa yazı"
+   },
+   {
+    "app": "hub",
+    "sev": "error",
+    "status": "fixed",
+    "text": "AppShell içinden açılan uygulamalarda Paylaş (telefon paylaşım menüsü), panodan yapıştır, konum ve hoparlör seçimi izin hatası veriyordu.",
+    "fix": "iframe allow: web-share, clipboard-read, geolocation, speaker-selection"
+   },
+   {
+    "app": "hub",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Galaksi telefonda en yüksek kaliteden başlıyordu → telefonda bir kademe hafif başlıyor (otomatik kalite yine devrede).",
+    "fix": "TIER 1 (dokunmatik)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Mikrofon/kamera izni kapalıyken Ayarlar sadece “bulunamadı” diyordu ve “adres çubuğundaki kilit” diye telefonda olmayan bir yer gösteriyordu → nedeni ve telefonda nereden açılacağı yazıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda yazarken yazma kutusu yarım ekrana sıkışıyordu → metin varken yanda sadece + ve emoji; diğerleri + menüsünde."
+   },
+   {
+    "app": "toplanti",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Tanıtım filmi boyunca görünmeyen “Hemen başla” düğmesine basılabiliyordu (filmi kapatıyordu); ilerleme çubuğu telefonda küçüktü."
+   },
+   {
+    "app": "toplanti",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Toplantı Denetçisi ayarlarda “Daha fazla”yı açmadığı ve 12 adımlı kurulumu 10 basışta bitiremediği için yanlış “ciddi” hata veriyordu → düzeltildi, artık ciddi bulgu yok."
+   },
+   {
+    "app": "toplanti",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek telefonda denenmedi: ölçümler başsız Chrome'da işlemci 4 kat yavaşlatılarak yapıldı. Hangi ekranda hâlâ takılma olursa söyle."
+   }
+  ]
  }
 ]

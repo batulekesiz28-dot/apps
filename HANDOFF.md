@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Notlar: Program sekmesi)
-**Son commit:** Notlar — üstte “Program” sekmesi (`#program`, `renderProgram`): `apps/notlar/program.html` (kullanıcının 336 günlük öğrenme programı, masaüstü dosyasının aynısı) iframe'de; tema `data-th`, boy içeriğe göre. Görevler'e eklenen 336 `T_ogr_` görev silindi (kullanıcı istemedi).
+**Son güncelleme:** 2026-12-13 (Telefon: lag + hata + izin turu)
+**Son commit:** Telefon turu — Toplantı arka planları telefonda 30 kare/sn + 1× piksel + uyarlamalı (lookfx `Q/adapt`), görünmeyen tuval/mini karakter çizilmez (hub'da arkadaki Toplantı %9→%0), izin hatası telefona göre (`permHow`, ayarlarda `.perr`), telefonda yazarken kutu geniş (chat.css sonu + `plusMenu`), tanıtım filmi görünmez düğme; hub: telefonda TIER 1, çerçeveye web-share/clipboard-read/geolocation/speaker-selection, durum çubuğu `.sp` çakışması. Denetçi: ayarlarda “Daha fazla”, kurulum 20 adım.
+- **Açık:** Gerçek telefonda denenmedi (başsız Chrome + CPU ×4 ile ölçüldü; GPU'lu telefonda tuval maliyeti farklı). Kullanıcı hangi ekranda takıldığını söylerse oradan devam.
+**Önceki commit:** Notlar — üstte “Program” sekmesi (`#program`, `renderProgram`): `apps/notlar/program.html` (kullanıcının 336 günlük öğrenme programı, masaüstü dosyasının aynısı) iframe'de; tema `data-th`, boy içeriğe göre. Görevler'e eklenen 336 `T_ogr_` görev silindi (kullanıcı istemedi).
 **Önceki commit:** Toplantı 2026.12.12.16 — 📁 GIF'lerim: kendi GIF dosyaları (IndexedDB) + sohbetlerden gelen GIF'ler, aramada önce yerel (ek 90).
 **Önceki commit:** Toplantı — GIF sonuçları cihazda önbellek (`kgif`/`kgif0`, `toplanti:gifc`).
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.

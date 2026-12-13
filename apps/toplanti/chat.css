@@ -1049,3 +1049,6 @@ html[data-motion=off] .ch-gsk i{animation:none}
 .ch-gmy small{font-size:12px;line-height:1.35;color:var(--ink2)}
 .ch-gpg .ch-gmy .btn{flex:none;aspect-ratio:auto;width:auto;height:36px;padding:0 14px;line-height:normal;display:inline-flex;align-items:center;white-space:nowrap}
 .ch-gdl{font-size:13px}
+/* 2026-12-13 (kullanıcı: “telefonda rezalet”): telefonda yazarken yazma kutusu yarım ekrana sıkışıyordu (+ ☺ GIF 📎 yan yana).
+   Metin varken sadece + ve emoji kalır (Google Mesajlar / Telegram gibi), kutu genişler; silince düğmeler geri gelir. Hepsi + menüsünde de var. */
+@media (max-width:640px){.ch-f:has(>textarea:not(:placeholder-shown))>.ch-eb:not(.ch-plus):not([data-tb=emoji]){display:none}}

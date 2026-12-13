@@ -396,7 +396,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261220f">
+<link rel="stylesheet" href="chat.css?v=20261220g">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213i">
@@ -409,7 +409,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
 <link rel="stylesheet" href="look.css?v=20261212f">
-<link rel="stylesheet" href="trailer.css?v=20261212t">
+<link rel="stylesheet" href="trailer.css?v=20261213a">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
 <link rel="stylesheet" href="uikit.css?v=20261220h">
@@ -428,17 +428,17 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="notify.js?v=20261210m"></script>
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212a"></script>
-<script src="lookfx.js?v=20261212h"></script>
+<script src="lookfx.js?v=20261213b"></script>
 <script src="look.js?v=20261212f"></script>
-<script src="news.js?v=20261212o"></script>
-<script src="trailer.js?v=20261212t"></script>
+<script src="news.js?v=20261213a"></script>
+<script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="chat.js?v=20261220s"></script>
+<script src="chat.js?v=20261220t"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
-<script src="pets.js?v=20261222c"></script>
+<script src="pets.js?v=20261222e"></script>
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
@@ -613,7 +613,12 @@ async function nsBench(){const k='toplanti:nsb';const c=lsg(k,null);if(c&&Date.n
     BIN.g=BIN.g||N.loadGtcrn({url:'vendor/ns/gtcrn.wasm'});const w=await BIN.g;await oc.audioWorklet.addModule('vendor/ns/gtcrn-worklet.js');const n=new N.GtcrnWorkletNode(oc,{wasmBinary:w,maxChannels:1});
     const s=oc.createBufferSource();s.buffer=b;s.connect(n);n.connect(oc.destination);s.start();await new Promise(r=>setTimeout(r,150));const t0=performance.now();await oc.startRendering();
     const rtf=(performance.now()-t0)/3000;lss(k,{rtf,at:Date.now()});return rtf}catch(e){console.warn('nsBench',e);return 0}}
-const errTxt=(e,d)=>e?.name==='NotAllowedError'?`${d} izni verilmedi. Adres çubuğundaki kilit simgesinden izin ver.`:e?.name==='NotFoundError'||e?.name==='OverconstrainedError'?`${d} bulunamadı.`:e?.name==='NotReadableError'?`${d} başka bir uygulama tarafından kullanılıyor.`:`${d} açılamadı: ${e?.message||e}`;
+/* izin yolu cihaza göre (2026-12-13, kullanıcı: telefonda “erişim engeli”): uygulama olarak kurulu (PWA) ya da telefonda adres çubuğu yok */
+const permHow=()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(ios)return 'iPhone Ayarlar › Safari › Kamera / Mikrofon › “İzin Ver” seç, sonra sayfayı yenile.';
+  if(app||/Android/.test(ua))return 'Telefonun Ayarlar › Uygulamalar › Chrome (ya da bu uygulama) › İzinler bölümünden aç, sonra sayfayı yenile.';
+  return 'Adres çubuğundaki kilit simgesinden izin ver.'};
+const errTxt=(e,d)=>e?.name==='NotAllowedError'||e?.name==='SecurityError'?`${d} izni kapalı. ${permHow()}`:e?.name==='NotFoundError'||e?.name==='OverconstrainedError'?`${d} bulunamadı.`:e?.name==='NotReadableError'?`${d} başka bir uygulama tarafından kullanılıyor.`:`${d} açılamadı: ${e?.message||e}`;
 /* mikrofon zinciri; her çağrıda yeniden kurulur ama gönderilen iz (L.proc) hep aynı → bağlantılara dokunmak gerekmez */
 let micBusy=null;
 function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});const ctx=ensureCtx(),music=S.aq==='music',studio=!!S.studio&&!music,hq=S.aq==='hq'||studio,ns=music?'off':studio&&(S.ns==='off'||S.ns==='std')?'ai':S.ns;
@@ -708,7 +713,10 @@ async function abTest(){const lab=s=>{const x=$('#abB');if(x)x.textContent=s};if
 const level=an=>{if(!an)return 0;const a=new Float32Array(an.fftSize);an.getFloatTimeDomainData(a);let s=0;for(const x of a)s+=x*x;return Math.min(1,Math.sqrt(s/a.length)*4.2)};
 async function devList(){try{const d=await navigator.mediaDevices.enumerateDevices();return{mic:d.filter(x=>x.kind==='audioinput'),cam:d.filter(x=>x.kind==='videoinput'),spk:d.filter(x=>x.kind==='audiooutput')}}catch{return{mic:[],cam:[],spk:[]}}}
 const devOpts=(list,sel,nm)=>list.length?list.map((d,i)=>`<option value="${esc(d.deviceId==='default'?'':d.deviceId)}" ${(sel||'')===(d.deviceId==='default'?'':d.deviceId)?'selected':''}>${esc(d.label||`${nm} ${i+1}`)}</option>`).join(''):`<option value="">${nm} bulunamadı</option>`;
-async function devPaint(){const d=await devList();$$('select[data-dev]').forEach(s=>{const k=s.dataset.dev,nm={mic:'Mikrofon',cam:'Kamera',spk:'Hoparlör'}[k];s.innerHTML=devOpts(d[k],S[k],nm);s.disabled=!d[k].length})}
+async function devPaint(){const d=await devList();$$('select[data-dev]').forEach(s=>{const k=s.dataset.dev,nm={mic:'Mikrofon',cam:'Kamera',spk:'Hoparlör'}[k];s.innerHTML=devOpts(d[k],S[k],nm);s.disabled=!d[k].length;
+  /* izin yoksa “bulunamadı” deyip susmak yerine nedenini ve nasıl açılacağını göster */
+  const er=k==='mic'?L.micErr:k==='cam'?L.camErr:'',has=k==='mic'?L.raw:k==='cam'?L.cam:1;let n=s.nextElementSibling&&s.nextElementSibling.classList.contains('perr')?s.nextElementSibling:null;
+  if(er&&!has){if(!n){n=document.createElement('p');n.className='msg err perr';s.after(n)}n.hidden=false;n.textContent=er}else if(n)n.hidden=true,n.textContent=''})}
 navigator.mediaDevices?.addEventListener?.('devicechange',()=>{devPaint();ecCheck().then(ecPaint)});
 
 /* ── görüşme durumu ── */

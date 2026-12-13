@@ -1613,7 +1613,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   ['mouseup','keyup','touchend','select'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target===V.el.ta)setTimeout(fmbSoon,ev==='touchend'?60:0)},true));
   document.addEventListener('focusout',e=>{if(e.target===V.el.ta)setTimeout(()=>{if(document.activeElement!==V.el.ta)fmbHide()},80)},true);
   document.addEventListener('scroll',e=>{if(FBX&&e.target===V.el.ta)fmbSoon()},true);addEventListener('resize',()=>{if(FBX)fmbSoon()});
-  function plusMenu(anchor){const t=tbGet(),hid=TBC.filter(([k])=>t.c.includes(k));
+  function plusMenu(anchor){const t=tbGet(),hid=TBC.filter(([k])=>t.c.includes(k)||$(`[data-tb="${k}"]`,V.el?.f)?.offsetParent===null); /* telefonda yazarken gizlenenler de (chat.css sonu) */
     const p=pop(`<div class="ch-qa ch-qa1 ch-mm ch-plm">${hid.map(([k,n,e])=>`<button role="menuitem" data-pl="${k}">${ti(e)}${n}</button>`).join('')}${hid.length?'<hr>':''}
       ${MMX().map(([k,n])=>`<button role="menuitem" data-pl="mm:${k}">${n}</button>`).join('')}
       <hr><button role="menuitem" data-pl="cmd">${ti('slash')}Komutlar</button><button role="menuitem" data-pl="tb">${ti('gear')}Araç çubuğunu düzenle</button></div>`,anchor,'ch-qr',true);

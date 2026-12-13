@@ -804,18 +804,29 @@ const LookFX=(()=>{
     /* 2026-12-08j: imlecin altındaki enerji küresi + halkalar kaldırıldı (kullanıcı: “bu topu kaldır”) — sadece sahnenin kendi tepkisi kalır */}
   /* ── döngü ── */
   const H=new Set();let raf=0,last=0;
-  function size(S){const r=S.cv.getBoundingClientRect(),low=SC[S.n].low||1,dpr=S.thumb?Math.min(2,devicePixelRatio||1):Math.min(1.5,devicePixelRatio||1)/low/(1+(S.bl||0)/4);
+  /* Telefon akıcılığı (2026-12-13, kullanıcı: “telefonda birsürü lag”): dokunmatik/zayıf cihazda tuval en çok 1× piksel ve 30 kare/sn.
+     Uyarlamalı: çizilen kareler hedefin çok gerisinde kalırsa (ısınan telefon, ağır sahne) önce 30 kare/sn'ye, sonra çözünürlüğü adım adım
+     (en düşük .55×) indirir — arka plan biraz yumuşar ama sayfa (yazma, kaydırma, dokunma) takılmaz. Bu oturum için; yenileyince baştan. */
+  const LOWDEV=(()=>{try{return matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4}catch{return false}})();
+  const Q={d:LOWDEV?1:1.5,ft:LOWDEV?1000/30:0,n:0,sum:0,g:0};
+  function adapt(iv){if(Q.d<=.55&&Q.ft)return;const tgt=Q.ft||1000/60;if(iv>250){Q.n=0;Q.sum=0;return} /* sekme/ekran duraklaması ölçülmez */
+    Q.n++;Q.sum+=iv;if(Q.n<45)return;const avg=Q.sum/Q.n;Q.n=0;Q.sum=0;if(avg<tgt*1.3){Q.g=0;return}if(++Q.g<2)return;Q.g=0;
+    if(!Q.ft)Q.ft=1000/30;else Q.d=Math.max(.55,Q.d*.8);for(const S of H)S.w=0}
+  function size(S){const r=S.cv.getBoundingClientRect(),low=SC[S.n].low||1,dpr=S.thumb?Math.min(2,devicePixelRatio||1):Math.min(Q.d,devicePixelRatio||1)/low/(1+(S.bl||0)/4);
     const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(w===S.w&&h===S.h&&S.dpr===dpr)return false;S.w=w;S.h=h;S.dpr=dpr;S.cv.width=Math.max(1,Math.round(w*dpr));S.cv.height=Math.max(1,Math.round(h*dpr));S.c.setTransform(dpr,0,0,dpr,0,0);S.rect=r;return true}
-  function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,st=still();
-    const P0=P;for(const S of H){if(!S.cv.isConnected){H.delete(S);continue}if(S.thumb&&now-S.lt<33)continue;const sdt=S.thumb?Math.min(.06,(now-(S.lt||now))/1000):dt;S.lt=now;
+  function tick(now){raf=0;if(Q.ft&&last&&now-last<Q.ft-4&&!still()){raf=requestAnimationFrame(tick);return}
+    if(last)adapt(now-last);const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,st=still();
+    const P0=P;let vis=0;for(const S of H){if(!S.cv.isConnected){H.delete(S);continue}
+      /* görünmüyorsa (hub'da arkadaki sekme display:none, gizli panel) çizme — telefonda arkada saniyede 60 kare boşa dönüyordu */
+      {const r0=S.cv.getBoundingClientRect();if(!r0.width||!r0.height){S.lt=now;continue}}vis++;if(S.thumb&&now-S.lt<33)continue;const sdt=S.thumb?Math.min(.06,(now-(S.lt||now))/1000):dt;S.lt=now;
       const ik=P0.light&&INK.has(S.n);P=ik?PD:P0;if(ik)inkCtx(S.c);S.c.__ink=ik;
       if(size(S)||S.pv!==PV||!S.ok){S.pv=PV;try{SC[S.n].init(S)}catch(e){console.warn('lookfx',e)}S.ok=1}
       const r=S.cv.getBoundingClientRect();S.rect=r;const on=!S.thumb&&S.mx_on&&M.t&&now-M.t<8000;S.mon=on;S.px=on?M.x-r.left:S.w/2;S.py=on?M.y-r.top:S.h/2;
       const tx=on?(M.x/innerWidth-.5):0,ty=on?(M.y/innerHeight-.5):0;S.mx+=(tx-S.mx)*Math.min(1,dt*2);S.my+=(ty-S.my)*Math.min(1,dt*2);
       try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,S.thumb?sdt:sdt*(1+AUL*1.4),t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}if(ik&&!INKT.has(S.n))inkBoost(S)}catch(e){console.warn('lookfx',e);H.delete(S)}}
     P=P0;if(st){for(const S of H)if(S.done)H.delete(S)}
-    if(H.size&&!document.hidden)raf=requestAnimationFrame(tick)}
-  const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
+    if(H.size&&!document.hidden){if(vis)raf=requestAnimationFrame(tick);else if(!slp)slp=setTimeout(()=>{slp=0;kick()},700)}} /* hepsi görünmez: 0,7 sn'de bir bak */
+  let slp=0;const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
   document.addEventListener('visibilitychange',kick);
   function mount(cv,n,o={}){if(!SC[n]||!cv)return{stop(){},set(){}};for(const S of H)if(S.cv===cv)H.delete(S);
     const S={cv,c:cv.getContext('2d'),n,sp:o.sp??1,dn:o.dn??1,bl:o.bl||0,mx_on:o.mx!==false,thumb:!!o.thumb,mx:0,my:0,w:0,h:0,ok:0,lt:0,he:0};H.add(S);kick();

@@ -301,7 +301,9 @@ body.locked #widgets,body.locked .zbar{visibility:hidden}
 .status .dot{width:5px;height:5px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.14)}
 .status .dot.warn{background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.14)}
 .status .dot.err{background:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.14)}
-.status .sp{margin-left:auto}
+.status .sp{margin-left:auto;min-height:0;height:auto;position:static} /* ui/worlds.css'teki Mekânsal .sp (min-height:560px) buraya bulaşıp durum çubuğunu ekranın ortasına itiyordu */
+#sTxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){#sTxt .sx{display:none}} /* telefonda kısa: “19 yayında · bu tarayıcı” */
 .status .help{pointer-events:auto;cursor:pointer;color:var(--ink3)}.status .help:hover{color:var(--ink)}
 .hint{position:fixed;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);text-align:center;color:var(--ink3);font-size:13px;line-height:1.6;pointer-events:none;user-select:none}
 .hint b{display:block;font-weight:500;color:var(--ink2);font-size:14px;margin-bottom:4px}
@@ -1366,7 +1368,10 @@ let clT=0,clOn=false;function camLayers(){if(!clOn){clOn=true;$('#widgets').clas
 let zlT='';function zoomLabel(){const t=Math.round(cam.z*100)+'%';if(t!==zlT){zlT=t;$('#zPct').textContent=t}}
 
 // Performance tiers: 0 full · 1 lighter canvases · 2 light + 30fps. Raised automatically when frames drop.
-let TIER=+(localStorage.getItem('appshell:tier')||0)||0;const PERF={auto:localStorage.getItem('appshell:perf')!=='fixed',win:[],fx:true};
+let TIER=+(localStorage.getItem('appshell:tier')||0)||0;
+// telefon/tablet (dokunmatik, ya da ≤4 çekirdek / ≤4 GB) ilk açılışta 1. kademeden başlar: yüksek yoğunluklu ekranda 2× tuval her karede
+// ~4 kat piksel demek — kullanıcı “telefonda birsürü lag” dedi (2026-12-13). Kayıtlı kademe ya da sabit “yüksek kalite” seçimi buna dokunmaz.
+if(localStorage.getItem('appshell:tier')==null&&localStorage.getItem('appshell:perf')!=='fixed'){try{if(matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)TIER=1}catch{}}const PERF={auto:localStorage.getItem('appshell:perf')!=='fixed',win:[],fx:true};
 function buildMesh(){
   M.W=innerWidth;M.H=innerHeight;const cap=[2,1.5,1][TIER],bud=[6e6,4e6,2.5e6][TIER];let dpr=Math.min(devicePixelRatio||1,cap);
   if(M.W*M.H*dpr*dpr>bud)dpr=Math.max(1,Math.sqrt(bud/(M.W*M.H))); // pixel budget for big screens
@@ -3035,7 +3040,7 @@ function hintText(){const h=$('#hint');if(nodes.size)return h.hidden=true;h.hidd
 function statusText(){const cloud=S.kind==='cloud';if(!cloud)$('#sDot').classList.toggle('warn',!manifest.ok);
   const a=manifest.ok?`${pub.length} yayında`:manifest.why==='file'?'yerel mod':'apps.json yok';
   const b=cloud?(sync==='pending'?'kaydediliyor…':sync==='error'?'senkron hatası':'senkron'):'bu tarayıcı';
-  const lc=links.filter(l=>nodes.has(l[0])&&nodes.has(l[1])).length;$('#sTxt').textContent=`${a} · ${drafts.length} taslak · ${lc} bağlantı · ${b}`}
+  const lc=links.filter(l=>nodes.has(l[0])&&nodes.has(l[1])).length;const st=$('#sTxt'),full=`${a} · ${drafts.length} taslak · ${lc} bağlantı · ${b}`;st.title=full;st.innerHTML=`${a}<span class="sx"> · ${drafts.length} taslak · ${lc} bağlantı</span> · ${esc(b)}`}
 
 /* ════════════════════════════════════════════════════════════
    APPS AS TABS — several apps stay alive at once, switch like an OS
@@ -3070,7 +3075,7 @@ function paintOsBar(){const b=$('#osBar');if(!b||b.hidden)return;obTint();const 
   $('#obInd').innerHTML=I.join('')}
 setInterval(paintOsBar,15000);addEventListener('online',paintOsBar);addEventListener('offline',paintOsBar);
 
-function mountFrame(t){const f=document.createElement('iframe'),a=t.app;f.className='frame';f.title=a.name;f.setAttribute('allow','fullscreen; clipboard-write; autoplay; encrypted-media; picture-in-picture; microphone; camera; display-capture; screen-wake-lock; local-network-access; local-network; loopback-network');f.hidden=true;
+function mountFrame(t){const f=document.createElement('iframe'),a=t.app;f.className='frame';f.title=a.name;f.setAttribute('allow','fullscreen; clipboard-read; clipboard-write; autoplay; encrypted-media; picture-in-picture; microphone; camera; display-capture; screen-wake-lock; web-share; geolocation; speaker-selection; local-network-access; local-network; loopback-network');f.hidden=true;
   if(a.kind==='draft'){f.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock');t.blob=URL.createObjectURL(new Blob([a.html],{type:'text/html'}));f.src=t.blob}
   else f.src=bust(a.url);
   t.loading=true;f.addEventListener('load',()=>frameLoaded(t,f));W.el.appendChild(f);t.fr=f}

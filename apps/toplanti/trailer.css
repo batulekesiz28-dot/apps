@@ -62,7 +62,7 @@
 .trl-glm{position:absolute;left:50%;top:10%;width:9em;height:80%;margin-left:-4.5em;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);mix-blend-mode:overlay;pointer-events:none}
 .trl-glo{position:absolute;left:50%;top:40%;width:90em;height:90em;margin:-45em;border-radius:50%;background:radial-gradient(circle,rgba(127,214,200,.18),rgba(230,179,133,.08) 40%,transparent 68%);pointer-events:none;z-index:-1}
 .trl-nologo{font-size:14em;font-weight:900}
-.trl-cta{display:flex;gap:1.4em;margin-top:2.2em}
+.trl-cta{display:flex;gap:1.4em;margin-top:2.2em;pointer-events:none}.cta-on .trl-cta{pointer-events:auto}
 .trl-cta button{font:inherit;font-size:2.1em;font-weight:700;min-height:2.6em;padding:0 1.5em;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .2s,scale .2s}
 .trl-cta button.pri{background:linear-gradient(120deg,#A8E6DA,#7FD6C8 50%,#E6B385);color:#0B0C10;border:0;box-shadow:0 .6em 2.4em -.4em rgba(127,214,200,.6)}
 .trl-cta button:hover{scale:1.04}.trl-cta button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -274,3 +274,4 @@
 .trl-tm{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.9);margin:0 8px;white-space:nowrap}
 .trl-chn{color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 @media (max-width:520px){.trl-chn{display:none}.trl-row{justify-content:space-between}.trl-tm{flex:1}}
+@media (pointer:coarse),(max-width:640px){.trl-pb{height:40px}}

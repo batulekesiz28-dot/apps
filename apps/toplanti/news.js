@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.01',d:'13 Aralık 2026',t:'📱 Telefonda akıcı',items:[
+      ['⚡','Takılma yok','Hareketli arka planlar telefonda daha hafif çiziliyor; telefon zorlanırsa kalite kendiliğinden biraz düşer, yazma ve kaydırma takılmaz.'],
+      ['🔋','Arkadayken uyur','AppShell’de başka uygulamaya geçince Toplantı’nın arka planı ve mini karakterin çizilmeyi bırakıyor — pil ve ısınma için.'],
+      ['⌨️','Geniş yazma kutusu','Telefonda yazarken yanda sadece + ve emoji kalıyor; GIF, dosya ve diğerleri + menüsünde.'],
+      ['🔒','İzin rehberi','Mikrofon ya da kamera izni kapalıysa Ayarlar’da nedenini ve telefonda nereden açılacağını yazıyor.']]},
     {v:'2026.12.12.16',d:'12 Aralık 2026',t:'📁 GIF’lerim — KLIPY’siz GIF arşivin',items:[
       ['📁','Kendi GIF’lerin','GIF panelinde 📁 sekmesi: “GIF ekle” ile telefonundan ya da bilgisayarından GIF seç; cihazında saklanır, dokununca sohbete gider. KLIPY olmasa da çalışır.'],
       ['💬','Sohbetlerden gelenler','Sohbetlerde gelip giden GIF’ler de aynı sekmede birikir; arama sınırı harcamadan tekrar gönderebilirsin.'],

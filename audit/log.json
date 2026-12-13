@@ -12092,5 +12092,30 @@
     "fix": "Düğme düzeldi; şerit 2 satır."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T17:25",
+  "change": "Notlar'a üstte ayrı “Program” sekmesi eklendi: öğrenme programın masaüstündeki dosyanın aynısı olarak açılıyor (sıradaki gün, videonun hangi dakikası, haftalar, ilerleme). Görevler'e tek tek eklenen 336 görev kaldırıldı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Program sekmesi telefonda (375px) ve bilgisayarda elle denendi: açılıyor, hafta açılıp kapanınca boy uyuyor, açık/koyu tema Notlar'la birlikte değişiyor, sekmeler arası gidip gelince bozulmuyor."
+   },
+   {
+    "app": "notlar",
+    "sev": "warn",
+    "status": "open",
+    "text": "Otomatik denetçi çalışmadı: bu bilgisayarda Playwright yok."
+   },
+   {
+    "app": "notlar",
+    "sev": "info",
+    "status": "open",
+    "text": "İlerleme (bitirilen günler) cihaza kayıtlı, buluta değil: telefon ve bilgisayar ayrı tutar."
+   }
+  ]
  }
 ]

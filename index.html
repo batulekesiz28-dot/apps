@@ -3886,7 +3886,7 @@ buildMesh();introStart=performance.now();wake();
     gate('loading','Yükleniyor…');await mp;S=Cloud;await Cloud.start(fs);
     const me=$('#me');me.hidden=false;me.innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:esc(mono(u.displayName||u.email));
     await ungate();introStart=performance.now();introT=0;wakeMesh();
-    mountWidgets();syncNodes();booted=true;GX.key='';seedWidgets();seedMore();migrateLocal();autoClusters();ensureNotes();window.Worlds?.boot();window.DayCard?.start(fs);window.Notify?.start();window.Soon?.start(fs);window.NewsWatch?.start(fs);window.TasiHub?.start(fs);requestAnimationFrame(bootIntro);
+    mountWidgets();syncNodes();booted=true;GX.key='';seedWidgets();seedMore();migrateLocal();autoClusters();ensureNotes();window.Worlds?.boot();window.DayCard?.start(fs);window.Notify?.start();window.Soon?.start(fs);window.NewsWatch?.start(fs);window.TasiHub?.start(fs);window.HubPrefLive?.(fs);requestAnimationFrame(bootIntro);
   });
 })();
 
@@ -3932,12 +3932,15 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.key==='
 <script src="shared/prefsync.js?v=20261213a"></script>
 <script>/* ⇄ Ayar eşitleme (2026-12-13): görünüm ayarları telefon ↔ bilgisayar (shared/prefsync.js, sahibin hub/prefs-hub belgesi).
    Cihaza özel olanlar (yerleşim, konumlar, köşe/kenar hareketleri, performans kademesi, yakınlaştırma) eşitlenmez. */
-(()=>{if(!window.PrefSync||CLOUD===false)return;let later=false;
+(()=>{if(!window.PrefSync||CLOUD===false)return;let later=false,unsub=null;
   document.addEventListener('visibilitychange',()=>{if(later&&document.hidden&&!W.app)location.reload()});
-  PrefSync.start({name:'hub',keys:['appshell:theme','appshell:look','appshell:motion','appshell:skin','appshell:a11y','appshell:night','appshell:lastDark','appshell:lastLight','appshell:profiles','appshell:hidden','notlar:theme'],strip:{'appshell:a11y':['zoom']},delay:4000,
+  const ps=PrefSync.start({name:'hub',keys:['appshell:theme','appshell:look','appshell:motion','appshell:skin','appshell:a11y','appshell:night','appshell:lastDark','appshell:lastLight','appshell:profiles','appshell:hidden','appshell:world','appshell:wrand','notlar:theme'],strip:{'appshell:a11y':['zoom']},delay:4000,
     token:async()=>{try{const u=window.firebase?.apps?.length?firebase.auth().currentUser:null;return u&&(u.email||'').toLowerCase()===OWNER?await u.getIdToken():''}catch{return''}},
     apply:ks=>{if(ks.includes('appshell:hidden')){HID.clear();store.get('appshell:hidden',[]).forEach(k=>HID.add(k));hidRefresh(true)}try{applyTheme(store.get('appshell:theme',document.documentElement.dataset.theme));applyLook();applyMotion(store.get('appshell:motion','full'))}catch{}
-      if(ks.some(k=>/a11y|night|profiles/.test(k)))later=true;toast('⇄ Görünüm öbür cihazınla eşitlendi')}})})();
+      if(ks.includes('appshell:world')&&window.Worlds&&!store.get('appshell:wrand',false)){const w=store.get('appshell:world','galaksi');if(Worlds.list.includes(w)&&Worlds.get()!==w)try{Worlds.set(w,true)}catch{}}
+      if(ks.some(k=>/a11y|night|profiles/.test(k)))later=true;toast('⇄ Görünüm öbür cihazınla eşitlendi')}});
+  /* anlık: girişten hemen sonra eşitle (4 sn'lik ilk deneme giriş bitmeden boşa gidiyordu) + belgeyi canlı dinle → öbür cihazdaki değişiklik saniyeler içinde gelir */
+  window.HubPrefLive=fs=>{ps.soon(200);try{unsub?.();unsub=fs.collection('hub').doc('prefs-hub').onSnapshot(d=>{if(!d.metadata.fromCache&&!d.metadata.hasPendingWrites)ps.soon(250)},()=>{})}catch{}}})();
 </script>
 <link rel="stylesheet" href="ui/jarvis.css?v=20261126a"><script src="ui/jarvis.js?v=20261126a"></script>
 <link rel="stylesheet" href="ui/osx.css?v=20261124d"><script src="ui/osx.js?v=20261126a"></script><script src="ui/tour.js?v=20261124b"></script>

@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Hub: uygulama gizleme)
-**Son commit:** Hub'da uygulama gizleme: sağ tık › Gizle (`setHidden`, `appshell:hidden`, PrefSync), geri getirme boş masaüstü sağ tık › Gizli uygulamalar; Ctrl+K'da gizliler bulunur. Ayrıntı docs/HUB.md, KARARLAR.
+**Son güncelleme:** 2026-12-13 (Tema/arayüz eşitleme anlık)
+**Son commit:** Hub ayar eşitlemesi anlık: girişte `HubPrefLive(fs)` → hemen sync + `hub/prefs-hub` onSnapshot (önceden ilk deneme girişten önce boşa gidiyor, 90 sn bekliyordu); `appshell:world`/`wrand` da eşitleniyor (gelen dünya `Worlds.set`). Sahte bulutla iki tarayıcıda denendi, gerçek Firebase ile değil.
+**Önceki commit:** Hub'da uygulama gizleme: sağ tık › Gizle (`setHidden`, `appshell:hidden`, PrefSync).
 **Önceki commit:** Ayarlar'da anahtara basınca uygulama yukarı kayıyordu (`.tb-r` relative + `.shell` clip); mesaj gecikmesi/sadece bildirim → cfs.js canlılık yoklaması (`probe/kick`, ek 95).
 - **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.
 **Önceki commit:** Toplantı ana ekranında “Çevrimiçi arkadaşlar” boş kutu kalıyordu (sadece açılışta çiziliyordu) → `hmSideSync` her `paint()`'te günceller, boşken gizli (ek 94).

@@ -12,4 +12,4 @@
 Telefon ↔ bilgisayar ayar eşitlemesi. `PrefSync.start({name, keys:[…], match?:RegExp, strip:{anahtar:[alan…]}, token:async()=>idToken|'' , apply:(değişenler)=>{}, delay?})`.
 Sahibin Firestore belgesi `hub/prefs-<name>` (REST, `Authorization: Bearer <Firebase ID token>`; kural `hub/{doc=**}` sahibe açık). Anahtar başına son yazan kazanır; cihaz ilk kez eşitlerken bulut kazanır.
 `strip`: değerin JSON nesnesinden cihaza özel alanları çıkarır (buluta gitmez, gelen değere yereldeki geri konur). 60 KB'tan büyük değer eşitlenmez. 403 → o oturumda kapanır.
-Kullananlar: hub (`index.html`, `ui/os.js` satırının altı, `name:'hub'`) ve Toplantı (`apps/toplanti/index.html` sonu, `name:'toplanti'`). Liste/karar: docs/KARARLAR.md “Ayar eşitleme”.
+Kullananlar: hub (`index.html`, `ui/os.js` satırının altı, `name:'hub'`; girişte `window.HubPrefLive(fs)` → hemen `sync` + belgeye `onSnapshot`, gelen arayüz dünyası `Worlds.set`) ve Toplantı (`apps/toplanti/index.html` sonu, `name:'toplanti'`). Liste/karar: docs/KARARLAR.md “Ayar eşitleme”.

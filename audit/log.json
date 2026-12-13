@@ -12374,5 +12374,32 @@
     "text": "Uygulama gizleme yoktu; sağ tık menüsüne “Gizle” eklendi, galakside ve 10 arayüzde denendi, yenileyince gizli kalıyor, geri getirince eski yerinde."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:21",
+  "change": "Telefonda temayı (ör. Evren/uzay) ya da arayüzü değiştirince bilgisayar da birkaç saniyede ona geçiyor; tersi de aynı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "hub",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Açılışta ilk eşitleme giriş bitmeden deneniyordu; tema öbür cihaza ancak 90 sn sonra geçiyordu.",
+    "fix": "Girişten hemen sonra eşitleniyor ve ayar belgesi canlı dinleniyor."
+   },
+   {
+    "app": "hub",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Arayüz dünyası (Galaksi, Petek…) cihazlar arasında eşitlenmiyordu.",
+    "fix": "appshell:world ve rastgele seçimi eşitleme listesine eklendi."
+   },
+   {
+    "app": "hub",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek iki cihaz + Firebase ile denenmedi; sahte bulutla iki tarayıcıda denendi."
+   }
+  ]
  }
 ]

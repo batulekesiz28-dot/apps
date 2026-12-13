@@ -143,13 +143,13 @@
       const sk=D.v('.trl-skip');if(!D.expect(sk,'Filmde “Geç” düğmesi görünmüyor'))return;await D.click(sk,{wait:700});
       D.expect(!D.q('.trl'),'Tanıtım filmi “Geç” ile kapanmıyor','',D.q('.trl'));if(D.q('.trl')){await D.key('Escape');await sleep(500);D.q('.trl')?.remove()}await D.closeAll()}},
     {ad:'Ana ekran ve katılma formu',run:async D=>{await D.go('');const nw=D.v('[data-a=new]');D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor');
-      let c=D.v('#wjc');if(!c&&D.m){const j=D.v('[data-p=join]');if(j){await D.click(j);c=D.v('#jc')}}
-      if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda “Katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});
+      let c=D.v('#wjc');if(!c&&D.m){let j=D.v('.sb-acts [data-p=join]');if(!j){const pl=D.v('.sb-h [data-p=new]');if(pl){await D.click(pl,{wait:400});j=D.v('.pm [data-p=join]')}}if(j){await D.click(j);c=D.v('#jc')}}
+      if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda + › “Kodla katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});
         D.expect(ch,'Yanlış kod yazıp Katıl’a basınca hiçbir uyarı çıkmıyor','“xx” gibi geçersiz bir kodda kullanıcıya ne olduğu söylenmeli.',c);await D.type(c,'')}}},
-    {ad:'Kenar çubuğu sekmeleri',run:async D=>{const ray=D.q('html.ray');if(ray)ray.classList.remove('ray');await new Promise(r=>setTimeout(r,300));const tabs=D.qa('[role=tab]').filter(D.vis);D.expect(tabs.length>=2,'Kenar çubuğunda sekmeler görünmüyor');
-      for(const k of tabs.map(t=>t.dataset.t)){const t=D.v(`[role=tab][data-t=${k}]`);if(!t)continue;await D.click(t);const t2=D.v(`[role=tab][data-t=${k}]`);
+    {ad:'Kenar çubuğu sekmeleri',run:async D=>{const ray=D.q('html.ray');if(ray)ray.classList.remove('ray');await new Promise(r=>setTimeout(r,300));const TQ=k=>D.qa(`[role=tab][data-t=${k}],.sb-bn [data-t=${k}]`).find(D.vis);const tabs=D.qa('[role=tab][data-t],.sb-bn [data-t]').filter(D.vis);D.expect(tabs.length>=2,'Kenar çubuğunda sekmeler görünmüyor',D.m?'Telefonda alttaki çubukta da yok.':'');
+      for(const k of tabs.map(t=>t.dataset.t)){const t=TQ(k);if(!t)continue;await D.click(t);const t2=TQ(k);
         D.expect(t2&&(t2.getAttribute('aria-selected')==='true'||t2.getAttribute('aria-pressed')==='true'),`“${label(t)}” sekmesine basınca seçilmiyor`,'',t);scan(D,false)}
-      const f=tabs[0]&&D.v(`[role=tab][data-t=${tabs[0].dataset.t}]`);if(f)await D.click(f);if(ray)ray.classList.add('ray')}},
+      const f=tabs[0]&&TQ(tabs[0].dataset.t);if(f)await D.click(f);if(ray)ray.classList.add('ray')}},
     {ad:'Kenar çubuğunu gizle/göster',only:'pc',run:async D=>{const H=D.q('html');if(H.classList.contains('ray')){const r=D.v('[data-p=ray]');if(!D.expect(r,'Ray (dar kenar çubuğu) düğmesi görünmüyor'))return;
         await D.click(r,{wait:600});D.expect(!H.classList.contains('ray'),'Ray kapanmıyor','',r);scan(D,false);const r2=D.v('[data-p=ray]');if(r2)await D.click(r2,{wait:600});D.expect(H.classList.contains('ray'),'Ray geri açılmıyor','',r2);return}
       const b=D.v('[data-p=sbt]');if(!D.expect(b,'Kenar çubuğu düğmesi görünmüyor'))return;const sh=D.q('.shell');

@@ -522,11 +522,11 @@ const Pets=(()=>{
     if(sc==='home'){document.querySelectorAll('#pane .hm-x, .pane .hm-x').forEach((e,i)=>{if(e.offsetParent)o.push({k:'hm'+i,el:e,top:1})});
       const hm=$('.hm-b')||$('.pane .hm');if(hm&&hm.offsetParent)o.push({k:'fl',el:hm,top:0});
       /* telefonda ana ekran = kenar listesi: düğme satırının sağı, listenin dibi */
-      if(!o.length)for(const [k,sel,top,a] of [['sa','.sb-acts',1,.72],['sf','.sb-l',0,0]]){const e=$(sel);if(e&&e.offsetParent)o.push({k,el:e,top,a})}}
+      if(!o.length)for(const [k,sel,top,a] of [['sa','.sb-acts',1,.72],['sb','.sb-bn',1,.5],['sf','.sb-l',0,0]]){const e=$(sel);if(e&&e.offsetParent)o.push({k,el:e,top,a})}}
     else{/* yazma çubuğu; misafirin ad formu ya da kapalı grup şeridi varsa onun üstü */const f=[...document.querySelectorAll('.ch-f,.ch-nm,.ch-zz')].find(e=>e.offsetParent&&e.getBoundingClientRect().width>80);if(f)o.push({k:'cf',el:f,top:1})}
     return o}
   function line(pc){const r=pc.el.getBoundingClientRect();const y=pc.top?r.top:Math.min(r.bottom,innerHeight)-2,x0=r.left+6+(r.width-12)*(pc.a||0);return{x0,x1:r.right-6,y,ok:r.width>60&&y>40&&y<innerHeight+40}}
-  function scope(){const f=$('.ch-list');if(f&&f.offsetParent){const c=(typeof Chat!=='undefined'&&Chat.cur)||'';return{sc:'chat',code:c}}if($('.hm-x')?.offsetParent||$('.sb-acts')?.offsetParent)return{sc:'home'};return null}
+  function scope(){const f=$('.ch-list');if(f&&f.offsetParent){const c=(typeof Chat!=='undefined'&&Chat.cur)||'';return{sc:'chat',code:c}}if($('.hm-x')?.offsetParent||$('.sb-acts')?.offsetParent||$('.sb-bn')?.offsetParent)return{sc:'home'};return null}
   const showing=(p,s)=>s&&p.sc===s.sc&&(p.sc==='home'||p.code==='*'||p.code===s.code);
   /* ── sahne ── */
   const CW=150,CH=124,AX=75,AY=108;/* tuval birimi; karakter yer noktası (AX,AY) */

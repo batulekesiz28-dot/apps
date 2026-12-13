@@ -12202,5 +12202,58 @@
     "text": "Gerçek telefonda denenmedi: ölçümler başsız Chrome'da işlemci 4 kat yavaşlatılarak yapıldı. Hangi ekranda hâlâ takılma olursa söyle."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T21:10:00+03:00",
+  "change": "Ayarlar artık telefon ile bilgisayar arasında eşitleniyor (birinde değiştirince öbüründe de geçerli). Toplantı telefonda WhatsApp/Telegram gibi sade: alt çubukta Sohbetler · Arkadaşlar · Ayarlar, sağ altta yuvarlak “Yeni toplantı”, + menüsünde “Kodla katıl”, yazma çubuğunda sadece + ve emoji.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   },
+   "hub telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Telefonda üstte 3 simge + 2 büyük düğme + 3 sekme + 5 çip üst üsteydi",
+    "fix": "Alt sekme çubuğu + yüzen Yeni toplantı; üst sekmeler ve düğme satırı telefonda kalktı"
+   },
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Mini karakter telefonda ana ekranda oturacak yer bulamıyordu (yeni düzende)",
+    "fix": "Alt çubuğun üstüne oturuyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Denetçi telefonda eski Katıl düğmesini ve üst sekmeleri arıyordu",
+    "fix": "+ › Kodla katıl ve alt çubuk üzerinden deniyor"
+   },
+   {
+    "app": "hub",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Ayar eşitleme gerçek hesapla denenmedi (sahte bulutla iki cihaz testi geçti)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "open",
+    "text": "Görüşme adası “Her düğmeye bas” sırasında sohbet başlığı düğmelerinin üstüne biniyor (önceden de vardı)"
+   }
+  ]
  }
 ]

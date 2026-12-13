@@ -427,3 +427,27 @@ html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h>.sb-ib+.sb-ib{margin
 @media (max-width:640px){.st-n .st-mo{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.st-n.mo .st-mo~button{animation:none}}
 .st-adv{margin:26px 0 4px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+
+/* 📱 Telefon: WhatsApp/Telegram düzeni (2026-12-13, kullanıcı: “telefon arayüzü WhatsApp'a, Telegram'a benzesin, daha sade”).
+   Üstte sadece profil · başlık · +, altında arama ve süzgeç çipleri, en altta 3 sekmeli çubuk (Sohbetler · Arkadaşlar · Ayarlar), sağ altta yüzen “Yeni toplantı”.
+   Kalkanlar (telefonda): büyük Yeni toplantı/Katıl satırı (→ yüzen düğme + “+ › Kodla katıl”), üst sekmeler (Gruplar zaten çip), başlıktaki ev/ayar simgeleri (→ alt çubuk). */
+.sb-fab,.sb-bn{display:none}
+@media (max-width:760px){
+  .sb{position:relative}
+  .sb-acts,.sb-tabs,.sb-h [data-p=home],.sb-h .sb-set{display:none}
+  .sb-bn{display:flex;flex:none;gap:2px;border-top:1px solid var(--line);background:var(--bg2,var(--bg));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .sb-bn button{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;padding:0;background:none;border:0;border-radius:16px;color:var(--ink2);font:inherit;font-size:12px;font-weight:500;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
+  .sb-bn svg.i{width:24px;height:24px;padding:3px 18px;box-sizing:content-box;border-radius:99px;transition:background-color .2s,color .2s}
+  .sb-bn button[aria-pressed=true]{color:var(--ink);font-weight:650}
+  .sb-bn button[aria-pressed=true] svg.i{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+  .sb-bn button:active svg.i{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  .sb-bn button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+  .sb-bn .sb-bd{position:absolute;top:2px;left:calc(50% + 6px);margin:0}
+  .sb-fab{display:grid;place-items:center;position:absolute;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;padding:0;border:0;border-radius:18px;background:var(--acc);color:var(--acc-ink);box-shadow:0 8px 22px rgba(0,0,0,.3);transition:scale .25s var(--spring,ease)}
+  .sb-fab svg.i{width:24px;height:24px}
+  .sb-fab:active{scale:.94}
+  .sb-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .sb-l{padding-bottom:88px}
+  .sb-join:not([hidden]){padding-top:4px}
+}
+html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none}

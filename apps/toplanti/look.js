@@ -519,5 +519,7 @@ const Look=(()=>{
       if(OB.pet&&typeof Pets!=='undefined'&&!Pets.list().length)setTimeout(()=>{try{Pets.create('home','*')}catch{}},400)})}
   apply();document.addEventListener('DOMContentLoaded',()=>{apply();setTimeout(()=>{if(!/oda=|bitti/.test(location.hash))onboard()},900)});
   if(cfg.fps)setTimeout(()=>fpsOn(true),0);
-  return{apply,set,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
+  /* PrefSync: öbür cihazdan gelen tema → sayfayı yenilemeden uygula */
+  function reload(){cfg={...D,...(get('toplanti:theme',{})||{})};apply();if($('.lk-set'))paintSet($('.lk-set'))}
+  return{apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
 window.Look=Look;

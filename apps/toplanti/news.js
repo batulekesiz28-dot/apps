@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.02',d:'13 Aralık 2026',t:'💬 Telefonda sade düzen',items:[
+      ['🧭','Alt çubuk','Telefonda sekmeler artık en altta: Sohbetler · Arkadaşlar · Ayarlar — tek elle ulaşılıyor.'],
+      ['📹','Yüzen düğme','Yeni toplantı sağ alttaki yuvarlak düğmede; koda katılmak için üstteki + › Kodla katıl.'],
+      ['⌨️','Sade yazma çubuğu','Yazarken yanda sadece + ve emoji; GIF, dosya ve diğerleri + menüsünde. Sohbetin üstünde sesli/görüntülü arama ve ⋯.'],
+      ['⇄','Ayarlar eşitleniyor','Telefonda değiştirdiğin bir ayar (tema, sesler, araç çubuğu, sabitlenenler…) bilgisayarda da geçerli olur, tersi de. Kamera/mikrofon seçimi cihazda kalır.']]},
     {v:'2026.12.13.01',d:'13 Aralık 2026',t:'📱 Telefonda akıcı',items:[
       ['⚡','Takılma yok','Hareketli arka planlar telefonda daha hafif çiziliyor; telefon zorlanırsa kalite kendiliğinden biraz düşer, yazma ve kaydırma takılmaz.'],
       ['🔋','Arkadayken uyur','AppShell’de başka uygulamaya geçince Toplantı’nın arka planı ve mini karakterin çizilmeyi bırakıyor — pil ve ısınma için.'],

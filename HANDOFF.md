@@ -5,18 +5,16 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Telefon: lag + hata + izin turu)
-**Son commit:** Telefon turu — Toplantı arka planları telefonda 30 kare/sn + 1× piksel + uyarlamalı (lookfx `Q/adapt`), görünmeyen tuval/mini karakter çizilmez (hub'da arkadaki Toplantı %9→%0), izin hatası telefona göre (`permHow`, ayarlarda `.perr`), telefonda yazarken kutu geniş (chat.css sonu + `plusMenu`), tanıtım filmi görünmez düğme; hub: telefonda TIER 1, çerçeveye web-share/clipboard-read/geolocation/speaker-selection, durum çubuğu `.sp` çakışması. Denetçi: ayarlarda “Daha fazla”, kurulum 20 adım.
-- **Açık:** Gerçek telefonda denenmedi (başsız Chrome + CPU ×4 ile ölçüldü; GPU'lu telefonda tuval maliyeti farklı). Kullanıcı hangi ekranda takıldığını söylerse oradan devam.
+**Son güncelleme:** 2026-12-13 (Ayar eşitleme + telefon WhatsApp/Telegram düzeni)
+**Son commit:** Ayarlar telefon ↔ bilgisayar eşitleniyor (`shared/prefsync.js`, sahibin `hub/prefs-toplanti` / `hub/prefs-hub` belgesi, REST; sadece sahip hesabı) + Toplantı telefon düzeni: alt çubuk Sohbetler·Arkadaşlar·Ayarlar, yüzen “Yeni toplantı”, + › Kodla katıl, yazma çubuğunda hep + ve emoji, üstte ⋯·sesli·görüntülü. Ayrıntı apps/toplanti/CLAUDE.md ek 92, KARARLAR.
+- **Açık:** Eşitleme gerçek hesapla denenmedi (sahte bulutla iki cihaz testi geçti). Firestore `hub/{doc=**}` kuralı sahibe okuma/yazma veriyor (docs/firestore.rules), kurulum gerekmez; hata olursa konsolda “prefsync …”. Gerçek telefonda denenmedi.
+**Önceki commit:** Telefon turu — Toplantı arka planları telefonda 30 kare/sn + 1× piksel + uyarlamalı (lookfx `Q/adapt`), görünmeyen tuval/mini karakter çizilmez (hub'da arkadaki Toplantı %9→%0), izin hatası telefona göre (`permHow`, ayarlarda `.perr`), telefonda yazarken kutu geniş (chat.css sonu + `plusMenu`), tanıtım filmi görünmez düğme; hub: telefonda TIER 1, çerçeveye web-share/clipboard-read/geolocation/speaker-selection, durum çubuğu `.sp` çakışması. Denetçi: ayarlarda “Daha fazla”, kurulum 20 adım.
 **Önceki commit:** Notlar — üstte “Program” sekmesi (`#program`, `renderProgram`): `apps/notlar/program.html` (kullanıcının 336 günlük öğrenme programı, masaüstü dosyasının aynısı) iframe'de; tema `data-th`, boy içeriğe göre. Görevler'e eklenen 336 `T_ogr_` görev silindi (kullanıcı istemedi).
 **Önceki commit:** Toplantı 2026.12.12.16 — 📁 GIF'lerim: kendi GIF dosyaları (IndexedDB) + sohbetlerden gelen GIF'ler, aramada önce yerel (ek 90).
 **Önceki commit:** Toplantı — GIF sonuçları cihazda önbellek (`kgif`/`kgif0`, `toplanti:gifc`).
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.
 **Önceki commit:** Toplantı 2026.12.12.14 — GIF kaynağı KLIPY (ek 88).
 - **Açık:** KLIPY anahtarı kullanıcıda (panele yapıştıracak / relay.json `klipy`). Gerçek API ile HİÇ denenmedi. Onay alınca sınırsız anahtar.
-**Önceki commit:** Toplantı 2026.12.12.13 — her yerde animasyon `anim.js`+`anim.css` (ek 87).
-**Önceki commit:** Toplantı 2026.12.12.12 — sohbete özel arka plan, favoriler ayarlarıyla, 🔀 karıştır, GIF sadece GIPHY, açık temada evren “mürekkep” (ek 86).
-**Önceki commit:** Toplantı 2026.12.12.11 — favori arka planlar: kutu köşesinde ★ (sağ tık / F), en üstte FAVORİLER, 🎲 favorilerden seçer (`toplanti:bgfav`, ek 85).
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.

@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.04',d:'13 Aralık 2026',t:'🟢 Çevrimiçi arkadaşlar',items:[
+      ['🟢','Ana ekranda görünüyor','“Çevrimiçi arkadaşlar” bölümü bazen boş bir kutu olarak kalıyordu (arkadaş bilgisi sayfa açıldıktan sonra geldiği için). Artık bilgi gelince kendiliğinden doluyor; kimse yoksa boş kutu da çıkmıyor.']]},
     {v:'2026.12.13.03',d:'13 Aralık 2026',t:'🌿 Sade ya da Zengin',items:[
       ['🌿','Sade görünüm (telefonda varsayılan)','WhatsApp gibi: düz arka plan, sadece sohbet listesi; hareketli arka plan, mini karakter, widget ve arama çubuğu telefonda gizli. Sohbetin üstünde düz simgeler.'],
       ['✨','İstersen Zengin','Şimdiki dolu hâli isteyen + › “Zengin görünüm”e basar (geri dönmek için “Sade görünüm”). Ayarlar › Kişiselleştir › Stiller › Telefon görünümü’nde de var. Bilgisayarı etkilemez.']]},

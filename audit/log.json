@@ -12291,5 +12291,30 @@
     "text": "Görüşme adası “Her düğmeye bas” sırasında sohbet başlığı düğmelerinin üstüne biniyor (önceden de vardı)"
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:05:00+03:00",
+  "change": "Toplantı ana ekranında “Çevrimiçi arkadaşlar” bölümü boş kutu olarak kalıyordu; artık arkadaşların bilgisi gelince kendiliğinden doluyor, kimse yoksa kutu hiç çıkmıyor.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ana ekranda çevrimiçi arkadaşlar görünmüyordu (bölüm sadece açılışta çiziliyordu, arkadaş bilgisi sonra geliyordu)",
+    "fix": "Her güncellemede bölüm yeniden hesaplanıyor; boşken gizli"
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek arkadaş hesabıyla denenmedi (yerelde “Yaklaşan” bilgisini sonradan vererek aynı yol denendi)"
+   }
+  ]
  }
 ]

@@ -5,14 +5,14 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı telefon Sade/Zengin)
-**Son commit:** Toplantı telefonda Sade görünüm varsayılan (WhatsApp gibi: düz arka plan, süs/şerit yok, düz başlık simgeleri), + › “Zengin görünüm” ile önceki dolu hâl; Kişiselleştir › Stiller › Telefon görünümü. Ayrıntı apps/toplanti/CLAUDE.md ek 93.
-- **Açık:** Gerçek telefonda denenmedi. Ayar eşitleme gerçek hesapla denenmedi (sahte bulutla iki cihaz testi geçti).
+**Son güncelleme:** 2026-12-13 (Toplantı ana ekran çevrimiçi arkadaşlar)
+**Son commit:** Toplantı ana ekranında “Çevrimiçi arkadaşlar” boş kutu kalıyordu (sadece açılışta çiziliyordu) → `hmSideSync` her `paint()`'te günceller, boşken gizli (ek 94).
+- **Açık:** Gerçek arkadaş hesabıyla denenmedi. Gerçek telefonda Sade/Zengin denenmedi. Ayar eşitleme gerçek hesapla denenmedi.
+**Önceki commit:** Toplantı telefonda Sade görünüm varsayılan (WhatsApp gibi: düz arka plan, süs/şerit yok, düz başlık simgeleri), + › “Zengin görünüm” ile önceki dolu hâl; Kişiselleştir › Stiller › Telefon görünümü. Ayrıntı apps/toplanti/CLAUDE.md ek 93.
 **Önceki commit:** Ayarlar telefon ↔ bilgisayar eşitleniyor (`shared/prefsync.js`, sahibin `hub/prefs-toplanti` / `hub/prefs-hub` belgesi, REST; sadece sahip hesabı) + Toplantı telefon düzeni: alt çubuk Sohbetler·Arkadaşlar·Ayarlar, yüzen “Yeni toplantı”, + › Kodla katıl, yazma çubuğunda hep + ve emoji, üstte ⋯·sesli·görüntülü. Ayrıntı apps/toplanti/CLAUDE.md ek 92, KARARLAR.
 **Önceki commit:** Telefon turu — Toplantı arka planları telefonda 30 kare/sn + 1× piksel + uyarlamalı (lookfx `Q/adapt`), görünmeyen tuval/mini karakter çizilmez (hub'da arkadaki Toplantı %9→%0), izin hatası telefona göre (`permHow`, ayarlarda `.perr`), telefonda yazarken kutu geniş (chat.css sonu + `plusMenu`), tanıtım filmi görünmez düğme; hub: telefonda TIER 1, çerçeveye web-share/clipboard-read/geolocation/speaker-selection, durum çubuğu `.sp` çakışması. Denetçi: ayarlarda “Daha fazla”, kurulum 20 adım.
 **Önceki commit:** Notlar — üstte “Program” sekmesi (`#program`, `renderProgram`): `apps/notlar/program.html` (kullanıcının 336 günlük öğrenme programı, masaüstü dosyasının aynısı) iframe'de; tema `data-th`, boy içeriğe göre. Görevler'e eklenen 336 `T_ogr_` görev silindi (kullanıcı istemedi).
 **Önceki commit:** Toplantı 2026.12.12.16 — 📁 GIF'lerim: kendi GIF dosyaları (IndexedDB) + sohbetlerden gelen GIF'ler, aramada önce yerel (ek 90).
-**Önceki commit:** Toplantı — GIF sonuçları cihazda önbellek (`kgif`/`kgif0`, `toplanti:gifc`).
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.
 - **Açık:** KLIPY anahtarı kullanıcıda (panele yapıştıracak / relay.json `klipy`). Gerçek API ile HİÇ denenmedi. Onay alınca sınırsız anahtar.
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.

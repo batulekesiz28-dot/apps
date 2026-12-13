@@ -516,6 +516,10 @@ const People=(()=>{
     if(!on.length)return gh;
     return gh+`<h2 class="hm-h mt">Çevrimiçi arkadaşlar</h2>`+on.map(u=>{const n=nameOf(u)||'Arkadaş';return`<div class="hm-r"><span class="sb-av">${avatar(n,u,u)}${dot(u)}</span><span class="hm-rt"><b>${esc(n)}</b><small>${esc(seenTxt(u)||'')}</small></span>
       <button class="hm-ib" data-p="voice" data-u="${esc(u)}" aria-label="${esc(n)} kişisini sesli ara" data-tip="Sesli ara">${ic('mic')}</button><button class="hm-ib" data-p="vcall" data-u="${esc(u)}" aria-label="${esc(n)} kişisini görüntülü ara" data-tip="Görüntülü ara">${ic('video')}</button></div>`}).join('')}
+  /* ana ekranın sağ/alt bölümü (onay, özet, yaklaşan, doğum günü, çevrimiçi arkadaşlar). Arkadaşların çevrimiçi bilgisi sayfa açıldıktan
+     SONRA gelir → paint() her çağrıda değiştiyse yeniden yazar (önceden sadece açılışta çiziliyordu, arkadaşta bölüm boş kalıyordu — 2026-12-13). */
+  const hmSide=()=>apHTML()+(hmOn('rc')&&typeof Recap!=='undefined'?Recap.homeHTML():'')+upHTML()+bdayHTML()+onlineHTML();
+  function hmSideSync(){const s=$('#pane .hm-s');if(!s||s.contains(document.activeElement)&&document.activeElement!==document.body)return;let h='';try{h=hmSide()}catch{return}if(s._h===h)return;s._h=h;s.innerHTML=h}
   function home(){const sh=shell();Chat.unmount();ST.open='';sh.classList.remove('open');document.title='Toplantı';
     const nm=ST.me?.n||C.name||'',h=new Date().getHours(),hi=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':h<23?'İyi akşamlar':'İyi geceler',first=nm.trim().split(/\s+/)[0]||'';
     /* sade ana ekran (ilk gelen için tek bakışta anlaşılır): selam · Yeni toplantı + tek katıl satırı · iki küçük bağlantı · son toplantılar.
@@ -529,8 +533,9 @@ const People=(()=>{
         <div class="hm-q" role="group" aria-label="Hızlı işlemler"><button class="hm-qa" data-p="winv"><i>${pi('link')}</i><span>Bağlantı al</span></button><button class="hm-qa" data-plh><i><span aria-hidden="true">📅</span></i><span>Planla</span></button><button class="hm-qa" data-p="set" data-t="ses"><i>${ic('mic')}</i><span>Sesi dene</span></button></div>
         <div class="hm-more">${ST.user?'':'<button class="lnk" data-p="signin">Giriş yap</button><button class="lnk" data-qrpc>Telefonla giriş</button>'}<button class="lnk" data-news="1">Yenilikler</button></div>
         <div class="wi-l" id="wil" hidden></div></section>
-        <section class="hm-s hm-x">${apHTML()}${hmOn('rc')&&typeof Recap!=='undefined'?Recap.homeHTML():''}${upHTML()}${bdayHTML()}${onlineHTML()}</section></div></div>`;
+        <section class="hm-s hm-x">${hmSide()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});
+    {const s=$('#pane .hm-s');if(s)s._h=s.innerHTML.length?hmSide():''}
     if(ST.inv)invPaint();
     if(typeof Wid!=='undefined')Wid.mount();
     if(!RM())[...$('#pane .hm-b').children].forEach((e,i)=>e.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:440,delay:40+i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
@@ -655,7 +660,7 @@ const People=(()=>{
     let h='';if(ch.length)h+=`<h3 class="sb-sh">Sohbetler</h3>`+ch.map(rowChat).join('');if(fr.length)h+=`<h3 class="sb-sh">Kişiler</h3>`+fr.map(u=>rowFriend(u,'ok')).join('');
     if(ms.length)h+=`<h3 class="sb-sh">Mesajlar</h3>`+ms.map(m=>`<button class="sb-r sb-qm" data-p="qopen" data-k="${esc(m.c)}" data-id="${esc(m.id)}"><span class="sb-rt"><b>${esc(Chat.peek(m.c).title)}</b><span>${esc(m.n)}: ${hl(m.t)}</span></span><span class="sb-rm"><small>${Chat.when(m.at)}</small></span></button>`).join('');
     return h||`<div class="sb-e"><b>Sonuç yok</b><p>“${esc(q)}” için sohbet, kişi ya da mesaj bulunamadı.${ST.user?' Yeni biri mi? Arkadaşlar sekmesinden kullanıcı adıyla ekle.':''}</p></div>`}
-  function paint(){const sb=$('#sb');if(!sb)return;
+  function paint(){hmSideSync();const sb=$('#sb');if(!sb)return;
     /* arkadaş ekleme kartı (#ekle= bağlantısı) açıkken kenar çubuğu açık kalır — Ray'de dar şeritte ya da kapalı kenar çubuğunda görünmüyordu */
     const pin=!!(ST.pa||ST.pendAdd),shx=$('#app>.shell');sb.classList.toggle('pin',pin);if(pin&&shx?.classList.contains('sbx')){shx.classList.remove('sbx');ST.unsbx=1}else if(!pin&&ST.unsbx){ST.unsbx=0;if(lsg('toplanti:sbx','')==='1')shx?.classList.add('sbx')}
 const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',nreq=[...ST.friends.values()].filter(v=>v.s==='in').length;

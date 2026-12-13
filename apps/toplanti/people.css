@@ -464,3 +464,4 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
   html:not(.ph-z) .sb-ti b{font-size:22px;letter-spacing:-.01em}
 }
 @media (max-width:760px){html:not(.ph-z) .ch-hb.pri{background:none;color:var(--ink);box-shadow:none}html:not(.ph-z) .ch-hb.ch-mo{order:10}}
+.hm-s.hm-x:is(:empty,:has(>#aph:empty:only-child)){display:none} /* çevrimiçi arkadaş vb. yokken boş kutu görünmesin (#aph = yönetici onay yer tutucusu) */

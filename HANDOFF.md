@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı: profil kartından gruptan at)
-**Son commit:** Toplantı profil kartında “⛔ Gruptan at” / “Gruba geri al” (yönetici/grup sahibi), profili olmayan yeni gelende ad sohbetten + “Henüz profili yok”; kart zemini dolu. Ayrıntı apps/toplanti/CLAUDE.md ek 97.
+**Son güncelleme:** 2026-12-13 (Toplantı: Ray akıcı + Yenilikler düğmesi)
+**Son commit:** Toplantı Ray şeridi genişlik yerine clip-path ile açılıyor (`.rx/.ro`, people.js), takılma gitti; ana ekranda Yenilikler “Sesi dene” gibi kutu düğme. Ayrıntı apps/toplanti/CLAUDE.md ek 98.
+**Önceki commit:** Toplantı profil kartından gruptan at (ek 97).
 **Önceki commit:** Toplantı: atılan kişiye grup görünmez (`kicked`), başka hesap eski grupları almaz (`acctCheck`), Ayarlar sade (ek 96).
 - **Açık:** Hesap değişimi ve atma gerçek Firebase/iki kişiyle denenmedi. Atılma engeli sunucu kuralında yok.
 **Önceki commit:** Hub ayar eşitlemesi anlık (`HubPrefLive`), arayüz dünyası da eşitleniyor.

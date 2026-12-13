@@ -278,6 +278,14 @@ const People=(()=>{
     $('.gms-f',bg).addEventListener('submit',e=>{e.preventDefault();save(inp.value)});bg.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
   setTimeout(()=>{gameTick();setInterval(gameTick,40e3)},9000);
   /* profil kartı: avatara tıklayınca büyür (fotoğraf, ad, kullanıcı adı, durum, oyun) */
+  /* Ray şeridi aç/kapa (2026-12-13): :hover yerine sınıf — .rx = geniş düzen, .ro = görünür (clip-path geçişi uikit.css). Kapanışta .ro düşer,
+     clip-path geçişi bitince .rx kalkar → kapanırken içerik dar düzene sıçramaz. Kısa geçişlerde (fare şeritten hızla geçip giderse) 40 ms bekler. */
+  (()=>{let tIn=0,tOut=0;const sbOf=e=>e.target?.closest?.('.sb');const on=()=>document.documentElement.classList.contains('ray')&&matchMedia('(min-width:641px)').matches;
+    const open=sb=>{clearTimeout(tOut);if(sb.classList.contains('ro'))return;sb.classList.add('rx');sb.offsetWidth;sb.classList.add('ro')};
+    const shut=sb=>{clearTimeout(tIn);if(!sb.classList.contains('rx'))return;sb.classList.remove('ro');clearTimeout(tOut);tOut=setTimeout(()=>{if(!sb.classList.contains('ro'))sb.classList.remove('rx')},RM()?0:320)};
+    document.addEventListener('pointerover',e=>{const sb=sbOf(e);if(!sb||!on()||sb.classList.contains('ro'))return;if(e.pointerType!=='mouse'){open(sb);return}clearTimeout(tIn);tIn=setTimeout(()=>open(sb),40)},true);
+    document.addEventListener('pointerout',e=>{const sb=sbOf(e);if(!sb||sb.contains(e.relatedTarget))return;clearTimeout(tIn);if(sb.classList.contains('rx'))shut(sb)},true);
+    document.addEventListener('pointerdown',e=>{const sb=document.querySelector('.sb.ro');if(sb&&!sb.contains(e.target))shut(sb)},true)})();
   function pcard(u){if(!u)return;$('.pcard-bg')?.remove();const mine=u===me(),p=mine?ST.me:ST.prof.get(u);if(!mine)watchProf(u);const n=(mine?ST.me?.n:nameOf(u))||p?.n||Chat.nameIn?.(u)||'Yeni katılımcı',fr=ST.friends.get(u)?.s==='ok',gc=!mine&&Chat.canKick?.(u)?Chat.cur:'',gkd=gc&&Chat.kicked?.(u,gc);
     const st=mine?(p?.gm?'🎮 '+p.gm+' oynuyor':STN[ST.me?.st||'on']||'çevrimiçi'):seenTxt(u);
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');
@@ -535,8 +543,8 @@ const People=(()=>{
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
             ${ST.user?`<input type="hidden" id="wjn" value="${esc(nm)}">`:`<input class="in" id="wjn" maxlength="40" autocomplete="name" placeholder="Adın" aria-label="Görüneceğin ad" value="${esc(nm)}">`}<button class="btn sec go">Katıl</button></form></div>
         <p class="msg" id="wjm" role="status" aria-live="polite"></p>
-        <div class="hm-q" role="group" aria-label="Hızlı işlemler"><button class="hm-qa" data-p="winv"><i>${pi('link')}</i><span>Bağlantı al</span></button><button class="hm-qa" data-plh><i><span aria-hidden="true">📅</span></i><span>Planla</span></button><button class="hm-qa" data-p="set" data-t="ses"><i>${ic('mic')}</i><span>Sesi dene</span></button></div>
-        <div class="hm-more">${ST.user?'':'<button class="lnk" data-p="signin">Giriş yap</button><button class="lnk" data-qrpc>Telefonla giriş</button>'}<button class="lnk" data-news="1">Yenilikler</button></div>
+        <div class="hm-q" role="group" aria-label="Hızlı işlemler"><button class="hm-qa" data-p="winv"><i>${pi('link')}</i><span>Bağlantı al</span></button><button class="hm-qa" data-plh><i><span aria-hidden="true">📅</span></i><span>Planla</span></button><button class="hm-qa" data-p="set" data-t="ses"><i>${ic('mic')}</i><span>Sesi dene</span></button><button class="hm-qa" data-news="1"><i>${ic('spark')}</i><span>Yenilikler</span></button></div>
+        <div class="hm-more">${ST.user?'':'<button class="lnk" data-p="signin">Giriş yap</button><button class="lnk" data-qrpc>Telefonla giriş</button>'}</div>
         <div class="wi-l" id="wil" hidden></div></section>
         <section class="hm-s hm-x">${hmSide()}</section></div></div>`;
     const c=$('#wjc');c.addEventListener('input',()=>{const k=parseCode(c.value),m=$('#wjm');m.className='msg';m.textContent=k?`Toplantı ${fmtCode(k)} — Enter'a bas`:''});

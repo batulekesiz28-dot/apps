@@ -12474,5 +12474,35 @@
     "fix": "Zemin dolu."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:46",
+  "change": "Toplantı: soldaki dar şerit fareyle takılmadan açılıp kapanıyor; Yenilikler ana ekranda “Sesi dene” gibi bir düğme.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ray şeridi açılırken genişliği her karede değiştiği için içerik yeniden diziliyor, geçiş takılıyordu.",
+    "fix": "Şerit bir kez dizilip maskeyle (clip-path) açılıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "fixed",
+    "text": "Yenilikler ana ekranda küçük bir yazı bağlantısıydı.",
+    "fix": "Hızlı işlemler satırında kutu düğme."
+   }
+  ]
  }
 ]

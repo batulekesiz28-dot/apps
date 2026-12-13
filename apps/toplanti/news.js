@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.07',d:'13 Aralık 2026',t:'🪶 Akıcı kenar şeridi',items:[
+      ['🪶','Ray takılmıyor','Fareyi soldaki dar şeride götürünce liste artık takılmadan, yumuşakça açılıp kapanıyor.'],
+      ['✨','Yenilikler düğmesi','Ana ekranda Yenilikler artık “Sesi dene”nin yanında bir düğme.']]},
     {v:'2026.12.13.06',d:'13 Aralık 2026',t:'⚙️ Daha sade Ayarlar',items:[
       ['🔎','Ayar ara','Ayarlar’ın en üstünde arama kutusu var: “kamera”, “bildirim”, “yedek” yaz, doğru sayfa gelsin. Enter’a basınca açılır.'],
       ['💬','Her sayfa ne işe yarıyor','Her ayar sayfasının başında tek cümlelik açıklama var. Uzun teknik yazılar kısaldı.'],

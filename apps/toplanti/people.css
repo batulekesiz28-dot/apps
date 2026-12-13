@@ -465,3 +465,6 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
 }
 @media (max-width:760px){html:not(.ph-z) .ch-hb.pri{background:none;color:var(--ink);box-shadow:none}html:not(.ph-z) .ch-hb.ch-mo{order:10}}
 .hm-s.hm-x:is(:empty,:has(>#aph:empty:only-child)){display:none} /* çevrimiçi arkadaş vb. yokken boş kutu görünmesin (#aph = yönetici onay yer tutucusu) */
+/* Uygulamanın dış kabuğu ASLA kaymaz (2026-12-13, kullanıcı: “bir ayar değiştirince her şey yukarı kayıyor”): görünmez bir onay kutusu ya da
+   odaklanan bir öğe kabuğun dışına taşarsa tarayıcı overflow:hidden kutuyu da kaydırıyordu → clip kaydırılamaz. */
+#app>.shell{overflow:clip}

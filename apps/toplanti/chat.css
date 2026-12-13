@@ -410,7 +410,7 @@
 .tb-ed{display:flex;flex-direction:column;gap:2px;padding:12px;min-width:270px}
 .tb-r{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;cursor:pointer}.tb-r:hover{background:var(--sf)}
 .tb-r span{width:22px;text-align:center;font-family:var(--emo)}.tb-r b{flex:1;font-weight:500;font-size:14px}
-.tb-r input{position:absolute;opacity:0;pointer-events:none}
+.tb-r{position:relative}.tb-r input{position:absolute;opacity:0;pointer-events:none;left:0;top:0;width:1px;height:1px} /* konteyner .tb-r: yoksa görünmez kutu dış kabukta kalıyor, basınca bütün uygulamayı yukarı kaydırıyordu (2026-12-13) */
 .tb-r i{width:36px;height:21px;border-radius:99px;background:var(--sf2);position:relative;transition:background .2s;flex:none}
 .tb-r i::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:translate .22s var(--spring)}
 .tb-r input:checked+i{background:var(--acc)}.tb-r input:checked+i::after{translate:15px 0}

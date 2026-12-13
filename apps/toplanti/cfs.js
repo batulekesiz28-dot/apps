@@ -52,7 +52,8 @@ const CFS=(()=>{
     const LIS=new Map();/* lid → dinleyici */const PEND=[];/* iyimser yazmalar {id,ws,t} */
     const send=o=>{try{ws.send(JSON.stringify(o));return true}catch{return false}};
     function req(o,ms=15000){return new Promise((res,rej)=>{const i=++seq;o.i=i;const r={o,res,rej};
-      r.to=setTimeout(()=>{REQ.delete(i);rej(err('unavailable','Sunucuya ulaşılamadı'))},ms);REQ.set(i,r);if(ready)send(o);else OUT.push(i);conn()})}
+      r.to=setTimeout(()=>{REQ.delete(i);rej(err('unavailable','Sunucuya ulaşılamadı'))},ms);REQ.set(i,r);if(ready)send(o);else OUT.push(i);conn();
+      if(o.op==='write')setTimeout(()=>{if(REQ.get(i)===r&&ready)probe()},1500)})}
     function conn(){if(closed||ws&&ws.readyState<2)return;clearTimeout(timer);ready=false;
       let me;try{me=ws=new WebSocket(url)}catch{return later()}
       me.onopen=async()=>{if(ws!==me)return;let tok='';try{tok=(await opt.token?.())||''}catch{}
@@ -62,7 +63,7 @@ const CFS=(()=>{
           const ids=new Set(OUT.splice(0));for(const [k,r] of REQ)if(r.o.op!=='hi'&&(ids.has(k)||r.sent))ids.add(k);
           for(const k of [...ids].sort((a,b)=>a-b)){const r=REQ.get(k);if(r){r.sent=1;send(r.o)}}},rej:()=>{}});
         send({i,op:'hi',tok})};
-      me.onmessage=e=>{if(ws!==me)return;let m;try{m=JSON.parse(e.data)}catch{return}
+      me.onmessage=e=>{if(ws!==me)return;lastRx=Date.now();let m;try{m=JSON.parse(e.data)}catch{return}
         if(m.op==='snap'){const l=LIS.get(m.lid);if(l)l.srv(m);return}
         if(m.op==='resub'){resub();return}
         if(m.i<0){const l=LIS.get(-m.i);if(l&&m.r!==undefined){l.re=0;l.full(m.r)}else if(l&&m.err){
@@ -76,9 +77,23 @@ const CFS=(()=>{
       me.onerror=()=>{}}
     /* yeniden bağlanınca / sunucu uyanınca: bütün dinlemeler yeniden (cevap i=-lid → l.full) */
     function resub(){for(const l of LIS.values())if(l.on&&l.got)send({op:'listen',lid:l.lid,q:l.q,i:-l.lid})}
+    /* 💓 canlılık yoklaması (2026-12-13, kullanıcı: “mesajlar 2–10 sn geç geliyor, bazen sadece bildirim olarak geliyor”): telefonda uyku / ağ
+       değişimi / arka plandan sonra soket “açık” görünüp ölü kalabiliyordu (onclose hiç gelmez) → canlı mesaj gelmez, sadece push gelir;
+       gönderilen mesaj 15 sn zaman aşımına kadar bekler. Ekran açıkken sessiz geçen 20 sn'de bir, öne gelince, ağ/odak gelince ve bir yazma
+       1,5 sn'de onaylanmazsa kısa yoklama (ping); 3,5 sn'de cevap yoksa soket hemen kapatılıp yeniden kurulur (bekleyen yazmalar yeniden gider). */
+    let probing=null,lastRx=Date.now();
+    function kick(){const old=ws;ws=null;ready=false;for(const r of REQ.values())if(r.o.op!=='hi')r.sent=1;for(const [k,r] of REQ)if(r.o.op==='hi'||r.o.op==='ping'){clearTimeout(r.to);REQ.delete(k)}
+      try{old?.close()}catch{}retry=0;clearTimeout(timer);conn()}
+    function probe(ms=3500){if(closed)return Promise.resolve(false);if(probing)return probing;
+      if(!ws||ws.readyState>1){retry=0;conn();return Promise.resolve(false)}if(!ready||ws.readyState!==1)return Promise.resolve(false);
+      const me=ws,i=++seq;probing=new Promise(res=>{const to=setTimeout(()=>{REQ.delete(i);res(false)},ms);
+        REQ.set(i,{o:{op:'ping'},to,res:()=>{clearTimeout(to);res(true)},rej:()=>{clearTimeout(to);res(false)}});if(!send({i,op:'ping'})){clearTimeout(to);REQ.delete(i);res(false)}})
+        .then(ok=>{probing=null;if(!ok&&ws===me)kick();return ok});return probing}
+    const vis=()=>typeof document==='undefined'||document.visibilityState==='visible';
+    setInterval(()=>{if(!closed&&vis()&&ready&&Date.now()-lastRx>20e3)probe()},10e3);
     function later(){if(closed)return;clearTimeout(timer);const d=Math.min(10000,400*2**retry++)*(0.7+Math.random()*.6);timer=setTimeout(conn,d)}
-    if(typeof addEventListener==='function'){addEventListener('online',()=>{retry=0;if(!ws||ws.readyState>1)conn()});
-      addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(!ws||ws.readyState>1){retry=0;conn()}
+    if(typeof addEventListener==='function'){addEventListener('online',()=>{retry=0;if(!ws||ws.readyState>1)conn();else probe()});addEventListener('focus',()=>{if(ready&&Date.now()-lastRx>8e3)probe()});
+      addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(!ws||ws.readyState>1){retry=0;conn()}else if(ready&&Date.now()-lastRx>3e3)probe()
         /* arkadaki sekmede zamanlayıcı gecikmiş olabilir: jeton bitmek üzereyse hemen tazele */
         else if(ready&&hiTok&&tExp&&Date.now()>tExp-5*60e3)reauth(true)})}
     /* dinlemeye cevap: sunucu ilk sonucu (listen yanıtı) ya da farkları (snap) yollar */

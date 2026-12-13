@@ -12316,5 +12316,41 @@
     "text": "Gerçek arkadaş hesabıyla denenmedi (yerelde “Yaklaşan” bilgisini sonradan vererek aynı yol denendi)"
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:40:00+03:00",
+  "change": "Toplantı: Ayarlar'da bir anahtara basınca bütün sayfa yukarı kayıyordu, düzeldi. Mesajlar geç ya da sadece bildirim olarak geliyordu: bağlantı artık sürekli kontrol ediliyor, kopuksa birkaç saniyede yenileniyor.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ayarlar › Araç çubukları › Görüşme çubuğu anahtarına basınca uygulama 471px yukarı kayıyordu",
+    "fix": "Görünmez onay kutusu satırının içine alındı; dış kabuk artık hiç kaydırılamıyor (overflow:clip)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Bağlantı açık görünüp kopuk kalınca mesajlar gelmiyor (sadece bildirim), gönderilen 15 sn bekliyordu",
+    "fix": "Canlılık yoklaması: sessiz 20 sn'de, öne gelince, ağ gelince ve yazma 1,5 sn'de onaylanmazsa; 3,5 sn cevapsızsa yeniden bağlan. Sahte sunucu testinde 15 sn → 5 sn"
+   },
+   {
+    "app": "toplanti",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek sunucu ve telefonla denenmedi (sahte sunucuyla denendi)"
+   }
+  ]
  }
 ]

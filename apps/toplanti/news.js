@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.05',d:'13 Aralık 2026',t:'⚡ Mesajlar anında',items:[
+      ['⚡','Geciken mesajlar','Telefon uyuyup uyanınca ya da internet değişince bağlantı açık görünüp kopuk kalabiliyordu; mesajlar geç ya da sadece bildirim olarak geliyordu. Artık bağlantı birkaç saniyede kontrol edilip kendiliğinden yenileniyor, gönderdiğin mesaj da takılmıyor.'],
+      ['🛠️','Ayarlar kaymıyor','Ayarlar’da bir anahtarı (ör. Görüşme çubuğu) açıp kapatınca bütün sayfa yukarı kayıp yarım kalıyordu — düzeldi.']]},
     {v:'2026.12.13.04',d:'13 Aralık 2026',t:'🟢 Çevrimiçi arkadaşlar',items:[
       ['🟢','Ana ekranda görünüyor','“Çevrimiçi arkadaşlar” bölümü bazen boş bir kutu olarak kalıyordu (arkadaş bilgisi sayfa açıldıktan sonra geldiği için). Artık bilgi gelince kendiliğinden doluyor; kimse yoksa boş kutu da çıkmıyor.']]},
     {v:'2026.12.13.03',d:'13 Aralık 2026',t:'🌿 Sade ya da Zengin',items:[

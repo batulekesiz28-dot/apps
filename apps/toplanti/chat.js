@@ -74,7 +74,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const go=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload();else setTimeout(go,3e4)};go()}
   function fb(){return fbP||(fbP=(async()=>{const b='https://www.gstatic.com/firebasejs/10.12.2/',cf=await dbMode();
     if(!window.firebase)await loadJs(b+'firebase-app-compat.js');
-    await Promise.all([firebase.auth?0:loadJs(b+'firebase-auth-compat.js'),firebase.firestore||cf?0:loadJs(b+'firebase-firestore-compat.js'),cf&&typeof CFS==='undefined'?loadJs('cfs.js?v=20261212a'):0]);
+    await Promise.all([firebase.auth?0:loadJs(b+'firebase-auth-compat.js'),firebase.firestore||cf?0:loadJs(b+'firebase-firestore-compat.js'),cf&&typeof CFS==='undefined'?loadJs('cfs.js?v=20261213a'):0]);
     try{return firebase.app('toplanti')}catch{return firebase.initializeApp(FB,'toplanti')}})().catch(e=>{fbP=null;throw e}))}
   function db(){return dbP||(dbP=(async()=>{const app=await fb(),cf=await dbMode();
     if(cf){/* Cloudflare: Firestore'la aynı yüzey; firebase.firestore.FieldValue/Timestamp kullanan eski kod için kısayol */

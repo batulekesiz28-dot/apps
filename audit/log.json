@@ -12616,5 +12616,47 @@
     "text": "İlk hâldeki küçük takılma (genişlik geçişi) duruyor — kullanıcı bu hâli istedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-14T01:10",
+  "change": "Notlar › Program: öğrenme programı 6 aya indi (günde 3 saat, her gün, hedef kendi oyununu bitirmek).",
+  "scores": {
+   "notlar telefon": {
+    "before": null,
+    "after": null
+   },
+   "notlar masaüstü": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "48 haftalık program çok uzun ve yorucuydu; son aylarda aynı görevler tekrar ediyordu.",
+    "fix": "26 haftaya indi, tekrar eden günler çıktı, Pazar tampon gün oldu."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Bazı günlerde model ya da müzik hazır olmadan oyuna yerleştirme isteniyordu.",
+    "fix": "Sıralama düzeltildi: önce model/müzik, sonra yerleştirme."
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Denetçi (Playwright) bu bilgisayarda yok; telefon ve masaüstü görünümü uygulama içi tarayıcıda elle denendi, puan alınmadı."
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Videoların hâlâ yayında olup olmadığı kontrol edilmedi (eski programdakilerle aynı videolar)."
+   }
+  ]
  }
 ]

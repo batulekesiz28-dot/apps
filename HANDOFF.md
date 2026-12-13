@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı: Ray en eski hâline döndü)
-**Son commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl (`:hover` + genişlik geçişi). Yenilikler kutu düğmesi kaldı. KARARLAR “Toplantı Ray şeridi”.
+**Son güncelleme:** 2026-12-14 (Notlar öğrenme programı 6 ay)
+**Son commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4). Üretici `tools/ogrenme-programi/gen.js`; masaüstündeki “Öğrenme Programı.html” de güncellendi. KARARLAR “Öğrenme programı 6 ay”.
+**Önceki commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl (`:hover` + genişlik geçişi). Yenilikler kutu düğmesi kaldı. KARARLAR “Toplantı Ray şeridi”.
 **Önceki commit:** Ray hızlandırma (geri alındı).
 - **Açık:** GitHub Pages yayını df09b75 için kuyrukta takılı kaldı (40+ dk, iptal edilemedi); bu commit yeni yayın başlatır.
 **Önceki commit:** Ray v3 sıralı animasyon (ek 100).

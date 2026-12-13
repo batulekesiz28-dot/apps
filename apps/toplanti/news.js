@@ -11,7 +11,8 @@ const News=(()=>{
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
     {v:'2026.12.13.07',d:'13 Aralık 2026',t:'🪶 Akıcı kenar şeridi',items:[
-      ['🪶','Ray takılmıyor','Fareyi soldaki dar şeride götürünce liste artık takılmadan, yumuşakça açılıp kapanıyor.'],
+      ['🪶','Ray takılmıyor','Fareyi soldaki dar şeride götürünce liste yumuşakça açılıp kapanıyor; kapanırken yarım kalmıyor, içerik solarak geçiyor.'],
+      ['↔️','Widget’lar yer açıyor','Ray açılınca altında kalan widget’lar (saat vb.) sağa kayıyor, kapanınca geri geliyor.'],
       ['✨','Yenilikler düğmesi','Ana ekranda Yenilikler artık “Sesi dene”nin yanında bir düğme.']]},
     {v:'2026.12.13.06',d:'13 Aralık 2026',t:'⚙️ Daha sade Ayarlar',items:[
       ['🔎','Ayar ara','Ayarlar’ın en üstünde arama kutusu var: “kamera”, “bildirim”, “yedek” yaz, doğru sayfa gelsin. Enter’a basınca açılır.'],

@@ -278,14 +278,29 @@ const People=(()=>{
     $('.gms-f',bg).addEventListener('submit',e=>{e.preventDefault();save(inp.value)});bg.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
   setTimeout(()=>{gameTick();setInterval(gameTick,40e3)},9000);
   /* profil kartı: avatara tıklayınca büyür (fotoğraf, ad, kullanıcı adı, durum, oyun) */
-  /* Ray şeridi aç/kapa (2026-12-13): :hover yerine sınıf — .rx = geniş düzen, .ro = görünür (clip-path geçişi uikit.css). Kapanışta .ro düşer,
-     clip-path geçişi bitince .rx kalkar → kapanırken içerik dar düzene sıçramaz. Kısa geçişlerde (fare şeritten hızla geçip giderse) 40 ms bekler. */
-  (()=>{let tIn=0,tOut=0;const sbOf=e=>e.target?.closest?.('.sb');const on=()=>document.documentElement.classList.contains('ray')&&matchMedia('(min-width:641px)').matches;
-    const open=sb=>{clearTimeout(tOut);if(sb.classList.contains('ro'))return;sb.classList.add('rx');sb.offsetWidth;sb.classList.add('ro')};
-    const shut=sb=>{clearTimeout(tIn);if(!sb.classList.contains('rx'))return;sb.classList.remove('ro');clearTimeout(tOut);tOut=setTimeout(()=>{if(!sb.classList.contains('ro'))sb.classList.remove('rx')},RM()?0:320)};
-    document.addEventListener('pointerover',e=>{const sb=sbOf(e);if(!sb||!on()||sb.classList.contains('ro'))return;if(e.pointerType!=='mouse'){open(sb);return}clearTimeout(tIn);tIn=setTimeout(()=>open(sb),40)},true);
-    document.addEventListener('pointerout',e=>{const sb=sbOf(e);if(!sb||sb.contains(e.relatedTarget))return;clearTimeout(tIn);if(sb.classList.contains('rx'))shut(sb)},true);
-    document.addEventListener('pointerdown',e=>{const sb=document.querySelector('.sb.ro');if(sb&&!sb.contains(e.target))shut(sb)},true)})();
+  /* Ray şeridi aç/kapa (2026-12-13): :hover yerine sınıf — .rx = geniş düzen, .ro = görünür (clip-path geçişi uikit.css).
+     v2 (kullanıcı: “rayı düzelteyim derken içine etmişsin” — şerit kapalı ama içi geniş düzende takılı kalıyordu): pointerover/out yerine FARENİN KONUMU
+     (her pointermove'da kare başına bir kez): şeridin içindeyse aç, dışındaysa kapa. İçerik yeniden çizilince kaçan çıkış olayı artık önemsiz.
+     .rx kapanış geçişi bitince (transitionend) ya da en geç 420 ms sonra kalkar; her harekette de denetlenir → takılı kalamaz.
+     Açılınca şeridin altında kalan widget'lar şerit kadar sağa kayar (ray kapalıyken durdukları yer gibi), kapanınca geri gelir. */
+  (()=>{const RAIL=76,FULL=360;let tIn=0,closeAt=0,raf=0,px=-1,py=-1;
+    const H=document.documentElement,sbEl=()=>document.querySelector('.sb'),on=()=>H.classList.contains('ray')&&innerWidth>640&&!document.querySelector('.shell.sbx');
+    const wds=()=>[...document.querySelectorAll('.wd-l:not(.row):not(.dock)>.wd')];
+    const shiftW=go=>{for(const w of wds()){if(go){if(w.classList.contains('drag')||w.closest('.dragging'))continue;const r=w.getBoundingClientRect();if(r.left<FULL+12&&r.right>0)w.style.translate=(FULL-RAIL)+'px 0'}else w.style.translate=''}};
+    const open=sb=>{clearTimeout(tIn);if(sb.classList.contains('ro'))return;const was=sb.classList.contains('rx');sb.classList.add('rx');if(!was){sb.classList.add('rn');sb.offsetWidth;sb.classList.remove('rn')}/* geniş içerik 0'dan belirsin */sb.classList.add('ro');shiftW(true)};
+    const fin=sb=>{if(sb&&!sb.classList.contains('ro'))sb.classList.remove('rx')};
+    const shut=sb=>{clearTimeout(tIn);if(!sb||!sb.classList.contains('rx'))return;if(sb.classList.contains('ro')){sb.classList.remove('ro');closeAt=performance.now();shiftW(false);setTimeout(()=>fin(sb),RM()?0:420)}};
+    const busy=()=>!!document.querySelector('.ch-pop,.menu,.pm-bg,.sb .ch-pop');/* şeritten açılan menü açıkken kapanmasın */
+    function check(){raf=0;const sb=sbEl();if(!sb)return;if(!on()){if(sb.classList.contains('rx')){sb.classList.remove('ro','rx');shiftW(false)}return}
+      const r=sb.getBoundingClientRect(),edge=r.left+(sb.classList.contains('ro')?FULL:RAIL),inside=px>=r.left&&px<edge&&py>=r.top&&py<=r.bottom;
+      if(inside){if(!sb.classList.contains('ro')&&!tIn)tIn=setTimeout(()=>{tIn=0;if(px<r.left+(sb.classList.contains('ro')?FULL:RAIL))open(sb)},40)}
+      else{clearTimeout(tIn);tIn=0;if(sb.classList.contains('ro')&&!busy()&&!sb.matches(':has(:focus-visible)'))shut(sb)}
+      if(sb.classList.contains('rx')&&!sb.classList.contains('ro')&&performance.now()-closeAt>420)fin(sb)}
+    document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(check)},{passive:true});
+    document.addEventListener('transitionend',e=>{if(e.propertyName==='clip-path'&&e.target.classList?.contains('sb'))fin(e.target)});
+    H.addEventListener('pointerleave',()=>{px=py=-1;clearTimeout(tIn);tIn=0;const sb=sbEl();if(sb&&!busy())shut(sb)});
+    /* dokunmatik/kalem: şeride dokununca açılır, dışarı dokununca kapanır */
+    document.addEventListener('pointerdown',e=>{const sb=sbEl();if(!sb||!on())return;if(sb.contains(e.target)){if(e.pointerType!=='mouse')open(sb)}else if(sb.classList.contains('ro')&&!e.target.closest?.('.ch-pop,.menu'))shut(sb)},true)})();
   function pcard(u){if(!u)return;$('.pcard-bg')?.remove();const mine=u===me(),p=mine?ST.me:ST.prof.get(u);if(!mine)watchProf(u);const n=(mine?ST.me?.n:nameOf(u))||p?.n||Chat.nameIn?.(u)||'Yeni katılımcı',fr=ST.friends.get(u)?.s==='ok',gc=!mine&&Chat.canKick?.(u)?Chat.cur:'',gkd=gc&&Chat.kicked?.(u,gc);
     const st=mine?(p?.gm?'🎮 '+p.gm+' oynuyor':STN[ST.me?.st||'on']||'çevrimiçi'):seenTxt(u);
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');

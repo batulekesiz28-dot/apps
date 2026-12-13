@@ -12504,5 +12504,35 @@
     "fix": "Hızlı işlemler satırında kutu düğme."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:59",
+  "change": "Toplantı: soldaki şerit artık takılı kalmıyor, içerik yumuşakça solarak açılıp kapanıyor; açılınca altındaki widget'lar sağa kayıyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ray şeridi kapanınca içi geniş düzende kalıp yarım yazılar görünüyordu.",
+    "fix": "Fare konumuna bakılıyor, içerik kapanırken soluyor, en geç 0,4 sn'de dar düzene dönüyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ray açılınca widget'ların üstünü kapatıyordu.",
+    "fix": "Altında kalan widget'lar şerit kadar sağa kayıyor."
+   }
+  ]
  }
 ]

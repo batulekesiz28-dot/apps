@@ -66,3 +66,8 @@ html[data-motion=off] .wd-tm i,html[data-motion=off] .wd-wi{animation:none}
 .wd-l.dock{position:static;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:12px;max-width:640px;margin:28px auto 0;padding:0;pointer-events:auto;z-index:auto}
 .wd-l.dock .wd{position:relative;left:auto;top:auto;cursor:default;touch-action:auto}
 .wd-l.dock .wd::before{display:none}
+
+/* Ray açılınca şeridin altındaki widget'lar sağa kayar (people.js shiftW) — sadece translate, yumuşak */
+html.ray .wd-l:not(.row) .wd:not(.drag){transition:translate .34s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){html.ray .wd-l:not(.row) .wd{transition:none}}
+html[data-motion=off].ray .wd-l:not(.row) .wd{transition:none}

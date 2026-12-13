@@ -117,6 +117,11 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
   html.ray .sb:is(.rx,:has(:focus-visible),.pin){width:360px}
   html.ray .sb:is(.ro,:has(:focus-visible),.pin){clip-path:inset(0 -90px 0 0);box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
   html.ray .sb.rx:not(.ro) .sb-l{overflow:hidden} /* kapanırken kaydırma çubuğu belirmesin */
+  /* içerik çapraz geçiş: açılırken geniş düzen perdeyle birlikte belirir, kapanırken perde kapanmadan solar (yarım kesik yazı görünmez),
+     perde kapanınca dar şerit simgeleri yumuşakça gelir */
+  html.ray .sb>*{transition:opacity .18s cubic-bezier(.32,.72,0,1)}
+  html.ray .sb.rx:not(.ro):not(:has(:focus-visible)):not(.pin)>*{opacity:0;transition-duration:.14s}
+  html.ray .sb.rn>*{transition:none!important}
   html.ray .sb:not(.rx):not(:has(:focus-visible)):not(.pin)>:not(.sb-h,.sb-l,.sb-ft){display:none}
   html.ray .sb:not(.rx):not(:has(:focus-visible)):not(.pin) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
   html.ray .sb:not(.rx):not(:has(:focus-visible)):not(.pin) .sb-h>:is(.sb-ti,.sb-x){display:none}

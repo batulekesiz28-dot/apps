@@ -12255,5 +12255,41 @@
     "text": "Görüşme adası “Her düğmeye bas” sırasında sohbet başlığı düğmelerinin üstüne biniyor (önceden de vardı)"
    }
   ]
+ },
+ {
+  "at": "2026-12-13T21:40:00+03:00",
+  "change": "Toplantı telefonda artık varsayılan olarak Sade görünümde (WhatsApp gibi: düz arka plan, süs ve şerit yok). İsteyen + menüsünden “Zengin görünüm”e basıp eski dolu hâline dönebilir; Ayarlar › Kişiselleştir'de de seçilebiliyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Telefonda hareketli arka plan, mini karakter, widget, arama çubuğu ve kartlar listeyi kalabalıklaştırıyordu",
+    "fix": "Sade görünümde gizli (Zengin'de açık)"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sohbet başlığında mavi kare arama düğmesi ve ortada duran ⋯",
+    "fix": "Sadede düz simgeler, ⋯ en sağda"
+   },
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "open",
+    "text": "Görüşme adası “Her düğmeye bas” sırasında sohbet başlığı düğmelerinin üstüne biniyor (önceden de vardı)"
+   }
+  ]
  }
 ]

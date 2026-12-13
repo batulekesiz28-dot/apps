@@ -2,7 +2,7 @@
 <html lang="tr" data-keep-dark data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script>(()=>{const H=document.documentElement;let u='md3';try{const t=JSON.parse(localStorage.getItem('toplanti:theme')||'{}')||{};u=t.ui||'md3'}catch{}if(!['md3','retro','piksel','terminal'].includes(u))u='md3';try{if(localStorage.getItem('toplanti:ray')!=='0')H.classList.add('ray')}catch{}H.dataset.lkUi=u;H.classList.add(u==='md3'?'md3':'uk')})()</script>
+<script>(()=>{const H=document.documentElement;let u='md3';try{const t=JSON.parse(localStorage.getItem('toplanti:theme')||'{}')||{};u=t.ui||'md3';if(t.ph==='z')H.classList.add('ph-z')}catch{}if(!['md3','retro','piksel','terminal'].includes(u))u='md3';try{if(localStorage.getItem('toplanti:ray')!=='0')H.classList.add('ray')}catch{}H.dataset.lkUi=u;H.classList.add(u==='md3'?'md3':'uk')})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="application-name" content="Toplantı">
 <title>Toplantı</title>
@@ -402,7 +402,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="widgets.css?v=20261213i">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261213a">
+<link rel="stylesheet" href="people.css?v=20261213c">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -430,8 +430,8 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212a"></script>
 <script src="lookfx.js?v=20261213b"></script>
-<script src="look.js?v=20261213a"></script>
-<script src="news.js?v=20261213b"></script>
+<script src="look.js?v=20261213b"></script>
+<script src="news.js?v=20261213c"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
@@ -439,11 +439,11 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
-<script src="pets.js?v=20261222f"></script>
+<script src="pets.js?v=20261222g"></script>
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261220g"></script>
+<script src="people.js?v=20261220h"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -457,6 +457,10 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="steam.js?v=20261216a"></script>
 <script src="material.js?v=20261216a"></script>
 <script src="anim.js?v=20261212a"></script>
+<script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if(!b)return;const z=!document.documentElement.classList.contains('ph-z');try{Chat.closePop?.()}catch{}
+  try{Look.set({ph:z?'z':''})}catch{}try{toast(z?'Zengin görünüm açık — + menüsünden sadeye dönebilirsin':'Sade görünüm açık')}catch{}});
+</script>
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;

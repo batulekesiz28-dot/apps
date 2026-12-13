@@ -89,7 +89,7 @@ const Look=(()=>{
   const cbgMap=()=>{const m=get('toplanti:chatbg',{});return m&&typeof m==='object'?m:{}};
   function eff(fn){if(!OVR)return fn();const keep=cfg;cfg={...cfg,...OVR};try{return fn()}finally{cfg=keep}}
   function apply(){eff(apply0)}
-  function apply0(){const P=pre(),acc=cfg.acc||P[3],f=dayF(),root=document.documentElement,st=root.style;
+  function apply0(){const P=pre(),acc=cfg.acc||P[3],f=dayF(),root=document.documentElement,st=root.style;root.classList.toggle('ph-z',cfg.ph==='z');
     /* parlaklık: yazıya filtre KOYMADAN; parlatma beyaza en çok %9 karışır (eskiden %27 → %130'da sayfa bembeyaz/gri oluyordu, 2026-12-10) — (html'e filter yazıları bulanıklaştırıyordu) — zemin renkleri + hareketli katman */
     const B=Math.max(.7,Math.min(1.3,cfg.br||1)),bri=h=>Math.abs(B-1)<.01?h:mix(h,B<1?'#000000':'#FFFFFF',B<1?(1-B)*1.4:(B-1)*.3);
     const bgD=P[2],bgL=mix('#F4F5F9',acc,.07),bg=bri(mix(bgD,bgL,f)),bg2=bri(mix(mix(bgD,'#ffffff',.04),'#FFFFFF',f)),ink=B<.99?mix(mix('#F3F4F8','#14161B',f),'#000000',(1-B)*.5):mix('#F3F4F8','#14161B',f);
@@ -388,6 +388,7 @@ const Look=(()=>{
   function paintSet(el){fontPreviews();uiPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set" data-t="${LT}">
       <nav class="lk-nav" role="tablist">${NAV.map(([k,n,e])=>`<button type="button" role="tab" data-lk="go" data-v="${k}" aria-selected="${LT===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</nav>
       <div class="lk-body"><aside class="lk-side">${secPrev(1)}<button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma bırak</button></aside><div class="lk-main">
+      ${sec('st','Telefon görünümü',segOf('ph',[['','Sade'],['z','Zengin']]),'<p class="lk-how">Sade: WhatsApp gibi — düz arka plan, sadece sohbet listesi; mini karakter, widget ve hareketli arka plan telefonda gizli. Zengin: hepsi açık. Bilgisayarı etkilemez.</p>')}
       ${sec('st','Arayüz stili',secUI(),'<p class="lk-how">Bütün uygulamanın biçimi: düğmeler, kartlar, mesaj balonları, menüler, yazı tipi ve hareket. Renk teması ve gece/gündüz her stilde çalışır.</p>')}
       ${sec('st','Hazır stiller',secPack(),'<p class="lk-how">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra diğer sekmelerden ince ayar yapabilirsin.</p>')}
       ${sec('rk','Tema',secTheme())}${sec('rk','Gece / gündüz',secMode())}
@@ -409,7 +410,7 @@ const Look=(()=>{
     if(k==='aufile'){auFiles(t.files);t.value=''}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v,...favRestore(v)});else if(k==='fsh'){set({fsh:v});if(v)put('toplanti:fshat',Date.now())}else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx'){set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});favSnap()}else if(k==='a0'){set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});favSnap()}
+    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v,...favRestore(v)});else if(k==='fsh'){set({fsh:v});if(v)put('toplanti:fshat',Date.now())}else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb'||k==='ph')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx'){set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});favSnap()}else if(k==='a0'){set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});favSnap()}
     else if(k==='fav')favToggle(v);
     else if(k==='rnd'){const all0=[...(window.LookFX?FX:[]),...ANIM.slice(1)],fv=all0.filter(x=>favs().includes(x[0])),all=fv.length>1?fv:all0,pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:'',...favRestore(a)})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
     else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='aup'){if(AU.el){AU.el.paused?AU.el.play().catch(()=>{}):AU.el.pause()}}else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}

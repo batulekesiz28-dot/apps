@@ -451,3 +451,16 @@ html.ray .sb:not(:hover):not(:focus-within):not(.pin) .sb-h>.sb-ib+.sb-ib{margin
   .sb-join:not([hidden]){padding-top:4px}
 }
 html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none}
+
+/* 📱 Sade görünüm — telefonda VARSAYILAN (2026-12-13c, kullanıcı: “daha sade, isteyen şimdiki gibi isteyen sade seçsin, WhatsApp gibi”).
+   Zengin = html.ph-z (look.js cfg.ph='z'; + menüsü “Zengin görünüm” ya da Kişiselleştir › Stil › Telefon görünümü). Bilgisayarı etkilemez.
+   Sadede gizli: hareketli arka plan (düz tema rengi), mini karakterler (pets.js çizmeyi de bırakır), Google/YouTube çubuğu, widget şeridi,
+   “Yaklaşan” kartları (yönetici onay kartı kalır), “Yeni liste” çipi, başlık altındaki küçük yazı. */
+.pm .pm-ph{display:none}
+@media (max-width:760px){
+  .pm .pm-ph{display:flex}
+  html:not(.ph-z) :is(#lkbg,#lkfxl,.mk,.mbar-sb,.wd-l,.sb-up:not(.sb-ap),.sb [data-p=cfnew],.sb-ti small){display:none!important}
+  html:not(.ph-z) body{background:var(--bg)}
+  html:not(.ph-z) .sb-ti b{font-size:22px;letter-spacing:-.01em}
+}
+@media (max-width:760px){html:not(.ph-z) .ch-hb.pri{background:none;color:var(--ink);box-shadow:none}html:not(.ph-z) .ch-hb.ch-mo{order:10}}

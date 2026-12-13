@@ -720,7 +720,8 @@ const Pets=(()=>{
   /* ── kare döngüsü ── */
   let run=0,lastT=0;
   /* hub'da arkadaki sekmeyken (çerçeve gizli) çizme — telefonda boşa işlemci yiyordu; 0,7 sn'de bir bakar */
-  const away=()=>{try{const f=window.frameElement;return !!f&&(f.hidden||!f.getClientRects().length)}catch{return false}};
+  const away0=()=>{try{const f=window.frameElement;return !!f&&(f.hidden||!f.getClientRects().length)}catch{return false}},away=()=>sade()||away0();
+  /* telefonda Sade görünüm: karakterler gizli → çizme */const sade=()=>!document.documentElement.classList.contains('ph-z')&&matchMedia('(max-width:760px)').matches;
   function frame(now){run=0;if(document.hidden)return;if(away()){run=setTimeout(()=>{run=0;kick()},700);return}const rm=RM(),dt=Math.min(.05,(now-(lastT||now))/1000)||0;lastT=now;const s=scope(),k=KS(),t=now/1000;let any=false;const LN={};
     for(const p of L){const vis=showing(p,s);let n=LIVE.get(p.id);
       if(!vis){if(n){n.el.hidden=true;n.away=1}continue}
@@ -838,7 +839,7 @@ const Pets=(()=>{
   function preview(cv,getSp){const n={r:{...RIG0},W:{},face:1,vx:0,ph:0,amp:0,P:[],food:null,bf:null,drag:null,fall:null,bl:{nx:0,t0:-1,dbl:0},et:{nx:0,t0:-1,s:1},tf:{nx:0,t0:-1},sw:0,k:1,x:0,y:0,plan:[],cur:null,ov:null};
     const SEQ=()=>[H('stand',1900,'look'),H('stand',1800,'wave'),H('stand',1200,'happy'),H('sit',900),H('sit',2800,'groom'),H('stand',2000,'stretch',{rs:.6}),H('stand',3200,'dance'),H('stand',2100,'hop'),{k:'turn',pose:'stand',d:520}];
     let last=0,raf=0;const c=cv.getContext('2d');
-    let dead=0;const step=now=>{if(!cv.isConnected||dead)return;if(away()||!cv.getClientRects().length){setTimeout(()=>{if(!dead)raf=requestAnimationFrame(step)},700);return} /* görünmüyorsa çizme */raf=requestAnimationFrame(step);const dt=Math.min(.05,(now-(last||now))/1000)||0;last=now;const sp=getSp(),p={s:sp,e:1,h:0,m:1,zz:0},rm=RM();
+    let dead=0;const step=now=>{if(!cv.isConnected||dead)return;if(away0()||!cv.getClientRects().length){setTimeout(()=>{if(!dead)raf=requestAnimationFrame(step)},700);return} /* görünmüyorsa çizme */raf=requestAnimationFrame(step);const dt=Math.min(.05,(now-(last||now))/1000)||0;last=now;const sp=getSp(),p={s:sp,e:1,h:0,m:1,zz:0},rm=RM();
       if(!n.cur||now-n.cur.t0>=n.cur.d){if(!n.plan.length)n.plan=SEQ();const s=n.plan.shift();s.t0=now;if(s.k==='turn')n.face=-n.face;if(s.a==='look')s.lk={x:0,y:0,nx:now};if(s.a==='happy')hearts(n,2);if(s.a==='dance'){s.nt=0;s.fl=now}n.cur=s}
       const W=n.W,s=n.cur;Object.assign(W,RIG0);pose(W,s.pose||'stand');if(s.a)act(W,n,p,s,clamp((now-s.t0)/s.d,0,1),now,rm,1);rig(n,W,dt,rm);if(!rm)parts(p,n,dt,now,rm);
       const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||156,h=cv.clientHeight||132;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
@@ -924,7 +925,8 @@ const Pets=(()=>{
     if(HX.test(j.scarf||''))c.f=j.scarf;
     return{s:{k,c,hs,gl:!!j.glasses,ht:HX.test(j.hat||'')?j.hat:'',sf:HX.test(j.scarf||'')},n,ai:true}}
   /* ── dışa ── */
-  function create(sc,code){editor({sc,code})}
+  /* Sade görünümde karakter gizli → eklemek isteyen için Zengin'e geç (yoksa eklediği karakteri göremez) */
+  function create(sc,code){if(sade()){try{Look.set({ph:'z'});toast?.('Mini karakterler için Zengin görünüme geçildi')}catch{}}editor({sc,code})}
   function mount(){kick()}
   /* mesaj gidince kulak diker (recap.js gibi Chat.onSend sarılır) */
   if(typeof Chat!=='undefined'&&!Chat.__mk){const o=Chat.onSend;Chat.onSend=(k,m)=>{try{setTimeout(hopAll,60)}catch{}return o?.(k,m)};Chat.__mk=1}

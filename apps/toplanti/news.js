@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.03',d:'13 Aralık 2026',t:'🌿 Sade ya da Zengin',items:[
+      ['🌿','Sade görünüm (telefonda varsayılan)','WhatsApp gibi: düz arka plan, sadece sohbet listesi; hareketli arka plan, mini karakter, widget ve arama çubuğu telefonda gizli. Sohbetin üstünde düz simgeler.'],
+      ['✨','İstersen Zengin','Şimdiki dolu hâli isteyen + › “Zengin görünüm”e basar (geri dönmek için “Sade görünüm”). Ayarlar › Kişiselleştir › Stiller › Telefon görünümü’nde de var. Bilgisayarı etkilemez.']]},
     {v:'2026.12.13.02',d:'13 Aralık 2026',t:'💬 Telefonda sade düzen',items:[
       ['🧭','Alt çubuk','Telefonda sekmeler artık en altta: Sohbetler · Arkadaşlar · Ayarlar — tek elle ulaşılıyor.'],
       ['📹','Yüzen düğme','Yeni toplantı sağ alttaki yuvarlak düğmede; koda katılmak için üstteki + › Kodla katıl.'],

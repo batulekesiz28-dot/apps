@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.13.06',d:'13 Aralık 2026',t:'⚙️ Daha sade Ayarlar',items:[
+      ['🔎','Ayar ara','Ayarlar’ın en üstünde arama kutusu var: “kamera”, “bildirim”, “yedek” yaz, doğru sayfa gelsin. Enter’a basınca açılır.'],
+      ['💬','Her sayfa ne işe yarıyor','Her ayar sayfasının başında tek cümlelik açıklama var. Uzun teknik yazılar kısaldı.'],
+      ['🎚️','Gelişmiş ayarlar kapalı','Ses’teki uzman ayarlar (stüdyo ses, yankı, ses kalitesi…) “Gelişmiş ayarlar”ın altında; çoğu kişinin açmasına gerek yok.'],
+      ['🚪','Atılınca grup görünmez','Bir gruptan çıkarılan kişiye artık “Bu gruptan çıkarıldın” ekranı çıkmıyor; grup listesinden tamamen kalkıyor. Ancak yönetici geri alıp yeniden davet ederse girebilir.'],
+      ['👤','Yeni hesap eski grupları görmez','Aynı cihazda başka bir hesapla giriş yapınca önceki hesabın grupları ona geçmiyor; sadece davet edildiği gruplar görünür.']]},
     {v:'2026.12.13.05',d:'13 Aralık 2026',t:'⚡ Mesajlar anında',items:[
       ['⚡','Geciken mesajlar','Telefon uyuyup uyanınca ya da internet değişince bağlantı açık görünüp kopuk kalabiliyordu; mesajlar geç ya da sadece bildirim olarak geliyordu. Artık bağlantı birkaç saniyede kontrol edilip kendiliğinden yenileniyor, gönderdiğin mesaj da takılmıyor.'],
       ['🛠️','Ayarlar kaymıyor','Ayarlar’da bir anahtarı (ör. Görüşme çubuğu) açıp kapatınca bütün sayfa yukarı kayıp yarım kalıyordu — düzeldi.']]},

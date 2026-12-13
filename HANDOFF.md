@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Tema/arayüz eşitleme anlık)
-**Son commit:** Hub ayar eşitlemesi anlık: girişte `HubPrefLive(fs)` → hemen sync + `hub/prefs-hub` onSnapshot (önceden ilk deneme girişten önce boşa gidiyor, 90 sn bekliyordu); `appshell:world`/`wrand` da eşitleniyor (gelen dünya `Worlds.set`). Sahte bulutla iki tarayıcıda denendi, gerçek Firebase ile değil.
+**Son güncelleme:** 2026-12-13 (Toplantı: atılan/yeni hesap grupları + Ayarlar sade)
+**Son commit:** Toplantı: atılan kişiye “çıkarıldın” ekranı yok, grup listeden kalkar (`kicked`/`Chat.onKicked`); başka hesap aynı cihazda açılınca eski grup listesi silinir (`acctCheck`); Ayarlar'da “Ayar ara”, sayfa açıklaması, kapalı “Gelişmiş ayarlar”. Ayrıntı apps/toplanti/CLAUDE.md ek 96.
+- **Açık:** Hesap değişimi gerçek Firebase girişiyle denenmedi. Atılma engeli sunucu kuralında yok (sadece uygulamada).
+**Önceki commit:** Hub ayar eşitlemesi anlık (`HubPrefLive`), arayüz dünyası da eşitleniyor.
 **Önceki commit:** Hub'da uygulama gizleme: sağ tık › Gizle (`setHidden`, `appshell:hidden`, PrefSync).
 **Önceki commit:** Ayarlar'da anahtara basınca uygulama yukarı kayıyordu (`.tb-r` relative + `.shell` clip); mesaj gecikmesi/sadece bildirim → cfs.js canlılık yoklaması (`probe/kick`, ek 95).
 - **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.

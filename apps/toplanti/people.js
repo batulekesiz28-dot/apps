@@ -60,7 +60,7 @@ const People=(()=>{
 
   /* ── giriş ── */
   const watchList=()=>{const r=Chat.rooms().filter(x=>!x.c.startsWith('dm:'));[...r.filter(x=>pinK(x.c)),...r.filter(x=>!pinK(x.c)).slice(0,15)].forEach(x=>Chat.watch(x.c,25))};
-  async function start(){Chat.info=info;Chat.call=call;Chat.onTrack=c=>{ungone(c);(ST.tk||(ST.tk={}))[c]=Date.now();if(ST.user)cloudTrack(c);else if(/^[A-Z0-9]{6}$/.test(c)){const p=lsg('toplanti:cpend',[])||[];if(!p.includes(c))lss('toplanti:cpend',[c,...p].slice(0,40))}};watchList();
+  async function start(){Chat.info=info;Chat.call=call;Chat.onKicked=(c,open)=>{Chat.forget(c);bury(c);cloudForget(c);if(open)toast('Bu gruba artık erişimin yok')};Chat.onTrack=c=>{ungone(c);(ST.tk||(ST.tk={}))[c]=Date.now();if(ST.user)cloudTrack(c);else if(/^[A-Z0-9]{6}$/.test(c)){const p=lsg('toplanti:cpend',[])||[];if(!p.includes(c))lss('toplanti:cpend',[c,...p].slice(0,40))}};watchList();
     try{const app=await Chat.fb();await Chat.db();ST.auth=app.auth();
       if(window.TP_DENETIM){onUser(null);return} /* denetim: gerçek hesap kullanılmaz, misafir gibi */
       ST.auth.getRedirectResult().catch(authErr);ST.auth.onAuthStateChanged(onUser)}
@@ -189,7 +189,11 @@ const People=(()=>{
         AP.greqs=AP.greqs.filter(x=>x.u!==u);apMerge();toast(`${r.n} (misafir) ${ok?'onaylandı ✓':'reddedildi'}`);return}
       if(ok){const bt=f.batch();bt.set(f.collection('toplanti_ok').doc(u),{n:(r?.n||'').slice(0,60),at:FSV().serverTimestamp()});bt.delete(f.collection('toplanti_req').doc(u));await bt.commit();toast(`${r?.n||'Hesap'} onaylandı ✓`)}
       else{await f.collection('toplanti_req').doc(u).update({s:'no'});toast(`${r?.n||'Hesap'} reddedildi`)}}catch(e){if(b)b.disabled=false;toast('Yapılamadı: '+(e.code||e.message))}}
-  function startUser(u){Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
+  /* başka hesap bu cihazda açılınca önceki hesabın grupları/özel sohbetleri ona geçmesin (2026-12-13, kullanıcı: “yeni birisi önceki gruplara
+     giremez, ancak davetle”). Eskiden cihazın ilk eşitlemesi yerel listeyi yeni hesabın bulutuna yüklüyordu. */
+  function acctCheck(id){const prev=lsg('toplanti:acct','');if(prev!==id)lss('toplanti:acct',id);if(!prev||prev===id)return;
+    Chat.rooms().forEach(r=>Chat.forget(r.c));for(const k of ['toplanti:rooms','toplanti:csync','toplanti:cseen','toplanti:cpend','toplanti:gone','toplanti:dmhide'])try{localStorage.removeItem(k)}catch{}ST.cset=null}
+  function startUser(u){acctCheck(u.uid);Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{clStart(f,u);
       ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();if(ST.me&&!ST.stmS){ST.stmS=1;setTimeout(()=>window.Steam?.sync?.(),2500)}
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}

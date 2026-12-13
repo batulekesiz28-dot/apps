@@ -402,7 +402,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="widgets.css?v=20261213i">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261213f">
+<link rel="stylesheet" href="people.css?v=20261213g">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -431,11 +431,11 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261212a"></script>
 <script src="lookfx.js?v=20261213b"></script>
 <script src="look.js?v=20261213b"></script>
-<script src="news.js?v=20261213e"></script>
+<script src="news.js?v=20261213f"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="chat.js?v=20261220u"></script>
+<script src="chat.js?v=20261220v"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -443,7 +443,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261220i"></script>
+<script src="people.js?v=20261220j"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -1252,6 +1252,13 @@ function settings(tab){SH.tab=tab||SH.tab;$('.sh-bg')?.remove();const bg=documen
 function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;outAnim(bg)}
 /* ayarlar sayfası (#ayarlar[/sekme]) — Teams'in Ayarlar'ı gibi sağ bölmede, solda sekmeler; görüşmedeyken aynı ayarlar pencere olarak açılır */
 const SHT_MAIN=['kis','ses','gor','bil','hes'];
+/* 2026-12-13 sadeleştirme (kullanıcı: “ayarlar sade, kolay erişilebilir, herkes ne olduğunu anlasın”): her sayfanın başında tek cümle ne işe yaradığı (SHD),
+   üstte “Ayar ara” (SHK anahtar kelimeleri → sekme), Ses'te uzman ayarlar kapalı “Gelişmiş ayarlar” altında (SH.adv). */
+const SHD={kis:'Renkler, arka plan, yazı tipi ve açılış animasyonu.',ses:'Mikrofonun, hoparlörün ve karşı tarafın seni nasıl duyduğu.',bil:'Mesaj ve arama gelince nasıl haber verileceği.',gor:'Kameran ve görüntü kalitesi.',ekr:'Ekranını paylaşırken akıcılık ve netlik.',alt:'Konuşulanları yazıya çevirme ve dil.',kay:'Görüşmeyi kendi bilgisayarına kaydetme.',cz:'Paylaşılan ekranın üstüne çizim.',bag:'İnternet bağlantısı ve sunucu ayarları.',hes:'Adın, fotoğrafın, durumun ve giriş/çıkış.',eng:'Engellediğin kişiler.',yed:'Sohbetlerini ve ayarlarını yedekleme.',stm:'Steam hesabını bağlama.',reh:'Uygulamayı adım adım tanı.'};
+const SHK={kis:'tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
+const stFold=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+function stFind(q){const n=$('.st-n');if(!n)return[];const f=stFold(q).trim(),hits=[];$$('[data-sht]',n).forEach(b=>{const k=b.dataset.sht,t=SHT.find(x=>x[0]===k),ok=!f||stFold(t[1]+' '+(SHK[k]||'')+' '+(SHD[k]||'')).includes(f);b.hidden=!ok;if(ok)hits.push(b)});
+  n.classList.toggle('srch',!!f);let e=$('.st-q0',n);if(f&&!hits.length){if(!e){e=document.createElement('p');e.className='st-q0';n.append(e)}e.textContent='Sonuç yok'}else if(e)e.outerHTML='';return hits}
 const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildirimler','bell'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user'],['eng','Engellenenler','ban'],['yed','Yedekleme','dl'],['stm','Steam','game'],['reh','Rehber','book']];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-shm]');if(!b)return;const n=b.closest('.st-n'),on=!n.classList.contains('mo');SH.more=on;n.classList.toggle('mo',on);b.setAttribute('aria-expanded',String(on));b.querySelector('span').textContent=on?'Daha az':'Daha fazla';b.querySelector('b').textContent=on?'−':'+'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ub]');if(!b)return;e.preventDefault();People.unblock?.(b.dataset.ub)});
@@ -1259,9 +1266,12 @@ document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng'
 function setPage(tab){SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
   /* 2026-12-12 sadeleştirme (kullanıcı: “karışık olanları gider, herkes anlasın”): sık kullanılan 5 sekme görünür, gerisi “Daha fazla”nın altında */
   const bt=([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`,more=SH.more||!SHT_MAIN.includes(SH.tab);
-  People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}
+  People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}
     <button class="st-mo" data-shm aria-expanded="${more}"><span>${more?'Daha az':'Daha fazla'}</span><b aria-hidden="true">${more?'−':'+'}</b></button>${SHT.filter(x=>!SHT_MAIN.includes(x[0])).map(bt).join('')}</nav>
-    <div class="st-c"><h1 id="stH"></h1><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
+    <div class="st-c"><h1 id="stH"></h1><p class="st-d" id="stD"></p><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
+document.addEventListener('input',e=>{if(e.target.id==='stq')stFind(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id!=='stq')return;if(e.key==='Enter'){const h=stFind(e.target.value);if(h[0]){e.target.value='';stFind('');h[0].click()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';stFind('')}});
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('st-advd'))SH.adv=e.target.open},true);
 /* görüşme dışında ayarlar sayfasında mikrofon/kamera önizlemesi (sayfadan çıkınca kapanır) */
 async function stPrev(){if(C.in||!SH.page)return;
   if(SH.tab==='ses'&&!L.raw){ensureCtx();await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon')});devPaint()}
@@ -1272,28 +1282,28 @@ function shAnim(){const b=$('#shb');if(!b||SH.lastA===SH.tab+'|'+!!$('.st-p'))re
   [...b.children].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:360,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
   const h=$('#stH');if(h)h.animate([{opacity:0,translate:'-8px 0'},{opacity:1,translate:'0 0'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[data-sht]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sht===SH.tab));clearTimeout(SH.t);
-  const pg=!!$('.st-p');if(pg){$('#stH').textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';if(location.hash!=='#ayarlar/'+SH.tab)history.replaceState(null,'','#ayarlar/'+SH.tab);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
+  const pg=!!$('.st-p');if(pg){$('#stH').textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';$('#stD').textContent=SHD[SH.tab]||'';if(location.hash!=='#ayarlar/'+SH.tab)history.replaceState(null,'','#ayarlar/'+SH.tab);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
   if(SH.tab==='ses'){const music=S.aq==='music';
     b.innerHTML=`<label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
       <div class="meter" style="margin-top:10px" aria-hidden="true"><i id="shMeter"></i></div>
       <label class="lb" for="ss">Hoparlör</label><select class="in" id="ss" data-dev="spk" ${'setSinkId' in HTMLMediaElement.prototype?'':'disabled'}></select>
       <span class="lb">Gürültü engelleme</span><div class="seg" role="group" aria-label="Gürültü engelleme">${NSM.map(([k,n])=>`<button data-ns="${k}" aria-pressed="${S.ns===k}">${n}</button>`).join('')}</div><p class="hint" id="nsH2"></p>
       <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
-      <p class="hint">%100'ün üstü herkesi yükseltir (en çok %300) — kulaklıkla kullan, hoparlörde yankı yapabilir. Tek kişiyi yükseltmek için görüşmede Kişiler panelindeki çubuk.</p>
-      <h3 class="st-adv">Gelişmiş</h3>
-      <div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Tek dokunuşla yayın kalitesi: yapay zekâ gürültü temizliği, kelime aralarında oda yankısını kısma (ses “odada” değil “ağzının dibinde” gelir), yakın mikrofon sıcaklığı, parlak ve net üst sesler, “s/ş” yumuşatma, radyo seviyesi. Karşındaki seni yanındaymışsın gibi duyar. En iyi sonuç için kulaklık kullan.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
-      <div class="opt"><div><b>Önce / sonra dinle</b><small>5 saniye konuş: önce mikrofonunun ham sesi, sonra karşı tarafa giden işlenmiş ses çalar — farkı kendin duy.</small></div><button class="btn sm" data-a="abt" id="abB">Karşılaştır</button></div>
-      <div class="opt"><div><b>🎧 360° ses</b><small>Herkesin sesi ekrandaki yerinden gelir: soldaki soldan, sağdaki sağdan. Kalabalık görüşmede kimin konuştuğunu kulağınla ayırırsın. Kulaklıkla gerçek 3B.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
+      <p class="hint">Herkesin sesini kısar ya da açar. %100'ün üstünü kulaklıkla kullan.</p>
+      <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, karşı tarafın duyacağı sesi dinle.</small></div><button class="btn sm" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
+      <details class="st-advd"${SH.adv?' open':''}><summary>Gelişmiş ayarlar<small>Çoğu kişinin değiştirmesi gerekmez</small></summary>
+      <div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Sesin radyodaki gibi temiz ve yakın gelir. En iyisi kulaklıkla.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
+      <div class="opt"><div><b>Önce / sonra dinle</b><small>Ham sesinle temizlenmiş sesini art arda dinle.</small></div><button class="btn sm" data-a="abt" id="abB">Karşılaştır</button></div>
+      <div class="opt"><div><b>🎧 360° ses</b><small>Soldaki kişi soldan, sağdaki sağdan duyulur. Kulaklıkla.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
       <span class="lb">Yankı önleme</span><div class="seg" role="group" aria-label="Yankı önleme">${ECM.map(([k,n])=>`<button data-ec="${k}" aria-pressed="${S.ec===k}">${n}</button>`).join('')}</div><p class="hint" id="ecH"></p>
       <span class="lb">Ses kalitesi</span><div class="seg" role="group" aria-label="Ses kalitesi">${AQM.map(([k,n])=>`<button data-aq="${k}" aria-pressed="${S.aq===k}">${n}</button>`).join('')}</div>
       <p class="hint ${music?'warn':''}">${esc((AQM.find(x=>x[0]===S.aq)||[])[2])}</p>
-      <div class="opt" style="margin-top:8px"><div><b>Kendini canlı dinle</b><small>Sadece kulaklıkla. Hoparlörde tarayıcının yankı engelleyicisi kendi sesini yankı sanıp keser — o zaman aşağıdaki ses testini kullan.</small></div><button class="sw" role="switch" data-a="mon" aria-checked="${!!L.mon}" aria-label="Kendini canlı dinle"></button></div>
-      <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, sonra karşı tarafın duyacağı sesi dinle. Hoparlörde de doğru çalışır.</small></div><button class="btn sm" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
-      <p class="note">${['std','ai','max'].includes(L.nsNow)?'Gürültü engelleme bu cihazda çalışıyor (model cihazında çalışır; ses hiçbir sunucuya gitmez).':''}</p>`;nsPaint();ecPaint()}
+      <div class="opt" style="margin-top:8px"><div><b>Kendini canlı dinle</b><small>Sadece kulaklıkla çalışır.</small></div><button class="sw" role="switch" data-a="mon" aria-checked="${!!L.mon}" aria-label="Kendini canlı dinle"></button></div></details>
+      <p class="note">${['std','ai','max'].includes(L.nsNow)?'Gürültü engelleme cihazında çalışır; sesin hiçbir sunucuya gitmez.':''}</p>`;nsPaint();ecPaint()}
   else if(SH.tab==='gor'){b.innerHTML=`${pg&&!C.in?'<div class="st-cv"><video id="stv" playsinline autoplay muted></video><p id="stve" hidden></p></div>':''}<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
-      <p class="hint">${S.camQ==1080?'Daha net ama daha çok internet harcar (≈3,8 Mbit/sn kişi başı).':'Dengeli: net ve az internet (≈1,8 Mbit/sn kişi başı).'}</p>
-      <div class="opt" style="margin-top:14px"><div><b>🙂 Konuşan avatar</b><small>Kapalıyken kamerası kapalı olanlar profil fotoğrafıyla görünür, konuşunca yeşil halka yanar. Açarsan fotoğraf yerine sesle ağzı oynayan bir karakter çıkar.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk===true}" aria-label="Konuşan avatar"></button></div>`}
+      <p class="hint">${S.camQ==1080?'Daha net, ama daha çok internet harcar.':'Net ve az internet harcar. Çoğu kişi için en iyisi.'}</p>
+      <div class="opt" style="margin-top:14px"><div><b>🙂 Konuşan avatar</b><small>Kameran kapalıyken fotoğrafın yerine konuşan bir karakter görünür.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk===true}" aria-label="Konuşan avatar"></button></div>`}
   else if(SH.tab==='ekr'){const q=scrQ();b.innerHTML=`<span class="lb">Ne paylaşacaksın?</span><div class="seg" role="group" aria-label="Paylaşım türü"><button data-sm="motion" aria-pressed="${S.scrMode==='motion'}">Akıcı · 60 kare/sn</button><button data-sm="fast" aria-pressed="${S.scrMode==='fast'}">Oyun · 120 kare/sn</button><button data-sm="detail" aria-pressed="${S.scrMode==='detail'}">Net yazı · 30 kare/sn</button></div>
       <span class="lb">Çözünürlük</span><div class="seg" role="group" aria-label="Çözünürlük">${SRES.map(([h,n])=>`<button data-sr="${h}" aria-pressed="${S.scrRes===h}">${n}</button>`).join('')}</div>
       <p class="hint" id="srH">${esc(scrHint())}</p>

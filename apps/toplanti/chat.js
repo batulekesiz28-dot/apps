@@ -315,7 +315,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function fromDC(code,m,p){const s=room(code),id=String(m.id||'');if(!id||s.msgs.has(id))return;const raw=String(m.text||m.t||'').slice(0,4000),ct=ctlOf(raw);if(ct){ctlAdd(s,{...ct,u:String(m.u||p?.id||'dc'),n:String(m.n||''),at:Date.now(),mid:id});return}const sp0=spl(raw),t=sp0.t;if(!t)return;
     const x={id,u:String(m.u||p?.id||'dc'),n:String(m.n||m.name||p?.name||''),t,sp:sp0.sp,at:Date.now(),re:{},rp:m.rp||null,k:String(m.k||''),c:String(m.c||''),f:fOK(m.f),g:m.k==='game'&&m.g&&typeof m.g==='object'?m.g:null,dc:true};s.msgs.set(id,x);s.ty.delete(x.u);sched(code);try{Chat.onIncoming?.(code,x)}catch{}}
   /* giriş/çıkış: kimlik değişir (eski misafir mesajların yine "senin" sayılır) */
-  function setMe(u){const nu=u||GUEST;if(nu===uid)return;uid=nu;if(nu===ADMU){setTimeout(enEnsure,8000);setTimeout(enPaint,0)}tyAt=0;readW=new Map();R.forEach((s,k)=>sched(k,false));changed()}
+  function setMe(u){const nu=u||GUEST;if(nu===uid)return;uid=nu;setTimeout(kickSweep,0);if(nu===ADMU){setTimeout(enEnsure,8000);setTimeout(enPaint,0)}tyAt=0;readW=new Map();R.forEach((s,k)=>sched(k,false));changed()}
 
   /* ── görünüm ── */
   const V={code:'',host:null,mode:'',rp:null,el:{},seenIds:new Set(),raf:0,full:false};
@@ -580,7 +580,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function qGo(d){const l=qHits();if(!l.length){qCount();return}V.qi=(V.qi+d+l.length)%l.length;l.forEach(x=>x.classList.remove('qc'));const t=l[l.length-1-V.qi];t.classList.add('qc');t.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'});qCount()}
   function emptyHTML(){if(isDM(V.code)){const i=info(V.code);return`<div class="ch-e"><div class="ch-eic">${i?.u?avatar(i.title,i.u,i.u):ic('chat')}</div><b>${esc(i?.title||'Özel sohbet')}</b><p>Bu sohbeti sadece ikiniz görebilirsiniz. Merhaba de 👋</p></div>`}
     if(V.code===CL)return`<div class="ch-e"><div class="ch-eic">🤖</div><b>Claude'a yaz</b><p>Bozuk bir şey mi var, ya da bir fikrin mi? Üstten <b>🐞 Sorun</b> ya da <b>💡 Öneri</b> seç, ne olduğunu anlat — ekran görüntüsü de ekleyebilirsin. Claude bilgisayarda okur, düzeltir ve buraya cevap yazar; ne yaptığını aşağıda canlı görürsün. Yönetici dışındakilerin isteği yönetici onaylayınca başlar. Burada sohbet edilmez.</p></div>`;
-    if(!isDM(V.code)&&skBanned(room(V.code),uid))return`<div class="ch-e"><div class="ch-eic">⛔</div><b>Bu gruptan çıkarıldın</b><p>Yönetici seni ${V.code===SIK?'📣 Şikayetler ve öneriler grubundan':'bu gruptan'} çıkardı. Mesajları göremez, yazamazsın.</p></div>`;
+    if(!isDM(V.code)&&skBanned(room(V.code),uid))return'<div class="ch-e"><p>Yükleniyor…</p></div>'; /* atılan kişiye ekran yok: kicked() grubu listeden siler, ana ekrana döner (2026-12-13) */
     if(V.code===SIK)return`<div class="ch-e"><div class="ch-eic">📣</div><b>Şikayetler ve öneriler</b><p>Bozuk bir şey, eksik bir özellik, kötü bir his — ne varsa buraya yaz. Ekran görüntüsü de ekleyebilirsin. Hepsi okunup düzeltilir.</p></div>`;
     return`<div class="ch-e"><div class="ch-eic">${ic('chat')}</div><b>Henüz mesaj yok</b><p>İlk mesajı sen yaz. Mesajlar kaydedilir; bağlantıyı bilen herkes bu sohbeti görebilir.</p>${V.mode==='full'?`<button class="btn sec" data-ch="invite">${ic('copy')}Sohbet bağlantısını kopyala</button>`:''}</div>`}
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;
@@ -613,7 +613,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(mo&&!same)$$('.ch-m[data-id]',L).forEach(e=>pre.set(e.dataset.id,{re:new Set($$('.ch-re button',e).map(b=>b.dataset.e+'|'+b.textContent)),st:$('.ch-st',e)?.outerHTML||''}));
     if(same){if(oty&&oty.dataset.k===tyKey&&tyk.length){}else{oty?.remove();if(tyh)L.insertAdjacentHTML('beforeend',tyh)}}
     else{const pk=lkPark();V.lastH=l.length?h:'';const keep=oty&&tyk.length&&oty.dataset.k===tyKey?oty:null;
-      L.innerHTML=l.length?h+(keep?'':tyh):(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
+      L.innerHTML=l.length?h+(keep?'':tyh):(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
     if(V.sel)$$('.ch-m[data-id]',L).forEach(e=>e.classList.toggle('sel',V.sel.has(e.dataset.id)));
     agWake(L,s.code);
     if(window.War)War.decorate(s.code,L);
@@ -1206,7 +1206,12 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function zSend(code,on){if(uid!==ADMU&&!isOwn(code))return;sendCtl(code,'Z',Date.now().toString(36)+cid(8),on?'1':'0');toast(on?'🔒 Grup kapatıldı — artık kimse yazamaz':'🔓 Grup yeniden açıldı')}
   function skBan(s,c){const [u,on,n]=String(c.t||'').split('|');if(!/^[A-Za-z0-9]{10,40}$/.test(u||''))return;const B=banOf(s),o=B.get(u);if(o&&o.at>=c.at)return;
     const was=skBanned(s,uid);B.set(u,{on:on==='1',at:c.at,n:String(n||'').slice(0,40)});put('toplanti:ban:'+s.code,[...B].slice(-200));sched(s.code,true);if(V.code===s.code&&V.el)try{paintHead();GI?.()}catch{}
-    if(was!==skBanned(s,uid)&&V.code===s.code&&V.host)mount(V.host,s.code,V.mode)}
+    if(!was&&skBanned(s,uid))kicked(s.code);else if(was!==skBanned(s,uid)&&V.code===s.code&&V.host)mount(V.host,s.code,V.mode)}
+  /* atılan kişi (2026-12-13, kullanıcı: “çıkarıldın ekranını tamamen kaldır, grup hiç görünmesin”): grup listeden ve buluttaki listesinden silinir,
+     açıksa ana ekrana dönülür. Yeniden ancak yönetici geri alıp davet ederse girer. */
+  function kicked(code){if(code===SIK||code===CL||isDM(code))return;clearTimeout(kicked[code]);kicked[code]=setTimeout(()=>{if(!skBanned(room(code),uid))return;
+    const open=V.code===code;try{Chat.onKicked?Chat.onKicked(code,open):forget(code)}catch{forget(code)}if(open&&location.hash.includes(code))location.hash=''},0)}
+  function kickSweep(){if(uid===GUEST)return;rooms().forEach(r=>{if(isDM(r.c)||r.c===SIK||r.c===CL)return;const B=get('toplanti:ban:'+r.c,[]);if(Array.isArray(B)&&B.some(([u,x])=>u===uid&&x?.on))kicked(r.c)})}
   function skKick(u,n,on,code=SIK){sendCtl(code,'K',Date.now().toString(36)+cid(8),`${u}|${on?1:0}|${String(n||'').replace(/\|/g,' ').slice(0,40)}`);toast(on?`⛔ ${n||'Kişi'} ${code===SIK?'şikayetler grubundan kovuldu':'gruptan atıldı'}`:`↩️ ${n||'Kişi'} geri alındı`)}
   function skBanMenu(anchor,code=SIK){const L=[...banOf(room(code))].filter(([,x])=>x.on);
     const p=pop(`<div class="ch-qm ch-mm" role="menu"><b class="ch-lsh">Kovulanlar</b>${L.length?L.map(([u,x])=>`<button data-skun="${esc(u)}" data-n="${esc(x.n||'')}">↩️ <span>${esc(x.n||'Biri')} — geri al</span></button>`).join(''):'<small class="gi-mn">Kimse kovulmadı.</small>'}</div>`,anchor,'ch-qr',false);

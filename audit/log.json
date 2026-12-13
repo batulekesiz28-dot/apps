@@ -12401,5 +12401,48 @@
     "text": "Gerçek iki cihaz + Firebase ile denenmedi; sahte bulutla iki tarayıcıda denendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:29",
+  "change": "Toplantı: Ayarlar daha sade (arama kutusu, her sayfada kısa açıklama, gelişmiş ayarlar kapalı). Gruptan atılan kişiye “çıkarıldın” ekranı çıkmıyor, grup listesinden kalkıyor; yeni hesap eski grupları görmüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Aynı cihazda yeni hesapla girince önceki hesabın bütün grupları yeni hesaba geçiyordu.",
+    "fix": "Hesap değişince eski grup listesi siliniyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Atılan kişi grubu listede “Bu gruptan çıkarıldın” ekranıyla görüyordu.",
+    "fix": "Grup listeden kalkıyor, ana ekrana dönülüyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ayarlar uzun teknik yazılarla karışıktı.",
+    "fix": "Arama, tek cümle açıklama, kapalı gelişmiş bölüm."
+   },
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "open",
+    "text": "Ana ekranda “Katıl” düğmesi yanındakilerden farklı boyda (önceden de vardı)."
+   }
+  ]
  }
 ]

@@ -12444,5 +12444,35 @@
     "text": "Ana ekranda “Katıl” düğmesi yanındakilerden farklı boyda (önceden de vardı)."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T22:34",
+  "change": "Toplantı: yeni gelen birini atabiliyorsun — adına ya da fotoğrafına dokun, kartta “Gruptan at” var. Profili olmayanın kartı artık boş görünmüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Profil kartında atma seçeneği yoktu; profili olmayan yeni kişinin kartı “Biri” diye boş açılıyordu.",
+    "fix": "Kartta “Gruptan at”, adı sohbetten alınıyor, “Henüz profili yok” yazıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Profil kartının zemini yarı saydamdı, arkadaki yazı içinden görünüyordu.",
+    "fix": "Zemin dolu."
+   }
+  ]
  }
 ]

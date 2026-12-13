@@ -484,3 +484,6 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
 @media (hover:hover){.st-advd>summary:hover{color:var(--acc)}}
 @media (max-width:760px){.st-n .st-q{flex:0 0 132px;margin:0}.st-c .st-d{margin:2px 0 8px;font-size:13px}.st-advd>summary small{display:none}}
 @media (prefers-reduced-motion:reduce){.st-advd>summary::after{transition:none}}
+/* profil kartında gruptan at (2026-12-13) — kendi satırında */
+.pcard [data-pc=kick],.pcard [data-pc=unkick]{display:block;margin:16px auto 0;min-height:40px}
+.pcard{background:linear-gradient(var(--sf),var(--sf)),var(--bg)}

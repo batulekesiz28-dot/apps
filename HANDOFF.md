@@ -5,9 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı: atılan/yeni hesap grupları + Ayarlar sade)
-**Son commit:** Toplantı: atılan kişiye “çıkarıldın” ekranı yok, grup listeden kalkar (`kicked`/`Chat.onKicked`); başka hesap aynı cihazda açılınca eski grup listesi silinir (`acctCheck`); Ayarlar'da “Ayar ara”, sayfa açıklaması, kapalı “Gelişmiş ayarlar”. Ayrıntı apps/toplanti/CLAUDE.md ek 96.
-- **Açık:** Hesap değişimi gerçek Firebase girişiyle denenmedi. Atılma engeli sunucu kuralında yok (sadece uygulamada).
+**Son güncelleme:** 2026-12-13 (Toplantı: profil kartından gruptan at)
+**Son commit:** Toplantı profil kartında “⛔ Gruptan at” / “Gruba geri al” (yönetici/grup sahibi), profili olmayan yeni gelende ad sohbetten + “Henüz profili yok”; kart zemini dolu. Ayrıntı apps/toplanti/CLAUDE.md ek 97.
+**Önceki commit:** Toplantı: atılan kişiye grup görünmez (`kicked`), başka hesap eski grupları almaz (`acctCheck`), Ayarlar sade (ek 96).
+- **Açık:** Hesap değişimi ve atma gerçek Firebase/iki kişiyle denenmedi. Atılma engeli sunucu kuralında yok.
 **Önceki commit:** Hub ayar eşitlemesi anlık (`HubPrefLive`), arayüz dünyası da eşitleniyor.
 **Önceki commit:** Hub'da uygulama gizleme: sağ tık › Gizle (`setHidden`, `appshell:hidden`, PrefSync).
 **Önceki commit:** Ayarlar'da anahtara basınca uygulama yukarı kayıyordu (`.tb-r` relative + `.shell` clip); mesaj gecikmesi/sadece bildirim → cfs.js canlılık yoklaması (`probe/kick`, ek 95).

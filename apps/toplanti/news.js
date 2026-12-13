@@ -15,6 +15,7 @@ const News=(()=>{
       ['💬','Her sayfa ne işe yarıyor','Her ayar sayfasının başında tek cümlelik açıklama var. Uzun teknik yazılar kısaldı.'],
       ['🎚️','Gelişmiş ayarlar kapalı','Ses’teki uzman ayarlar (stüdyo ses, yankı, ses kalitesi…) “Gelişmiş ayarlar”ın altında; çoğu kişinin açmasına gerek yok.'],
       ['🚪','Atılınca grup görünmez','Bir gruptan çıkarılan kişiye artık “Bu gruptan çıkarıldın” ekranı çıkmıyor; grup listesinden tamamen kalkıyor. Ancak yönetici geri alıp yeniden davet ederse girebilir.'],
+      ['⛔','Profil kartından at','Bir kişinin adına ya da fotoğrafına dokun: grubun yöneticisiysen kartta “Gruptan at” var (profili olmayan yeni gelenlerde de). Atılanı aynı yerden “Gruba geri al”.'],
       ['👤','Yeni hesap eski grupları görmez','Aynı cihazda başka bir hesapla giriş yapınca önceki hesabın grupları ona geçmiyor; sadece davet edildiği gruplar görünür.']]},
     {v:'2026.12.13.05',d:'13 Aralık 2026',t:'⚡ Mesajlar anında',items:[
       ['⚡','Geciken mesajlar','Telefon uyuyup uyanınca ya da internet değişince bağlantı açık görünüp kopuk kalabiliyordu; mesajlar geç ya da sadece bildirim olarak geliyordu. Artık bağlantı birkaç saniyede kontrol edilip kendiliğinden yenileniyor, gönderdiğin mesaj da takılmıyor.'],

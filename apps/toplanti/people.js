@@ -286,16 +286,24 @@ const People=(()=>{
   (()=>{const RAIL=76,FULL=360;let tIn=0,closeAt=0,raf=0,px=-1,py=-1;
     const H=document.documentElement,sbEl=()=>document.querySelector('.sb'),on=()=>H.classList.contains('ray')&&innerWidth>640&&!document.querySelector('.shell.sbx');
     const wds=()=>[...document.querySelectorAll('.wd-l:not(.row):not(.dock)>.wd')];
-    const shiftW=go=>{for(const w of wds()){if(go){if(w.classList.contains('drag')||w.closest('.dragging'))continue;const r=w.getBoundingClientRect();if(r.left<FULL+12&&r.right>0)w.style.translate=(FULL-RAIL)+'px 0'}else w.style.translate=''}};
-    const open=sb=>{clearTimeout(tIn);if(sb.classList.contains('ro'))return;const was=sb.classList.contains('rx');sb.classList.add('rx');if(!was){sb.classList.add('rn');sb.offsetWidth;sb.classList.remove('rn')}/* geniş içerik 0'dan belirsin */sb.classList.add('ro');shiftW(true)};
-    const fin=sb=>{if(sb&&!sb.classList.contains('ro'))sb.classList.remove('rx')};
-    const shut=sb=>{clearTimeout(tIn);if(!sb||!sb.classList.contains('rx'))return;if(sb.classList.contains('ro')){sb.classList.remove('ro');closeAt=performance.now();shiftW(false);setTimeout(()=>fin(sb),RM()?0:420)}};
+    const shiftW=go=>{let i=0;for(const w of wds()){if(go){if(w.classList.contains('drag')||w.closest('.dragging'))continue;const r=w.getBoundingClientRect();if(r.left<FULL+12&&r.right>0){w.style.transitionDelay=(i++*35)+'ms';w.style.translate=(FULL-RAIL)+'px 0'}}else if(w.style.translate){w.style.transitionDelay='120ms';w.style.translate=''}}}; /* dönüşte panel önce çekilsin, widget üstüne binmesin */
+    /* v3 (kullanıcı: “animasyon çok sade, çok basit”): açılırken başlık → arama → sekmeler → satırlar soldan kayarak SIRAYLA gelir (yaylı, hafif ölçek),
+       kapanırken satırlar sola kayıp söner, perde kapanınca dar şeridin simgeleri sırayla büyüyerek döner. Sadece transform/opacity (WAAPI). */
+    const EZ='cubic-bezier(.16,1,.3,1)',vis=e=>e.offsetParent!==null&&e.getClientRects().length;
+    const parts=sb=>{const o=[];for(const k of sb.children){if(!vis(k))continue;if(k.classList.contains('sb-l')){let n=0;for(const r of k.children){if(n>13)break;if(vis(r)){o.push(r);n++}}}else if(k.classList.contains('sb-h')||k.classList.contains('sb-ft')){for(const c of k.children)if(vis(c))o.push(c)}else o.push(k)}return o};
+    const kill=sb=>{for(const a of sb.__ra||[])try{a.cancel()}catch{}sb.__ra=[]};
+    const cascadeIn=sb=>{kill(sb);if(RM())return;sb.__ra=parts(sb).map((e,i)=>e.animate([{opacity:0,transform:'translateX(-22px) scale(.97)'},{opacity:1,transform:'none'}],{duration:520,delay:30+Math.min(i,16)*24,easing:EZ,fill:'backwards'}))};
+    const cascadeOut=sb=>{kill(sb);if(RM())return;const ps=parts(sb);sb.__ra=ps.map((e,i)=>e.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-16px)'}],{duration:200,delay:Math.min(ps.length-1-i,10)*10,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}))};
+    const railIn=sb=>{kill(sb);if(RM())return;sb.__ra=parts(sb).map((e,i)=>e.animate([{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'none'}],{duration:460,delay:Math.min(i,14)*28,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'}))};
+    const open=sb=>{clearTimeout(tIn);if(sb.classList.contains('ro'))return;const was=sb.classList.contains('rx');kill(sb);sb.classList.add('rx');if(!was){sb.classList.add('rn');sb.offsetWidth;sb.classList.remove('rn')}sb.classList.add('ro');cascadeIn(sb);shiftW(true)};
+    const fin=sb=>{if(sb&&!sb.classList.contains('ro')&&sb.classList.contains('rx')){kill(sb);sb.classList.remove('rx');railIn(sb)}};
+    const shut=sb=>{clearTimeout(tIn);if(!sb||!sb.classList.contains('rx'))return;if(sb.classList.contains('ro')){cascadeOut(sb);sb.classList.remove('ro');closeAt=performance.now();shiftW(false);setTimeout(()=>fin(sb),RM()?0:460)}};
     const busy=()=>!!document.querySelector('.ch-pop,.menu,.pm-bg,.sb .ch-pop');/* şeritten açılan menü açıkken kapanmasın */
     function check(){raf=0;const sb=sbEl();if(!sb)return;if(!on()){if(sb.classList.contains('rx')){sb.classList.remove('ro','rx');shiftW(false)}return}
       const r=sb.getBoundingClientRect(),edge=r.left+(sb.classList.contains('ro')?FULL:RAIL),inside=px>=r.left&&px<edge&&py>=r.top&&py<=r.bottom;
       if(inside){if(!sb.classList.contains('ro')&&!tIn)tIn=setTimeout(()=>{tIn=0;if(px<r.left+(sb.classList.contains('ro')?FULL:RAIL))open(sb)},40)}
       else{clearTimeout(tIn);tIn=0;if(sb.classList.contains('ro')&&!busy()&&!sb.matches(':has(:focus-visible)'))shut(sb)}
-      if(sb.classList.contains('rx')&&!sb.classList.contains('ro')&&performance.now()-closeAt>420)fin(sb)}
+      if(sb.classList.contains('rx')&&!sb.classList.contains('ro')&&performance.now()-closeAt>460)fin(sb)}
     document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(check)},{passive:true});
     document.addEventListener('transitionend',e=>{if(e.propertyName==='clip-path'&&e.target.classList?.contains('sb'))fin(e.target)});
     H.addEventListener('pointerleave',()=>{px=py=-1;clearTimeout(tIn);tIn=0;const sb=sbEl();if(sb&&!busy())shut(sb)});

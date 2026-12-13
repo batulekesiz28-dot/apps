@@ -12534,5 +12534,35 @@
     "fix": "Altında kalan widget'lar şerit kadar sağa kayıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T23:12",
+  "change": "Toplantı: soldaki şerit açılıp kapanırken her şey sırayla kayarak geliyor/gidiyor; simgeler yaylı dönüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ray animasyonu çok düz bir solma/açılmaydı.",
+    "fix": "Sıralı kayma, yaylı simgeler, widget'lar sırayla kayıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kapanırken geri dönen widget panelin üstüne biniyordu.",
+    "fix": "Widget panel çekildikten sonra dönüyor."
+   }
+  ]
  }
 ]

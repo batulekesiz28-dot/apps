@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı: Ray v2 + widget kayması)
-**Son commit:** Toplantı Ray şeridi fare konumuyla açılıp kapanıyor (takılı kalma yok), içerik solarak geçiyor; açılınca altındaki widget'lar sağa kayıyor. Ayrıntı apps/toplanti/CLAUDE.md ek 99.
+**Son güncelleme:** 2026-12-13 (Toplantı: Ray v3 animasyon)
+**Son commit:** Toplantı Ray açılış/kapanışı zengin: öğeler sırayla kayarak gelir/gider, dar şerit simgeleri yaylı döner, widget'lar sırayla kayar. Ayrıntı apps/toplanti/CLAUDE.md ek 100.
+**Önceki commit:** Ray v2 — fare konumuyla aç/kapa, widget kayması (ek 99).
 **Önceki commit:** Ray clip-path ile açılıyor (ek 98) — kapanırken yarım yazı + takılı kalabiliyordu, v2 düzeltti.
 **Önceki commit:** Toplantı profil kartından gruptan at (ek 97).
 **Önceki commit:** Toplantı: atılan kişiye grup görünmez (`kicked`), başka hesap eski grupları almaz (`acctCheck`), Ayarlar sade (ek 96).

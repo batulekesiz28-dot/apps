@@ -109,8 +109,8 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
   html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);
     /* 2026-12-13 (kullanıcı: “fareyi raya götürünce takılma var, kusursuz geçiş yok”): genişlik ANİME EDİLMEZ (her karede yeniden dizilim + bulanık zemin).
        Açılınca (.rx, people.js rayHover) şerit bir kez 360px dizilir, görünen kısım clip-path ile açılır/kapanır (.ro); kapanış bitince dar düzene döner. */
-    clip-path:inset(0 calc(100% - 76px) 0 0);transition:clip-path .48s cubic-bezier(.16,1,.3,1),box-shadow .48s cubic-bezier(.16,1,.3,1)}
-  html.ray .sb:not(.ro){transition-duration:.36s;transition-timing-function:cubic-bezier(.65,0,.35,1)} /* kapanış: yumuşak başlar, yumuşak durur */
+    clip-path:inset(0 calc(100% - 76px) 0 0);transition:clip-path .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1)}
+  html.ray .sb:not(.ro){transition-duration:.2s;transition-timing-function:cubic-bezier(.65,0,.35,1)} /* kapanış: yumuşak başlar, yumuşak durur */
   /* 2026-12-11: eskiden stilin --uk-ease'i kullanılıyordu → Klasik'te steps(1,end) = 220 ms hiçbir şey olmayıp sonra sıçrama (kullanıcı “kasma” dedi).
      2026-12-12: Klasik de diğerleri gibi yumuşak açılır (hareketsiz = “bir anda sıçrıyor, kasıyor” — kullanıcı) */
   html.ray .pane{margin-left:76px}
@@ -120,8 +120,8 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
   html.ray .sb.rx:not(.ro) .sb-l{overflow:hidden} /* kapanırken kaydırma çubuğu belirmesin */
   /* içerik çapraz geçiş: açılırken geniş düzen perdeyle birlikte belirir, kapanırken perde kapanmadan solar (yarım kesik yazı görünmez),
      perde kapanınca dar şerit simgeleri yumuşakça gelir */
-  html.ray .sb>*{transition:opacity .2s cubic-bezier(.16,1,.3,1)}
-  html.ray .sb.rx:not(.ro):not(:has(:focus-visible)):not(.pin)>*{opacity:0;transition-duration:.22s;transition-delay:.06s}
+  html.ray .sb>*{transition:opacity .12s cubic-bezier(.16,1,.3,1)}
+  html.ray .sb.rx:not(.ro):not(:has(:focus-visible)):not(.pin)>*{opacity:0;transition-duration:.14s;transition-delay:.02s}
   html.ray .sb.rn>*{transition:none!important}
   html.ray .sb:not(.rx):not(:has(:focus-visible)):not(.pin)>:not(.sb-h,.sb-l,.sb-ft){display:none}
   html.ray .sb:not(.rx):not(:has(:focus-visible)):not(.pin) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}

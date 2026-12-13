@@ -12564,5 +12564,28 @@
     "fix": "Widget panel çekildikten sonra dönüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-13T23:24",
+  "change": "Toplantı: soldaki şeritte öğeler artık bekletmeden, hızlıca geliyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ray açılınca son satır neredeyse 1 saniyede geliyordu.",
+    "fix": "Bütün süreler kısaldı: açılış ~0,45 sn."
+   }
+  ]
  }
 ]

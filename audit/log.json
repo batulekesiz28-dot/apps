@@ -12753,5 +12753,31 @@
     "text": "audit/run.py ve Toplantı Denetçisi bu bilgisayarda tam çalışmadı (Playwright yok; denetçi kurulum/ayar adımlarında eskiden beri takılıyor). Kontrol uygulama içi tarayıcıda 375px'te elle + tarama betiğiyle yapıldı; gerçek telefonda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-16T00:40",
+  "change": "Ekrana çiz (kalem): açılınca araç çubuğu çizim katmanının altında kalıyor, Kapat'a basınca çiziyordu — düzeltildi.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Kalem açılınca Kapat (ve diğer çubuk düğmeleri) çalışmıyordu; tıklama çizgi oluyordu. Sebep: görünmez çizim katmanı öne getirilince çubuğun üstüne çıkıyordu.",
+    "fix": "Çubuk her seferinde çizim katmanının üstüne alınıyor; yine de altta kalırsa çubuğun yerine yapılan tıklama düğmeye iletiliyor (Jarvis + Toplanti.exe)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Toplanti.exe'nin düzeltmesi kaynakta hazır ama bu bilgisayarda Go olmadığı için exe yeniden derlenmedi.",
+    "fix": "Go kurulup tools/toplanti-exe/build.sh çalıştırılmalı."
+   }
+  ]
  }
 ]

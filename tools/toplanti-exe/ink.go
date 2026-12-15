@@ -47,6 +47,7 @@ var ink = struct {
 	items           []barItem
 	hover           int
 	drag            *point
+	fwd             bool // yakalayıcıya düşen tıklama çubuğa iletiliyor (bırakana kadar)
 	hk              string
 	emit            func(map[string]any)
 }{col: inkCols[0], hover: -1}
@@ -132,7 +133,7 @@ func inkShow(on bool) {
 		return
 	}
 	if !on {
-		ink.on, ink.cur, ink.strokes, ink.mouse, ink.drag = false, nil, nil, false, nil
+		ink.on, ink.cur, ink.strokes, ink.mouse, ink.drag, ink.fwd = false, nil, nil, false, nil, false
 		for _, h := range []uintptr{ink.barW, ink.catchW, ink.inkW} {
 			if h != 0 {
 				pShowWindow.Call(h, swHide)
@@ -157,6 +158,7 @@ func inkShow(on bool) {
 	bw, bh := barSize()
 	place(ink.barW, ink.mon.L+(w-bw)/2, ink.mon.T+sc(18), bw, bh, 0x0040|0x0010)
 	pSetForegroundWindow.Call(ink.catchW)
+	barTop() // öne gelen yakalayıcı çubuğun üstüne çıkıyordu → Kapat'a basınca çiziyordu
 	pSetTimer.Call(ink.inkW, 1, 100, 0)
 	inkNotify()
 }
@@ -170,8 +172,8 @@ func inkSetMouse(m bool) {
 		pShowWindow.Call(ink.catchW, swHide)
 	} else {
 		pShowWindow.Call(ink.catchW, swShow)
-		place(ink.barW, 0, 0, 0, 0, 0x0001|0x0002|0x0010) // çubuk yine en üstte
 		pSetForegroundWindow.Call(ink.catchW)
+		barTop() // çubuk yine en üstte (öne getirmeden SONRA — yoksa yakalayıcı üstüne çıkar)
 	}
 	barPaint()
 	inkNotify()
@@ -277,7 +279,50 @@ func inkSetFade(f bool) {
 	inkNotify()
 }
 
+// barTop: çubuğu yerinden oynatmadan en üste alır (etkinleştirmeden).
+func barTop() {
+	if ink.barW != 0 {
+		place(ink.barW, 0, 0, 0, 0, 0x0001|0x0002|0x0010) // NOSIZE|NOMOVE|NOACTIVATE
+	}
+}
+
+// inBar: yakalayıcının istemci noktası çubuğun üstüne düşüyorsa çubuğun istemci koordinatı.
+func inBar(x, y int32) (int32, int32, bool) {
+	if ink.barW == 0 {
+		return 0, 0, false
+	}
+	var r rect
+	pGetWindowRect.Call(ink.barW, uintptr(unsafe.Pointer(&r)))
+	sx, sy := x+ink.mon.L, y+ink.mon.T
+	if sx < r.L || sx >= r.R || sy < r.T || sy >= r.B {
+		return 0, 0, false
+	}
+	return sx - r.L, sy - r.T, true
+}
+
+func mkLP(x, y int32) uintptr { return uintptr(uint32(uint16(x)) | uint32(uint16(y))<<16) }
+
 func catchProc(h, msg, wp, lp uintptr) uintptr {
+	/* Yedek: yakalayıcı bir şekilde çubuğun üstünde kalırsa (başka pencere sırayı bozarsa),
+	   çubuğun alanındaki tıklama çizgi olmasın — çubuğa gitsin (Kapat her zaman çalışsın). */
+	if ink.cur == nil && (msg == wmLButtonDown || msg == wmLButtonUp || msg == wmMouseMove) {
+		x, y := lpXY(lp)
+		if bx, by, ok := inBar(x, y); ok || (ink.fwd && msg != wmMouseMove) {
+			if msg == wmLButtonDown {
+				ink.fwd = true
+				barTop()
+			}
+			if msg == wmLButtonUp {
+				ink.fwd = false
+			}
+			if !ok { // bırakma çubuğun dışında: yine de çubuğa bildir (sürükleme biter)
+				var r rect
+				pGetWindowRect.Call(ink.barW, uintptr(unsafe.Pointer(&r)))
+				bx, by = x+ink.mon.L-r.L, y+ink.mon.T-r.T
+			}
+			return barProc(ink.barW, msg, wp, mkLP(bx, by))
+		}
+	}
 	switch msg {
 	case wmLButtonDown:
 		x, y := lpXY(lp)

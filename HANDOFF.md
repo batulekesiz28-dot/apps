@@ -5,9 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-16 (Toplantı telefon turu 2)
-**Son commit:** Toplantı telefonda düzen: menüler düz zemin, alt pencereler alttan kayar, “Diğer” alt çubuğun üstünde, ada Arena'yı örtmüyor, “Şimdi katıl” yapışık, önizleme uyarısı düğmelere binmiyor, Geri oku solda, kurulum kartı boyu yumuşak, film etiketleri, kendi “Sesli oda” hayaleti. Ayrıntı apps/toplanti/CLAUDE.md ek 103, KARARLAR “Toplantı telefonda düzen”.
-- **Açık:** Playwright yok → `audit/run.py` çalışmadı; Toplantı Denetçisi kurulum/ayar adımlarında eskiden beri takılıyor (denetçinin kendisi güncellenmeli). Gerçek telefonda ve girişli hesapla (sohbet balonları, arkadaş listesi) denenmedi.
+**Son güncelleme:** 2026-12-16 (Ekrana çiz: Kapat düğmesi)
+**Son commit:** Ekrana çiz (kalem) açılınca araç çubuğu görünmez çizim katmanının altında kalıyordu → Kapat'a basınca çiziyordu. Jarvis (VERSION 2026.12.16a, kendini günceller) + Toplanti.exe kaynağı (`ink.go` `barTop`/`inBar`) düzeltildi.
+- **Açık:** `download/Toplanti.exe` YENİDEN DERLENMEDİ (Go yok). Go kurulunca `sh tools/toplanti-exe/build.sh` (`appVer` zaten 2026.12.16a).
+**Önceki commit:** Toplantı telefonda düzen (menüler düz zemin, alt pencereler kayar, Diğer paneli, ada, Şimdi katıl, Geri oku). Ayrıntı ek 103.
 **Önceki commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4).
 **Önceki commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl.
 **Önceki commit:** Ray hızlandırma (geri alındı).

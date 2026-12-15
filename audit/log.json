@@ -12616,5 +12616,62 @@
     "text": "İlk hâldeki küçük takılma (genişlik geçişi) duruyor — kullanıcı bu hâli istedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-16T00:40",
+  "change": "Toplantı: beyaz tahta, Kaydedilenler, büyük dosya gönderme; toplu silme daha akıcı.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Birden çok mesaj silinince üstteki mesajlar bir anda aşağı düşüyordu (ölçümde 54 piksel tek karede).",
+    "fix": "Bütün silmeler birlikte bitiyor, boşluk yumuşakça kapanıyor; 3'ten fazlasında efekt yok."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yıldızlı mesajlar menünün derinindeydi ve başka sohbetteki mesaja gitmiyordu.",
+    "fix": "Kaydedilenler ekranı: + menüsünden açılır, aranır, dokununca mesaja gider."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "25 MB'tan büyük dosya hiç gönderilemiyordu.",
+    "fix": "Görüşmedeyken 2 GB'a kadar doğrudan gidiyor (60 MB 4 saniyede, bozulmadan)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Denetçinin yeni Kaydedilenler adımı ekranı bulamıyordu.",
+    "fix": "Adım düzeltildi, iki boyutta da geçiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "open",
+    "text": "Toplantı Denetçisi görüşmeye giremiyor (“Şimdi katıl”) — bu değişiklikten önce de aynı; o yüzden beyaz tahta adımı denetçide çalışmadı.",
+    "fix": "Beyaz tahta iki gerçek tarayıcıyla ayrıca denendi (bilgisayar + telefon)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Beyaz tahta ve büyük dosya iki gerçek kişiyle/gerçek internetle denenmedi; sadece aynı makinede iki tarayıcıyla."
+   }
+  ]
  }
 ]

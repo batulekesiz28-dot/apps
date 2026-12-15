@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.16.01',d:'16 Aralık 2026',t:'🖍️ Beyaz tahta, Kaydedilenler, büyük dosya',items:[
+      ['🖍️','Beyaz tahta','Görüşmede Paylaş › Beyaz tahta: herkes aynı sayfaya aynı anda çizer, çizenin adı kalemin ucunda görünür. Silgi, geri al (Ctrl+Z), 5 renk, resim olarak kaydet.'],
+      ['⭐','Kaydedilenler','Bir mesaja sağ tıkla (telefonda basılı tut) › Kaydet. Hepsi + menüsü › Kaydedilenler’de toplanır; dokununca o sohbete ve mesaja gider. Aranabilir.'],
+      ['📦','Büyük dosya','Görüşmedeyken 25 MB’tan büyük dosyaları (2 GB’a kadar) gönderebilirsin: sunucuya yüklenmeden doğrudan görüşmedekilere gider. Kaydedilmez, gelen dosyayı indir.'],
+      ['🧹','Toplu silme daha akıcı','3’ten fazla mesajı birden silince efekt oynamaz, mesajlar hemen kalkar. Silinen mesajın yeri hep yumuşakça kapanır; üstteki mesajlar tak diye düşmez.']]},
     {v:'2026.12.13.07',d:'13 Aralık 2026',t:'✨ Yenilikler düğmesi',items:[
       ['✨','Yenilikler düğmesi','Ana ekranda Yenilikler artık “Sesi dene”nin yanında bir düğme.']]},
     {v:'2026.12.13.06',d:'13 Aralık 2026',t:'⚙️ Daha sade Ayarlar',items:[

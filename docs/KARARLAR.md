@@ -1,3 +1,11 @@
+**Toplantı silme (2026-12-15, kullanıcı: “3'ten fazla mesajı aynı anda silince animasyonsuz silinsin; üstteki mesaj tak diye değil yumuşakça düşsün”):** Aynı anda 3'ten fazla mesaj silinirse (seçim, karşı taraf, Benden sil) yanma/toz efekti OYNAMAZ: balonlar anında kaybolur. 3 ve altında efektler birlikte oynar. Her durumda silinen satırın boşluğu yumuşakça kapanır (320 ms) ve liste ancak ondan sonra bir kez çizilir — mesajlar asla bir karede sıçramaz.
+
+**Toplantı Kaydedilenler (2026-12-15):** “Yıldızlı mesajlar”ın adı Kaydedilenler; küçük açılır liste yerine tam ekran (arama, Bu sohbet/Tüm sohbetler, dokununca mesaja gider). Kenar çubuğu + menüsünde. Sadece bu cihazda (mesaj içeriği olduğu için ayar eşitlemesine girmez).
+
+**Toplantı büyük dosya (2026-12-15):** 25 MB sınırı kalkmadı (bulut); 25 MB–2 GB arası dosya SADECE görüşmedeyken, görüşmedekilere doğrudan (veri kanalı) gider, sunucuya yüklenmez, sohbette kalıcı değildir (yenileyince kalkar, alan “İndir” ile kaydeder). 25 MB üstü fotoğraflar önce küçültülür, sığarsa normal yoldan gider.
+
+**Toplantı beyaz tahta (2026-12-15):** Görüşmede paylaş menüsünden açılır, herkeste odak kutucuğu olur. Kâğıt her temada beyaz; araçlar altta tek hap (kalem, silgi, 5 renk, geri al, temizle, resim kaydet). Kaydedilmez; “Herkes için kapat” çizim varsa iki dokunuş ister.
+
 **Toplantı telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “daha sade, isteyen şimdiki gibi isteyen sade seçsin, WhatsApp gibi”):** Telefonda (≤760px) VARSAYILAN Sade: hareketli arka plan yok (düz tema rengi), mini karakter/widget şeridi/Google-YouTube çubuğu/“Yaklaşan” kartları/“Yeni liste” çipi/başlık alt yazısı gizli, sohbet başlığında düz simgeler ve ⋯ en sağda. Zengin = önceki dolu hâl (`html.ph-z`, look.js `cfg.ph='z'`, + menüsü “Zengin/Sade görünüm” ya da Kişiselleştir › Stiller › Telefon görünümü). Sadede mini karakter eklemek isteyen otomatik Zengin'e geçer. Masaüstü etkilenmez. Telefonda yeni bir süs/şerit eklersen Sade'de gizle.
 
 **Toplantı Ray şeridi (2026-12-13):** En eski hâli geçerli (`:hover` + genişlik geçişi .22s). Perde (clip-path), solma ve sıralı kayan animasyonlar denendi, kullanıcı hepsini reddetti ve geri aldırdı. Ray'in animasyonunu kullanıcı açıkça istemeden değiştirme.

@@ -213,8 +213,10 @@
         const ch=await D.changed(()=>D.click(b,{wait:600}));D.expect(ch,`${ad} düğmesine basınca bir şey değişmiyor`,'',b);await D.click(b,{wait:500})}
       for(const [a,ad] of [['chat','Sohbet paneli'],['people','Kişiler paneli']]){const b=D.qa(`[data-a=${a}]`).find(D.vis);if(!b)continue;const ch=await D.changed(()=>D.click(b,{wait:800}));
         D.expect(ch,`${ad} açılmıyor`,'',b);scan(D,true);await D.click(D.qa(`[data-a=${a}]`).find(D.vis)||b,{wait:500})}
+      {let w=null;try{w=D.win.eval('WB')}catch{}if(w){w.open();const t=await until(()=>D.vis(D.q('.tile.wbt .wb-c')),3000);D.expect(t,'Beyaz tahta açılmıyor','Paylaş › Beyaz tahta');if(t){await sleep(400);scan(D,true);w.close();await sleep(300)}}}/* beyaz tahta (2026-12-15) */
       const lv=D.qa('[data-a=leave]').find(D.vis);if(D.expect(lv,'Ayrıl düğmesi görünmüyor')){await D.click(lv,{wait:1500});const out=await until(()=>!D.q('.call'),4000);D.expect(out,'Ayrıl’a basınca görüşmeden çıkılmıyor','',lv);scan(D,true)}
       await D.go('')}},
+    {ad:'Kaydedilenler',run:async D=>{await D.go('');await D.closeAll();try{D.win.eval('Chat.saved()')}catch{}const m=await until(()=>D.vis(D.q('.ch-svd .mh')),2500);D.expect(m,'Kaydedilenler ekranı açılmıyor','+ menüsü › Kaydedilenler');if(m){await sleep(350);scan(D,true);await D.closeAll()}}},
     {ad:'Her düğmeye bas',opt:'sweep',run:async D=>{const screens=[['Ana ekran','',null],['Ayarlar › Ses','ayarlar/ses',null],['Ayarlar › Kişiselleştir','ayarlar/kis',null]];
       if(D.code)screens.push(['Sohbet','sohbet='+D.code,'.ch-f textarea']);
       for(const [ad,h,wt] of screens){D.step='Her düğmeye bas › '+ad;await D.go(h);await D.closeAll();if(wt)await until(()=>D.vis(D.q(wt)),4000);

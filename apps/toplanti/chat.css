@@ -519,6 +519,18 @@
 .mh-j{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}.mh-j:hover{background:var(--sf2);color:var(--ink)}.mh-j svg.i{width:18px;height:18px;transform:scaleX(-1)}
 .mh-e{margin:48px 16px;text-align:center;font-size:14px;color:var(--ink2)}
 @media (max-width:640px){.mh{width:100%}}
+/* ⭐ Kaydedilenler (savedSheet) — medya ekranının satırlarını kullanır */
+.sv-q{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:0 12px;height:40px;border-radius:12px;background:var(--sf);color:var(--ink3)}.sv-q[hidden]{display:none}
+.sv-q svg.i{width:17px;height:17px;flex:none}.sv-q input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;outline:none}
+.sv-q:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 55%,transparent)}
+.sv-r .mh-rx b em{font-style:normal;font-weight:500;color:var(--ink3)}
+.sv-r .sv-t{color:var(--ink2);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.sv-im{padding:0;object-fit:cover}
+.sv-av{padding:0;border-radius:50%;font:600 16px/1 inherit;color:#fff;background:var(--nc,var(--sf2))}
+.sv-gone .sv-t{font-style:italic;color:var(--ink3)}
+.sv-r .sv-x{opacity:.55}.sv-r:hover .sv-x,.sv-r:focus-within .sv-x{opacity:1}
+@media (hover:none){.sv-r .sv-x{opacity:1}}
+.sv-e{display:flex;flex-direction:column;gap:6px;align-items:center}.sv-e>b{font-size:15px;color:var(--ink)}.sv-e span{max-width:300px;line-height:1.45}
 
 /* ── plan / etkinlik kartı ── */
 .ch-m.pn .ch-b{min-width:min(300px,70vw)}

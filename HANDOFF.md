@@ -5,24 +5,16 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-13 (Toplantı: Ray en eski hâline döndü)
-**Son commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl (`:hover` + genişlik geçişi). Yenilikler kutu düğmesi kaldı. KARARLAR “Toplantı Ray şeridi”.
-**Önceki commit:** Ray hızlandırma (geri alındı).
-- **Açık:** GitHub Pages yayını df09b75 için kuyrukta takılı kaldı (40+ dk, iptal edilemedi); bu commit yeni yayın başlatır.
-**Önceki commit:** Ray v3 sıralı animasyon (ek 100).
-**Önceki commit:** Ray v2 — fare konumuyla aç/kapa, widget kayması (ek 99).
-**Önceki commit:** Ray clip-path ile açılıyor (ek 98) — kapanırken yarım yazı + takılı kalabiliyordu, v2 düzeltti.
-**Önceki commit:** Toplantı profil kartından gruptan at (ek 97).
-**Önceki commit:** Toplantı: atılan kişiye grup görünmez (`kicked`), başka hesap eski grupları almaz (`acctCheck`), Ayarlar sade (ek 96).
+**Son güncelleme:** 2026-12-16 (Toplantı: beyaz tahta, Kaydedilenler, büyük dosya, toplu silme)
+**Son commit:** Toplantı — beyaz tahta (`board.js/css`, paylaş menüsü), Kaydedilenler tam ekran (`savedSheet`, + menüsü), görüşmede 25 MB–2 GB doğrudan dosya (veri kanalı `pf`), 3+ mesaj silinince efektsiz + boşluk hep yumuşak kapanır (`DQ/delAnim`). Ayrıntı apps/toplanti/CLAUDE.md ek 103, KARARLAR 2026-12-15.
+- **Açık (bu iş):** Beyaz tahta ve büyük dosya iki GERÇEK kişiyle denenmedi (aynı makinede iki tarayıcıyla geçti). Toplantı Denetçisi görüşmeye giremiyor (“Şimdi katıl”, önceden de böyle) → tahta adımı denetçide koşmadı.
+**Önceki commit:** Ray en eski hâline döndü (ek 102). KARARLAR “Toplantı Ray şeridi”.
+**Önceki commit:** Toplantı profil kartından gruptan at (ek 97); atılan kişiye grup görünmez, başka hesap eski grupları almaz (ek 96).
 - **Açık:** Hesap değişimi ve atma gerçek Firebase/iki kişiyle denenmedi. Atılma engeli sunucu kuralında yok.
-**Önceki commit:** Hub ayar eşitlemesi anlık (`HubPrefLive`), arayüz dünyası da eşitleniyor.
-**Önceki commit:** Hub'da uygulama gizleme: sağ tık › Gizle (`setHidden`, `appshell:hidden`, PrefSync).
-**Önceki commit:** Ayarlar'da anahtara basınca uygulama yukarı kayıyordu (`.tb-r` relative + `.shell` clip); mesaj gecikmesi/sadece bildirim → cfs.js canlılık yoklaması (`probe/kick`, ek 95).
+**Önceki commit:** Hub ayar eşitlemesi anlık (`HubPrefLive`) + uygulama gizleme (sağ tık › Gizle).
+**Önceki commit:** cfs.js canlılık yoklaması (`probe/kick`, ek 95).
 - **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.
-**Önceki commit:** Toplantı ana ekranında “Çevrimiçi arkadaşlar” boş kutu kalıyordu (sadece açılışta çiziliyordu) → `hmSideSync` her `paint()`'te günceller, boşken gizli (ek 94).
-**Önceki commit:** Toplantı telefonda Sade görünüm varsayılan (WhatsApp gibi: düz arka plan, süs/şerit yok, düz başlık simgeleri), + › “Zengin görünüm” ile önceki dolu hâl; Kişiselleştir › Stiller › Telefon görünümü. Ayrıntı apps/toplanti/CLAUDE.md ek 93.
-**Önceki commit:** Ayarlar telefon ↔ bilgisayar eşitleniyor (`shared/prefsync.js`, sahibin `hub/prefs-toplanti` / `hub/prefs-hub` belgesi, REST; sadece sahip hesabı) + Toplantı telefon düzeni: alt çubuk Sohbetler·Arkadaşlar·Ayarlar, yüzen “Yeni toplantı”, + › Kodla katıl, yazma çubuğunda hep + ve emoji, üstte ⋯·sesli·görüntülü. Ayrıntı apps/toplanti/CLAUDE.md ek 92, KARARLAR.
-**Önceki commit:** Telefon turu — Toplantı arka planları telefonda 30 kare/sn + 1× piksel + uyarlamalı (lookfx `Q/adapt`), görünmeyen tuval/mini karakter çizilmez (hub'da arkadaki Toplantı %9→%0), izin hatası telefona göre (`permHow`, ayarlarda `.perr`), telefonda yazarken kutu geniş (chat.css sonu + `plusMenu`), tanıtım filmi görünmez düğme; hub: telefonda TIER 1, çerçeveye web-share/clipboard-read/geolocation/speaker-selection, durum çubuğu `.sp` çakışması. Denetçi: ayarlarda “Daha fazla”, kurulum 20 adım.
+**Önceki commit:** Toplantı telefonda Sade görünüm varsayılan (ek 93), ayar eşitleme + telefon düzeni (ek 92).
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.
 - **Açık:** KLIPY anahtarı kullanıcıda (panele yapıştıracak / relay.json `klipy`). Gerçek API ile HİÇ denenmedi. Onay alınca sınırsız anahtar.
 - **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.

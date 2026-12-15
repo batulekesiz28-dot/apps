@@ -12774,9 +12774,9 @@
    {
     "app": "toplanti",
     "sev": "uyarı",
-    "status": "open",
-    "text": "Toplanti.exe'nin düzeltmesi kaynakta hazır ama bu bilgisayarda Go olmadığı için exe yeniden derlenmedi.",
-    "fix": "Go kurulup tools/toplanti-exe/build.sh çalıştırılmalı."
+    "status": "fixed",
+    "text": "Toplanti.exe yeni kodla yeniden derlendi.",
+    "fix": "Go 1.27.5 ile derlendi; gerçek pencerelerle test: çubuk üstte, Kapat kapatıyor, boş yerde çizim çalışıyor."
    }
   ]
  }

@@ -7,7 +7,7 @@
 
 **Son güncelleme:** 2026-12-16 (Ekrana çiz: Kapat düğmesi)
 **Son commit:** Ekrana çiz (kalem) açılınca araç çubuğu görünmez çizim katmanının altında kalıyordu → Kapat'a basınca çiziyordu. Jarvis (VERSION 2026.12.16a, kendini günceller) + Toplanti.exe kaynağı (`ink.go` `barTop`/`inBar`) düzeltildi.
-- **Açık:** `download/Toplanti.exe` YENİDEN DERLENMEDİ (Go yok). Go kurulunca `sh tools/toplanti-exe/build.sh` (`appVer` zaten 2026.12.16a).
+- Toplanti.exe yeniden derlendi (appVer 2026.12.16a), gerçek pencerelerle test edildi.
 **Önceki commit:** Toplantı telefonda düzen (menüler düz zemin, alt pencereler kayar, Diğer paneli, ada, Şimdi katıl, Geri oku). Ayrıntı ek 103.
 **Önceki commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4).
 **Önceki commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl.

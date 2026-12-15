@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-16 (Toplantı: beyaz tahta, Kaydedilenler, büyük dosya, toplu silme)
-**Son commit:** Toplantı — beyaz tahta (`board.js/css`, paylaş menüsü), Kaydedilenler tam ekran (`savedSheet`, + menüsü), görüşmede 25 MB–2 GB doğrudan dosya (veri kanalı `pf`), 3+ mesaj silinince efektsiz + boşluk hep yumuşak kapanır (`DQ/delAnim`). Ayrıntı apps/toplanti/CLAUDE.md ek 105, KARARLAR 2026-12-15.
+**Son güncelleme:** 2026-12-16 (Toplantı: telefonda arka plan)
+**Son commit:** Telefonda Sade görünüm arka planı gizlediği için seçim hiçbir şey yapmıyordu → arka plan seçilince Zengin'e geçer (look.js `bgZ`, ek 106).
+**Önceki commit:** Toplantı — beyaz tahta (`board.js/css`, paylaş menüsü), Kaydedilenler tam ekran (`savedSheet`, + menüsü), görüşmede 25 MB–2 GB doğrudan dosya (veri kanalı `pf`), 3+ mesaj silinince efektsiz + boşluk hep yumuşak kapanır (`DQ/delAnim`). Ayrıntı apps/toplanti/CLAUDE.md ek 105, KARARLAR 2026-12-15.
 - **Açık (bu iş):** Beyaz tahta ve büyük dosya iki GERÇEK kişiyle denenmedi (aynı makinede iki tarayıcıyla geçti). Toplantı Denetçisi görüşmeye giremiyor (“Şimdi katıl”, önceden de böyle) → tahta adımı denetçide koşmadı.
 **Önceki commit:** Ekrana çiz: araç çubuğu çizim katmanının altında kalıyordu (Kapat çiziyordu), Toplanti.exe yeniden derlendi (ek 104).
 **Önceki commit:** Toplantı telefonda düzen (menüler düz zemin, alt pencereler kayar, Diğer paneli, ada, Şimdi katıl, Geri oku). Ayrıntı ek 103.

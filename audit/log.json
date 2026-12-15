@@ -12836,5 +12836,24 @@
     "text": "Beyaz tahta ve büyük dosya iki gerçek kişiyle/gerçek internetle denenmedi; sadece aynı makinede iki tarayıcıyla."
    }
   ]
+ },
+ {
+  "at": "2026-12-16T01:30",
+  "change": "Toplantı: telefonda arka plan seçince hiçbir şey olmuyordu — artık görünüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Telefonda Sade görünüm arka planı gizlediği için arka plan seçmek hiçbir şey yapmıyordu.",
+    "fix": "Arka plan (sohbete özel, fotoğraf ve karıştır dahil) seçilince telefon görünümü Zengin'e geçiyor ve kısa bir bildirim çıkıyor."
+   }
+  ]
  }
 ]

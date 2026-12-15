@@ -10,11 +10,13 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.16.03',d:'16 Aralık 2026',t:'🌐 Tarayıcıda da her şey, indirmeden',items:[
+    {v:'2026.12.16.04',d:'16 Aralık 2026',t:'🌐 Tarayıcıda da her şey, indirmeden',items:[
       ['🎮','Oyun durumu tarayıcıda','Steam hesabın bağlıysa (Ayarlar › Steam) oynadığın oyun arkadaşlarına kendiliğinden görünür — uygulama indirmen gerekmez.'],
       ['🔊','Bilgisayar sesi tek dokunuşla','Arka planın müziğe göre oynaması için açılan pencerede “sesi de paylaş”ı işaretlemen yeterli.'],
       ['📲','Uygulama olarak yükle','İndirme simgesi artık tarayıcının kendi kurulumunu açar: simgesi, penceresi ve kapalıyken arama bildirimi gelir. Windows uygulaması sadece isteğe bağlı.'],
       ['🖍️','Çizim tarayıcıda','Ekranını paylaşırken Çiz ile herkes çizgini görür; artık indirme istenmiyor.']]},
+    {v:'2026.12.16.03',d:'16 Aralık 2026',t:'🌌 Arka planlar telefonda',items:[
+      ['🌌','Arka planlar telefonda','Telefonda arka plan seçince artık görünüyor: Sade görünümdeysen kendiliğinden Zengin’e geçer.']]},
     {v:'2026.12.16.02',d:'16 Aralık 2026',t:'🖍️ Beyaz tahta, Kaydedilenler, büyük dosya',items:[
       ['🖍️','Beyaz tahta','Görüşmede Paylaş › Beyaz tahta: herkes aynı sayfaya aynı anda çizer, çizenin adı kalemin ucunda görünür. Silgi, geri al (Ctrl+Z), 5 renk, resim olarak kaydet.'],
       ['⭐','Kaydedilenler','Bir mesaja sağ tıkla (telefonda basılı tut) › Kaydet. Hepsi + menüsü › Kaydedilenler’de toplanır; dokununca o sohbete ve mesaja gider. Aranabilir.'],

@@ -12838,6 +12838,25 @@
   ]
  },
  {
+  "at": "2026-12-16T01:30",
+  "change": "Toplantı: telefonda arka plan seçince hiçbir şey olmuyordu — artık görünüyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Telefonda Sade görünüm arka planı gizlediği için arka plan seçmek hiçbir şey yapmıyordu.",
+    "fix": "Arka plan (sohbete özel, fotoğraf ve karıştır dahil) seçilince telefon görünümü Zengin'e geçiyor ve kısa bir bildirim çıkıyor."
+   }
+  ]
+ },
+ {
   "at": "2026-12-16T00:36",
   "change": "Toplantı: tarayıcıda da her şey indirmeden çalışıyor (oyun durumu Steam'den, bilgisayar sesi tek dokunuş, uygulama olarak yükle).",
   "scores": {

@@ -189,6 +189,8 @@ const Look=(()=>{
   function locate(){if(!navigator.geolocation){toast2('Konum alınamadı — saat diliminden tahmin ediliyor');return}
     navigator.geolocation.getCurrentPosition(p=>{set({loc:{la:+p.coords.latitude.toFixed(2),lo:+p.coords.longitude.toFixed(2)}});toast2('📍 Konum alındı — gün batımında yavaş yavaş kararacak')},()=>toast2('Konum izni verilmedi — saat diliminden tahmin ediliyor'),{timeout:12000,maximumAge:864e5})}
   const toast2=m=>{try{toast(m)}catch{}};
+  /* Telefonda Sade görünüm arka planı gizler (people.css) → arka plan seçen Zengin'e geçer (yoksa seçim hiçbir şey yapmıyor gibi görünüyordu) */
+  const bgZ=(v,q)=>{if(!v||cfg.ph==='z'||!matchMedia('(max-width:760px)').matches)return {};if(!q)toast2('Arka plan görünsün diye telefon görünümü Zengin oldu');return {ph:'z'}};
   function sunTxt(){const w=where(),now=new Date();let nx=null,kind='';for(let i=1;i<=24*60;i+=5){const t=new Date(+now+i*6e4),a=sunEl(new Date(+t-5*6e4),w.la,w.lo),b=sunEl(t,w.la,w.lo);if(a>=-.83&&b<-.83){nx=t;kind='Gün batımı';break}if(a<-.83&&b>=-.83){nx=t;kind='Gün doğumu';break}}
     const e=sunEl(now,w.la,w.lo);return`${e>6?'Şu an gündüz':e<-6?'Şu an gece':'Alacakaranlık — renkler geçişte'}${nx?` · ${kind} ${nx.toTimeString().slice(0,5)}`:''}${w.guess?' · konum tahmini':''}`}
 
@@ -219,7 +221,7 @@ const Look=(()=>{
   function bgPick(file){if(!file||!/^image\//.test(file.type||'')){toast2('Bu bir fotoğraf değil');return}const url=URL.createObjectURL(file),im=new Image();
     im.onload=()=>{URL.revokeObjectURL(url);let d='';for(const [mx,q] of [[1920,.85],[1440,.78],[1080,.7]]){const k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
         c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);
-        try{localStorage.setItem('toplanti:bgimg',d);set({anim:'foto'});toast2('🖼️ Arka plan fotoğrafın oldu');return}catch{}}
+        try{localStorage.setItem('toplanti:bgimg',d);set({anim:'foto',...bgZ('foto',1)});toast2('🖼️ Arka plan fotoğrafın oldu');return}catch{}}
       toast2('Fotoğraf çok büyük, kaydedilemedi')};
     im.onerror=()=>{URL.revokeObjectURL(url);toast2('Fotoğraf açılamadı')};im.src=url}
   /* Kişiselleştir açıkken fotoğraf sürükle-bırak / yapıştır */
@@ -332,7 +334,7 @@ const Look=(()=>{
     const close=()=>{removeEventListener('keydown',key,true);if(RM())bg.remove();else bg.animate([{opacity:1},{opacity:0}],{duration:180}).onfinish=()=>bg.remove()};
     const key=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};addEventListener('keydown',key,true);
     bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-cb=x]')){close();return}if(e.target.closest('[data-cb=gen]')){cbgSet(code,null);return}
-      const f=e.target.closest('[data-lk=fav]');if(f){favToggle(f.dataset.v);return}const t=e.target.closest('.lk-a[data-lk=anim]');if(t){cbgSet(code,t.dataset.v);t.animate?.([{scale:.94},{scale:1}],{duration:200})}});
+      const f=e.target.closest('[data-lk=fav]');if(f){favToggle(f.dataset.v);return}const t=e.target.closest('.lk-a[data-lk=anim]');if(t){const z=bgZ(t.dataset.v);if(z.ph)set(z);cbgSet(code,t.dataset.v);t.animate?.([{scale:.94},{scale:1}],{duration:200})}});
     if(!RM())bg.querySelector('.sh')?.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});
     setTimeout(()=>$('.lk-cbg [aria-pressed=true]')?.scrollIntoView({block:'center'}),30)}
   function favToggle(k){const a=favs(),i=a.indexOf(k),on=i<0;on?a.push(k):a.splice(i,1);try{localStorage.setItem('toplanti:bgfav',JSON.stringify(a))}catch{}
@@ -413,9 +415,9 @@ const Look=(()=>{
     if(k==='aufile'){auFiles(t.files);t.value=''}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v,...favRestore(v)});else if(k==='fsh'){set({fsh:v});if(v)put('toplanti:fshat',Date.now())}else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb'||k==='ph')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx'){set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});favSnap()}else if(k==='a0'){set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});favSnap()}
+    else if(k==='br0')set({br:1});else if(k==='anim')set({anim:v,...favRestore(v),...bgZ(v)});else if(k==='fsh'){set({fsh:v});if(v)put('toplanti:fshat',Date.now())}else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb'||k==='ph')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o)set({ff:'',rd:'',bs:'',bb:'',...o})}else if(k==='go'){tabGo(v);return}else if(k==='amx'){set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});favSnap()}else if(k==='a0'){set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});favSnap()}
     else if(k==='fav')favToggle(v);
-    else if(k==='rnd'){const all0=[...(window.LookFX?FX:[]),...ANIM.slice(1)],fv=all0.filter(x=>favs().includes(x[0])),all=fv.length>1?fv:all0,pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:'',...favRestore(a)})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
+    else if(k==='rnd'){const all0=[...(window.LookFX?FX:[]),...ANIM.slice(1)],fv=all0.filter(x=>favs().includes(x[0])),all=fv.length>1?fv:all0,pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:'',...favRestore(a),...bgZ(a)})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
     else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='aup'){if(AU.el){AU.el.paused?AU.el.play().catch(()=>{}):AU.el.pause()}}else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
   document.addEventListener('input',e=>{if(e.target.closest('.lk-set,.onb'))onInput(e)});
   document.addEventListener('change',e=>{if(e.target.matches?.('[data-lk=bgimg]'))onInput(e)});

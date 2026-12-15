@@ -259,15 +259,18 @@ const People=(()=>{
   /* oyun: Toplantı'nın Windows uygulamasındaysak (tpNative) ya da Jarvis açıksa hangi oyunun çalıştığını sorar → profilde gm (Discord'daki “Oynuyor”); elle yazmak gerekmez */
   let gmBusy=0;
   function gameTick(force){if(!ST.user||!ST.me||typeof Pen==='undefined')return;const on=lsg('toplanti:game',true)!==false;
-    if(!on){if(ST.me.gm)setGame('');return}const man=lsg('toplanti:gmman',null);if(man&&man.until>Date.now())return;if(!(typeof window.tpNative==='function'||lsg('jarvis:token',''))||gmBusy&&!force)return;gmBusy=1;setTimeout(()=>gmBusy=0,8000);
+    if(!on){if(ST.me.gm)setGame('');return}const man=lsg('toplanti:gmman',null);if(man&&man.until>Date.now())return;if(gmBusy&&!force)return;if(!(typeof window.tpNative==='function'||lsg('jarvis:token',''))){if(force)gwAt=0;gameWeb();return}gmBusy=1;setTimeout(()=>gmBusy=0,8000);
     Pen.onGame=n=>{gmBusy=0;setGame(n)};Pen.connect().then(ws=>{if(!ws||Pen.ver<'2026.12.07a'){gmBusy=0;if(ST.me?.gm&&!lsg('toplanti:gmman',null))setGame('');return}try{ws.send(JSON.stringify({t:'game'}))}catch{}})}
+  /* web (exe/Jarvis yok): bağlı Steam profilindeki şu anki oyun — indirme gerekmez. 60 sn'de bir; öğrenilemezse durum değişmez */
+  let gwAt=0;function gameWeb(){const S=window.Steam;if(!S?.linked||!S.playing||Date.now()-gwAt<55e3)return;gwAt=Date.now();gmBusy=1;
+    S.playing().then(n=>{gmBusy=0;if(n===null||lsg('toplanti:gmman',null)?.until>Date.now())return;setGame(n)},()=>gmBusy=0)}
   function setGame(n,ms){n=String(n||'').slice(0,60);if(!ST.me)return;const until=Date.now()+(ms||6*60e3),same=(ST.me.gm||'')===n;
     if(same&&(!n||ST.me.gx-Date.now()>3*60e3&&!ms))return;const gx=firebase.firestore.Timestamp.fromMillis(until);ST.me.gm=n;ST.me.gx=n?until:0;
     Chat.db().then(f=>users(f).doc(me()).update(n?(same?{gx}:{gm:n,ga:FSV().serverTimestamp(),gx}):{gm:FSV().delete(),ga:FSV().delete(),gx:FSV().delete()})).catch(()=>{});paint()}
   /* elle oyun yaz (Jarvis yoksa): 4 saat görünür, istediğin an kaldırırsın */
   function gameSheet(){const cur=lsg('toplanti:gmman',null),on=cur&&cur.until>Date.now();Chat.closePop?.();
     const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Ne oynuyorsun?');bg.innerHTML=`<div class="sh gms" style="max-width:440px"><div class="sh-h"><h2>Ne oynuyorsun?</h2><button class="sd-x" data-gms="x" aria-label="Kapat">${ic('x')}</button></div>
-      <div class="sh-b"><p class="hint">Arkadaşların adının altında “🎮 … oynuyor” görür. Toplantı'nın Windows uygulamasını kullanırsan oyunu kendisi bulur (Discord gibi), yazmana gerek kalmaz. Telefondaysan ya da tarayıcıdaysan buraya yaz (4 saat görünür).</p>
+      <div class="sh-b"><p class="hint">Arkadaşların adının altında “🎮 … oynuyor” görür. Steam hesabını bağladıysan (Ayarlar › Steam) oynadığın oyun kendiliğinden görünür — tarayıcıda da, bir şey indirmeden. Steam dışı bir oyunsa buraya yaz (4 saat görünür).</p>
       <form class="gms-f"><input id="gmsIn" maxlength="60" placeholder="Örn. Valorant, Minecraft, CS2" value="${esc(on?cur.n:'')}" autocomplete="off" aria-label="Oyun adı"><button class="btn pri">Kaydet</button></form>
       <div class="gms-q">${['Valorant','Minecraft','CS2','League of Legends','Fortnite','GTA V','Roblox','EA FC'].map(g=>`<button type="button" data-gmq="${g}">${g}</button>`).join('')}</div>
       ${on||ST.me?.gm?'<button class="btn sec gms-c" data-gms="clr">Oyun durumunu kaldır</button>':''}</div></div>`;
@@ -529,7 +532,7 @@ const People=(()=>{
     const nm=ST.me?.n||C.name||'',h=new Date().getHours(),hi=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':h<23?'İyi akşamlar':'İyi geceler',first=nm.trim().split(/\s+/)[0]||'';
     /* sade ana ekran (ilk gelen için tek bakışta anlaşılır): selam · Yeni toplantı + tek katıl satırı · iki küçük bağlantı · son toplantılar.
        Ekrana çiz (görüşmede paylaşım şeridinde ve Ayarlar'da) ve cihaz listesi (Ayarlar → Ses) buradan kaldırıldı — docs/KARARLAR.md */
-    $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`${typeof window.tpNative==='function'?'':`<button class="hm-ib" data-bl="inst" aria-label="Toplantı'yı indir" data-tip="İndir">${ic('dl')}</button>`}<button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
+    $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`${typeof window.tpNative==='function'?'':`<button class="hm-ib" data-bl="inst" aria-label="Uygulama olarak yükle" data-tip="Uygulama olarak yükle">${ic('dl')}</button>`}<button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
       <div class="hm-b"><section class="hm-w hm-x">${mbarHTML()}<h1>${hi}${first?', '+esc(first):''}</h1><p class="hm-d">Görüntülü görüşme başlat ya da bir toplantıya katıl.</p>
         <div class="hm-main"><button class="btn pri hm-new" data-a="new">${ic('video')}Yeni toplantı</button>
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">

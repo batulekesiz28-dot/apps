@@ -235,9 +235,9 @@ const Look=(()=>{
   const AU={on:'',st:null,ctx:null,an:null,raf:0,avg:0,lb:0,env:0,lv:0,ws:null,el:null,nm:''};
   const AUN={nat:'Bilgisayar sesi dinleniyor (Windows uygulaması)',jv:'Bilgisayar sesi dinleniyor (Jarvis)',sys:'Bilgisayar sesi dinleniyor (paylaşım)',mic:'Mikrofon dinleniyor',file:'Çalıyor'};
   const secAu=()=>`<div class="lk-auw"><b class="lk-sub">Müziğe göre oynasın</b><div class="lk-phr">${AU.on?`<span class="lk-aul" aria-live="polite"><i class="lk-aud" aria-hidden="true"></i>${AUN[AU.on]}${AU.on==='file'&&AU.nm?': '+esc(AU.nm):''}</span>${AU.on==='file'?`<button type="button" class="btn sec" data-lk="aup">${AU.el?.paused?'▶ Devam':'⏸ Duraklat'}</button>`:''}<button type="button" class="btn sec" data-lk="au0">Durdur</button>`
-      :`<button type="button" class="btn sec" data-lk="au" data-v="pc" data-tip="Ekran paylaşımı istemez: Windows uygulamasında ya da Jarvis açıkken hoparlörünü doğrudan dinler">🔊 Bilgisayar sesi</button><label class="btn sec" data-tip="İzin istemez: seçtiğin müzik burada çalar">🎵 Müzik çal<input type="file" accept="audio/*" multiple hidden data-lk="aufile"></label><button type="button" class="btn sec" data-lk="au" data-v="mic">🎤 Mikrofon</button>`}</div>
+      :`<button type="button" class="btn sec" data-lk="au" data-v="pc" data-tip="Bilgisayarında çalan sesi dinler: açılan pencerede “sesi de paylaş”ı işaretle (görüntü kullanılmaz)">🔊 Bilgisayar sesi</button><label class="btn sec" data-tip="İzin istemez: seçtiğin müzik burada çalar">🎵 Müzik çal<input type="file" accept="audio/*" multiple hidden data-lk="aufile"></label><button type="button" class="btn sec" data-lk="au" data-v="mic">🎤 Mikrofon</button>`}</div>
       ${AU.why?`<p class="lk-how lk-auq" role="status">${AU.why}</p>`:''}
-      <small class="lk-how">Çalan müziğin ritmiyle arka plan nabız atar, vuruşlarda parlar. <b>Bilgisayar sesi</b> ekran paylaşımı istemez: Toplantı'nın Windows uygulamasında ya da bilgisayarında Jarvis açıkken kendiliğinden çalışır. <b>Müzik çal</b> hiç izin istemez.</small></div>`;
+      <small class="lk-how">Çalan müziğin ritmiyle arka plan nabız atar, vuruşlarda parlar. <b>Bilgisayar sesi</b> tarayıcının paylaşım penceresinden sesi alır (sadece ritim ölçülür, hiçbir yere gönderilmez). <b>Müzik çal</b> hiç izin istemez.</small></div>`;
   /* izinsiz bilgisayar sesi: Windows uygulaması ya da Jarvis; olmazsa null + AU.why */
   const AUDV='2026.12.12a';
   function auPC(){return new Promise(res=>{let ws,done=0;const fin=v=>{if(done)return;done=1;clearTimeout(t);if(!v){try{ws?.close()}catch{}}res(v)};
@@ -251,6 +251,9 @@ const Look=(()=>{
       else if(m.t==='aud'){if(m.none){AU.old='none';fin(null);return}if(!done)fin(ws);if(typeof m.lv==='number'&&AU.ws===ws)auFeed(m.lv)}}})}
   function auFeed(lv){if(document.hidden)return;const v=Math.min(1,lv*1.25);auBeat(v,v,.12)}
   async function auStart(m){auStop(1);AU.why='';AU.old='';let st;
+    /* 2026-12-16 (kullanıcı: web = exe, hiçbir şey indirmek gerekmesin): tarayıcıda exe/Jarvis yoksa doğrudan paylaşım penceresinden ses (görüntü hemen kapatılır, ses kaydedilmez) */
+    if(m==='pc'&&!(typeof NATIVE!=='undefined'&&NATIVE)&&!(()=>{try{return localStorage.getItem('jarvis:token')}catch{}})())m='sys';
+    if(m==='sys')toast2('Açılan pencerede bir sekme ya da ekran seç ve “sesi de paylaş”ı işaretle — görüntü kullanılmaz');
     if(m==='pc'){toast2('🔊 Bilgisayar sesi aranıyor…');const ws=await auPC();
       if(ws){AU.ws=ws;Object.assign(AU,{on:typeof NATIVE!=='undefined'&&NATIVE?'nat':'jv',avg:0,lb:0,env:0,lv:0});document.documentElement.classList.add('lk-au');repaint();toast2('🔊 Müzik dinleniyor — ekran paylaşımı yok');return}
       const nat=typeof NATIVE!=='undefined'&&NATIVE;
@@ -258,8 +261,8 @@ const Look=(()=>{
         :AU.old==='jv'?'Jarvis eski sürüm: Jarvis penceresini kapatıp aç, kendini güncellesin.'
         :AU.old==='pair'?'Jarvis bu tarayıcıyla eşleşmemiş: Jarvis uygulamasını bir kez açıp eşleştir.'
         :AU.old==='none'?'Jarvis bu bilgisayarda hoparlörü dinleyemiyor (sadece Windows).'
-        :nat?'Windows uygulaması hoparlöre ulaşamadı.':'Ekran paylaşımı olmadan bilgisayar sesi için Toplantı\'nın <b>Windows uygulamasını</b> (sağ üstteki indirme simgesi) ya da <b>Jarvis</b>\'i aç. Ya da <b>Müzik çal</b>\'ı kullan.';
-      AU.why+=` <button type="button" class="lnk" data-lk="au" data-v="sys">Yine de ekran paylaşımıyla dene</button>`;repaint();return}
+        :nat?'Windows uygulaması hoparlöre ulaşamadı.':'Jarvis\'e ulaşılamadı.';
+      AU.why+=` <button type="button" class="lnk" data-lk="au" data-v="sys">Paylaşım penceresinden sesi seç</button>`;repaint();return}
     try{if(m==='sys'){st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:false},systemAudio:'include',selfBrowserSurface:'include'});
         st.getVideoTracks().forEach(t=>t.stop());if(!st.getAudioTracks().length){toast2('Ses gelmedi — paylaşırken “sistem sesini paylaş”ı işaretle ya da Müzik çal’ı dene');return}}
       else st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}

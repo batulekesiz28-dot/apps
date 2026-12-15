@@ -12836,5 +12836,54 @@
     "text": "Beyaz tahta ve büyük dosya iki gerçek kişiyle/gerçek internetle denenmedi; sadece aynı makinede iki tarayıcıyla."
    }
   ]
+ },
+ {
+  "at": "2026-12-16T00:36",
+  "change": "Toplantı: tarayıcıda da her şey indirmeden çalışıyor (oyun durumu Steam'den, bilgisayar sesi tek dokunuş, uygulama olarak yükle).",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Oyun durumu sadece Windows uygulamasında çalışıyordu.",
+    "fix": "Tarayıcıda bağlı Steam hesabından okunuyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Bilgisayar sesi için uygulama indirmen isteniyordu.",
+    "fix": "Tarayıcı paylaşım penceresinden ses doğrudan açılıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "İndir simgesi önce .exe öneriyordu; çizim ve uzaktan kontrol indirmeye yönlendiriyordu.",
+    "fix": "Uygulama olarak yükle (indirme yok) önde, exe isteğe bağlı; metinler sadeleşti."
+   },
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "open",
+    "text": "Uzaktan kontrol vermek ve masaüstüne çizmek tarayıcıda teknik olarak imkânsız (tarayıcı güvenliği)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "orta",
+    "status": "open",
+    "text": "Ana ekranda “Katıl” düğmesinin boyu yanındaki kutudan farklı (önceden de vardı)."
+   }
+  ]
  }
 ]

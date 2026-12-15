@@ -437,8 +437,8 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212b"></script>
 <script src="lookfx.js?v=20261213b"></script>
-<script src="look.js?v=20261215t1"></script>
-<script src="news.js?v=20261216a"></script>
+<script src="look.js?v=20261216b"></script>
+<script src="news.js?v=20261216b"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
@@ -450,11 +450,11 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261220r"></script>
+<script src="people.js?v=20261220s"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
-<script src="ink.js?v=20261212a"></script>
+<script src="ink.js?v=20261216b"></script>
 <script src="cc.js?v=20261216a"></script>
 <script src="recap.js?v=20261214c"></script>
 <script src="watch.js?v=20261211a"></script>
@@ -462,7 +462,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="vox.js?v=20261206u"></script>
 <script src="arena.js?v=20261207b"></script>
 <script src="rehber.js?v=20261222b"></script>
-<script src="steam.js?v=20261216a"></script>
+<script src="steam.js?v=20261216b"></script>
 <script src="material.js?v=20261216a"></script>
 <script src="anim.js?v=20261215t1"></script>
 <script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
@@ -1382,7 +1382,7 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
   else if(SH.tab==='hes'){const u=People.user,m=People.me,st=People.curSt;
     b.innerHTML=u?`<div class="st-me">${avatar(m?.n||'Sen','me',People.uid)}<div><b>${esc(m?.n||u.displayName||'')}</b><small>${m?.h?'@'+esc(m.h)+' · ':''}${esc(u.email||'')}</small></div><button class="btn sm sec" data-p="prof">Profili düzenle</button></div>
       <span class="lb">Durumun</span><div class="st-l" role="radiogroup" aria-label="Durumun">${People.stOpts.map(([k,n,d])=>`<button role="radio" aria-checked="${st===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
-      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Toplantı'nın Windows uygulaması açıkken hangi oyunda olduğun kendiliğinden arkadaşlarına “🎮 … oynuyor” diye görünür (Discord gibi). Oyun kapanınca kalkar.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
+      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Hangi oyunda olduğun arkadaşlarına “🎮 … oynuyor” diye kendiliğinden görünür (Discord gibi), oyun kapanınca kalkar. Tarayıcıda bağlı Steam hesabından okunur (Ayarlar › Steam) — bir şey indirmen gerekmez.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
       <div class="opt" style="margin-top:6px"><div><b>Bilgisayarda giriş yap</b><small>Bilgisayarda Toplantı'yı aç, “Telefonla giriş”e bas, çıkan karekodu bu telefonla okut ya da kodu yaz.</small></div><button class="btn sm sec" data-qrp>Kodu gir</button></div>
       <button class="lnk st-tour" data-tour>🧭 Başlangıç rehberini yeniden göster</button>
       <button class="btn sec st-out" data-p="out2">Çıkış yap</button>`
@@ -1610,7 +1610,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]'
     const ok=await Bil.ping(Bil.ph().topic,{key:'t'+a,gap:3e3,title:call?'Deneme arıyor':'Toplantı',body:call?'Görüntülü arama · açmak için dokun':'Deneme mesajı — bildirimler çalışıyor ✓',prio:call?5:4,url:location.origin+location.pathname+(call?'#test-call':'#test')});
     if(ok!==true&&m)m.textContent=ok===429?'Bildirim sunucusu (ntfy) bugünlük sınırı doldurdu — kendi aktarıcın kurulunca bu olmaz':'Gönderilemedi — internetini kontrol et'}
   else if(a==='try')Bil.play('msg',true);
-  else if(a==='game'){const on=lsg('toplanti:game',true)===false;lss('toplanti:game',on);People.gameTick?.(true);shPaint();toast(on?'Oyun durumun arkadaşlarına görünecek (Windows uygulaması açıkken)':'Oyun durumun gizlendi')}
+  else if(a==='game'){const on=lsg('toplanti:game',true)===false;lss('toplanti:game',on);People.gameTick?.(true);shPaint();toast(on?(typeof window.tpNative==='function'||window.Steam?.linked?'Oyun durumun arkadaşlarına görünecek':'Oyun durumun görünecek — Ayarlar › Steam\'den hesabını bağla'):'Oyun durumun gizlendi')}
   else if(a==='inst')instSheet();
   else if(a==='perm'){await Bil.ask();shPaint()}
   else if(a==='test'){const ok=await Bil.show('Toplantı','Bildirimler çalışıyor ✓',{tag:'tp-test'});Bil.play('notify');if(!ok)toast('Bildirim gösterilemedi')}
@@ -1620,12 +1620,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]'
     if(m)m.textContent=ok===true?'Gönderildi. Telefonuna geldi mi?':ok===429?'ntfy bu internet bağlantısı için bugünkü ücretsiz sınırı doldurdu — yarın sıfırlanır.':'Gönderilemedi — internetini kontrol et.'}});
 /* İndir: uygulama olarak yükle (tarayıcı) ya da Windows uygulaması download/Toplanti.exe (tools/toplanti-exe: kendi penceresi, oyun durumu, uzaktan kontrol, ekrana çiz, tepside kalır) */
 function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),win=/Windows/.test(navigator.userAgent);
-  const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Toplantı\'yı indir');
-  bg.innerHTML=`<div class="sh in-sh" style="max-width:460px"><div class="sh-h"><h2>Toplantı'yı indir</h2><button class="sd-x" data-in="x" aria-label="Kapat">${ic('x')}</button></div><div class="sh-b">
-    <p class="hint">Kendi simgesi ve penceresiyle açılır, görev çubuğuna sabitlenir. Hep en yeni sürüm açılır.</p>
+  const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Uygulama olarak yükle');
+  bg.innerHTML=`<div class="sh in-sh" style="max-width:460px"><div class="sh-h"><h2>Uygulama olarak yükle</h2><button class="sd-x" data-in="x" aria-label="Kapat">${ic('x')}</button></div><div class="sh-b">
+    <p class="hint">Hiçbir şey indirmeden: tarayıcı Toplantı'yı kendi simgesi ve penceresiyle kurar, görev çubuğuna ya da ana ekrana sabitlenir, kapalıyken de arama bildirimi gelir. Bütün özellikler burada da var, hep en yeni sürüm açılır.</p>
     ${sa||typeof window.tpNative==='function'?'<p class="in-ok">Zaten uygulama olarak açıksın ✓</p>':''}
     <div class="in-l"><button class="in-r" data-in="pwa"><span class="in-ic">${ic('dl')}</span><span><b>Uygulama olarak yükle</b><small>${ios?'Paylaş → Ana Ekrana Ekle':'Tarayıcı kurar — telefon ve bilgisayar'}</small></span></button>
-    ${win||!ios?`<a class="in-r" href="../../download/Toplanti.exe" download="Toplanti.exe" data-in="exe"><span class="in-ic">${ic('pip')}</span><span><b>Windows uygulaması (.exe)</b><small>Kendi penceresi · oynadığın oyunu kendisi gösterir · uzaktan kontrol ve ekrana çizim · kapatınca tepside kalır, aramalar gelir</small></span></a>`:''}</div>
+    ${win||!ios?`<a class="in-r" href="../../download/Toplanti.exe" download="Toplanti.exe" data-in="exe"><span class="in-ic">${ic('pip')}</span><span><b>İsteğe bağlı: Windows uygulaması (.exe)</b><small>Sadece tarayıcının yapamadığı şeyler için: başkasına uzaktan kontrol vermek, görüşme dışında masaüstüne çizmek, Steam dışı oyunları kendiliğinden göstermek</small></span></a>`:''}</div>
     <p class="hint" id="inM" role="status"></p></div></div>`;
   document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});
   bg.addEventListener('click',async e=>{if(e.target===bg){outAnim(bg);return}const b=e.target.closest('[data-in]');if(!b)return;const a=b.dataset.in,m=$('#inM',bg);

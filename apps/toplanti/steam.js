@@ -125,5 +125,10 @@ const Steam=(()=>{
       else if(a==='ref'){const ac=acc();if(!ac)return shell();B.innerHTML='<div class="stm"><div class="stm-load">Yenileniyor…</div></div>';load(ac.id,true).then(pr=>paint(pr),e=>err(e))}
       else if(a==='ach')achShow(x)});
     b.addEventListener('change',e=>{if(e.target.matches('[data-stm=share]')){p('toplanti:steamshare',e.target.checked);sync(true);T(e.target.checked?'Arkadaşların Steam profiline bakabilir':'Steam profilin artık arkadaşlarına görünmüyor')}})}
-  return{settings,show,sync,get id(){return acc()?.id||''},get linked(){return!!acc()},openid}})();
+  /* web'de oyun durumu (2026-12-16, kullanıcı: “web'den kullanan exe kullananla birebir aynı özelliklere sahip olsun, hiçbir şey indirmek gerekmesin”):
+     exe/Jarvis yoksa bağlı Steam profilinin ŞU ANKİ oyunu (önbelleksiz). null = öğrenilemedi (durumu silme), '' = oynamıyor. */
+  async function playing(id){id=id||acc()?.id;if(!id)return null;
+    try{const s=await relay('sum',id);const x=s?.response?.players?.[0];if(x)return String(x.gameextrainfo||'')}catch{}
+    try{const d=await xml(SC+'profiles/'+id+'/?xml=1');if(tx(d,'error'))return null;return tx(d,'onlineState')==='in-game'?tx(d,'inGameInfo gameName'):''}catch{return null}}
+  return{settings,show,sync,get id(){return acc()?.id||''},get linked(){return!!acc()},openid,playing}})();
 window.Steam=Steam;

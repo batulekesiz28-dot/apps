@@ -5,14 +5,15 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-16 (Toplantı: beyaz tahta, Kaydedilenler, büyük dosya, toplu silme)
-**Son commit:** Toplantı — beyaz tahta (`board.js/css`, paylaş menüsü), Kaydedilenler tam ekran (`savedSheet`, + menüsü), görüşmede 25 MB–2 GB doğrudan dosya (veri kanalı `pf`), 3+ mesaj silinince efektsiz + boşluk hep yumuşak kapanır (`DQ/delAnim`). Ayrıntı apps/toplanti/CLAUDE.md ek 105, KARARLAR 2026-12-15.
+**Son güncelleme:** 2026-12-16 (Toplantı: web = exe, indirme yok)
+**Son commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 106, KARARLAR “web = exe”.
+- **Açık (bu iş):** Steam durumu gerçek Steam'le denenmedi (sahte XML ile geçti); Steam profili gizliyse oyun görünmez. Uzaktan kontrol/masaüstüne çizim tarayıcıda imkânsız — exe'de kaldı.
+**Önceki commit:** Toplantı beyaz tahta, Kaydedilenler, büyük dosya (veri kanalı), akıcı toplu silme (ek 105).
 - **Açık (bu iş):** Beyaz tahta ve büyük dosya iki GERÇEK kişiyle denenmedi (aynı makinede iki tarayıcıyla geçti). Toplantı Denetçisi görüşmeye giremiyor (“Şimdi katıl”, önceden de böyle) → tahta adımı denetçide koşmadı.
 **Önceki commit:** Ekrana çiz: araç çubuğu çizim katmanının altında kalıyordu (Kapat çiziyordu), Toplanti.exe yeniden derlendi (ek 104).
 **Önceki commit:** Toplantı telefonda düzen (menüler düz zemin, alt pencereler kayar, Diğer paneli, ada, Şimdi katıl, Geri oku). Ayrıntı ek 103.
 **Önceki commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4).
 **Önceki commit:** Ray en eski hâline döndü (ek 102). KARARLAR “Toplantı Ray şeridi”.
-**Önceki commit:** Toplantı profil kartından gruptan at (ek 97); atılan kişiye grup görünmez, başka hesap eski grupları almaz (ek 96).
 - **Açık:** Hesap değişimi ve atma gerçek Firebase/iki kişiyle denenmedi. Atılma engeli sunucu kuralında yok.
 - **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.

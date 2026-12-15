@@ -438,8 +438,10 @@ const Look=(()=>{
     ['Kameran','Görüşmede seni böyle görecekler.','kam','📷'],
     ['Bildirimler','Biri arayınca ya da yazınca haberin olsun — uygulama kapalıyken de.','bil','🔔'],
     ['Ana ekran','Ana ekranda neler olsun? Sade kalsın istersen hepsini kapalı bırak.','ana','🏠'],
-    ['Hazırsın!','Hepsi ayarlandı. Bir şeyi değiştirmek istersen sağ üstteki ⚙ Ayarlar’da duruyor.','done','🎉']];
-  const SS=()=>STEPS0.filter(x=>!(x[2]==='name'&&OB.noName));
+    ['Hazırsın!','Hepsi ayarlandı. Bir şeyi değiştirmek istersen ⚙ Ayarlar’da duruyor.','done','🎉']];
+  /* telefonda Sade görünümde hareketli arka plan gösterilmez (people.css) → o adımı sorma */
+  const phSade=()=>matchMedia('(max-width:760px)').matches&&!document.documentElement.classList.contains('ph-z');
+  const SS=()=>STEPS0.filter(x=>!(x[2]==='name'&&OB.noName)&&!(x[2]==='anim'&&phSade()));
   const STEPS={get length(){return SS().length}};
   const FE=[['🎥','Görüntülü görüşme','Bağlantıyla, hesapsız da'],['💬','Sohbet ve gruplar','Sesli mesaj, GIF, anket'],['🎮','Oyunlar','Görüşmede ya da tek başına'],['🧩','Widget’lar','Ana ekranı kendin diz']];
   /* ── kurulumun cihaz adımları (2026-12-12): ayarlar index.html'deki S'ye (window.tpCfg) yazılır ── */
@@ -491,10 +493,12 @@ const Look=(()=>{
       :k==='ui'?secUI()+mini():k==='pack'?secPack()+mini():k==='theme'?secTheme()+`<div class="onb-sp"></div>`+secMode()+mini():k==='anim'?`<div class="onb-stage">${secPrev(1)}</div>${secAnim()}`
       :k==='ses'?obSes():k==='kam'?obKam():k==='bil'?obBil():k==='ana'?obAna()
       :k==='done'?`<div class="onb-stage">${secPrev(1)}</div>`:secBr()+`<div class="onb-sp"></div><b class="lk-sub">Yazı boyutu</b>`+secSize()+mini();
-    bg.classList.remove('peek');bg.dataset.k=k;
-    $('.onb-c',bg).innerHTML=`<div class="onb-top"><div class="onb-dots">${L.map((_,i)=>`<i class="${i===OB.i?'on':i<OB.i?'ok':''}"></i>`).join('')}</div><small class="onb-n">${OB.i+1}/${L.length}</small></div>
+    bg.classList.remove('peek');bg.dataset.k=k;const cd=$('.onb-c',bg),h0=cd.offsetHeight;
+    cd.innerHTML=`<div class="onb-top"><div class="onb-dots">${L.map((_,i)=>`<i class="${i===OB.i?'on':i<OB.i?'ok':''}"></i>`).join('')}</div><small class="onb-n">${OB.i+1}/${L.length}</small></div>
       <div class="onb-hd" style="--dx:${OB.d*28}px"><span class="onb-ic" aria-hidden="true">${ic}</span><div><h2>${k==='done'&&nm?`Hazırsın, ${esc(nm.split(/\s+/)[0])}!`:t}</h2><p>${d}</p></div></div><div class="onb-b" style="--dx:${OB.d*28}px">${body}</div>
       <div class="onb-f">${last?'':'<button type="button" class="lnk" data-ob="skip">Atla</button>'}${k==='anim'?'<button type="button" class="lnk" data-ob="peek">👁 Önizle</button>':''}<span></span>${OB.i?'<button type="button" class="btn sec" data-ob="back">Geri</button>':''}<button type="button" class="btn pri" data-ob="next">${k==='hi'?'Başlayalım':last?'Hadi başla':'İleri'}</button></div>`;
+    /* kartın boyu adımdan adıma zıplamasın (telefonda alta yapışık: üst kenarı sıçrıyordu) → eski boydan yenisine yumuşak geçiş */
+    const h1=cd.offsetHeight;if(!RM()&&h0&&Math.abs(h1-h0)>4){cd.getAnimations().forEach(a=>{if(a.id==='obh')a.cancel()});const a=cd.animate([{height:h0+'px'},{height:h1+'px'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});a.id='obh'}
     thumbs(bg);obMedia(k);const inp=$('.onb-in',bg);if(inp){setTimeout(()=>inp.focus(),60);inp.onkeydown=e=>{if(e.key==='Enter')$('[data-ob=next]',bg).click()}}
     if(!RM()){$$('.onb-fe li',bg).forEach((e,i)=>e.animate([{opacity:0,translate:'0 12px',scale:.96},{opacity:1,translate:'0 0',scale:1}],{duration:420,delay:180+i*80,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'backwards'}));
       if(k==='done')confetti(bg)}}

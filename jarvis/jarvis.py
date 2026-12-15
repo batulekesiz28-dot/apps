@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-VERSION = "2026.12.12a"
+VERSION = "2026.12.16a"
 UA = "Jarvis/" + VERSION  # bazı servisler (Cloudflare arkasındakiler) Python'un varsayılan kimliğini engelliyor
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / "ayarlar.json"
@@ -5576,7 +5576,33 @@ class ScreenInk:
         self.tb = self.toolbar()
         for wd in (c, self.tb):
             wd.bind("<Key>", self.key); wd.bind("<Control-z>", lambda e: self.undo()); wd.bind("<Control-Z>", lambda e: self.undo())
-        self.tb.lift(); c.focus_force()
+        c.focus_force(); self._tbtop(); c.after(80, self._tbtop)  # öne gelen yakalayıcı çubuğun üstüne çıkıyordu → Kapat'a basınca çiziyordu
+
+    def _tbtop(self):
+        """Araç çubuğunu yakalayıcının üstüne al (focus_force/deiconify sırayı bozar)."""
+        try:
+            if self.tb is not None and self.tb.winfo_exists():
+                self.tb.lift(); self.tb.attributes("-topmost", True)
+        except Exception:
+            pass
+
+    def _on_tb(self, e):
+        """Yedek: yakalayıcı yine de çubuğun üstündeyse, çubuğun yerine düşen tıklama çizgi olmasın — o düğmeye basılsın."""
+        t = self.tb
+        if t is None:
+            return False
+        try:
+            X, Y = e.x_root, e.y_root
+            if not (t.winfo_rootx() <= X < t.winfo_rootx() + t.winfo_width() and t.winfo_rooty() <= Y < t.winfo_rooty() + t.winfo_height()):
+                return False
+            self._tbtop()
+            for wd in list(self.tbw.values()):
+                if wd.winfo_rootx() <= X < wd.winfo_rootx() + wd.winfo_width() and wd.winfo_rooty() <= Y < wd.winfo_rooty() + wd.winfo_height():
+                    wd.event_generate("<Button-1>", x=X - wd.winfo_rootx(), y=Y - wd.winfo_rooty())
+                    break
+        except Exception:
+            pass
+        return True
 
     def close(self):
         for wd in (self.tb, self.cat, self.win):
@@ -5590,6 +5616,9 @@ class ScreenInk:
 
     # ---- çizim ----
     def down(self, e):
+        self.cur = None
+        if self._on_tb(e):
+            return
         self.p0 = (e.x, e.y); cv = self.cv
         if self.tool == "pen":
             self.pts = [e.x, e.y, e.x + 1, e.y + 1]
@@ -5644,7 +5673,7 @@ class ScreenInk:
         if self.mouse:
             self.cat.withdraw(); self.cv.itemconfigure("frame", state="hidden")
         else:
-            self.cat.deiconify(); self.cat.lift(); self.cv.itemconfigure("frame", state="normal"); self.tb.lift(); self.cat.focus_force()
+            self.cat.deiconify(); self.cat.lift(); self.cv.itemconfigure("frame", state="normal"); self.cat.focus_force(); self._tbtop(); self.cat.after(80, self._tbtop)
         self.paint_tb(); self.state()
 
     def key(self, e):

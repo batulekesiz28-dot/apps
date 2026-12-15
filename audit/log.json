@@ -12618,6 +12618,169 @@
   ]
  },
  {
+  "at": "2026-12-14T01:10",
+  "change": "Notlar › Program: öğrenme programı 6 aya indi (günde 3 saat, her gün, hedef kendi oyununu bitirmek).",
+  "scores": {
+   "notlar telefon": {
+    "before": null,
+    "after": null
+   },
+   "notlar masaüstü": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "48 haftalık program çok uzun ve yorucuydu; son aylarda aynı görevler tekrar ediyordu.",
+    "fix": "26 haftaya indi, tekrar eden günler çıktı, Pazar tampon gün oldu."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Bazı günlerde model ya da müzik hazır olmadan oyuna yerleştirme isteniyordu.",
+    "fix": "Sıralama düzeltildi: önce model/müzik, sonra yerleştirme."
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Denetçi (Playwright) bu bilgisayarda yok; telefon ve masaüstü görünümü uygulama içi tarayıcıda elle denendi, puan alınmadı."
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Videoların hâlâ yayında olup olmadığı kontrol edilmedi (eski programdakilerle aynı videolar)."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-16T00:05",
+  "change": "Toplantı telefonda düzenlendi: menüler okunuyor, pencereler alttan kayıyor, yanlış yerde duran düğmeler yerine oturdu.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "+ menüsünün zemini yarı saydamdı; arkadaki Google düğmesi menünün içinden görünüyor, yazılar okunmuyordu.",
+    "fix": "Telefonda menü zemini düz, bulanıklık yok."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Görüşmede “Diğer” menüsü bütün ekranı kaplıyor, alt çubuğu örtüyor, üstüne görüşme adası biniyordu.",
+    "fix": "Alt çubuğun hemen üstünde, kaydırılabilir panel."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Katılma ekranında “Şimdi katıl” ekranın altında kalıyordu (kaydırmadan görünmüyordu).",
+    "fix": "Telefonda alta yapışık, hep görünür."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kamera önizlemesindeki hata yazısı mikrofon/kamera düğmelerinin altına giriyordu.",
+    "fix": "Yazı düğmelerin üstünde; telefonda önizleme 4:3."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Görüşme adası üst çubuktaki Arena düğmesinin yarısını örtüyordu.",
+    "fix": "Telefonda görüşme ekranında adada sadece kişi + süre (kapat/mikrofon zaten altta)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Telefonda pencereler yarı saydam sıçrayarak açılıyor, kapanırken küçülüp havada kalıyordu.",
+    "fix": "Alttan kayarak açılır, aşağı kayarak kapanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kurulum kartı adımlar arasında boyunu bir anda değiştiriyordu (üst kenarı zıplıyordu).",
+    "fix": "Boy yumuşak geçişle değişiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Tanıtım filminde Klavye/Köpek/Fan etiketleri telefonda 3 kat büyük çıkıp üst üste biniyordu.",
+    "fix": "Genel yazı kuralı filme sızıyordu; ayrıldı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sayfa başlığındaki Geri oku sağ köşedeydi.",
+    "fix": "Telefonda solda."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yeni kullanıcı kurulumu bitirince bir de Yenilikler penceresi açılıyordu; telefonda Sade görünümde gösterilmeyen arka planı seçtiriyordu; bitiş yazısı “sağ üstteki Ayarlar” diyordu.",
+    "fix": "Yenilikler yeni kullanıcıya açılmaz, telefonda arka plan adımı atlanır, yazı düzeldi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sohbete girince kendi eski görüşme izin “Sesli oda — içeride, Katıl” diye çıkıyordu.",
+    "fix": "Görüşmede değilsen kendin listelenmezsin."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "audit/run.py ve Toplantı Denetçisi bu bilgisayarda tam çalışmadı (Playwright yok; denetçi kurulum/ayar adımlarında eskiden beri takılıyor). Kontrol uygulama içi tarayıcıda 375px'te elle + tarama betiğiyle yapıldı; gerçek telefonda denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-16T00:40",
+  "change": "Ekrana çiz (kalem): açılınca araç çubuğu çizim katmanının altında kalıyor, Kapat'a basınca çiziyordu — düzeltildi.",
+  "scores": {
+   "toplanti masaüstü": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Kalem açılınca Kapat (ve diğer çubuk düğmeleri) çalışmıyordu; tıklama çizgi oluyordu. Sebep: görünmez çizim katmanı öne getirilince çubuğun üstüne çıkıyordu.",
+    "fix": "Çubuk her seferinde çizim katmanının üstüne alınıyor; yine de altta kalırsa çubuğun yerine yapılan tıklama düğmeye iletiliyor (Jarvis + Toplanti.exe)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Toplanti.exe yeni kodla yeniden derlendi.",
+    "fix": "Go 1.27.5 ile derlendi; gerçek pencerelerle test: çubuk üstte, Kapat kapatıyor, boş yerde çizim çalışıyor."
+   }
+  ]
+ },
+ {
   "at": "2026-12-16T00:40",
   "change": "Toplantı: beyaz tahta, Kaydedilenler, büyük dosya gönderme; toplu silme daha akıcı.",
   "scores": {

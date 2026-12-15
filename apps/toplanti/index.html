@@ -119,7 +119,9 @@ body.has-cback:not(.has-cisl) #app{height:calc(100% - 58px);margin-top:58px;tran
 .cb-go b{display:block;font-size:13.5px;line-height:1.1}.cb-go small{display:block;font-size:11.5px;opacity:.85}.cb-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.cb-x:hover{background:var(--sf2);color:var(--ink)}
 @keyframes ciIn{from{opacity:0;translate:var(--cx) -18px;scale:.9}}@keyframes ciOut{to{opacity:0;translate:var(--cx) -12px;scale:.94}}
 @keyframes ocP{from{opacity:.9;scale:1}to{opacity:0;scale:1.35}}
-@media (max-width:760px){body.ci-call .cisl{--cx:0;left:auto;right:8px}body.ci-call .ci-t{display:none}body.ci-call .ci-m{min-width:0}.ci-w{max-width:46vw}body.has-cisl.ci-call .schip{top:66px}}
+@media (max-width:760px){body.ci-call .cisl{--cx:0;left:auto;right:8px}body.ci-call .ci-t{display:none}body.ci-call .ci-m{min-width:0}.ci-w{max-width:46vw}body.has-cisl.ci-call .schip{top:66px}
+  /* 2026-12-15: görüşme ekranında ada üst çubuktaki Arena düğmesinin üstüne biniyordu; kapat/mikrofon zaten alttaki çubukta → adada sadece kişi + süre */
+  body.ci-call .ci-m>.ci-b.hang,body.ci-call .ci-m>.ci-mo{display:none}}
 @media (prefers-reduced-motion:reduce){.cisl,.cisl.out,.cisl.ring .ci-av::after{animation:none}.ci-x,.ci-xr{transition:none}body.has-cisl #app{transition:none}}
 html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off] .cisl.ring .ci-av::after{animation:none}
 
@@ -143,13 +145,17 @@ html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off
 .pv-c{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .pv-m{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px}
 .pv-m .meter{width:70px}
-.pv-e{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2);font-size:14px}
+.pv-e{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px 20px 84px;color:var(--ink2);font-size:14px;line-height:1.4}/* alt 84px: mikrofon/kamera düğmeleri (.pv-c) yazının üstüne binmesin */
+@media (max-width:640px){.pv{aspect-ratio:4/3}.pv-e{font-size:12.5px;padding:12px 16px 80px}}
 .lr h1{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
 .lr .code{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink2);font-size:14px}
 .lr .code b{font-family:var(--mono);color:var(--ink);letter-spacing:.14em}
 .lnk{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;color:var(--acc);font-weight:500;font-size:14px}.lnk:hover{background:var(--sf)}
 .lnk svg.i{width:16px;height:16px}
 .lr .go{margin-top:24px;width:100%;height:54px;font-size:16px}
+/* telefon (2026-12-15): “Diğer” menüsü bütün ekranı kaplıyor, alt çubuğu örtüyor, üstüne görüşme adası biniyordu → alt çubuğun hemen üstünde kaydırılabilir panel */
+@media (max-width:640px){.ch-pop.ch-qr.dmm{top:auto!important;left:8px!important;right:8px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:min(66dvh,540px)!important;overflow-y:auto;overscroll-behavior:contain;transform-origin:50% 100%!important}}
+@media (max-width:640px){.lr .go{position:sticky;z-index:3;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 0 0 12px var(--bg),0 -22px 22px 8px var(--bg)}}/* telefonda “Şimdi katıl” ekranın altında kalıyordu → hep görünür */
 .back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 8px;margin:0 0 6px -8px;border-radius:10px;color:var(--ink2);font-size:14px}.back:hover{background:var(--sf)}
 
 /* yuvarlak kontrol düğmesi */
@@ -402,17 +408,17 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261213k">
+<link rel="stylesheet" href="people.css?v=20261215t1">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
 <link rel="stylesheet" href="look.css?v=20261212f">
-<link rel="stylesheet" href="trailer.css?v=20261213a">
+<link rel="stylesheet" href="trailer.css?v=20261215t1">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
-<link rel="stylesheet" href="uikit.css?v=20261220n">
+<link rel="stylesheet" href="uikit.css?v=20261215t1">
 <link rel="stylesheet" href="anim.css?v=20261212a">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script>/* Denetim modu (denetim.html çerçevesi, ?denetim): giriş yok sayılır (gerçek hesap kullanılmaz), hatalar en baştan toplanır */
@@ -430,12 +436,12 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212a"></script>
 <script src="lookfx.js?v=20261213b"></script>
-<script src="look.js?v=20261213b"></script>
-<script src="news.js?v=20261213i"></script>
+<script src="look.js?v=20261215t1"></script>
+<script src="news.js?v=20261215t1"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="chat.js?v=20261220w"></script>
+<script src="chat.js?v=20261215t1"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -456,7 +462,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="rehber.js?v=20261222b"></script>
 <script src="steam.js?v=20261216a"></script>
 <script src="material.js?v=20261216a"></script>
-<script src="anim.js?v=20261212a"></script>
+<script src="anim.js?v=20261215t1"></script>
 <script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if(!b)return;const z=!document.documentElement.classList.contains('ph-z');try{Chat.closePop?.()}catch{}
   try{Look.set({ph:z?'z':''})}catch{}try{toast(z?'Zengin görünüm açık — + menüsünden sadeye dönebilirsin':'Sade görünüm açık')}catch{}});
@@ -489,7 +495,8 @@ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.do
    Bütün dosyalar kullanır: outAnim(bg) — pencere otomatik bulunur; iki kez çağrılırsa ikincisi bir şey yapmaz */
 function outAnim(bg,to){if(!bg||bg._out)return;bg._out=1;if(RM()||!bg.isConnected){bg.remove();return}bg.style.pointerEvents='none';
   const p=bg.querySelector(':scope>.sh,:scope>.mh,:scope>.pcard,:scope>.rg,:scope>.rc-d')||bg.firstElementChild,done=()=>bg.remove();
-  if(p&&p!==bg)p.animate([{opacity:1,scale:1,translate:'0 0'},{opacity:0,scale:.95,translate:to||'0 10px'}],{duration:170,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  const dock=p&&p!==bg&&!to&&innerWidth<=640&&Math.abs(p.getBoundingClientRect().bottom-innerHeight)<6;/* telefonda alt sayfa aşağı kayarak kapanır */
+  if(p&&p!==bg)p.animate(dock?[{translate:'0 0'},{translate:'0 100%'}]:[{opacity:1,scale:1,translate:'0 0'},{opacity:0,scale:.95,translate:to||'0 10px'}],{duration:dock?220:170,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
   bg.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(done,done);setTimeout(done,450)}
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NT='https://ntfy.sh/',TOP=c=>'appshell-toplanti-v1-'+c.toLowerCase();
 const rid=()=>Math.random().toString(36).slice(2,10),me=rid()+rid().slice(0,4);

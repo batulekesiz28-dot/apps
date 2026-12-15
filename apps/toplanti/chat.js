@@ -1787,7 +1787,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* ── kalıcı sesli oda (Discord gibi): grubun kendi kodunda sesli görüşme; kim içeride, eşleşme kanalındaki “~vc” nabızlarından (40 sn'de bir) ── */
   function vcWatch(code){V.vcUn?.();V.vcUn=null;V.vc=[];if(isDM(code))return;
     db().then(f=>{if(V.code!==code)return;V.vcUn=col(f,code,'sig').orderBy('at','desc').limit(60).onSnapshot(sn=>{const now=Date.now(),m=new Map();
-      sn.docs.forEach(d=>{const x=d.data();if(x.to!=='~vc')return;const at=x.at?.toMillis?.()||now;if(now-at>100e3)return;let j={};try{j=JSON.parse(x.z)}catch{}const k=String(j.u||x.f);if(!m.has(k))m.set(k,{u:k,n:String(j.n||'Biri').slice(0,40),at})});
+      sn.docs.forEach(d=>{const x=d.data();if(x.to!=='~vc')return;const at=x.at?.toMillis?.()||now;if(now-at>100e3)return;let j={};try{j=JSON.parse(x.z)}catch{}const k=String(j.u||x.f);/* kendi eski nabzım (sayfa yenilenince/çıkınca 100 sn kalır) → “sen içeridesin, Katıl” hayaleti; görüşmedeysem sayılırım */if(uid!==GUEST&&k===uid&&!(typeof C!=='undefined'&&C.in&&C.code===code))return;if(!m.has(k))m.set(k,{u:k,n:String(j.n||'Biri').slice(0,40),at})});
       V.vc=[...m.values()];vcPaint()},()=>{})}).catch(()=>{});clearInterval(V.vcT);V.vcT=setInterval(()=>{if(V.vc?.length)V.vc=V.vc.filter(x=>Date.now()-x.at<100e3);vcPaint()},20e3)}
   function vcPaint(){const b=V.el.vcb,hb=V.el.head&&$('[data-ch=vc]',V.el.head);const l=V.vc||[],inMe=typeof C!=='undefined'&&C.in&&C.code===V.code;
     if(hb){hb.classList.toggle('live',!!l.length);const i=$('i',hb);if(i)i.textContent=l.length||''}

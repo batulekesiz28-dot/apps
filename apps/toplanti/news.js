@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.16.01',d:'16 Aralık 2026',t:'📱 Telefonda daha düzgün',items:[
+      ['📱','Menüler okunuyor','+ ve “Diğer” menülerinin zemini artık düz; arkadaki düğmeler içinden görünmüyor. “Diğer” alt çubuğu örtmüyor.'],
+      ['⬆️','Pencereler alttan kayar','Telefonda pencereler ekranın altından yumuşakça gelir ve aşağı kayarak kapanır.'],
+      ['🎥','Katılma ekranı','“Şimdi katıl” hep görünür; kamera uyarısı düğmelerin altında kalmıyor.'],
+      ['🧭','Yerli yerinde','Geri oku solda, görüşme adası üst çubuktaki düğmeyi örtmüyor, tanıtım filmindeki etiketler üst üste binmiyor.']]},
     {v:'2026.12.13.07',d:'13 Aralık 2026',t:'✨ Yenilikler düğmesi',items:[
       ['✨','Yenilikler düğmesi','Ana ekranda Yenilikler artık “Sesi dene”nin yanında bir düğme.']]},
     {v:'2026.12.13.06',d:'13 Aralık 2026',t:'⚙️ Daha sade Ayarlar',items:[
@@ -418,7 +423,7 @@ const News=(()=>{
     setTimeout(()=>$('[data-nws=ok]',bg)?.focus(),60)}
   /* kendiliğinden: kurulum gösterilmişse (eski kullanıcı) ve bu sürüm görülmediyse; görüşmede/kurulumda bekler */
   function auto(){const s=seen();if(s===LOG[0].v)return;let onb=0;try{onb=JSON.parse(localStorage.getItem('toplanti:onb'))}catch{}
-    if(!onb&&!s&&!OLD){const t=setInterval(()=>{try{if(JSON.parse(localStorage.getItem('toplanti:onb'))){mark();clearInterval(t)}}catch{}},2000);return}/* yepyeni kullanıcı: kurulum bitince görüldü say */
+    if(!onb&&!s){const t=setInterval(()=>{try{if(JSON.parse(localStorage.getItem('toplanti:onb'))){mark();clearInterval(t)}}catch{}},2000);return}/* yepyeni kullanıcı: kurulum bitince görüldü say */
     PEND=true;const tryOpen=()=>{if(window.Intro&&Intro.on||/oda=/.test(location.hash)||typeof C!=='undefined'&&C.in||$('.onb,.sh-bg,.idl,.tt')){setTimeout(tryOpen,1000);return}PEND=false;open(false)};setTimeout(tryOpen,1200)}
   /* açık kalan uygulama (tepside / arka sekmede günlerce): yeni sürüm yayınlanınca, 10 dk'dan uzun arkadaysa ve görüşme / yazılmış metin / kayıt yoksa
      sessizce yenilenir → döndüğünde Yenilikler önünde. Sürüm = news.js'deki ilk v (önbelleksiz okunur). */

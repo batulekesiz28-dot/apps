@@ -12658,5 +12658,100 @@
     "text": "Videoların hâlâ yayında olup olmadığı kontrol edilmedi (eski programdakilerle aynı videolar)."
    }
   ]
+ },
+ {
+  "at": "2026-12-16T00:05",
+  "change": "Toplantı telefonda düzenlendi: menüler okunuyor, pencereler alttan kayıyor, yanlış yerde duran düğmeler yerine oturdu.",
+  "scores": {
+   "toplanti telefon": {
+    "before": null,
+    "after": null
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "+ menüsünün zemini yarı saydamdı; arkadaki Google düğmesi menünün içinden görünüyor, yazılar okunmuyordu.",
+    "fix": "Telefonda menü zemini düz, bulanıklık yok."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Görüşmede “Diğer” menüsü bütün ekranı kaplıyor, alt çubuğu örtüyor, üstüne görüşme adası biniyordu.",
+    "fix": "Alt çubuğun hemen üstünde, kaydırılabilir panel."
+   },
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Katılma ekranında “Şimdi katıl” ekranın altında kalıyordu (kaydırmadan görünmüyordu).",
+    "fix": "Telefonda alta yapışık, hep görünür."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kamera önizlemesindeki hata yazısı mikrofon/kamera düğmelerinin altına giriyordu.",
+    "fix": "Yazı düğmelerin üstünde; telefonda önizleme 4:3."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Görüşme adası üst çubuktaki Arena düğmesinin yarısını örtüyordu.",
+    "fix": "Telefonda görüşme ekranında adada sadece kişi + süre (kapat/mikrofon zaten altta)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Telefonda pencereler yarı saydam sıçrayarak açılıyor, kapanırken küçülüp havada kalıyordu.",
+    "fix": "Alttan kayarak açılır, aşağı kayarak kapanır."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kurulum kartı adımlar arasında boyunu bir anda değiştiriyordu (üst kenarı zıplıyordu).",
+    "fix": "Boy yumuşak geçişle değişiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Tanıtım filminde Klavye/Köpek/Fan etiketleri telefonda 3 kat büyük çıkıp üst üste biniyordu.",
+    "fix": "Genel yazı kuralı filme sızıyordu; ayrıldı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sayfa başlığındaki Geri oku sağ köşedeydi.",
+    "fix": "Telefonda solda."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yeni kullanıcı kurulumu bitirince bir de Yenilikler penceresi açılıyordu; telefonda Sade görünümde gösterilmeyen arka planı seçtiriyordu; bitiş yazısı “sağ üstteki Ayarlar” diyordu.",
+    "fix": "Yenilikler yeni kullanıcıya açılmaz, telefonda arka plan adımı atlanır, yazı düzeldi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sohbete girince kendi eski görüşme izin “Sesli oda — içeride, Katıl” diye çıkıyordu.",
+    "fix": "Görüşmede değilsen kendin listelenmezsin."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "audit/run.py ve Toplantı Denetçisi bu bilgisayarda tam çalışmadı (Playwright yok; denetçi kurulum/ayar adımlarında eskiden beri takılıyor). Kontrol uygulama içi tarayıcıda 375px'te elle + tarama betiğiyle yapıldı; gerçek telefonda denenmedi."
+   }
+  ]
  }
 ]

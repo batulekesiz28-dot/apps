@@ -487,3 +487,5 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
 /* profil kartında gruptan at (2026-12-13) — kendi satırında */
 .pcard [data-pc=kick],.pcard [data-pc=unkick]{display:block;margin:16px auto 0;min-height:40px}
 .pcard{background:linear-gradient(var(--sf),var(--sf)),var(--bg)}
+/* telefon (2026-12-15): sayfa başlığındaki Geri oku sağ köşede duruyordu → telefonun alışılmış yeri olan sola, başlığın önüne */
+@media (max-width:760px){.hm-top>.hm-ib[data-p=home]{order:-1;margin-left:-6px}.hm-top>.hm-tt{flex:1}}

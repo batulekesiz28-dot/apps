@@ -5,9 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-14 (Notlar öğrenme programı 6 ay)
-**Son commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4). Üretici `tools/ogrenme-programi/gen.js`; masaüstündeki “Öğrenme Programı.html” de güncellendi. KARARLAR “Öğrenme programı 6 ay”.
-**Önceki commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl (`:hover` + genişlik geçişi). Yenilikler kutu düğmesi kaldı. KARARLAR “Toplantı Ray şeridi”.
+**Son güncelleme:** 2026-12-16 (Toplantı telefon turu 2)
+**Son commit:** Toplantı telefonda düzen: menüler düz zemin, alt pencereler alttan kayar, “Diğer” alt çubuğun üstünde, ada Arena'yı örtmüyor, “Şimdi katıl” yapışık, önizleme uyarısı düğmelere binmiyor, Geri oku solda, kurulum kartı boyu yumuşak, film etiketleri, kendi “Sesli oda” hayaleti. Ayrıntı apps/toplanti/CLAUDE.md ek 103, KARARLAR “Toplantı telefonda düzen”.
+- **Açık:** Playwright yok → `audit/run.py` çalışmadı; Toplantı Denetçisi kurulum/ayar adımlarında eskiden beri takılıyor (denetçinin kendisi güncellenmeli). Gerçek telefonda ve girişli hesapla (sohbet balonları, arkadaş listesi) denenmedi.
+**Önceki commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4).
+**Önceki commit:** Toplantı Ray'deki bütün yeni animasyonlar geri alındı (kullanıcı beğenmedi) → ilk hâl.
 **Önceki commit:** Ray hızlandırma (geri alındı).
 - **Açık:** GitHub Pages yayını df09b75 için kuyrukta takılı kaldı (40+ dk, iptal edilemedi); bu commit yeni yayın başlatır.
 **Önceki commit:** Ray v3 sıralı animasyon (ek 100).

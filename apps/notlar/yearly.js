@@ -103,4 +103,97 @@ const Yearly=(()=>{
     el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='Enter'&&(e.target.name==='title'||e.target.name==='typed')){e.preventDefault();save()}})}
   function close(now){if(!el)return;const e=el;el=null;if(now||reduce())return e.remove();
     anim(e,[{opacity:1},{opacity:0}],{duration:160,easing:OUT}).finished.then(()=>e.remove(),()=>e.remove())}
-  return{open,close,parse,list,get isOpen(){return!!el}}})();
+
+  /* ═════ DOĞUM GÜNLERİ SAYFASI (Takvim › 🎂) — kişiler, geri sayım, tek satırda ekleme, toplu ekleme, rehberden aktarma ═════
+     Kayıt modeli aynı: TM aktivitesi {kind:'bday'|'' , rep:'yearly', byear, warn}. Satıra dokununca yukarıdaki tekerlekli pencere (open). */
+  const lo=s=>String(s||'').toLocaleLowerCase('tr');
+  const MRX=MO.map(m=>lo(m).slice(0,3)).join('|');
+  const ini=n=>{const w=String(n||'?').trim().split(/\s+/).filter(Boolean);return((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toLocaleUpperCase('tr')};
+  const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h};
+  const y2=v=>{v=+v;if(v>=100)return v;const c=Y0%100;return v<=c?2000+v:1900+v};
+  // “Ayşe 12 mart 2004”, “Ayşe Yılmaz - 12.03.2004”, “12/3 Mehmet”, “Can 2001-05-07” → {name,d,m,y}
+  function parseLine(raw){let s=' '+String(raw||'').replace(/\t/g,' ').trim()+' ',m,d,mo,y=0;
+    if((m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))){y=+m[1];mo=+m[2]-1;d=+m[3]}
+    else if((m=s.match(/(\d{1,2})\s*[.\/\-]\s*(\d{1,2})(?:\s*[.\/\-]\s*(\d{2,4}))?/))){d=+m[1];mo=+m[2]-1;y=m[3]?y2(m[3]):0}
+    else if((m=s.match(new RegExp(`(\\d{1,2})\\s*\\.?\\s*(${MRX})[a-zçğıöşü]*\\.?(?:\\s+(\\d{4}|\\d{2})(?!\\d))?`,'i')))){d=+m[1];mo=MO.findIndex(x=>lo(x).startsWith(lo(m[2])));y=m[3]?y2(m[3]):0}
+    else return null;
+    if(mo<0||mo>11||d<1||d>dim(mo,y||0))return null;if(y&&(y<1900||y>Y0))y=0;
+    const name=s.replace(m[0],' ').replace(/doğum\s?günü|dogum\s?gunu|d\.?g\.?(?=\s)|['’]n?[ıiuü]n\s|[-–—:;,()|]/gi,' ').replace(/\s+/g,' ').trim();
+    return name?{name:name.slice(0,60),d,m:mo,y}:null}
+  // rehber dosyaları: vCard (.vcf — Google/iPhone/Android rehberi) ve takvim (.ics — Google/Facebook doğum günleri)
+  function qp(v){try{return decodeURIComponent(v.replace(/=\r?\n/g,'').replace(/%/g,'%25').replace(/=([0-9A-F]{2})/gi,'%$1'))}catch{return v}}
+  function fromVcf(txt){const out=[];txt=txt.replace(/\r\n/g,'\n').replace(/\n[ \t]/g,'');
+    for(const card of txt.split(/BEGIN:VCARD/i).slice(1)){const L=card.split('\n');let name='',bd='';
+      for(const l of L){const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i).toUpperCase(),v=l.slice(i+1).trim();
+        if(k.startsWith('FN'))name=(k.includes('QUOTED-PRINTABLE')?qp(v):v).replace(/\\([,;\\])/g,'$1');
+        else if(k.startsWith('BDAY'))bd=v}
+      if(!name||!bd)continue;let m=bd.match(/^(\d{4}|--)-?(\d{2})-?(\d{2})/);if(!m)continue;
+      const y=m[1]==='--'||+m[1]<1900||+m[1]===1604?0:+m[1];out.push({name,d:+m[3],m:+m[2]-1,y})}
+    return out}
+  function fromIcs(txt){const out=[];txt=txt.replace(/\r\n/g,'\n').replace(/\n[ \t]/g,'');
+    for(const ev of txt.split(/BEGIN:VEVENT/i).slice(1)){const g=k=>{const m=ev.match(new RegExp('\\n'+k+'[^:\\n]*:([^\\n]*)','i'));return m?m[1].trim():''};
+      const sum=g('SUMMARY').replace(/\\([,;\\])/g,'$1'),ds=g('DTSTART'),rr=g('RRULE');if(!sum||!ds)continue;
+      const bday=/birthday|doğum\s?günü|doğumgünü/i.test(sum);if(!bday&&!/YEARLY/i.test(rr))continue;
+      const m=ds.match(/^(\d{4})(\d{2})(\d{2})/);if(!m)continue;
+      const name=sum.replace(/['’]s birthday|birthday|['’]?n?[ıiuü]n doğum\s?günü|doğum\s?günü:?|🎂/gi,' ').replace(/\s+/g,' ').trim();
+      if(name)out.push({name,d:+m[3],m:+m[2]-1,y:bday&&+m[1]<Y0-4?+m[1]:0,kind:bday?'bday':''})}
+    return out}
+  const keyOf=(n,m,d)=>`${lo(n)}|${m}|${d}`;
+  const have=()=>new Set(list().map(({a})=>keyOf(a.title,+a.date.slice(5,7)-1,+a.date.slice(8,10))));
+  function addOne(p,kind='bday'){const y=p.y||new Date().getFullYear();
+    return TM.add({title:p.name,kind,rep:'yearly',byear:p.y||0,warn:3,cat:'kisisel',status:'plan',date:`${y}-${pad(p.m+1)}-${pad(p.d)}`})}
+  const ago=n=>n===0?'Bugün':n===1?'Yarın':n<=31?`${n} gün`:`${Math.round(n/30.4)} ay`;
+  const turns=(a,x)=>a.byear&&x.getFullYear()>a.byear?(a.kind==='bday'?`${x.getFullYear()-a.byear} yaşına giriyor`:`${x.getFullYear()-a.byear}. yıl`):'';
+  const av=(a,big)=>`<span class="pp-av${big?' big':''}${a.kind==='bday'?'':' star'}" style="--h:${hue(a.title)}" aria-hidden="true">${a.kind==='bday'?E(ini(a.title)):'⭐'}</span>`;
+  let PG={q:'',bulk:false,found:null};
+  function rowHTML({a,x,n}){const t=turns(a,x);return`<button class="pp-r${n===0?' now':''}" data-yid="${a.id}">${av(a)}<span class="pp-nm"><b>${E(a.title)}</b><small>${x.getDate()} ${MO[x.getMonth()]}${t?' · '+t:''}${a.kind==='bday'?'':' · özel gün'}</small></span><span class="pp-n${n<=7?' soon':''}">${ago(n)}</span></button>`}
+  function listBody(){const q=lo(PG.q).trim(),L=list().filter(({a})=>!q||lo(a.title).includes(q));if(!L.length)return q?`<p class="pp-none">“${E(PG.q)}” bulunamadı.</p>`:'';
+    const t=new Date(),groups=new Map();for(const r of L){const k=(r.x.getFullYear()-t.getFullYear())*12+r.x.getMonth()-t.getMonth();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+    return[...groups].sort((p,q)=>p[0]-q[0]).map(([k,rs])=>{const x=rs[0].x;return`<section class="pp-g"><h3>${k===0?'Bu ay':k===1?'Gelecek ay':MO[x.getMonth()]}${k<=1?` <em>${MO[x.getMonth()]}</em>`:''}</h3>${rs.map(rowHTML).join('')}</section>`}).join('')}
+  function heroHTML(L){if(!L.length)return'';const f=L[0],same=L.filter(r=>r.n===f.n),a=f.a,t=turns(a,f.x);
+    return`<button class="pp-hero${f.n===0?' today':''}" data-yid="${a.id}">${av(a,1)}<span class="pp-ht"><small>${f.n===0?'🎉 Bugün':'Sıradaki'}${same.length>1?` · ${same.length} kişi`:''}</small><b>${E(same.map(r=>r.a.title).join(', '))}</b><span>${f.x.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}${t&&same.length===1?' · '+t:''}</span></span><span class="pp-cd"><b>${f.n===0?'🎂':f.n}</b><small>${f.n===0?'kutla!':f.n===1?'gün kaldı':'gün kaldı'}</small></span></button>`}
+  function foundHTML(){const F=PG.found;if(!F)return'';const H=have();const rows=F.map((p,i)=>{const dup=H.has(keyOf(p.name,p.m,p.d));return`<label class="pp-fr${dup?' dup':''}"><input type="checkbox" data-fi="${i}" ${dup?'disabled':'checked'}><span><b>${E(p.name)}</b><small>${p.d} ${MO[p.m]}${p.y?' '+p.y:''}${dup?' · zaten var':''}</small></span></label>`}).join('');
+    const n=F.filter(p=>!H.has(keyOf(p.name,p.m,p.d))).length;
+    return`<div class="pp-found"><div class="pp-fh"><b>${F.length} kişi bulundu</b><button type="button" class="tm-btn ghost" data-ppcancel>Vazgeç</button><button type="button" class="tm-btn pri" data-ppaddall ${n?'':'disabled'}>${n} kişiyi ekle</button></div><div class="pp-fl">${rows}</div></div>`}
+  function page(){const L=list();
+    return`<div class="pp">
+      ${heroHTML(L)}
+      <form class="pp-add" data-ppadd><span class="pp-ai" aria-hidden="true">🎂</span><input name="q" autocomplete="off" placeholder="Ad ve tarih — ör. Ayşe 12 mart 2004" aria-label="Ad ve doğum tarihi"><button class="tm-btn pri" type="submit">Ekle</button></form>
+      <p class="pp-pv" aria-live="polite"></p>
+      <div class="pp-tools"><button type="button" data-ppwheel>Tarihi tekerlekle seç</button><button type="button" data-ppbulk aria-expanded="${PG.bulk}">Toplu ekle</button><button type="button" data-ppfile>Rehberden aktar <small>.vcf · .ics</small></button><input type="file" accept=".vcf,.ics,text/vcard,text/calendar" hidden data-ppin>${L.length>8?`<input class="pp-s" type="search" placeholder="Ara…" value="${E(PG.q)}" aria-label="Kişi ara" data-pps>`:''}</div>
+      ${PG.bulk?`<div class="pp-bulk"><textarea rows="5" placeholder="Her satıra bir kişi:\nAyşe 12 mart 2004\nMehmet 03.05.1999\nZeynep 21/11" aria-label="Toplu ekle" data-ppta></textarea><p class="tm-hint">Rehberden (Google Kişiler › Dışa aktar › vCard) aldığın dosyayı buraya sürükleyebilirsin de.</p></div>`:''}
+      ${foundHTML()}
+      ${L.length?`<div class="pp-list">${listBody()}</div>`:`<div class="pp-empty"><b>Henüz kimse yok</b><p>Arkadaşlarının doğum günlerini ekle; yaklaşınca AppShell seni uyarır. Tek tek yazabilir, bir listeyi yapıştırabilir ya da telefon rehberini aktarabilirsin.</p></div>`}
+    </div>`}
+  function rePage(keepFocus){const v=document.querySelector('.kt-bd .pp');if(!v)return;const pos=document.activeElement?.selectionStart;
+    v.outerHTML=page();if(keepFocus){const n=keepFocus==='pps'?document.querySelector('[data-pps]'):document.querySelector(`.kt-bd [name="${keepFocus}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}}}
+  function pvLine(v){const p=parseLine(v);if(!v.trim())return'';if(!p)return`<span class="bad">Tarihi anlayamadım — “12 mart”, “12.03.2004” gibi yaz</span>`;
+    const x=nextOcc(p.m,p.d),n=until(x),age=p.y&&x.getFullYear()>p.y?` · ${x.getFullYear()-p.y} yaşına giriyor`:'';return`🎂 <b>${E(p.name)}</b> · her yıl ${p.d} ${MO[p.m]} · ${dl(n)}${age}`}
+  let wired=false;
+  function pageWire(){if(wired)return;wired=true;const root=document.querySelector('#view');const on=()=>typeof view!=='undefined'&&view==='cal'&&Time.calMode==='bdays';
+    const readFile=async f=>{const t=await f.text();const F=/BEGIN:VCARD/i.test(t)?fromVcf(t):/BEGIN:VCALENDAR/i.test(t)?fromIcs(t):t.split('\n').map(parseLine).filter(Boolean);
+      PG.found=F.length?F:null;rePage();if(!F.length)try{toast('Dosyada doğum günü bulunamadı')}catch{}};
+    root.addEventListener('submit',e=>{if(!on()||!e.target.matches('[data-ppadd]'))return;e.preventDefault();e.stopPropagation();const inp=e.target.q,p=parseLine(inp.value);
+      if(!p){inp.classList.add('bad');const pv=document.querySelector('.pp-pv');if(pv)pv.innerHTML=pvLine(inp.value)||'<span class="bad">Ad ve tarih yaz — ör. “Ayşe 12 mart”</span>';inp.focus();return}
+      if(have().has(keyOf(p.name,p.m,p.d))){try{toast(`${p.name} zaten listede`)}catch{}return}
+      addOne(p);try{toast(`🎂 ${p.name} · her yıl ${p.d} ${MO[p.m]}`)}catch{}inp.value='';rePage('q')},true);
+    root.addEventListener('input',e=>{if(!on())return;const t=e.target;
+      if(t.name==='q'&&t.closest('[data-ppadd]')){t.classList.remove('bad');const pv=document.querySelector('.pp-pv');if(pv)pv.innerHTML=pvLine(t.value);return}
+      if(t.matches('[data-pps]')){PG.q=t.value;const l=document.querySelector('.pp-list');if(l)l.innerHTML=listBody();return}
+      if(t.matches('[data-ppta]')){const F=t.value.split('\n').map(parseLine).filter(Boolean);PG.found=F.length?F:null;const old=document.querySelector('.pp-found');const h=foundHTML();
+        if(old)old.outerHTML=h||'';else if(h)t.closest('.pp-bulk').insertAdjacentHTML('afterend',h)}});
+    root.addEventListener('click',e=>{if(!on())return;const t=e.target;
+      const r=t.closest('[data-yid]');if(r){e.stopPropagation();open(r.dataset.yid);return}
+      if(t.closest('[data-ppwheel]')){open(null);return}
+      if(t.closest('[data-ppbulk]')){PG.bulk=!PG.bulk;if(!PG.bulk)PG.found=null;rePage();if(PG.bulk)document.querySelector('[data-ppta]')?.focus();return}
+      if(t.closest('[data-ppfile]')){document.querySelector('[data-ppin]')?.click();return}
+      if(t.closest('[data-ppcancel]')){PG.found=null;PG.bulk=false;rePage();return}
+      if(t.closest('[data-ppaddall]')){const F=PG.found||[],H=have();let n=0;
+        document.querySelectorAll('[data-fi]').forEach(c=>{const p=F[+c.dataset.fi];if(c.checked&&!c.disabled&&p&&!H.has(keyOf(p.name,p.m,p.d))){addOne(p,p.kind===''?'':'bday');H.add(keyOf(p.name,p.m,p.d));n++}});
+        PG.found=null;PG.bulk=false;try{toast(`🎂 ${n} kişi eklendi`)}catch{}rePage();return}});
+    root.addEventListener('change',e=>{if(on()&&e.target.matches('[data-fi]')){const n=document.querySelectorAll('[data-fi]:checked:not(:disabled)').length,b=document.querySelector('[data-ppaddall]');if(b){b.textContent=`${n} kişiyi ekle`;b.disabled=!n}return}
+      if(!on()||!e.target.matches('[data-ppin]'))return;const f=e.target.files?.[0];if(f)readFile(f);e.target.value=''});
+    root.addEventListener('dragover',e=>{if(on()&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();document.querySelector('.pp')?.classList.add('drop')}});
+    root.addEventListener('dragleave',e=>{if(on()&&!e.relatedTarget?.closest?.('.pp'))document.querySelector('.pp')?.classList.remove('drop')});
+    root.addEventListener('drop',e=>{if(!on())return;const f=e.dataTransfer.files?.[0];if(!f)return;e.preventDefault();e.stopPropagation();document.querySelector('.pp')?.classList.remove('drop');readFile(f)},true)}
+  return{open,close,parse,parseLine,fromVcf,fromIcs,list,page,pageWire,get isOpen(){return!!el}}})();

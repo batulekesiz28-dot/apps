@@ -30,3 +30,51 @@
 .yr-r:hover,.yr-r.on{background:var(--hover)}.yr-r .e{width:20px;text-align:center}.yr-r b{flex:1;min-width:0;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yr-r small{font-size:12.5px;color:var(--ink3);white-space:nowrap}
 @media (max-width:700px){.tm-yrb{height:40px}.yr .tm-kind button{height:40px}.tm-yrb{padding:0 12px}.yr-chips button{height:40px}.yr-type input{height:42px}.yr-r{min-height:44px}.yr-i{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.tm-yrb,.yr-chips button,.yr-r{transition:none}}html[data-motion=off] :is(.tm-yrb,.yr-chips button,.yr-r){transition:none}
+
+/* ══ Doğum günleri sayfası (Takvim › 🎂) ══ */
+.pp{max-width:760px;padding:2px 0 40px}
+.pp-av{--h:200;display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:hsl(var(--h) 75% 90%);color:hsl(var(--h) 55% 28%);font-size:14px;font-weight:700;letter-spacing:.01em}
+[data-theme=dark] .pp-av{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 80% 86%)}
+.pp-av.star{background:color-mix(in srgb,#F59E0B 18%,transparent);font-size:16px}
+.pp-av.big{width:64px;height:64px;font-size:22px}
+.pp-hero{display:flex;align-items:center;gap:18px;width:100%;margin:0 0 22px;padding:20px 22px;border-radius:22px;text-align:left;
+  background:linear-gradient(135deg,color-mix(in srgb,#DB2777 10%,transparent),color-mix(in srgb,#7C3AED 8%,transparent));box-shadow:inset 0 0 0 .5px color-mix(in srgb,#DB2777 18%,transparent);transition:transform .25s}
+.pp-hero:hover{transform:translateY(-1px)}.pp-hero:active{transform:scale(.99)}
+.pp-ht{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-ht small{font-size:12.5px;font-weight:600;color:#BE185D}[data-theme=dark] .pp-ht small{color:#F9A8D4}
+.pp-ht b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-ht span{font-size:13.5px;color:var(--ink2)}
+.pp-cd{display:flex;flex-direction:column;align-items:center;min-width:64px}.pp-cd b{font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ink)}.pp-cd small{font-size:12px;color:var(--ink2);margin-top:4px}
+.pp-add{display:flex;align-items:center;gap:8px;height:52px;padding:0 6px 0 16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);transition:box-shadow .15s,background .15s}
+.pp-add:focus-within{background:var(--card,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 20%,transparent)}
+.pp-ai{font-size:18px}.pp-add input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ink)}
+.pp-add input.bad{color:#C42A20}.pp-add .tm-btn{height:40px;padding:0 16px;border-radius:12px}
+.pp-pv{min-height:20px;margin:8px 4px 4px;font-size:13px;color:var(--ink2)}.pp-pv .bad{color:#C42A20}[data-theme=dark] .pp-pv .bad,[data-theme=dark] .pp-add input.bad{color:#FF7066}
+.pp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 8px}
+.pp-tools>button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;font-size:13px;color:var(--ink2);transition:background .15s,color .15s}
+.pp-tools>button:hover,.pp-tools>button[aria-expanded=true]{background:var(--hover);color:var(--ink)}.pp-tools small{color:var(--ink3);font-size:12px}
+.pp-s{margin-left:auto;width:180px;height:32px;padding:0 12px;border:0;border-radius:999px;outline:0;background:color-mix(in srgb,var(--ink) 5%,transparent);font:inherit;font-size:13px;color:var(--ink)}
+.pp-bulk textarea{width:100%;padding:12px 14px;border:0;border-radius:14px;outline:0;resize:vertical;background:color-mix(in srgb,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 .5px var(--line2);font:inherit;font-size:14px;line-height:1.6;color:var(--ink)}
+.pp-bulk .tm-hint{margin:6px 4px 10px}
+.pp-found{margin:6px 0 16px;border-radius:16px;box-shadow:inset 0 0 0 .5px var(--line2);overflow:hidden}
+.pp-fh{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 16px;border-bottom:.5px solid var(--line)}.pp-fh b{flex:1;font-size:14px}
+.pp-fl{max-height:300px;overflow:auto;padding:4px 6px}
+.pp-fr{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;border-radius:10px;cursor:pointer}.pp-fr:hover{background:var(--hover)}
+.pp-fr input{width:18px;height:18px;accent-color:var(--ink)}.pp-fr span{display:flex;flex-direction:column}.pp-fr b{font-size:14px;font-weight:500}.pp-fr small{font-size:12px;color:var(--ink3)}
+.pp-fr.dup{opacity:.6;cursor:default}
+.pp-list{margin-top:14px}
+.pp-g{margin:0 0 18px}.pp-g h3{margin:0 0 4px 4px;font-size:13px;font-weight:650;color:var(--ink)}.pp-g h3 em{font-style:normal;font-weight:400;color:var(--ink3);margin-left:4px}
+.pp-r{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 10px;border-radius:14px;text-align:left;transition:background .15s}
+.pp-r:hover{background:var(--hover)}
+.pp-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.pp-nm b{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-nm small{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-n{flex-shrink:0;min-width:48px;height:26px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:12.5px;font-weight:600;line-height:26px;text-align:center;color:var(--ink2)}
+.pp-n.soon{background:color-mix(in srgb,#DB2777 14%,transparent);color:#9D174D}[data-theme=dark] .pp-n.soon{color:#FBCFE8}
+.pp-r.now .pp-nm b::after{content:" 🎉"}
+.pp-none{padding:18px 6px;color:var(--ink3);font-size:13.5px}
+.pp-empty{margin-top:28px;padding:34px 24px;border-radius:20px;text-align:center;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.pp-empty b{display:block;font-size:17px;margin-bottom:6px}.pp-empty p{max-width:420px;margin:0 auto;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.pp.drop{outline:2px dashed color-mix(in srgb,#DB2777 50%,transparent);outline-offset:8px;border-radius:16px}
+@media (max-width:760px){.pp-hero{padding:16px;gap:14px}.pp-av.big{width:52px;height:52px;font-size:18px}.pp-ht b{font-size:19px}.pp-cd b{font-size:28px}
+  .pp-tools>button{min-height:40px}.pp-s{width:100%;margin:6px 0 0;height:40px}.pp-r{min-height:60px}}
+@media (prefers-reduced-motion:reduce){.pp-hero,.cal-add{transition:none}}

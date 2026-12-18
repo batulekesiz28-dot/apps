@@ -187,9 +187,46 @@ const Time=(()=>{
     <span class="tm-st" data-act-st="${a.id}" title="Durumu değiştir" role="button" tabindex="0">${ST[a.status]}</span></button>`};
 
   /* ═════ TAKVİM: gün / hafta ızgarası (ay görünümü Notlar'ın kendi takvimi) ═════ */
-  const modeSeg=()=>`<div class="tm-mseg" role="radiogroup" aria-label="Takvim görünümü">${[['day','Gün','G'],['week','Hafta','H'],['month','Ay','A'],['year','Yıl','Y']].map(([k,l,kb])=>`<button data-calmode="${k}" class="${calMode===k?'on':''}" role="radio" aria-checked="${calMode===k}" title="${l} görünümü (${kb})">${l}</button>`).join('')}</div>`;
+  const modeSeg=()=>`<div class="tm-mseg" role="radiogroup" aria-label="Takvim görünümü">${[['week','Hafta','H'],['month','Ay','A'],['year','Yıl','Y']].map(([k,l,kb])=>{const on=calMode===k||(k==='week'&&calMode==='day');return`<button data-calmode="${k}" class="${on?'on':''}" role="radio" aria-checked="${on}" title="${l} görünümü (${kb})">${l}</button>`}).join('')}</div>`;
   function weekStart(d){return addDays(d,-((pd(d).getDay()+6)%7))}
   /* ═════ YIL görünümü (Apple Takvim gibi): 12 küçük ay; tek tık gün seçer, çift tık o günün gün görünümü, ay adına tık ay görünümü ═════ */
+  /* ── ortak başlık: solda başlık + ‹ Bugün ›, sağda Doğum günleri · Hafta/Ay/Yıl · Ekle ── */
+  const bdSoon=()=>{try{return TM.upcoming(7).length}catch{return 0}};
+  const bdBtn=()=>{const n=bdSoon();return`<button class="cal-bd${calMode==='bdays'?' on':''}" data-calmode="bdays" title="Doğum günleri ve özel günler (D)"><span aria-hidden="true">🎂</span><span class="l">Doğum günleri</span>${n?`<i aria-label="${n} yakında">${n}</i>`:''}</button>`};
+  const head=(title,nav)=>`<div class="cal-h"><h1>${title}</h1>${nav||''}<span class="cal-sp"></span>${bdBtn()}${modeSeg()}<button class="cal-add" data-qadd title="Etkinlik ya da doğum günü ekle (N)">${I.plus}<span>Ekle</span></button></div>`;
+  const wide=()=>matchMedia('(min-width:1001px)').matches;
+  /* gün kartı: geniş ekranda tıklanan günün yanında açılır; dar ekranda ızgaranın altında hep görünür (iPhone Takvim gibi) */
+  function popDay(anchor){const dp=$('#dp'),root=dp?.closest('.cal');if(!dp||!root)return;if(!wide()){dp.classList.remove('open');return}
+    dp.classList.add('open');const r=anchor.getBoundingClientRect(),c=root.getBoundingClientRect(),W=dp.offsetWidth,H=dp.offsetHeight,gap=10;
+    let left=r.right-c.left+gap,side='l';if(left+W>c.width){left=r.left-c.left-W-gap;side='r'}if(left<0)left=Math.max(0,Math.min(c.width-W,r.left-c.left));
+    const vh=innerHeight-16-c.top;let top=r.top-c.top;top=Math.max(Math.min(top,vh-H),8-c.top>0?8-c.top:0);
+    dp.style.left=left+'px';dp.style.top=top+'px';dp.style.transformOrigin=side==='l'?'left top':'right top';
+    anim(dp,[{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:200,easing:OUT})}
+  function closeDay(){const dp=$('#dp.open');if(!dp)return false;dp.classList.remove('open');$$('.cd.sel,.tm-dh.sel,.yv-d.sel').forEach(x=>x.classList.remove('sel'));return true}
+
+  /* ── hızlı ekleme penceresi (Fantastical gibi): yazdıkça ne ekleneceği önizlenir ── */
+  const MOL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  function pvHTML(q,base){const p=parse(q,base);if(!q.trim())return`<span class="qk-c mute">Bir şey yaz — tarih, saat ve tekrar kendiliğinden anlaşılır</span>`;
+    if(p.kind==='bday'){const md=p.date.slice(5),y=new Date().getFullYear();let d=`${y}-${md}`;if(d<today())d=`${y+1}-${md}`;const n=Math.round((pd(d)-pd(today()))/864e5),age=p.byear?(+d.slice(0,4)-p.byear):0;
+      return`<span class="qk-c bd">🎂 ${E(p.title||'Doğum günü')}</span><span class="qk-c">Her yıl ${+md.slice(3)} ${MOL[+md.slice(0,2)-1]}</span><span class="qk-c">${n===0?'Bugün':n===1?'Yarın':n+' gün sonra'}</span>${age?`<span class="qk-c">${age} yaşına giriyor</span>`:''}`}
+    const c=p.cat?TM.cat(p.cat):null;
+    return`<span class="qk-c ttl">${E(p.title||(c?c.name:'Etkinlik'))}</span><span class="qk-c">📅 ${E(dayLabel(p.date))}${dayLabel(p.date)===fmtShort(p.date)?' '+E(fmtWd(p.date)):''}</span>${p.start?`<span class="qk-c">🕒 ${p.start}${p.end?'–'+p.end:''}</span>`:p.dur?`<span class="qk-c">⏱ ${fm(p.dur)}</span>`:''}${p.rep?`<span class="qk-c">↻ ${REPL[p.rep]}</span>`:''}${c?`<span class="qk-c" style="--c:${c.color}">${E(c.icon)} ${E(c.name)}</span>`:''}${p.status==='done'?'<span class="qk-c">✓ yapıldı</span>':''}`}
+  const QX=['Spor yarın 18:00-19:30','Toplantı cuma 10:00','Fizik her pazartesi 9:00','Ayşe doğum günü 12 mart 2004'];
+  function quick(date){document.querySelector('.qk-bg')?.remove();const d0=date||selDayOr(),el=document.createElement('div');el.className='tm-ed-bg qk-bg';
+    el.innerHTML=`<form class="qk" role="dialog" aria-modal="true" aria-label="Hızlı ekle"><div class="qk-in">${I.plus}<input name="q" autocomplete="off" placeholder="Ne var? — “Spor yarın 18:00” ya da “Ayşe doğum günü 12 mart”" aria-label="Ne eklensin"></div>
+      <div class="qk-pv" aria-live="polite">${pvHTML('',d0)}</div>
+      <div class="qk-ex"><span>Örnek:</span>${QX.map(x=>`<button type="button" data-qx="${E(x)}">${E(x)}</button>`).join('')}</div>
+      <div class="qk-f"><button type="button" class="tm-btn ghost" data-qmore>Ayrıntılı</button><button type="button" class="tm-btn ghost" data-qbd>🎂 Doğum günü</button><span style="flex:1"></span><span class="qk-k">${E(dayLabel(d0))} için · ↵ ekle</span><button type="submit" class="tm-btn pri">Ekle</button></div></form>`;
+    document.body.appendChild(el);const f=el.querySelector('form'),inp=f.q,pv=f.querySelector('.qk-pv');
+    anim(el,[{opacity:0},{opacity:1}],{duration:160,easing:OUT});anim(f,[{opacity:0,transform:'translateY(-8px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:OUT});setTimeout(()=>inp.focus(),30);
+    const close=()=>{el.remove()};const upd=()=>{pv.innerHTML=pvHTML(inp.value,d0);f.querySelector('.qk-ex').hidden=!!inp.value.trim()};
+    inp.addEventListener('input',upd);
+    el.addEventListener('click',e=>{if(e.target===el)return close();const x=e.target.closest('[data-qx]');if(x){inp.value=x.dataset.qx;upd();inp.focus();return}
+      if(e.target.closest('[data-qbd]')){close();Yearly.open(null,d0);return}
+      if(e.target.closest('[data-qmore]')){const p=parse(inp.value,d0);close();if(p.kind==='bday')Yearly.open(null,p.date);else{newAct({date:p.date,start:p.start,end:p.end});setTimeout(()=>{const t=document.querySelector('.tm-ed-t');if(t&&p.title){t.value=p.title}},60)}}});
+    f.addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim()){inp.focus();return}const a=quickAdd(inp.value,{date:d0});if(a){close();if(cur()==='cal'){selDay=a.occ||a.date;if(calMode==='month'){try{calM=new Date(pd(selDay).getFullYear(),pd(selDay).getMonth(),1)}catch{}}rerender(true)}}});
+    el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}})}
+
   function renderYear(){const sd=selDayOr(),y=pd(sd).getFullYear(),t=today(),by=new Map(),ph=matchMedia('(max-width:760px)').matches;
     for(const p of pages.values())if(p.date)by.set(p.date,(by.get(p.date)||0)+1);
     let months='';for(let m=0;m<12;m++){const off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();let h='';
@@ -200,22 +237,27 @@ const Time=(()=>{
       const inner=`<div class="yv-w">${DOW.map(x=>`<span>${x.slice(0,1)}</span>`).join('')}</div><div class="yv-g">${h}</div>`;
       months+=ph?`<button class="yv-m tap" data-ymonth="${m}" aria-label="${MONTHS[m]} ${y}"><span class="yv-h${cm?' cur':''}">${MONTHS[m]}</span>${inner}</button>`:`<section class="yv-m"><button class="yv-h${cm?' cur':''}" data-ymonth="${m}">${MONTHS[m]}</button>${inner}</section>`}
     const isCur=y===pd(t).getFullYear();
-    $('#view').innerHTML=`<div class="wide cal tm-cal"><div class="tm-gwrap"><div class="cal-h"><h1>${y}</h1>${navGrp('gnav','Önceki yıl','Sonraki yıl',isCur)}${modeSeg()}</div>
-      <div class="yv">${months}</div></div><aside class="dp" id="dp"></aside></div>`;renderDay()}
-  function renderGrid(){if(calMode==='year')return renderYear();const sd=selDayOr(),days=calMode==='day'?[sd]:[...Array(7)].map((_,i)=>addDays(weekStart(sd),i)),t=today();
+    $('#view').innerHTML=`<div class="wide cal tm-cal kt"><div class="tm-gwrap">${head(String(y),navGrp('gnav','Önceki yıl','Sonraki yıl',isCur))}
+      <div class="yv">${months}</div></div><aside class="dp" id="dp" aria-label="Gün ayrıntısı"></aside></div>`;renderDay()}
+  function renderBdays(){$('#view').innerHTML=`<div class="wide cal tm-cal kt kt-bd">${head('Doğum günleri')}${Yearly.page()}</div>`;Yearly.pageWire()}
+  function renderGrid(){if(calMode==='year')return renderYear();if(calMode==='bdays')return renderBdays();
+    // telefonda hafta = üstte 7 günlük şerit + seçili günün saatleri (sıkışık 7 sütun yerine)
+    const sd=selDayOr(),narrow=matchMedia('(max-width:760px)').matches,wk=[...Array(7)].map((_,i)=>addDays(weekStart(sd),i)),days=calMode==='day'||narrow?[sd]:wk,strip=calMode==='week'&&narrow,t=today();
     const y=pd(days[days.length-1]).getFullYear(),same=pd(days[0]).getMonth()===pd(days[days.length-1]).getMonth();
-    const title=calMode==='day'?`${fmtShort(sd)} <em>${E(fmtWd(sd))}</em>`:(same?`${pd(days[0]).getDate()} – ${fmtShort(days[6])}`:`${pd(days[0]).getDate()} ${MONTHS[pd(days[0]).getMonth()].slice(0,3)} – ${pd(days[6]).getDate()} ${MONTHS[pd(days[6]).getMonth()].slice(0,3)}`)+` <em>${y}</em>`;
+    const title=days.length===1?`${fmtShort(sd)} <em>${E(fmtWd(sd))}</em>`:(same?`${pd(days[0]).getDate()} – ${fmtShort(days[6])}`:`${pd(days[0]).getDate()} ${MONTHS[pd(days[0]).getMonth()].slice(0,3)} – ${pd(days[6]).getDate()} ${MONTHS[pd(days[6]).getMonth()].slice(0,3)}`)+` <em>${y}</em>`;
     const allday=d=>{const ta=Tasks.forDay(d),un=TM.onDay(d).filter(a=>!a.start);return`${holChip(d,'tm-chip')}${air(d).map(x=>airChip(x,'tm-chip')).join('')}${un.map(a=>`<button class="tm-chip${a.kind?' is-bd':''}" data-act-open="${a.id}" data-occ="${d}" style="--c:${colOf(a)}">${a.kind==='bday'?'':E(TM.cat(a.cat).icon)+' '}${E(TM.label(a,d))}</button>`).join('')}${Tasks.monthChips(d)}`};
     let cols='';for(const d of days){const ev=TM.onDay(d).filter(a=>a.start);
       cols+=`<div class="tm-col${d===t?' today':''}${d===sd&&calMode==='week'?' sel':''}" data-gday="${d}">${ev.map(a=>{const s=TM.hm(a.start),du=Math.max(20,a.dur||60),c=TM.cat(a.cat);
         return`<div class="tm-ev st-${a.status}${a.rep?' is-rep':''}" data-ev="${a.id}" data-occ="${d}" style="--c:${c.color};top:${s*PX}px;height:${du*PX-2}px" tabindex="0" title="${E(a.title)} · ${a.start}${a.end?'–'+a.end:''}${a.rep?' · '+repTxt(a):''}"><b>${E(a.title)}</b><small>${a.start}${a.end?'–'+a.end:''} · ${E(c.name)}</small><i class="tm-rs" data-rs></i></div>`}).join('')}
         ${d===t?`<div class="tm-now" style="top:${(new Date().getHours()*60+new Date().getMinutes())*PX}px"></div>`:''}</div>`}
-    $('#view').innerHTML=`<div class="wide cal tm-cal"><div class="tm-gwrap">
-      <div class="cal-h"><h1>${title}</h1>${navGrp('gnav',calMode==='day'?'Önceki gün':'Önceki hafta',calMode==='day'?'Sonraki gün':'Sonraki hafta',days.includes(t))}${modeSeg()}</div>
-      <div class="tm-g${days.length>1?' wk':''}" style="--n:${days.length}"><div class="tm-gh"><span></span>${days.map(d=>`<button class="tm-dh${d===t?' today':''}${d===sd?' sel':''}${hol(d)&&!hol(d).half?' hol':''}" data-gpick="${d}"><small>${DOW[(pd(d).getDay()+6)%7]}</small><b>${pd(d).getDate()}</b></button>`).join('')}</div>
+    const dh=d=>`<button class="tm-dh${d===t?' today':''}${d===sd?' sel':''}${hol(d)&&!hol(d).half?' hol':''}" data-gpick="${d}" aria-label="${E(fmtWd(d))} ${E(fmtShort(d))}"><small>${DOW[(pd(d).getDay()+6)%7]}</small><b>${pd(d).getDate()}</b></button>`;
+    $('#view').innerHTML=`<div class="wide cal tm-cal kt"><div class="tm-gwrap">
+      ${head(title,navGrp('gnav',calMode==='day'?'Önceki gün':'Önceki hafta',calMode==='day'?'Sonraki gün':'Sonraki hafta',(strip?wk:days).includes(t)))}
+      ${strip?`<div class="tm-strip">${wk.map(dh).join('')}</div>`:''}
+      <div class="tm-g${days.length>1?' wk':''}${strip?' one':''}" style="--n:${days.length}"><div class="tm-gh"${strip?' hidden':''}><span></span>${days.map(d=>`<button class="tm-dh${d===t?' today':''}${d===sd?' sel':''}${hol(d)&&!hol(d).half?' hol':''}" data-gpick="${d}"><small>${DOW[(pd(d).getDay()+6)%7]}</small><b>${pd(d).getDate()}</b></button>`).join('')}</div>
         <div class="tm-ad"><span>tüm gün</span>${days.map(d=>`<div class="tm-adc" data-gday-ad="${d}">${allday(d)}</div>`).join('')}</div>
         <div class="tm-gs" id="tmScroll"><div class="tm-gb" style="height:${1440*PX}px"><div class="tm-hrs">${(()=>{const n=new Date(),nm=n.getHours()*60+n.getMinutes(),on=days.includes(t);return[...Array(24)].map((_,h)=>`<span style="top:${h*60*PX}px"${on&&Math.abs(h*60-nm)<14?' class="hide"':''}>${String(h).padStart(2,'0')}:00</span>`).join('')+(on?`<span class="now" style="top:${nm*PX}px">${TM.fmtHM(nm)}</span>`:'')})()}</div>${cols}</div></div></div></div>
-      <aside class="dp" id="dp"></aside></div>`;
+      <aside class="dp" id="dp" aria-label="Gün ayrıntısı"></aside></div>`;
     renderDay();const sc=$('#tmScroll');if(sc)sc.scrollTop=Math.max(0,(Math.min(...days.flatMap(d=>TM.onDay(d).filter(a=>a.start).map(a=>TM.hm(a.start))),new Date().getHours()*60-90,7*60))*PX-10)}
   /* sürükle-bırak: taşı (15 dk adım, haftada günler arası) ve alttan uzat */
   function gridDrag(e){const ev=e.target.closest('.tm-ev');if(!ev||e.button>0)return;const a=TM.acts.get(ev.dataset.ev);if(!a)return;e.preventDefault();
@@ -247,8 +289,8 @@ const Time=(()=>{
   const navGrp=(k,pl,nl,isNow)=>`<div class="cal-nav"><button class="tb" data-${k}="-1" title="${pl} (←)" aria-label="${pl}">${I.l}</button><button class="tb${isNow?' now':''}" data-${k}="0" title="Bugüne dön (T)">Bugün</button><button class="tb" data-${k}="1" title="${nl} (→)" aria-label="${nl}">${I.r}</button></div>`;
   function dayPanelExtra(d){const h=hol(d);return(h?`<div class="dp-hol${h.half?' half':''}">${E(h.n)}<small>${h.half?'yarım gün tatil':'resmî tatil'}</small></div>`:'')+dayPanelExtra0(d)}
   function dayPanelExtra0(d){const L=TM.onDay(d).sort((a,b)=>(a.start||'').localeCompare(b.start||'')),tk=tasks().filter(o=>o.date===d),tot=L.reduce((s,a)=>s+(a.status==='done'?a.dur:0),0);
-    return`<div class="ag-sec"><div class="ag-h">Etkinlikler${tot?`<span>${fm(tot)} tamamlandı</span>`:''}</div>
-      <div class="ag-l">${L.length?L.map(agRow).join(''):'<div class="ag-none">Etkinlik yok — ızgarada boş bir saate tıkla ya da yukarıya yaz.</div>'}</div></div>
+    return`${L.length?`<div class="ag-sec"><div class="ag-h">Etkinlikler${tot?`<span>${fm(tot)} tamamlandı</span>`:''}</div>
+      <div class="ag-l">${L.map(agRow).join('')}</div></div>`:''}
       ${air(d).length?`<div class="ag-sec"><div class="ag-h">Yeni bölümler<span>yayın takvimi</span></div><div class="tm-dl">${air(d).map(x=>`<button class="tm-air" data-go="#lib/i/${E(x.iid)}"><em>${x.hm}</em><b>${E(x.title)}</b><small>${x.ep}. bölüm</small></button>`).join('')}</div></div>`:''}
       <div class="ag-sec"><div class="ag-h">Görevler</div><div class="tm-dl tk-list" data-drop-day="${d}">${Tasks.dayList(d)}</div></div>${tk.length?`<div class="ag-sec"><div class="ag-h">Notlardaki yapılacaklar</div><div class="tm-dl">${tk.map(taskRow).join('')}</div></div>`:''}`}
 
@@ -291,18 +333,24 @@ const Time=(()=>{
       const tl=t.closest('[data-tlater]');if(tl){e.stopPropagation();const o=findTask(tl.dataset.tlater);if(o){const d=addDays(o.date&&o.date>today()?o.date:today(),1);postpone(o,d);toast(`Ertelendi → ${dayLabel(d)}`);rerender()}return}
       const cm=t.closest('[data-calmode]');if(cm){e.stopPropagation();setMode(cm.dataset.calmode);return}
       const gn=t.closest('[data-gnav]');if(gn){const n=+gn.dataset.gnav;if(n===0)selDay=today();else if(calMode==='year'){const b=pd(selDayOr());selDay=ymd(new Date(b.getFullYear()+n,b.getMonth(),Math.min(b.getDate(),28)))}else selDay=addDays(selDayOr(),n*(calMode==='day'?1:7));rerender(true);return}
-      const yp=t.closest('[data-ypick]');if(yp){if(selDay===yp.dataset.ypick)return;selDay=yp.dataset.ypick;$$('.yv-d.sel').forEach(x=>x.classList.remove('sel'));yp.classList.add('sel');renderDay(true);return}
+      const yp=t.closest('[data-ypick]');if(yp){selDay=yp.dataset.ypick;$$('.yv-d.sel').forEach(x=>x.classList.remove('sel'));yp.classList.add('sel');renderDay(true);popDay(yp);return}
       const ym=t.closest('[data-ymonth]');if(ym){const y=pd(selDayOr()).getFullYear(),m=+ym.dataset.ymonth;selDay=pd(selDayOr()).getMonth()===m?selDayOr():ymd(new Date(y,m,1));setMode('month');return}
       const mp=t.closest('[data-mpick]');if(mp){selDay=mp.dataset.mpick;rerender(true);return}
       const mn=t.closest('[data-mnav]');if(mn){const b=pd(selDayOr()),n=new Date(b.getFullYear(),b.getMonth()+ +mn.dataset.mnav,1);selDay=ymd(n);rerender(true);return}
-      const gp=t.closest('[data-gpick]');if(gp){selDay=gp.dataset.gpick;if(calMode==='week'){$$('.tm-dh.sel,.tm-col.sel').forEach(x=>x.classList.remove('sel'));gp.classList.add('sel');$(`.tm-col[data-gday="${selDay}"]`)?.classList.add('sel');renderDay(true)}else rerender();return}
+      if(t.closest('[data-dpx]')){closeDay();return}
+      const qa=t.closest('[data-qadd]');if(qa){quick(selDayOr());return}
+      const ca=t.closest('[data-cadd]');if(ca){e.stopPropagation();quick(ca.dataset.cadd);return}
+      if(t.closest('[data-bdadd]')){Yearly.open(null,selDayOr());return}
+      const gp=t.closest('[data-gpick]');if(gp&&gp.closest('.tm-strip')){selDay=gp.dataset.gpick;rerender(true);return}
+      if(gp){selDay=gp.dataset.gpick;if(calMode==='week'||calMode==='day'){$$('.tm-dh.sel,.tm-col.sel').forEach(x=>x.classList.remove('sel'));gp.classList.add('sel');$(`.tm-col[data-gday="${selDay}"]`)?.classList.add('sel');renderDay(true);popDay(gp)}else rerender();return}
       if(t.closest('[data-newact]')){newAct({date:today()});return}
       const qc=t.closest('[data-qcat]');if(qc){const inp=$('.tm-qa[data-qa] input');lss('time:lastcat',qc.dataset.qcat);if(inp&&inp.value.trim()){const f=inp.form;f.dataset.cat=qc.dataset.qcat;f.requestSubmit();delete f.dataset.cat}else newAct({cat:qc.dataset.qcat,date:today()});return}
       if(t.closest('[data-catm]')){catManager(rerender);return}
       const sr=t.closest('[data-sr]');if(sr){SR=sr.dataset.sr;lss('time:srange',SR);rerender();return}
       const sd=t.closest('[data-sday]');if(sd){selDay=sd.dataset.sday;calMode='day';lss('time:calmode','day');go('#cal');return}
       const fl=t.closest('[data-fullstats]');if(fl){e.preventDefault();try{if(window.parent!==window&&parent.HUB?.open){parent.HUB.open('p:istatistik');return}}catch{}location.href='../istatistik/'+(location.search.includes('local')?'?local':'');return}
-      if(cur()==='cal'&&calMode!=='month'&&t.closest('.tm-col'))slotClick(e)});
+      if(cur()==='cal'&&calMode!=='month'&&t.closest('.tm-col'))slotClick(e);
+      if(cur()==='cal'&&!t.closest('#dp,.cd,[data-gpick],[data-ypick]'))closeDay()});
     v.addEventListener('keydown',e=>{const st=e.target.closest?.('[data-act-st]');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.click()}const ev=e.target.closest?.('.tm-ev');if(ev&&e.key==='Enter')open(ev.dataset.ev,ev.dataset.occ)});
     v.addEventListener('pointerdown',e=>{if(e.target.closest('.tm-ev'))gridDrag(e)});
     /* ay görünümünde aktivite sürükle → başka güne */
@@ -317,11 +365,14 @@ const Time=(()=>{
   /* klavye: T bugün · G/H/A/Y görünüm · ← → önceki/sonraki · N yeni etkinlik (yazı alanında ve açık pencerede çalışmaz) */
   function calKeys(e){if(cur()!=='cal'||busy||e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;const tg=e.target;
     if(tg.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('.tm-ed-bg,.dpk-bg,[aria-modal="true"]:not([hidden])'))return;
-    const k=e.key.toLocaleLowerCase('tr'),M={g:'day',h:'week',a:'month',y:'year'},click=s=>{const b=document.querySelector(s);if(b){e.preventDefault();b.click()}};
+    if(e.key==='Escape'&&closeDay()){e.preventDefault();return}
+    const k=e.key.toLocaleLowerCase('tr'),M={g:'day',h:'week',a:'month',y:'year',d:'bdays'},click=s=>{const b=document.querySelector(s);if(b){e.preventDefault();b.click()}};
     if(M[k]){e.preventDefault();if(calMode!==M[k])setMode(M[k])}else if(k==='t')click('[data-cal="0"],[data-gnav="0"]');
     else if(e.key==='ArrowLeft')click('[data-cal="-1"],[data-gnav="-1"]');else if(e.key==='ArrowRight')click('[data-cal="1"],[data-gnav="1"]');
-    else if(k==='n'){e.preventDefault();newAct({date:selDayOr()})}}
-  function rerender(soft){if(typeof renderView==='function'&&['cal','tasks','stats'].includes(cur()))renderView(!soft)}
+    else if(k==='n'){e.preventDefault();quick(selDayOr())}}
+  function rerender(soft){if(typeof renderView!=='function'||!['cal','tasks','stats'].includes(cur()))return;const was=!!$('#dp.open');renderView(!soft&&!was);
+    // gün kartı açıkken eklenen/değişen kayıttan sonra kart kapanmasın
+    if(was&&cur()==='cal'){const d=selDayOr(),a=$(`.cd[data-day="${d}"],.tm-dh[data-gpick="${d}"],.yv-d[data-ypick="${d}"]`);if(a){a.classList.add('sel');popDay(a);const dp=$('#dp');if(dp)dp.getAnimations().forEach(x=>x.finish())}}}
   /* ay görünümü hücrelerine aktivite şeritleri */
   // anime yeni bölümleri (Medya → yayın takvimi): sadece gösterim, tıklayınca animenin ayrıntısı
   const air=d=>{try{return Media.airing(d)||[]}catch{return[]}};
@@ -329,5 +380,5 @@ const Time=(()=>{
   function monthChips(d){return holChip(d,'tm-mc')+monthChips0(d)}
   function monthChips0(d){const L=TM.onDay(d),A=air(d);if(!L.length&&!A.length)return'';if(!L.length)return A.slice(0,3).map(x=>airChip(x,'tm-mc')).join('')+(A.length>3?`<div class="more">+${A.length-3} bölüm</div>`:'');
     const room=Math.max(0,3-L.length);return L.slice(0,3).map(a=>{return`<div class="tm-mc st-${a.status}${a.kind?' is-bd':''}" draggable="${!a.rep}" ${a.rep?'':`data-mact="${a.id}" `}data-act-open="${a.id}" data-occ="${d}" style="--c:${colOf(a)}" title="${E(TM.label(a,d))}${a.start?' · '+a.start:''}${a.rep?' · '+repTxt(a):''}"><i></i><span>${a.start?`<em>${a.start}</em> `:''}${E(TM.label(a,d))}</span></div>`}).join('')+A.slice(0,room).map(x=>airChip(x,'tm-mc')).join('')+(L.length+A.length>3?`<div class="more">+${L.length+A.length-Math.min(3,L.length)-Math.min(room,A.length)} daha</div>`:'')}
-  function dismiss(){document.querySelectorAll('.tm-ed-bg').forEach(e=>e.remove());busy=false;if(typeof Yearly!=='undefined')Yearly.close(true)}
-  return{hol,setMode,yrBtn,edit,newBday,dismiss,get calMode(){return calMode},renderGrid,dayPanelExtra,monthChips,miniCal,navGrp,qaHTML,renderTasks,renderStats,bind,newAct,quickAdd,parse,tasks,modeSeg}})();
+  function dismiss(){document.querySelectorAll('.tm-ed-bg').forEach(e=>e.remove());closeDay();busy=false;if(typeof Yearly!=='undefined')Yearly.close(true)}
+  return{head,popDay,closeDay,quick,hol,setMode,yrBtn,edit,newBday,dismiss,get calMode(){return calMode},renderGrid,dayPanelExtra,monthChips,miniCal,navGrp,qaHTML,renderTasks,renderStats,bind,newAct,quickAdd,parse,tasks,modeSeg}})();

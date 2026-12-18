@@ -361,3 +361,95 @@
 .yv-m.tap:active{background:var(--hover)}
 .yv-m.tap .yv-h{pointer-events:none}
 .yv-m.tap .yv-d{display:grid;place-items:center;max-width:none;width:100%;height:22px;font-size:12px}
+
+/* ══ Takvim v3 (2026-12-18, kullanıcı: “baştan yap, ferah ve modern, daha basit”) ═══════════════
+   Apple Takvim + Notion Calendar çizgisi: yan panel yok → ızgara tam genişlik; gün ayrıntısı tıklanan günün
+   yanında açılan kart (dar ekranda ızgaranın altında); tek “Ekle” düğmesi; renkli yumuşak etkinlik hapları. */
+.wide.cal.kt{max-width:1380px}
+.cal.kt{display:block;position:relative;padding-top:10px}
+.kt .cal-h{gap:10px;height:48px;margin:0 0 18px}
+.kt .cal-h h1{flex:0 1 auto;font-size:30px;font-weight:700;letter-spacing:-.035em}
+.kt .cal-h h1 em{font-weight:400}
+.cal-sp{flex:1}
+.kt .cal-nav{background:none;gap:2px;margin-left:30px}
+.kt .cal-h .cal-nav .tb{height:32px;min-width:32px;border-radius:10px}
+.kt .cal-h .cal-nav .tb[data-cal="0"],.kt .cal-h .cal-nav .tb[data-gnav="0"]{box-shadow:inset 0 0 0 .5px var(--line2)}
+.kt .cal-h .cal-nav .tb.now{color:var(--ink2)}
+.cal-bd{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink2);transition:background .15s,color .15s}
+.cal-bd:hover{background:var(--hover);color:var(--ink)}.cal-bd.on{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.cal-bd i{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--today,#D02E24);color:#fff;font:600 12px/20px var(--font);font-style:normal;text-align:center}
+.kt .tm-mseg{height:34px;padding:3px;border-radius:999px}.kt .tm-mseg button{height:28px;padding:0 13px;border-radius:999px}
+.cal-add{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 15px 0 11px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;transition:transform .2s,opacity .15s}
+.cal-add:hover{opacity:.88}.cal-add:active{transform:scale(.97)}.cal-add svg{width:14px;height:14px;stroke-width:2}
+/* ay ızgarası: dikey çizgi yok, satırlar ince çizgiyle; hücre ferah */
+.kt .dow{padding:0 0 6px}.kt .dow span{padding-left:12px;font-size:12px;font-weight:500}
+.kt .grid{height:calc(100dvh - 176px);min-height:calc(var(--wk,6) * 104px);grid-template-rows:repeat(var(--wk,6),minmax(104px,1fr))}
+.kt .cd{padding:6px 6px 6px;border-top:.5px solid var(--gl)!important;border-right:0!important;gap:3px}
+.kt .cd::before{inset:2px;border-radius:14px}
+.kt .cd.sel::after{inset:2px;border-radius:14px}
+.cd-h{display:flex;align-items:center;justify-content:space-between;min-height:28px;padding-left:4px}
+.kt .cd .dn{margin:0;min-width:28px;height:28px;border-radius:14px;font-size:13.5px;font-weight:600}
+.kt .cd.wk:not(.today) .dn{color:var(--ink2)}.kt .cd.out .dn{color:var(--ink4);font-weight:500}
+.cd-add{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--ink3);opacity:0;transition:opacity .15s,background .15s}
+.cd-add svg{width:14px;height:14px}.cd:hover .cd-add{opacity:1}.cd-add:hover{background:var(--hover2,var(--hover));color:var(--ink)}
+.kt .cd .chips{gap:2px}
+.kt .tm-mc,.kt .tk-chip,.kt .c2{height:22px;padding:0 7px;border-radius:7px;font-size:12.5px;font-weight:500}
+.kt .tm-mc:not(.is-hol){background:color-mix(in srgb,var(--c) 13%,transparent);color:color-mix(in srgb,var(--c) 42%,var(--ink))}
+.kt .tm-mc:not(.is-hol):hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.kt .tm-mc i{display:none}.kt .tm-mc.is-air i{display:block}
+.kt .tm-mc em{font-weight:400;color:inherit}
+.kt .tm-mc.st-done:not(.is-hol){background:color-mix(in srgb,var(--c) 7%,transparent);color:var(--ink3)}
+.kt .tm-mc.is-bd{--c:#DB2777}
+.kt .tm-mc.is-hol{height:20px;padding:0 7px;font-size:12px}
+.kt .cd .more{padding-left:8px;font-size:12px}
+/* gün kartı */
+.kt .dp{position:static;margin:22px 0 0;max-height:none;overflow:visible;padding:0}
+.kt .dp .dp-h{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px}.kt .dp .dp-h>div{flex:1;min-width:0}
+.kt .dp .dp-h h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+.dp-x{display:none;place-items:center;width:30px;height:30px;margin:-4px -6px 0 0;border-radius:9px;color:var(--ink3)}.dp-x:hover{background:var(--hover);color:var(--ink)}.dp-x svg{width:14px;height:14px}
+.kt .dp>.tm-qa{margin:0 0 14px}
+@media (min-width:1001px){
+  .kt .dp{position:absolute;z-index:40;display:none;width:340px;max-height:min(74vh,620px);overflow:auto;margin:0;padding:16px 18px 10px;border-radius:18px;
+    background:var(--bg);box-shadow:0 0 0 .5px var(--line2),0 28px 70px -24px rgba(0,0,0,.42),0 10px 24px -14px rgba(0,0,0,.25);scrollbar-width:thin}
+  [data-theme=dark] .kt .dp{background:color-mix(in srgb,var(--bg) 94%,#fff)}
+  .kt .dp.open{display:block}.kt .dp.open .dp-x{display:grid}
+}
+/* hafta/gün */
+.kt .tm-g{margin-top:2px}
+.tm-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 0 10px}
+.tm-strip .tm-dh{flex-direction:column;gap:2px;min-height:52px;padding:6px 0;border-radius:12px}
+.tm-strip .tm-dh small{font-size:12px}.tm-strip .tm-dh b{font-size:16px}
+.tm-strip .tm-dh.sel:not(.today) b{background:var(--ink);color:var(--bg)}
+.cal .tm-strip .tm-dh.sel:not(.today) b{display:grid;place-items:center;min-width:30px;height:30px;border-radius:15px}
+/* yıl */
+.kt .yv{gap:30px 34px}
+/* hızlı ekleme penceresi */
+.qk-bg{align-items:flex-start;padding-top:14vh}
+.qk{width:min(600px,calc(100vw - 28px));padding:8px 8px 10px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 .5px var(--line2),0 40px 90px -30px rgba(0,0,0,.5)}
+.qk-in{display:flex;align-items:center;gap:10px;height:54px;padding:0 14px}.qk-in svg{width:18px;height:18px;flex-shrink:0;color:var(--ink3)}
+.qk-in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:17px;font-weight:500;color:var(--ink)}
+.qk-pv{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:4px 14px 10px;border-bottom:.5px solid var(--line)}
+.qk-c{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--ink)) 9%,transparent);font-size:12.5px;font-weight:500;color:var(--ink)}
+.qk-c.ttl{font-weight:650}.qk-c.bd{background:color-mix(in srgb,#DB2777 14%,transparent)}.qk-c.mute{background:none;padding:0;color:var(--ink3);font-weight:400}
+.qk-ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px 4px;font-size:12px;color:var(--ink3)}
+.qk-ex button{height:28px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 .5px var(--line2);font-size:12.5px;color:var(--ink2)}.qk-ex button:hover{background:var(--hover);color:var(--ink)}
+.qk-f{display:flex;align-items:center;gap:6px;padding:10px 8px 0}.qk-k{font-size:12px;color:var(--ink3);margin-right:4px}
+@media (max-width:760px){
+  /* telefonda iki satır: [başlık · 🎂 · +] / [‹ Bugün › · Hafta Ay Yıl] */
+  .kt .cal-h{height:auto;flex-wrap:wrap;row-gap:12px;column-gap:6px}.kt .cal-h h1{order:0;flex:1 1 0;min-width:0;font-size:26px}
+  .kt .cal-bd{order:1}.kt .cal-add{order:2}.cal-sp{order:3;flex-basis:100%;height:0}.kt .cal-h .cal-nav{order:4;margin-right:auto}.kt .cal-h .tm-mseg{order:5}.cal-bd .l,.cal-add span{display:none}.cal-bd,.cal-add{height:40px;min-width:40px;padding:0 11px;justify-content:center}
+  .kt .tm-mseg{height:40px}.kt .tm-mseg button{height:34px}
+  .kt .cal-h .cal-nav .tb{height:40px;min-width:40px}
+  .kt .cal-nav{margin-left:0}
+  .kt .grid{height:auto;min-height:0;grid-template-rows:repeat(var(--wk,6),minmax(62px,auto))}
+  .kt .cd{padding:4px 2px}.cd-h{justify-content:center;padding:0}.cd-add{display:none}
+  .kt .cd .dn{min-width:32px;height:32px;border-radius:16px}
+  .kt .dow span{padding-left:0}
+  .kt .tm-mc,.kt .tk-chip,.kt .c2{height:6px;padding:0}
+  .kt .tm-mc:not(.is-hol),.kt .tm-mc.st-done:not(.is-hol){background:var(--c)}
+  .qk-bg{padding-top:8vh}.qk-in input{font-size:16px}.qk-k{display:none}.qk-ex button,.qk-f .tm-btn{min-height:40px}
+  .tm-strip .tm-dh{min-height:56px}
+}
+[data-theme=dark] .qk{background:color-mix(in srgb,var(--bg) 94%,#fff)}
+.kt .tm-ev small{color:color-mix(in srgb,var(--c) 28%,var(--ink))}
+[data-theme=dark] .kt .tm-ev small{color:color-mix(in srgb,var(--c) 30%,var(--ink2))}

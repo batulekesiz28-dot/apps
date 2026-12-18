@@ -12968,5 +12968,62 @@
     "text": "2028 ve sonrası bayram tarihleri Diyanet yayınlamadığı için eklenmedi (time.js REL)."
    }
   ]
+ },
+ {
+  "at": "2026-12-18T21:10",
+  "change": "Notlar takvimi yeniden tasarlandı: tam genişlik ferah ızgara, tıklayınca açılan gün kartı, tek “Ekle” (yazdıkça önizleme), yeni Doğum günleri ekranı (geri sayım, tek satırda ekleme, toplu ekleme, rehberden aktarma).",
+  "scores": {
+   "notlar takvim telefon": {
+    "before": 99,
+    "after": 100
+   },
+   "notlar takvim masaüstü": {
+    "before": 100,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Takvim sıkışıktı: sağdaki sabit panel ızgarayı daraltıyordu.",
+    "fix": "Panel kalktı; gün ayrıntısı tıklanan günün yanında kart olarak açılır (telefonda ızgaranın altında)."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Doğum günü eklemek zahmetliydi (pencere + tekerlek).",
+    "fix": "Doğum günleri ekranı: “Ayşe 12 mart 2004” yaz-Enter, alt alta liste yapıştır, ya da rehber dosyası (.vcf/.ics) aktar; aynı kişi iki kez eklenmez."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ne ekleneceği yazarken görünmüyordu.",
+    "fix": "Ekle penceresi yazdıkça tarih, saat, tekrar ve kategoriyi önizler."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Telefonda hafta görünümü 7 dar sütundu; başlık üç satıra dağılıyordu.",
+    "fix": "Telefonda üstte 7 günlük şerit + seçili günün saatleri; başlık iki satır."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Denetçi: telefonda gezinme okları küçük, rozet yazısı 11px, açık temada saat yazıları sınırda kontrast, ok düğmesi başlığa yapışık.",
+    "fix": "Hepsi düzeltildi (40px, 12px, koyu ton, boşluk)."
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Rehberden aktarma gerçek bir Google/iPhone dışa aktarma dosyasıyla denenmedi (örnek dosyalarla denendi)."
+   }
+  ]
  }
 ]

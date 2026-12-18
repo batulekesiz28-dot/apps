@@ -5,9 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-18 (Notlar takvimi toparlandı)
-**Son commit:** Notlar takvimi — resmî tatiller (Diyanet 2024–2027), her gün/hafta/ay tekrar + “Bu günü atla”, Yıl görünümü, kısayollar (T, G/H/A/Y, ← →, N), hızlı açılış, okunur ay şeritleri. KARARLAR “Notlar takvimi”, notlar/CLAUDE.md “Tekrar”.
-- **Açık (bu iş):** 2028+ bayramlar yok (Diyanet yayınlayınca `time.js` `REL`). Tekrarlı etkinlikte tek günü ayrıca düzenleme yok (sadece atla). Bulutta (Firebase) denenmedi, yerelde `?local` ile denendi.
+**Son güncelleme:** 2026-12-18 (Notlar takvimi v3 — yeniden tasarım)
+**Son commit:** Notlar takvimi baştan tasarlandı: yan panel kalktı (gün kartı), tek “Ekle” + yazarken önizleme, Doğum günleri ekranı (tek satır/toplu/.vcf-.ics aktarma), telefonda hafta şeridi. KARARLAR “Notlar takvimi” güncellendi.
+- **Açık (bu iş):** .vcf/.ics aktarma gerçek dışa aktarma dosyasıyla denenmedi. 2028+ bayramlar yok (Diyanet). Bulutta denenmedi (`?local`).
 **Önceki commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 107, KARARLAR “web = exe”.
 - **Açık (bu iş):** Steam durumu gerçek Steam'le denenmedi (sahte XML ile geçti); Steam profili gizliyse oyun görünmez. Uzaktan kontrol/masaüstüne çizim tarayıcıda imkânsız — exe'de kaldı.
 **Önceki commit:** Toplantı beyaz tahta, Kaydedilenler, büyük dosya (veri kanalı), akıcı toplu silme (ek 105).

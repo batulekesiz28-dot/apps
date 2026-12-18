@@ -1,0 +1,16 @@
+# Dudak (apps/dudak) — ayrıntılı harita
+
+Kök `CLAUDE.md`'deki bütün kurallar burada da geçerli (Türkçe, denetçi, `?v=`, HANDOFF, KARARLAR…). Bu alana ait yeni harita notlarını BURAYA yaz.
+
+- **Ne:** dudak okuyucu (tek dosya `index.html`, `<script type="module">`). Karar: docs/KARARLAR.md “Dudak”.
+- **Yüz takibi:** MediaPipe `@mediapipe/tasks-vision@1.5.0` (`MPV`) — jsdelivr'dan `vision_bundle.mjs` + `wasm`, model `face_landmarker.task` (storage.googleapis.com). `loadFL` GPU dener, olmazsa CPU. `runningMode:'VIDEO'`, `outputFaceBlendshapes:true`. Görüntü cihazdan çıkmaz.
+- **Özellik (kare başı):** `feat` = 17 ağız/çene blendshape (`BS`, sol/sağ çiftleri ortalanır) + dudak açıklığı (13–14) ve genişliği (61–291) yüz genişliğine (234–454) bölünmüş; ağırlık `GW`.
+- **Parça kesici** `pushFrame(f,t)`: başlangıç/bitiş HAREKET enerjisine (`SEG.e`, kare farkı EMA) bakar; eşik gürültüye göre (`SEG.ne`×3.2, en az .018). İlk 15 kare model oturur (`warm`). Dinlenme hâli `SEG.base` sadece hareketsizken güncellenir. Ağız açık tutuluyorsa (`dv>.12`, ≤1.2 sn) söyleyiş sürer; 380 ms hareketsizlik = bitti; <200 ms atılır, 5 sn tavan. Parça `resample` ile 25 kare/sn, ×100 tam sayı (`q`), base çıkarılmış.
+- **Tanıma** `classify(q)`: `prep` (özellik×ağırlık + türev) → bantlı `dtw` (süre oranı >1.8 → ∞, süre farkı cezası `1+.6|ln r|`), kelime başına en yakın iki örneğin ortalaması; kabul = `d ≤ w.th` VE ikinci kelimeye oran ≥1.15. Sadece ≥2 örnekli kelimeler aday. Emin değilse `e.u=1` (“?”) + `e.k` ilk 3 aday.
+- **Eşik** `retune()`: kelimenin kendi örnek farkları (max×1.35 / medyan×1.8) ile bütün kelimelerin havuzu (%90×1.25) geometrik ortalama (3 örnekte tek başına gürültülü çıkıyordu). Bir-dışarıda-bırak ile karışan kelimeler `w.cf` (listede “… ile karışıyor”; ≤320 örnekte hesaplanır).
+- **Öğretme:** `teach(ids)` kuyruğu `S.teach` (kelime başına 3; hazırsa “Pekiştir” +2), istem `#prompt` (Geç/Bitir/Esc), istem çıktıktan sonra 600 ms gelen parça yok sayılır (`teachMute`). Bitince `retune` + `resolveUnknown` (bekleyen “?”ler yeniden çözülür).
+- **Düzeltme:** yazıdaki kelimeye/“?”ye dokun → `#pop` (aday çipleri + yaz) → `label`: parça o kelimeye örnek olur (yanlış kelimeden çıkarılır, `same` ile karşılaştırma — localStorage'dan gelen diziler aynı nesne değil). Tanınan parçalar KENDİLİĞİNDEN örnek olmaz (hata pekişmesin); sadece kullanıcı onayı ve sesli mod.
+- **Sesli mod:** Web Speech (`tr-TR`/`en-US`, `SR.available/install` + `processLocally` varsa cihazda). Dudak kapısı `final`: yüz görünüyorsa cümle süresince ≥4 hareketli kare yoksa `e.o=1` (üstü çizili, yazıya/kopyaya katılmaz, dokun → “Yine de ekle”). `autoLearn`: duyulan metin listedeki bir kelimeyse ve o anda tek parça varsa (ya da kelime sayısı = parça sayısı) parça örnek olur. Chrome sessizlikte durur → `onend` yeniden başlatır.
+- **Depolama:** `dudak:words` [{id,text,s:[q…] (en çok 8), th, cf}], `dudak:log` [{t, m:'s'|'v', x, w, c, u, k, q, o, l}] (400 kayıt; `q` sadece son 150 sessiz kayıtta), `dudak:mode`, `dudak:lang`.
+- **Kısayol:** Boşluk başlat/durdur, K kelimeler, Esc kapat. Test kancası `window.__dudak`.
+- **Test:** gerçek MediaPipe + sentetik ağız (fotoğrafta ağız kare kare açılıp daraltılarak 3 “kelime” + 1 bilinmeyen): 6 turda 90/90 doğru, 0 yanlış. Gerçek yüzle/kamerayla burada denenemedi.

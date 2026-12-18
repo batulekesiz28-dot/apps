@@ -5,15 +5,16 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-16 (Toplantı: web = exe, indirme yok)
-**Son commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 107, KARARLAR “web = exe”.
+**Son güncelleme:** 2026-12-18 (yeni uygulama: Dudak — dudak okuyucu)
+**Son commit:** Yeni uygulama `apps/dudak` (Dudak): MediaPipe yüz takibi cihazda; Sessiz mod = öğretilen kelimeler (DTW, emin değilse “?”, dokunup düzeltince öğrenir), Sesli mod = TR/EN Web Speech + dudak kapısı + konuşurken öğrenme. Hub `ICONS.lips`, apps.json `ai:true`. Harita `apps/dudak/CLAUDE.md`, KARARLAR “Dudak”.
+- **Açık (bu iş):** Gerçek yüz/kamera ve mikrofonla denenmedi (sentetik ağız hareketiyle 90/90). Dal `claude/tender-clarke-0aw063` — main'e birleşmeden canlıda görünmez.
+**Önceki commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 107, KARARLAR “web = exe”.
 - **Açık (bu iş):** Steam durumu gerçek Steam'le denenmedi (sahte XML ile geçti); Steam profili gizliyse oyun görünmez. Uzaktan kontrol/masaüstüne çizim tarayıcıda imkânsız — exe'de kaldı.
 **Önceki commit:** Toplantı beyaz tahta, Kaydedilenler, büyük dosya (veri kanalı), akıcı toplu silme (ek 105).
 - **Açık:** Beyaz tahta ve büyük dosya iki GERÇEK kişiyle denenmedi. Toplantı Denetçisi görüşmeye giremiyor (“Şimdi katıl”, önceden de böyle).
 **Önceki commit:** Telefonda Sade görünüm arka planı gizlediği için seçim hiçbir şey yapmıyordu → arka plan seçilince Zengin'e geçer (look.js `bgZ`, ek 106).
 **Önceki commit:** Ekrana çiz: araç çubuğu çizim katmanının altında kalıyordu (Kapat çiziyordu), Toplanti.exe yeniden derlendi (ek 104).
 **Önceki commit:** Toplantı telefonda düzen (menüler düz zemin, alt pencereler kayar, Diğer paneli, ada, Şimdi katıl, Geri oku). Ayrıntı ek 103.
-**Önceki commit:** Notlar › Program 26 haftaya indi (3 sa/gün, 7 gün, hedef Oyun 4).
 - **Açık:** Hesap değişimi ve atma gerçek Firebase/iki kişiyle denenmedi. Atılma engeli sunucu kuralında yok.
 - **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.
 - **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.

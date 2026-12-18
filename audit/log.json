@@ -12904,5 +12904,54 @@
     "text": "Ana ekranda “Katıl” düğmesinin boyu yanındaki kutudan farklı (önceden de vardı)."
    }
   ]
+ },
+ {
+  "at": "2026-12-18T21:20",
+  "change": "Yeni uygulama: Dudak — kamerayla dudaklarını okur. Sessiz modda öğrettiğin kelimeleri yazıya döker, emin değilse tahmin etmez “?” koyar; sesli modda Türkçe/İngilizce her şeyi yazar, sadece dudakların kıpırdarken.",
+  "scores": {
+   "dudak telefon": {
+    "before": null,
+    "after": 100
+   },
+   "dudak masaüstü": {
+    "before": null,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Yüz modeli ilk karelerde otururken uygulama sürekli “konuşuyor” sanıyordu, kelimeler ayrılmıyordu.",
+    "fix": "Başlangıç/bitiş artık sadece harekete bakıyor, dinlenme hâli sürekli güncelleniyor."
+   },
+   {
+    "app": "dudak",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Uzun ve geniş ağız açmayı bazen “evet”/“hayır” sanıyordu (yanlış kelime).",
+    "fix": "Süresi çok farklı hareketler eşleşmiyor, eşik bütün kelimelerle dengeleniyor: testte 90/90 doğru, 0 yanlış."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ağzı açık tutunca tek söyleyiş ikiye bölünüyordu.",
+    "fix": "Ağız dinlenme hâline dönmeden söyleyiş bitmiş sayılmıyor."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Gerçek yüz ve kamerayla denenmedi (test fotoğraftan üretilen ağız hareketiyle yapıldı). Sesli mod gerçek mikrofonla denenmedi."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Dudakta aynı görünen sesler (p-b-m, f-v, t-d-n) karışabilir; uygulama karışan kelimeleri listede gösteriyor."
+   }
+  ]
  }
 ]

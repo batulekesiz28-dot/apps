@@ -16,6 +16,7 @@
 - `apps/galeri` — **Galeri** (hub'dan kaldırıldı, klasör duruyor; Meme sekmesi `meme.js`). Ayrıntı: `apps/galeri/CLAUDE.md`.
 - `apps/jarvis` + `jarvis/` — **Jarvis** sesli asistan (Python çekirdek `jarvis/jarvis.py`, arayüz `apps/jarvis`, hub paneli `ui/jarvis.js`). Ayrıntı: `jarvis/CLAUDE.md` (ayrıca `docs/JARVIS.md`).
 - `apps/yansit` — **Yansıt** (WebRTC ekran/kamera yansıtma, ntfy sinyali). Ayrıntı: `apps/yansit/CLAUDE.md`.
+- `apps/dudak` — **Dudak** dudak okuyucu (MediaPipe yüz takibi cihazda; sessiz mod öğretilen kelimeler + DTW, emin değilse “?”; sesli mod TR/EN Web Speech + dudak kapısı). Ayrıntı: `apps/dudak/CLAUDE.md`.
 - `apps/toplanti` — **Toplantı** (Teams/Discord benzeri: WebRTC görüşme, sohbet `chat.js`, kişiler `people.js`, Kişiselleştir `look.js`, oyunlar, kayıt, altyazı; Windows uygulaması `tools/toplanti-exe`, bildirim aktarıcısı `tools/push-relay`, Claude bekçisi `tools/claude-bekci`, şikayet aracı `tools/sikayet`, testler `audit/tp-test`, `tools/gemini-tester`). Ayrıntı + bütün “Toplantı ek N” notları: `apps/toplanti/CLAUDE.md`.
 - `apps/araba` — **Asfalt** (three.js + Rapier fizikli şehir sürüşü oyunu). Ayrıntı: `apps/araba/CLAUDE.md`.
 - `apps/kurulum` — **Kurulum** (format sonrası uygulama geri yükleme, winget). Ayrıntı: `apps/kurulum/CLAUDE.md`.

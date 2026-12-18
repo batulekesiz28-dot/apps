@@ -1,0 +1,29 @@
+{
+  "name": "Dudak",
+  "short_name": "Dudak",
+  "description": "Dudak okuyucu: kamerayla ağzını okur, sesini çıkarmadan söylediğin kelimeleri yazıya döker (öğrettiğin kelimeler, emin değilse tahmin etmez) · sesli modda Türkçe ve İngilizce konuşmayı yazıya dökme, yapay zekâ ile yüz takibi cihazda",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FDEEF1",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

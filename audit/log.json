@@ -12904,5 +12904,69 @@
     "text": "Ana ekranda “Katıl” düğmesinin boyu yanındaki kutudan farklı (önceden de vardı)."
    }
   ]
+ },
+ {
+  "at": "2026-12-18T20:21",
+  "change": "Notlar takvimi toparlandı: resmî tatiller, her gün/hafta/ay tekrar, Yıl görünümü, klavye kısayolları, hızlı açılış, okunur etkinlik adları.",
+  "scores": {
+   "notlar takvim telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "notlar takvim masaüstü": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Takvim açılırken 1,5 saniye boş ve soluk duruyordu (gün gün beliren animasyon).",
+    "fix": "Izgara tek seferde, çeyrek saniyede geliyor."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ay görünümünde etkinlik adları “18:00 S…” diye kesiliyordu.",
+    "fix": "Dar kutuda saat gizlenir, ad okunur kalır."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Takvimde resmî tatiller yoktu.",
+    "fix": "Sabit tatiller + Ramazan/Kurban Bayramı (2024–2027, Diyanet) ay, hafta, yıl ve gün panelinde."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Etkinlik sadece “her yıl” tekrarlanabiliyordu.",
+    "fix": "Her gün, hafta içi, her hafta, 2 haftada bir, her ay + bitiş tarihi + “Bu günü atla”; “her pazartesi 9:00 fizik” gibi yazınca da anlar."
+   },
+   {
+    "app": "notlar",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yıl görünümü ve klavye kısayolları yoktu.",
+    "fix": "Yıl görünümü eklendi; T bugün, G/H/A/Y görünüm, ← → ileri geri, N yeni etkinlik."
+   },
+   {
+    "app": "notlar",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Komşu ayın tatil yazısı soluk kalıp okunmuyordu; telefonda yıl görünümünde günler dokunulamayacak kadar küçüktü.",
+    "fix": "Tatil sadece kendi ayında; telefonda bütün ay tek dokunma alanı, koyu temada tatil kırmızısı açıldı."
+   },
+   {
+    "app": "notlar",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "2028 ve sonrası bayram tarihleri Diyanet yayınlamadığı için eklenmedi (time.js REL)."
+   }
+  ]
  }
 ]

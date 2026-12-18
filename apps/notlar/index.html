@@ -467,17 +467,17 @@ kbd{font:500 11px/1 var(--mono);color:var(--ink3);padding:3px 5px;border-radius:
 </style>
 <script>/* mat cam tasarımı: bir kereliğine koyu temaya geç (sonra tema düğmesi serbest) */try{if(!localStorage.getItem('notlar:glass1')){localStorage.setItem('notlar:glass1','1');localStorage.setItem('notlar:theme','"dark"')}}catch(e){}</script>
 <script src="../../shared/skin.js?v=20261129b"></script>
-<link rel="stylesheet" href="player.css?v=20261129a">
-<link rel="stylesheet" href="library.css?v=20261129a">
-<link rel="stylesheet" href="brain.css?v=20261129a">
-<link rel="stylesheet" href="media.css?v=20261129a">
-<link rel="stylesheet" href="time.css?v=20261129a">
-<link rel="stylesheet" href="yearly.css?v=20261129a">
-<link rel="stylesheet" href="tasks.css?v=20261129a">
-<link rel="stylesheet" href="daypick.css?v=20261129a">
-<link rel="stylesheet" href="food.css?v=20261129a">
-<link rel="stylesheet" href="tables.css?v=20261129a">
-<link rel="stylesheet" href="ders.css?v=20261129a">
+<link rel="stylesheet" href="player.css?v=20261218b">
+<link rel="stylesheet" href="library.css?v=20261218b">
+<link rel="stylesheet" href="brain.css?v=20261218b">
+<link rel="stylesheet" href="media.css?v=20261218b">
+<link rel="stylesheet" href="time.css?v=20261218b">
+<link rel="stylesheet" href="yearly.css?v=20261218b">
+<link rel="stylesheet" href="tasks.css?v=20261218b">
+<link rel="stylesheet" href="daypick.css?v=20261218b">
+<link rel="stylesheet" href="food.css?v=20261218b">
+<link rel="stylesheet" href="tables.css?v=20261218b">
+<link rel="stylesheet" href="ders.css?v=20261218b">
 <style id="tnavCss">
 /* ── Üst gezinme (sol menü yerine) — ince cam şerit, kayan seçili vurgu ── */
 .app,.app[data-mode=lib],.app[data-mode=brain]{grid-template-columns:1fr}
@@ -592,7 +592,7 @@ kbd{font:500 11px/1 var(--mono);color:var(--ink3);padding:3px 5px;border-radius:
 @media (prefers-reduced-motion:reduce){.txt a[href^="http"]::after{transition:none}.lkpv-ld i{animation:none}}
 html[data-motion=off] .txt a[href^="http"]::after{transition:none}
 </style>
-<link rel="stylesheet" href="glass.css?v=20261129a">
+<link rel="stylesheet" href="glass.css?v=20261218b">
 <style id="docsCss">
 /* ── Docs gibi biçim: vurgu kalemi, yazı rengi, hizalama ── */
 mark.hl-y{background:#FFF1A8;color:inherit}mark.hl-g{background:#C9F2D0;color:inherit}mark.hl-b{background:#CFE4FF;color:inherit}mark.hl-p{background:#FFD6E8;color:inherit}mark.hl-o{background:#FFDDB5;color:inherit}
@@ -675,20 +675,20 @@ body.rsz,body.rsz *{cursor:ew-resize!important;user-select:none}
   </div>
 </div>
 <div class="toasts" id="toasts"></div>
-<script src="player.js?v=20261129a"></script>
-<script src="kb.js?v=20261129a"></script>
-<script src="library.js?v=20261129a"></script>
-<script src="media.js?v=20261129a"></script>
-<script src="brain.js?v=20261129a"></script>
-<script src="time.js?v=20261129a"></script>
-<script src="daypick.js?v=20261129a"></script>
-<script src="yearly.js?v=20261129a"></script>
-<script src="../../shared/cors.js?v=20261129a"></script>
-<script src="foodseed.js?v=20261129a"></script>
-<script src="food.js?v=20261129a"></script>
-<script src="tables.js?v=20261129a"></script>
-<script src="tasks.js?v=20261129a"></script>
-<script src="ders.js?v=20261129a"></script>
+<script src="player.js?v=20261218b"></script>
+<script src="kb.js?v=20261218b"></script>
+<script src="library.js?v=20261218b"></script>
+<script src="media.js?v=20261218b"></script>
+<script src="brain.js?v=20261218b"></script>
+<script src="time.js?v=20261218b"></script>
+<script src="daypick.js?v=20261218b"></script>
+<script src="yearly.js?v=20261218b"></script>
+<script src="../../shared/cors.js?v=20261218b"></script>
+<script src="foodseed.js?v=20261218b"></script>
+<script src="food.js?v=20261218b"></script>
+<script src="tables.js?v=20261218b"></script>
+<script src="tasks.js?v=20261218b"></script>
+<script src="ders.js?v=20261218b"></script>
 
 <script>
 'use strict';
@@ -1150,23 +1150,24 @@ function renderCal(dir,quiet){
   let cells='';
   for(let i=0;i<weeks*7;i++){const dd=new Date(start);dd.setDate(start.getDate()+i);const s=ymd(dd),its=(by.get(s)||[]).sort((a,b)=>a.created-b.created);
     const fdn=fix.get(s)?.blocks.length||0;
-    cells+=`<div class="cd${dd.getMonth()!==m?' out':''}${s===t?' today':''}${s===selDay?' sel':''}${i%7>4?' wk':''}" data-day="${s}"><span class="dn">${dd.getDate()}</span><div class="chips">${Time.monthChips(s)}${Tasks.monthChips(s)}${its.slice(0,3).map(p=>`<div class="c2" draggable="true" data-pid="${p.id}" title="${esc(titleOf(p))}">${iconOf(p)}<span>${esc(titleOf(p))}</span></div>`).join('')}${its.length>3?`<div class="more">+${its.length-3}</div>`:''}${fdn?`<div class="more fdn">📌 ${fdn} tarihli satır</div>`:''}</div></div>`}
+    const hl=Time.hol(s);cells+=`<div class="cd${dd.getMonth()!==m?' out':''}${hl&&!hl.half?' hol':''}${s===t?' today':''}${s===selDay?' sel':''}${i%7>4?' wk':''}" data-day="${s}"><span class="dn">${dd.getDate()}</span><div class="chips">${Time.monthChips(s)}${Tasks.monthChips(s)}${its.slice(0,3).map(p=>`<div class="c2" draggable="true" data-pid="${p.id}" title="${esc(titleOf(p))}">${iconOf(p)}<span>${esc(titleOf(p))}</span></div>`).join('')}${its.length>3?`<div class="more">+${its.length-3}</div>`:''}${fdn?`<div class="more fdn">📌 ${fdn} tarihli satır</div>`:''}</div></div>`}
   const isCur=y===new Date().getFullYear()&&m===new Date().getMonth();
   $('#view').innerHTML=`<div class="wide cal"><div>
-    <div class="cal-h"><h1><button class="cal-mj" data-mjump aria-haspopup="dialog" title="Tarih seç — bir güne git, etkinlik ekle">${MONTHS[m]} <em>${y}</em><svg class="li" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button></h1>${Time.yrBtn()}${Time.navGrp('cal','Önceki ay','Sonraki ay',isCur)}${Time.modeSeg()}</div>
+    <div class="cal-h"><h1><button class="cal-mj" data-mjump aria-haspopup="dialog" title="Tarih seç — bir güne git, etkinlik ekle">${MONTHS[m]} <em>${y}</em><svg class="li" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button></h1>${Time.navGrp('cal','Önceki ay','Sonraki ay',isCur)}${Time.modeSeg()}</div>
     <div class="dow">${DOW.map(d=>`<span>${d}</span>`).join('')}</div>
     <div class="grid" id="grid" style="--wk:${weeks}">${cells}</div></div>
     <aside class="dp" id="dp"></aside></div>`;
   renderDay();
   if(dir)anim($('#grid'),[{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:480,easing:OUT});
-  else if(!quiet)stagger('.cd');
+  // açılış: bütün ızgara tek seferde, kısa (hücre hücre gecikme 1,5 sn sürüyordu)
+  else if(!quiet)anim($('#grid'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:OUT});
 }
 // başlıktaki tarihe basınca: animasyonlu tarih seçici + gün ekranı (daypick.js) — eski ay/yıl açılır kutusu (monthJump) kaldırıldı
 function renderDay(animate){
   const its=[...pages.values()].filter(p=>p.date===selDay).sort((a,b)=>a.created-b.created);
   const quick=['daily','meet','todo','client','class','week'];
   const up=TM.upcoming(120,true).slice(0,6),dl=n=>n===0?'bugün':n===1?'yarın':`${n} gün sonra`;
-  $('#dp').innerHTML=`${Time.qaHTML('Yeni etkinlik — ör. “Spor 18:00 yarın” ya da “Ayşe doğum günü 12 mart”',selDay)}${Time.calMode!=='month'?Time.miniCal(selDay):''}
+  $('#dp').innerHTML=`${Time.qaHTML('Yeni etkinlik — ör. “Spor 18:00 yarın” ya da “Ayşe doğum günü 12 mart”',selDay)}${Time.calMode==='day'||Time.calMode==='week'?Time.miniCal(selDay):''}
     <div class="dp-h"><div class="wd">${esc(fmtWd(selDay))}${selDay===today()?' · bugün':''}</div><h2>${esc(fmtShort(selDay))}</h2></div>
     ${Time.dayPanelExtra(selDay)}<div class="ag-sec"><div class="ag-h">Notlar</div><div class="lst">${its.length?its.map(p=>`<button class="row" data-pid="${p.id}"><span class="e">${iconOf(p)}</span><b>${esc(titleOf(p))}</b><small>${rel(p.updated)}</small></button>`).join(''):'<div class="ag-none">Bu güne bağlı not yok.</div>'}</div></div>
     ${(()=>{const e=dateIndex().get(selDay);return e&&e.blocks.length?`<div class="sh"><span>Bu güne tarihli satırlar</span><span class="rule"></span></div><div class="lst">${e.blocks.slice(0,8).map(o=>`<button class="row" data-pid="${o.p.id}"><span class="e">${o.b.t==='todo'?(o.b.c?'☑️':'⬜'):'📌'}</span><b>${esc(plain(o.b.h).slice(0,60))}</b><small>${esc(titleOf(o.p))}</small></button>`).join('')}</div>`:''})()}
@@ -1194,7 +1195,8 @@ $('#view').addEventListener('click',e=>{
   const cd=e.target.closest('.cd');if(cd){if(selDay===cd.dataset.day)return;selDay=cd.dataset.day;$$('.cd.sel').forEach(x=>x.classList.remove('sel'));cd.classList.add('sel');
     anim(cd.querySelector('.dn'),[{transform:'scale(.8)'},{transform:'none'}],{duration:420,easing:SPRING});renderDay(true)}
 });
-$('#view').addEventListener('dblclick',e=>{const cd=e.target.closest('.cd');if(cd&&!e.target.closest('.c2'))addOnDay('',cd.dataset.day)});
+// boş güne çift tık = o güne yeni etkinlik (Apple/Google Takvim gibi); boş sayfa yan paneldeki “Boş sayfa”dan
+$('#view').addEventListener('dblclick',e=>{const cd=e.target.closest('.cd');if(cd&&!e.target.closest('.c2,.tm-mc,.tk-chip'))Time.newAct({date:cd.dataset.day})});
 $('#view').addEventListener('dragstart',e=>{const c=e.target.closest('.c2');if(!c)return;e.dataTransfer.setData('text/x-pid',c.dataset.pid);e.dataTransfer.effectAllowed='move';c.classList.add('dragging')});
 $('#view').addEventListener('dragend',e=>{e.target.closest?.('.c2')?.classList.remove('dragging');$$('.cd.over').forEach(x=>x.classList.remove('over'))});
 $('#view').addEventListener('dragover',e=>{const cd=e.target.closest('.cd');if(!cd||![...e.dataTransfer.types].includes('text/x-pid'))return;e.preventDefault();$$('.cd.over').forEach(x=>x!==cd&&x.classList.remove('over'));cd.classList.add('over')});

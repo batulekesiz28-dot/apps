@@ -311,3 +311,53 @@
 
 /* telefonda ay başlığı (ay/yıl seçici) parmakla rahat basılsın */
 @media (max-width:760px){.cal-mj{min-height:40px;padding:6px 10px;margin:-6px -10px}}
+
+/* ══ Takvim toparlama (2026-12-18): resmî tatiller, tekrar, Yıl görünümü, okunur ay şeritleri ══ */
+/* tatil yazı rengi: koyu temada açık kırmızı (kontrast ≥ 4.5) */
+.cal{--hol:#C42A20}[data-theme=dark] .cal{--hol:#FF7066}
+/* ay: dar hücrede saat gizlenir, ad okunur kalır */
+.cal .cd{container-type:inline-size}
+@container (max-width:96px){.cal .tm-mc em{display:none}}
+.cal .tm-mc span{min-width:0}
+/* resmî tatil: noktasız, kırmızı yazı; yarım gün (arife) soluk */
+.tm-mc.is-hol,.tm-chip.is-hol{--c:var(--hol);display:flex;align-items:center;cursor:default;color:var(--hol);font-weight:500}
+.cal .tm-mc.is-hol:hover{background:none}
+.tm-mc.is-hol.half,.tm-chip.is-hol.half{color:var(--ink3);font-weight:400}
+.tm-chip.is-hol{background:color-mix(in srgb,var(--today,#D02E24) 10%,transparent)}.tm-chip.is-hol.half{background:var(--hover)}
+.tm-chip.is-hol span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal .cd.hol:not(.today):not(.out) .dn,.cal .tm-dh.hol:not(.today) b,.cal .tm-dh.hol:not(.today) small,.tmc-d.hol:not(.today):not(.sel){color:var(--hol)}
+.cal .cd.out .tm-mc.is-hol{display:none} /* komşu ayın tatili soluk kalıp okunmuyordu: sadece kendi ayında */
+.dp-hol{margin:-4px 0 12px;font-size:13px;font-weight:500;color:var(--hol)}.dp-hol small{display:block;font-size:12px;font-weight:400;color:var(--ink3)}
+.dp-hol.half{color:var(--ink2)}
+/* tekrar eden etkinlik işareti */
+.cal .tm-ev.is-rep b::after{content:" ↻";font-weight:400;opacity:.6}
+/* düzenleyici: tekrar seçimi + bitiş */
+.tm-ed .tm-rep{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;cursor:default}
+.tm-ed .tm-rep label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink3)}
+.tm-ed .tm-rep select,.tm-ed .tm-rep input{width:100%;height:36px;padding:0 9px;border:0;border-radius:9px;outline:0;background:color-mix(in srgb,var(--ink) 4%,transparent);box-shadow:inset 0 0 0 .5px var(--line2);font:inherit;font-size:13.5px;color:var(--ink)}
+.tm-ed .tm-rep select:focus,.tm-ed .tm-rep input:focus{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 60%,transparent)}
+.tm-ed .tm-rep .tm-until{visibility:hidden}.tm-ed .tm-rep.on .tm-until{visibility:visible}
+/* YIL görünümü */
+.yv{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:26px 30px;padding:4px 0 24px}
+.yv-h{display:block;height:28px;margin:0 0 4px -6px;padding:0 6px;border-radius:8px;font-size:15px;font-weight:600;color:var(--ink);transition:background .15s}
+.yv-h:hover{background:var(--hover)}.yv-h.cur{color:var(--hol)}
+.yv-w,.yv-g{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+.yv-w span{height:20px;line-height:20px;font-size:12px;color:var(--ink3)}
+.yv-d{position:relative;width:26px;height:26px;border-radius:50%;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.yv-d:hover{background:var(--hover2,var(--hover))}
+.yv-d.has{color:var(--ink);font-weight:600}
+.yv-d.has::after{content:"";position:absolute;left:50%;bottom:2px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:currentColor;opacity:.55}
+.yv-d.hol{color:var(--hol)}
+.yv-d.sel{background:var(--ink);color:var(--bg);font-weight:600}
+.yv-d.today{background:var(--today,#D02E24);color:#fff;font-weight:600}
+@media (max-width:760px){
+  .yv{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  .yv-d{width:100%;max-width:24px;height:24px;font-size:12px}
+  .cal .tm-mc.is-hol{background:var(--today,#D02E24)}.cal .tm-mc.is-hol.half{background:var(--ink4)}
+}
+@media (max-width:760px){.cal .cal-h .tm-mseg button{min-width:44px;padding:0 9px}}
+/* telefonda yıl: günler gösterge, bütün ay tek dokunma alanı (Apple Takvim gibi) */
+.yv-m.tap{display:block;width:100%;padding:6px;margin:-6px;border-radius:12px;text-align:left;font:inherit;color:inherit;transition:background .15s}
+.yv-m.tap:active{background:var(--hover)}
+.yv-m.tap .yv-h{pointer-events:none}
+.yv-m.tap .yv-d{display:grid;place-items:center;max-width:none;width:100%;height:22px;font-size:12px}

@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-18 (yeni uygulama: Dudak — dudak okuyucu)
-**Son commit:** Yeni uygulama `apps/dudak` (Dudak): MediaPipe yüz takibi cihazda; Sessiz mod = öğretilen kelimeler (DTW, emin değilse “?”, dokunup düzeltince öğrenir), Sesli mod = TR/EN Web Speech + dudak kapısı + konuşurken öğrenme. Hub `ICONS.lips`, apps.json `ai:true`. Harita `apps/dudak/CLAUDE.md`, KARARLAR “Dudak”.
+**Son güncelleme:** 2026-12-21
+**Son commit:** Dudak — Sessiz EN (yerel Auto-AVSR), kişisel kelime dizileri ve yazıdan öğretme. Harita apps/dudak/CLAUDE.md. Telefon ve bilgisayar 100.
+- **Açık:** Serbest sessiz Türkçe yok. Gerçek kamera ve mikrofonla denenmedi. Üç İngilizce test klibinde 24 kelimede 3 hata.
+**Önceki commit:** Yeni uygulama `apps/dudak` (Dudak): MediaPipe yüz takibi cihazda; Sessiz mod = öğretilen kelimeler (DTW, emin değilse “?”, dokunup düzeltince öğrenir), Sesli mod = TR/EN Web Speech + dudak kapısı + konuşurken öğrenme. Hub `ICONS.lips`, apps.json `ai:true`. Harita `apps/dudak/CLAUDE.md`, KARARLAR “Dudak”.
 - **Açık (bu iş):** Gerçek yüz/kamera ve mikrofonla denenmedi (sentetik ağız hareketiyle 90/90). Canlıda (main).
 **Önceki commit:** Notlar takvimi baştan tasarlandı: yan panel kalktı (gün kartı), tek “Ekle” + yazarken önizleme, Doğum günleri ekranı (tek satır/toplu/.vcf-.ics aktarma), telefonda hafta şeridi. KARARLAR “Notlar takvimi” güncellendi.
 - **Açık (bu iş):** .vcf/.ics aktarma gerçek dışa aktarma dosyasıyla denenmedi. 2028+ bayramlar yok (Diyanet). Bulutta denenmedi (`?local`).

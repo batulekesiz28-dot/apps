@@ -1,7 +1,7 @@
 {
   "name": "Dudak",
   "short_name": "Dudak",
-  "description": "Dudak okuyucu: kamerayla ağzını okur, sesini çıkarmadan söylediğin kelimeleri yazıya döker (öğrettiğin kelimeler, emin değilse tahmin etmez) · sesli modda Türkçe ve İngilizce konuşmayı yazıya dökme, yapay zekâ ile yüz takibi cihazda",
+  "description": "Sessiz İngilizce cümleleri cihazda çöz, kişisel Türkçe ve İngilizce ifadeler öğret veya mikrofon desteğiyle konuşmayı canlı yazıya dök.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

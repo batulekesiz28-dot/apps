@@ -13074,5 +13074,27 @@
     "text": "Dudakta aynı görünen sesler (p-b-m, f-v, t-d-n) karışabilir; uygulama karışan kelimeleri listede gösteriyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-21T19:45:10+03:00",
+  "change": "Dudak · İngilizce sessiz cümle okuma, öğretilen kelimeleri art arda tanıma ve yazıya dokunarak öğretme.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Üç İngilizce test klibinde 24 kelimenin üçü yanlış veya eksik. Gerçek kamera ve mikrofon denenmedi. Sessiz Türkçe için ifade öğretmek gerekiyor."
+   }
+  ]
  }
 ]

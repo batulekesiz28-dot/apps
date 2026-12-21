@@ -1,3 +1,4 @@
+import {decode} from './decoder.mjs';
 /* Auto-AVSR (Ma et al., ICASSP 2023), LRS3, research/non-commercial only.
    https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx */
 const base='https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx/resolve/9359b251b8d9b8e2d63bada99013bb92eee3b087/';
@@ -10,8 +11,20 @@ async function file(name){
   if(hit)return hit;
   const r=await fetch(url);
   if(!r.ok)throw Error(name);
-  if(cache)await cache.put(url,r.clone()).catch(()=>{});
-  return r;
+  const write=cache?.put(url,r.clone()).catch(()=>{});
+  if(!name.endsWith('.onnx')||!r.body){await write;return r}
+  const reader=r.body.getReader(),bytes=new Uint8Array(203357712);
+  let offset=0,last=-1;
+  for(;;){
+    const {done,value}=await reader.read();
+    if(done)break;
+    bytes.set(value,offset);offset+=value.length;
+    const percent=Math.floor(offset*100/bytes.length);
+    if(percent!==last){postMessage({percent});last=percent}
+  }
+  if(offset!==bytes.length){await write;await cache?.delete(url);throw Error('Eksik model')}
+  await write;
+  return {arrayBuffer:()=>bytes.buffer};
 }
 async function load(){
   ort=await import(dist+'ort.wasm.min.mjs');
@@ -25,22 +38,15 @@ async function read(pixels){
   const n=pixels.length/(88*88);
   const x=Float32Array.from(pixels,v=>(v/255-.421)/.165);
   const out=await session.run({video:new ort.Tensor('float32',x,[1,1,n,88,88])});
-  const scores=out.log_probs.data,size=tokens.length;
-  let prev=-1,txt='',sum=0,count=0;
-  for(let t=0;t<n;t++){
-    const offset=t*size;
-    let best=0;
-    for(let i=1;i<size;i++)if(scores[offset+i]>scores[offset+best])best=i;
-    if(best!==prev&&best>1&&best<size-1){
-      txt+=tokens[best];sum+=scores[offset+best];count++;
-    }
-    prev=best;
-  }
-  return {text:txt.replaceAll('▁',' ').trim().toLowerCase(),weak:!count||sum/count<Math.log(.45)};
+  return decode(out.log_probs.data,tokens);
 }
-self.onmessage=async({data})=>{
-  try{
-    if(data==='load'){await load();postMessage({ready:true})}
-    else postMessage(await read(data));
-  }catch(err){console.error(err);postMessage({error:true})}
+let queue=Promise.resolve();
+self.onmessage=({data})=>{
+  /* Aynı WASM oturumunda eşzamanlı run çağrısı yapılmaz. */
+  queue=queue.then(async()=>{
+    if(data==='load'){await load();postMessage({ready:true});return}
+    const start=performance.now();
+    const r=await read(data.pixels);
+    postMessage({...r,preview:data.preview,t0:data.t0,elapsed:performance.now()-start});
+  }).catch(err=>{console.error(err);postMessage({error:true})});
 };

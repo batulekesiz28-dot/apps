@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Dudak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
 <style>
   :root{--bg:#FAFAFA;--card:#FFFFFF;--ink:#18181B;--ink2:#52525B;--ink3:#6E6E77;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--hover:rgba(0,0,0,.04);--acc:#C2255C;--ok:#15803D;--warn:#A16207;--err:#C62828;
     --font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--spring:cubic-bezier(.2,1.2,.3,1);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
@@ -113,31 +114,39 @@
   .st{max-width:calc(100% - 28px);height:auto;min-height:32px;padding-block:6px}
   .live{overflow-wrap:anywhere;max-height:42%;overflow:auto}
 </style>
+<link rel="stylesheet" href="./studio.css">
 <script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
 <script src="../../shared/skin.js?v=20261129b"></script>
 </head>
 <body>
 <main class="wrap">
-  <header class="top"><div><h1>Dudak</h1><p class="sub">Görüntün cihazında kalır. Yazıya dokunarak hataları düzeltebilirsin.</p></div>
-    <button class="pill" id="wordsBtn" title="Öğrettiğin kelimeler (K)">Kelimeler <span id="wc">0</span></button></header>
+  <header class="top"><h1><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q6-8 10-5 4-3 10 5-10 13-20 0Zm0 0q5-2 10 0 5-2 10 0"/></svg>Dudak</h1>
+    <button class="pill" id="wordsBtn" title="Öğrettiğin kelimeler (K)"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Kelimelerim <span id="wc">0</span></button></header>
   <div class="bar">
-    <div class="seg" role="group" aria-label="Mod"><button data-mode="s" title="Öğrettiğin Türkçe ve İngilizce ifadeler">Kişisel</button><button data-mode="ai" title="İngilizce sessiz cümleler">Sessiz EN</button><button data-mode="v" title="Türkçe veya İngilizce mikrofon desteği">Sesli</button></div>
+    <div class="seg" role="group" aria-label="Mod">
+      <button data-mode="v" title="Mikrofon ve kamera"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Sesli</button>
+      <button data-mode="ai" title="Mikrofonsuz İngilizce cümleler"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5a3 3 0 0 1 6 0v6M9 9v3a3 3 0 0 0 5 2M5 11a7 7 0 0 0 12 5M19 11v1M12 18v4"/></svg>Sessiz EN</button>
+      <button data-mode="s" title="Öğrettiğin Türkçe ve İngilizce ifadeler"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 6 0 0 1 16 0"/></svg>Kişisel</button>
+    </div>
     <div class="seg" role="group" aria-label="Dil" id="langSeg"><button data-lang="tr-TR">Türkçe</button><button data-lang="en-US">English</button></div>
   </div>
-  <p class="hint" id="modeHint"></p>
+  <div class="studio"><div class="capture">
   <section class="stage" id="stage" aria-label="Kamera">
     <video id="cam" playsinline muted></video><canvas id="ov"></canvas>
     <div class="st" id="st" role="status" data-k="off"><i></i><span>Kamera kapalı</span></div>
+    <time id="clock" hidden>00:00</time>
     <div class="live" id="live" aria-hidden="true"></div>
     <div class="prompt" id="prompt" hidden aria-live="polite"></div>
     <div class="idle" id="idle"></div>
   </section>
-  <div class="ctrl"><button class="go" id="go">Başlat <kbd>Boşluk</kbd></button></div>
-  <section class="doc" aria-label="Yazı">
-    <div class="dh"><h2>Yazı</h2><button id="cp" title="Hepsini kopyala">Kopyala</button><button id="dl" title=".txt olarak indir">İndir</button><button id="clr" title="Yazıyı temizle">Temizle</button></div>
-    <div class="out" id="out" data-nomotion></div>
-  </section>
-  <p class="note">Yüzün bu cihazda, tarayıcının içinde takip edilir; görüntü kaydedilmez, hiçbir yere gönderilmez. Sesli modda konuşmayı tarayıcının ses tanıması yazıya döker (cihazda dil paketi yoksa Google'ın sunucusunda).</p>
+  <div class="ctrl"><button class="go" id="go">Başlat</button></div>
+  <p class="hint" id="modeHint"></p>
+  </div>
+  <section class="doc" aria-label="Canlı metin">
+    <div class="dh"><h2>Canlı metin</h2><button id="cp" title="Metni kopyala" aria-label="Metni kopyala"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg></button><button id="dl" title="Metni indir" aria-label="Metni indir"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button><button id="clr" title="Metni temizle" aria-label="Metni temizle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>
+    <div class="out" id="out" data-nomotion tabindex="0" aria-label="Konuşma dökümü"></div>
+    <div class="foot"><span id="count">0 kelime</span><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>Görüntü cihazında kalır</span></div>
+  </section></div>
 </main>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet" id="sheet" aria-label="Kelimeler" aria-hidden="true">
@@ -171,11 +180,11 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const NEED=3,MAXS=8;                       // kelime başına öğretilecek / tutulacak en çok örnek
 
 /* ── durum ── */
-const S={mode:lsg('dudak:mode','s'),lang:lsg('dudak:lang','tr-TR'),run:false,busy:false,fl:null,stream:null,rec:null,recOn:false,
+const S={mode:lsg('dudak:mode',SR?'v':'ai'),lang:lsg('dudak:lang','tr-TR'),run:false,busy:false,fl:null,stream:null,rec:null,recOn:false,
   words:lsg('dudak:words',[]),log:lsg('dudak:log',[]),teach:[],teachMute:0,faceT:0,lastFinal:0,interim:''};
 if(S.mode==='v'&&!SR)S.mode='s';
 const saveW=()=>{if(!lss('dudak:words',S.words))toast('Depolama doldu: eski örnekler silinmeli.')};
-const saveL=()=>{if(S.log.length>400)S.log=S.log.slice(-400);
+const saveL=()=>{if(S.log.length>400){popClose();S.log=S.log.slice(-400)}
   let n=0;for(let i=S.log.length-1;i>=0;i--)if(S.log[i].q&&++n>150)delete S.log[i].q;   // eski parçaların hareket verisini at (yer)
   if(!lss('dudak:log',S.log)){S.log.forEach(e=>delete e.q);lss('dudak:log',S.log)}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -204,13 +213,22 @@ function pushFrame(f,t){
   const warm=SEG.n<15,thE=Math.max(.018,SEG.ne*3.2),active=!warm&&SEG.e>thE;
   if(!SEG.on&&!active){const r=warm?.35:SEG.e<thE*.5?.08:.02;SEG.ne=SEG.ne*.97+SEG.e*.03;for(let k=0;k<D;k++)SEG.base[k]+=(f[k]-SEG.base[k])*r}
   const fr={t,f};SEG.buf.push(fr);if(SEG.buf.length>12)SEG.buf.shift();
-  if(active){SEG.act.push(t);SEG.last=t}
+  /* Model otururken de ilk kısa sesli kelimenin belirgin ağız hareketini say. */
+  if(active||S.mode==='v'&&warm&&SEG.n>2&&dm>.045&&dv>.06)SEG.act.push(t);
+  if(active)SEG.last=t;
   while(SEG.act.length&&SEG.act[0]<t-30000)SEG.act.shift();
-  if(!SEG.on){if(active){SEG.hits=(SEG.hits||0)+1;if(SEG.hits>=2){SEG.on=true;SEG.cur=SEG.buf.slice(-8);SEG.t0=SEG.cur[0].t;stat('read','Okuyorum…')}}else SEG.hits=0;return null}
+  if(!SEG.on){if(active){SEG.hits=(SEG.hits||0)+1;if(SEG.hits>=2){SEG.on=true;SEG.previewed=false;SEG.cur=SEG.buf.slice(-8);SEG.t0=SEG.cur[0].t;stat('read','Okuyorum…')}}else SEG.hits=0;return null}
   SEG.cur.push(fr);
   /* ağız açık tutuluyorsa (dinlenme hâline dönmediyse) söyleyiş sürüyor say — en çok 1.2 sn hareketsiz */
-  const held=dv>.12&&t-SEG.last<1200;
-  if(!held&&t-SEG.last>380||t-SEG.t0>5000){SEG.on=false;SEG.hits=0;const fr2=SEG.cur.filter(x=>x.t<=SEG.last+140);SEG.cur=null;stat('ok',listenTxt());
+  const fast=S.mode==='ai'&&!S.teach.length;
+  if(S.mode==='s'&&!S.teach.length&&!SEG.previewed&&t-SEG.last>150&&SEG.last-SEG.t0>200&&dv<=.12){
+    SEG.previewed=true;
+    const q=resample(SEG.cur.filter(x=>x.t<=SEG.last+140).map(({t,f})=>({t,f:f.map((v,k)=>v-SEG.base[k])})));
+    const guess=taughtMatch(q);
+    if(guess)flashLive(guess,'Taslak');
+  }
+  const held=dv>.12&&t-SEG.last<(fast?520:1200);
+  if(!held&&t-SEG.last>(fast?280:380)||t-SEG.t0>5000){SEG.on=false;SEG.hits=0;const fr2=SEG.cur.filter(x=>x.t<=SEG.last+140);SEG.cur=null;stat('ok',listenTxt());
     if(SEG.last-SEG.t0<200)return null;
     return{t0:fr2[0].t,t1:fr2[fr2.length-1].t,q:resample(fr2.map(x=>({t:x.t,f:x.f.map((v,k)=>v-SEG.base[k])})))}}
   return null}
@@ -247,14 +265,14 @@ const same=(a,b)=>a===b||a&&b&&a.length===b.length&&JSON.stringify(a)===JSON.str
 function addSample(w,q){if(w.s.some(s=>same(s,q)))return;w.s.push(q);if(w.s.length>MAXS)w.s.shift()}
 
 /* ── kamera + yüz modeli ── */
-async function loadFL(){if(S.fl)return S.fl;stat('warn','Yüz modeli yükleniyor…');
+async function loadFL(quiet=false){if(S.fl)return S.fl;if(!quiet)stat('warn','Yüz modeli yükleniyor…');
   const{FaceLandmarker,FilesetResolver}=await import(CDN+'/vision_bundle.mjs');const fs=await FilesetResolver.forVisionTasks(CDN+'/wasm');
   const o=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});
   try{S.fl=await FaceLandmarker.createFromOptions(fs,o('GPU'))}catch{S.fl=await FaceLandmarker.createFromOptions(fs,o('CPU'))}return S.fl}
 async function camOn(){const v=$('#cam');
   S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:720},frameRate:{ideal:30}},audio:false});
   v.srcObject=S.stream;await v.play();$('#stage').classList.add('on')}
-function camOff(){S.stream?.getTracks().forEach(t=>t.stop());S.stream=null;const v=$('#cam');v.srcObject=null;$('#stage').classList.remove('on');const c=$('#ov');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function camOff(){clearInterval(S.timer);$('#clock').hidden=true;S.stream?.getTracks().forEach(t=>t.stop());S.stream=null;const v=$('#cam');v.srcObject=null;$('#stage').classList.remove('on');const c=$('#ov');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 let lastTs=0;
 function loop(){if(!S.run)return;const v=$('#cam');
   const stream=S.stream,resume=()=>{if(stream===S.stream)loop()};
@@ -264,10 +282,17 @@ function loop(){if(!S.run)return;const v=$('#cam');
   const L=r.faceLandmarks?.[0],c=$('#ov'),W=v.videoWidth,H=v.videoHeight;if(c.width!==W){c.width=W;c.height=H}const g=c.getContext('2d');g.clearRect(0,0,W,H);
   if(!L){if(ts-S.faceT>450&&SEG.n)segReset();if(ts-S.faceT>900)stat('warn','Yüzünü göremiyorum: kameraya dön, ışığı arkana değil önüne al');next();return}
   const{f,fw}=feat(L,r.faceBlendshapes?.[0]?.categories||[],W,H);
-  if(ts-S.faceT>900&&!SEG.on)stat('ok',listenTxt());S.faceT=ts;S.far=fw<W*.16;
+  const wasFar=S.far;
+  S.far=fw<W*.16;
+  if((ts-S.faceT>900||wasFar&&!S.far)&&!SEG.on)stat('ok',listenTxt());
+  S.faceT=ts;
   if(S.mode==='ai')vision.capture(v,L,ts);
   draw(g,L,W,H);const seg=pushFrame(f,ts);if(S.far&&!SEG.on)stat('warn','Biraz yaklaş: dudakların küçük görünüyor');
-  if(seg)onSeg(seg);next()}
+  if(seg)onSeg(seg);
+  else if(SEG.on&&S.mode==='ai'&&!SEG.previewed&&ts-SEG.t0>=1800&&ts-SEG.last<100){
+    SEG.previewed=vision.submit(SEG.t0,ts,true);
+  }
+  next()}
 function draw(g,L,W,H){const path=ix=>{g.beginPath();ix.forEach((i,n)=>{const p=L[i];n?g.lineTo(p.x*W,p.y*H):g.moveTo(p.x*W,p.y*H)});g.closePath()};
   const hot=SEG.on,s=Math.max(1.5,W/420);g.lineJoin='round';
   path(OUT);g.fillStyle=hot?'rgba(255,122,168,.16)':'rgba(255,255,255,.06)';g.fill();g.lineWidth=s*1.6;g.strokeStyle=hot?'#FF7AA8':'rgba(255,255,255,.7)';g.stroke();
@@ -298,8 +323,25 @@ function chain(q){
   }
   return paths[cuts.length-1]?.parts;
 }
-function visualResult({text,weak},pending){
-  const e={t:Date.now(),m:'ai',x:text,weak};
+const personalMatches=new Map();
+function taughtMatch(q){
+  if(!q||!S.words.some(w=>w.s.length>=3))return '';
+  const match=classify(q);
+  return match.ok&&match.conf==='hi'&&match.r[0].w.s.length>=3?match.r[0].w.text:'';
+}
+function visualResult({text,weak,alternatives,preview,t0},pending){
+  if(preview){
+    if(text&&S.run&&SEG.on&&SEG.t0===t0)flashLive(text,'Taslak');
+    if(!pending&&S.finishing)finishReading();
+    return;
+  }
+  const taught=personalMatches.get(t0);
+  personalMatches.delete(t0);
+  if(taught&&weak&&text){
+    const alt=alternatives.find(a=>norm(a,'en')===norm(taught,'en'));
+    if(alt){alternatives=[text,...alternatives.filter(a=>a!==alt)];text=alt}
+  }
+  const e={t:Date.now(),m:'ai',x:text,weak,alternatives};
   if(!text)e.u=1;
   S.log.push(e);saveL();if(S.log.length===400)renderAll();else render(e);
   flashLive(text||'?',weak?'Emin değilim · kontrol et':'');
@@ -308,7 +350,11 @@ function visualResult({text,weak},pending){
 }
 function onSeg(seg){
   if(S.mode==='ai'){
-    if(vision.submit(seg.t0,seg.t1))stat('read','Cümle çözülüyor…');
+    if(vision.submit(seg.t0,seg.t1)){
+      stat('read','Cümle çözülüyor…');
+      const taught=taughtMatch(seg.q);
+      if(taught){personalMatches.set(seg.t0,taught);flashLive(taught,'Kişisel tahmin')}
+    }
     else toast('Görüntü işlenemedi. Biraz bekleyip tekrar söyle.');
     return;
   }
@@ -326,6 +372,7 @@ function flashLive(t,sm){const l=$('#live');l.innerHTML=`${esc(t)}${sm?`<small>$
 function teach(ids){const q=ids.map(id=>S.words.find(w=>w.id===id)).filter(Boolean).map(w=>({id:w.id,need:w.s.length>=NEED?2:NEED-w.s.length}));
   if(!q.length){toast('Öğretilecek kelime yok: önce bir kelime ekle.');return}
   if(S.busy)return;
+  if(S.interim.trim())saveDraft();
   if(S.mode!=='s'){if(S.run)stop();S.mode='s';lss('dudak:mode','s');modeUI()}
   S.teach=q;sheet(false);if(!S.run)start();else teachUI();$('#stage').scrollIntoView({block:'center'})}
 function teachUI(){const p=$('#prompt'),t=S.teach[0];if(!t){p.hidden=true;return}const w=S.words.find(x=>x.id===t.id);if(!w){S.teach.shift();teachUI();return}
@@ -344,21 +391,76 @@ function resolveUnknown(){let n=0;for(const e of S.log)if(e.u&&e.q){const c=clas
   if(n){saveL();renderAll()}return n}
 
 /* ── sesli mod (Web Speech) ── */
-async function recStart(){if(!SR)return;const r=S.rec=new SR();r.lang=S.lang;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+async function recStart(){if(!SR)return;const r=S.rec=new SR();r.lang=S.lang;r.continuous=true;r.interimResults=true;r.maxAlternatives=4;
   try{if('processLocally' in r&&SR.available){const st=await SR.available({langs:[S.lang],processLocally:true});
     if(st==='available')r.processLocally=true;else if(st==='downloadable')SR.install?.({langs:[S.lang],processLocally:true}).catch(()=>{})}}catch{}
   if(S.rec!==r||!S.run)return;
-  r.onresult=e=>{if(S.rec!==r)return;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)final(x[0].transcript);else it+=x[0].transcript}S.interim=it;interimUI();$('#live').textContent=it.slice(-100)};
-  r.onerror=e=>{if(S.rec!==r)return;if(['not-allowed','service-not-allowed','network','language-not-supported','audio-capture'].includes(e.error))stop();if(e.error==='not-allowed'||e.error==='service-not-allowed'){S.recOn=false;toast('Mikrofona izin ver (adres çubuğundaki simge), sonra yeniden başlat.')}
+  if(r.processLocally&&'phrases' in r&&window.SpeechRecognitionPhrase){
+    try{
+      const taught=S.words.filter(w=>w.s.length>=2&&w.text.length<=64).slice(-80);
+      if(taught.length)r.phrases=taught.map(w=>new SpeechRecognitionPhrase(w.text,2));
+    }catch{}
+  }
+  r.onresult=e=>{
+    if(S.rec!==r)return;
+    let it='';
+    for(let i=0;i<e.results.length;i++){
+      const x=e.results[i];
+      if(!x.isFinal)it+=x[0].transcript;
+      else if(i>=e.resultIndex)final(x);
+    }
+    S.interim=it;interimUI();
+    if(it){clearTimeout(flashLive.t);$('#live').textContent=it.slice(-100)}
+  };
+  r.onerror=e=>{if(S.rec!==r)return;
+    if(e.error==='phrases-not-supported'){try{r.phrases=[]}catch{}return}
+    if(['not-allowed','service-not-allowed','network','language-not-supported','audio-capture'].includes(e.error))stop();if(e.error==='not-allowed'||e.error==='service-not-allowed'){S.recOn=false;toast('Mikrofona izin ver (adres çubuğundaki simge), sonra yeniden başlat.')}
     else if(e.error==='audio-capture')toast('Mikrofon bulunamadı.');else if(e.error==='network')toast('Sesli mod için internet gerekiyor (bu dilde cihaz içi paket yok).');else if(e.error==='language-not-supported')toast('Bu tarayıcı bu dili yazıya dökemiyor.')};
-  r.onend=()=>{if(S.run&&S.mode==='v'&&S.recOn&&S.rec===r)setTimeout(()=>{if(!S.run||S.rec!==r)return;try{r.start()}catch{}},250)};
-  S.recOn=true;S.lastFinal=now();try{r.start()}catch{}}
-function recStop(){S.recOn=false;const r=S.rec;S.rec=null;try{r?.abort()}catch{}S.interim='';interimUI()}
-function final(txt){txt=txt.trim();if(!txt)return;const t1=now(),t0=Math.min(S.lastFinal,t1-1500);S.lastFinal=t1;
+  function begin(){
+    try{r.start()}catch{stop();toast('Ses tanıma başlatılamadı. Mikrofon izinlerini kontrol et.')}
+  }
+  r.onend=()=>{
+    if(S.rec!==r)return;
+    if(S.ending)return finishVoice();
+    if(S.interim.trim()){saveDraft();S.interim='';interimUI()}
+    if(S.run&&S.mode==='v'&&S.recOn)setTimeout(()=>{if(S.run&&S.rec===r&&!S.ending)begin()},250);
+  };
+  S.recOn=true;S.lastFinal=now();begin()}
+function recStop(){
+  clearTimeout(S.endTimer);S.recOn=false;const r=S.rec;S.rec=null;
+  try{r?.abort()}catch{}
+  S.interim='';interimUI();
+  if(S.ending){S.busy=S.ending=false;$('#go').disabled=false}
+}
+function saveDraft(){
+  const e={t:Date.now(),m:'v',x:S.interim.trim(),l:S.lang,o:1,weak:true,draft:true};
+  S.interim='';S.log.push(e);saveL();renderAll();
+}
+function finishVoice(){
+  if(!S.ending)return;
+  if(S.interim.trim())saveDraft();
+  stop();
+}
+function final(result){
+  const options=[...new Set(Array.from(result,a=>a.transcript.trim()).filter(Boolean))];
+  if(!options.length)return;
+  const t1=now(),t0=Math.min(S.lastFinal,t1-1500);S.lastFinal=t1;
   /* dudak kapısı: bu cümle boyunca dudakların kıpırdadı mı? (yüz görünüyorsa) */
   const face=t1-S.faceT<1500,act=SEG.act.filter(x=>x>=t0-400&&x<=t1+200).length,mine=face&&act>=4;
-  const e={t:Date.now(),m:'v',x:txt,l:S.lang};flashLive(txt.slice(-100),mine?'':'Dudak hareketi doğrulanamadı');if(!mine)e.o=1;S.log.push(e);saveL();if(S.log.length===400)renderAll();else render(e);
-  if(mine)autoLearn(txt,t0,t1)}
+  /* Sadece net bir kişisel eşleşme ve yakın ses puanları varsa sıralamayı değiştir. */
+  let txt=options[0];
+  const segments=(S.segs||[]).filter(seg=>seg.t1>=t0-300&&seg.t0<=t1);
+  if(mine&&options.length>1&&segments.length===1&&!SEG.on){
+    const key=norm(taughtMatch(segments[0].q),S.lang);
+    if(key){
+      const alt=Array.from(result).find(a=>norm(a.transcript,S.lang)===key);
+      if(alt&&alt.confidence>0&&alt.confidence>=result[0].confidence-.12)txt=alt.transcript.trim();
+    }
+  }
+  const e={t:Date.now(),m:'v',x:txt,l:S.lang,alternatives:options.filter(a=>a!==txt)};
+  if(result[0].confidence>0&&result[0].confidence<.7)e.weak=true;
+  flashLive(txt.slice(-100),mine?'':'Dudak hareketi doğrulanamadı');if(!mine)e.o=1;S.log.push(e);saveL();if(S.log.length===400)renderAll();else render(e);
+  if(mine&&!e.weak&&txt===options[0])autoLearn(txt,t0,t1)}
 /* listedeki kelime/cümle duyulduysa, o andaki dudak parçası ona örnek olur */
 function autoLearn(txt,t0,t1){const segs=(S.segs||[]).filter(s=>s.t1>=t0-500&&s.t0<=t1+300);if(!segs.length)return;
   const by=new Map(S.words.map(w=>[norm(w.text,S.lang),w])),whole=by.get(norm(txt,S.lang));let n=0;
@@ -366,14 +468,14 @@ function autoLearn(txt,t0,t1){const segs=(S.segs||[]).filter(s=>s.t1>=t0-500&&s.
   else{const tk=norm(txt,S.lang).split(' ');if(tk.length===segs.length&&tk.every(x=>by.has(x))){tk.forEach((x,i)=>addSample(by.get(x),segs[i].q));n=tk.length}}
   S.segs=S.segs.filter(s=>!segs.includes(s));if(n){PC.clear();saveW();clearTimeout(autoLearn.t);autoLearn.t=setTimeout(()=>{retune();list()},800)}}
 function interimUI(){let el=$('#out .itm');if(!S.interim){el?.remove();return}
-  if(!el){const p=lastPara();el=document.createElement('span');el.className='itm';p.append(' ',el)}el.textContent=S.interim}
+  if(!el){$('#out .empty')?.remove();el=document.createElement('p');el.className='itm';$('#out').append(el)}el.textContent=S.interim}
 
 /* ── başlat / durdur ── */
-async function start(){if(S.run||S.busy)return;S.busy=true;const g=$('#go');g.disabled=true;$('#idle').hidden=true;$('#live').textContent='';
+async function start(){if(S.run||S.busy)return;S.busy=true;const g=$('#go');g.disabled=true;g.textContent='Hazırlanıyor…';$('#idle').hidden=true;$('#live').textContent='';
   try{if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(new Error('Bu tarayıcı kamerayı açamıyor.'),{name:'X'});
     if(S.mode==='ai'){
       stat('warn','İngilizce model hazırlanıyor…');
-      try{await vision.open(visualResult,()=>{stop();stat('err','Model durdu. Yeniden başlat.')})}
+      try{await Promise.all([vision.open(visualResult,()=>{stop();stat('err','Model durdu. Yeniden başlat.')},p=>stat('warn',p<100?'İngilizce model indiriliyor · %'+p:'Model açılıyor…')),loadFL(true)])}
       catch{throw Object.assign(new Error('İngilizce model açılamadı. Bağlantını ve boş belleği kontrol et.'),{name:'X'})}
     }
     stat('warn','Kamera açılıyor…');if(document.hidden)throw Object.assign(new Error('Sekme kapandığı için kamera açılmadı.'),{name:'X'});
@@ -382,57 +484,99 @@ async function start(){if(S.run||S.busy)return;S.busy=true;const g=$('#go');g.di
   catch(e){S.busy=false;g.disabled=false;S.teach=[];$('#prompt').hidden=true;vision.close();camOff();
     const m=e.name==='NotAllowedError'?'Kameraya izin verilmedi. Adres çubuğundaki kamera simgesinden izin ver.':e.name==='NotFoundError'?'Kamera bulunamadı.':e.name==='NotReadableError'?'Kamera başka bir uygulamada açık; onu kapatıp yeniden dene.':e.name==='X'?e.message:'Yüz modeli yüklenemedi: internet bağlantını kontrol et.';
     stat('err',m);idle('err',m);return}
-  S.run=true;S.busy=false;segReset();S.faceT=now();idle();stat('ok',listenTxt());g.disabled=false;goUI();
+  S.run=true;S.busy=false;
+  const since=now(),clock=$('#clock');
+  clock.hidden=false;clock.textContent='00:00';
+  S.timer=setInterval(()=>{const t=Math.floor((now()-since)/1000);clock.textContent=[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')},500);
+  segReset();S.faceT=now();idle();stat('ok',listenTxt());g.disabled=false;goUI();
   if(S.teach.length)teachUI();else if(S.mode==='v')recStart();loop()}
+function applyNextMode(){
+  if(S.nextMode){S.mode=S.nextMode;S.nextMode=null;lss('dudak:mode',S.mode);modeUI()}
+}
 function finishReading(){
-  S.finishing=false;S.busy=false;$('#go').disabled=false;vision.close();idle();goUI();stat('off','Kamera kapalı');
+  S.finishing=false;S.busy=false;$('#go').disabled=false;vision.close();idle();goUI();stat('off','Kamera kapalı');applyNextMode();
 }
 function gracefulStop(){
+  if(S.mode==='v'&&S.rec?.stop&&S.recOn){
+    S.run=false;S.busy=S.ending=true;camOff();$('#go').disabled=true;
+    $('#go').textContent='Yazılıyor…';stat('read','Son sözler alınıyor…');
+    S.endTimer=setTimeout(finishVoice,1600);
+    try{S.rec.stop()}catch{finishVoice()}
+    return;
+  }
+  if(S.mode==='s'&&!S.teach.length&&SEG.on&&SEG.last-SEG.t0>200){
+    const q=resample(SEG.cur.map(({t,f})=>({t,f:f.map((v,k)=>v-SEG.base[k])})));
+    onSeg({t0:SEG.t0,t1:SEG.last,q});
+  }
   if(S.mode!=='ai')return stop();
   if(SEG.on&&SEG.last-SEG.t0>200)vision.submit(SEG.t0,SEG.last+140);
   if(!vision.waiting())return stop();
   S.run=false;S.finishing=S.busy=true;camOff();segReset();
   $('#go').disabled=true;$('#go').textContent='Yazılıyor…';stat('read','Son cümle çözülüyor…');
 }
-function stop(){if(S.finishing)finishReading();S.run=false;vision.close();S.segs=[];if(S.teach.length)teachEnd(false);recStop();camOff();segReset();stat('off','Kamera kapalı');idle();goUI();$('#live').textContent=''}
+function stop(){personalMatches.clear();if(S.finishing)finishReading();S.run=false;vision.close();S.segs=[];if(S.teach.length)teachEnd(false);recStop();if(!S.log.length)renderAll();camOff();segReset();stat('off','Kamera kapalı');idle();goUI();$('#live').textContent='';applyNextMode()}
 const listenTxt=()=>S.teach.length?'Öğreniyor':S.mode==='v'?'Dinliyorum':'Dudaklarını okuyorum';
-function goUI(){const g=$('#go');g.classList.toggle('stop',S.run);g.innerHTML=`${S.run?'Durdur':'Başlat'} <kbd>Boşluk</kbd>`}
+function goUI(){
+  const g=$('#go'),empty=S.mode==='s'&&!S.words.some(w=>w.s.length>=2);
+  g.classList.toggle('stop',S.run);
+  g.innerHTML=S.run?'Durdur':empty?'Kelime öğret':'Başlat';
+}
 function stat(k,t){const s=$('#st');if(s.dataset.k===k&&s.lastChild.textContent===t)return;s.dataset.k=k;s.lastChild.textContent=t}
-const IC_LIP='<svg viewBox="0 0 24 24"><path d="M3 12c2.5-3.2 5-4.6 6.5-4.6 1 0 1.7.6 2.5.6s1.5-.6 2.5-.6C16 7.4 18.5 8.8 21 12c-2.5 3.6-5.5 5-9 5s-6.5-1.4-9-5z"/><path d="M3 12h18"/></svg>';
-function idle(k,m){const el=$('#idle');if(S.run||S.busy){el.hidden=true;return}el.hidden=false;
-  const trained=S.words.filter(w=>w.s.length>=2).length;
-  el.innerHTML=k==='err'?`<div>${IC_LIP}<b>Açılamadı</b><p>${esc(m)}</p><button class="lbtn" data-a="start">Yeniden dene</button></div>`
-    :S.mode==='ai'?`<div>${IC_LIP}<b>İngilizce sessiz konuş</b><p>Yüzünü kameraya çevir. Kısa cümleler arasında durakla. Mikrofon gerekmez.</p><button class="lbtn" data-a="start">Başlat</button></div>`
-    :S.mode==='s'&&!trained?`<div>${IC_LIP}<b>Önce birkaç kelime öğret</b><p>Kendi ifadelerini ekle ve her birini üç kez sessizce söyle. Türkçe ve İngilizce kelimeleri aynı listede tutabilirsin.</p><button class="lbtn" data-a="words">Kelime öğret</button></div>`
-    :`<div>${IC_LIP}<b>${S.mode==='s'?'Sesini çıkarmadan söyle':'Konuş, yazıya dökeyim'}</b><p>${S.mode==='s'?`${trained} kelime biliyorum. Kelimeler arasında kısa duraklar ver.`:'Yüzünü kameraya çevir. Dudak hareketiyle eşleşmeyen sesleri ayrı işaretlerim.'}</p><button class="lbtn" data-a="start">Başlat</button></div>`}
-$('#idle').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='start')start();else if(a==='words')sheet(true)});
-$('#go').onclick=()=>S.run?gracefulStop():start();
+/* Ağız konturu boyunca sıklaşan çizgiler. */
+function lipArt(){
+  const lines=[];
+  for(let i=0;i<=27;i++){
+    const k=i/27,t=1-k;
+    lines.push(`<path d="M10 84 C82 ${85-34*k} 107 ${62-76*k} 151 ${72-47*k} Q170 ${77-31*k} 189 ${72-47*k} C233 ${62-76*k} 258 ${85-34*k} 330 84 C246 ${68-8*k} 217 ${90-83*k} 170 ${74-37*k} C123 ${90-83*k} 94 ${68-8*k} 10 84" opacity="${.23+.47*k}"/>`);
+    lines.push(`<path d="M10 84 C64 ${81+7*k} 94 ${120+42*k} 170 ${114+39*k} C246 ${120+42*k} 276 ${81+7*k} 330 84 C250 ${89+14*k} 230 ${107+48*k} 170 ${105+43*k} C110 ${107+48*k} 90 ${89+14*k} 10 84" opacity="${.23+.44*t}"/>`);
+  }
+  return `<svg class="lips" viewBox="0 0 340 174" aria-hidden="true"><defs><linearGradient id="rose" x2=".85" y2="1"><stop stop-color="#ffbe9b"/><stop offset=".43" stop-color="#ff728e"/><stop offset="1" stop-color="#ed47ad"/></linearGradient></defs><g stroke="url(#rose)" fill="none" stroke-width=".85">${lines.join('')}</g></svg>`;
+}
+const art=lipArt();
+function idle(k,m){
+  const el=$('#idle');
+  el.hidden=S.run||S.busy;
+  if(el.hidden)return;
+  const n=S.words.filter(w=>w.s.length>=2).length;
+  const [title,note]=k==='err'?['Başlatılamadı',m]:S.mode==='ai'?['Sessizce İngilizce konuş','Dudakların net görünsün. Cümleler arasında kısa bir ara ver.']:S.mode==='s'?(n?['Sessizce söyle',n+' ifade hazır. Kelimeler arasında kısa bir ara ver.']:['İlk ifadeni öğret','Kelimelerim’den bir ifade seç ve üç kez sessizce söyle.']):['Konuşmaya hazır','Kameraya dön ve doğal hızında konuş.'];
+  el.innerHTML=`<div>${art}<b>${esc(title)}</b><p>${esc(note)}</p></div>`;
+  goUI();
+}
+function toggle(){
+  if(S.busy)return;
+  if(S.run)return gracefulStop();
+  if(S.mode==='s'&&!S.teach.length&&!S.words.some(w=>w.s.length>=2))return sheet(true);
+  start();
+}
+$('#go').onclick=toggle;
 
 /* ── mod / dil ── */
 function modeUI(){document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===S.mode);if(b.dataset.mode==='v'&&!SR){b.disabled=true;b.title='Bu tarayıcı sesi yazıya dökemiyor: Chrome ya da Edge kullan'}});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));$('#langSeg').hidden=S.mode!=='v';
-  $('#modeHint').textContent=S.mode==='ai'?'Deneysel Auto-AVSR · İlk indirme yaklaşık 203 MB. Yalnızca ticari olmayan araştırmalar için. Altı noktalı bölümler daha belirsizdir. Her cümleyi kontrol et.':S.mode==='s'?'Türkçe ve İngilizce sessiz okuma için kelime veya kısa cümle öğret. “?” işaretine dokunarak düzeltebilirsin.'
-    :'Mikrofon ve kamera ile canlı yazı. Dil paketi yoksa tarayıcı sesi çevrim içi işleyebilir.';if(!S.run&&!S.busy)idle()}
+  $('#modeHint').textContent=S.mode==='ai'?'Auto-AVSR · İlk indirme 203 MB. Yalnızca ticari olmayan araştırmalar için. Noktalı ifadeleri kontrol et.':S.mode==='s'?'Mikrofon kapalı. Yalnızca öğrettiğin Türkçe ve İngilizce ifadeler tanınır.'
+    :'Kamera ve mikrofon kullanılır. Tarayıcın sesi çevrim içi işleyebilir.';if(!S.run&&!S.busy)idle()}
 document.querySelector('.bar').addEventListener('click',e=>{const m=e.target.closest('[data-mode]'),l=e.target.closest('[data-lang]');
   if(S.busy)return;
   if(m&&!m.disabled&&m.dataset.mode!==S.mode){
-    if(S.run)stop();
+    if(S.run){
+      gracefulStop();
+      if(S.busy){S.nextMode=m.dataset.mode;return}
+    }
     S.mode=m.dataset.mode;lss('dudak:mode',S.mode);modeUI();
   }
   if(l&&l.dataset.lang!==S.lang){
+    if(S.interim.trim())saveDraft();
     S.lang=l.dataset.lang;lss('dudak:lang',S.lang);modeUI();
-    if(S.run&&S.mode==='v'){recStop();segReset();S.segs=[];recStart()}
+    if(S.run&&S.mode==='v'){recStop();segReset();S.segs=[];$('#live').textContent='';stat('ok',listenTxt());recStart()}
   }});
 
 /* ── yazı ── */
 const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
 function wordHTML(e,i,nw){return e.u?`<button class="w unk${nw?' new':''}" data-i="${i}" title="Okuyamadım: dokun, ne dediğini söyle">?</button>`
-  :`<span class="w${e.weak?' weak':''}${e.o?' o':''}${nw?' new':''}" data-i="${i}" role="button" tabindex="0" title="${e.o?'Dudakların kıpırdamadı: başka bir ses olabilir (yazıya katılmaz). Dokun: yine de ekle':e.m!=='v'?'Dudaktan okundu · dokun: düzelt':'Sesten yazıldı · dokun: düzelt'}">${esc(e.x)}</span>`}
+  :`<span class="w${e.weak?' weak':''}${e.o?' o':''}${nw?' new':''}" data-i="${i}" role="button" tabindex="0" title="${e.draft?'Onaylanmamış son sözler':e.o?'Dudak hareketi doğrulanamadı. Dokunarak ekle':e.m!=='v'?'Dudaktan okundu · dokun: düzelt':'Sesten yazıldı · dokun: düzelt'}">${esc(e.x)}</span>`}
 function paras(){const ps=[];let cur=null;S.log.forEach((e,i)=>{if(!cur||e.t-cur.end>12000){cur={t:e.t,end:e.t,it:[]};ps.push(cur)}cur.it.push(i);cur.end=e.t});return ps}
-function renderAll(){const o=$('#out');if(!S.log.length){o.innerHTML=`<p class="empty">Başlat'a bas ve konuş. Söylediklerin burada yazıya dökülür, sayfayı kapatsan da kalır.</p>`;return}
+function renderAll(){const o=$('#out');if(!S.log.length&&S.interim){o.innerHTML='';interimUI();return}if(!S.log.length){o.innerHTML=`<p class="empty"><svg viewBox="0 0 120 50" aria-hidden="true">${Array.from({length:23},(_,i)=>{const h=[2,3,6,4,8,14,10,6,11,18,22,13,8,13,18,11,6,8,12,7,4,3,2][i];return `<path d="M${5+i*5} ${25-h}v${2*h}"/>`}).join('')}</svg><strong>Metnin burada görünecek</strong>Bir ifadeye dokunarak düzeltebilirsin.</p>`;return}
   o.innerHTML=paras().map(p=>`<div class="para"><time>${hm(p.t)}</time><p>${p.it.map(i=>wordHTML(S.log[i],i)).join(' ')}</p></div>`).join('');interimUI()}
-function lastPara(){const o=$('#out');let p=o.querySelector('.para:last-child p');
-  if(!p){o.querySelector('.empty')?.remove();o.insertAdjacentHTML('beforeend',`<div class="para"><time>${hm(Date.now())}</time><p></p></div>`);p=o.querySelector('.para:last-child p')}return p}
 function render(e){const i=S.log.indexOf(e),prev=S.log[i-1];$('#out .itm')?.remove();
   if(!prev||e.t-prev.t>12000){$('#out .empty')?.remove();$('#out').insertAdjacentHTML('beforeend',`<div class="para"><time>${hm(e.t)}</time><p></p></div>`)}
   const p=$('#out .para:last-child p');p.insertAdjacentHTML('beforeend',(p.childNodes.length?' ':'')+wordHTML(e,i,!RM()));interimUI()}
@@ -440,15 +584,16 @@ const plain=()=>paras().map(p=>`[${hm(p.t)}] `+p.it.map(i=>S.log[i]).filter(e=>!
 $('#cp').onclick=async()=>{if(!S.log.length)return toast('Henüz yazı yok.');try{await navigator.clipboard.writeText(plain());toast('Kopyalandı ✓')}catch{toast('Kopyalanamadı: tarayıcı izin vermedi.')}};
 $('#dl').onclick=()=>{if(!S.log.length)return toast('Henüz yazı yok.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([plain()],{type:'text/plain;charset=utf-8'}));
   a.download=`dudak-${new Date().toLocaleDateString('sv')}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('#clr').onclick=()=>{if(S.run||S.finishing)stop();if(!S.log.length)return;const old=S.log;S.log=[];saveL();renderAll();toast('Yazı temizlendi.','Geri al',()=>{S.log=old;saveL();renderAll()})};
+$('#clr').onclick=()=>{if(S.run||S.finishing||S.ending)stop();if(!S.log.length)return;const old=S.log;S.log=[];saveL();renderAll();toast('Yazı temizlendi.','Geri al',()=>{S.log=old;saveL();renderAll()})};
 
 /* ── düzeltme balonu ── */
 let PI=-1;
 function pop(i,anchor){const e=S.log[i];if(!e)return;PI=i;const el=$('#pop');
   const cand=e.m==='s'?(e.u?e.k||[]:classify(e.q||[]).r.map(x=>x.w.id).filter(id=>id!==e.w).slice(0,3)):[];
   const cw=cand.map(id=>S.words.find(w=>w.id===id)).filter(Boolean);
-  el.innerHTML=e.o?`<h3>Başka bir ses olabilir</h3><p>Bu sırada dudakların kıpırdamadı; yazıya katmadım.</p><div class="packs"><button class="chip" data-p="keep">Yine de ekle</button></div><button class="rm" data-p="rm">Sil</button>`
+  el.innerHTML=e.o?`<h3>${e.draft?'Yarım kalan metin':'Başka bir ses olabilir'}</h3><p>${e.draft?'Tarayıcı son sözleri doğrulayamadı.':'Dudak hareketi doğrulanamadı.'} Onaylarsan metne eklenir.</p><div class="packs"><button class="chip" data-p="keep">Yine de ekle</button></div><button class="rm" data-p="rm">Sil</button>`
     :`<h3>${e.u?'Ne dedin?':'Doğrusu ne?'}</h3><p>${e.m==='s'?'Seçtiğin kelime bu söyleyişten öğrenir.':'Yazdığım yerine doğrusunu yaz.'}</p>
+    ${e.alternatives?.length?`<div class="packs">${e.alternatives.map((v,n)=>`<button class="chip" data-p="alt" data-n="${n}">${esc(v)}</button>`).join('')}</div>`:''}
     ${e.m!=='s'&&e.x?`<div class="packs"><button class="chip" data-p="learn">Kişisel sözlüğe öğret</button></div>`:''}
     ${cw.length?`<div class="packs">${cw.map(w=>`<button class="chip" data-p="w" data-id="${w.id}">${esc(w.text)}</button>`).join('')}</div>`:''}
     <form class="add" data-p="f"><input placeholder="${e.m==='s'?'Kelimeyi yaz':'Doğrusunu yaz'}" value="${e.m!=='s'?esc(e.x||''):''}" aria-label="Doğrusu"><button class="btn" type="submit">Tamam</button></form><button class="rm" data-p="rm">Sil</button>`;
@@ -461,15 +606,16 @@ function label(i,text){const e=S.log[i];text=text.trim();if(!e||!text)return;
     if(e.w&&e.w!==w.id){const ow=S.words.find(x=>x.id===e.w);if(ow)ow.s=ow.s.filter(s=>!same(s,e.q))}
     addSample(w,e.q);PC.clear();e.x=w.text;e.w=w.id;delete e.u;e.c='me';retune();list();saveL();renderAll();
     const n=resolveUnknown();toast(`Öğrendim: “${w.text}”${w.s.length<2?' (bir örnek daha gerekiyor)':''}${n?` · ${n} “?” daha çözüldü`:''}`)}
-  else{e.x=text;delete e.weak;delete e.u;saveL();renderAll()}}
+  else{e.alternatives=[e.x,...(e.alternatives||[])].filter(v=>v&&v!==text).slice(0,3);e.x=text;delete e.weak;delete e.u;saveL();renderAll()}}
 document.addEventListener('click',e=>{const w=e.target.closest('#out .w');if(w){pop(+w.dataset.i,w);return}
   const p=e.target.closest('#pop [data-p]');if(p&&p.tagName!=='FORM'){const k=p.dataset.p,i=PI;
+    if(k==='alt'){label(i,S.log[i].alternatives[+p.dataset.n]);popClose();return}
     if(k==='learn'){
       const text=$('#pop input').value.trim();
       if(!text)return;
       addWords([text]);const word=S.words.find(w=>norm(w.text)===norm(text));popClose();teach([word.id]);return;
     }
-    if(k==='w'){label(i,S.words.find(x=>x.id===p.dataset.id)?.text||'')}else if(k==='keep'){delete S.log[i].o;saveL();renderAll()}
+    if(k==='w'){label(i,S.words.find(x=>x.id===p.dataset.id)?.text||'')}else if(k==='keep'){delete S.log[i].o;delete S.log[i].draft;delete S.log[i].weak;saveL();renderAll()}
     else if(k==='rm'){const e2=S.log[i];S.log.splice(i,1);saveL();renderAll();toast('Silindi.','Geri al',()=>{S.log.splice(i,0,e2);saveL();renderAll()})}popClose();return}
   if(!e.target.closest('#pop')&&PI>=0)popClose()});
 $('#pop').addEventListener('submit',e=>{e.preventDefault();const v=e.target.querySelector('input').value,i=PI;popClose();label(i,v)});
@@ -500,14 +646,22 @@ $('#wordsBtn').onclick=()=>sheet(true);$('#shX').onclick=()=>sheet(false);$('#sc
 addEventListener('keydown',e=>{const typing=e.target.closest('input,textarea,[contenteditable]');
   if(e.key==='Escape'){if(PI>=0)popClose();else if($('#sheet').classList.contains('on'))sheet(false);else if(S.teach.length)teachEnd(false);return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();S.run?gracefulStop():start()}else if(e.key==='k'||e.key==='K'){e.preventDefault();sheet(!$('#sheet').classList.contains('on'))}});
+  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggle()}else if(e.key==='k'||e.key==='K'){e.preventDefault();sheet(!$('#sheet').classList.contains('on'))}});
 let tT=0;function toast(t,act,fn){const el=$('#toast');el.innerHTML=`<span>${esc(t)}</span>${act?`<button>${esc(act)}</button>`:''}`;el.classList.add('on');
   if(act)el.querySelector('button').onclick=()=>{fn();el.classList.remove('on')};clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),act?6000:2600)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.run)gracefulStop()});
-addEventListener('pagehide',()=>{if(S.run||S.finishing)stop()});
+addEventListener('pagehide',()=>{if(S.run||S.finishing||S.ending)stop()});
 
 /* ilk açılış */
 S.words.forEach(w=>w.s=w.s||[]);if(S.words.length&&S.words.some(w=>w.th===undefined))retune();
+const out=$('#out');
+let follow=true;
+out.addEventListener('scroll',()=>{follow=out.scrollHeight-out.clientHeight-out.scrollTop<50});
+new MutationObserver(()=>{
+  const n=S.log.reduce((sum,e)=>sum+(e.o||e.u?0:e.x?.match(/\S+/g)?.length||0),0);
+  $('#count').textContent=n+' kelime';
+  if(follow)out.scrollTop=out.scrollHeight;
+}).observe(out,{childList:true,subtree:true,characterData:true});
 modeUI();list();renderAll();idle();goUI();
 window.__dudak={S,SEG,pushFrame,classify,chain,retune,teach,onSeg,feat,list,renderAll,stop};   // test kancası (audit)
 </script>

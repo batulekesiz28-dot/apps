@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.21.01',d:'21 Aralık 2026',t:'📷 Kamera, çıkartma ve Ekrana at',items:[
+      ['📷','Sohbette kamera','Yazma çubuğundaki kamera düğmesiyle fotoğraf çek (ön/arka kamera) ve hemen gönder.'],
+      ['😎','Çıkartma ekle','Çektiğin fotoğrafın üstüne emoji çıkartmaları koy: sürükle, iki parmakla büyüt ve döndür, silmek için çöpe sürükle.'],
+      ['🎬','Ekrana at','Görüşmede “Ekrana at” ile bir video (MP4, WebM, MOV) ya da GIF seç: Twitch uyarısı gibi herkesin ekranında adınla ve sesiyle oynar. Altına mesaj da yazabilirsin.'],
+      ['🌌','Arka plan telefonda görünüyor','Telefonda seçtiğin arka plan artık sohbet listesinin arkasında büyük ve net; üstündeki koyu katman inceldi.']]},
     {v:'2026.12.16.04',d:'16 Aralık 2026',t:'🌐 Tarayıcıda da her şey, indirmeden',items:[
       ['🎮','Oyun durumu tarayıcıda','Steam hesabın bağlıysa (Ayarlar › Steam) oynadığın oyun arkadaşlarına kendiliğinden görünür — uygulama indirmen gerekmez.'],
       ['🔊','Bilgisayar sesi tek dokunuşla','Arka planın müziğe göre oynaması için açılan pencerede “sesi de paylaş”ı işaretlemen yeterli.'],

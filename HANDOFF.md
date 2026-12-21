@@ -5,9 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-18 (yeni uygulama: Dudak — dudak okuyucu)
-**Son commit:** Yeni uygulama `apps/dudak` (Dudak): MediaPipe yüz takibi cihazda; Sessiz mod = öğretilen kelimeler (DTW, emin değilse “?”, dokunup düzeltince öğrenir), Sesli mod = TR/EN Web Speech + dudak kapısı + konuşurken öğrenme. Hub `ICONS.lips`, apps.json `ai:true`. Harita `apps/dudak/CLAUDE.md`, KARARLAR “Dudak”.
-- **Açık (bu iş):** Gerçek yüz/kamera ve mikrofonla denenmedi (sentetik ağız hareketiyle 90/90). Canlıda (main).
+**Son güncelleme:** 2026-12-21 (Toplantı: telefonda arka plan, kamera + çıkartma, Ekrana at)
+**Son commit:** Toplantı — telefonda arka plan liste ekranında büyük/net (look.js `layoutFX`, people.css sonu), sohbette kamera + fotoğrafa emoji çıkartması (`snap.js`), görüşmede Twitch uyarısı gibi “Ekrana at” (MP4/GIF sesli, `atis.js`, pfSend `k:'al'`). Harita ek 108, KARARLAR, Yenilikler 2026.12.21.01.
+- **Açık (bu iş):** Gerçek telefonla denenmedi (sahte kamera + iki sekme). iPhone'da gelen video sessiz başlarsa “Sesi aç”. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE dosyası yok (kullanıcıya söylendi).
+**Önceki commit:** Dudak — dudak okuyucu (sessiz + sesli, TR/EN).
 **Önceki commit:** Notlar takvimi baştan tasarlandı: yan panel kalktı (gün kartı), tek “Ekle” + yazarken önizleme, Doğum günleri ekranı (tek satır/toplu/.vcf-.ics aktarma), telefonda hafta şeridi. KARARLAR “Notlar takvimi” güncellendi.
 - **Açık (bu iş):** .vcf/.ics aktarma gerçek dışa aktarma dosyasıyla denenmedi. 2028+ bayramlar yok (Diyanet). Bulutta denenmedi (`?local`).
 **Önceki commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 107, KARARLAR “web = exe”.

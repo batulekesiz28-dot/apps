@@ -1064,4 +1064,6 @@ html[data-motion=off] .ch-gsk i{animation:none}
 /* 2026-12-13 (kullanıcı: “telefonda rezalet”): telefonda yazarken yazma kutusu yarım ekrana sıkışıyordu (+ ☺ GIF 📎 yan yana).
    Metin varken sadece + ve emoji kalır (Google Mesajlar / Telegram gibi), kutu genişler; silince düğmeler geri gelir. Hepsi + menüsünde de var. */
 /* telefonda WhatsApp/Telegram gibi: yazma çubuğunda sadece + ve emoji (GIF, dosya… + menüsünde) */
-@media (max-width:760px){.ch-f>.ch-eb:not(.ch-plus):not([data-tb=emoji]){display:none}}
+@media (max-width:760px){.ch-f>.ch-eb:not(.ch-plus):not([data-tb=emoji]):not([data-tb=cam]){display:none}}
+/* kamera (snap.js, 2026-12-21): telefonda + ve emojiyle birlikte görünür (WhatsApp gibi), yazmaya başlayınca yer açmak için gizlenir */
+@media (max-width:760px){.ch-f.has>[data-tb=cam]{display:none}}

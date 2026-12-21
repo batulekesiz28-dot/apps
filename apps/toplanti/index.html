@@ -402,13 +402,13 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261220j">
+<link rel="stylesheet" href="chat.css?v=20261221a">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261215t1">
+<link rel="stylesheet" href="people.css?v=20261221a">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -421,6 +421,8 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="material.css?v=20261220d">
 <link rel="stylesheet" href="uikit.css?v=20261215t1">
 <link rel="stylesheet" href="anim.css?v=20261212a">
+<link rel="stylesheet" href="snap.css?v=20261221a">
+<link rel="stylesheet" href="atis.css?v=20261221a">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script>/* Denetim modu (denetim.html çerçevesi, ?denetim): giriş yok sayılır (gerçek hesap kullanılmaz), hatalar en baştan toplanır */
 window.TP_DENETIM=/[?&]denetim/.test(location.search);if(window.TP_DENETIM){window.__dErr=[];const P=(k,m)=>__dErr.push({k,m:String(m||'').slice(0,300),at:Date.now()});
@@ -437,12 +439,12 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212b"></script>
 <script src="lookfx.js?v=20261213b"></script>
-<script src="look.js?v=20261216c"></script>
-<script src="news.js?v=20261216c"></script>
+<script src="look.js?v=20261221a"></script>
+<script src="news.js?v=20261221a"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="chat.js?v=20261216a"></script>
+<script src="chat.js?v=20261221a"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -454,6 +456,8 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
+<script src="atis.js?v=20261221a"></script>
+<script src="snap.js?v=20261221a"></script>
 <script src="ink.js?v=20261216b"></script>
 <script src="cc.js?v=20261216a"></script>
 <script src="recap.js?v=20261214c"></script>
@@ -521,7 +525,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -1133,7 +1137,7 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="q pen" data-a="pen" aria-pressed="false" data-tip="Ekrana çiz — paylaştığın ekranın üstüne, herkes görür">Çiz</button><button class="x" data-a="share">Durdur</button></div>
   <nav class="dock" id="dock" aria-label="Görüşme kontrolleri">
     <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button><button class="cb" data-a="deaf"></button><button class="cb" data-a="studio"></button>
-    <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><i class="sep"></i>
+    <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="atis" aria-pressed="false" data-tip="Ekrana at — video ya da GIF herkesin ekranında sesiyle oynar">${ic('atis')}<span class="lb">Ekrana at</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><i class="sep"></i>
     <button class="cb" data-a="chat" data-tip="Sohbet">${ic('chat')}<span class="lb">Sohbet</span></button>
     <button class="cb" data-a="people" data-tip="Kişiler">${ic('people')}<span class="lb">Kişiler</span></button>
     <button class="cb" data-a="set" data-tip="Ayarlar">${ic('gear')}<span class="lb">Ayarlar</span></button>
@@ -1142,14 +1146,14 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   clearInterval(C.timer);C.timer=setInterval(()=>{if(!C.in)return;const e=$('#tm'),t=callTime();if(e)e.textContent=t;const mt=$('#ciT');if(mt)mt.textContent=t;Rec.tick()},1000);
   miniBar();paintAll();if(!RM())$('.call').animate([{opacity:0},{opacity:1}],{duration:300})}
 /* görüşme çubuğu özelleştirme: Chat.tb 'd' listesi (gizlenenler “Diğer” menüsünde) */
-const DKT=[['cam','Kamera','📷'],['deaf','Kulaklık kapat','🎧'],['studio','Stüdyo ses','✨'],['share','Ekran paylaş','🖥️'],['rec','Kayıt','⏺️'],['sfx','Efektler','🔊'],['cc','Altyazı','💬'],['chat','Sohbet','💭'],['people','Kişiler','👥'],['set','Ayarlar','⚙️']];
+const DKT=[['cam','Kamera','📷'],['deaf','Kulaklık kapat','🎧'],['studio','Stüdyo ses','✨'],['share','Ekran paylaş','🖥️'],['rec','Kayıt','⏺️'],['sfx','Efektler','🔊'],['atis','Ekrana at','🎬'],['cc','Altyazı','💬'],['chat','Sohbet','💭'],['people','Kişiler','👥'],['set','Ayarlar','⚙️']];
 window.tbDock=function(){const d=$('#dock');if(!d)return;const h=Chat.tb.get().d;DKT.forEach(([k])=>$$(`.cb[data-a="${k}"]`,d).forEach(b=>b.classList.toggle('tb-h',h.includes(k))))};
 function dockMore(b){if(document.querySelector('.ch-pop.dmm')){if(Chat.popOpen)Chat.closePop();return}
   const hid=DKT.filter(([k])=>{const o=$(`#dock .cb[data-a="${k}"]`);return o&&getComputedStyle(o).display==='none'}).map(([k,n,e])=>[k,k==='share'&&L.scr?'Paylaşımı durdur':k==='rec'&&Rec.on?'Kaydı durdur':k==='deaf'&&L.deaf?'Kulaklığı aç':k==='cc'&&CC.on?'Altyazı ayarları':n,e]);
   const p=Chat.pop(`<div class="ch-qa ch-qa1 ch-mm">${hid.map(([k,n,e])=>`<button data-dm="${k}">${e} ${n}</button>`).join('')}<button data-dmode="${C.mode==='end'?'open':'end'}" title="${C.mode==='end'?'Şu an: biri çıkınca biter':'Şu an: açık oda'}">${C.mode==='end'?'🚪 Açık odaya çevir — kimse kalmasa da sürsün':'📞 Biri çıkınca bitsin'}</button><hr><div class="tb-ed tb-in"><b class="ch-lsh">Çubukta görünenler</b>${Chat.tb.rows('d',DKT)}</div></div>`,b,'ch-qr dmm',true);
   Chat.tb.wire(p);p.addEventListener('click',e=>{const md=e.target.closest('[data-dmode]');if(md){Chat.closePop();modeSet(md.dataset.dmode);return}const x=e.target.closest('[data-dm]');if(!x)return;Chat.closePop();const o=$(`#dock .cb[data-a="${x.dataset.dm}"]`);if(o){o.classList.add('tb-tmp');o.click();o.classList.remove('tb-tmp')}})}
 /* sığdırma (2026-12-10): çubuk ekrana sığmıyorsa az kullanılanlar sırayla gizlenir (.fit-h) → dockMore onları “Diğer”de listeler (display:none olanları okur) */
-const FITO=['studio','deaf','sfx','rec','cc','set','share','chat','people'];let FITK='';
+const FITO=['studio','deaf','atis','sfx','rec','cc','set','share','chat','people'];let FITK='';
 function dockFit(){const d=$('#dock');if(!d||!d.offsetParent)return;const k=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length;if(k===FITK)return;
   d.querySelectorAll('.fit-h').forEach(x=>x.classList.remove('fit-h'));for(const a of FITO){if(d.scrollWidth<=d.clientWidth+1)break;const o=d.querySelector(`.cb[data-a="${a}"]`);if(o&&getComputedStyle(o).display!=='none')o.classList.add('fit-h')}
   FITK=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length}
@@ -1261,13 +1265,15 @@ async function pfSend(code,meta,blob,onp){const ps=pfPeers(code);if(!ps.length)r
   return ps.filter(p=>p.fd.readyState==='open').length}
 function pfRecv(p,e){const d=e.data;
   if(typeof d==='string'){let m;try{m=JSON.parse(d)}catch{return}
+    /* Ekrana at (atis.js): aynı kanal, meta.k='al' → sohbete değil ekrandaki uyarıya; en çok 30 MB */
+    if(m.a==='o'&&m.m?.k==='al'&&m.m.f?.id&&m.code===C.code){const sz=+m.m.f.sz||0;if(sz<=0||sz>3e7)return;PF.rx.set(String(m.m.f.id),{p:p.id,code:m.code,mid:'',sz,got:0,parts:[],t:0,al:m.m});return}
     if(m.a==='o'&&m.m?.f?.id&&typeof m.code==='string'&&(m.code===C.code||m.code===callDM())){const sz=+m.m.f.sz||0;if(sz<=0||sz>2*1073741824)return;
       PF.rx.set(m.m.f.id,{p:p.id,code:m.code,mid:String(m.m.id||''),sz,got:0,parts:[],t:0});try{Chat.pfIn(m.code,m.m,p.st?.uid||p.id)}catch{}}
     else if(m.a==='x')pfFail(String(m.id||''));return}
   if(!(d instanceof ArrayBuffer)||d.byteLength<17)return;const id=PF.dec.decode(new Uint8Array(d,0,16)).replace(/_+$/,''),r=PF.rx.get(id);if(!r||r.p!==p.id)return;
-  r.parts.push(d.slice(16));r.got+=d.byteLength-16;const t=performance.now();if(t-r.t>200){r.t=t;try{Chat.pfProg(r.mid,Math.min(1,r.got/r.sz))}catch{}}
-  if(r.got>=r.sz){PF.rx.delete(id);const b=new Blob(r.parts);r.parts=[];try{Chat.pfDone(r.code,r.mid,b)}catch{}}}
-function pfFail(id){const r=PF.rx.get(id);if(!r)return;PF.rx.delete(id);r.parts=[];try{Chat.pfDone(r.code,r.mid,null)}catch{}}
+  r.parts.push(d.slice(16));r.got+=d.byteLength-16;const t=performance.now();if(!r.al&&t-r.t>200){r.t=t;try{Chat.pfProg(r.mid,Math.min(1,r.got/r.sz))}catch{}}
+  if(r.got>=r.sz){PF.rx.delete(id);const b=new Blob(r.parts);r.parts=[];if(r.al){try{Atis.got(b,r.al,p)}catch(e){console.warn(e)}return}try{Chat.pfDone(r.code,r.mid,b)}catch{}}}
+function pfFail(id){const r=PF.rx.get(id);if(!r)return;PF.rx.delete(id);r.parts=[];if(r.al)return;try{Chat.pfDone(r.code,r.mid,null)}catch{}}
 function chatDC(code,m){if(!C.in||(code!==C.code&&code!==callDM()))return;P.forEach(p=>{if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(m))}catch{}})}
 function chatIn(p,m){if(C.in)Chat.fromDC(m.k==='live'&&callDM()||C.code,m,p)}
 /* gönderince: minik ses; özel sohbette karşı taraf çevrimdışıysa telefonuna bildirim (ntfy) */
@@ -1468,6 +1474,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='mon'){const on=!L.mon;b.setAttribute('aria-checked',on);monSet(on)}
   else if(a==='leave')leave();
   else if(a==='sfx')Sfx.open(b);
+  else if(a==='atis')Atis.open(b);
   else if(a==='tohome'){Sfx.close(true);location.hash=''}
   else if(a==='tocall')goCall();
   else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(C.in&&!call0())goCall();return}if(call0()){is?.classList.toggle('open')}else goCall()}
@@ -1513,7 +1520,7 @@ function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createEleme
   clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% -12px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
+function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();Atis.stop();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}

@@ -13074,5 +13074,46 @@
     "text": "Dudakta aynı görünen sesler (p-b-m, f-v, t-d-n) karışabilir; uygulama karışan kelimeleri listede gösteriyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-21T20:25",
+  "change": "Toplantı: telefonda arka plan görünüyor (büyük ve net), sohbette kamera + fotoğrafa çıkartma ekleme, görüşmede Twitch uyarısı gibi “Ekrana at” (MP4/GIF, sesli).",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Telefonda seçilen arka plan sohbet listesinin arkasında küçük ve soluk kalıyordu, üstünde koyu cam vardı — görünmüyordu.",
+    "fix": "Liste ekranında sahne ortada büyük ve tam parlak; cam inceldi, alt menü yarı saydam."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Kamera ve Ekrana at gerçek telefonla denenmedi (sahte kamera ve iki tarayıcı sekmesiyle denendi). iPhone'da gelen video sessiz başlarsa “Sesi aç” düğmesi çıkıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Ekrana at sadece bu sürümü kullananlara gider (eski sürümü açık olan görmez)."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Telefon duman testi (duman.js tel) gizli bir görüşme düğmesine basmaya çalışıp takılıyor — bu değişiklikten önce de aynı; test güncellenmeli."
+   }
+  ]
  }
 ]

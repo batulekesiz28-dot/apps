@@ -1,0 +1,60 @@
+/* Sohbet kamerası + çıkartma (snap.js, sınıf öneki sn-). Kamera ekranı her temada koyu (telefonların kendi kamerası gibi). */
+.sn{position:fixed;inset:0;z-index:2147480000;background:#000;color:#fff;display:grid;grid-template-rows:auto 1fr auto;font-family:var(--font,system-ui);-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:contain}
+.sn button{font:inherit;color:inherit}
+.sn-v{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.sn-v video{width:100%;height:100%;object-fit:cover;background:#000}
+.sn-v video.mir{transform:scaleX(-1)}
+.sn-msg{position:relative;z-index:1;max-width:min(420px,86vw);margin:0;padding:20px;border-radius:20px;background:rgba(28,28,32,.92);text-align:center;font-size:15px;line-height:1.5;display:grid;gap:14px}
+.sn-pb{justify-self:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:#111!important;font-weight:600;cursor:pointer}
+.sn-top,.sn-bot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.sn-top{grid-row:1;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.sn-bot{grid-row:3;padding:16px 24px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.sn-to{font-size:14px;font-weight:600;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sn-ib,.sn-ib0{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer;transition:background-color .15s,transform .15s}
+.sn-ib0{background:none;cursor:default}
+.sn-ib svg,.sn-go svg{width:22px;height:22px}
+.sn-ib:hover{background:rgba(255,255,255,.24)}.sn-ib:active{transform:scale(.92)}
+.sn-ib:disabled{opacity:.35;cursor:default}
+.sn :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sn-ib[hidden]{display:none}
+.sn-sh{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:none;padding:4px;cursor:pointer}
+.sn-sh i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .12s}
+.sn-sh:active i{transform:scale(.86)}
+.sn-sh:disabled{opacity:.3;cursor:default}
+.sn-fl{position:absolute;inset:0;z-index:3;background:#fff;pointer-events:none}
+/* düzenleyici */
+.sn.ed{background:#0b0b0d}
+.sn-ar{grid-row:2;position:relative;display:grid;place-items:center;min-height:0;margin:0 12px}
+.sn.ed .sn-top{background:none}
+.sn.ed .sn-bot{background:none}
+.sn-tg{display:flex;gap:10px}
+.sn-stb[aria-expanded=true]{background:#fff;color:#111}
+.sn-st{position:relative;border-radius:18px;overflow:hidden;touch-action:none;box-shadow:0 20px 60px -20px rgba(0,0,0,.9)}
+.sn-ph{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.sn-ks{position:absolute;inset:0}
+.sn-k{position:absolute;line-height:1;cursor:grab;font-family:var(--emo,"Noto Color Emoji",system-ui);white-space:nowrap;touch-action:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.sn-k.on{outline:2px dashed rgba(255,255,255,.85);outline-offset:6px;border-radius:8px}
+.sn.drag .sn-k.on{cursor:grabbing;outline-color:transparent}
+.sn-kx{position:absolute;top:-22px;right:-22px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:#111!important;font-size:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.sn-kx::before{content:"";position:absolute;inset:-6px}
+.sn-kx svg{width:16px;height:16px}
+.sn.drag .sn-kx{display:none}
+.sn-tr{position:absolute;z-index:3;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));width:56px;height:56px;margin-left:-28px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .15s,transform .15s,background-color .15s}
+.sn-tr svg{width:24px;height:24px}
+.sn.drag .sn-tr{opacity:1;transform:none}
+.sn-tr.hot{background:#e5484d;transform:scale(1.18)!important}
+.sn-tray{position:absolute;z-index:4;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));max-height:min(46vh,340px);overflow:auto;padding:12px 12px 6px;border-radius:22px;background:rgba(28,28,32,.96);box-shadow:0 20px 50px -14px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1);touch-action:pan-y}
+.sn-tray[hidden]{display:none}
+.sn-tray b{display:block;margin:2px 6px 6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.66)}
+.sn-tray div{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:2px;margin-bottom:8px}
+.sn-tray button{height:48px;border:0;border-radius:12px;background:none;font-family:var(--emo,"Noto Color Emoji",system-ui);font-size:30px;line-height:1;cursor:pointer;transition:transform .12s,background-color .12s}
+.sn-tray button:hover{background:rgba(255,255,255,.1)}.sn-tray button:active{transform:scale(.88)}
+.sn-sf{gap:10px}
+.sn-c{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;outline:none}
+.sn-c::placeholder{color:rgba(255,255,255,.6)}
+.sn-c:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);outline:none}
+.sn-go{flex:none;width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--acc,#3b82f6);color:var(--acc-ink,#fff)!important;cursor:pointer;transition:transform .12s}
+.sn-go:active{transform:scale(.92)}.sn-go:disabled{opacity:.5}
+@media (hover:none){.sn-k.on{outline-offset:10px}}
+html[data-motion=off] .sn *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.sn *{transition:none!important}}

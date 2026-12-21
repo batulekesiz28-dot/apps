@@ -161,6 +161,10 @@ const Look=(()=>{
     /* 2026-12-12b (kullanıcı: “çok fazla küçültüyor, daha büyük olsun; ana sayfada yazıların arkasından görünsün”): ANA EKRANDA sahne boşluk aramaz —
        sağ bölmenin ortasında, büyük ve tam parlak, yazıların arkasında durur (kartın zemini look.css'te yarı saydam). Sohbette boşluk bulucu devam eder ama daha az küçülür. */
     const home=document.querySelector('#pane .hm-x');
+    /* telefon (2026-12-21, kullanıcı: “telefonda arka plan açılmıyor”): sohbet listesi bütün ekranı kaplıyor → boşluk bulucu yer bulamayıp sahneyi
+       küçük ve soluk (a .25) çiziyordu. Liste ekranındayken sahne ana ekrandaki gibi ortada, büyük ve tam parlak durur. */
+    const sbl=$('#sb');if(W<=760&&sbl&&sbl.getClientRects().length&&sbl.getBoundingClientRect().width>=W*.9){const m0=Math.min(W,Hh);LF.p={x:W/2,y:Hh*.46};
+      LookFX.focus({x:.5,y:.46,r:Math.min(.75,Math.max(W*.48,Hh*.3)/m0),a:1});return}
     if(home&&home.getClientRects().length){const pr=$('#pane')?.getBoundingClientRect()||{left:0,width:W},m0=Math.min(W,Hh),cx=pr.left+pr.width/2,rad=Math.min(pr.width*.44,Hh*.5);LF.p={x:cx,y:Hh*.5};
       LookFX.focus({x:cx/W,y:.5,r:Math.min(.75,rad/m0),a:1});return}
     /* odak (2026-12-10, kullanıcı: “galaksi sohbetlerin arkasında kalmasın, kendini ayarlasın”): ekran 2:1 hücrelere bölünür (galaksi yatay elips),

@@ -670,7 +670,7 @@ const People=(()=>{
     return h||`<div class="sb-e"><b>Sonuç yok</b><p>“${esc(q)}” için sohbet, kişi ya da mesaj bulunamadı.${ST.user?' Yeni biri mi? Arkadaşlar sekmesinden kullanıcı adıyla ekle.':''}</p></div>`}
   function paint(){hmSideSync();const sb=$('#sb');if(!sb)return;
     /* arkadaş ekleme kartı (#ekle= bağlantısı) açıkken kenar çubuğu açık kalır — Ray'de dar şeritte ya da kapalı kenar çubuğunda görünmüyordu */
-    const pin=!!(ST.pa||ST.pendAdd),shx=$('#app>.shell');sb.classList.toggle('pin',pin);if(pin&&shx?.classList.contains('sbx')){shx.classList.remove('sbx');ST.unsbx=1}else if(!pin&&ST.unsbx){ST.unsbx=0;if(lsg('toplanti:sbx','')==='1')shx?.classList.add('sbx')}
+    const pin=!!(ST.pa||ST.pendAdd),shx=$('#app>.shell');sb.classList.toggle('pin',pin);queueMicrotask(()=>raySync(1));if(pin&&shx?.classList.contains('sbx')){shx.classList.remove('sbx');ST.unsbx=1}else if(!pin&&ST.unsbx){ST.unsbx=0;if(lsg('toplanti:sbx','')==='1')shx?.classList.add('sbx')}
 const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',nreq=[...ST.friends.values()].filter(v=>v.s==='in').length;
     const myG=ST.user?gameOf(uid):'',key=[!!ST.user,tab,m?.n,m?.h,(m?.ph||'').length,ST.ready,m?.st,myG].join('|');
     if(ST.skel!==key){ST.skel=key;
@@ -694,6 +694,32 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
   /* olaylar */
   document.addEventListener('input',e=>{if(e.target.id==='sbq'){ST.q=e.target.value;const x=$('.sb-qx');if(x)x.hidden=!ST.q;paint();return}if(e.target.id!=='apq')return;AP.q=e.target.value;const p=e.target.selectionStart;apHome();const i=$('#apq');if(i){i.focus();try{i.setSelectionRange(p,p)}catch{}}});
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('div[role=button][data-p]')){e.preventDefault();e.target.click()}});
+  /* Ray açılıp kapanma (2026-12-21, kullanıcı: “kayarken animasyon ve yazı uyuşmuyor”): genişlik (.ryo) ile düzen (.ryw) ayrı — uikit.css “Ray”.
+     İstek = üstünde fare | klavye odağı (focus-visible) | .pin. Açılış: .ryo+.ryw birlikte, .ryr 260 ms (yazılar kenarla birlikte belirir).
+     Kapanış: .ryo gider (yazılar söner, şerit daralır), daralma bitince .ryw gider (+ .ryn: dar şerit başlığı yumuşak belirir). Kenarda titremesin diye 90 ms bekler. */
+  const RAY={h:0,t:0,c:0};
+  /* düzen değişince avatarlar ve başlık simgeleri bir anda zıplamasın: eski yerinden yenisine kayar (FLIP, sadece transform) */
+  function rayFlip(sb,fn){const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';if(RMo){fn();return}
+    const els=[...sb.querySelectorAll('.sb-h>.sb-ib,.sb-h .sb-av,.sb-l .sb-av,.sb-ft .sb-ib,.sb-ft .sb-av')].slice(0,48),R0=new Map();
+    for(const e of els){const r=e.getBoundingClientRect();if(r.width)R0.set(e,r)}fn();
+    for(const [e,a] of R0){const r=e.getBoundingClientRect();if(!r.width)continue;const dx=a.left-r.left,dy=a.top-r.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)continue;
+      if(r.bottom<0||r.top>innerHeight)continue;e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+  function raySync(now){const sb=$('#sb');if(!sb)return;clearTimeout(RAY.c);
+    if(!document.documentElement.classList.contains('ray')||innerWidth<641){sb.classList.remove('ryo','ryw','ryr','ryn');return}
+    const want=!!(RAY.h||sb.matches(':has(:focus-visible)')||sb.classList.contains('pin'));
+    if(want){if(sb.classList.contains('ryo'))return;const fresh=!sb.classList.contains('ryw');if(fresh)rayFlip(sb,()=>sb.classList.add('ryo','ryw'));else sb.classList.add('ryo');sb.classList.remove('ryn');
+      if(fresh){sb.classList.add('ryr');clearTimeout(RAY.t);RAY.t=setTimeout(()=>sb.classList.remove('ryr'),280)}return}
+    if(!sb.classList.contains('ryo')){if(!sb.classList.contains('ryw'))return}
+    const go=()=>{if(!sb.classList.contains('ryo'))return;sb.classList.remove('ryo','ryr');
+      const d=parseFloat(getComputedStyle(sb).transitionDuration)||0,fin=()=>{if(sb.classList.contains('ryo'))return;rayFlip(sb,()=>sb.classList.remove('ryw'));sb.classList.add('ryn');setTimeout(()=>sb.classList.remove('ryn'),300)};
+      if(d<=0){fin();return}const te=e=>{if(e.target!==sb||e.propertyName!=='width')return;sb.removeEventListener('transitionend',te);clearTimeout(RAY.t);fin()};
+      sb.addEventListener('transitionend',te);clearTimeout(RAY.t);RAY.t=setTimeout(()=>{sb.removeEventListener('transitionend',te);fin()},d*1000+120)};
+    if(now)go();else RAY.c=setTimeout(go,90)}
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const i=!!e.target.closest?.('#sb');if(i!==!!RAY.h){RAY.h=i?1:0;raySync(1)}},{passive:true,capture:true});
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const i=!!e.target.closest?.('#sb');if(i!==!!RAY.h){RAY.h=i?1:0;raySync()}},{passive:true});
+  document.addEventListener('pointerout',e=>{if(e.pointerType!=='touch'&&!e.relatedTarget&&RAY.h){RAY.h=0;raySync()}},{passive:true});
+  document.addEventListener('focusin',()=>raySync(1));document.addEventListener('focusout',()=>setTimeout(()=>raySync(),0));
+  addEventListener('resize',()=>raySync(1));
   document.addEventListener('click',async e=>{if(e.target.closest('.pmp button'))setTimeout(()=>Chat.closePop());const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const a=b.dataset.p,u=b.dataset.u;
     if(a==='qx'){ST.q='';const i=$('#sbq');if(i){i.value='';i.focus()}b.hidden=true;paint();return}
     if(a==='qopen'){const k=b.dataset.k,id=b.dataset.id;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k);setTimeout(()=>Chat.jumpTo?.(id),250);return}
@@ -707,7 +733,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     if(a==='tab'){ST.q='';ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();/* sekme değişince satırlar sırayla belirir (kullanıcı: “her şey animasyonlu olsun”) */if(!RM())[...document.querySelectorAll('#sbl>*')].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,delay:i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));if(MOBILE===false&&!document.documentElement.classList.contains('ray'))$('#faq')?.focus()}
     else if(a==='open'){const k=b.dataset.k;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k)}
     else if(a==='dm')openDM(u);
-    else if(a==='ray'){const H=document.documentElement,on=!H.classList.contains('ray');H.classList.toggle('ray',on);try{localStorage.setItem('toplanti:ray',on?'1':'0')}catch{}toast(on?'Ray modu açık — liste dar şerit, üstüne gelince açılır':'Ray modu kapalı — liste hep açık');$('.sb')?.blur?.();document.activeElement?.blur?.();paint()}
+    else if(a==='ray'){const H=document.documentElement,on=!H.classList.contains('ray');H.classList.toggle('ray',on);raySync(1);try{localStorage.setItem('toplanti:ray',on?'1':'0')}catch{}toast(on?'Ray modu açık — liste dar şerit, üstüne gelince açılır':'Ray modu kapalı — liste hep açık');$('.sb')?.blur?.();document.activeElement?.blur?.();paint()}
     else if(a==='sbt')sbToggle();
     else if(a==='bri'){const L=window.Look;if(!L)return;const v=L.cfg.br||1;const p=Chat.pop(`<div class="pm bri-p"><b class="pm-h">Parlaklık</b><div class="bri-r"><span aria-hidden="true">☾</span><input type="range" min="0.7" max="1.3" step="0.02" value="${v}" aria-label="Parlaklık"><span aria-hidden="true">☀</span></div><div class="bri-f"><button type="button" class="lnk" data-bri="0">Sıfırla</button><button type="button" class="lnk" data-p="set" data-t="kis">Daha fazla ayar</button></div></div>`,b,'pmp bri-pop',true);
       const r=p.querySelector('input');r.addEventListener('input',()=>{L.cfg.br=+r.value;L.set({br:+r.value})});p.querySelector('[data-bri]').addEventListener('click',()=>{r.value=1;L.set({br:1})});setTimeout(()=>r.focus(),30)}

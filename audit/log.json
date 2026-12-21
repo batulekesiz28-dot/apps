@@ -13166,5 +13166,46 @@
     "text": "Telefon duman testi (duman.js tel) gizli bir görüşme düğmesine basmaya çalışıp takılıyor — bu değişiklikten önce de aynı; test güncellenmeli."
    }
   ]
+ },
+ {
+  "at": "2026-12-21T22:10",
+  "change": "Toplantı: mesaj balonları hareketli arka plana tepki veriyor (yağmur çarpar ve damlalar süzülür, kara delik çeker, rüzgâr sallar, karda kar birikir…), yakarak silmede Zippo ile tutuşturma, Ray kenar şeridi akıcı açılıp kapanıyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Ray açılırken yazılar daracık şeritte sıkışıp kayıyordu, kapanırken avatarlar şerit daralmadan zıplıyordu.",
+    "fix": "Genişlik ile düzen ayrıldı: içerik baştan tam genişlikte çekmece gibi açılır, kapanırken önce yazılar söner, simgeler yerine süzülür."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Etkileşimli balonlar gerçek telefonda denenmedi; telefonda sohbet açıkken arka plan gizli olduğu için orada zaten çalışmıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Zippo sesi gerçek hoparlörde dinlenmedi (sentez); kapatmak için genel ses ayarı."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Denetçi bulguları (Stüdyo ses düğmesinin üstündeki not, 🤔 tepki çakışması) bu değişiklikten önce de vardı."
+   }
+  ]
  }
 ]

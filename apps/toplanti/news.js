@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.21.02',d:'21 Aralık 2026',t:'🌧️ Balonlar arka plana tepki veriyor',items:[
+      ['🌧️','Yağmur balona çarpar','Yağmurlu arka planda damlalar mesaj balonlarına çarpar: balon hafifçe çöker, üstünde damlacıklar birikir ve yüzünden süzülüp alttan damlar.'],
+      ['🕳️','Kara delik çeker','Kara delik, galaksi ve kuasar balonları kendine doğru hafifçe çeker, yazılar balonun içinde ona kayar. Boş bir yere basılı tutunca çekim güçlenir.'],
+      ['🍂','Her arka planın kendi tepkisi','Rüzgârlı sahnelerde balonlar salınır, suda iner kalkar, karda üstlerinde kar birikir, ateşte sıcak hava titrer, ışık hızında dışa itilir; tıklayınca şok dalgası, müzikte nabız. Kişiselleştir › Arka plan › “Balonlar tepki versin” ile kapatabilirsin.'],
+      ['🔥','Zippo ile yakma','Mesaj yanarak silinirken önce bir Zippo gelir: kapağı çınlayarak açılır, çakmak taşı çakar ve alev balonun ucundan tutuşturur.'],
+      ['↔️','Ray daha akıcı','Dar kenar şeridi açılıp kapanırken yazılar artık kayan kenarla uyumlu: içerik çekmece gibi açılır, simgeler yerine süzülür.']]},
     {v:'2026.12.21.01',d:'21 Aralık 2026',t:'📷 Kamera, çıkartma ve Ekrana at',items:[
       ['📷','Sohbette kamera','Yazma çubuğundaki kamera düğmesiyle fotoğraf çek (ön/arka kamera) ve hemen gönder.'],
       ['😎','Çıkartma ekle','Çektiğin fotoğrafın üstüne emoji çıkartmaları koy: sürükle, iki parmakla büyüt ve döndür, silmek için çöpe sürükle.'],

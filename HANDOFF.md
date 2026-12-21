@@ -5,9 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-21 (Toplantı: telefonda arka plan, kamera + çıkartma, Ekrana at)
-**Son commit:** Toplantı — telefonda arka plan liste ekranında büyük/net (look.js `layoutFX`, people.css sonu), sohbette kamera + fotoğrafa emoji çıkartması (`snap.js`), görüşmede Twitch uyarısı gibi “Ekrana at” (MP4/GIF sesli, `atis.js`, pfSend `k:'al'`). Harita ek 108, KARARLAR, Yenilikler 2026.12.21.01.
-- **Açık (bu iş):** Gerçek telefonla denenmedi (sahte kamera + iki sekme). iPhone'da gelen video sessiz başlarsa “Sesi aç”. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE dosyası yok (kullanıcıya söylendi).
+**Son güncelleme:** 2026-12-21 (Toplantı: etkileşimli balonlar, Zippo, Ray akıcı)
+**Son commit:** Toplantı — `bubfx.js` balonlar hareketli arka plana tepki verir (sahne profili `PR`: yağmur boncukları, kara delik çekimi, rüzgâr, kar şapkası…; lookfx `LookFX.on/info`), yanma/kül silmesinde Zippo (`zippo`, `Bil.zippo` sesi), Ray `raySync` (.ryo genişlik / .ryw düzen, çekmece + FLIP). Harita ek 109, KARARLAR, Yenilikler 2026.12.21.02.
+- **Açık (bu iş):** Gerçek telefonda denenmedi (telefonda sohbet açıkken arka plan gizli → balon efekti orada çalışmaz). Zippo sesi hoparlörde dinlenmedi.
+**Önceki commit:** Toplantı — telefonda arka plan, sohbette kamera + çıkartma (`snap.js`), görüşmede “Ekrana at” (`atis.js`). Ek 108.
+- **Açık:** Gerçek telefonla denenmedi. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE yok.
 **Önceki commit:** Dudak — yeni canlı metin arayüzü, ses ve kişisel dudak örneklerini birlikte değerlendirme, taslaklar, alternatifler. node audit/dudak.js ve Denetçi geçti.
 - **Açık:** Sessiz EN ilk sonuç 180 klipte %30,8 kelime hatası. Serbest Türkçede mikrofon gerekli. Gerçek kullanıcı kamerası ve mikrofonu denenmedi.
 **Önceki commit:** Dudak — Sessiz EN (yerel Auto-AVSR), kişisel kelime dizileri ve yazıdan öğretme. Harita apps/dudak/CLAUDE.md. Telefon ve bilgisayar 100.

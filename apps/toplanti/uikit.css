@@ -111,23 +111,36 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
      2026-12-12: Klasik de diğerleri gibi yumuşak açılır (hareketsiz = “bir anda sıçrıyor, kasıyor” — kullanıcı) */
   html.ray .pane{margin-left:76px}
   html.ray .shell.sbx .pane{margin-left:0}
-  html.ray .sb:is(:hover,:has(:focus-visible),.pin){width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin)>:not(.sb-h,.sb-l,.sb-ft){display:none}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-h>:is(.sb-ti,.sb-x){display:none}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-h{align-items:center}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-l>:not(.sb-r){display:none}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-l{padding-inline:0}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-r{justify-content:center;padding:7px 0;border-radius:0}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-rt{display:none}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) :is(.sb-ra,.sb-cx){display:none} /* arkadaş satırındaki Mesaj/Ara/Etiket düğmeleri dar şeritte avatarın yerine geçiyordu (2026-12-12) */
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-r>.sb-rb{flex:0 0 auto;padding:0;justify-content:center}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-rm{position:absolute;top:4px;right:10px;padding:0}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-rm>small,html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-rm .sb-rb>:not(i){display:none}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-ft{flex-direction:column;gap:6px}
-  html.ray .sb:not(:hover):not(:has(:focus-visible)):not(.pin) .sb-ftg{display:none}
+  /* 2026-12-21 (kullanıcı: “Ray'de kayarken animasyon ile yazı uyuşmuyor”): eskiden genişlik .22 sn'de açılırken düzen (dar ↔ geniş) :hover anında
+     değişiyordu → açılırken yazılar daracık kutuda sıkışıp kayıyor, kapanırken şerit daralmadan avatarlar ortaya zıplıyordu. Artık people.js `raySync`:
+     .ryo = genişlik (açık), .ryw = geniş DÜZEN. Açılırken ikisi birlikte gelir, içerik baştan 360px dizilir ve kenarla açılır (çekmece gibi, kırpılı);
+     kapanırken önce yazılar söner, şerit daralır, düzen SADECE daralma bitince dar şeride döner. */
+  html.ray .sb.ryo{width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
+  html.ray .sb.ryw>*{width:359px;max-width:none}
+  html.ray .sb:is(.ryw:is(.ryr,:not(.ryo)),.ryn){overflow:clip}
+  html.ray .sb.ryr :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryr>:not(.sb-h,.sb-l,.sb-ft){animation:rayIn .26s cubic-bezier(.2,.8,.2,1) both}
+  html.ray .sb.ryw:not(.ryo) :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryw:not(.ryo)>:not(.sb-h,.sb-l,.sb-ft){opacity:0;transform:translateX(-6px);transition:opacity .12s,transform .16s}
+  html.ray .sb.ryn .sb-h,html.ray .sb.ryn .sb-ft{animation:rayHd .2s ease-out both}
+  html.ray .sb:not(.ryw)>:not(.sb-h,.sb-l,.sb-ft){display:none}
+  html.ray .sb:not(.ryw) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
+  html.ray .sb:not(.ryw) .sb-h>:is(.sb-ti,.sb-x){display:none}
+  html.ray .sb:not(.ryw) .sb-h{align-items:center}
+  html.ray .sb:not(.ryw) .sb-l>:not(.sb-r){display:none}
+  html.ray .sb:not(.ryw) .sb-l{padding-inline:0}
+  html.ray .sb:not(.ryw) .sb-r{justify-content:center;padding:7px 0;border-radius:0}
+  html.ray .sb:not(.ryw) .sb-rt{display:none}
+  html.ray .sb:not(.ryw) :is(.sb-ra,.sb-cx){display:none} /* arkadaş satırındaki Mesaj/Ara/Etiket düğmeleri dar şeritte avatarın yerine geçiyordu (2026-12-12) */
+  html.ray .sb:not(.ryw) .sb-r>.sb-rb{flex:0 0 auto;padding:0;justify-content:center}
+  html.ray .sb:not(.ryw) .sb-rm{position:absolute;top:4px;right:10px;padding:0}
+  html.ray .sb:not(.ryw) .sb-rm>small,html.ray .sb:not(.ryw) .sb-rm .sb-rb>:not(i){display:none}
+  html.ray .sb:not(.ryw) .sb-ft{flex-direction:column;gap:6px}
+  html.ray .sb:not(.ryw) .sb-ftg{display:none}
   html.ray .sb-r.on::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
 html .sb-ray{display:none}
+@keyframes rayIn{from{opacity:0;transform:translateX(-8px)}}
+@keyframes rayHd{from{opacity:.25}}
+@media (prefers-reduced-motion:reduce){html.ray .sb{transition:none}html.ray .sb :is(*){animation:none!important}}
+html[data-motion=off].ray .sb{transition:none}html[data-motion=off].ray .sb *{animation:none!important}
 @media (min-width:641px){html .sb-ray{display:grid}html.ray .sb-ray{color:var(--acc)}}
 }
 
@@ -176,7 +189,7 @@ html.lk-light:not(.lk-anim) .shell::before{opacity:.75}
 .sb,html.ray .sb{background:transparent}
 .sb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 34%,transparent);
   backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);transition:background .22s}
-html.ray .sb:is(:hover,:has(:focus-visible))::before{background:color-mix(in srgb,var(--bg) 56%,transparent)}
+html.ray .sb.ryo::before{background:color-mix(in srgb,var(--bg) 56%,transparent)}
 html .hm-x:not(:empty){background:color-mix(in srgb,var(--bg) calc(var(--hm-a,.26) * 100%),transparent);
   backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);border-radius:28px;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 30px 70px -44px rgba(0,0,0,.7);

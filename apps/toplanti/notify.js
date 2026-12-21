@@ -31,6 +31,15 @@ const Bil=(()=>{
   function play(k,force){const c0=cfg();if(!force&&!c0.on)return;const l=S[k];if(!l)return;const c=ac();if(!c)return;
     const out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;out.gain.value=.55*c0.vol;out.connect(lp).connect(c.destination);
     const t0=c.currentTime+.02;l.forEach(([f,t,d,g,kind])=>note(c,out,f,t0+t,d,g,kind));setTimeout(()=>{try{out.disconnect();lp.disconnect()}catch{}},2500)}
+  /* Zippo (2026-12-21, silmede yakma): kapak açılış “çınn”, çakmak taşı + alev “fuf”, kapanış “tak”. Dosya yok, gürültü + metal tınısı sentezi. */
+  function zippo(k){const c0=cfg();if(!c0.on)return;const c=ac();if(!c||c.state!=='running')return;const t=c.currentTime+.01,out=c.createGain();out.gain.value=.5*c0.vol;out.connect(c.destination);
+    const nz=(d,f,q,g,t0,a=.002,type='bandpass')=>{const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
+      const s=c.createBufferSource(),bf=c.createBiquadFilter(),gn=c.createGain();s.buffer=b;bf.type=type;bf.frequency.value=f;bf.Q.value=q;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(g,t0+a);gn.gain.exponentialRampToValueAtTime(.0005,t0+d);s.connect(bf).connect(gn).connect(out);s.start(t0);s.stop(t0+d+.02)};
+    const ping=(f,d,g,t0)=>{const o=c.createOscillator(),gn=c.createGain();o.frequency.value=f;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(g,t0+.003);gn.gain.exponentialRampToValueAtTime(.0004,t0+d);o.connect(gn).connect(out);o.start(t0);o.stop(t0+d+.02)};
+    if(k==='open'){nz(.03,5200,1.2,.5,t);[3150,4720,6930,8400].forEach((f,i)=>ping(f,.32-i*.05,.09-i*.015,t+.004))}
+    else if(k==='strike'){nz(.07,4200,.9,.55,t);nz(.05,6500,1.5,.3,t+.03);nz(.45,700,.6,.35,t+.06,.05,'lowpass')}
+    else{nz(.04,2600,1.4,.55,t);ping(1850,.12,.07,t);ping(2700,.08,.05,t)}
+    setTimeout(()=>{try{out.disconnect()}catch{}},900)}
   /* çalan arama: 3 sn'de bir tur, durdurma fonksiyonu döner. o.title verilirse ve sayfa görünmüyorsa sistem bildirimi de her turda yeniden çalar */
   function ring(o){let on=true,i=0;const go=()=>{if(!on)return;play('ring',true);if(o?.title&&(o.when?o.when():document.visibilityState!=='visible')&&i++<15)show(o.title,o.body,{tag:'tp-call',sticky:true,silent:audible(),vibrate:[700,300,700,300,700],url:o.url,icon:o.icon});setTimeout(go,2800)};go();
     return()=>{on=false;closeTag('tp-call')}}
@@ -122,4 +131,4 @@ const Bil=(()=>{
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{play,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

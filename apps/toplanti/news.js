@@ -14,7 +14,7 @@ const News=(()=>{
       ['🌧️','Yağmur balona çarpar','Yağmurlu arka planda damlalar mesaj balonlarına çarpar: balon hafifçe çöker, üstünde damlacıklar birikir ve yüzünden süzülüp alttan damlar.'],
       ['🕳️','Kara delik çeker','Kara delik, galaksi ve kuasar balonları kendine doğru hafifçe çeker, yazılar balonun içinde ona kayar. Boş bir yere basılı tutunca çekim güçlenir.'],
       ['🍂','Her arka planın kendi tepkisi','Rüzgârlı sahnelerde balonlar salınır, suda iner kalkar, karda üstlerinde kar birikir, ateşte sıcak hava titrer, ışık hızında dışa itilir; tıklayınca şok dalgası, müzikte nabız. Kişiselleştir › Arka plan › “Balonlar tepki versin” ile kapatabilirsin.'],
-      ['🔥','Zippo ile yakma','Mesaj yanarak silinirken önce bir Zippo gelir: kapağı çınlayarak açılır, çakmak taşı çakar ve alev balonun ucundan tutuşturur.'],
+      ['🔥','Zippo ile yakma','Mesaj yanarak silinirken önce düz çizim bir Zippo zıplayarak gelir: kapağı çınlayarak açılır, çakmak taşı çakar ve alev balonun ucundan tutuşturur. Silme artık iki efektten biri: yanma ya da toz olup yok olma.'],
       ['↔️','Ray daha akıcı','Dar kenar şeridi açılıp kapanırken yazılar artık kayan kenarla uyumlu: içerik çekmece gibi açılır, simgeler yerine süzülür.']]},
     {v:'2026.12.21.01',d:'21 Aralık 2026',t:'📷 Kamera, çıkartma ve Ekrana at',items:[
       ['📷','Sohbette kamera','Yazma çubuğundaki kamera düğmesiyle fotoğraf çek (ön/arka kamera) ve hemen gönder.'],

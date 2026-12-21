@@ -13207,5 +13207,35 @@
     "text": "Denetçi bulguları (Stüdyo ses düğmesinin üstündeki not, 🤔 tepki çakışması) bu değişiklikten önce de vardı."
    }
   ]
+ },
+ {
+  "at": "2026-12-21T22:40",
+  "change": "Toplantı: Zippo ve yanma efekti düz 2B çizime çevrildi; silmede sadece iki efekt kaldı (toz olup yok olma, Zippo ile yanma).",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Zippo ve alev fazla gerçekçiydi (parlak krom, ışık saçan alev), uygulamanın düz görünümüne uymuyordu.",
+    "fix": "Degrade/gölge/parlama kaldırıldı; iki ton düz renk, düz alev, zıplayan çizgi film hareketi."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Silmede kül, buhar ve TV efektleri de çıkıyordu.",
+    "fix": "Kaldırıldı; sadece toz ve yanma kaldı."
+   }
+  ]
  }
 ]

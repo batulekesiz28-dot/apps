@@ -132,7 +132,7 @@
    "name": "Dudak",
    "icon": "lips",
    "color": "rose",
-   "desc": "Dudak okuyucu: kamerayla ağzını okur, sesini çıkarmadan söylediğin kelimeleri yazıya döker (öğrettiğin kelimeler, emin değilse tahmin etmez) · sesli modda Türkçe ve İngilizce konuşmayı yazıya dökme, yapay zekâ ile yüz takibi cihazda",
+   "desc": "Sessiz İngilizce cümleleri cihazda çöz, kişisel Türkçe ve İngilizce ifadeler öğret veya mikrofon desteğiyle konuşmayı canlı yazıya dök.",
    "ai": true
   },
   {

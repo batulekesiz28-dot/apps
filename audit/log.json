@@ -13076,6 +13076,57 @@
   ]
  },
  {
+  "at": "2026-12-21T19:45:10+03:00",
+  "change": "Dudak · İngilizce sessiz cümle okuma, öğretilen kelimeleri art arda tanıma ve yazıya dokunarak öğretme.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Üç İngilizce test klibinde 24 kelimenin üçü yanlış veya eksik. Gerçek kamera ve mikrofon denenmedi. Sessiz Türkçe için ifade öğretmek gerekiyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T19:58:16+03:00",
+  "change": "Dudak · Kameranın yanında canlı metin, konuşurken taslak ve dokunarak alternatif seçme. Son sözler durdururken de korunur.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Durdurunca son sözler kaybolabiliyordu.",
+    "fix": "Kesinleşmeyen son sözler onayına sunulur."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Sessiz İngilizce testinde 180 klipte kelime hata oranı %30,8. Serbest Türkçe için mikrofon gerekiyor. Gerçek kamera ve mikrofonla ölçülmedi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-21T20:25",
   "change": "Toplantı: telefonda arka plan görünüyor (büyük ve net), sohbette kamera + fotoğrafa çıkartma ekleme, görüşmede Twitch uyarısı gibi “Ekrana at” (MP4/GIF, sesli).",
   "scores": {

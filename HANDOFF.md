@@ -8,7 +8,10 @@
 **Son güncelleme:** 2026-12-21 (Toplantı: telefonda arka plan, kamera + çıkartma, Ekrana at)
 **Son commit:** Toplantı — telefonda arka plan liste ekranında büyük/net (look.js `layoutFX`, people.css sonu), sohbette kamera + fotoğrafa emoji çıkartması (`snap.js`), görüşmede Twitch uyarısı gibi “Ekrana at” (MP4/GIF sesli, `atis.js`, pfSend `k:'al'`). Harita ek 108, KARARLAR, Yenilikler 2026.12.21.01.
 - **Açık (bu iş):** Gerçek telefonla denenmedi (sahte kamera + iki sekme). iPhone'da gelen video sessiz başlarsa “Sesi aç”. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE dosyası yok (kullanıcıya söylendi).
-**Önceki commit:** Dudak — dudak okuyucu (sessiz + sesli, TR/EN).
+**Önceki commit:** Dudak — yeni canlı metin arayüzü, ses ve kişisel dudak örneklerini birlikte değerlendirme, taslaklar, alternatifler. node audit/dudak.js ve Denetçi geçti.
+- **Açık:** Sessiz EN ilk sonuç 180 klipte %30,8 kelime hatası. Serbest Türkçede mikrofon gerekli. Gerçek kullanıcı kamerası ve mikrofonu denenmedi.
+**Önceki commit:** Dudak — Sessiz EN (yerel Auto-AVSR), kişisel kelime dizileri ve yazıdan öğretme. Harita apps/dudak/CLAUDE.md. Telefon ve bilgisayar 100.
+- **Açık:** Serbest sessiz Türkçe yok. Gerçek kamera ve mikrofonla denenmedi. Üç İngilizce test klibinde 24 kelimede 3 hata.
 **Önceki commit:** Notlar takvimi baştan tasarlandı: yan panel kalktı (gün kartı), tek “Ekle” + yazarken önizleme, Doğum günleri ekranı (tek satır/toplu/.vcf-.ics aktarma), telefonda hafta şeridi. KARARLAR “Notlar takvimi” güncellendi.
 - **Açık (bu iş):** .vcf/.ics aktarma gerçek dışa aktarma dosyasıyla denenmedi. 2028+ bayramlar yok (Diyanet). Bulutta denenmedi (`?local`).
 **Önceki commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 107, KARARLAR “web = exe”.

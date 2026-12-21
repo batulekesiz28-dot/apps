@@ -13266,5 +13266,28 @@
     "text": "Basılı tutunca uzama güçlü olduğu için yazılar biraz eğiliyor; bırakınca düzeliyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-21T23:30",
+  "change": "Toplantı: kara delik ve galaksi balonları artık sadece basılı tutunca çekiyor; çekilirken balonun ucu çok daha fazla uzuyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Basmadan da balonlar hafifçe çekiliyordu; uç uzaması azdı.",
+    "fix": "Çekim sadece basılı tutunca; uç ~95 px'e kadar uzuyor, bırakınca yerine dönüyor."
+   }
+  ]
  }
 ]

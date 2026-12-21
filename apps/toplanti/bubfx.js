@@ -65,12 +65,14 @@ const BubFX=(()=>{
     const gust=I?.gu!=null?I.gu:(Math.sin(t*.27)*.5+Math.sin(t*.71)*.3+.25);
     OPR.clear();const B=bubbles(),seen=new Set(),LR=list.getBoundingClientRect();BEAT*=Math.pow(.02,dt);
     for(const q of B){const s=st(q.id);seen.add(q.id);s.lb=q;s.bw=q.bw;const cx=q.l+q.w/2,cy=q.t+q.h/2;let X=0,Y=0,Rt=0,Sc=1,TX=0,TY=0,TK=0,TUX=s.ux,TUY=s.uy;
-      if(P.grav&&I){const dx=I.fx-cx,dy=I.fy-cy,d=Math.hypot(dx,dy)+1,R0=Math.max(220,I.fr*2.2),near=clamp(1-d/(R0*2.4),0,1),k=P.grav*(.35+.65*near)*(1+he*3.2),m=Math.min(18,(3.2+near*5)*k);
-        const ux=dx/d,uy=dy/d;X+=ux*m;Y+=uy*m;if(P.swirl){X+=-uy*m*P.swirl*.7;Y+=ux*m*P.swirl*.7;Rt+=(ux>0?1:-1)*P.swirl*(.5+he*2.2)*near}
-        Sc-=he*.05*near*P.grav;const tm=Math.min(6,m*.45*(P.text||.5)*(1+he));TX+=ux*tm;TY+=uy*tm;
+      /* çekim SADECE basılı tutunca (2026-12-21d, kullanıcı: “basmadan içe çekilme olmasın; ucu daha fazla uzasın”): g = tutma enerjisi he (0 → hiç çekim yok);
+         yakın uç en çok ~95 px uzar (k ≤ 1.3), kayma ≤ 26 px, yazı ≤ 8 px */
+      if(P.grav&&I&&he>.004){const g=he,dx=I.fx-cx,dy=I.fy-cy,d=Math.hypot(dx,dy)+1,R0=Math.max(220,I.fr*2.2),near=clamp(1-d/(R0*2.4),0,1),m=Math.min(26,(6+near*14)*P.grav*g);
+        const ux=dx/d,uy=dy/d;X+=ux*m;Y+=uy*m;if(P.swirl){X+=-uy*m*P.swirl*.7;Y+=ux*m*P.swirl*.7;Rt+=(ux>0?1:-1)*P.swirl*2.6*near*g}
+        Sc-=g*.06*near*P.grav;const tm=Math.min(8,m*.5*(P.text||.5));TX+=ux*tm;TY+=uy*tm;
         if(P.tide){const ar=(P.arm||0)*(1-near*.4),cs=Math.cos(ar),sn=Math.sin(ar);TUX=ux*cs-uy*sn;TUY=ux*sn+uy*cs;const e=Math.abs(TUX)*q.w/2+Math.abs(TUY)*q.h/2;
-          TK=Math.min(P.tide*(.03+.13*near*near)*(1+he*3.2),Math.min(.6,(14+30*he)/(2*e+1)))}
-        if(P.orbit){const a=Math.atan2(-dy,-dx)+t*.5*P.orbit;X+=Math.cos(a)*3.5*P.orbit;Y+=Math.sin(a)*3.5*P.orbit}}
+          TK=Math.min(P.tide*(.2+.5*near)*g,Math.min(1.3,95*g/(2*e+1)))}
+        if(P.orbit){const a=Math.atan2(-dy,-dx)+t*.5*P.orbit;X+=Math.cos(a)*5*P.orbit*g;Y+=Math.sin(a)*5*P.orbit*g}}
       if(P.warp&&I){const dx=cx-I.fx,dy=cy-I.fy,d=Math.hypot(dx,dy)+1,m=(2.5+he*12)*P.warp;X+=dx/d*m;Y+=dy/d*m;Sc+=he*.025}
       if(P.bob){const a=P.bob*(1+he*1.5);Y+=Math.sin(t*1.25+cx*.011+s.ph)*2.4*a;Rt+=Math.sin(t*1.05+cx*.017+s.ph)*.55*a}
       if(P.wind){const g=gust*(1+he*2);Rt+=g*1.3*P.wind*Math.min(1,q.w/160);X+=g*3.2*P.wind+Math.sin(t*2.3+s.ph)*.5*P.wind}
@@ -83,9 +85,9 @@ const BubFX=(()=>{
       /* üstünde fare / metin seçimi: yerine dön (tıklamak, seçmek kolay kalsın) */
       if(sel||HOV===q.bw){X=Y=Rt=TX=TY=TK=0;Sc=1}
       /* yay + sönüm (hafif yaylı: dürtüden sonra bir iki salınır) */
-      const K=60,C=11;s.vx+=((X-s.x)*K-s.vx*C)*dt;s.vy+=((Y-s.y)*K-s.vy*C)*dt;s.vr+=((Rt-s.r)*K-s.vr*C)*dt;s.vs+=((Sc-s.s)*90-s.vs*13)*dt;
+      const K=60,C=11,KT=s.k<TK?2.2:3.5;s.vx+=((X-s.x)*K-s.vx*C)*dt;s.vy+=((Y-s.y)*K-s.vy*C)*dt;s.vr+=((Rt-s.r)*K-s.vr*C)*dt;s.vs+=((Sc-s.s)*90-s.vs*13)*dt;
       s.x=clamp(s.x+s.vx*dt,Math.max(-26,LR.left+3-q.l),Math.min(26,LR.right-3-(q.l+q.w)));if(s.x*s.vx>0&&(s.x===LR.left+3-q.l||s.x===LR.right-3-(q.l+q.w)))s.vx*=-.3;s.y=clamp(s.y+s.vy*dt,-26,26);s.r=clamp(s.r+s.vr*dt,-4,4);s.s=clamp(s.s+s.vs*dt,.9,1.08);s.tx+=(TX-s.tx)*Math.min(1,dt*5);s.ty+=(TY-s.ty)*Math.min(1,dt*5);
-      {const f=Math.min(1,dt*3);s.k+=(TK-s.k)*f;let a=s.ux+(TUX-s.ux)*f,b=s.uy+(TUY-s.uy)*f;const L=Math.hypot(a,b)||1;s.ux=a/L;s.uy=b/L}}
+      {const f=Math.min(1,dt*KT);s.k+=(TK-s.k)*f;let a=s.ux+(TUX-s.ux)*f,b=s.uy+(TUY-s.uy)*f;const L=Math.hypot(a,b)||1;s.ux=a/L;s.uy=b/L}}
     for(const q of B)write(q.bw,ST.get(q.id));
     for(const [id,s] of ST)if(!seen.has(id)){if(s.bw?.isConnected&&s.bw.style.translate){s.bw.style.translate=s.bw.style.rotate=s.bw.style.scale='';const B=s.bw.querySelector(':scope>.ch-b');if(B){B.style.transform=B.style.transformOrigin=''}}ST.delete(id);SNOW.delete(id)}
     deco(dt,t,he);raf=requestAnimationFrame(frame)}

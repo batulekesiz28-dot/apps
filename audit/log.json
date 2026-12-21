@@ -13237,5 +13237,34 @@
     "fix": "Kaldırıldı; sadece toz ve yanma kaldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-21T23:10",
+  "change": "Toplantı: kara delik ve galakside balonlar çekilirken yakın uçları çekim merkezine doğru uzuyor (galakside spiral kol yönünde, yörüngede küçük dolanma).",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kara delik çekimi eksik kalıyordu: balonlar sadece kayıyordu.",
+    "fix": "Yakın uç merkeze uzuyor, uzak uç yerinde kalıyor; galakside spiral yönünde."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Basılı tutunca uzama güçlü olduğu için yazılar biraz eğiliyor; bırakınca düzeliyor."
+   }
+  ]
  }
 ]

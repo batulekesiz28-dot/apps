@@ -15,8 +15,10 @@ const BubFX=(()=>{
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   /* sahne → davranışlar (sayılar güç). Listede olmayan sahne `D` alır. */
   const PR={
-    karadelik:{grav:1.5,swirl:.55,text:1},kuasar:{grav:1.2,swirl:.35,text:.8},galaksi:{grav:.9,swirl:.45,text:.6},sarmal:{grav:.9,swirl:.6,text:.6},
-    kume:{grav:.75,text:.5},carpisma:{grav:.7,swirl:.2,text:.5},yorunge:{grav:.55,swirl:.25,text:.4},nebula:{grav:.35,bob:.35,text:.3},kristal:{grav:.45,swirl:.7,text:.3},
+    /* uzay (2026-12-21c, kullanıcı: “içine çekerken bir ucu kendilerine yakınlaşsın; konsepte uygun olsun”): tide = gelgit uzaması — balonun deliğe/çekirdeğe
+       YAKIN ucu ona doğru uzar, uzak ucu yerinde kalır (yan yana daralır); arm = galakside uzama spiral kol yönünde (radyalden saparak dolanır); orbit = gezegen gibi küçük dolanma */
+    karadelik:{grav:1.5,swirl:.35,text:1,tide:1.5},kuasar:{grav:1.2,swirl:.3,text:.8,tide:1.2},galaksi:{grav:1,swirl:.6,text:.6,tide:.85,arm:.6},sarmal:{grav:1,swirl:.75,text:.6,tide:.85,arm:.75},
+    kume:{grav:.8,text:.5,tide:.5},carpisma:{grav:.75,swirl:.25,text:.5,tide:.6},yorunge:{grav:.55,swirl:.3,text:.4,tide:.3,orbit:1},nebula:{grav:.4,bob:.35,text:.3,tide:.3},kristal:{grav:.45,swirl:.7,text:.3,tide:.3,arm:.4},
     warp:{warp:1},yagmur:{rain:1,wind:.25},okyanus:{bob:1.25},denizanasi:{bob:.8,rise:.3},koi:{bob:.7,repel:.4},lav:{bob:.6,heat:.5},akiskan:{bob:.6,repel:.4},
     dalga:{bob:1.1},kabarcik:{bob:.5,rise:1},akis:{bob:.35},aurora:{wind:.3,bob:.25},kuzey:{wind:.35,bob:.25},ipek:{wind:.6},akim:{wind:.5,repel:.3},
     sonbahar:{wind:1.1,land:1},sakura:{wind:.7,land:1},bulut:{wind:.55,bob:.3},kar:{wind:.4,snow:1},ates:{heat:1,rise:.4},havai:{shock:1.2},
@@ -29,17 +31,25 @@ const BubFX=(()=>{
   document.addEventListener('pointerover',e=>{HOV=e.pointerType==='touch'?null:e.target.closest?.('.ch-bw')||null},{passive:true});
   const sceneName=()=>{const l=document.getElementById('lkbg');if(!l||!l.getClientRects().length)return''; /* arka plan gizliyse (telefonda sade sohbet) balonlar da durur */const m=/\ba-([a-z0-9]+)/.exec(l.className);if(!m)return'';if(m[1]==='fx')return window.LookFX?.info()?.n||'';return m[1]==='yok'?'':m[1]};
   const enabled=()=>!RM()&&!document.hidden&&window.Look?.cfg?.bfx!==false&&document.documentElement.classList.contains('lk-anim');
-  const st=id=>{let s=ST.get(id);if(!s){s={x:0,y:0,vx:0,vy:0,r:0,vr:0,s:1,vs:0,tx:0,ty:0,ph:Math.random()*6.28};ST.set(id,s)}return s};
+  const st=id=>{let s=ST.get(id);if(!s){s={x:0,y:0,vx:0,vy:0,r:0,vr:0,s:1,vs:0,tx:0,ty:0,k:0,ux:0,uy:1,ph:Math.random()*6.28};ST.set(id,s)}return s};
   function write(bw,s){const B=bw.firstElementChild?.classList?.contains('ch-b')?bw.firstElementChild:bw.querySelector(':scope>.ch-b');
-    if(Math.abs(s.x)<.05&&Math.abs(s.y)<.05&&Math.abs(s.r)<.01&&Math.abs(s.s-1)<.0005&&Math.abs(s.tx)<.05&&Math.abs(s.ty)<.05){if(bw.style.translate){bw.style.translate=bw.style.rotate=bw.style.scale='';B?.classList.remove('bfx')}return}
+    if(Math.abs(s.x)<.05&&Math.abs(s.y)<.05&&Math.abs(s.r)<.01&&Math.abs(s.s-1)<.0005&&Math.abs(s.tx)<.05&&Math.abs(s.ty)<.05&&s.k<.002){if(bw.style.translate){bw.style.translate=bw.style.rotate=bw.style.scale='';B?.classList.remove('bfx');if(B)tide(B,s)}return}
     bw.style.translate=`${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`;bw.style.rotate=`${s.r.toFixed(3)}deg`;bw.style.scale=s.s.toFixed(4);
-    if(B){B.classList.add('bfx');B.style.setProperty('--btx',s.tx.toFixed(2)+'px');B.style.setProperty('--bty',s.ty.toFixed(2)+'px')}}
+    if(B){B.classList.add('bfx');B.style.setProperty('--btx',s.tx.toFixed(2)+'px');B.style.setProperty('--bty',s.ty.toFixed(2)+'px');tide(B,s)}}
+  /* gelgit: uzak uç sabit (transform-origin), yakın uç yönünde (ux,uy) 1+k uzar, dik yönde 1-k/4 daralır — matris R·S·R⁻¹ */
+  function tide(B,s){if(s.k<.002){if(B.style.transform){B.style.transform='';B.style.transformOrigin=''}return}const w=B.offsetWidth,h=B.offsetHeight,e=Math.abs(s.ux)*w/2+Math.abs(s.uy)*h/2,
+      c=s.ux,n=s.uy,sx=1+s.k,sy=1-s.k*.25,a=c*c*sx+n*n*sy,b=c*n*(sx-sy),d=n*n*sx+c*c*sy;
+    B.style.transformOrigin=`${(w/2-c*e).toFixed(1)}px ${(h/2-n*e).toFixed(1)}px`;B.style.transform=`matrix(${a.toFixed(4)},${b.toFixed(4)},${b.toFixed(4)},${d.toFixed(4)},0,0)`}
   function clear(){for(const bw of document.querySelectorAll('.ch-bw[style*="translate"]')){bw.style.translate=bw.style.rotate=bw.style.scale=''}
-    for(const b of document.querySelectorAll('.ch-b.bfx')){b.classList.remove('bfx');b.style.removeProperty('--btx');b.style.removeProperty('--bty')}ST.clear();DROPS.length=0;SNOW.clear();if(oc&&ov)oc.clearRect(0,0,ov.width,ov.height)}
+    for(const b of document.querySelectorAll('.ch-b.bfx')){b.classList.remove('bfx');b.style.transform=b.style.transformOrigin='';b.style.removeProperty('--btx');b.style.removeProperty('--bty')}ST.clear();DROPS.length=0;SNOW.clear();if(oc&&ov)oc.clearRect(0,0,ov.width,ov.height)}
   /* görünen balonlar: [{id,bw,b,r (kendi kaymasından arındırılmış dikdörtgen)}] */
   function bubbles(){const out=[],H=innerHeight;for(const b of document.querySelectorAll('.ch-list .ch-m .ch-bw>.ch-b')){const m=b.closest('.ch-m'),id=m?.dataset.id;if(!id||m._del||b._del||b.style.maskImage||b.style.visibility==='hidden')continue;
-      const bw=b.parentElement,r=b.getBoundingClientRect();if(r.bottom<-40||r.top>H+40||!r.width)continue;const s=ST.get(id);
-      out.push({id,bw,b,l:r.left-(s?.x||0),t:r.top-(s?.y||0),w:r.width,h:r.height});if(out.length>=60)break}return out}
+      const bw=b.parentElement,s=ST.get(id);let l,t,w=b.offsetWidth,h=b.offsetHeight;
+      /* gelgit balonun kendi transform'unu değiştirir → yer, dönüşümden etkilenmeyen offsetParent + offset ile (yoksa ölçüm kendini besler) */
+      const op=b.offsetParent;if(op&&op.contains(bw)){const R=OPR.get(op)||OPR.set(op,op.getBoundingClientRect()).get(op);l=R.left+op.clientLeft+b.offsetLeft-op.scrollLeft;t=R.top+op.clientTop+b.offsetTop-op.scrollTop}
+      else{const r=b.getBoundingClientRect();l=r.left-(s?.x||0);t=r.top-(s?.y||0);if(!s?.k){w=r.width;h=r.height}}
+      if(t+h<-40||t>H+40||!w)continue;out.push({id,bw,b,l,t,w,h});if(out.length>=60)break}return out}
+  const OPR=new Map();
   /* lookfx olayları → dürtü */
   function onEv(t,x,y,k){if(!raf)return;if(t==='beat'){BEAT=Math.max(BEAT,k);return}
     if(t==='shock'){const R0=520*(prof.shock||1);for(const [id,s] of ST){const q=s.lb;if(!q)continue;const cx=q.l+q.w/2,cy=q.t+q.h/2,dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy)+1;if(d>R0)continue;
@@ -53,11 +63,14 @@ const BubFX=(()=>{
     const dt=Math.min(.05,(now-(last||now))/1000)||.016;last=now;const t=now/1000;const nm=sceneName();if(!nm){stop();return}if(nm!==scene){scene=nm;prof=PR[nm]||D;DROPS.length=0;SNOW.clear()}
     const I=window.LookFX?.info?.()||null,he=I&&I.n===nm?I.he:0,P=prof,sel=!!getSelection?.()?.toString(),mon=now-MT<4000;
     const gust=I?.gu!=null?I.gu:(Math.sin(t*.27)*.5+Math.sin(t*.71)*.3+.25);
-    const B=bubbles(),seen=new Set(),LR=list.getBoundingClientRect();BEAT*=Math.pow(.02,dt);
-    for(const q of B){const s=st(q.id);seen.add(q.id);s.lb=q;s.bw=q.bw;const cx=q.l+q.w/2,cy=q.t+q.h/2;let X=0,Y=0,Rt=0,Sc=1,TX=0,TY=0;
+    OPR.clear();const B=bubbles(),seen=new Set(),LR=list.getBoundingClientRect();BEAT*=Math.pow(.02,dt);
+    for(const q of B){const s=st(q.id);seen.add(q.id);s.lb=q;s.bw=q.bw;const cx=q.l+q.w/2,cy=q.t+q.h/2;let X=0,Y=0,Rt=0,Sc=1,TX=0,TY=0,TK=0,TUX=s.ux,TUY=s.uy;
       if(P.grav&&I){const dx=I.fx-cx,dy=I.fy-cy,d=Math.hypot(dx,dy)+1,R0=Math.max(220,I.fr*2.2),near=clamp(1-d/(R0*2.4),0,1),k=P.grav*(.35+.65*near)*(1+he*3.2),m=Math.min(18,(3.2+near*5)*k);
         const ux=dx/d,uy=dy/d;X+=ux*m;Y+=uy*m;if(P.swirl){X+=-uy*m*P.swirl*.7;Y+=ux*m*P.swirl*.7;Rt+=(ux>0?1:-1)*P.swirl*(.5+he*2.2)*near}
-        Sc-=he*.05*near*P.grav;const tm=Math.min(6,m*.45*(P.text||.5)*(1+he));TX+=ux*tm;TY+=uy*tm}
+        Sc-=he*.05*near*P.grav;const tm=Math.min(6,m*.45*(P.text||.5)*(1+he));TX+=ux*tm;TY+=uy*tm;
+        if(P.tide){const ar=(P.arm||0)*(1-near*.4),cs=Math.cos(ar),sn=Math.sin(ar);TUX=ux*cs-uy*sn;TUY=ux*sn+uy*cs;const e=Math.abs(TUX)*q.w/2+Math.abs(TUY)*q.h/2;
+          TK=Math.min(P.tide*(.03+.13*near*near)*(1+he*3.2),Math.min(.6,(14+30*he)/(2*e+1)))}
+        if(P.orbit){const a=Math.atan2(-dy,-dx)+t*.5*P.orbit;X+=Math.cos(a)*3.5*P.orbit;Y+=Math.sin(a)*3.5*P.orbit}}
       if(P.warp&&I){const dx=cx-I.fx,dy=cy-I.fy,d=Math.hypot(dx,dy)+1,m=(2.5+he*12)*P.warp;X+=dx/d*m;Y+=dy/d*m;Sc+=he*.025}
       if(P.bob){const a=P.bob*(1+he*1.5);Y+=Math.sin(t*1.25+cx*.011+s.ph)*2.4*a;Rt+=Math.sin(t*1.05+cx*.017+s.ph)*.55*a}
       if(P.wind){const g=gust*(1+he*2);Rt+=g*1.3*P.wind*Math.min(1,q.w/160);X+=g*3.2*P.wind+Math.sin(t*2.3+s.ph)*.5*P.wind}
@@ -68,12 +81,13 @@ const BubFX=(()=>{
       if(he&&I?.hx!=null&&!P.grav&&!P.warp){const dx=I.hx-cx,dy=I.hy-cy,d=Math.hypot(dx,dy)+1;if(d<420){const f=(1-d/420)*he*6;X+=dx/d*f;Y+=dy/d*f}}
       Sc+=BEAT*.018;
       /* üstünde fare / metin seçimi: yerine dön (tıklamak, seçmek kolay kalsın) */
-      if(sel||HOV===q.bw){X=Y=Rt=TX=TY=0;Sc=1}
+      if(sel||HOV===q.bw){X=Y=Rt=TX=TY=TK=0;Sc=1}
       /* yay + sönüm (hafif yaylı: dürtüden sonra bir iki salınır) */
       const K=60,C=11;s.vx+=((X-s.x)*K-s.vx*C)*dt;s.vy+=((Y-s.y)*K-s.vy*C)*dt;s.vr+=((Rt-s.r)*K-s.vr*C)*dt;s.vs+=((Sc-s.s)*90-s.vs*13)*dt;
-      s.x=clamp(s.x+s.vx*dt,Math.max(-26,LR.left+3-q.l),Math.min(26,LR.right-3-(q.l+q.w)));if(s.x*s.vx>0&&(s.x===LR.left+3-q.l||s.x===LR.right-3-(q.l+q.w)))s.vx*=-.3;s.y=clamp(s.y+s.vy*dt,-26,26);s.r=clamp(s.r+s.vr*dt,-4,4);s.s=clamp(s.s+s.vs*dt,.9,1.08);s.tx+=(TX-s.tx)*Math.min(1,dt*5);s.ty+=(TY-s.ty)*Math.min(1,dt*5)}
+      s.x=clamp(s.x+s.vx*dt,Math.max(-26,LR.left+3-q.l),Math.min(26,LR.right-3-(q.l+q.w)));if(s.x*s.vx>0&&(s.x===LR.left+3-q.l||s.x===LR.right-3-(q.l+q.w)))s.vx*=-.3;s.y=clamp(s.y+s.vy*dt,-26,26);s.r=clamp(s.r+s.vr*dt,-4,4);s.s=clamp(s.s+s.vs*dt,.9,1.08);s.tx+=(TX-s.tx)*Math.min(1,dt*5);s.ty+=(TY-s.ty)*Math.min(1,dt*5);
+      {const f=Math.min(1,dt*3);s.k+=(TK-s.k)*f;let a=s.ux+(TUX-s.ux)*f,b=s.uy+(TUY-s.uy)*f;const L=Math.hypot(a,b)||1;s.ux=a/L;s.uy=b/L}}
     for(const q of B)write(q.bw,ST.get(q.id));
-    for(const [id,s] of ST)if(!seen.has(id)){if(s.bw?.isConnected&&s.bw.style.translate){s.bw.style.translate=s.bw.style.rotate=s.bw.style.scale=''}ST.delete(id);SNOW.delete(id)}
+    for(const [id,s] of ST)if(!seen.has(id)){if(s.bw?.isConnected&&s.bw.style.translate){s.bw.style.translate=s.bw.style.rotate=s.bw.style.scale='';const B=s.bw.querySelector(':scope>.ch-b');if(B){B.style.transform=B.style.transformOrigin=''}}ST.delete(id);SNOW.delete(id)}
     deco(dt,t,he);raf=requestAnimationFrame(frame)}
   /* üst tuval: yağmur boncukları (üst kenarda toplanır, büyür, sonra balonun yüzünden süzülüp alttan damlar) ve kar şapkası */
   function deco(dt,t,he){const need=prof.rain||prof.snow||DROPS.length;if(!need){if(ov&&ov.isConnected){ov.remove();ov=null}return}const r=overlay();if(!r)return;const c=oc;c.clearRect(r.left,r.top,r.width,r.height);

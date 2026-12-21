@@ -6,7 +6,8 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-21 (Toplantı: etkileşimli balonlar, Zippo, Ray akıcı)
-**Son commit:** Toplantı — Zippo + yanma düz 2B, silme efektleri sadece toz + yanma (kül/buhar/tv silindi, ek 109b).
+**Son commit:** Toplantı — uzay sahnelerinde gelgit uzaması (bubfx `tide/arm/orbit`, ek 109c).
+**Önceki commit:** Toplantı — Zippo + yanma düz 2B, silme efektleri sadece toz + yanma (kül/buhar/tv silindi, ek 109b).
 **Önceki commit:** Toplantı — `bubfx.js` balonlar hareketli arka plana tepki verir (sahne profili `PR`: yağmur boncukları, kara delik çekimi, rüzgâr, kar şapkası…; lookfx `LookFX.on/info`), yanma/kül silmesinde Zippo (`zippo`, `Bil.zippo` sesi), Ray `raySync` (.ryo genişlik / .ryw düzen, çekmece + FLIP). Harita ek 109, KARARLAR, Yenilikler 2026.12.21.02.
 - **Açık (bu iş):** Gerçek telefonda denenmedi (telefonda sohbet açıkken arka plan gizli → balon efekti orada çalışmaz). Zippo sesi hoparlörde dinlenmedi.
 **Önceki commit:** Toplantı — telefonda arka plan, sohbette kamera + çıkartma (`snap.js`), görüşmede “Ekrana at” (`atis.js`). Ek 108.

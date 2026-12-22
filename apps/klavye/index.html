@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masa Klavyesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/skin.js?v=20261129b"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3q1-.5 1 1v8q0 1.5-1 1l-5-3z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="15" rx="3"/><path d="M5 9h.2M9.5 9h.2M14.2 9h.2M18.8 9h.2M5 12.5h.2M9.5 12.5h.2M14.2 12.5h.2M18.8 12.5h.2M8 16h8"/></symbol>
+</svg>
+<main>
+<header>
+<h1><svg><use href="#keyboard"/></svg>Masa Klavyesi</h1>
+<button id="help" aria-label="Nasıl kullanılır?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.65 2.65 0 1 1 4.3 2.3Q12 12.3 12 14m0 2.6v.1"/></svg><span>Nasıl kullanılır?</span></button>
+<button id="settings" title="Ayarlar" aria-label="Ayarlar"><svg><use href="#tune"/></svg></button>
+</header>
+<section id="stage" aria-label="Kamera ve sanal klavye">
+<video muted autoplay playsinline></video>
+<div id="board"></div>
+<div id="handles" hidden></div>
+<div id="tips"></div>
+<div id="bar"><span id="status" role="status">Kamera kapalı</span><span id="layout"><svg><use href="#keyboard"/></svg>Türkçe Q</span>
+<button hidden id="align">Hizala</button><button hidden id="stop" aria-label="Kamerayı kapat" title="Kamerayı kapat"><svg><use href="#camera"/><path d="M2 2l20 20"/></svg></button></div>
+<div id="intro">
+<button id="start"><svg><use href="#camera"/></svg><span>Kamerayı aç</span></button>
+<p id="hint">Masaya dokunarak yazmak için kamerayı aç.</p>
+</div>
+<div id="guide" hidden>Köşeleri masadaki yazma alanına sürükle.</div>
+</section>
+<section id="editor">
+<div class="tools"><h2>Metin</h2><span id="count">0 karakter</span>
+<button id="clear" title="Temizle" aria-label="Metni temizle"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q.1 2 2 2h7q1.9 0 2-2l1-13M10 10v7m4-7v7"/></svg></button>
+<button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg><span>Kopyala</span></button></div>
+<textarea rows="3" aria-label="Metin" placeholder="Yazdıkların burada görünecek…" spellcheck="false"></textarea>
+</section>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Kamera görüntüsü yalnızca cihazında işlenir.</footer>
+</main>
+<dialog id="info"><h2>Nasıl kullanılır?</h2>
+<ol><li>Kamerayı sabitle ve masaya hafif eğik, yukarıdan bakacak şekilde çevir. Ellerinin tamamı aydınlıkta ve kadrajda olsun.</li>
+<li>Kamerayı açıp <b>Hizala</b> düğmesine bas. Dört köşeyi yazacağın alana taşı ve <b>Bitti</b> ile kaydet. Görüntü tersse ayarlardan çevir.</li>
+<li>Bir veya iki işaret parmağınla mor işaretçiyi tuşun üzerine getir. Parmağını biraz kaldır, masaya kısa bir vuruş yapıp tekrar kaldır. Tek kamera hareketi tahmin eder, yanlış basarsa hassasiyeti azalt.</li>
+<li>Tuşlara ekrandan da basabilirsin. Yazdıklarını başka bir uygulamaya taşımak için <b>Kopyala</b> düğmesini kullan.</li></ol>
+<form method="dialog"><button>Tamam</button></form></dialog>
+<dialog id="prefs"><h2>Ayarlar</h2>
+<label>Kamera<select id="source"><option value="">Varsayılan kamera</option></select></label>
+<label>Yatay aynala<input type="checkbox" id="mirror"></label>
+<label>Dikey çevir<input type="checkbox" id="flip"></label>
+<label>Vuruş hassasiyeti<input type="range" min="1" max="10" id="sensitivity" value="5"></label>
+<label>Tuş saydamlığı<input type="range" min="10" max="80" id="alpha" value="42"></label>
+<button id="reset">Hizalamayı sıfırla</button>
+<form method="dialog"><button>Tamam</button></form></dialog>
+<div id="message" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>

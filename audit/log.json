@@ -13764,5 +13764,43 @@
     "text": "Instagram, TikTok ve YouTube yorumları önizlemede görünmüyor; bu siteler yorumları giriş yapmadan vermiyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T00:55",
+  "change": "Yeni uygulama Claude Klavye: boş masaya parmaklarınla vur, kamera görüp yazıya çevirsin.",
+  "scores": {
+   "Claude Klavye telefon": {
+    "before": 96,
+    "after": 98
+   }
+  },
+  "items": [
+   {
+    "app": "Claude Klavye",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Tık sesi kutucuğu parmakla dokunmak için küçüktü.",
+    "fix": "Büyütüldü."
+   },
+   {
+    "app": "Claude Klavye",
+    "sev": "warn",
+    "status": "open",
+    "text": "Kamera tam tepeden bakarsa parmağın masaya değdiği anlaşılmıyor; kamera eğik durmalı."
+   },
+   {
+    "app": "Claude Klavye",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek masada henüz denenmedi, isabeti sanal elle ölçüldü."
+   },
+   {
+    "app": "Hub",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda Harita arayüzünde bazı uygulamalar ekranın altından taşıyordu.",
+    "fix": "Sığmayınca sütunlara diziliyor."
+   }
+  ]
  }
 ]

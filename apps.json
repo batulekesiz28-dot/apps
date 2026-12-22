@@ -136,6 +136,14 @@
    "ai": true
   },
   {
+   "slug": "claude-klavye",
+   "name": "Claude Klavye",
+   "icon": "keys",
+   "color": "amber",
+   "desc": "Sanal klavye: boş masaya parmaklarınla vur, kamera görüp yazıya çevirir · Türkçe Q, kelime düzeltme",
+   "ai": true
+  },
+  {
    "slug": "toplanti",
    "name": "Toplantı",
    "icon": "video",

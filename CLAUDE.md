@@ -35,7 +35,7 @@ Kısa klasör yapısı (ayrıntı: aşağıdaki “Detaylı bilgi” dosyaları)
 - `index.html` — **hub** (galaksi masaüstü, tek dosya CSS+JS, ~2500 satır; `grep -n` ile çalış). Köprü `window.HUB` dosyanın sonunda → docs/HUB.md, docs/HUB-ADA.md, docs/HUB-PANELLER.md, docs/TEMA-RENK.md.
 - `ui/` — hub modülleri (`worlds`, `os`, `osx`, `day`, `soon`, `notify`, `tour`, `jarvis`, `tasi`). Arayüz dünyaları haritası `ui/CLAUDE.md`.
 - `shared/` — uygulamalara ortak: `skin.js` (tema), `motion.js` (hareket), `install.js` (her uygulama ayrı PWA), `cors.js` (dayanıklı çekici), `newswatch.js` (haber takibi) → docs/SHARED.md.
-- `apps/<slug>/` — uygulamalar (notlar, studylog, saat, denetci, oneriler, munazara, istatistik, haberler, izle, tasi, galeri, jarvis, yansit, toplanti, araba, kurulum, netlestir); büyüklerin haritası `apps/<slug>/CLAUDE.md`, liste docs/UYGULAMALAR.md. Jarvis çekirdeği `jarvis/` (`jarvis/CLAUDE.md`).
+- `apps/<slug>/` — uygulamalar (notlar, studylog, saat, denetci, oneriler, munazara, istatistik, haberler, izle, tasi, galeri, jarvis, yansit, toplanti, araba, kurulum, netlestir, claude-klavye); büyüklerin haritası `apps/<slug>/CLAUDE.md`, liste docs/UYGULAMALAR.md. Jarvis çekirdeği `jarvis/` (`jarvis/CLAUDE.md`).
 - `audit/` — denetim (`run.py`, `engine.js`, `states.js`, `log.json`, `ideas.json`) · `tools/` — exe başlatıcılar, push-relay vb. · `extensions/appshell-gom` — gömme eklentisi · `docs/` — ayrıntılı belgeler.
 - SAT Bank ve SAT Math ayrı repoda (`../sat-bank/`), `apps.json`'da `url` ile bağlı.
 - Giriş: Firebase Google girişi, sadece sahibi (batulekesiz28@gmail.com). Yerelde test için adrese `?local` ekle (giriş istemez).

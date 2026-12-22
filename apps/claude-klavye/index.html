@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Claude Klavye</title>
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../dudak/Geist-Variable.woff2) format('woff2')}
+:root{--bg:#FAFAFA;--card:#fff;--ink:#18181B;--ink2:#52525B;--ink3:#6E6E77;--line:rgba(0,0,0,.09);--hover:rgba(0,0,0,.05);--acc:#B4532F;--acc-ink:#fff;--font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+[data-theme=dark]{--bg:#0E0E10;--card:#18181B;--ink:#EDEDEF;--ink2:#B4B4BC;--ink3:#92929C;--line:rgba(255,255,255,.1);--hover:rgba(255,255,255,.07);--acc:#E58A68;--acc-ink:#1d0f09;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:10px}
+.app{height:100dvh;min-height:560px;max-width:1240px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:8px;min-height:40px}h1{flex:1;font-size:20px;font-weight:650;letter-spacing:-.02em}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:12px;font-size:14.5px;font-weight:550;transition:background .15s}.b:hover{background:var(--hover)}.b.ic{width:40px;padding:0}
+.b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b.pri{min-height:48px;padding:0 24px;font-size:16px;background:#E58A68;color:#1d0f09}.b.pri:hover{background:#EE9B7C}
+.stage{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#0c0c0e;color:#fff}
+.rot{position:absolute;inset:0;display:grid;place-items:center;transition:rotate .5s var(--ease)}.rot.t{rotate:180deg}
+.view{position:relative;transition:transform .5s var(--ease)}.view video,.view canvas{position:absolute;inset:0;width:100%;height:100%}.view canvas{touch-action:none}
+.st{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:18px;background:rgba(16,16,18,.78);font-size:14px;font-weight:500}
+.st i{flex:none;width:8px;height:8px;border-radius:50%;background:#9a9aa4}.st[data-k=ok] i{background:#4ADE80}.st[data-k=warn] i{background:#FACC15}.st[data-k=err] i{background:#F87171}
+.mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;overflow:auto}.mid svg{width:min(260px,60%);height:auto}
+.mid h2{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1.2}.mid p{max-width:440px;color:#c6c6ce;font-size:15px}
+.mid label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14.5px;color:#e4e4e8;cursor:pointer}.mid input{width:36px;height:36px;padding:6px;flex:none;accent-color:#E58A68}
+.bar{width:220px;height:4px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}.bar i{display:block;height:100%;width:30%;background:#E58A68;border-radius:2px;animation:kay 1.2s ease-in-out infinite alternate}@keyframes kay{to{translate:155px 0}}
+.out{flex:none;display:flex;flex-direction:column;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.sug{display:flex;gap:4px;min-height:40px;padding:6px 8px 0;overflow-x:auto;scrollbar-width:none}.sug button{flex:none;min-height:40px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink2)}.sug button:first-child{color:var(--ink);font-weight:600}.sug button:hover{background:var(--hover)}
+.row{display:flex;align-items:flex-end;gap:4px;padding:0 8px 8px}
+textarea{flex:1;min-width:0;height:92px;padding:6px 10px;border:0;background:none;resize:none;font-size:20px;line-height:1.45;outline-offset:-2px}textarea::placeholder{color:var(--ink3)}
+.pop{position:fixed;right:max(16px,calc((100vw - 1240px)/2 + 16px));top:64px;z-index:5;width:min(340px,calc(100vw - 32px));padding:8px 16px 14px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.3)}
+.pop .s{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:14.5px}.pop small{display:block;font-size:12.5px;color:var(--ink3);line-height:1.35}
+.pop select{max-width:180px;height:40px;padding:0 8px;border:0;border-radius:10px;background:var(--hover);font-size:14px}.pop option{background:var(--card);color:var(--ink)}.pop input[type=range]{width:140px;height:40px;accent-color:var(--acc)}.pop input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;padding:10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14.5px;z-index:9;max-width:calc(100vw - 32px)}
+@media (max-width:600px){.app{padding-top:10px;gap:10px}.mid h2{font-size:21px}textarea{height:78px;font-size:18px}.b.w span{display:none}.b.w{width:40px;padding:0}}
+@media (prefers-reduced-motion:reduce){.rot,.view{transition:none}.bar i{animation-duration:3s}}
+</style>
+<script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
+<script src="../../shared/skin.js?v=20261129b"></script>
+</head>
+<body>
+<main class="app">
+  <header class="top"><h1>Claude Klavye</h1>
+    <button class="b w" id="again" hidden aria-label="Yeniden yerleştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.500h4.500"/></svg><span>Yeniden yerleştir</span></button>
+    <button class="b ic" id="set" aria-label="Ayarlar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
+  <section class="stage" aria-label="Kamera ve klavye">
+    <div class="rot"><div class="view" hidden><video playsinline muted></video><canvas aria-label="Masadaki klavye"></canvas></div></div>
+    <div class="st" role="status" hidden><i></i><span></span></div>
+    <div class="mid" id="idle">
+      <svg viewBox="0 0 260 130" fill="none" stroke="#e4e4e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 116h220"/><path d="M58 116l-14-74h6l15 74" /><circle cx="50" cy="48" r="3" fill="#E58A68" stroke="#E58A68"/><path d="M54 51l54 61M54 50l128 60" stroke="#E58A68" stroke-dasharray="3 6"/><path d="M228 78c-18-2-32 4-44 14l-34 14c-5 2-8 8-3 9l26-3M150 108l-20 5c-5 1-5 3-2 3"/></svg>
+      <h2>Boş masa klavye olsun</h2>
+      <p>Kamera ellerini ve masayı eğik açıdan görsün. Laptop ekranını öne eğmek ya da telefonunu kamera yapmak yeter.</p>
+      <button class="b pri" id="go">Kamerayı aç</button>
+      <label><input type="checkbox" id="mic1"> Masadaki tık sesini de dinle, daha az hata yapar</label>
+      <p style="font-size:13px">Görüntü ve ses bu cihazdan çıkmaz.</p>
+    </div>
+    <div class="mid" id="load" hidden><p id="loadT">El tanıma yükleniyor…</p><div class="bar"><i></i></div></div>
+  </section>
+  <section class="out" aria-label="Yazı">
+    <div class="sug" aria-label="Kelime önerileri"></div>
+    <div class="row"><textarea id="txt" placeholder="Masaya yazdıkların burada" aria-label="Yazılan metin" spellcheck="false"></textarea>
+      <button class="b ic" id="clr" aria-label="Temizle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button>
+      <button class="b ic" id="copy" aria-label="Kopyala" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg></button></div>
+  </section>
+</main>
+<div class="pop" id="pop" role="dialog" aria-label="Ayarlar" hidden>
+  <label class="s">Kamera<select id="cam"></select></label>
+  <label class="s">Yazma şekli<select id="mode"><option value="10">On parmak</option><option value="2">İki parmak</option></select></label>
+  <label class="s">Kelime düzeltme<select id="lang"><option value="tr">Türkçe</option><option value="en">İngilizce</option><option value="">Kapalı</option></select></label>
+  <label class="s"><span>Hassasiyet<small>Kaçırıyorsa artır, kendi kendine yazıyorsa azalt</small></span><input type="range" id="sens" min="0.6" max="1.7" step="0.1"></label>
+  <label class="s"><span>Tık sesini dinle<small>Parmağın masaya değdiği an daha net anlaşılır</small></span><input type="checkbox" id="mic"></label>
+</div>
+<script type="module" src="uygulama.mjs?v=1"></script>
+</body>
+</html>

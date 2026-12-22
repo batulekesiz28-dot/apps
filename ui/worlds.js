@@ -767,6 +767,9 @@ const HR={
     // ekran kenarına sıkıştırılan zirveler (telefonda) üst üste binebiliyordu (Denetçi durum gezgini yakaladı): çakışanı aşağı kaydır
     {const B=T.el.map(e=>({e,x:parseFloat(e.style.left),y:parseFloat(e.style.top),w:e.offsetWidth||120,h:e.offsetHeight||36}));
       for(let k=0;k<6;k++){let moved=false;for(let i=0;i<B.length;i++)for(let j=0;j<i;j++){const a=B[i],b=B[j];if(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h){a.y=b.y+b.h+4;moved=true}}if(!moved)break}
+      // telefonda uygulama çoğalınca zirveler ekranın altından taşıyordu: sığmıyorsa bölge bölge sütunlara diz, satır aralığını ekrana göre seç
+      if(m&&B.some(b=>b.y+b.h>Hh-bot+30)){const cols=Math.max(2,Math.floor((W-16)/(pw+2))),cw=(W-16)/cols,ro=[];let r=-1,cc=0,g=null,gn=-1;B.forEach((b,i)=>{const gi=HR.list[i].gi;if(gi!==g){g=gi;gn++;cc=0}if(cc%cols===0)r++;ro.push([r,cc%cols,gn]);cc++});
+        const gap=many?30:0,rh=Math.max(38,Math.min(62,(Hh-top-bot-gap*(gn+1))/(r+1)));B.forEach((b,i)=>{const[rr,k,gg]=ro[i];b.x=8+k*cw+18+(prand(i+1)-.5)*Math.max(0,cw-b.w-6)*.5+Math.max(0,cw-b.w)/2;b.y=top+gap*(gg+1)+rr*rh+(prand(i+21)-.5)*Math.max(0,rh-b.h-8)+18;b.e.style.left=b.x+'px';T.pk[i].x=b.x})}
       B.forEach((b,i)=>{b.e.style.top=b.y+'px';T.pk[i].y=b.y})}
     root.querySelectorAll('.hr-l').forEach(el=>{const gi=+el.dataset.g,ys=T.pk.filter((_,i)=>HR.list[i].gi===gi).map(p=>p.y),cc=I.ctr[gi];if(!cc||!ys.length){el.hidden=true;return}
       // adın yeri: zirve etiketlerinin gerçek kapladığı alanın ortası

@@ -5,9 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-23 (Dudak, kararsız okumalar)
-**Son commit:** Dudak — 517 kliple Hazır TR, konuşma hızına göre eşleştirme ve yeni örnekle bekleyen kişisel sözleri tekrar deneme. 192 klipte kararsız 38 → 27, yanlış 5 → 2. Ayrıntılar apps/dudak/CLAUDE.md içinde.
-- **Açık:** Hazır TR 10 ifadeyle sınırlı. Ayrı 240 klipte kararsız 56 → 41, yanlış 3 → 4. Gerçek kullanıcı kamerası denenmedi.
+**Son güncelleme:** 2026-12-23 (Toplantı: çizim sohbetin üstünde; ek 116)
+**Son commit:** Toplantı — çizim çizdiğin yerde (en yakın mesaja tutturulur) kalır, çizen de oynarken görür, balon zemini yok, ⋯ menüsünden gizlenir. Harita ek 116, test `cizim.js`.
+- **Açık:** Gerçek telefonda denenmedi. Eski sürümde kalan kişi çizimi eskisi gibi ayrı satırda görür. Çizimi gizleyene bildirimi yine gelir.
+**Önceki commit:** Dudak — 517 kliple Hazır TR, konuşma hızına göre eşleştirme ve yeni örnekle bekleyen kişisel sözleri tekrar deneme. 192 klipte kararsız 38 → 27, yanlış 5 → 2. Ayrıntılar apps/dudak/CLAUDE.md içinde.
+- **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
 **Önceki commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu (su/kar da balonla iner), ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
 - **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
 **Önceki commit:** Akıcılık — Toplantı'da canlı arka plan telefonda ayrı iş parçacığında, sohbet listesi parça parça çizilir, efekt hızı kendini ayarlar; hub galaksisi telefonda daha ucuz. Harita ek 114, ölçüm `audit/tp-test/perf-tel.js`, test `akici.js`.
@@ -16,8 +18,6 @@
 - **Açık:** Gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — geçici sohbet ayrı boş ekran, kapatınca hepsi iki tarafta silinir, telefonda yukarı çek; Zippo küçük ve ortadan yakar. Harita ek 112.
 - **Açık:** Gerçek telefonda denenmedi.
-**Önceki commit:** Toplantı — kişisel Zippo (19 model, renk, yazı), tek silme efekti yakma, basılı tutunca sahne sabit, balonlar ışık/kütle/dalga ile sahnenin parçası, yazılar net. Harita ek 111.
-- **Açık:** Gerçek telefonda denenmedi (canlıda).
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

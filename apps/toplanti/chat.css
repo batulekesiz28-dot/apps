@@ -16,7 +16,7 @@
 
 /* mesaj listesi */
 .ch-lw{position:relative;flex:1;min-height:0;display:flex}
-.ch-list{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:14px 14px 8px;display:flex;flex-direction:column}
+.ch-list{flex:1;min-width:0;overflow:hidden auto;overscroll-behavior:contain;padding:14px 14px 8px;display:flex;flex-direction:column}
 .ch-list>:first-child{margin-top:auto}
 .ch-day{display:flex;justify-content:center;margin:14px 0 10px;position:sticky;top:0;z-index:1;pointer-events:none}
 .ch-day span{padding:4px 12px;border-radius:99px;background:rgba(30,32,41,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;font-weight:500;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1109,9 +1109,16 @@ html[data-motion=off] .ch-gsk i{animation:none}
 .vn-pl.ok>svg:first-child{scale:1.12;transition:scale .18s}
 .ch-m.vnm:not(.big,.gm,.fm,.drw,.gmm) .ch-b{outline:1.5px dashed color-mix(in srgb,currentColor 34%,transparent);outline-offset:-1.5px}
 /* çizim mesajı: balonsuz */
-.ch-m.drw .ch-b{background:none!important;box-shadow:none!important;border:0!important;padding:4px 2px;outline:0}.ch-m.drw .ch-b::before,.ch-m.drw .ch-b::after{display:none}
+/* balonsuz: balon rengi/geçişi (look.css data-lk-bb) çizimi fotoğraf gibi gösteriyordu → üç kat .drw ile onların üstünde. --czi: “mürekkep” sohbetin yazı rengi */
+.ch-m.drw{--czi:var(--ink)}.ch-m.drw.drw.drw .ch-b{--ink:var(--czi)!important;color:var(--czi)!important;background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:4px 2px;outline:0}.ch-m.drw .ch-b::before,.ch-m.drw .ch-b::after{display:none}
 .ch-m.drw .ch-meta{position:static;display:flex;justify-content:flex-end;color:var(--ink2);opacity:.9}
 .cz{display:block;max-width:100%;cursor:pointer;color:var(--ink)}.cz svg{display:block;width:100%;height:100%;overflow:visible}
+.cz .h{stroke:transparent;stroke-width:22;pointer-events:stroke}
+/* sohbetin üstünde duran çizim (cizim.js lay): satırı yer kaplamaz, sadece çizgisi tıklanır */
+.ch-m.drw.at{height:0;margin:0;gap:0;z-index:2;pointer-events:none}.ch-m.drw.at .ch-bw{position:absolute;width:max-content;max-width:none}.ch-m.drw.drw.drw.at .ch-b{padding:0;min-width:0;min-height:0;line-height:0}
+.ch-m.drw.at :is(.ch-av,.ch-n,.ch-meta,.ch-act){display:none}.ch-m.drw.at .cz{max-width:none;cursor:default}.ch-m.drw.at .cz :is(path,.h){cursor:pointer}.ch-m.drw.at .cz path:not(.h){pointer-events:none}.ch-m.drw.at .ch-re{pointer-events:auto;line-height:normal}
+.ch-m.drw.sel .cz{outline:2px dashed var(--acc);outline-offset:4px;border-radius:8px}
+.ch-m.drw.at.far{height:auto;justify-content:center;margin:6px 0}.cz-far{pointer-events:auto;height:40px;padding:0 14px;border-radius:20px;font-size:13px;color:var(--ink2)}.cz-far:hover{background:var(--sf2)}
 .cz-ui{position:absolute;inset:0;z-index:20;touch-action:none;user-select:none;-webkit-user-select:none}
 .cz-s{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;background:color-mix(in srgb,var(--bg) 42%,transparent)}
 .cz-h{position:absolute;left:0;right:0;top:38%;margin:0;text-align:center;font-size:17px;font-weight:600;color:var(--ink);pointer-events:none;text-shadow:0 1px 6px var(--bg)}

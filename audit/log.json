@@ -13663,5 +13663,38 @@
     "text": "Hazır TR yalnızca 10 ifadeyi tanır. Ayrı 240 klipte kararsız sonuçlar 56’dan 41’e inerken yanlışlar 3’ten 4’e çıktı. Gerçek kullanıcı kamerası denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T00:22",
+  "change": "Toplantı: çizimler artık sohbette çizdiğin yerde kalıyor, çizen de oynarken görüyor, isteyen gizleyebiliyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Kendi çizimin renkli kutu içinde fotoğraf gibi duruyordu ve çizilirken oynamıyordu.",
+    "fix": "Kutu kalktı, çizen de sırayla çizilirken görüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Çizim nereye çizilirse çizilsin ayrı mesaj olarak en alta gidiyordu.",
+    "fix": "Çizdiğin yerde, en yakın mesajla birlikte duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Çizimleri görmek istemeyen kapatamıyordu.",
+    "fix": "Sohbetteki ⋯ menüsüne Çizimleri gizle eklendi."
+   }
+  ]
  }
 ]

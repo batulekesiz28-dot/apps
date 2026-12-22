@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.23.01',d:'23 Aralık 2026',t:'✏️ Sohbetin istediğin yerine çiz',items:[
+      ['✏️','Çizdiğin yerde kalıyor','Bir mesajı daire içine al, yanına ok çiz. Çizim o mesajla birlikte kayar, karşı tarafta da aynı mesajın üstünde çıkar.'],
+      ['🎞️','Sen de çizilirken görüyorsun','Kendi çizimin de çizildiği sırayla oynuyor. Arkasındaki renkli kutu kalktı, artık fotoğraf gibi durmuyor. Çizgiye dokununca yeniden oynar.'],
+      ['🙈','Çizimleri gizle','Sohbette ⋯ menüsünden çizimleri kapatabilirsin. Sadece sende gizlenir.']]},
     {v:'2026.12.22.07',d:'22 Aralık 2026',t:'🌧️ Su ve kar mesajla birlikte iniyor',items:[
       ['🌧️','Havada asılı kalmıyor','Mesaj silinince üsttekiler inerken balonun üstündeki yağmur suyu ve kar artık onunla birlikte iniyor.']]},
     {v:'2026.12.22.06',d:'22 Aralık 2026',t:'🫧 Titreme bitti, önizlemeler büyüyor',items:[

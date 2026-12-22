@@ -408,7 +408,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261222h">
+<link rel="stylesheet" href="chat.css?v=20261223a">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
@@ -448,15 +448,15 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="look.js?v=20261222i"></script>
 <script src="bubfx.js?v=20261222i"></script>
 <script src="zippo.js?v=20261222e"></script>
-<script src="news.js?v=20261222i"></script>
+<script src="news.js?v=20261223a"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
 <script src="draftfx.js?v=20261222i"></script>
 <script src="kilit.js?v=20261222a"></script>
 <script src="sosyal.js?v=20261222a"></script>
-<script src="cizim.js?v=20261222a"></script>
-<script src="chat.js?v=20261222h"></script>
+<script src="cizim.js?v=20261223a"></script>
+<script src="chat.js?v=20261223a"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -491,7 +491,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;
-  const K='theme ui look zippo sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv tpm vtx lkt mhs ray hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
+  const K='theme ui look zippo sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv czoff tpm vtx lkt mhs ray hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
   let later=false;const re=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload()};
   document.addEventListener('visibilitychange',()=>{if(later)re()});
   PrefSync.start({name:'toplanti',keys:K,strip:{'toplanti:cfg':['mic','cam','spk']},

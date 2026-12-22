@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.03',d:'22 Aralık 2026',t:'👻 Geçici sohbet Instagram’daki gibi',items:[
+      ['👻','Kapatınca hepsi yok olur','Geçici sohbet açılınca boş, karanlık bir ekran gelir. Kapattığın an orada yazılanların hepsi iki tarafta da silinir, eski sohbetin geri gelir.'],
+      ['☝️','Yukarı çek','Telefonda sohbetin en altındayken yukarı çek, halka dolunca bırak: geçici sohbet açılır ya da kapanır.'],
+      ['🔥','Zippo küçüldü','Çakmak artık daha küçük ve mesajı tam ortasından yakıyor.']]},
     {v:'2026.12.22.02',d:'22 Aralık 2026',t:'🔥 Kendi Zippo’n ve canlı balonlar',items:[
       ['🔥','Kendi Zippo’n','Ayarlar → Kişiselleştir → Şekil → Zippo’n: 19 model (kurukafa, iskelet, aslan, kaplan, kurt, kartal arması, motor kulübü…), gövde, kazıma ve alev rengi, üstüne kendi yazın. Çakmağa dokun, yansın.'],
       ['🗑️','Silinen mesaj yanar','Herkesten sildiğin mesajı artık hep senin çakmağın yakar. Karşı taraf da senin çakmağını görür.'],

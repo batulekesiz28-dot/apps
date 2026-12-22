@@ -20,7 +20,7 @@ const R=[
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],
  ['💬','Sohbet',[
   ['Şifreli grup','Yeni grup penceresinde “Şifre koy” ya da Grup bilgisi → Şifre. Şifreyi bilmeyen mesajları göremez ve yazamaz; şifreyi sen söylersin. Grup adı, fotoğrafı, tepkiler ve aramalar şifrelenmez. Şifre unutulursa eski mesajlar geri gelmez.'],
-  ['Geçici sohbet','+ → Geçici (ya da /gecici). Açıkken yazılanlar, görülüp sohbetten çıkınca iki tarafta da silinir. Kapatana kadar sürer. Ekran görüntüsünü engellemez.'],
+  ['Geçici sohbet','+ → Geçici (ya da /gecici). Boş bir ekran açılır; kapatınca orada yazılanların hepsi iki tarafta da silinir, eski sohbetin geri gelir. Telefonda en alttayken yukarı çekerek de açıp kapatırsın. Ekran görüntüsünü engellemez.'],
   ['Çizim','+ → Çiz: sohbetin üstüne çiz, renk ve kalınlık seç, gönder. Gelen çizime dokununca yeniden çizilir.'],
   ['Favori videolar','+ → Favoriler. Bağlantı yapıştır ya da dosya seç; sohbetteki videoya basılı tutup da ekleyebilirsin. Dosyalar yalnız bu cihazda durur.'],
   ['Yardımcı ve toplu mesaj','Ana ekranda “Yardımcı” (Ctrl+J): grup kur, engelle, mesaj yaz, ara, sessize al, arka plan değiştir… İnternete bir şey göndermez, komutları bu cihazda anlar. “Toplu mesaj” seçtiklerine ayrı ayrı yollar.'],

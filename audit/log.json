@@ -13454,5 +13454,34 @@
     "text": "Yeni balon tepkileri ve Zippo gerçek telefonda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T17:55",
+  "change": "Toplantı: geçici sohbet Instagram'daki gibi — açınca boş ekran gelir, kapatınca yazılanların hepsi iki tarafta da silinir; telefonda yukarı çekerek açılır. Zippo küçüldü ve mesajı ortasından yakıyor.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Geçici sohbet kapatılınca görülmemiş mesajlar kalıyordu.",
+    "fix": "Kapatınca hepsi iki tarafta da siliniyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Karşı tarafın yazdıkları sunucudan ancak onun uygulaması açıkken silinir; ekranda ise hemen kaybolur."
+   }
+  ]
  }
 ]

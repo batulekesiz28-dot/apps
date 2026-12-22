@@ -5,16 +5,17 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-22 (Toplantı: Zippo'n, sabit galaksi, gerçekçi balonlar, net yazı; ek 111)
-**Son commit:** Toplantı — kişisel Zippo (19 model, renk, yazı), tek silme efekti yakma, basılı tutunca sahne sabit, balonlar ışık/kütle/dalga ile sahnenin parçası, yazılar net. Harita ek 111.
-- **Açık (bu iş):** Gerçek telefonda denenmedi. `claude/tender-clarke-0aw063` dalında; main'e alınınca yayına girer.
+**Son güncelleme:** 2026-12-22 (Toplantı: geçici sohbet Instagram gibi, küçük Zippo; ek 112)
+**Son commit:** Toplantı — geçici sohbet ayrı boş ekran, kapatınca hepsi iki tarafta silinir, telefonda yukarı çek; Zippo küçük ve ortadan yakar. Harita ek 112.
+- **Açık:** Gerçek telefonda denenmedi.
+**Önceki commit:** Toplantı — kişisel Zippo (19 model, renk, yazı), tek silme efekti yakma, basılı tutunca sahne sabit, balonlar ışık/kütle/dalga ile sahnenin parçası, yazılar net. Harita ek 111.
+- **Açık:** Gerçek telefonda denenmedi (canlıda).
 **Önceki commit:** Toplantı — şifreli grup, geçici sohbet, çizim, yardımcı, toplu mesaj, favori/sosyal video, arka planı izle, yağmurlu cam, bildirimden yanıt; + menüsü ve profil kartı yenilendi. Harita ek 110.
 - **Açık:** TikTok/Instagram gömmeleri ve bildirimden yanıt gerçek ağda/telefonda denenmedi (bulutta kapalı). Şifreli grubun aramaları ayrıca şifreli değil. Gerçek WhatsApp tarzı bildirim için Android sarmalayıcı (FCM + MessagingStyle) gerekir — yapılmadı.
 **Önceki commit:** Dudak — 10 hazır Türkçe ifade, kişisel görsel örnekler ve İngilizce aday sıralama. Ölçümler apps/dudak/CLAUDE.md içinde.
 - **Açık:** Liste dışı sözcükler karışabilir. Serbest Türkçe için mikrofon gerekir. Gerçek kullanıcı kamerası ve mikrofonu ölçülmedi.
 **Önceki commit:** Dudak — konuşurken görüntü işleme, hızlı algılama, kişisel düzeltmeler. Telefon ve bilgisayar 100. Ölçümler apps/dudak/CLAUDE.md içinde.
 **Önceki commit:** Toplantı — uzay çekimi sadece basılı tutunca, uç daha çok uzuyor (ek 109d).
-**Önceki commit:** Toplantı — uzay sahnelerinde gelgit uzaması (bubfx `tide/arm/orbit`, ek 109c).
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

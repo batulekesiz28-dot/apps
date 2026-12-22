@@ -1089,7 +1089,13 @@ html[data-motion=off] .ch-gsk i{animation:none}
 /* geçici sohbet */
 .vn-b{display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.4;color:var(--ink2);background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
 .vn-b svg.i{width:20px;height:20px;flex:none;color:var(--ink)}.vn-b span{flex:1;min-width:0}.vn-b b{color:var(--ink);font-weight:600;margin-right:4px}.vn-b .lnk{flex:none;min-height:32px;padding:0 6px}
-.ch-van .ch-list{background:rgba(0,0,0,.34)}html.lk-light .ch-van .ch-list{background:rgba(20,22,40,.1)}
+.ch-van .ch-lw{background:rgba(0,0,0,.62)}html.lk-light .ch-van .ch-lw{background:rgba(20,22,40,.14)}
+.vn-e b{margin-top:14px}.vn-e p{max-width:300px}.vn-g{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink)}.vn-g svg.i{width:34px;height:34px}
+/* yukarı çekince dolan halka */
+.vn-pl{position:absolute;left:0;right:0;bottom:12px;display:grid;justify-items:center;gap:6px;color:var(--ink);font-size:12.5px;pointer-events:none;z-index:4}
+.vn-pl>*{grid-column:1}.vn-pl>svg:first-child{grid-row:1;width:40px;height:40px;rotate:-90deg}.vn-pl>svg.i{grid-row:1;align-self:center;width:20px;height:20px}
+.vn-pl circle{fill:none;stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:2.4}.vn-pl circle+circle{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:var(--p,0) 200}
+.vn-pl.ok>svg:first-child{scale:1.12;transition:scale .18s}
 .ch-m.vnm:not(.big,.gm,.fm,.drw,.gmm) .ch-b{outline:1.5px dashed color-mix(in srgb,currentColor 34%,transparent);outline-offset:-1.5px}
 /* çizim mesajı: balonsuz */
 .ch-m.drw .ch-b{background:none!important;box-shadow:none!important;border:0!important;padding:4px 2px;outline:0}.ch-m.drw .ch-b::before,.ch-m.drw .ch-b::after{display:none}

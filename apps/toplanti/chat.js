@@ -150,7 +150,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   let saveT=0;const dirty=new Set();function save(s){dirty.add(s);clearTimeout(saveT);saveT=setTimeout(()=>{dirty.forEach(s=>{const l=list(s).filter(m=>!m.pend&&!m.dc&&!vnAt(s,m.at)).slice(-80);put('toplanti:msgs:'+s.code,l);
     const last=l[l.length-1];if(last&&roomOf(s.code))track(s.code,{at:Math.max(roomOf(s.code)?.at||0,last.at)})});dirty.clear()},400)}
   /* herkesten silinen (x) hiç görünmez — “Bu mesaj silindi” yok (2026-12-08m, kullanıcı isteği) */
-  const list=s=>lkShut(s)?[]:[...s.msgs.values()].filter(m=>!m.x&&!lkFake(s,m)&&(isDM(s.code)||!skHide(s,m))&&!(m.u!==uid&&P()?.isBlk?.(m.u))).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
+  const list=s=>lkShut(s)?[]:[...s.msgs.values()].filter(m=>!m.x&&!vnEnd(s,m.at)&&!lkFake(s,m)&&(isDM(s.code)||!skHide(s,m))&&!(m.u!==uid&&P()?.isBlk?.(m.u))).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
   const nameOf=m=>P()?.nameOf?.(m.u)||m.n||'Misafir';
   /* gruptan atılan (K) kişi üstteki profil şeridinden, üye listesinden, “X, Y ve sen”den de düşer (kullanıcı 2026-12-12) */
   const people=s=>{const n=new Map(),B=s.ban||(s.ban=new Map(get('toplanti:ban:'+s.code,[]))),out=k=>k!==ADMU&&!!B.get(k)?.on;for(const m of list(s))if(!mine(m.u)&&m.n&&!m.dc&&!out(m.u))n.set(m.u,nameOf(m));for(const[k,v]of s.seen)if(!mine(k)&&v.n&&!n.has(k)&&!out(k))n.set(k,P()?.nameOf?.(k)||v.n);return[...n]};
@@ -621,7 +621,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;lkPaint(s);vnPaint(s);
     /* mesajdan yazı seçerken liste yeniden çizilmesin (seçim kaybolup kopyalanamıyordu) — seçim bitince çizilir */
     const sel=getSelection();if(!force&&sel&&!sel.isCollapsed&&sel.anchorNode&&L.contains(sel.anchorNode)){V.selWait=1;return}V.selWait=0;if(!force&&(V.pd&&Date.now()-V.pd<1500||V.dz&&Date.now()<V.dz)){V.pdWait=1;return}V.pdWait=0;V.mrx=mentRx(s);pinBar(s);
-    const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<24,l=list(s).filter(m=>!hd.has(m.id));let h='',pd='';
+    const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<24,vn=vnOn(s),l=vnView(s,list(s).filter(m=>!hd.has(m.id)));let h='',pd='';
     /* WhatsApp gibi: sadece son V.win (50) mesaj çizilir; yukarı kaydırınca 50 daha (older) */
     const off=Math.max(0,l.length-(V.win||(V.win=50)));
     try{if(s.code!==CL&&typeof Recap!=='undefined')Recap.seen(s.code,l)}catch{} /* 💬 konu algılama (recap.js) */
@@ -638,7 +638,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       const ar=ra.get(m.id);if(ar)h+=`<button type="button" class="ch-ra${mine(m.u)?' me':''}" data-ch="minfo" data-id="${m.id}" aria-label="Görenler: ${esc(ar.map(x=>x[1]).join(', '))}" title="${esc(ar.map(([,n,t])=>n+' · '+when(t)).join('\n'))}">${ar.slice(0,6).map(([k,n])=>avatar(n,k,k)).join('')}${ar.length>6?`<i>+${ar.length-6}</i>`:''}</button>`});
     /* yazıyor balonu: kimin yazdığı (fotoğraf + grupta ad) görünür; balon her çizimde YENİDEN KURULMAZ (animasyon her seferinde baştan
        başlayıp takılıyordu) — aynı kişilerse eski düğüm yerinde kalır, değilse noktalar saate göre aynı evreden devam eder */
-    if(off>0||s.more)h=`<div class="ch-older" data-ch="older" role="button" tabindex="0"><i aria-hidden="true"></i>Daha eski mesajlar</div>`+h;
+    if(off>0||s.more&&!vn)h=`<div class="ch-older" data-ch="older" role="button" tabindex="0"><i aria-hidden="true"></i>Daha eski mesajlar</div>`+h;
     const tyk=[...s.ty].filter(([k,t])=>Date.now()-t<6000).map(([k])=>k),tys=tyk.map(k=>tyName(s,k)),tyKey=tyk.join(',');
     const ph=-(Date.now()%1200);let tyh='';if(tyk.length)tyh=`<div class="ch-m ot first last ch-tyb" data-k="${esc(tyKey)}"><div class="ch-av ch-tya">${tyk.slice(0,3).map((k,i)=>avatar(tys[i],k,k)).join('')}</div><div class="ch-bw">${!dm?`<div class="ch-n ch-tyn" role="button" tabindex="0" data-u="${esc(tyk[0])}" style="color:${nameCol(tyk[0])}">${esc(tys.length>2?tys.slice(0,2).join(', ')+` +${tys.length-2}`:tys.join(', '))}</div>`:''}<div class="ch-b"><span class="ch-dots" aria-label="${esc(tys.join(', '))} yazıyor" style="--ph:${ph}ms"><i></i><i></i><i></i></span></div></div></div>`;
     let anc=null;if(!atEnd&&!force&&L.firstElementChild){const r0=L.getBoundingClientRect().top;for(const e of L.querySelectorAll('.ch-m[data-id]')){const t=e.getBoundingClientRect().top-r0;if(t>=-4){anc=[e.dataset.id,t];break}}}
@@ -648,7 +648,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(mo&&!same)$$('.ch-m[data-id]',L).forEach(e=>pre.set(e.dataset.id,{re:new Set($$('.ch-re button',e).map(b=>b.dataset.e+'|'+b.textContent)),st:$('.ch-st',e)?.outerHTML||''}));
     if(same){if(oty&&oty.dataset.k===tyKey&&tyk.length){}else{oty?.remove();if(tyh)L.insertAdjacentHTML('beforeend',tyh)}}
     else{const pk=lkPark();V.lastH=l.length?h:'';const keep=oty&&tyk.length&&oty.dataset.k===tyKey?oty:null;
-      L.innerHTML=l.length?h+(keep?'':tyh):(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
+      L.innerHTML=l.length?h+(keep?'':tyh):vn?vnHTML():(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
     if(V.sel)$$('.ch-m[data-id]',L).forEach(e=>e.classList.toggle('sel',V.sel.has(e.dataset.id)));
     agWake(L,s.code);if(typeof Cizim!=='undefined')Cizim.wake(L);
     if(window.War)War.decorate(s.code,L);
@@ -672,10 +672,10 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(L.scrollHeight-L.scrollTop-L.clientHeight<120)markRead(V.code);
     paintHead();clearTimeout(V.tyT);if(tys.length)V.tyT=setTimeout(()=>sched(V.code),1500)}
   /* yukarı kaydırınca: önce yüklü mesajlardan 50 daha göster, hepsi gösterildiyse sunucudan 200 daha iste */
-  function older(click){const s=R.get(V.code);if(!s||Date.now()-(V.oldT||0)<300)return;V.oldT=Date.now();const n=list(s).length;
+  function older(click){const s=R.get(V.code);if(!s||Date.now()-(V.oldT||0)<300)return;V.oldT=Date.now();const n=vnView(s,list(s)).length;if(vnOn(s)&&n<=(V.win||50))return;
     if((V.win||50)<n){V.win=(V.win||50)+50;paint(false)}else if(s.more&&s.un){V.win=(V.win||50)+50;watch(V.code,(s.lim||300)+200)}}
   /* ilk mesaja git (2026-12-22): sohbetin başına kadar yükler (500'er), sonra ilk mesajı ortada gösterir */
-  function goFirst(){const code=V.code,s=R.get(code);if(!s)return;let n=0,last=-1,still=0;const end=()=>{const hd=hidOf(code),l=list(s).filter(m=>!hd.has(m.id));if(!l.length){toast('Bu sohbette henüz mesaj yok');return}
+  function goFirst(){const code=V.code,s=R.get(code);if(!s)return;if(vnOn(s)){toast('Önce geçici sohbeti kapat');return}let n=0,last=-1,still=0;const end=()=>{const hd=hidOf(code),l=list(s).filter(m=>!hd.has(m.id));if(!l.length){toast('Bu sohbette henüz mesaj yok');return}
         V.win=l.length+5;V.oldT=Date.now()+1200;paint(true);jumpTo(l[0].id,true);toast('İlk mesaj · '+new Date(l[0].at).toLocaleDateString('tr',{day:'numeric',month:'long',year:'numeric'}),'En sona dön',()=>{if(V.code===code){V.win=50;V.toEnd=1;paint(true)}})};
     const step=()=>{if(V.code!==code)return;if(!s.more||s.lim>=8000||still>25){end();return}if(s.loaded&&s.msgs.size!==last){last=s.msgs.size;still=0;if(!n++)toast('İlk mesaja gidiliyor…');s.more=false;watch(code,s.lim+500);s.more=true;s.fw=s.lim}else still++;setTimeout(step,200)};
     if(s.more)step();else end()}
@@ -745,6 +745,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const nm=$('.ch-nm',host);nm?.addEventListener('submit',e=>{e.preventDefault();const v=$('input',nm).value.trim();if(!v){$('input',nm).focus();return}C.name=v;put('toplanti:name',v);nm.remove();V.el.f.hidden=false;ta.focus()});
     V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);if(L.scrollTop<160)older();if(!POP?.matches('.ch-gp,.ch-ep')&&Date.now()-(V.kp||0)>400&&Date.now()-(V.us||0)<700)closePop()},{passive:true});
     /* menü sadece KULLANICI kaydırınca kapanır (2026-12-12, kullanıcı: “biri mesaj atınca açık olan kapanmasın”) — yeni mesajla en alta kendiliğinden kayma menüyü kapatmaz */
+    vnPull(V.el.list);
     {const us=()=>{V.us=Date.now()};['wheel','touchmove'].forEach(ev=>V.el.list.addEventListener(ev,us,{passive:true}));V.el.list.addEventListener('pointerdown',e=>{if(e.target===V.el.list)us()},{passive:true});V.el.list.addEventListener('keydown',us)}
     V.att=[];V.sel=null;V.el.selb=$('.ch-selb',host);lookApply();vcWatch(code);
     V.toEnd=1;paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
@@ -987,13 +988,13 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
   /* yanma (2026-12-21, Zippo ile): ateş alevin değdiği noktadan (o.ix, alt kenar) elips hâlinde yayılır — yanlara daha hızlı, yukarı doğru; kenarda kor çizgisi */
   function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1600,900+r.height*5+r.width*.5),T0=performance.now(),P=[],C1=o.F?.[2][1]||'#ff7a2f',C2=o.F?.[2][2]||'#ffd23f';let hid=0; /* o.F: çakmağın alev rengi */
-    const rad=Math.min(18,r.height/2),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ix=(o.ix??.5)*r.width,cy=r.height+6,RY=r.height+16,RX=Math.max(Math.max(ix,r.width-ix)+26,RY*2.2);
+    const rad=Math.min(18,r.height/2),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ix=(o.ix??.5)*r.width,cy=Math.max(r.height*.6,r.height-24),RY=(Math.max(cy,r.height-cy)+8)*1.45,RX=Math.max((Math.max(ix,r.width-ix)+10)*1.42,RY*1.3); /* 2026-12-22b: ateş balonun ORTASINDA delik açar, dört yana büyür */
     const edge=(x,t)=>Math.sin(x*.09+t*.006)*3.2+Math.sin(x*.31-t*.011)*1.8+Math.sin(x*.023+1.7)*4;
     const f=now=>{const t=now-T0,p=Math.min(1,t/D),e=ease(p),ry=Math.max(.01,e*RY),rx=Math.max(.01,e*RX),fade=Math.min(1,(1-p)/.18),k=Math.max(0,(ry-2)/(ry+7))*100;
       el.style.webkitMaskImage=el.style.maskImage=`radial-gradient(${rx+7}px ${ry+7}px at ${ix}px ${cy}px,transparent ${k.toFixed(1)}%,#000 100%)`;
       c.clearRect(0,0,W,H);c.globalCompositeOperation='source-over';
       if(p<1){c.save();c.beginPath();c.roundRect(pad-2,pad-2,r.width+4,r.height+4,rad+2);c.clip();c.globalAlpha=fade;const wb=Math.min(1,ry/12),pts=[];
-        c.beginPath();for(let a=0;a<=40;a++){const th=Math.PI+a/40*Math.PI,x=ix+Math.cos(th)*rx,y=cy+Math.sin(th)*ry+edge(x,t)*wb;c.lineTo(pad+x,pad+y);if(x>0&&x<r.width&&y>0&&y<r.height)pts.push([pad+x,pad+y])}
+        c.beginPath();for(let a=0;a<=72;a++){const th=a/72*Math.PI*2,x=ix+Math.cos(th)*rx,y=cy+Math.sin(th)*ry+edge(x,t)*wb;c.lineTo(pad+x,pad+y);if(x>0&&x<r.width&&y>0&&y<r.height)pts.push([pad+x,pad+y])}
         /* düz 2B (2026-12-21b): parlama/gölge yok — koyu yanık kenar + turuncu bant + sarı iç çizgi */
         c.lineCap='round';c.lineJoin='round';c.strokeStyle='#3a2a22';c.lineWidth=8;c.stroke();c.strokeStyle=C1;c.lineWidth=4.5;c.stroke();c.strokeStyle=C2;c.lineWidth=1.8;c.stroke();c.restore();
         if(pts.length)for(let i=0,n=Math.round(3*fade+.4);i<n;i++){const [x,y]=pts[Math.random()*pts.length|0];P.push({x,y,vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.5+Math.random()*.6,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
@@ -1230,19 +1231,44 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       <small>${on?'Herkesten yeni şifre istenir; eski mesajlar okunmaya devam eder.':'Bundan sonra yazılanlar şifrelenir ve sadece şifreyi bilen görür. Daha önce yazılanlar şifresiz kalır.'} Şifreyi unutursan geri getiremeyiz.</small><button class="btn pri">Kaydet</button>${on?'<button type="button" class="lnk" data-lkoff>Şifreyi kaldır</button>':''}</form>`,anchor,'ch-pfp',false);
     const f=$('form',p);setTimeout(()=>f.p.focus(),30);$('[data-lkoff]',f)?.addEventListener('click',()=>{closePop();lockSet(code,'').then(ok=>ok&&toast('🔓 Şifre kaldırıldı — yeni mesajlar şifresiz'))});
     f.addEventListener('submit',e=>{e.preventDefault();const v=f.p.value.trim();if(v.length<4){toast('Şifre en az 4 harf olsun');f.p.focus();return}closePop();lockSet(code,v).then(ok=>{if(ok){toast('🔒 Şifre kondu — üyelere sen söyle','Şifreyi kopyala',()=>copyText(v,'Şifre kopyalandı'));try{GI?.()}catch{}}})})}
-  /* 👻 geçici sohbet (Instagram “vanish mode”): V kontrol mesajı açar/kapatır; açıkken yazılanlar görülüp sohbetten çıkılınca silinir —
-     alıcı kendi cihazında gizler, gönderen buluttan siler (hiç görülmezse 24 saat sonra). Aralık listesi toplanti:van:<kod> [[zaman,açık,mid,ad]]. */
+  /* 👻 geçici sohbet (Instagram “vanish mode”): V kontrol mesajı açar/kapatır. 2026-12-22b (kullanıcı: “Instagram'daki gibi olacak, kapatınca yazıların hepsi yok olacak”):
+     açıkken AYRI, boş bir ekran (eski mesajlar görünmez, `vnView`); KAPATINCA o sırada yazılanların HEPSİ iki tarafta da anında yok olur — görülmüş olması gerekmez
+     (`vnEnd` → `list()` hiç vermez, herkes kendi yazdığını buluttan siler). Açık bırakıp sohbetten/sayfadan çıkınca: kendi yazdıkların + okudukların sende kaybolur,
+     buluttan karşı taraf görünce (hiç görülmezse 24 saat sonra) silinir. Aralık listesi toplanti:van:<kod> [[zaman,açık,mid,ad]]. Aç/kapa: menü, /gecici, telefonda en altta yukarı çek. */
   const vnOf=s=>s.vn||(s.vn=(a=>Array.isArray(a)?a:[])(get('toplanti:van:'+s.code,[]))),vnOn=s=>{const a=vnOf(s);return!!a.length&&a[a.length-1][1]===1};
   const vnAt=(s,at)=>{const a=vnOf(s);if(!a.length)return false;let on=0;for(const x of a){if(x[0]>at)break;on=x[1]}return on===1};
-  function vnAdd(s,c){if(!c.mid&&!c.at)return;const a=vnOf(s).filter(x=>x[2]!==c.mid);a.push([c.at,c.t==='1'?1:0,c.mid,c.n||'']);s.vn=a.sort((x,y)=>x[0]-y[0]).slice(-40);put('toplanti:van:'+s.code,s.vn);sched(s.code,true);try{GI?.()}catch{}}
-  function vnSet(code,on){sendCtl(code,'V',Date.now().toString(36)+cid(8),on?'1':'0');toast(on?'👻 Geçici sohbet açık — görülen mesajlar sohbetten çıkınca silinir':'Geçici sohbet kapandı — yazılanlar yine kalıcı')}
+  /* bitmiş bir geçici oturumda yazılmış mı (şu an açık olan oturumun başı = art arda “açık” kayıtlarının ilki) */
+  const vnEnd=(s,at)=>{const a=vnOf(s);if(!a.length||!vnAt(s,at))return false;let i=a.length;while(i&&a[i-1][1]===1)i--;return i===a.length||at<a[i][0]};
+  const vnView=(s,l)=>vnOn(s)?l.filter(m=>m.pend||vnAt(s,m.at)):l;
+  function vnAdd(s,c){if(!c.mid&&!c.at)return;const was=vnOn(s),a=vnOf(s).filter(x=>x[2]!==c.mid);a.push([c.at,c.t==='1'?1:0,c.mid,c.n||'']);s.vn=a.sort((x,y)=>x[0]-y[0]).slice(-40);put('toplanti:van:'+s.code,s.vn);const on=vnOn(s);
+    if(was!==on&&!on)setTimeout(()=>{save(s);vnSweep(s.code)},900);/* önce kapatma haberi karşıya varsın, sonra silmeler */
+    if(was!==on&&s.loaded&&V.code===s.code&&V.el?.list){vnFlip(s,on);if(!on&&c.u&&!mine(c.u))toast(`👻 ${c.n||'Karşı taraf'} geçici sohbeti kapattı — mesajlar silindi`)}else sched(s.code,true);try{GI?.()}catch{}}
+  /* geçiş: açılırken sohbet yukarı süzülüp boş ekran gelir; kapanırken balonlar alttan yukarı sırayla uçup yok olur, normal sohbet geri gelir */
+  function vnFlip(s,on){const L=V.el.list,code=s.code,fin=()=>{V.dz=0;if(V.code!==code||V.el.list!==L)return;V.win=50;V.toEnd=1;V.lastH='';V.seenIds=new Set();paint(true);if(!RM())L.animate([{opacity:0,translate:`0 ${on?36:-20}px`},{opacity:1,translate:'0 0'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1)'})};
+    changed();closePop();if(RM()){fin();return}V.dz=Date.now()+1500;
+    if(on){L.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -56px'}],{duration:240,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).finished.then(a=>{fin();a.cancel()},fin);return}
+    const r=L.getBoundingClientRect(),es=[...L.children].filter(e=>{const q=e.getBoundingClientRect();return q.bottom>r.top&&q.top<r.bottom}).reverse(),D=380;
+    es.forEach((e,i)=>e.animate([{opacity:1,translate:'0 0',scale:1},{opacity:0,translate:'0 -34px',scale:.9}],{duration:D,delay:Math.min(i,12)*26,easing:'cubic-bezier(.4,0,.7,.5)',fill:'forwards'}));setTimeout(fin,es.length?D+Math.min(es.length,12)*26+20:0)}
+  function vnSet(code,on){sendCtl(code,'V',Date.now().toString(36)+cid(8),on?'1':'0');toast(on?'👻 Geçici sohbet açık':'👻 Kapandı — geçici mesajların hepsi silindi')}
+  const vnHTML=()=>`<div class="ch-e vn-e"><div class="vn-g">${ti('ghost')}</div><b>Geçici sohbet</b><p>Burada yazılanlar kapatınca ya da sohbetten çıkınca yok olur. Önceki mesajların duruyor, kapatınca geri gelir.</p></div>`;
   function vnPaint(s){const h=V.host;if(!h)return;const on=vnOn(s)&&!lkShut(s),was=h.classList.contains('ch-van');h.classList.toggle('ch-van',on);let b=$('.vn-b',h);if(!on){b?.remove();return}if(b)return;
-    const a=vnOf(s),n=a[a.length-1][3];b=document.createElement('div');b.className='vn-b';b.innerHTML=`${ti('ghost')}<span><b>Geçici sohbet</b> ${n&&n!==myName()?esc(n)+' açtı · ':''}görülen mesajlar sohbetten çıkınca silinir</span><button type="button" class="lnk" data-ch="vnx">Kapat</button>`;V.el.f?.before(b);
+    const a=vnOf(s),n=a[a.length-1][3];b=document.createElement('div');b.className='vn-b';b.innerHTML=`${ti('ghost')}<span><b>Geçici sohbet</b> ${n&&n!==myName()?esc(n)+' açtı · ':''}kapatınca hepsi silinir</span><button type="button" class="lnk" data-ch="vnx">Kapat</button>`;V.el.f?.before(b);
     if(!was&&!RM())b.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'})}
-  function vnSweep(code){if(!code||uid===GUEST)return;const s=room(code);if(!vnOf(s).length||V.code===code)return;const rd=roomOf(code)?.read||0,hd=hidOf(code),hide=[],del=[],ot=[...s.seen].filter(([k,v])=>!mine(k)&&v.at),now=Date.now();
-    for(const m of s.msgs.values()){if(m.x||m.pend||!vnAt(s,m.at))continue;if(mine(m.u)){const seen=ot.length&&(isDM(code)?ot.some(([,v])=>v.at>=m.at):ot.every(([,v])=>v.at>=m.at));if(seen||now-m.at>864e5){del.push(m.id);hide.push(m.id)}}else if(m.at<=rd+1500)hide.push(m.id)}
-    const add=hide.filter(x=>!hd.has(x));if(add.length){put('toplanti:hid:'+code,[...hd,...add].slice(-2000));changed()}del.forEach(id=>delMsg(code,id,1))}
+  function vnSweep(code,shut){if(!code||uid===GUEST)return;const s=room(code);if(!vnOf(s).length)return;const open=V.code===code&&!shut,rd=roomOf(code)?.read||0,hd=hidOf(code),hide=[],del=[],ot=[...s.seen].filter(([k,v])=>!mine(k)&&v.at),now=Date.now();
+    for(const m of s.msgs.values()){if(m.x||m.pend||!vnAt(s,m.at))continue;const me=mine(m.u);if(vnEnd(s,m.at)){if(me)del.push(m.id);continue}if(open)continue;
+      if(me){hide.push(m.id);const seen=ot.length&&(isDM(code)?ot.some(([,v])=>v.at>=m.at):ot.every(([,v])=>v.at>=m.at));if(seen||now-m.at>864e5)del.push(m.id)}else if(m.at<=rd+1500)hide.push(m.id)}
+    const add=hide.filter(x=>!hd.has(x));if(add.length){put('toplanti:hid:'+code,[...hd,...add].slice(-2000));changed()}if(!shut)del.forEach(id=>delMsg(code,id,1))}
   setInterval(()=>rooms().forEach(r=>{try{vnSweep(r.c)}catch{}}),60e3);setTimeout(()=>rooms().forEach(r=>{try{vnSweep(r.c)}catch{}}),9000);
+  addEventListener('pagehide',()=>{try{V.code&&vnSweep(V.code,1)}catch{}});
+  /* telefonda Instagram gibi: sohbetin en altındayken yukarı çek → halka dolunca bırak = aç/kapat */
+  function vnPull(L){const NEED=120;let y0=null,x0=0,d=0,b=null,ok=0;const can=()=>uid!==GUEST&&V.code&&V.code!==CL&&V.code!==SIK&&!V.sel&&!lkShut(room(V.code))&&L.scrollHeight-L.scrollTop-L.clientHeight<3;
+    const end=go=>{if(y0==null)return;y0=null;const hit=go&&ok,q=b;b=null;ok=0;d=0;if(L.style.translate){const t=L.style.translate;L.style.translate='';if(!RM())L.animate([{translate:t},{translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}q?.remove();if(hit)vnSet(V.code,!vnOn(room(V.code)))};
+    L.addEventListener('touchstart',e=>{y0=null;if(e.touches.length===1&&can()){y0=e.touches[0].clientY;x0=e.touches[0].clientX}},{passive:true});
+    L.addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0];d=y0-t.clientY;if(!b&&(d<-4||Math.abs(t.clientX-x0)>24||e.touches.length>1||!can())){y0=null;return}if(d<18)d=Math.max(0,d);
+      if(!b&&d>=18){b=document.createElement('div');b.className='vn-pl';b.innerHTML=`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" pathLength="100"/></svg>${ti('ghost')}<span></span>`;L.parentElement.append(b)}
+      if(!b)return;const p=Math.min(1,Math.max(0,d-18)/NEED),was=ok;ok=p>=1;L.style.translate=`0 ${-Math.min(76,d*.42).toFixed(1)}px`;b.style.setProperty('--p',(p*100).toFixed(1));b.style.opacity=Math.min(1,p*2.5);
+      if(ok!==was||!b._t){b._t=1;const on=vnOn(room(V.code));b.classList.toggle('ok',!!ok);b.lastElementChild.textContent=ok?(on?'Bırak — hepsi silinsin':'Bırak — geçici sohbet'):on?'Kapatmak için yukarı çek':'Geçici sohbet için yukarı çek';if(ok)try{navigator.vibrate?.(12)}catch{}}},{passive:true});
+    L.addEventListener('touchend',()=>end(1),{passive:true});L.addEventListener('touchcancel',()=>end(0),{passive:true})}
   function skBan(s,c){const [u,on,n]=String(c.t||'').split('|');if(!/^[A-Za-z0-9]{10,40}$/.test(u||''))return;const B=banOf(s),o=B.get(u);if(o&&o.at>=c.at)return;
     const was=skBanned(s,uid);B.set(u,{on:on==='1',at:c.at,n:String(n||'').slice(0,40)});put('toplanti:ban:'+s.code,[...B].slice(-200));sched(s.code,true);if(V.code===s.code&&V.el)try{paintHead();GI?.()}catch{}
     if(!was&&skBanned(s,uid))kicked(s.code);else if(was!==skBanned(s,uid)&&V.code===s.code&&V.host)mount(V.host,s.code,V.mode)}
@@ -1559,7 +1585,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
         ${dm||cl?'':`<div class="gi-sec gi-d">${d.t?`<button type="button" class="gi-dt" data-gi="desc"><span>${esc(d.t)}</span><small>${d.n?esc(d.n)+' · ':''}${d.at?esc(when(d.at)):''} · düzenlemek için dokun</small></button>`:`<button type="button" class="gi-dt gi-dadd" data-gi="desc">＋ Grup açıklaması ekle<small>Grubun ne için olduğunu yaz — herkes görür</small></button>`}</div>`}
         <div class="gi-sec"><button type="button" class="gi-mh" data-gi="media"><b>Medya, bağlantılar ve dosyalar</b><i>${med.length+nf+nl} ›</i></button>
           ${med.length?`<div class="gi-ms">${med.slice(0,6).map(m=>{const gif=!m.f,src=gif?m.t.trim():(m.local&&isImg(m.f)?m.local:m.f.th);return`<button type="button" data-gim="${m.id}" aria-label="Fotoğrafı aç"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`}).join('')}</div>`:''}</div>
-        <div class="gi-sec">${row('mute','bello','Bildirimleri sessize al',muteTxt(code))}${row('star','star','Kaydedilenler')}${row('pins','pin','Sabitlenen mesajlar')}${row('first','first','İlk mesaja git')}${row('look','pal','Sohbet görünümü')}</div>${cl||code===SIK?'':`<div class="gi-sec">${row('van','ghost','Geçici sohbet',vnOn(s)?'Açık · görülen mesajlar çıkınca silinir':'Kapalı','tg'+(vnOn(s)?' on':''))}${!dm&&(gAdm(code)||ownOf(code)==='-'&&lksOf(s)[0]?.u===uid)?row('lock','lock','Grup şifresi',lkOf(s)?'Açık · mesajlar şifreleniyor':'Kapalı · bağlantıyı bilen herkes girer'):''}</div>`}
+        <div class="gi-sec">${row('mute','bello','Bildirimleri sessize al',muteTxt(code))}${row('star','star','Kaydedilenler')}${row('pins','pin','Sabitlenen mesajlar')}${row('first','first','İlk mesaja git')}${row('look','pal','Sohbet görünümü')}</div>${cl||code===SIK?'':`<div class="gi-sec">${row('van','ghost','Geçici sohbet',vnOn(s)?'Açık · kapatınca hepsi silinir':'Kapalı','tg'+(vnOn(s)?' on':''))}${!dm&&(gAdm(code)||ownOf(code)==='-'&&lksOf(s)[0]?.u===uid)?row('lock','lock','Grup şifresi',lkOf(s)?'Açık · mesajlar şifreleniyor':'Kapalı · bağlantıyı bilen herkes girer'):''}</div>`}
         ${dm?'':cl?clSec():`<div class="gi-sec"><h3 class="gi-h">${mem.length} katılımcı</h3>
           ${P()?.signed?`<button type="button" class="gi-r" data-gi="add"><span class="gi-e gi-ac">${ti('plus')}</span><span class="gi-x"><b>Katılımcı ekle</b><small>Arkadaşlarına davet gönder</small></span></button>`:''}
           <button type="button" class="gi-r" data-gi="link"><span class="gi-e gi-ac">${ti('link')}</span><span class="gi-x"><b>Bağlantıyla davet et</b><small>${esc(chatLink(code).replace(/^https?:\/\//,''))}</small></span></button>
@@ -1962,7 +1988,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   document.addEventListener('visibilitychange',()=>{if(V.code&&document.visibilityState==='visible')sched(V.code)});
 
   /* sohbet listesi satırı için özet (People kenar çubuğu çizer) */
-  function peek(k){const s=room(k),l=list(s),m=l[l.length-1];
+  function peek(k){const s=room(k),hd=vnOf(s).length?hidOf(k):null,l=hd?list(s).filter(m=>!hd.has(m.id)):list(s),m=l[l.length-1];
     return{key:k,title:titleOf(s),last:m||null,at:m?.at||roomOf(k)?.at||0,unread:unread(k),pre:lkShut(s)?'🔒 Şifreli grup · dokun, şifreyi gir':m?`${mine(m.u)?'Sen: ':!isDM(k)&&names(s).length>1?nameOf(m)+': ':''}${preview(m)}`:'',people:people(s),loaded:s.loaded,lock:!!lkOf(s),shut:lkShut(s),typing:(()=>{/* yazanların adları (grupta listede “Ali yazıyor…” görünsün); kimse yoksa false */const t=[...s.ty].filter(([,t])=>Date.now()-t<6000).map(([u])=>tyName(s,u).split(' ')[0]);return t.length?t:false})()}}
   const chatLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
 

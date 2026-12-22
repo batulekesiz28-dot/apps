@@ -45,8 +45,20 @@ S.gecici=[2,async({P,S,b,O,U,send})=>{const [A,B,C]=P;
 await A.evaluate(u=>People.openDM(u),U[1].uid);await B.evaluate(u=>People.openDM(u),U[0].uid);await A.waitForTimeout(1200);await send(A,'kalıcı mesaj');
 await A.evaluate(()=>Chat.vanish(Chat.code,true));await A.waitForTimeout(600);ok(await B.locator('.vn-b').count()===1,'karşıda geçici sohbet');await send(A,'uçucu mesaj');await B.waitForTimeout(900);await A.screenshot({path:O+'f-van.png'});
 await A.evaluate(()=>People.go(''));await A.waitForTimeout(2200);ok(/uçucu/.test(await B.textContent('.ch-list')),'alıcı çıkana kadar görüyor');await B.evaluate(()=>People.go(''));await B.waitForTimeout(2000);
-await A.evaluate(u=>People.openDM(u),U[1].uid);await B.evaluate(u=>People.openDM(u),U[0].uid);await A.waitForTimeout(1200);ok(!/uçucu/.test(await A.textContent('.ch-list'))&&/kalıcı/.test(await A.textContent('.ch-list')),'A: uçtu');ok(!/uçucu/.test(await B.textContent('.ch-list')),'B: uçtu');
-await A.evaluate(()=>Chat.vanish(Chat.code,false));await A.waitForTimeout(400);
+await A.evaluate(u=>People.openDM(u),U[1].uid);await B.evaluate(u=>People.openDM(u),U[0].uid);await A.waitForTimeout(1200);ok(!/uçucu/.test(await A.textContent('.ch-list')),'A: uçtu');ok(!/uçucu/.test(await B.textContent('.ch-list')),'B: uçtu');
+// Instagram gibi: boş ekran; kapatınca görülmüş olsun olmasın hepsi iki tarafta da yok
+ok(await A.locator('.vn-e').count()===1&&!/kalıcı/.test(await A.textContent('.ch-list')),'boş geçici ekran, eski mesajlar gizli');
+await B.evaluate(()=>People.go(''));await send(A,'görülmeden kapanan');await send(A,'ikinci uçucu');await A.waitForTimeout(500);await A.screenshot({path:O+'f-van2.png'});
+await A.evaluate(()=>Chat.vanish(Chat.code,false));await A.waitForTimeout(250);await A.screenshot({path:O+'f-van3.png'});await A.waitForTimeout(2200);await A.screenshot({path:O+'f-van4.png'});
+ok(!/kapanan|ikinci/.test(await A.textContent('.ch-list'))&&/kalıcı/.test(await A.textContent('.ch-list')),'kapatınca A: hepsi gitti, eskiler geri geldi');
+await B.evaluate(u=>People.openDM(u),U[0].uid);await B.waitForTimeout(1200);ok(!/kapanan|ikinci/.test(await B.textContent('.ch-list'))&&/kalıcı/.test(await B.textContent('.ch-list')),'kapatınca B: hepsi gitti');
+ok(!S.dump().includes('kapanan'),'buluttan silindi');
+await B.evaluate(()=>Chat.vanish(Chat.code,true));await A.waitForTimeout(700);await send(A,'A uçar');await send(B,'B uçar');await A.waitForTimeout(600);await B.evaluate(()=>Chat.vanish(Chat.code,false));await A.waitForTimeout(2600);
+ok(!/uçar/.test(await A.textContent('.ch-list')+await B.textContent('.ch-list')),'karşı taraf kapatınca iki tarafta da gitti');ok(!S.dump().includes('uçar'),'iki tarafınki de buluttan silindi');
+await send(A,'sonra yazılan');await A.reload();await A.waitForTimeout(3000);await A.evaluate(u=>People.openDM(u),U[1].uid);await A.waitForTimeout(1200);ok(/sonra yazılan/.test(await A.textContent('.ch-list'))&&!/uçar/.test(await A.textContent('.ch-list')),'yenileyince de öyle');
+// telefonda en alttan yukarı çek → aç / kapat
+const cek=async(p,dy)=>p.evaluate(async dy=>{const L=document.querySelector('.ch-list'),r=L.getBoundingClientRect(),x=r.left+r.width/2,y=r.bottom-60,ev=(t,yy)=>{const T=new Touch({identifier:1,target:L,clientX:x,clientY:yy});L.dispatchEvent(new TouchEvent(t,{bubbles:true,touches:t==='touchend'?[]:[T],changedTouches:[T]}))};ev('touchstart',y);for(let i=1;i<=10;i++){ev('touchmove',y-dy*i/10);await new Promise(r=>setTimeout(r,16))}window._son=()=>ev('touchend',y-dy);if(dy<100)window._son()},dy);
+if(tel){await cek(A,60);await A.waitForTimeout(300);ok(!(await A.evaluate(()=>Chat.vanOn(Chat.code))),'kısa çekiş açmaz');await cek(A,170);await A.screenshot({path:O+'f-cek.png'});await A.evaluate(()=>_son());await A.waitForTimeout(900);ok(await A.evaluate(()=>Chat.vanOn(Chat.code)),'yukarı çekince açıldı');await A.screenshot({path:O+'f-van5.png'})}
 }];
 S.medya=[2,async({P,S,b,O,U,send})=>{const [A,B,C]=P;
 

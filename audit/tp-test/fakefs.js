@@ -30,7 +30,7 @@ exports.store=()=>{
    else{const d=D.get(w.path);for(const k in w.data){const r=w.data[k];setPath(d,k.split('.'),isDel(r)?r:resolve(r,t))}}}
   setTimeout(push,5);return{ok:1}}
  const stripDel=(o,t)=>{const r={};for(const k in o)r[k]=isDel(o[k])?o[k]:resolve(o[k],t);return r};
- const S={D,log:[],
+ const S={dump:()=>JSON.stringify([...D]),/* testte: buluttaki her şey */D,log:[],
   set(path,data){D.set(path,resolve(clone(data),now()));setTimeout(push,5)},
   get:path=>clone(D.get(path)),
   list:path=>run({kind:'q',path}),

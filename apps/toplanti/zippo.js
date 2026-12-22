@@ -71,10 +71,9 @@ window.Zippo=(()=>{
   /* alevin ucuna göre yer: gövde altından alev köküne yükseklik */
   const REACH=BH+CH-1;
   /* ── silme: çakmak gelir, yakar, gider. r = balonun ekran dikdörtgeni; go(ix, renkler) = ateş balonda başlasın ── */
-  function fly(r,me,Z,go){const vw=innerWidth,vh=innerHeight,s=vw<=760?.5:.62,TOT=(REACH+40)*s,room=vh-r.bottom>TOT*.78,dpr=Math.min(2,devicePixelRatio||1),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
-    /* altta yer varsa alttan, yoksa balonun boş yanından (kendi mesajın solundan, gelenin sağından) yaklaşır */
-    let ix,tx,ty;if(room){ix=r.width>150?.3+Math.random()*.4:.5;tx=r.left+r.width*ix;ty=r.bottom-6+REACH*s}else{ix=me?.03:.97;tx=me?r.left-14*s:r.right+4*s;ty=Math.min(vh-6,r.bottom+8+REACH*s)}
-    tx=Math.max(56*s,Math.min(vw-112*s,tx));if(room)ix=Math.max(.04,Math.min(.96,(tx-r.left)/r.width));
+  function fly(r,me,Z,go){const vw=innerWidth,vh=innerHeight,s=vw<=760?.36:.4,dpr=Math.min(2,devicePixelRatio||1),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+    /* 2026-12-22b (kullanıcı: “zipponun boyutunu küçült, daha ortadan yaksın”): küçük, hep balonun tam ortasının altından; alt kenarda yer azsa ekrandan taşmaz */
+    const tx=Math.max(56*s,Math.min(vw-62*s,r.left+r.width/2)),ty=Math.min(vh-6,r.bottom-6+REACH*s),ix=Math.max(.04,Math.min(.96,(tx-r.left)/r.width));
     const side=me?-1:1,PW=330*s,PH=330*s,L=Math.round(tx-PW/2-20*s),T=Math.round(ty-PH+60*s),cv=document.createElement('canvas'),wd=PW+60*s,ht=PH+90*s;cv.className='ch-fxc';cv.setAttribute('aria-hidden','true');cv.width=Math.round(wd*dpr);cv.height=Math.round(ht*dpr);
     Object.assign(cv.style,{position:'fixed',left:L+'px',top:T+'px',width:wd+'px',height:ht+'px',pointerEvents:'none',zIndex:401});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);
     const back=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,ease=k=>1-Math.pow(1-k,3),F=flame(Z),SP=[],snd=k=>{try{Bil?.zippo?.(k)}catch{}};let st=0,fired=0,lx=null,ln=0,last=0;const T0=performance.now(),X=tx-L,Y=ty-T;
@@ -84,7 +83,7 @@ window.Zippo=(()=>{
       const v=lx==null?0:(x-lx)/Math.max(.008,dt);lx=x;ln+=(Math.max(-.7,Math.min(.7,-v*.0035))-ln)*Math.min(1,dt*14);
       const ko=cl(t,320,470),lid=Math.max(0,(ko<1?ease(ko)*1.08:1+.08*Math.cos((t-470)*.022)*Math.exp(-(t-470)/110))*(1-io(cl(t,1130,1230)))),wh=t<480?0:t<570?(t-480)*.045:4.05,fl=Math.min(ease(cl(t,510,680)),1-cl(t,1110,1170));
       if(t>=320&&st<1){st=1;snd('open')}if(t>=480&&st<2){st=2;snd('strike');for(let i=0;i<14;i++)SP.push({x:x-24*s,y:y-(BH+26)*s,vx:(Math.random()*.9-.15)*190*s,vy:-(70+Math.random()*210)*s,l:.2+Math.random()*.28,a:1,k:Math.random()<.45})}if(t>=1130&&st<3){st=3;snd('close')}if(t>=810)start();
-      c.globalAlpha=Math.min(1,t/90)*(1-cl(t,1300,1530));const sq=Math.sin(Math.PI*cl(t,320,450))*.4+Math.sin(Math.PI*cl(t,480,590))*.35-Math.sin(Math.PI*cl(t,600,760))*.3;draw(c,x,y,s,Z,{lid,wh,fl,t,lean:ln+(room?0:-side*.35*kup*(1-kdn)),sq,rot:side*(-.14*(1-kin)+.12*kdn)});c.globalAlpha=1;
+      c.globalAlpha=Math.min(1,t/90)*(1-cl(t,1300,1530));const sq=Math.sin(Math.PI*cl(t,320,450))*.4+Math.sin(Math.PI*cl(t,480,590))*.35-Math.sin(Math.PI*cl(t,600,760))*.3;draw(c,x,y,s,Z,{lid,wh,fl,t,lean:ln,sq,rot:side*(-.14*(1-kin)+.12*kdn)});c.globalAlpha=1;
       for(const p of SP){if(p.a<=0)continue;p.vy+=520*s*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a-=dt/p.l;const a=Math.max(0,p.a);c.strokeStyle=p.k?F[2][1]:F[2][2];c.globalAlpha=a;c.lineWidth=2.2*s;c.lineCap='round';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.016,p.y-p.vy*.016);c.stroke()}c.globalAlpha=1;
       if(t<1540)requestAnimationFrame(f);else{cv.remove();start()}};requestAnimationFrame(f)}
   /* ── paylaşım: karşı taraf mesaj sahibinin çakmağını görsün ── */

@@ -449,7 +449,7 @@ const MG={WD:[['study','Çalışma'],['todo','Bugün'],['note','Son not']],
     its.forEach((it,i)=>{let h;if(it.w){h=wpos[wj++];S.d[i]=Dw}else{const g=ctr[it.gi],q=k[it.gi]++,o=off(q);h=iz?iz[it.gi][q]:{x:g.x+o.x*c,y:g.y+o.y*c};S.d[i]=D}
       const sp=MG.cfg.pos[it.k];if(sp)h={x:sp.x*W,y:sp.y*Hh};S.h[i]=MG.clamp(h,S.d[i]);if(!S.p[i]){S.p[i]={...S.h[i]};S.v[i]={x:0,y:0}}
       S.b[i].style.setProperty('--d',S.d[i]+'px');S.a[i].style.setProperty('--d',S.d[i]+'px')});
-    root.style.setProperty('--D',D+'px');MG.labels(root)},
+    root.style.setProperty('--D',D+'px');root.style.setProperty('--nw',(m?52:Math.max(60,c-8))+'px');MG.labels(root)},
   clamp(h,d){const m=mobile();return{x:Math.max(d/2+6,Math.min(innerWidth-d/2-6,h.x)),y:Math.max((m?100:104)+d/2,Math.min(innerHeight-(m?104:112)-d/2,h.y))}},
   // grup adları: kümenin altında, üyelerin bulunduğu yere göre
   labels(root){const S=MG.S;root.querySelectorAll('.mg-gl').forEach(el=>{const gi=+el.dataset.g,ix=MG.items.map((it,i)=>it.gi===gi&&!it.w?i:-1).filter(i=>i>=0);if(!ix.length){el.hidden=true;return}

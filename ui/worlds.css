@@ -226,7 +226,7 @@ body.locked .world{display:none}
 .mg-a .w-ic{position:relative;width:calc(var(--D) * .46);height:calc(var(--D) * .46);border-radius:30%;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .mg-a .w-ic svg{width:58%;height:58%}
 .mg-hl{position:absolute;left:17%;top:10%;width:38%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(-24deg);pointer-events:none}
-.mg-a>b{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--fg);opacity:calc(.8 + var(--n,0) * .2);transition:opacity .2s}
+.mg-a>b{max-width:var(--nw,none);overflow:hidden;text-overflow:ellipsis;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--fg);opacity:calc(.8 + var(--n,0) * .2);transition:opacity .2s}
 .mg-a:hover>b,.mg-a:focus-visible>b{opacity:1}
 .mg-a:focus-visible{outline:2.5px solid #17171A;outline-offset:4px}
 /* widget damlaları */

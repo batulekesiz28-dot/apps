@@ -18,6 +18,7 @@
 - `node onizleme.js [tel] [--png=klasör]` — sosyal medya önizlemesi: taşma, üst üste binme, sürükleyip büyütme, boyun hatırlanması, tam ekran.
 - `node inis.js [tel] [--png=dosya]` — mesaj silinince üstündekilerin inişi (dümdüz, sekmesiz, iz bırakmaz).
 - `node okur.js [tel] [--png=klasör]` — Reddit/X okuyucu: yorumlar, tam ekran, resim, geri tuşu, siteye atmama, kapalıyken çekerek boyut.
+- `node telefon.js [--png=klasör]` — telefon: açık/kapalı arka planlar, dokunma etkisi, adların sığması, sağa çekip yanıtlama.
 - `node cizim.js [--png=klasör]` — sohbete çizim: zemin yok, çizen de oynarken görür, iki kişide aynı mesajın üstünde, boşluk, uzak iz, gizle/göster.
 - `node acilis.js` — açılış süresi (telefon, işlemci 4× yavaş) ve dosya/işlev başına betik. Tek başına çalıştır.
 - `node iz.js acilis|gorusme|sohbet|gonder [tel|pc] [sahne=kar] [sebep] [css=…]` — tarayıcı izi: stil, yerleşim, boyama ve onları tetikleyen satırlar. Tek başına çalıştır.

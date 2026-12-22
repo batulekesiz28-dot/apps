@@ -734,7 +734,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const step=()=>{if(V.code!==code)return;if(!s.more||s.lim>=8000||still>25){end();return}if(s.loaded&&s.msgs.size!==last){last=s.msgs.size;still=0;if(!n++)toast('İlk mesaja gidiliyor…');s.more=false;watch(code,s.lim+500);s.more=true;s.fw=s.lim}else still++;setTimeout(step,200)};
     if(s.more)step();else end()}
   function winFor(id){const s=R.get(V.code);if(!s)return false;const l=list(s),i=l.findIndex(m=>m.id===id);if(i<0||l.length-i<=(V.win||50))return false;V.win=l.length-i+20;paint(true);return true}
-  function paintHead(){try{zPaint()}catch{}const s=R.get(V.code),h=V.el.head;if(V.el.err){V.el.err.hidden=!fbErr;V.el.err.querySelector('span').textContent=fbErr}if(!s||!h||!h.isConnected)return;
+  function paintHead(){window.tpFit?.();try{zPaint()}catch{}const s=R.get(V.code),h=V.el.head;if(V.el.err){V.el.err.hidden=!fbErr;V.el.err.querySelector('span').textContent=fbErr}if(!s||!h||!h.isConnected)return;
     const n=names(s),i=info(V.code),tys=[...s.ty].filter(([k,t])=>Date.now()-t<6000).map(([k])=>P()?.nameOf?.(k)||s.seen.get(k)?.n||'Biri');
     $('.ch-ht b',h).textContent=titleOf(s)+(i?.u&&P()?.bdToday?.(i.u)?' 🎂':'');
     $('.ch-ht small',h).textContent=tys.length?(isDM(V.code)?'yazıyor…':tys.length>1?tys.join(', ')+' yazıyor…':tys[0]+' yazıyor…'):i?.sub!=null?i.sub:V.code===CL?'Sadece sorun ve öneri · Claude düzeltir':n.length?n.join(', ')+' ve sen':'Henüz sadece sen · bağlantıyı gönder';

@@ -13882,5 +13882,35 @@
     "text": "Petek arayüzünde telefonda düğmeler küçüldü; büyüteçle kullanılıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T02:35",
+  "change": "Toplantı: telefonda sadece sade arka planlar kaldı (kutup ışığı ve kar), basılı tutma etkisi kalktı, adlar artık kesilmiyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda uzun adlar listede ve sohbet başlığında kesiliyordu.",
+    "fix": "Yazı biraz küçüldü, sığmayan ad iki satıra iniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Hareketli arka planlar telefonu yoruyordu.",
+    "fix": "Telefonda kapandı, kırmızı görünüyor."
+   }
+  ]
  }
 ]

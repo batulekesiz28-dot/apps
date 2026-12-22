@@ -523,3 +523,10 @@ html.zen :is(#lkbg,#lkfxl){display:block!important}html.zen-i,html.zen-i *{curso
 .zen-p{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:9999;translate:-50% 12px;opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:22px;background:rgba(12,14,20,.72);color:#fff;font-size:14px;transition:opacity .35s,translate .35s cubic-bezier(.2,.9,.3,1)!important}
 .zen-p{white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.zen-p b{font-weight:600}.zen-p span{color:rgba(255,255,255,.72)}.zen-p.v{opacity:1;translate:-50% 0;pointer-events:auto}
 .sb-lk{display:inline-block;vertical-align:-2px;margin-right:4px;color:var(--ink3)}.sb-lk svg.i{width:14px;height:14px;display:block}.hm-j{align-items:center}
+/* 📱 telefonda adlar tam (2026-12-23): biraz küçük yazı + düğmeler arası dar; sığmayan people.js fitDo ile küçülür ya da iki satır (.nm2) olur */
+@media (max-width:760px){
+  .sb-rt b{font-size:14.5px}.sb-r{gap:10px}.sb-rb{gap:10px}.ch-ht b{font-size:15px}
+  .ch-hd{gap:2px}.ch-hd .ch-ht{margin-left:8px}.ch-hd .ch-bk{margin-right:-2px}
+  :is(.sb-rt,.ch-ht,.sb-ti)>b.nm2{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;overflow-wrap:break-word}
+}
+@media (max-width:340px){.ch-hd .ch-hb{width:33px}.ch-ht>b.nm2{-webkit-line-clamp:3}.ch-ht:has(>b.nm2)>small:not(.ty){display:none}}

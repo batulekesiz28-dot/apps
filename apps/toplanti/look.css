@@ -411,3 +411,9 @@ html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
 .zp-d[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .zp-c{display:block;overflow:hidden;background:conic-gradient(#f55,#fd5,#5e7,#5cf,#85f,#f5a,#f55)}.zp-c input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 @media (max-width:760px){.zp{flex-direction:column;align-items:center;gap:8px}.zp-pv{position:static}.zp-o{width:100%}.zp-d{width:40px;height:40px}.zp-g{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
+
+/* 📱 telefonda kullanılamayan arka planlar (2026-12-23): kırmızı ad + altında “Telefonda kullanılamaz” */
+.lk-a.no,.lk-a.no:hover{color:var(--err);background:none}.lk-a.no:active{scale:1}.lk-a.no>.lkbg.mini{opacity:.45;box-shadow:inset 0 0 0 1.5px var(--err)}
+.lk-a.no>.lkbg.mini::before,.lk-a.no>.lkbg.mini::after,.lk-a.no>.lkbg.mini>i{animation:none!important}
+.lk-a>span>small{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:1.3}
+html.lk-tel .lkbg.a-foto>i.lk-ph{animation:none}

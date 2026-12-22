@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.23.03',d:'23 Aralık 2026',t:'📱 Telefonda daha sade',items:[
+      ['❄️','Sadece sade arka planlar','Telefonda Sade, Kutup ışığı ve Kar kaldı. Ötekiler kırmızı görünür ve altında “Telefonda kullanılamaz” yazar; bilgisayarda hepsi duruyor.'],
+      ['✋','Basılı tutma etkisi kalktı','Telefonda ekrana dokununca ya da basılı tutunca arka plan artık tepki vermiyor. Bilgisayarda aynen sürüyor.'],
+      ['🔤','Adlar tam sığıyor','Sohbet listesinde ve sohbetin başlığında uzun adlar artık üç noktayla kesilmiyor.']]},
     {v:'2026.12.23.02',d:'23 Aralık 2026',t:'🖼️ Önizleme artık siteye atmıyor',items:[
       ['💬','Reddit ve X yorumları burada','Gönderiyi açınca yorumlar altında gelir. Yanıtları aç, yorumu katla, daha fazlasını yükle; hepsi sohbetin içinde.'],
       ['⛶','Gerçek tam ekran','Gönderi bütün ekranı kaplar. Resme dokununca büyür, bir daha dokununca yakınlaşır. Geri tuşu sohbetten çıkmaz.'],

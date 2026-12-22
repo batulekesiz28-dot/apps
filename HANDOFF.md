@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-23 (yeni uygulama: Claude Göz)
-**Son commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
+**Son güncelleme:** 2026-12-23 (Toplantı telefon)
+**Son commit:** Toplantı telefonda sadeleşti — sadece Sade/Kutup ışığı/Kar, ötekiler kırmızı; basılı tutma etkisi yok; adlar tam sığıyor. Harita ek 118, test `telefon.js`. Gerçek telefonda denenmedi.
+**Önceki commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
 - **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
 **Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
 - **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
@@ -16,8 +17,6 @@
 - **Açık:** Reddit/X verisi burada ağ kapalı olduğu için gerçek siteyle denenmedi (biçim resmî belgelerden, test taklitle). Gerçek telefon denenmedi. Instagram/TikTok/YouTube yorumu yok.
 **Önceki commit:** Dudak — İngilizcede yakın telaffuzlar, cümle içi düzeltmeler ve videodan öğrenilen kişisel eşleşme. Kelimelerim → İngilizce telaffuz. Ölçümler apps/dudak/CLAUDE.md içinde.
 - **Açık:** Türk aksanlı İngilizce kayıtlar sesli. Sessiz testler ayrı İngilizce videolarla. Canlı kullanıcı kamerası denenmedi.
-**Önceki commit:** Toplantı — çizim çizdiğin yerde (en yakın mesaja tutturulur) kalır, çizen de oynarken görür, balon zemini yok, ⋯ menüsünden gizlenir. Harita ek 116, test `cizim.js`.
-- **Açık:** Eski sürümde kalan kişi çizimi ayrı satırda görür. Çizimi gizleyene bildirimi yine gelir.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

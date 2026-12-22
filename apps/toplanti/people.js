@@ -678,7 +678,17 @@ const People=(()=>{
     let h='';if(ch.length)h+=`<h3 class="sb-sh">Sohbetler</h3>`+ch.map(rowChat).join('');if(fr.length)h+=`<h3 class="sb-sh">Kişiler</h3>`+fr.map(u=>rowFriend(u,'ok')).join('');
     if(ms.length)h+=`<h3 class="sb-sh">Mesajlar</h3>`+ms.map(m=>`<button class="sb-r sb-qm" data-p="qopen" data-k="${esc(m.c)}" data-id="${esc(m.id)}"><span class="sb-rt"><b>${esc(Chat.peek(m.c).title)}</b><span>${esc(m.n)}: ${hl(m.t)}</span></span><span class="sb-rm"><small>${Chat.when(m.at)}</small></span></button>`).join('');
     return h||`<div class="sb-e"><b>Sonuç yok</b><p>“${esc(q)}” için sohbet, kişi ya da mesaj bulunamadı.${ST.user?' Yeni biri mi? Arkadaşlar sekmesinden kullanıcı adıyla ekle.':''}</p></div>`}
-  function paint(){hmSideSync();const sb=$('#sb');if(!sb)return;
+  /* 📱 telefonda adlar tam sığar (2026-12-23, kullanıcı: “isimleri tam sığdır, WhatsApp gibi; fontu küçültebilirsin”): hepsi aynı (biraz küçük) boyda başlar (people.css);
+     sığmayan ad kademeli küçülür (en az FMIN), o da yetmezse iki satır (.nm2). Ölçüm rAF'ta: önce hepsi okunur, sonra hepsi yazılır. Chat.paintHead de çağırır. */
+  const FMIN=12.5,FNAR=matchMedia('(max-width:760px)');let fitR=0;
+  function fitDo(){fitR=0;const E=[...document.querySelectorAll('#sb .sb-rt>b,#sb .sb-ti>b,.ch-ht>b')];if(!E.length)return;
+    if(!FNAR.matches){E.forEach(e=>{if(e._fk){e._fk='';e.style.fontSize='';e.classList.remove('nm2')}});return}
+    const T=E.filter(e=>e._fk!==e.textContent+'|'+e.parentElement.clientWidth);if(!T.length)return;T.forEach(e=>{e.style.fontSize='';e.classList.remove('nm2')});
+    const M=T.map(e=>[e,e.clientWidth,e.scrollWidth,parseFloat(getComputedStyle(e).fontSize)]);
+    for(const[e,c,w,f]of M){if(!c)continue;if(w>c){const n=Math.floor(f*(c-1)/w*4)/4;e.style.fontSize=Math.max(FMIN,n)+'px';if(n<FMIN)e.classList.add('nm2')}}
+    T.forEach(e=>{e._fk=e.textContent+'|'+e.parentElement.clientWidth})}
+  const fit=window.tpFit=()=>{if(!fitR)fitR=requestAnimationFrame(fitDo)};addEventListener('resize',fit);document.fonts?.addEventListener?.('loadingdone',()=>{document.querySelectorAll('.sb-rt>b,.ch-ht>b').forEach(e=>e._fk='');fit()});
+  function paint(){hmSideSync();const sb=$('#sb');if(!sb)return;fit();
     /* arkadaş ekleme kartı (#ekle= bağlantısı) açıkken kenar çubuğu açık kalır — Ray'de dar şeritte ya da kapalı kenar çubuğunda görünmüyordu */
     const pin=!!(ST.pa||ST.pendAdd),shx=$('#app>.shell');sb.classList.toggle('pin',pin);queueMicrotask(()=>raySync(1));if(pin&&shx?.classList.contains('sbx')){shx.classList.remove('sbx');ST.unsbx=1}else if(!pin&&ST.unsbx){ST.unsbx=0;if(lsg('toplanti:sbx','')==='1')shx?.classList.add('sbx')}
 const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',nreq=[...ST.friends.values()].filter(v=>v.s==='in').length;

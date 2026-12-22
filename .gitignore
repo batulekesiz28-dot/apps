@@ -21,3 +21,4 @@ audit/toplanti-son.json
 # Gemini test aracı: anahtarlar ve raporlar sadece bu bilgisayarda
 tools/gemini-tester/anahtarlar.txt
 tools/gemini-tester/rapor/
+audit/tp-test/stiller-out/

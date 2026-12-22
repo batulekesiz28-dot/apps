@@ -43,7 +43,7 @@ export function open(result,fail,progress,kind="basic"){
   profile=kind;onResult=result;onFail=fail;
   if(loaded)return Promise.resolve();
   return new Promise((resolve,reject)=>{
-    const w=worker=new Worker(new URL('./vision-worker.js?v=3',import.meta.url),{type:'module'});
+    const w=worker=new Worker(new URL('./vision-worker.js?v=6',import.meta.url),{type:'module'});
     const error=()=>{
       if(w!==worker)return;
       const ready=loaded;destroy();ready?onFail?.():reject(new Error('model'));
@@ -74,7 +74,7 @@ export function advance(t0,t1){
   const preview=profile!=='features'&&speed>0&&speed<20&&elapsed>1100&&elapsed-previewAt>1100;
   if(submit(t0,t1,true,preview)&&preview)previewAt=elapsed;
 }
-export function submit(t0,t1,partial=false,preview=false){
+export function submit(t0,t1,partial=false,preview=false,terms){
   if(!loaded||pending>=4||partial&&pending)return false;
   const f=frames.filter(v=>v.t>=t0-40&&v.t<=t1+40);
   if(f.length<6)return false;
@@ -88,6 +88,6 @@ export function submit(t0,t1,partial=false,preview=false){
   }
   const added=n-lastN;
   if(partial)lastN=n;
-  worker.postMessage({pixels,partial,preview,t0,added},[pixels.buffer]);pending++;return true;
+  worker.postMessage({pixels,partial,preview,t0,added,terms},[pixels.buffer]);pending++;return true;
 }
 export function waiting(){return pending>0}

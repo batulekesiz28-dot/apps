@@ -134,7 +134,7 @@ async function check(){
       await page.reload();
       assert.equal(await page.getAttribute('[data-reader=basic]','aria-pressed'),'true');
       const rerank=await page.evaluate(async()=>{
-        const {rank,tokenizer}=await import('./context.mjs');
+        const {rank,tokenizer}=await import('./context.mjs?v=6');
         const encode=tokenizer({model:{vocab:{I:1,'Ġ':2,a:3,'.':4},merges:[]}});
         const draft={text:'a',candidates:[['a',0],['b',-.1]]};
         const fake={run:async()=>({logits:{dims:[2,2,3],data:new Float32Array([5,0,0,0,0,0,0,0,5,0,0,0])}})};
@@ -142,6 +142,75 @@ async function check(){
         return [encode('i a'),r.text,r.alternatives[0],r.weak];
       });
       assert.deepEqual(rerank,[[50256,1,2,3,4],'b','a',true]);
+      const accent=await page.evaluate(async()=>{
+        const {learnEnglish,loadEnglish,voiceEnglish,preferTerms,hints,accentCandidates}=await import('./english.mjs?v=6');
+        const dict=await loadEnglish();
+        const edits=['i sink so','you sink so'].map(from=>({m:'ai',from,x:from.replace('sink','think')}));
+        function attempt(entries,weak=true){
+          const e={m:'ai',x:'i sink we can',weak,alternatives:[]};
+          learnEnglish(e,entries,dict);
+          return [e.x,e.alternatives[0]];
+        }
+        const voice={m:'v',l:'en-US',x:'i sink we can',weak:true,alternatives:['i think we can']};
+        learnEnglish(voice,edits,dict);
+        const first=voice.x;
+        voiceEnglish(voice,.95,dict);
+        const confident=voice.x;
+        voiceEnglish(voice,.55,dict);
+        const options={weak:true,candidates:[['we can',0],['we think',-.4]]};
+        const hint=preferTerms(options,hints([],edits)).candidates[0][0];
+        const near=t=>accentCandidates({candidates:[[t,0]]},dict).map(r=>r[0]);
+        return [attempt(edits),attempt(edits,false)[0],attempt([])[0],
+          attempt([...edits,{m:'ai',from:'i sink',x:'i sing'}])[0],
+          first,confident,voice.x,hint,near('tank you for coming')[0],
+          near('the tank was full'),near('tree years ago')[0],near('the tree is green')];
+      });
+      assert.deepEqual(accent,[['i think we can','i sink we can'],'i sink we can','i sink we can',
+        'i sink we can','i sink we can','i sink we can','i think we can','we think',
+        'thank you for coming',[],'three years ago',[]]);
+      await page.click('#wordsBtn');
+      await page.click('[data-pk="İngilizce telaffuz"]');
+      assert(await page.evaluate(()=>__dudak.S.words.some(w=>w.text==='three')));
+      await page.click('#shX');
+      /* Sahte model yalnız özellik döndürür. Ham kamerayı kaydetme. */
+      await page.evaluate(async()=>{
+        const {S}=__dudak;
+        S.fl={detectForVideo:()=>({})};
+        const {vector}=await import('./phrases.mjs?v=4');
+        const motion=vector(Float32Array.from({length:768*8},(_,j)=>Math.cos(j)));
+        window.Worker=class{
+          postMessage(msg){
+            if(msg==='reset')return;
+            const data=msg.load?{ready:true,streaming:true}:{text:'tank you',weak:true,alternatives:[],motion,frames:10,t0:msg.t0};
+            queueMicrotask(()=>this.onmessage({data}));
+          }
+          terminate(){}
+        };
+      });
+      await page.click('#go');
+      await page.waitForFunction(()=>__dudak.S.run);
+      await page.evaluate(async()=>{
+        const v=await import('./vision.js?v=6');
+        const frame=document.createElement('canvas');
+        frame.width=frame.height=frame.videoWidth=frame.videoHeight=88;
+        const L=Array.from({length:478},()=>({x:.5,y:.1}));
+        L[33]=L[133]={x:.2,y:.1};L[263]=L[362]={x:.8,y:.1};
+        for(let j=0;j<10;j++)v.capture(frame,L,100+j*40);
+        __dudak.onSeg({t0:100,t1:460,q:Array.from({length:10},()=>Array(19).fill(1))});
+      });
+      await page.waitForFunction(()=>__dudak.S.log.at(-1)?.x==='tank you');
+      await page.click('#go');
+      assert(!await page.evaluate(()=>!!__dudak.S.log.at(-1).en));
+      await page.locator('#out .w').last().click();
+      await page.locator('#pop form input').fill('thank you');
+      await page.locator('#pop form button').click();
+      await page.reload();
+      assert.deepEqual(await page.evaluate(()=>{
+        const e=__dudak.S.log.at(-1);
+        return [e.x,e.from,e.en?.motion.length,e.en?.frames,!!e.pixels];
+      }),['thank you','tank you',5120,10,false]);
+      await page.click('#clr');
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dudak:log')).length),0);
       /* Aynı hareketi iki farklı ifadeye öğretince karar verme.
          Düzeltmeden sonra yalnız açıkta kalan örnek yeniden çözülür. */
       await page.click('[data-mode=s]');
@@ -163,7 +232,7 @@ async function check(){
           terminate(){}
         };
         window.trial=async t=>{
-          const v=await import('./vision.js?v=3');
+          const v=await import('./vision.js?v=6');
           const frame=document.createElement('canvas');
           frame.width=frame.height=frame.videoWidth=frame.videoHeight=88;
           const L=Array.from({length:478},()=>({x:.5,y:.5}));

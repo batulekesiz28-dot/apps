@@ -1,4 +1,4 @@
-/* DistilGPT2 yalnızca görsel çözücünün ürettiği İngilizce adayları puanlar.
+/* DistilGPT2 görsel adayları ve tek ses farkı bulunan telaffuz önerilerini puanlar.
    Metin üretme yok. Giriş alfabesi Auto-AVSR'nin ASCII sözcükleri. */
 export function tokenizer({model:{vocab,merges}}){
   const rank=new Map(merges.map((pair,i)=>[pair,i]));
@@ -24,6 +24,7 @@ export function tokenizer({model:{vocab,merges}}){
 
 export async function rank(ort,session,encode,result){
   const options=result.candidates.filter(([text])=>text).slice(0,8);
+  if(result.accent)options.push(...result.accent.slice(0,2));
   if(options.length<2||!result.text)return result;
   const rows=options.map(([t])=>encode(t)),n=Math.max(...rows.map(a=>a.length));
   /* Uzun sözlerde bellek kullanımını sınırla. */

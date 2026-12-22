@@ -1,5 +1,5 @@
 // 📱 Telefon kuralları: arka planlar (sadece Sade/Kutup ışığı/Kar), dokunma etkisi yok, adlar tam sığar, sağa çekince yanıt.
-// node audit/tp-test/telefon.js [--png=klasör]   (8811 sunucusu açık olsun)
+// node audit/tp-test/telefon.js [--png=klasör] [--sec=bg,ad,pc,cek]   (8811 sunucusu açık olsun)
 const {chromium,devices}=require('playwright');const FF=require('./fakefs.js');
 const PNG=(process.argv.find(a=>a.startsWith('--png='))||'').slice(6);let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log((v?'✓ ':'✗ ')+n+(v?'':' '+JSON.stringify(x)))};
 const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},N=['Ayşe','Mehmet Karahasanoğlu','Zeynep Sude Büyükkaragöz','Ablam','Muhammed Emirhan Kılıçdaroğlu','Batu Lekesiz 🎮','Abdurrahman Çelebioğlu Hacıismailoğulları'];
@@ -28,4 +28,19 @@ if(require.main===module)(async()=>{const b=await chromium.launch();const {S,us}
   for(const i of [2,4]){await p.evaluate(u=>People.go('dm='+u),us[i].uid);await p.waitForTimeout(1200);const x=await p.evaluate(()=>{const b=document.querySelector('.ch-ht b');return{t:b.textContent,k:Math.max(b.scrollWidth-b.clientWidth,b.scrollHeight-b.clientHeight-2),f:getComputedStyle(b).fontSize}});ok(d+' sohbet başlığında ad tam',x.k<=0,x);if(PNG)await p.screenshot({path:PNG+'/tel-bas-'+i+d.replace(/ /g,'')+'.png'});await p.evaluate(()=>location.hash='');await p.waitForTimeout(400)}
   ok(d+' sayfa hatası yok',!p.errs.length,p.errs);await p.context().close()}};
  const pc=async()=>{const p=await open(b,null,{anim:'galaksi'},S);ok('bilgisayarda galaksi duruyor',await p.evaluate(()=>LookFX.info?.()?.n==='galaksi'));await p.evaluate(()=>{sessionStorage.setItem('toplanti:lkt','ap');location.hash='ayarlar/kis'});await p.waitForTimeout(1200);ok('bilgisayarda kırmızı yok',await p.evaluate(()=>document.querySelectorAll('.lk-a').length>30&&!document.querySelector('.lk-a.no')));ok('bilgisayar sayfa hatası yok',!p.errs.length,p.errs);await p.context().close()};
- await Promise.all([bg(),ad(),pc()]);await b.close();console.log(bad?bad+' HATA':'hepsi tamam');process.exit(bad?1:0)})();
+ /* gerçek dokunuş (CDP): sağa çek → yanıt; az çek, dikey kaydır, sola çek, sol kenar → hiçbir şey */
+ const cek=async()=>{const p=await open(b,'Pixel 7',{},S),c=await p.context().newCDPSession(p);await p.evaluate(u=>People.go('dm='+u),us[1].uid);await p.waitForSelector('.ch-m[data-id]');await p.waitForTimeout(1200);
+  const at=async i=>p.evaluate(i=>{const r=[...document.querySelectorAll('.ch-m[data-id]')].at(i),q=r.querySelector('.ch-b').getBoundingClientRect();return{id:r.dataset.id,x:q.x+Math.min(40,q.width/2),y:q.y+q.height/2,me:r.classList.contains('me')}},i);
+  const T=(type,x,y)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+  const drag=async(x,y,dx,dy,mid)=>{await T('touchStart',x,y);for(let k=1;k<=12;k++){await T('touchMove',x+dx*k/12,y+dy*k/12);await p.waitForTimeout(16)}if(mid)await mid();await T('touchEnd');await p.waitForTimeout(350)};
+  const rp=()=>p.evaluate(()=>{const b=document.querySelector('.ch-rpb');return b.hidden?'':b.textContent.trim()}),x0=()=>p.evaluate(()=>document.querySelector('.ch-rpb [data-ch=rpx]')?.click());
+  for(const i of [-3,-1]){const m=await at(i);let t='',o='';await drag(m.x,m.y,110,4,async()=>{t=await p.evaluate(id=>document.querySelector(`.ch-m[data-id="${id}"] .ch-bw`).style.translate,m.id);o=await p.evaluate(()=>document.querySelector('.ch-swi.ok')?.style.opacity);if(PNG)await p.screenshot({path:PNG+'/tel-cek'+i+'.png'})});
+   ok((m.me?'kendi':'gelen')+' mesajı sağa çekince yanıt açılıyor',/mesaj 1[13]/.test(await rp())&&parseFloat(t)>50&&o==='1',[await rp(),t,o]);ok('balon yerine dönüyor, ok kalkıyor',await p.evaluate(()=>!document.querySelector('.ch-swi,.ch-m.swrow')&&[...document.querySelectorAll('.ch-bw')].every(e=>!e.style.translate)));
+   if(PNG&&i===-3)await p.screenshot({path:PNG+'/tel-yanit.png'});await x0();await p.waitForTimeout(200)}
+  const m=await at(-3);await drag(m.x,m.y,45,2);ok('az çekince yanıt açılmıyor',!await rp(),await rp());await drag(m.x,m.y,-120,0);ok('sola çekince bir şey olmuyor',!await rp());
+  await drag(12,m.y,140,0);ok('ekranın sol kenarından çekince olmuyor (geri hareketi)',!await rp());
+  const s0=await p.evaluate(()=>document.querySelector('.ch-list').scrollTop);await drag(m.x,m.y-200,20,170);ok('dikey kaydırma çalışıyor, yanıt açılmıyor',!await rp()&&await p.evaluate(s=>document.querySelector('.ch-list').scrollTop<s-60,s0),s0);
+  ok('yana taşma yok',await p.evaluate(()=>document.querySelector('.ch-list').scrollLeft===0&&document.documentElement.scrollWidth<=innerWidth));
+  await p.evaluate(()=>{const l=document.querySelector('.ch-list');l.scrollTop=1e9});await p.waitForTimeout(300);const n=await at(-1);await T('touchStart',n.x,n.y);await p.waitForTimeout(650);ok('basılı tutma menüsü hâlâ açılıyor',await p.evaluate(()=>!!document.querySelector('.ch-pop')));await T('touchEnd');
+  ok('çekme: sayfa hatası yok',!p.errs.length,p.errs);await p.context().close()};
+ const F={bg,ad,pc,cek},SEC=(process.argv.find(a=>a.startsWith('--sec='))||'').slice(6);await Promise.all(SEC?SEC.split(',').map(k=>F[k]()):[bg(),ad(),pc(),cek()]);await b.close();console.log(bad?bad+' HATA':'hepsi tamam');process.exit(bad?1:0)})();

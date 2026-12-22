@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.23.04',d:'23 Aralık 2026',t:'↩️ Sağa çek, yanıtla',items:[
+      ['↩️','Telefonda sağa çekerek yanıt','Bir mesajı sağa çek; ok maviye dönünce bırak, yanıt kutusu açılır. Kendi mesajlarında da olur.'],
+      ['💬','Son mesaj görünür kalıyor','Yanıt kutusu açılınca en alttaki mesajın üstünü artık örtmüyor.']]},
     {v:'2026.12.23.03',d:'23 Aralık 2026',t:'📱 Telefonda daha sade',items:[
       ['❄️','Sadece sade arka planlar','Telefonda Sade, Kutup ışığı ve Kar kaldı. Ötekiler kırmızı görünür ve altında “Telefonda kullanılamaz” yazar; bilgisayarda hepsi duruyor.'],
       ['✋','Basılı tutma etkisi kalktı','Telefonda ekrana dokununca ya da basılı tutunca arka plan artık tepki vermiyor. Bilgisayarda aynen sürüyor.'],

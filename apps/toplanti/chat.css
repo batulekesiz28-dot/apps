@@ -1195,3 +1195,8 @@ html.lk-light .pg-t>i{color:color-mix(in srgb,var(--c) 62%,#10131c)}
 
 /* silinince üsttekiler inerken çevrelerindeki hava balonu (draftfx.js fall) */
 .ch-air{position:absolute;pointer-events:none;border-radius:23px;border:1.5px solid color-mix(in srgb,var(--ink) 34%,transparent);background:radial-gradient(120% 90% at 22% 8%,rgba(255,255,255,.16),transparent 46%);z-index:1}
+/* 📱 sağa çek → yanıtla (chat.js swReply) */
+@media (pointer:coarse){.ch-list{touch-action:pan-y pinch-zoom}}
+.ch-m.swrow .ch-bw{will-change:translate;user-select:none;-webkit-user-select:none}
+.ch-swi{position:absolute;left:8px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--ink);opacity:0;pointer-events:none;transition:background-color .15s,color .15s}
+.ch-swi svg.i{width:19px;height:19px}.ch-swi.ok{background:var(--acc);color:var(--acc-ink)}

@@ -799,7 +799,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const nm=$('.ch-nm',host);nm?.addEventListener('submit',e=>{e.preventDefault();const v=$('input',nm).value.trim();if(!v){$('input',nm).focus();return}C.name=v;put('toplanti:name',v);nm.remove();V.el.f.hidden=false;ta.focus()});
     V.el.list.addEventListener('scroll',()=>{const L=V.el.list,far=L.scrollHeight-L.scrollTop-L.clientHeight>=120;V.el.down.hidden=!far;if(!far)markRead(code);if(L.scrollTop<160)older();if(!POP?.matches('.ch-gp,.ch-ep')&&Date.now()-(V.kp||0)>400&&Date.now()-(V.us||0)<700)closePop()},{passive:true});
     /* menü sadece KULLANICI kaydırınca kapanır (2026-12-12, kullanıcı: “biri mesaj atınca açık olan kapanmasın”) — yeni mesajla en alta kendiliğinden kayma menüyü kapatmaz */
-    vnPull(V.el.list);
+    vnPull(V.el.list);swReply(V.el.list);
     {const us=()=>{V.us=Date.now()};['wheel','touchmove'].forEach(ev=>V.el.list.addEventListener(ev,us,{passive:true}));V.el.list.addEventListener('pointerdown',e=>{if(e.target===V.el.list)us()},{passive:true});V.el.list.addEventListener('keydown',us)}
     V.att=[];V.sel=null;V.el.selb=$('.ch-selb',host);lookApply();vcWatch(code);
     V.toEnd=1;paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
@@ -824,7 +824,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     v.addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(b?.dataset.vw==='x'||e.target===v||e.target.classList.contains('ch-vwi'))close()});
     if(!RM()){const t=V.el.tray?.children[i]?.getBoundingClientRect(),m=$('.ch-vwi>*',v);if(t&&m)m.animate([{opacity:.3,scale:.4,translate:`${t.left+t.width/2-innerWidth/2}px ${t.top+t.height/2-innerHeight/2}px`},{opacity:1,scale:1,translate:'0 0'}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}}
   function unmount(){try{window.Look?.chatBg?.('')}catch{}{const c=V.code;if(c)setTimeout(()=>{if(V.code!==c)vnSweep(c)},1200)}V.host?.classList.remove('kl-on','ch-van');if(V.code&&V.el?.ta&&!V.edit){drSet(V.code,V.el.ta.value)}closePop();fmbHide();V.sel=null;LKO.forEach(el=>{try{el._vp?.off()}catch{}el.remove()});LKO.clear();if(REC.on)recStop(false);rvClose();V.vcUn?.();V.vcUn=null;clearInterval(V.vcT);(V.att||[]).forEach(x=>x.u&&URL.revokeObjectURL(x.u));V.att=[];V.edit=null;acHide();clearInterval(V.ccT);V.host?.classList.remove('ch-cc');V.code='';V.host=null;V.el={}}
-  function setReply(m){if(m&&V.edit)editEnd();V.rp=m;const b=V.el.rpb;if(!b)return;b.hidden=!m;if(m){$('b',b).textContent=mine(m.u)?'Sen':nameOf(m);$('b',b).style.color=mine(m.u)?'var(--acc)':nameCol(m.u);$('span',b).textContent=preview(m);V.el.ta.focus()}}
+  function setReply(m){if(m&&V.edit)editEnd();V.rp=m;const b=V.el.rpb;if(!b)return;const L=V.el.list,dip=L&&L.scrollHeight-L.scrollTop-L.clientHeight<4;b.hidden=!m;if(m){$('b',b).textContent=mine(m.u)?'Sen':nameOf(m);$('b',b).style.color=mine(m.u)?'var(--acc)':nameCol(m.u);$('span',b).textContent=preview(m)}if(dip)L.scrollTop=1e9;/* en alttaysa yanıt kutusu son mesajı örtmesin */if(m)V.el.ta.focus()}
   /* grup adı (herkes değiştirebilir — WhatsApp grubundaki gibi) */
   function rename(anchor){const s=room(V.code),code=V.code;
     const p=pop(`<form class="ch-rn"><label for="chRn">Grup adı</label><input class="in" id="chRn" maxlength="60" placeholder="Örn. Proje ekibi" value="${esc(s.name)}"><button class="btn pri">Kaydet</button></form>`,anchor,'ch-rnp',false);
@@ -1315,6 +1315,19 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   setInterval(()=>rooms().forEach(r=>{try{vnSweep(r.c)}catch{}}),60e3);setTimeout(()=>rooms().forEach(r=>{try{vnSweep(r.c)}catch{}}),9000);
   addEventListener('pagehide',()=>{try{V.code&&vnSweep(V.code,1)}catch{}});
   /* telefonda Instagram gibi: sohbetin en altındayken yukarı çek → halka dolunca bırak = aç/kapat */
+  /* 📱 sağa çek → yanıtla (2026-12-23, kullanıcı: “WhatsApp'taki gibi sağa çekip yanıtlama”): parmak yatay gittiği an satır kilitlenir, balon parmağı izler (SWN'den sonra ağırlaşır),
+     solunda yanıt oku belirir; eşikte titreşir, bırakınca yanıt kutusu açılır. Dikey kaydırmayı tarayıcı yapar (.ch-list touch-action: pan-y). Ekranın sol kenarı (telefonun geri
+     hareketi), yana kayan kutular, kaydırıcılar ve boyut tutamağı hariç. */
+  function swReply(L){const SWN=56;let g=null;const skip=t=>{if(t.closest('input,textarea,video,iframe,[role=slider],.ch-lkr,.ch-tyb,.ch-act'))return true;for(let e=t;e&&e!==L;e=e.parentElement)if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
+    const end=go=>{const q=g;g=null;if(!q?.on)return;const hit=go&&q.hit,m=hit&&room(V.code).msgs.get(q.id),t=q.w.style.translate;q.w.style.translate='';q.i.remove();q.r.classList.remove('swrow');
+      if(!RM()&&t)q.w.animate([{translate:t},{translate:'0 0'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'});if(m&&!m.x)setReply(m)};
+    L.addEventListener('touchstart',e=>{end(0);if(e.touches.length!==1||V.sel||V.edit||POP)return;const t=e.touches[0],r=e.target.closest?.('.ch-m[data-id]');if(!r||t.clientX<24||skip(e.target))return;
+      const m=room(V.code).msgs.get(r.dataset.id),w=r.querySelector('.ch-bw');if(!m||m.x||!w||V.el.f?.hidden)return;g={r,w,id:m.id,x:t.clientX,y:t.clientY,on:0,hit:0}},{passive:true});
+    L.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(e.touches.length>1||POP){end(0);return}
+      if(!g.on){if(Math.abs(dy)>10||dx<-8){g=null;return}if(dx<12||dx<Math.abs(dy)*1.5)return;g.on=1;g.x+=12;clearTimeout(lp);const i=g.i=document.createElement('i');i.className='ch-swi';i.setAttribute('aria-hidden','true');i.innerHTML=ti('reply');g.r.append(i);g.r.classList.add('swrow')}
+      const d=Math.max(0,t.clientX-g.x),x=d<=SWN+8?d:SWN+8+(d-SWN-8)*.2,k=Math.min(1,d/SWN),h=d>=SWN;g.w.style.translate=x.toFixed(1)+'px 0';g.i.style.opacity=k.toFixed(2);g.i.style.scale=(.5+k*.5).toFixed(3);
+      if(h!==!!g.hit){g.hit=h;g.i.classList.toggle('ok',h);if(h)try{navigator.vibrate?.(12)}catch{}}},{passive:true});
+    L.addEventListener('touchend',()=>end(1));L.addEventListener('touchcancel',()=>end(0),{passive:true})}
   function vnPull(L){const NEED=120;let y0=null,x0=0,d=0,b=null,ok=0;const can=()=>uid!==GUEST&&V.code&&V.code!==CL&&V.code!==SIK&&!V.sel&&!lkShut(room(V.code))&&L.scrollHeight-L.scrollTop-L.clientHeight<3;
     const end=go=>{if(y0==null)return;y0=null;const hit=go&&ok,q=b;b=null;ok=0;d=0;if(L.style.translate){const t=L.style.translate;L.style.translate='';if(!RM())L.animate([{translate:t},{translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}q?.remove();if(hit)vnSet(V.code,!vnOn(room(V.code)))};
     L.addEventListener('touchstart',e=>{y0=null;if(e.touches.length===1&&can()){y0=e.touches[0].clientY;x0=e.touches[0].clientX}},{passive:true});

@@ -13912,5 +13912,35 @@
     "fix": "Telefonda kapandı, kırmızı görünüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T03:00",
+  "change": "Toplantı: telefonda mesajı sağa çekince yanıtlıyorsun.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda sağa çekerek yanıtlama yoktu.",
+    "fix": "Eklendi, dikey kaydırma ve basılı tutma menüsü bozulmadı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yanıt kutusu açılınca en alttaki mesajı örtüyordu.",
+    "fix": "Liste altta kalıyor."
+   }
+  ]
  }
 ]

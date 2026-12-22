@@ -5,8 +5,8 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-23 (Toplantı telefon)
-**Son commit:** Toplantı telefonda sadeleşti — sadece Sade/Kutup ışığı/Kar, ötekiler kırmızı; basılı tutma etkisi yok; adlar tam sığıyor. Harita ek 118, test `telefon.js`. Gerçek telefonda denenmedi.
+**Son güncelleme:** 2026-12-23 (Toplantı telefon + sağa çekip yanıtlama)
+**Son commit:** Toplantı — telefonda sağa çekip yanıtlama (`swReply`, ek 119) ve telefonda sadeleşme: sadece Sade/Kutup ışığı/Kar, ötekiler kırmızı; basılı tutma etkisi yok; adlar tam sığıyor. Harita ek 118, test `telefon.js`. Gerçek telefonda denenmedi.
 **Önceki commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
 - **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
 **Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.

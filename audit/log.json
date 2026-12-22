@@ -13766,6 +13766,41 @@
   ]
  },
  {
+  "at": "2026-12-23T00:50:59+03:00",
+  "change": "Masa Klavyesi eklendi. Kamerada klavyeyi masaya hizala, işaret parmağınla dokunarak yaz.",
+  "scores": {
+   "Masa Klavyesi telefon": {
+    "before": 86,
+    "after": 93
+   },
+   "Masa Klavyesi bilgisayar": {
+    "before": 94,
+    "after": 94
+   }
+  },
+  "items": [
+   {
+    "app": "Masa Klavyesi",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda bazı tuşlar çok dardı.",
+    "fix": "Tuş aralıkları ve genişlikleri küçük ekrana uyarlandı."
+   },
+   {
+    "app": "Masa Klavyesi",
+    "sev": "warn",
+    "status": "open",
+    "text": "Türkçe Q düzeni aynı satırda çok tuş içeriyor. Telefonda daha büyük tuşlar için yatay kullanabilirsin."
+   },
+   {
+    "app": "Masa Klavyesi",
+    "sev": "warn",
+    "status": "open",
+    "text": "Tek kamerayla vuruş tahmini ışık ve kamera açısına bağlı. Gerçek masada henüz denenmedi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-23T00:55",
   "change": "Yeni uygulama Claude Klavye: boş masaya parmaklarınla vur, kamera görüp yazıya çevirsin.",
   "scores": {

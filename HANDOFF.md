@@ -8,6 +8,8 @@
 **Son güncelleme:** 2026-12-23 (yeni uygulama: Claude Klavye)
 **Son commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`.
 - **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
+**Önceki commit:** (ChatGPT) apps/klavye — kamerada iki işaret parmağı, dört köşeyle hizalama, Türkçe Q ve metin kopyalama. Uygulama haritası klasöründe.
+- **Açık:** Fiziksel masada vuruş hassasiyeti kullanıcı kamerasıyla denenmeli. Örnek el görüntüsü ve yapay hareketle test edildi.
 **Önceki commit:** Toplantı — Reddit/X gönderisi ve yorumları sohbet içindeki okuyucuda (`okur.js`), hiçbir önizleme sekme açmıyor, resim büyütme, geri tuşu, kapalı önizleme ve bağlantı kartı da çekerek boyutlanıyor. Harita ek 117, test `okur.js`.
 - **Açık:** Reddit/X verisi burada ağ kapalı olduğu için gerçek siteyle denenmedi (biçim resmî belgelerden, test taklitle). Gerçek telefon denenmedi. Instagram/TikTok/YouTube yorumu yok.
 **Önceki commit:** Dudak — İngilizcede yakın telaffuzlar, cümle içi düzeltmeler ve videodan öğrenilen kişisel eşleşme. Kelimelerim → İngilizce telaffuz. Ölçümler apps/dudak/CLAUDE.md içinde.
@@ -15,8 +17,6 @@
 **Önceki commit:** Toplantı — çizim çizdiğin yerde (en yakın mesaja tutturulur) kalır, çizen de oynarken görür, balon zemini yok, ⋯ menüsünden gizlenir. Harita ek 116, test `cizim.js`.
 - **Açık:** Eski sürümde kalan kişi çizimi ayrı satırda görür. Çizimi gizleyene bildirimi yine gelir.
 **Önceki commit:** Dudak — 517 kliple Hazır TR, konuşma hızına göre eşleştirme ve yeni örnekle bekleyen kişisel sözleri tekrar deneme. 192 klipte kararsız 38 → 27, yanlış 5 → 2. Ayrıntılar apps/dudak/CLAUDE.md içinde.
-- **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
-**Önceki commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu (su/kar da balonla iner), ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
 - **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).

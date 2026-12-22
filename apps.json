@@ -163,6 +163,13 @@
    "icon": "download",
    "color": "blue",
    "desc": "Format sonrası uygulamalarını geri yükle: listene eklediğin programların altında İndir düğmesi (resmi kurulum dosyası), tek komutla hepsini kur (winget), kuruldu işaretleri · bulutta saklanır"
+  },
+  {
+   "slug": "klavye",
+   "name": "Masa Klavyesi",
+   "icon": "grid",
+   "color": "violet",
+   "desc": "Kamerayla parmaklarını takip et, masaya dokunarak Türkçe Q klavyede yaz."
   }
  ]
 }

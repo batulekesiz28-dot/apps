@@ -408,7 +408,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261223a">
+<link rel="stylesheet" href="chat.css?v=20261223b">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
@@ -448,15 +448,16 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="look.js?v=20261222i"></script>
 <script src="bubfx.js?v=20261222i"></script>
 <script src="zippo.js?v=20261222e"></script>
-<script src="news.js?v=20261223a"></script>
+<script src="news.js?v=20261223b"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
 <script src="draftfx.js?v=20261222i"></script>
 <script src="kilit.js?v=20261222a"></script>
-<script src="sosyal.js?v=20261222a"></script>
+<script src="sosyal.js?v=20261223b"></script>
+<script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261223a"></script>
+<script src="chat.js?v=20261223b"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -1692,9 +1693,9 @@ People.start();
 route();setTimeout(backBar,600);
 /* Geri tuşu / geri hareketi (telefon) ve tarayıcının Geri'si: açık pencere (ayarlar, profil, profil kartı, fotoğraf görüntüleyici, efekt paneli…)
    varken SAYFADAN ÇIKMAZ, önce o pencereyi kapatır. Pencere açılınca geçmişe bir adım eklenir; X ile kapanınca o adım geri alınır. */
-(()=>{const SEL='.sh-bg,.pcard-bg,.ch-vw,.fxp,.ch-mhs,.tt,.ch-pop,.zen-p,.cz-k';/* bütün küçük pencereler (Sohbet görünümü, Sohbeti gönder…): geri tuşu önce onu kapatır, sohbetten çıkmaz */let armed=false,skip=false;
+(()=>{const SEL='.lk-fsm,.ok-big,.sh-bg,.pcard-bg,.ch-vw,.fxp,.ch-mhs,.tt,.ch-pop,.zen-p,.cz-k';/* bütün küçük pencereler (Sohbet görünümü, Sohbeti gönder…): geri tuşu önce onu kapatır, sohbetten çıkmaz */let armed=false,skip=false;
   const top=()=>{const l=[...document.querySelectorAll(SEL)].filter(e=>e.isConnected&&!e.classList.contains('out'));return l[l.length-1]||null};
-  const shut=t=>{if(t.matches('.zen-p')){Zen.off();return}if(t.matches('.cz-k')){Cizim.close();return}if(t.matches('.ch-pop')){Chat.closePop();if(t.isConnected&&!t.style.pointerEvents)t.remove();return}const x=t.querySelector('.sd-x,[data-vw="x"],[aria-label="Kapat"]');if(x){x.click();return}
+  const shut=t=>{if(t.matches('.lk-fsm')){Chat.lkFull('',false);t.remove();return}if(t.matches('.zen-p')){Zen.off();return}if(t.matches('.cz-k')){Cizim.close();return}if(t.matches('.ch-pop')){Chat.closePop();if(t.isConnected&&!t.style.pointerEvents)t.remove();return}const x=t.querySelector('.sd-x,[data-vw="x"],[aria-label="Kapat"]');if(x){x.click();return}
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));setTimeout(()=>{if(t.isConnected&&t===top())t.remove()},400)};
   new MutationObserver(()=>{const t=top();
     if(t&&!armed){armed=true;try{history.pushState({tpOv:1},'',location.href)}catch{}}

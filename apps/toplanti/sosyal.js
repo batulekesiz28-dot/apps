@@ -1,6 +1,7 @@
 /* ── Sosyal medya videosu sohbette oynar (2026-12-22, kullanıcı: “sosyal medyadan video gelince videoyu oynatan, siteye gitmeden önizleme ekle”) ──
    Sosyal.of(adres) → {p platform, n görünen ad, src gömme adresi, ar en-boy, h?, u, short?}. Sadece sitelerin RESMÎ gömme oynatıcıları kullanılır;
-   çerçeve ancak dokununca yüklenir (önceden hiçbir siteye istek gitmez) ve sandbox'ta üst sayfayı başka adrese götüremez.
+   çerçeve ancak dokununca yüklenir (önceden hiçbir siteye istek gitmez) ve sandbox'ta ne üst sayfayı götürebilir ne yeni sekme açabilir (2026-12-23b: “siteye atmasın”).
+   Reddit ve X: okur.js (gönderi + yorumlar burada); veri gelmezse buradaki gömme kutusu.
    Kısa bağlantılar (vm.tiktok, fb.watch, redd.it…) açılırken gerçek adrese çevrilir (microlink), toplanti:kisa'da saklanır.
    ── Favoriler: Fav.sheet() — bağlantılar toplanti:favs'ta (hesapla eşitlenir), video dosyaları IndexedDB'de (bu cihaz). ── */
 const Sosyal=(()=>{
@@ -10,7 +11,7 @@ const Sosyal=(()=>{
   function of(u){let x;try{x=new URL(String(u))}catch{return null}if(!/^https?:$/.test(x.protocol))return null;const h=x.hostname.replace(/^(www|m|web|mobile|old|new)\./,'').toLowerCase(),q=x.pathname;let r;
     if(h==='tiktok.com'){if(r=/\/(?:video|v|embed(?:\/v2)?|player\/v1)\/(\d{8,24})/.exec(q))return mk('tt',u,`https://www.tiktok.com/player/v1/${r[1]}?autoplay=1&music_info=1&description=1&rel=0`);if(/^\/t\/\w+/.test(q))return mk('tt',u,'','9/16',{short:1});return null}
     if(/^(vm|vt)\.tiktok\.com$/.test(h))return q.length>3?mk('tt',u,'','9/16',{short:1}):null;
-    if(h==='instagram.com'){if(r=/^\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]{5,40})/.exec(q))return mk('ig',u,`https://www.instagram.com/${r[1]==='p'?'p':r[1]==='tv'?'tv':'reel'}/${r[2]}/embed/`,'9/16',{h:1,post:r[1]==='p'});if(/^\/share\//.test(q))return mk('ig',u,'','9/16',{short:1});return null}
+    if(h==='instagram.com'){if(r=/^\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]{5,40})/.exec(q))return mk('ig',u,`https://www.instagram.com/${r[1]==='p'?'p':r[1]==='tv'?'tv':'reel'}/${r[2]}/embed/captioned/`,'9/16',{h:1,post:r[1]==='p'});if(/^\/share\//.test(q))return mk('ig',u,'','9/16',{short:1});return null}
     if(h==='x.com'||h==='twitter.com'||h==='fxtwitter.com'||h==='vxtwitter.com'||h==='fixupx.com')return(r=/\/status(?:es)?\/(\d{8,24})/.exec(q))?mk('x',u,`https://platform.twitter.com/embed/Tweet.html?id=${r[1]}&theme=dark&dnt=true&hideThread=true&lang=tr`,'4/5',{tid:r[1],post:1}):null;
     if(h==='fb.watch')return mk('fb',u,'','16/9',{short:1});
     if(h==='facebook.com'){if(/^\/share\/[rv]\//.test(q))return mk('fb',u,'','16/9',{short:1});if(/\/(videos|reel|watch)\b/.test(q)&&(/\d{6,}/.test(q)||x.searchParams.get('v'))){const rl=/\/reel\//.test(q);return mk('fb',u,'https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href='+encodeURIComponent(u),rl?'9/16':'16/9')}return null}
@@ -18,18 +19,19 @@ const Sosyal=(()=>{
     if(h==='twitch.tv'&&(r=/^\/videos\/(\d{5,14})/.exec(q)))return mk('tw',u,`https://player.twitch.tv/?video=${r[1]}&autoplay=true&parent=${location.hostname}`,'16/9');
     if(h==='streamable.com'&&(r=/^\/(?:[eo]\/)?([a-z0-9]{4,10})$/i.exec(q)))return mk('st',u,`https://streamable.com/e/${r[1]}?autoplay=1`,'16/9');
     if(h==='dailymotion.com'&&(r=/\/video\/([a-z0-9]{5,12})/i.exec(q))||h==='dai.ly'&&(r=/^\/([a-z0-9]{5,12})/i.exec(q)))return mk('dm',u,`https://geo.dailymotion.com/player.html?video=${r[1]}`,'16/9');
-    if(h==='reddit.com'){if(r=/^\/(r|user)\/([\w-]+)\/comments\/([a-z0-9]{4,10})(?:\/([\w%-]*))?/i.exec(q))return mk('rd',u,`https://embed.reddit.com/${r[1]}/${r[2]}/comments/${r[3]}/?embed=true&theme=dark&showmedia=true`,'4/5',{post:1});if(/^\/r\/[\w-]+\/s\//.test(q))return mk('rd',u,'','4/5',{short:1,post:1});return null}
-    if(h==='redd.it')return q.length>4?mk('rd',u,'','4/5',{short:1,post:1}):null;
+    if(h==='reddit.com'){if(r=/^\/(r|user)\/([\w-]+)\/comments\/([a-z0-9]{4,10})(?:\/([\w%-]*))?/i.exec(q))return mk('rd',u,`https://embed.reddit.com/${r[1]}/${r[2]}/comments/${r[3]}/?embed=true&theme=dark&showmedia=true`,'4/5',{post:1,rid:r[3]});if(/^\/r\/[\w-]+\/s\//.test(q))return mk('rd',u,'','4/5',{short:1,post:1});return null}
+    if(h==='redd.it')return q.length>4?mk('rd',u,'','4/5',{short:1,post:1,rid:/^\/([a-z0-9]{4,10})\/?$/i.exec(q)?.[1]}):null;
     return null}
   /* kısa bağlantı → gerçek adres → gömme adresi */
   async function full(v){if(!v.short)return v;const K=get('toplanti:kisa',{})||{};let real=K[v.u];
     if(!real){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const j=await fetch('https://api.microlink.io/?url='+encodeURIComponent(v.u),{signal:c.signal}).then(r=>r.json());real=j?.data?.url||''}catch{}clearTimeout(t);
       if(real){K[v.u]=real;put('toplanti:kisa',Object.fromEntries(Object.entries(K).slice(-120)))}}
     const o=real&&of(real);return o&&!o.short?{...o,u:v.u}:null}
-  function frame(v){const w=document.createElement('div');w.className='so-w so-'+v.p+(v.post?' post':'');w.style.setProperty('--ar',v.ar);w.innerHTML='<i class="so-ld" aria-label="Yükleniyor"></i>';
+  const frame=v=>typeof Okur!=='undefined'&&Okur.ok(v)?Okur.frame(v,w=>emb(v,w)):emb(v);
+  function emb(v,w=document.createElement('div')){w.className='so-w so-'+v.p+(v.post?' post':'')+(w.classList.contains('ch-lvf')?' ch-lvf':'');w.style.setProperty('--ar',v.ar);w.innerHTML='<i class="so-ld" aria-label="Yükleniyor"></i>';
     full(v).then(o=>{if(!w.isConnected&&!w.parentNode)return;if(!o||!o.src){w.innerHTML='<p class="so-er">Bu video burada açılamadı.<a target="_blank" rel="noopener noreferrer">Kaynağında aç</a></p>';w.querySelector('a').href=v.u;return}
       w.style.setProperty('--ar',o.ar);const f=document.createElement('iframe');f.src=o.src;f.title=o.n+' videosu';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms');f.addEventListener('load',()=>w.querySelector('.so-ld')?.remove(),{once:true});w.append(f)});
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-forms');f.addEventListener('load',()=>w.querySelector('.so-ld')?.remove(),{once:true});w.append(f)});
     return w}
   const LOGO={tt:'<path d="M14 4v10.2a3.3 3.3 0 1 1-3.3-3.3M14 4c.3 2.5 2 4.2 4.5 4.5"/>',ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.7 7.300h.01"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',fb:'<path d="M15.5 5H14a3 3 0 0 0-3 3v12M8 12.500h6.5"/>',tw:'<path d="M5 4h14v10l-4 4h-4l-3 3v-3H5zM11 8.500v4M15 8.500v4"/>',rd:'<ellipse cx="12" cy="13.5" rx="7.5" ry="5.5"/><path d="M9.3 13h.01M14.7 13h.01M9.5 16c1.5 1 3.5 1 5 0M12 8l1-4 3.5 1"/>'};
   const logo=p=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOGO[p]||'<path d="M8 5.500v13l10.5-6.500z"/>'}</svg>`;

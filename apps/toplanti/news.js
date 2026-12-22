@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.23.02',d:'23 Aralık 2026',t:'🖼️ Önizleme artık siteye atmıyor',items:[
+      ['💬','Reddit ve X yorumları burada','Gönderiyi açınca yorumlar altında gelir. Yanıtları aç, yorumu katla, daha fazlasını yükle; hepsi sohbetin içinde.'],
+      ['⛶','Gerçek tam ekran','Gönderi bütün ekranı kaplar. Resme dokununca büyür, bir daha dokununca yakınlaşır. Geri tuşu sohbetten çıkmaz.'],
+      ['↔️','Çekerek boyutlandır','Önizlemenin altındaki çizgiyi tutup çek. Açmadan da olur, bağlantı kartlarında da. Çift dokununca ilk boyuna döner.']]},
     {v:'2026.12.23.01',d:'23 Aralık 2026',t:'✏️ Sohbetin istediğin yerine çiz',items:[
       ['✏️','Çizdiğin yerde kalıyor','Bir mesajı daire içine al, yanına ok çiz. Çizim o mesajla birlikte kayar, karşı tarafta da aynı mesajın üstünde çıkar.'],
       ['🎞️','Sen de çizilirken görüyorsun','Kendi çizimin de çizildiği sırayla oynuyor. Arkasındaki renkli kutu kalktı, artık fotoğraf gibi durmuyor. Çizgiye dokununca yeniden oynar.'],

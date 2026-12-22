@@ -1333,7 +1333,7 @@ async function loadManifest(){
 /* ════════════════════════════════════════════════════════════
    FIELD — sonsuz elastik nokta ağı. Kamera ile kayar, uzaklaşınca seyrekleşir.
    ════════════════════════════════════════════════════════════ */
-const cv=$('#field'),cx=cv.getContext('2d'),fv=$('#fx'),fx=fv.getContext('2d');
+const cv=$('#field'),cx=cv.getContext('2d'),fv=$('#fx');let fx=fv.getContext('2d'); /* let: slowDraw çizimi geçici olarak küçük tuvale yönlendirir */
 const M={flat:false,W:0,H:0,dpr:1,gap:30,gw:0,c0:0,r0:0,cols:0,rows:0,ox:0,oy:0,n:0,rx:null,ry:null,dx:null,dy:null,vx:null,vy:null,en:null};
 const ptr={x:-1e4,y:-1e4,sx:-1e4,sy:-1e4,amp:0,tAmp:0,down:false};
 let fxBox=[0,0,1e5,1e5],ripples=[],introT=0,introStart=0,last=0,raf=0,paused=false,meshAwake=true,meshDirty=true,lastInput=performance.now(),lastDraw=0;
@@ -1388,7 +1388,7 @@ function buildMesh(){
 // spacing doubles/halves so the on-screen spacing stays ~19–40px at every zoom.
 function layoutMesh(){
   let gw=WG;while(gw*cam.z<19)gw*=2;while(gw*cam.z>40&&gw>7.5)gw/=2;
-  const g=gw*cam.z,cols=Math.ceil(M.W/g)+3,rows=Math.ceil(M.H/g)+3,c0=Math.floor(s2wx(0)/gw)-1,r0=Math.floor(s2wy(0)/gw)-1;
+  const g=gw*cam.z,MG=1+Math.ceil(52*cam.z/g),cols=Math.ceil(M.W/g)+1+MG*2,rows=Math.ceil(M.H/g)+1+MG*2,c0=Math.floor(s2wx(0)/gw)-MG,r0=Math.floor(s2wy(0)/gw)-MG; /* MG: kara delik kenar noktalarını en çok 52 birim içeri çeker → o kadar hücre fazladan, kenar boş kalmaz */
   const K=['dx','dy','vx','vy','en'];
   if(gw!==M.gw||cols!==M.cols||rows!==M.rows){M.n=cols*rows;for(const k of['rx','ry','wk',...K])M[k]=new Float32Array(M.n);M.flat=true}
   else if(c0!==M.c0||r0!==M.r0){const dc=c0-M.c0,dr=r0-M.r0;
@@ -1469,6 +1469,14 @@ function paintMesh(ctx,rest,R,vis){
 }
 // Rest-state mesh cached in an offscreen canvas while the camera is still; each frame only the
 // disturbed rectangle (around the pointer / ripples) is cleared and repainted on top of it.
+/* Gezdirme (yakınlık aynı, dalga yok): bükülmüş ızgara dünyaya sabittir → önceki kare tam piksel kaydırılır, sadece açılan kenar şeridi çizilir.
+   Eskiden her karede binlerce çizgi baştan çiziliyordu; telefonda galaksiyi gezdirmek bu yüzden takılıyordu. */
+let PAN=null;const panKey=(sx,sy)=>({k:cam.z+','+M.W+','+M.H+','+M.dpr+','+TH.l+TH.dot,x:w2sx(0),y:w2sy(0),sx,sy});
+function panMesh(){const P=PAN,d=M.dpr,W=M.W,H=M.H;if(!P||P.k!==panKey(0,0).k)return false;
+  const fx0=(w2sx(0)-P.x)*d,fy0=(w2sy(0)-P.y)*d,sx=Math.round(fx0),sy=Math.round(fy0),mx=sx-P.sx,my=sy-P.sy,cw=cv.width,ch=cv.height;if(Math.abs(mx)>cw*.4||Math.abs(my)>ch*.4)return false;P.sx=sx;P.sy=sy;if(!mx&&!my)return true;
+  cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='copy';cx.drawImage(cv,mx,my);cx.restore();
+  const strip=(x,y,w,h)=>{cx.save();cx.setTransform(1,0,0,1,0,0);cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.clearRect(x,y,w,h);cx.setTransform(d,0,0,d,sx-fx0,sy-fy0);const g=M.gap*1.6+2;paintMesh(cx,true,[x/d-g,y/d-g,(x+w)/d+g,(y+h)/d+g],null);cx.restore()};
+  if(mx)strip(mx>0?0:cw+mx-2,0,Math.abs(mx)+2,ch);if(my)strip(0,my>0?0:ch+my-2,cw,Math.abs(my)+2);return true}
 const mcv=document.createElement('canvas'),mcx=mcv.getContext('2d');let mKey='',lastCamMove=0;
 function drawMesh(now){
   const{W,H,n,dx,dy,en,rx,ry}=M;
@@ -1476,7 +1484,8 @@ function drawMesh(now){
   if(introT<1){introT=clamp((now-introStart)/1500,0,1);const reveal=1-Math.pow(1-introT,3),cxm=W/2,cym=H/2,maxR=Math.hypot(W,H)*.6*reveal;
     cx.clearRect(0,0,W,H);paintMesh(cx,false,null,reveal>=1?null:i=>clamp((maxR-Math.hypot(rx[i]-cxm,ry[i]-cym))/140,0,1));meshDirty=false;return}
   // camera moving: a cache would be stale next frame, so paint directly
-  if(now-lastCamMove<160){cx.clearRect(0,0,W,H);paintMesh(cx,false,null,null);mKey='';M.full=true;meshDirty=false;return}
+  if(now-lastCamMove<160){mKey='';M.full=true;meshDirty=false;if(M.flat&&panMesh())return;cx.clearRect(0,0,W,H);paintMesh(cx,false,null,null);PAN=M.flat?panKey(0,0):null;return}
+  PAN=null;
   const key=cam.x+','+cam.y+','+cam.z+','+W+','+H+','+M.dpr+','+TH.l+TH.dot;
   if(key!==mKey){mcv.width=cv.width;mcv.height=cv.height;mcx.setTransform(M.dpr,0,0,M.dpr,0,0);mcx.clearRect(0,0,W,H);paintMesh(mcx,true,null,null);mKey=key;M.full=true}
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
@@ -1947,8 +1956,21 @@ function drawBH(x,y,Z,time,dark){const R=Math.max(12,40*Z);if(x<-R*7||x>M.W+R*7|
   fx.lineWidth=Math.max(1,R*.045);fx.strokeStyle=A(hot,dark?.95:.6);fx.beginPath();fx.arc(x,y,R*1.04,0,6.2832);fx.stroke();
   disk(true)}
 /* Yörünge izleri: gezegenin arkasında, kendi yörüngesi üstünde sönerek uzayan iz + altında hafif ışıma */
+/* Telefonda ucuz gökyüzü (TIER≥1) — görüntü aynı, iş az:
+   · slowDraw: kara delik ve küme dünyaları küçük bir tuvalde saniyede ~15 kez yenilenir, her karede sadece resim olarak basılır. Yakınlaştırırken doğrudan çizilir.
+   · izler: gezegen başına 12 ayrı çizgi yerine tek dolgu (dönel renk geçişi + incelen hilal); parıltı hazır leke. */
+const SLW=new Map(),GLW=new Map();let slZ=0,slT=0;
+function slowDraw(key,x,y,r,sig,draw){const now=performance.now();if(cam.z!==slZ){slZ=cam.z;slT=now}
+  if(TIER<1||now-slT<160||r*2*M.fd>900){draw(x,y);return}if(x+r<0||y+r<0||x-r>M.W||y-r>M.H)return;
+  const d=M.fd,S=Math.ceil(r*2*d);let s=SLW.get(key);if(!s){if(SLW.size>24)SLW.clear();const c=document.createElement('canvas');SLW.set(key,s={c,g:c.getContext('2d'),t:0,sig:''})}
+  if(s.sig!==sig||s.c.width!==S||now-s.t>62){if(s.c.width!==S)s.c.width=s.c.height=S;else{s.g.setTransform(1,0,0,1,0,0);s.g.clearRect(0,0,S,S)}s.g.setTransform(d,0,0,d,0,0);const F=fx;fx=s.g;try{draw(r,r)}finally{fx=F}s.t=now;s.sig=sig}
+  fx.drawImage(s.c,x-r,y-r,S/d,S/d)}
+function trailFast(n,cx,cy,R,span,w,col,dark){const o=n.orb,a0=o.ang-span,g=fx.createConicGradient(a0,cx,cy),A=dark?.7:.45,e=span/6.2832;for(let i=0;i<=5;i++){const t=i/5;g.addColorStop(e*t,hexA(col,A*t*t))}g.addColorStop(Math.min(1,e+.004),hexA(col,A));g.addColorStop(Math.min(1,e+.005),hexA(col,0));
+  const k=w*.32,W=w-k;fx.fillStyle=g;fx.beginPath();for(let i=0;i<=8;i++){const a=a0+span*i/8,q=R+(k+W*i/8)/2;i?fx.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):fx.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}
+  for(let i=8;i>=0;i--){const a=a0+span*i/8,q=R-(k+W*i/8)/2;fx.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}fx.closePath();fx.fill();
+  const G=46*cam.z*(n.sc||1)*1.5,K=col+(dark?1:0);let c=GLW.get(K);if(!c){c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),q=x.createRadialGradient(48,48,9.6,48,48,48);q.addColorStop(0,hexA(col,dark?.32:.16));q.addColorStop(1,hexA(col,0));x.fillStyle=q;x.fillRect(0,0,96,96);GLW.set(K,c)}fx.drawImage(c,n.x-G,n.y-G,G*2,G*2)}
 function drawTrail(n,col,dark){const o=n.orb;if(!o||n.off||n.drag)return;const Z=cam.z,cx=w2sx(o.cx),cy=w2sy(o.cy),R=o.r*Z;if(R<8)return;
-  const span=Math.min(1.25,Math.max(.3,200/R)),seg=TIER>=2?6:12,w=Math.max(1.2,3.2*Math.min(1.3,Z));fx.lineCap='round';
+  const span=Math.min(1.25,Math.max(.3,200/R)),seg=TIER>=2?6:12,w=Math.max(1.2,3.2*Math.min(1.3,Z));if(TIER>=1&&fx.createConicGradient){trailFast(n,cx,cy,R,span,w,col,dark);return}fx.lineCap='round';
   for(let i=0;i<seg;i++){const a0=o.ang-span*(1-i/seg),a1=Math.min(o.ang,a0+span/seg+.004),t=(i+1)/seg;
     fx.lineWidth=w*(.35+.65*t);fx.strokeStyle=hexA(col,(dark?.7:.45)*t*t);fx.beginPath();fx.arc(cx,cy,R,a0,a1);fx.stroke()}
   fx.lineCap='butt';const gr=46*Z*(n.sc||1),g=fx.createRadialGradient(n.x,n.y,gr*.3,n.x,n.y,gr*1.5);g.addColorStop(0,hexA(col,dark?.32:.16));g.addColorStop(1,hexA(col,0));fx.fillStyle=g;fx.beginPath();fx.arc(n.x,n.y,gr*1.5,0,6.2832);fx.fill()}
@@ -1967,16 +1989,17 @@ function drawStars(time){const W=M.W,H=M.H,mv=MOTION==='full',tt=mv?time:0;
 function drawGalaxy(time){
   groupHits=[];const Z=cam.z,L=TH.l,dark=!!TH.dark,cx0=w2sx(0),cy0=w2sy(0);
   fx.save();fx.lineWidth=1;
-  if(GX.RS){fx.setLineDash([2,7]);fx.strokeStyle=`rgba(${L},.12)`;fx.beginPath();fx.ellipse(cx0,cy0,GX.RS*Z,GX.RS*.9*Z,0,0,6.2832);fx.stroke();fx.setLineDash([])}
+  /* kesik çizgili dev halka: ekranın tamamı halkanın içindeyse hiç görünmez ama yüzlerce kesik çizgi yine hesaplanıyordu → atla */
+  if(GX.RS&&Math.hypot(Math.max(cx0,M.W-cx0),Math.max(cy0,M.H-cy0)/.9)>GX.RS*Z-3){fx.setLineDash([2,7]);fx.strokeStyle=`rgba(${L},.12)`;fx.beginPath();fx.ellipse(cx0,cy0,GX.RS*Z,GX.RS*.9*Z,0,0,6.2832);fx.stroke();fx.setLineDash([])}
   for(const r of GX.loose){fx.strokeStyle=`rgba(${L},.09)`;fx.beginPath();fx.arc(cx0,cy0,r.r*Z,0,6.2832);fx.stroke()}
   const bhc=TH.bh?`#${TH.bh.map(v=>v.toString(16).padStart(2,'0')).join('')}`:(dark?'#FFAA5A':'#52525B');for(const r of GX.loose)for(const n of r.ms)drawTrail(n,bhc,dark);
-  drawBH(cx0,cy0,Z,time,dark);
+  slowDraw('bh',cx0,cy0,Math.max(12,40*Z)*4.05,document.documentElement.dataset.theme+dark+(TH.bh||''),(x,y)=>drawBH(x,y,Z,time,dark));
   for(const s of GX.sys){const x=w2sx(s.x),y=w2sy(s.y),grp=s.virt?{name:'Diğer',color:'gray'}:groups[s.g];if(!grp)continue;const col=GCOL[grp.color]||GCOL.gray;
     if(x+(s.R+60)*Z<0||x-(s.R+60)*Z>M.W||y+(s.R+60)*Z<0||y-(s.R+60)*Z>M.H)continue;
     const hot=sunHover===s.g;nebula(x,y,(s.R+30)*Z,col,s.ph,dark,time);
     for(const r of s.orbits){fx.lineWidth=1;fx.strokeStyle=hot?hexA(col,.35):`rgba(${L},.1)`;fx.beginPath();fx.arc(x,y,r*Z,0,6.2832);fx.stroke()}
     for(const n of s.ms)drawTrail(n,col,dark);fx.lineWidth=1;
-    const R0=Math.max(7,18*Z)*(hot?1.12:1),wk=worldOf(s.g);drawWorld(wk,x,y,R0,col,time,s.ph,dark,Z);const R=R0*WORLD_EXT[wk];
+    const R0=Math.max(7,18*Z)*(hot?1.12:1),wk=worldOf(s.g);slowDraw('w'+s.g,x,y,R0*(wk==='pulsar'?7.1:5.6),wk+col+dark+hot,(a,b)=>drawWorld(wk,a,b,R0,col,time,s.ph,dark,Z));const R=R0*WORLD_EXT[wk];
     // zoomed out: the system's name grows so clusters read like regions on a map
     const name=(grp.name||'').toLocaleUpperCase('tr'),fs=Math.round(Z<.6?Math.min(24,12+(.6-Z)*34):Math.max(10.5,12*Math.min(1.15,Z)));
     fx.font=`600 ${fs}px "Geist Mono",ui-monospace,Menlo,monospace`;if('letterSpacing' in fx)fx.letterSpacing='1.5px';fx.textAlign='center';fx.textBaseline='top';
@@ -2104,7 +2127,7 @@ function frame(t){
   const covered=!!document.querySelector(COVER);
   const busy=!covered&&(t-lastInput<2500||linkDrag||cam.go||cam.pan||wDrag||starDrag||meshAwake||introT<1),still=covered||!busy&&(MOTION==='off'||(t-lastInput>8000&&!galaxyOnScreen()));
   const idle=t-lastInput,gap=still?240:busy?(TIER>=2?31:14):idle>30000?66:idle>8000?41:31;
-  if(t-lastDraw<gap){raf=requestAnimationFrame(frame);return}
+  if(t-lastDraw<gap){nextFrame(t,gap-(t-lastDraw));return}
   if(lastDraw&&PERF.auto&&TIER<2&&!document.hidden&&(busy||galaxyOnScreen()))perfSample(t-lastDraw,gap);
   lastDraw=t;const dt=Math.min(40,t-(last||t));last=t;const k=dt/16.667,time=MOTION==='off'?0:t/1000;
   stepCam(k);if(cam.x!==cam.px||cam.y!==cam.py||cam.z!==cam.pz){camMoved();meshDirty=true}else if(!mKey&&t-lastCamMove>=160)meshDirty=true;
@@ -2135,8 +2158,11 @@ function frame(t){
   const gOn=onScr(0,0,(GX.RG||400)+260)||GX.sys.some(s=>onScr(s.x,s.y,s.R+80)),wOn=WEL.size&&onScr(WS.x,WS.y,(WS.R||300)+120);
   const sOn=starsOn();if(gOn||wOn||linkDrag||sOn||PERF.fx){fx.clearRect(0,0,M.W,M.H);PERF.fx=!!(gOn||wOn||linkDrag||sOn)}
   if(sOn)drawStars(time);if(gOn)drawGalaxy(time);else groupHits=[];if(wOn)drawWidgetStar(time);drawRubber(time);followPeek(k);
-  raf=requestAnimationFrame(frame);
+  nextFrame(t,gap);
 }
+/* telefonda (TIER≥1) sıradaki kareye kadar tarayıcıdan kare İSTEME: boş kare isteği bile sayfayı saniyede 60 kez toplatıyordu. Dokununca hemen uyanır (touchInput) */
+let frTm=0;const frGo=()=>{clearTimeout(frTm);frTm=0;raf=requestAnimationFrame(frame)};
+function nextFrame(t,left){if(TIER<1||left<20){raf=requestAnimationFrame(frame);return}raf=-1;frTm=setTimeout(frGo,Math.max(4,left-6-(performance.now()-t)))}
 const wake=()=>{if(!raf&&!paused)raf=requestAnimationFrame(frame)};
 function onScr(wx,wy,wr){const x=w2sx(wx),y=w2sy(wy),r=wr*cam.z;return x+r>0&&x-r<M.W&&y+r>0&&y-r<M.H}
 // adaptive quality: compare rendered frames with their target interval, including sustained visible animation
@@ -2144,8 +2170,8 @@ function perfSample(dt,budget=24){if(performance.now()<6000||dt>250)return; // i
   const w=PERF.win;w.push(dt/Math.max(24,budget*1.5));if(w.length<90)return;const slow=w.filter(v=>v>1).length;PERF.win=[];PERF.bad=slow>30?(PERF.bad||0)+1:0;
   if(PERF.bad>=2){PERF.bad=0;setTier(TIER+1);toast(TIER>=2?'Akıcılık için hafif moda geçtim':'Akıcılık için görüntü kalitesini biraz düşürdüm')}}
 function setTier(t){TIER=clamp(t,0,2);try{localStorage.setItem('appshell:tier',TIER)}catch{}buildMesh();mKey='';patKey='';wakeMesh()}
-function setPaused(p){if(document.body.classList.contains('inworld'))p=true;paused=p;if(p){cancelAnimationFrame(raf);raf=0}else{last=0;wake()}}
-const touchInput=()=>{lastInput=performance.now()};
+function setPaused(p){if(document.body.classList.contains('inworld'))p=true;paused=p;if(p){clearTimeout(frTm);frTm=0;cancelAnimationFrame(raf);raf=0}else{last=0;wake()}}
+const touchInput=()=>{lastInput=performance.now();if(frTm)frGo()};
 ['pointermove','pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,touchInput,{passive:true,capture:true}));
 document.addEventListener('visibilitychange',()=>setPaused(document.hidden||(!!W.app&&!W.min)));
 // hub odağı başka pencereye (ör. YouTube Music penceresi) kaptırınca galaksi durur → o pencere kasmaz; geri gelince devam

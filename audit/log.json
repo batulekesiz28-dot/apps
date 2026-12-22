@@ -13519,5 +13519,55 @@
     "text": "Gerçek telefonda denenmedi; basılı tutunca çıkan fırtına çok eski bilgisayarda yavaşlayabilir."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T20:58",
+  "change": "Telefonda kasma giderildi: Toplantı'nın canlı arka planları ve sohbeti çok daha akıcı, ana ekrandaki galaksi de hafifledi. Görüntü aynı kaldı.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı bilgisayar": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Kar, yağmur ya da galaksi açıkken telefonda sohbet saniyede 15-27 kareye düşüyordu.",
+    "fix": "Arka plan ayrı bir çekirdekte çiziliyor; sohbet boşta 56-60, kaydırırken 52-59 kare."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Mesaj gönderince bütün sohbet baştan çiziliyordu, telefon takılıyordu.",
+    "fix": "Sadece yeni satır ekleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Hiçbir şey olmuyorken bile efektler durmadan çalışıyordu.",
+    "fix": "Boştayken uyuyorlar, dokununca uyanıyorlar."
+   },
+   {
+    "app": "Hub",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda galaksi her karede baştan çiziliyordu; gezdirince ızgaranın kenarı boş kalabiliyordu.",
+    "fix": "Kara delik ve izler daha ucuza çiziliyor, gezdirirken sadece açılan kenar ekleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Ölçümler yavaşlatılmış tarayıcıda yapıldı, gerçek telefonda denenmedi."
+   }
+  ]
  }
 ]

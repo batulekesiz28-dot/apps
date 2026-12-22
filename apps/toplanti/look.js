@@ -156,7 +156,7 @@ const Look=(()=>{
   addEventListener('blur',()=>end(null,true));
   /* arka planın arayüzle etkileşimi: balonlar/paneller engel olur (yağmur çarpıp sıçrar, yapraklar konar), galaksi ana panelin kapatmadığı boş alana kayar */
   function layoutFX(){if(!FXH||document.hidden||LookFX.locked?.())return; /* basılı tutarken yerleşim donar: çekilen balonlar “boş alanı” değiştirip sahneyi kaydırıyordu */const W=innerWidth,Hh=innerHeight,ob=[];
-    for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect();if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top,r:r.right,b:r.bottom});if(ob.length>90)break}
+    for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect();if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top,r:r.right,b:r.bottom,k:el.classList.contains('ch-b')?1:0});if(ob.length>90)break}
     LookFX.obs(ob);
     /* 2026-12-12b (kullanıcı: “çok fazla küçültüyor, daha büyük olsun; ana sayfada yazıların arkasından görünsün”): ANA EKRANDA sahne boşluk aramaz —
        sağ bölmenin ortasında, büyük ve tam parlak, yazıların arkasında durur (kartın zemini look.css'te yarı saydam). Sohbette boşluk bulucu devam eder ama daha az küçülür. */
@@ -184,7 +184,7 @@ const Look=(()=>{
     LookFX.focus({x:cx/W,y:cy/Hh,r:Math.min(.75,rad/m),a:clamp01(rad/(m*.2))})}
   const LF={p:null},clamp01=x=>Math.max(.5,Math.min(1,x));
   const FOCSEL='.sb,.ch-hd,.hm-top,.ch-m .ch-b,.ch-e,.ch-day span,.ch-f,.ch-nm,.ch-rp,.hm-x,.st-p>:last-child,.st-n,.lk-set,.onb-c,.wd,.dock,.cisl,.sh-bg>*';
-  setInterval(layoutFX,450);addEventListener('resize',()=>setTimeout(layoutFX,60));document.addEventListener('scroll',()=>{clearTimeout(PT.st);PT.st=setTimeout(layoutFX,60)},{passive:true,capture:true});
+  setInterval(layoutFX,window.LookFX?.low?900:450);addEventListener('resize',()=>setTimeout(layoutFX,60));document.addEventListener('scroll',()=>{clearTimeout(PT.st);PT.st=setTimeout(layoutFX,60)},{passive:true,capture:true});
   /* Görünüm › Hareket değişince çizimli arka plan yeniden başlasın/dursun */
   new MutationObserver(()=>{if((OVR?OVR.anim:cfg.anim)&&document.body)eff(bgLayer)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
   function set(p){Object.assign(cfg,p);save();apply();if($('.lk-set'))paintSet($('.lk-set'));if($('.onb'))onbPaint()}

@@ -181,7 +181,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function send(code,text,rp,x){if(lkShut(room(code))){toast('🔒 Önce grubun şifresini gir');return}if(zOn(code)&&uid!==ADMU){toast('🔒 Bu grup yönetici tarafından kapatıldı — yazılamaz.');return}if(!isDM(code)&&skBanned(room(code),uid)){toast('⛔ Bu gruptan çıkarıldın — yazamazsın.');return}text=String(text||'').replace(/\s+$/,'').replace(/^\s*\n/,'');if(!text.trim())return;if(code===CL&&!CLRX.test(text)){if(V.code===CL)clNudge('Bu grupta sadece 🐞 sorun ve 💡 öneri yazılır.');return}const sp=x?.sp===2?2:x?.sp===1?1:0;text=text.slice(0,sp?3990:4000);
     const s=room(code),id=Date.now().toString(36)+cid(8),n=myName();
     const m={id,u:uid,n,t:text,at:Date.now(),re:{},rp:rp?{i:rp.id,n:(rp.xn||nameOf(rp)||'').slice(0,40),t:preview(rp).slice(0,300)}:null,k:x?.k||'',c:x?.c||'',f:x?.f||null,g:x?.g||null,sp,pend:true};{const lk=!m.k&&lkOf(s);if(lk){m.lk=lk.id;if(m.f)m.f.lk=lk.id}}if(x?.local)m.local=x.local;s.msgs.set(id,m);
-    if(roomOf(code)||!(V.mode==='side'&&V.code===code))track(code,{at:Date.now(),read:Math.max(roomOf(code)?.read||0,Date.now())});if(code===V.code)V.toEnd=1;sched(code,true);
+    if(roomOf(code)||!(V.mode==='side'&&V.code===code))track(code,{at:Date.now(),read:Math.max(roomOf(code)?.read||0,Date.now())});if(code===V.code)V.toEnd=1;sched(code,2);
     try{Chat.onSend?.(code,m)}catch{}
     if(!x?.later){if(!m.lk)try{window.chatDC?.(code,{t:'chat',id,u:uid,n,text:spw(text,sp),rp:m.rp,k:m.k,c:m.c,f:m.f,g:m.g})}catch{}write(code,m)}typing(code,false);return id}
   function write(code,m){const s=room(code);s.fail.delete(m.id);sched(code);
@@ -242,7 +242,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const pfAble=code=>{try{return(window.pfCan?.(code)|0)>0}catch{return false}};
   const bigMsg=nm=>`${nm||'Dosya'} 25 MB'tan büyük. Görüşmedeyken doğrudan gönderebilirsin (en çok 2 GB) — ya da önce sıkıştır.`;
   function pfOut(code,f,blob,caption){const s=room(code),mid=Date.now().toString(36)+cid(8),url=URL.createObjectURL(blob);f={...f,id:cid(16),np:1,sz:blob.size,p2p:1};URLS.set(f.id,url);
-    const m={id:mid,u:uid,n:myName(),t:(caption||'').trim()||f.nm,sp:0,at:Date.now(),re:{},rp:null,k:'',c:'',f,g:null,dc:true,local:url};s.msgs.set(mid,m);PFP.set(mid,{st:'out',p:0});if(code===V.code)V.toEnd=1;sched(code,true);
+    const m={id:mid,u:uid,n:myName(),t:(caption||'').trim()||f.nm,sp:0,at:Date.now(),re:{},rp:null,k:'',c:'',f,g:null,dc:true,local:url};s.msgs.set(mid,m);PFP.set(mid,{st:'out',p:0});if(code===V.code)V.toEnd=1;sched(code,2);
     const meta={id:mid,u:m.u,n:m.n,t:m.t,f:{nm:f.nm,sz:f.sz,ty:f.ty,w:f.w,h:f.h,th:f.th||'',id:f.id}};let lt=0;
     Promise.resolve(window.pfSend?.(code,meta,blob,p=>{PFP.set(mid,{st:'out',p});const t=performance.now();if(t-lt>200||p>=1){lt=t;pbar(mid)}})).then(n=>{PFP.set(mid,{st:n?'ok':'x',p:1});if(!n)toast('Dosya gönderilemedi — görüşmede kimse kalmadı.');sched(code,true)},
       e=>{console.warn('büyük dosya',e);PFP.set(mid,{st:'x',p:0});toast('Dosya gönderilemedi — bağlantı koptu.');sched(code,true)})}
@@ -346,10 +346,11 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const V={code:'',host:null,mode:'',rp:null,el:{},seenIds:new Set(),raf:0,full:false};
   /* rAF değil zamanlayıcı: arka plandaki sekmede de liste güncel kalsın (rAF orada hiç çalışmaz) */
   let chT=0;const changed=()=>{if(!Chat.onChange)return;clearTimeout(chT);chT=setTimeout(()=>{try{Chat.onChange()}catch(e){console.warn(e)}},60)};
-  function sched(code,force){if(code===SIK)setTimeout(skPaint,30);if(isEn(code))setTimeout(enPaint,30);if(code===V.code){V.full=V.full||force;clearTimeout(V.raf);V.raf=setTimeout(()=>{paint(V.full);V.full=false},16)}changed()}
+  /* force: true = listeyi baştan kur · 2 = seçim/basılı tutma beklemeden çiz, ama yalnız değişen satırları (kendi gönderdiğin) */
+  function sched(code,force){if(code===SIK)setTimeout(skPaint,30);if(isEn(code))setTimeout(enPaint,30);if(code===V.code){V.full=V.full===true||force===true||V.full||force;clearTimeout(V.raf);V.raf=setTimeout(()=>{paint(V.full);V.full=false},16)}changed()}
   const dayName=t=>{const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);if(d.toDateString()===n.toDateString())return'Bugün';if(d.toDateString()===y.toDateString())return'Dün';
     return d.toLocaleDateString('tr',{day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()?{year:'numeric'}:{}),...(Date.now()-t<6*864e5?{weekday:'long',day:undefined,month:undefined}:{})})};
-  const hm=t=>new Date(t).toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'});
+  const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}; /* toLocaleTimeString her çağrıda yavaştı (50 mesaj × her çizim) */
   const when=t=>Date.now()-t<864e5&&new Date(t).getDate()===new Date().getDate()?hm(t):dayName(t);
   const nameCol=u=>{const c=P()?.colOf?.(u);if(c)return c;const[r,g,b]=hue(u);return`rgb(${r} ${g} ${b})`};
   function stat(s,m){if(s.fail.has(m.id)){const w=esc(failWhy(String(s.fail.get(m.id)),m,s.code));return`<button class="ch-st err" data-ch="retry" data-id="${m.id}" aria-label="Gönderilemedi: ${w} Tekrar dene" title="${w} — dokun: tekrar dene">${ti('err')}</button>`}
@@ -618,6 +619,15 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(!isDM(V.code)&&skBanned(room(V.code),uid))return'<div class="ch-e"><p>Yükleniyor…</p></div>'; /* atılan kişiye ekran yok: kicked() grubu listeden siler, ana ekrana döner (2026-12-13) */
     if(V.code===SIK)return`<div class="ch-e"><div class="ch-eic">📣</div><b>Şikayetler ve öneriler</b><p>Bozuk bir şey, eksik bir özellik, kötü bir his — ne varsa buraya yaz. Ekran görüntüsü de ekleyebilirsin. Hepsi okunup düzeltilir.</p></div>`;
     return`<div class="ch-e"><div class="ch-eic">${ic('chat')}</div><b>Henüz mesaj yok</b><p>İlk mesajı sen yaz. Mesajlar kaydedilir; bağlantıyı bilen herkes bu sohbeti görebilir.</p>${V.mode==='full'?`<button class="btn sec" data-ch="invite">${ic('copy')}Sohbet bağlantısını kopyala</button>`:''}</div>`}
+  /* liste düğümleri ↔ satır metinleri. listKeep: tam çizimden sonra eşleştir · listPlan: yeni metinlerle karşılaştır (kalan/giden/gelen) · listPut: uygula.
+     Tam çizime düşülen yerler: force, silme efekti sonrası ve geçici sohbet geçişi (V.lastH=''), açık video oynatıcı (LKO), satırlar birebir eşleşmiyorsa. */
+  function listKeep(L,CK){const n=[...L.children].filter(e=>!e.classList.contains('ch-tyb'));return n.length===CK.length?{L,r:CK.map((h,i)=>({h,e:n[i]}))}:null}
+  function listPlan(L,CK){const K=V.LK;if(!K||K.L!==L||!V.lastH||LKO.size||!K.r.length||K.r.some(x=>x.e.parentNode!==L))return null;
+    const by=new Map();K.r.forEach((x,i)=>{const a=by.get(x.h);a?a.push(i):by.set(x.h,[i])});let last=-1,kept=0;const nw=[],use=new Set();
+    for(const h of CK){const a=by.get(h);let i=-1;while(a&&a.length){const j=a.shift();if(j>last){i=j;break}}if(i>=0){last=i;kept++;use.add(i);nw.push({h,e:K.r[i].e})}else nw.push({h,e:null})}
+    if(kept<CK.length*.4)return null;const t=document.createElement('template');for(const x of nw)if(!x.e){t.innerHTML=x.h;if(t.content.childNodes.length!==1||!t.content.firstElementChild)return null;x.n=document.importNode(t.content.firstElementChild,true)}
+    return{nw,drop:K.r.filter((x,i)=>!use.has(i)).map(x=>x.e)}}
+  function listPut(L,p){for(const e of p.drop)e.remove();let at=L.firstElementChild;for(const x of p.nw){if(x.e){at=x.e.nextElementSibling;continue}L.insertBefore(x.n,at);x.e=x.n}V.LK={L,r:p.nw.map(x=>({h:x.h,e:x.e}))}}
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;lkPaint(s);vnPaint(s);
     /* mesajdan yazı seçerken liste yeniden çizilmesin (seçim kaybolup kopyalanamıyordu) — seçim bitince çizilir */
     const sel=getSelection();if(!force&&sel&&!sel.isCollapsed&&sel.anchorNode&&L.contains(sel.anchorNode)){V.selWait=1;return}V.selWait=0;if(!force&&(V.pd&&Date.now()-V.pd<1500||V.dz&&Date.now()<V.dz)){V.pdWait=1;return}V.pdWait=0;V.mrx=mentRx(s);pinBar(s);
@@ -630,25 +640,29 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const ra=new Map();if(!dm){const me=people(s);for(const[k,n]of me){const v=s.seen.get(k);if(!v?.at)continue;let at=null;for(let j=l.length-1;j>=0;j--){if(l[j].at<=v.at+1500&&!l[j].pend){at=l[j];break}}
       if(at&&at.u!==k){const a=ra.get(at.id)||[];a.push([k,n,v.at]);ra.set(at.id,a)}}}
     const shut=lvc(),isL=m=>m&&m.k==='live'&&/^[A-Z0-9]{6}$/.test(m.c);
-    l.forEach((m,i)=>{if(i<off)return;const d=new Date(m.at).toDateString();if(d!==pd){h+=`<div class="ch-day"><span>${dayName(m.at)}</span></div>`;pd=d}
+    /* PARÇA PARÇA ÇİZİM (2026-12-22): her satır ayrı metin (CK); değişmeyen satırın düğümü yerinde kalır, sadece değişen/yeni satır kurulur (bkz. listPut) */
+    const CK=[],ck=x=>{h+=x;CK.push(x)};
+    l.forEach((m,i)=>{if(i<off)return;const d=new Date(m.at).toDateString();if(d!==pd){ck(`<div class="ch-day"><span>${dayName(m.at)}</span></div>`);pd=d}
       if(isL(m)&&(i===off||!(isL(l[i-1])&&l[i-1].c===m.c))){let n=0;for(let j=i;j<l.length&&isL(l[j])&&l[j].c===m.c;j++)n++;const cl=shut.has(m.c);
-        h+=`<button class="ch-lv${cl?' cl':''}" data-ch="lv" data-c="${esc(m.c)}" aria-expanded="${!cl}">${ic('video')}<span>Görüşme sırasında · ${n} mesaj</span><i aria-hidden="true">▾</i></button>`}
-      if(!(isL(m)&&shut.has(m.c)))h+=msgHTML(s,m,l[i-1],l[i+1]);
-      if(m===lm&&rr&&(rr.read.length||rr.dlv.length))h+=`<button type="button" class="ch-sn" data-ch="minfo" data-id="${m.id}">${rr.read.length?'Görüldü '+hm(rr.read[0][2]):'İletildi'}</button>`;
-      const ar=ra.get(m.id);if(ar)h+=`<button type="button" class="ch-ra${mine(m.u)?' me':''}" data-ch="minfo" data-id="${m.id}" aria-label="Görenler: ${esc(ar.map(x=>x[1]).join(', '))}" title="${esc(ar.map(([,n,t])=>n+' · '+when(t)).join('\n'))}">${ar.slice(0,6).map(([k,n])=>avatar(n,k,k)).join('')}${ar.length>6?`<i>+${ar.length-6}</i>`:''}</button>`});
+        ck(`<button class="ch-lv${cl?' cl':''}" data-ch="lv" data-c="${esc(m.c)}" aria-expanded="${!cl}">${ic('video')}<span>Görüşme sırasında · ${n} mesaj</span><i aria-hidden="true">▾</i></button>`)}
+      if(!(isL(m)&&shut.has(m.c)))ck(msgHTML(s,m,l[i-1],l[i+1]));
+      if(m===lm&&rr&&(rr.read.length||rr.dlv.length))ck(`<button type="button" class="ch-sn" data-ch="minfo" data-id="${m.id}">${rr.read.length?'Görüldü '+hm(rr.read[0][2]):'İletildi'}</button>`);
+      const ar=ra.get(m.id);if(ar)ck(`<button type="button" class="ch-ra${mine(m.u)?' me':''}" data-ch="minfo" data-id="${m.id}" aria-label="Görenler: ${esc(ar.map(x=>x[1]).join(', '))}" title="${esc(ar.map(([,n,t])=>n+' · '+when(t)).join('\n'))}">${ar.slice(0,6).map(([k,n])=>avatar(n,k,k)).join('')}${ar.length>6?`<i>+${ar.length-6}</i>`:''}</button>`)});
     /* yazıyor balonu: kimin yazdığı (fotoğraf + grupta ad) görünür; balon her çizimde YENİDEN KURULMAZ (animasyon her seferinde baştan
        başlayıp takılıyordu) — aynı kişilerse eski düğüm yerinde kalır, değilse noktalar saate göre aynı evreden devam eder */
-    if(off>0||s.more&&!vn)h=`<div class="ch-older" data-ch="older" role="button" tabindex="0"><i aria-hidden="true"></i>Daha eski mesajlar</div>`+h;
+    if(off>0||s.more&&!vn){const o=`<div class="ch-older" data-ch="older" role="button" tabindex="0"><i aria-hidden="true"></i>Daha eski mesajlar</div>`;h=o+h;CK.unshift(o)}
     const tyk=[...s.ty].filter(([k,t])=>Date.now()-t<6000).map(([k])=>k),tys=tyk.map(k=>tyName(s,k)),tyKey=tyk.join(',');
     const ph=-(Date.now()%1200);let tyh='';if(tyk.length)tyh=`<div class="ch-m ot first last ch-tyb" data-k="${esc(tyKey)}"><div class="ch-av ch-tya">${tyk.slice(0,3).map((k,i)=>avatar(tys[i],k,k)).join('')}</div><div class="ch-bw">${!dm?`<div class="ch-n ch-tyn" role="button" tabindex="0" data-u="${esc(tyk[0])}" style="color:${nameCol(tyk[0])}">${esc(tys.length>2?tys.slice(0,2).join(', ')+` +${tys.length-2}`:tys.join(', '))}</div>`:''}<div class="ch-b"><span class="ch-dots" aria-label="${esc(tys.join(', '))} yazıyor" style="--ph:${ph}ms"><i></i><i></i><i></i></span></div></div></div>`;
     let anc=null;if(!atEnd&&!force&&L.firstElementChild){const r0=L.getBoundingClientRect().top;for(const e of L.querySelectorAll('.ch-m[data-id]')){const t=e.getBoundingClientRect().top-r0;if(t>=-4){anc=[e.dataset.id,t];break}}}
     const before=L.scrollTop,same=l.length&&h===V.lastH&&L.firstElementChild,oty=$('.ch-tyb',L);
     /* hareket: yeniden çizimden önceki tepki/durum/görüldü/yazıyor hâli — sonra sadece değişen parça oynar */
     const mo=!RM(),hadTy=!!$('.ch-tyb',L),preSn=$('.ch-sn',L)?.textContent||'',pre=new Map();
-    if(mo&&!same)$$('.ch-m[data-id]',L).forEach(e=>pre.set(e.dataset.id,{re:new Set($$('.ch-re button',e).map(b=>b.dataset.e+'|'+b.textContent)),st:$('.ch-st',e)?.outerHTML||''}));
+    const plan=!same&&(!force||force===2)&&l.length?listPlan(L,CK):null;
+    if(mo&&!same)(plan?plan.drop.filter(e=>e.matches('.ch-m[data-id]')):$$('.ch-m[data-id]',L)).forEach(e=>pre.set(e.dataset.id,{re:new Set($$('.ch-re button',e).map(b=>b.dataset.e+'|'+b.textContent)),st:$('.ch-st',e)?.outerHTML||''}));
     if(same){if(oty&&oty.dataset.k===tyKey&&tyk.length){}else{oty?.remove();if(tyh)L.insertAdjacentHTML('beforeend',tyh)}}
+    else if(plan){V.lastH=h;const ks=oty&&oty.dataset.k===tyKey&&tyk.length;if(!ks)oty?.remove();listPut(L,plan);if(!ks&&tyh)L.insertAdjacentHTML('beforeend',tyh)}
     else{const pk=lkPark();V.lastH=l.length?h:'';const keep=oty&&tyk.length&&oty.dataset.k===tyKey?oty:null;
-      L.innerHTML=l.length?h+(keep?'':tyh):vn?vnHTML():(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}lkBack(pk)}
+      L.innerHTML=l.length?h+(keep?'':tyh):vn?vnHTML():(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}V.LK=l.length?listKeep(L,CK):null;lkBack(pk)}
     if(V.sel)$$('.ch-m[data-id]',L).forEach(e=>e.classList.toggle('sel',V.sel.has(e.dataset.id)));
     agWake(L,s.code);if(typeof Cizim!=='undefined')Cizim.wake(L);
     if(window.War)War.decorate(s.code,L);
@@ -714,7 +728,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     host.classList.toggle('ch-cc',code===CL);if(code===SIK)setTimeout(skPaint,0);if(isEn(code))setTimeout(enPaint,0);if(code===CL){const d=$('.cc-dock',host);ccWire(d);setTimeout(ccPaint,0)}
     V.el={head:$('.ch-hd',host),list:$('.ch-list',host),down:$('.ch-down',host),f:$('.ch-f',host),ta:$('.ch-f textarea',host),rpb:$('.ch-rpb',host),spb:$('.ch-spb',host),edb:$('.ch-edb',host),ac:$('.ch-ac',host),rec:$('.ch-rec:not(.ch-rv)',host),rv:$('.ch-rv',host),tray:$('.ch-tray',host),pinb:$('.ch-pinb',host),vcb:$('.ch-vcb',host),err:$('.ch-err',host)};
     tbApply();
-    const ta=V.el.ta,grow=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,132)+'px'};
+    const ta=V.el.ta,FS=!!window.CSS?.supports?.('field-sizing','content'),grow=()=>{if(FS)return;/* tarayıcı kendisi büyütür (chat.css) — her harfte bütün sayfayı yeniden dizdirmesin */ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,132)+'px'};
     const has=()=>V.el.f?.classList.toggle('has',!!ta.value.trim()||!!V.att?.length);
     {const d=drGet(code);if(d&&!ta.value){ta.value=d;setTimeout(()=>{grow();has()},0)}}
     let drT=0;ta.addEventListener('input',()=>{grow();has();acCheck();if(ta.value.trim())typing(code,true);clearTimeout(drT);drT=setTimeout(()=>{if(!V.edit&&V.code===code)drSet(code,ta.value)},400)});
@@ -1010,7 +1024,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* efekt bitince satır yumuşakça kapanır (kullanıcı: “silme bitince yukarıdan mesaj animasyonsuz düşüyor”): satır kalkar,
      üstteki mesajlar düşerek yerine gelir (draftfx.js); ancak ondan sonra liste yeniden çizilir (aynı düzen → zıplama yok). V.dz = bu sürede çizim bekler (pointerup V.pd'yi sıfırlasa da). */
   function shut(els,done,inst){const L=V.el?.list,rs=[...new Set(els.map(e=>e?.closest?.('.ch-m')).filter(Boolean))].filter(r=>r.parentElement===L);if(!rs.length||RM()||typeof DraftFX==='undefined'){done();return}
-    V.dz=Date.now()+2600; /* 2026-12-22: satır kalkar, üstündekiler meteor gibi düşer (draftfx.js fall); çizim düşüş bitince */
+    V.lastH='';V.dz=Date.now()+2600; /* 2026-12-22: satır kalkar, üstündekiler meteor gibi düşer (draftfx.js fall); çizim düşüş bitince */
     try{DraftFX.fall(L,rs,done)}catch(e){console.warn('düşüş',e);done()}}
   /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
   /* aynı anda birden çok silme (2026-12-15, kullanıcı: “3'ten fazla mesajı aynı anda silince animasyonsuz silinsin; yukarıdaki mesajlar
@@ -1018,8 +1032,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
      (eskiden ilk biten efekt listeyi yeniden çizip öbür satırları birden siliyordu → üstteki mesajlar tak diye düşüyordu).
      Aynı anda 3'ten fazla silinen varsa efekt YOK: balonlar anında kaybolur, boşluk yumuşakça kapanır (shut inst). */
   const DQ={n:0,r:[],c:''},DQMAX=3;
-  function dqEnd(code){if(DQ.n>0)return;const rs=DQ.r.splice(0);shut(rs,()=>{if(DQ.n>0)return;V.pd=0;V.dz=0;sched(code)},DQ.inst);DQ.inst=0}
-  function delAnim(code,bs){bs=bs.filter(b=>b&&!b._del);if(!bs.length)return;bs.forEach(b=>b._del=1);
+  function dqEnd(code){if(DQ.n>0)return;V.lastH='';const rs=DQ.r.splice(0);shut(rs,()=>{if(DQ.n>0)return;V.pd=0;V.dz=0;sched(code)},DQ.inst);DQ.inst=0}
+  function delAnim(code,bs){bs=bs.filter(b=>b&&!b._del);if(!bs.length)return;V.lastH='';bs.forEach(b=>b._del=1);
     if(RM()){sched(code);return}V.pd=Date.now()+4400;V.dz=Date.now()+5000;
     if(DQ.n+bs.length>DQMAX){/* çok mesaj: yanan efektler de kesilir, hepsi anında */DQ.inst=1;for(const b of bs)DQ.r.push(b);
       for(const b of DQ.r){b._dqx=1;b.getAnimations?.().forEach(a=>a.cancel());b.style.visibility='hidden'}document.querySelectorAll('.ch-fxc').forEach(x=>x.remove());DQ.n=0;dqEnd(code);return}

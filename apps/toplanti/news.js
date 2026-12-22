@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.05',d:'22 Aralık 2026',t:'⚡ Telefonda çok daha akıcı',items:[
+      ['⚡','Kasma gitti','Canlı arka planlar artık telefonun ayrı bir çekirdeğinde çiziliyor. Yazarken, kaydırırken ve mesaj gönderirken takılmıyor. Görüntü aynı.'],
+      ['💬','Sohbet daha hızlı','Mesaj gelince ya da gönderince bütün liste baştan çizilmiyor, sadece yeni satır ekleniyor.'],
+      ['🔋','Boşta dinleniyor','Bir şey olmuyorken efektler uyuyor, telefon daha az ısınır.']]},
     {v:'2026.12.22.04',d:'22 Aralık 2026',t:'❄️ Kar ve yağmur baştan yapıldı',items:[
       ['❄️','Gerçek kar','Taneler artık yuvarlak nokta değil: uzaktakiler ince ve sık, yakındakiler iri ve bulanık, esintiyle birlikte savruluyor. Arkada sisli bir çam ormanı var.'],
       ['🧤','Balonda biriken kar','Her tane düştüğü yeri yükseltir. Fareyle üstünden geç, karı süpür. Boş bir yere basılı tut, tipi çıksın.'],

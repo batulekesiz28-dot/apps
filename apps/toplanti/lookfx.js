@@ -3,12 +3,13 @@
    Tek requestAnimationFrame döngüsü bütün tuvalleri çizer; sekme arkadayken durur; tuval sayfadan çıkınca kendiliğinden biter.
    “Hareketi azalt” açıksa ya da Görünüm › Hareket kapalıysa tek kare çizip durur. Sahneler SC'de: init(S) bir kez (ve boyut değişince), frame(S,dt,t) her karede. */
 const LookFX=(()=>{
+  let W=null;const toW=(t,...a)=>{if(W&&W.ok&&!W.dead)W.w.postMessage({t,a})}; /* ayrı iş parçacığı (dosyanın sonu, `WK`) */
   const TAU=Math.PI*2,R=Math.random,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
   const rgb=h=>{h=String(h||'#7aa2ff').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16)||0;return[n>>16&255,n>>8&255,n&255]};
   const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
   const css=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  let P=null,PV=0;
-  function pal(o){const acc=rgb(o.acc),ink=rgb(o.ink||'#f3f4f8'),bg=rgb(o.bg||'#0b0c10');
+  let P=null,PV=0,PO=null;
+  function pal(o){PO=o;toW('pal',o);const acc=rgb(o.acc),ink=rgb(o.ink||'#f3f4f8'),bg=rgb(o.bg||'#0b0c10');
     P={acc,ink,bg,light:!!o.light,c2:mixc(acc,[255,95,162],.55),c3:mixc(acc,[60,224,192],.5),warm:mixc(acc,[255,214,120],.6),white:[255,255,255]};
     PD=P.light?{...P,acc:deep(P.acc),c2:deep(P.c2),c3:deep(P.c3),warm:deep(mixc(P.warm,[230,140,40],.5)),white:mixc(ink,acc,.3)}:P;PV++}
   /* 2026-12-12 (kullanıcı: “açık temada evren sahneleri soluk”): gece göğü sahneleri ışığı TOPLAYARAK ('lighter') çizer → açık zeminde açık renk = görünmez.
@@ -941,18 +942,18 @@ const LookFX=(()=>{
       else{f.x+=f.vx*dt;f.y+=f.vy*dt;if(!f.g){f.vx*=Math.pow(.2,dt);f.vy*=Math.pow(.2,dt);f.vy+=30*dt}const r=f.s*(1-k)+.5;c.globalAlpha=1-k;c.drawImage(glow(f.c,.3),f.x-r*3,f.y-r*3,r*6,r*6);c.globalAlpha=1}
       return true});c.restore()}
   /* k = basılı tutma gücü 0..1 (kısa dokunuş 0): halka büyür, kıvılcım artar, sahnenin kendi tepkisi güçlenir */
-  function burst(cx,cy,k=0){if(still())return;for(const S of H){if(S.thumb||!S.rect)continue;const x=cx-S.rect.left,y=cy-S.rect.top;if(x<0||y<0||x>S.w||y>S.h)continue;
+  function burst(cx,cy,k=0,own){if(still())return;if(!own)toW('burst',cx,cy,k);for(const S of H){if(S.thumb||!S.rect)continue;const x=cx-S.rect.left,y=cy-S.rect.top;if(x<0||y<0||x>S.w||y>S.h)continue;
     /* 2026-12-10 (kullanıcı: “tıklayınca çıkan animasyonlar çok kötü”): çift halka + saçılan kıvılcım havai fişeği kaldırıldı.
        Yerine dokunduğun yerde kısa, yumuşak bir ışık (halka/çizgi yok) + sahnenin kendi doğal tepkisi (SC[ad].click). */
     S.fx=(S.fx||[]).filter(f=>f.soft).slice(-3);S.fx.push({soft:1,x,y,R:Math.min(90,Math.min(S.w,S.h)*.12),t:0,T:.6,c:P.acc,a:P.light?.22:.32});try{SC[S.n].click?.(S,x,y,k)}catch(e){console.warn('lookfx',e)}emit(S,'shock',x,y,1)}kick()}
   /* 🔊 müzik ritmi (look.js AU): vuruşta sahnenin kendi tepkisi (yumuşak) + merkezde kısa ışık; ses seviyesi sahneyi hızlandırır */
-  let AUL=0;function level(l){AUL=Math.max(0,Math.min(1,+l||0));if(AUL)kick()}
-  function beat(k=.6){if(still())return;for(const f of LS)try{f('beat',0,0,k)}catch{}for(const S of H){if(S.thumb||!S.rect)continue;const x=S.w*(S.gx??(FOC.set?FOC.x:.5)),y=S.h*(S.gy??(FOC.set?FOC.y:.5));
+  let AUL=0;function level(l){toW('level',l);AUL=Math.max(0,Math.min(1,+l||0));if(AUL)kick()}
+  function beat(k=.6){if(still())return;toW('beat',k);for(const f of LS)try{f('beat',0,0,k)}catch{}for(const S of H){if(S.thumb||!S.rect)continue;const x=S.w*(S.gx??(FOC.set?FOC.x:.5)),y=S.h*(S.gy??(FOC.set?FOC.y:.5));
       S.fx=(S.fx||[]).filter(f=>f.soft).slice(-2);S.fx.push({soft:1,x,y,R:Math.min(S.w,S.h)*(.18+.14*k),t:0,T:.42,c:P.acc,a:(P.light?.12:.2)*k});
       try{const sc=SC[S.n];if(sc.beat)sc.beat(S,k);else if(S.n==='galaksi')S.kv=(S.kv||0)+.8*k;else sc.click?.(S,x,y,k*.3)}catch(e){console.warn('lookfx',e)}}kick()}
-  function hold(x,y){if(still())return;HD.on=1;HD.x=x;HD.y=y;HD.t0=performance.now();HD.em=0;kick()}
-  function holdMove(x,y){if(HD.on){HD.x=x;HD.y=y}}
-  function release(cancel){if(!HD.on)return 0;const k=hk(),ms=performance.now()-HD.t0;HD.on=0;if(!cancel&&ms<220)burst(HD.x,HD.y,0);return k} /* uzun basıştan sonra büyük halka patlaması yok */
+  function hold(x,y){if(still())return;toW('hold',x,y);HD.on=1;HD.x=x;HD.y=y;HD.t0=performance.now();HD.em=0;kick()}
+  function holdMove(x,y){if(HD.on){toW('holdMove',x,y);HD.x=x;HD.y=y}}
+  function release(cancel){if(!HD.on)return 0;toW('release',cancel);const k=hk(),ms=performance.now()-HD.t0;HD.on=0;if(!cancel&&ms<220)burst(HD.x,HD.y,0,1);return k} /* uzun basıştan sonra büyük halka patlaması yok */
   /* basılıyken: imlecin altında dolan enerji küresi + içe doğru çekilen kıvılcımlar (kara delik gibi) + sahnenin kendi “tutma” tepkisi */
   function holdDraw(S,dt){if(!HD.on||S.thumb||!S.rect)return;const x=HD.x-S.rect.left,y=HD.y-S.rect.top,k=hk(),c=S.c,m=Math.min(S.w,S.h);try{SC[S.n].hold?.(S,x,y,k,dt)}catch{}
     /* 2026-12-08j: imlecin altındaki enerji küresi + halkalar kaldırıldı (kullanıcı: “bu topu kaldır”) — sadece sahnenin kendi tepkisi kalır */}
@@ -978,27 +979,48 @@ const LookFX=(()=>{
       const r=S.cv.getBoundingClientRect();S.rect=r;const on=!S.thumb&&S.mx_on&&M.t&&now-M.t<8000;S.mon=on;S.px=on?M.x-r.left:S.w/2;S.py=on?M.y-r.top:S.h/2;
       const tx=on?(M.x/innerWidth-.5):0,ty=on?(M.y/innerHeight-.5):0;S.lk=!S.thumb&&(HD.on||S.he>.01);if(!S.lk){S.mx+=(tx-S.mx)*Math.min(1,dt*2);S.my+=(ty-S.my)*Math.min(1,dt*2)}/* 2026-12-22 (kullanıcı: “basılı tutunca galaksinin, kara deliğin yeri değişmesin, sabit kalsın”): tutarken fareyle kayma (paralaks) ve boş alana kayma (fcs, galaksi) durur */
       try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,S.thumb?sdt:sdt*(1+AUL*1.4),t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}if(ik&&!INKT.has(S.n))inkBoost(S)}catch(e){console.warn('lookfx',e);H.delete(S)}}
-    P=P0;if(st){for(const S of H)if(S.done)H.delete(S)}
+    P=P0;if(st){for(const S of H)if(S.done)H.delete(S)}AF?.();
     if(H.size&&!document.hidden){if(vis)raf=requestAnimationFrame(tick);else if(!slp)slp=setTimeout(()=>{slp=0;kick()},700)}} /* hepsi görünmez: 0,7 sn'de bir bak */
-  let slp=0;const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
+  let slp=0,AF=null;const kick=()=>{if(!raf&&H.size&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}};
   document.addEventListener('visibilitychange',kick);
-  function mount(cv,n,o={}){if(!SC[n]||!cv)return{stop(){},set(){}};for(const S of H)if(S.cv===cv)H.delete(S);
+  function mount(cv,n,o={}){if(!SC[n]||!cv)return{stop(){},set(){}};if(WKOK&&!o.thumb&&!(W&&W.dead)&&!still())return mountW(cv,n,o);return mountL(cv,n,o)}
+  function mountL(cv,n,o){for(const S of H)if(S.cv===cv)H.delete(S);
     const S={cv,c:cv.getContext('2d'),n,sp:o.sp??1,dn:o.dn??1,bl:o.bl||0,mx_on:o.mx!==false,thumb:!!o.thumb,mx:0,my:0,w:0,h:0,ok:0,lt:0,he:0};H.add(S);kick();
     /* ekran kartı belleği dolunca tarayıcı tuvali boşaltabilir (arka plan “yok oluyordu”) → geri gelince sahne baştan kurulur */
     if(!cv._lr){cv._lr=1;cv.addEventListener('contextrestored',()=>{for(const X of H)if(X.cv===cv){X.ok=0;X.w=0}kick()})}
     return{stop(){H.delete(S)},set(x){if('sp'in x)S.sp=x.sp;if('dn'in x&&x.dn!==S.dn){S.dn=x.dn;S.ok=0}if('mx'in x)S.mx_on=x.mx!==false;if('bl'in x)S.bl=x.bl||0;kick()}}}
   addEventListener('resize',kick);
   /* look.js verir: engeller (ekran koordinatlı dikdörtgenler) ve odak (arayüzün kapatmadığı en geniş boş alanın merkezi, 0..1) */
-  function setObs(a){OB=Array.isArray(a)?a:[]}
+  function setObs(a){OB=Array.isArray(a)?a:[];if(W&&W.ok&&!W.dead)W.w.postMessage({t:'obs',a:OB})}
   /* r artık küçülebilir (boşluk darsa sahne de küçülür), a = yer yoksa soluklaşma (look.js layoutFX boş kare bulucu) */
-  function focus(f){if(!f){FOC.set=0;FOC.a=1;return}FOC.x=clamp(f.x,.04,.96);FOC.y=clamp(f.y,.06,.94);FOC.r=clamp(f.r,.1,.75);FOC.a=clamp(f.a??1,.5,1);FOC.set=1}
+  function focus(f){if(W){W.foc=f;toW('focus',f)}if(!f){FOC.set=0;FOC.a=1;return}FOC.x=clamp(f.x,.04,.96);FOC.y=clamp(f.y,.06,.94);FOC.r=clamp(f.r,.1,.75);FOC.a=clamp(f.a??1,.5,1);FOC.set=1}
   /* ana (küçük resim olmayan, görünen) sahnenin durumu, ekran koordinatlı: ad, tutma enerjisi, tutma noktası, odak (kara delik/galaksi merkezi), rüzgâr */
-  function info(){for(const S of H){if(S.thumb||!S.rect||!S.w||!S.cv.isConnected)continue;const L=S.rect.left,T=S.rect.top,fx=S.fx0??(FOC.set?FOC.x:.5),fy=S.fy0??(FOC.set?FOC.y:.5),fr=S.fr0??(FOC.set?FOC.r:.6);
+  function info(){if(W&&!W.dead&&W.m)return W.m.cv.isConnected&&W.vis?W.I:null;
+    for(const S of H){if(S.thumb||!S.rect||!S.w||!S.cv.isConnected)continue;const L=S.rect.left,T=S.rect.top,fx=S.fx0??(FOC.set?FOC.x:.5),fy=S.fy0??(FOC.set?FOC.y:.5),fr=S.fr0??(FOC.set?FOC.r:.6);
       return{n:S.n,he:S.he||0,hx:S.hpx!=null?L+S.hpx:null,hy:S.hpy!=null?T+S.hpy:null,fx:L+S.w*fx,fy:T+S.h*fy,fr:Math.min(S.w,S.h)*Math.max(fr,.42),gu:S.gu??null,sp:S.sp,st:still(),
         /* bubfx: gerçek çizim merkezi + disk düzlemi (açı, basıklık, ufuk, yarıçap) ve sahnedeki ışıklar [x,y,renk,güç,menzil] — ekran koordinatı */
         g:S.geo?{x:L+S.geo[0],y:T+S.geo[1],a:S.geo[2],q:S.geo[3],rh:S.geo[4],R:S.geo[5]}:null,lum:S.lum?S.lum.map(l=>[L+l[0],T+l[1],l[2],l[3],l[4]]):null,warm:P.warm,acc:P.acc}}return null}
   /* balonlardan kopan madde deliğe düştü: disk bir an parlar (bubfx.js) */
-  function feed(k=.04){for(const S of H)if(!S.thumb&&(S.n==='karadelik'||S.n==='kuasar'))S.fl=Math.max(S.fl||0,Math.min(.7,(S.fl||0)+k))}
-  const locked=()=>{if(HD.on)return true;for(const S of H)if(!S.thumb&&S.he>.01)return true;return false};
-  return{mount,burst,beat,level,hold,holdMove,release,holding:()=>!!HD.on,obs:setObs,focus,pal,has:n=>!!SC[n],op:n=>SC[n]?.op??1,kick,info,feed,locked,on:f=>{LS.add(f);return()=>LS.delete(f)}}})();
+  function feed(k=.04){toW('feed',k);for(const S of H)if(!S.thumb&&(S.n==='karadelik'||S.n==='kuasar'))S.fl=Math.max(S.fl||0,Math.min(.7,(S.fl||0)+k))}
+  const locked=()=>{if(HD.on)return true;if(W&&!W.dead&&W.m&&W.I?.he>.01)return true;for(const S of H)if(!S.thumb&&S.he>.01)return true;return false};
+  /* ── AYRI İŞ PARÇACIĞI (2026-12-22, kullanıcı: “telefonda deli kasıyor”) ── Telefon/zayıf cihazda ana sahne lookfx-worker.js içinde çizilir (OffscreenCanvas):
+     yazma, dokunma, kaydırma ve balonlar sahnenin çizilmesini BEKLEMEZ. Sahne kodu aynı (işçi bu dosyayı yükler). Küçük önizlemeler burada kalır.
+     Tarayıcı desteklemiyorsa ya da işçi hata verirse (`wkFail`) kendiliğinden eski yola döner. Kapatmak: adreste ?nowk. Yeni dışa açık işlev eklersen toW ile işçiye de ilet. */
+  const SRC=typeof document!=='undefined'&&document.currentScript?.src||'',WKOK=!self.__LFX_WK&&LOWDEV&&!!SRC&&/^https?:/.test(SRC)&&typeof Worker!=='undefined'&&!!self.HTMLCanvasElement?.prototype.transferControlToOffscreen&&!/[?&]nowk/.test(location.search);
+  const rc=cv=>{const r=cv.getBoundingClientRect();return{left:r.left,top:r.top,width:r.width,height:r.height}};let WID=0;
+  function wkBoot(){W={w:null,ok:0,dead:0,m:null,I:null,vis:1,foc:null,ro:null};const w=W.w=new Worker(SRC.replace(/lookfx\.js/,'lookfx-worker.js'));
+    w.onmessage=e=>{const d=e.data;if(W.dead)return;if(d.bad){wkFail(d.bad);return}if(d.ok){W.ok=1;clearTimeout(W.t);w.postMessage({t:'lis',v:LS.size});if(PO)toW('pal',PO);if(W.foc)toW('focus',W.foc);w.postMessage({t:'obs',a:OB});wkAttach();return}
+      if(!W.m||d.I&&d.I.n!==W.m.n)return;W.I=d.I;for(const v of d.ev)for(const f of LS)try{f(...v)}catch{}};
+    w.onerror=e=>{e.preventDefault?.();wkFail(e.message)};W.t=setTimeout(()=>{if(!W.ok)wkFail('süre doldu')},8000);
+    w.postMessage({t:'boot',src:SRC,low:LOWDEV,dpr:devicePixelRatio||1,iw:innerWidth,ih:innerHeight,still:still(),pal:PO});
+    W.ro=new ResizeObserver(wkRect);addEventListener('resize',wkRect);document.addEventListener('visibilitychange',()=>{if(!W.dead)w.postMessage({t:'vis',h:document.hidden})});
+    addEventListener('pointermove',e=>{if(W.dead||!W.m?.o.mx||e.timeStamp-(W.pt||0)<30)return;W.pt=e.timeStamp;w.postMessage({t:'ptr',x:e.clientX,y:e.clientY})},{passive:true})}
+  function wkRect(){const m=W.m;if(!m||W.dead)return;const r=rc(m.cv);W.vis=r.width&&r.height?1:0;if(W.ok)W.w.postMessage({t:'rect',rect:r,iw:innerWidth,ih:innerHeight,dpr:devicePixelRatio||1})}
+  function wkAttach(){const m=W.m;if(!m||!W.ok||m.on)return;m.on=1;W.I=null;const msg={t:'mount',id:m.cv._wid,n:m.n,o:m.o,rect:rc(m.cv)};if(!m.cv._wid){msg.id=m.cv._wid=++WID;msg.cv=m.cv.transferControlToOffscreen();W.w.postMessage(msg,[msg.cv])}else W.w.postMessage(msg)}
+  /* işçi çalışmadı: aktarılmış tuval geri alınamaz → yerine temizi konur, sahne burada çizilir */
+  function wkFail(why){if(!W||W.dead)return;W.dead=1;clearTimeout(W.t);console.info('lookfx: ayrı iş parçacığı kullanılamadı ('+why+')');try{W.w.terminate()}catch{}W.ro?.disconnect();const m=W.m;W.m=null;if(!m||!m.cv.isConnected)return;let cv=m.cv;if(cv._wid){cv=cv.cloneNode(false);m.cv.replaceWith(cv)}m.loc=mountL(cv,m.n,m.o)}
+  function mountW(cv,n,o){if(!W)wkBoot();const m={cv,n,o:{sp:o.sp??1,dn:o.dn??1,bl:o.bl||0,mx:o.mx!==false},on:0,loc:null};W.m=m;W.I=null;W.ro.disconnect();W.ro.observe(cv);wkAttach();
+    return{stop(){if(m.loc)return m.loc.stop();if(W.m===m){W.m=null;W.I=null;W.ro.disconnect()}if(m.on&&W.ok&&!W.dead)W.w.postMessage({t:'stop',id:cv.isConnected?0:cv._wid})},
+      set(x){Object.assign(m.o,x);if(m.loc)m.loc.set(x);else if(m.on)W.w.postMessage({t:'set',o:m.o})}}}
+  return{_after:f=>{AF=f},_ptr:(x,y)=>{M.x=x;M.y=y;M.t=performance.now()},low:LOWDEV,_w:()=>W&&!W.dead&&!!W.ok,mount,burst,beat,level,hold,holdMove,release,holding:()=>!!HD.on,obs:setObs,focus,pal,has:n=>!!SC[n],op:n=>SC[n]?.op??1,kick,info,feed,locked,on:f=>{const l=()=>{if(W&&W.ok&&!W.dead)W.w.postMessage({t:'lis',v:LS.size})};LS.add(f);l();return()=>{LS.delete(f);l()}}}})();
 window.LookFX=LookFX;

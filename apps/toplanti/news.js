@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.07',d:'22 Aralık 2026',t:'🌧️ Su ve kar mesajla birlikte iniyor',items:[
+      ['🌧️','Havada asılı kalmıyor','Mesaj silinince üsttekiler inerken balonun üstündeki yağmur suyu ve kar artık onunla birlikte iniyor.']]},
     {v:'2026.12.22.06',d:'22 Aralık 2026',t:'🫧 Titreme bitti, önizlemeler büyüyor',items:[
       ['🧷','Mesajlar yerinde duruyor','Kar, yağmur, okyanus gibi arka planlarda balonlar artık geri ileri titremiyor. Ekrana basılı tutunca eskisi gibi hareket ederler.'],
       ['🔍','Önizlemeyi istediğin kadar büyüt','Reddit, X, Instagram, TikTok ve YouTube önizlemesini aç, alttaki çizgiden sürükle. Boyu hatırlanır, çift dokununca ilk boya döner. Üstünde tam ekran düğmesi de var. Yazılar ve düğmeler artık gönderinin üstüne binmiyor.'],

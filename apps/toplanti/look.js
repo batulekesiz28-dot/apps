@@ -156,7 +156,7 @@ const Look=(()=>{
   addEventListener('blur',()=>end(null,true));
   /* arka planın arayüzle etkileşimi: balonlar/paneller engel olur (yağmur çarpıp sıçrar, yapraklar konar), galaksi ana panelin kapatmadığı boş alana kayar */
   function layoutFX(){if(!FXH||document.hidden||LookFX.locked?.())return; /* basılı tutarken yerleşim donar: çekilen balonlar “boş alanı” değiştirip sahneyi kaydırıyordu */const W=innerWidth,Hh=innerHeight,ob=[];
-    for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect();if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top,r:r.right,b:r.bottom,k:el.classList.contains('ch-b')?1:0});if(ob.length>90)break}
+    for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect(),f=window.DraftFX?.falling?.()?DraftFX.dy(el.closest('.ch-m')):0;/* inen balonun duracağı yer: damla eski yerine çarpıp havada sıçramasın */if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top-f,r:r.right,b:r.bottom-f,k:el.classList.contains('ch-b')?1:0});if(ob.length>90)break}
     LookFX.obs(ob);
     /* 2026-12-12b (kullanıcı: “çok fazla küçültüyor, daha büyük olsun; ana sayfada yazıların arkasından görünsün”): ANA EKRANDA sahne boşluk aramaz —
        sağ bölmenin ortasında, büyük ve tam parlak, yazıların arkasında durur (kartın zemini look.css'te yarı saydam). Sohbette boşluk bulucu devam eder ama daha az küçülür. */
@@ -538,5 +538,5 @@ const Look=(()=>{
   function reload(){cfg={...D,...(get('toplanti:theme',{})||{})};apply();if($('.lk-set'))paintSet($('.lk-set'))}
   /* sadece arka plan modu (zen.js): arka plan kapalıysa geçici galaksi — kayıtlı ayar değişmez */
   let ZK;function zen(on){if(on){if(OVR?OVR.anim:cfg.anim)return;ZK=[OVR];OVR={...(OVR||{}),anim:'galaksi'};apply()}else if(ZK){OVR=ZK[0];ZK=null;apply()}}
-  return{zen,FX,apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
+  return{lay:layoutFX,zen,FX,apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
 window.Look=Look;

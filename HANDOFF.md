@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-22 (Toplantı: titreme, önizleme boyu, sade iniş, görüşme yükü; ek 115)
-**Son commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu, ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
+**Son commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu (su/kar da balonla iner), ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
 - **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
 **Önceki commit:** Akıcılık — Toplantı'da canlı arka plan telefonda ayrı iş parçacığında, sohbet listesi parça parça çizilir, efekt hızı kendini ayarlar; hub galaksisi telefonda daha ucuz. Harita ek 114, ölçüm `audit/tp-test/perf-tel.js`, test `akici.js`.
 - **Açık:** Gerçek telefonda denenmedi (4× yavaşlatılmış tarayıcıda ölçüldü).

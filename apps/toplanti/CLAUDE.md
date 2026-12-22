@@ -150,7 +150,7 @@ epo`, fetch + reset origin/main — kullanıcının çalışmasına dokunmaz) ek
 - **Toplantı ek 115 (2026.12.22.06) — titreme, önizleme boyu, sade iniş, görüşme yükü (KARARLAR 2026-12-22c):**
   - `bubfx.js`: ortam salınımları `hq` (basılı tutma) ile çarpılır, dururken 0 → yağmur/kar/okyanusta da uyku; kaydırma ve liste değişimi `SCR` ile uyandırır. Test `titreme.js`.
   - `chat.js` önizleme: `lkK` site anahtarı, `LKD` ilk boylar, `ONZ`=`toplanti:onz` (kökte `--lk-<k>`/`--lk-<k>-h`), `lkMount` çevreyi iframe'i oynatmadan kurar (`.ch-lkb` şerit, `.ch-lkr` tutamak), `lkGrip` sürükle/ok/çift tık, `lkFull` popover ile tam ekran. Site kendi yüksekliğini bildirirse (`resize.embed`, `MEASURE`, `twttr.private.resize`) ona uyar. Açık oynatıcı varken de liste parça parça çizilir. Test `onizleme.js`.
-  - `draftfx.js fall`: dümdüz iniş + `.ch-air`. Test `inis.js`.
+  - `draftfx.js fall`: dümdüz iniş + `.ch-air`. Test `inis.js`. İnerken su/kar balondan ayrılmasın: `DraftFX.dy(satır)` o anki kaymadır; `bubfx.js measure` onu çıkarıp duracak yeri saklar, `bubbles` her karede ekler (`FDY`/`FALL`, iniş bitmeden uyumaz); `look.js layoutFX` engelleri duracak yere koyar. Üst tuval açıkken iniş bilerek ana iş parçacığında oynar (`outlineOffset`).
   - Ses parıltısı (`index.html` VLL/VRL): `--vl`/`--vr` `@property inherits:false`, doğrudan kullanan öğeye yazılır; geçiş ve değişken gölge YOK (6 sn görüşmede telefon 3,6 → 1,3 sn iş). Ölçüm `iz.js gorusme`.
   - `people.js raySync`: `innerWidth` yerine `NAR` (yerleşimi zorluyordu). Açılış ölçümü `acilis.js`.
 - **Toplantı ek 114 (2026.12.22.05) — telefon akıcılığı (KARARLAR 2026-12-22):**

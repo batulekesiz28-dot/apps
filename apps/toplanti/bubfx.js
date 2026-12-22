@@ -82,16 +82,17 @@ const BubFX=(()=>{
   /* görünen balonlar: [{id,bw,b,r (kendi kaymasından arındırılmış dikdörtgen)}] */
   /* yerler listenin İÇİNE göre saklanır (BC); kaydırınca sadece scrollTop eklenir. Yeniden ölçme: liste değişince, resim yüklenince, boyut değişince (BC=null) ya da 0,9 sn'de bir */
   let BC=null,BT=0,BL=null;
+  const FDY=m=>window.DraftFX?.dy?.(m)||0,FALL=()=>!!window.DraftFX?.falling?.(); /* inen satır (draftfx.js fall): yer satırın DURACAĞI yere göre saklanır, o anki kayma her karede eklenir */
   function measure(list,LR){const out=[],sx=list.scrollLeft-LR.left,sy=list.scrollTop-LR.top;for(const b of list.querySelectorAll('.ch-m .ch-bw>.ch-b')){const m=b.closest('.ch-m'),id=m?.dataset.id;if(!id)continue;
       const bw=b.parentElement,s=ST.get(id);let l,t,w=b.offsetWidth,h=b.offsetHeight;
       /* gelgit balonun kendi transform'unu değiştirir → yer, dönüşümden etkilenmeyen offsetParent + offset ile (yoksa ölçüm kendini besler) */
       /* dönüşümlü .ch-bw de offsetParent sayılır → onun üstünden yürü, yoksa kendi kayması yerine eklenir (su/kar çizgisi balondan ayrılıyordu) */
       let op=b.offsetParent,ox=0,oy=0;if(op===bw){ox=bw.offsetLeft;oy=bw.offsetTop;op=bw.offsetParent}if(op&&op.contains(bw)){const R=OPR.get(op)||OPR.set(op,op.getBoundingClientRect()).get(op);l=R.left+op.clientLeft+ox+b.offsetLeft-op.scrollLeft;t=R.top+op.clientTop+oy+b.offsetTop-op.scrollTop}
       else{const r=b.getBoundingClientRect();l=r.left-(s?.x||0);t=r.top-(s?.y||0);if(!s?.k){w=r.width;h=r.height}}
-      if(w)out.push({id,m,bw,b,x:l+sx,y:t+sy,w,h,me:m.classList.contains('me'),M:clamp(Math.sqrt(w*h)/120,.65,2.4)})}return out}
+      if(w)t-=FDY(m);if(w)out.push({id,m,bw,b,x:l+sx,y:t+sy,w,h,me:m.classList.contains('me'),M:clamp(Math.sqrt(w*h)/120,.65,2.4)})}return out}
   function bubbles(list,LR,now){if(!BC||BL!==list||now-BT>900||BC.some(o=>o.b._del)){OPR.clear();BC=measure(list,LR);BL=list;BT=now}
-    const out=[],H=innerHeight,sx=LR.left-list.scrollLeft,sy=LR.top-list.scrollTop;for(const o of BC){const t=o.y+sy,b=o.b;if(t+o.h<-40||t>H+40||b._del||b.style.maskImage||b.style.visibility==='hidden')continue;
-      const q={id:o.id,m:o.m,bw:o.bw,b,l:o.x+sx,t,w:o.w,h:o.h,me:o.me,M:o.M};b._bq=q;b._bt=last;out.push(q);if(out.length>=60)break}return out}
+    const out=[],H=innerHeight,sx=LR.left-list.scrollLeft,sy=LR.top-list.scrollTop;for(const o of BC){const f=FDY(o.m),t=o.y+sy+f,b=o.b;if(t+o.h<-40||t>H+40||b._del||b.style.maskImage||b.style.visibility==='hidden')continue;
+      const q={id:o.id,m:o.m,bw:o.bw,b,l:o.x+sx,t,w:o.w,h:o.h,me:o.me,M:o.M,f};b._bq=q;b._bt=last;out.push(q);if(out.length>=60)break}return out}
   const OPR=new Map();
   /* lookfx olayları → dürtü */
   function onEv(t,x,y,k,col){if(!raf)return;if(t!=='rain'&&t!=='snow')wake();if(t==='beat'){BEAT=Math.max(BEAT,k);return}
@@ -133,7 +134,7 @@ const BubFX=(()=>{
   /* kendini ayarlayan hız (yalnız telefon): kareler gecikiyorsa — telefon yetişemiyor, yazıyor/gönderiyorsun — efekt 30'dan 20'ye, 15'e iner; rahatlayınca 3 sn'de geri çıkar. Yazı ve kaydırma hep önce gelir */
   let IV=33,LG=0,IVT=0;const pace=(now,d)=>{LG=LG*.88+(d>IV+13?.12:0);if(LG>.45&&IV<66){IV+=16.7;LG=.1;IVT=now}else if(LG<.12&&IV>34&&now-IVT>3000){IV=Math.max(33,IV-16.7);IVT=now}};
   let SLP=0,TM=0,SCR=0,SCT=0,SCN='',LT=0,LD=0;const wake=()=>{if(SLP){clearTimeout(SLP);SLP=0;raf=requestAnimationFrame(frame)}};
-  function frame(now){raf=0;SLP=0;const tm=TM;TM=0;if(LOW&&!tm&&last&&now-last<29&&now>=last){raf=requestAnimationFrame(frame);return}if(!enabled()){stop();return}const list=document.querySelector('.ch-list');if(!list||!list.getClientRects().length){stop();return}
+  function frame(now){raf=0;SLP=0;const tm=TM;TM=0;if(LOW&&!tm&&last&&now-last<29&&now>=last&&!FALL()){raf=requestAnimationFrame(frame);return}if(!enabled()){stop();return}const list=document.querySelector('.ch-list');if(!list||!list.getClientRects().length){stop();return}
     if(LOW&&tm&&last)pace(now,now-last);const dt=Math.min(LOW?.07:.05,(now-(last||now))/1000)||.016;last=now;const t=now/1000;if(now-SCT>250||!SCN){SCT=now;SCN=sceneName()}const nm=SCN;if(!nm){stop();return}if(nm!==scene){scene=nm;prof=PR[nm]||D;DROPS.length=PT.length=WV.length=FL.length=0;SNOW.clear();SN0=t}
     const I=window.LookFX?.info?.()||null,he=I&&I.n===nm?I.he:0,P=prof,sel=!!getSelection?.()?.toString(),mon=now-MT<4000;
     /* rüzgâr cephesi soldan sağa ilerler: sağdaki balona aynı esinti sonra gelir */
@@ -178,9 +179,9 @@ const BubFX=(()=>{
     for(const [id,s] of ST)if(!seen.has(id)){if(s.bw?.isConnected&&s.bw.style.translate){s.bw.style.translate=s.bw.style.rotate=s.bw.style.scale='';if(s.bw._wc){s.bw._wc=0;s.bw.style.willChange=''}const B=s.bw.querySelector(':scope>.ch-b');if(B){B.style.transform=B.style.transformOrigin=''}}ST.delete(id);SNOW.delete(id)}
     deco(dt,t,he,G,I);
     /* sakin sahne (galaksi, kara delik…): basılı tutma, dalga, parça yok ve balonlar durduysa her karede hesap yapma — saniyede 7 kez bak, dokununca/olayda hemen uyan */
-    let calm=he<.004&&BEAT<.01&&!WV.length&&!FL.length&&!PT.length&&!DROPS.length&&now>SCR&&!((P.repel||P.magnet)&&mon);
+    let calm=he<.004&&BEAT<.01&&!WV.length&&!FL.length&&!PT.length&&!DROPS.length&&now>SCR&&!FALL()&&!((P.repel||P.magnet)&&mon);
     if(calm)for(const q of B){const s=ST.get(q.id);if(Math.abs(s.vx)>.4||Math.abs(s.vy)>.4||Math.abs(s.vr)>.2||Math.abs(s.vs)>.004||Math.abs(s.vk)>.01){calm=false;break}}
-    if(calm){raf=-1;SLP=setTimeout(()=>frame(performance.now()),140)}else if(LOW){raf=-1;SLP=setTimeout(()=>{SLP=0;TM=1;raf=requestAnimationFrame(frame)},Math.max(4,IV-6-(performance.now()-now)))} /* boş kare istemek bile tarayıcıya sayfayı baştan toplatıyor; telefonda ancak sıradaki kare gelince iste */
+    if(calm){raf=-1;SLP=setTimeout(()=>frame(performance.now()),140)}else if(LOW&&!FALL()){raf=-1;SLP=setTimeout(()=>{SLP=0;TM=1;raf=requestAnimationFrame(frame)},Math.max(4,IV-6-(performance.now()-now)))} /* boş kare istemek bile tarayıcıya sayfayı baştan toplatıyor; telefonda ancak sıradaki kare gelince iste */
     else raf=requestAnimationFrame(frame)}
   addEventListener('pointerdown',()=>wake(),{passive:true,capture:true});
   /* kaydırırken ve liste değişince kar tepesi / su çizgisi balonla birlikte gitsin: uykudan kalk */
@@ -259,6 +260,7 @@ const BubFX=(()=>{
   setInterval(()=>{if(enabled()&&document.querySelector('.ch-list')){watchList();start()}else if(raf)stop()},600);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   /* look.js boş alan bulucu: balonun duran yeri (salınım/çekim hariç) */
-  const rest=b=>{const q=raf&&b._bq;return q&&performance.now()-b._bt<140?{left:q.l,top:q.t,right:q.l+q.w,bottom:q.t+q.h,width:q.w,height:q.h}:null};
-  return{start,stop,rest,PR,_pt:()=>PT.length,_s:id=>ST.get(id),_st:()=>({scene,iv:IV,raf:!!raf,n:ST.size,drops:DROPS.length})}})();
+  const rest=b=>{const q=raf&&b._bq;return q&&performance.now()-b._bt<140?{left:q.l,top:q.t-q.f,right:q.l+q.w,bottom:q.t-q.f+q.h,width:q.w,height:q.h}:null};
+  const follow=ms=>{if(!raf&&!SLP)return;BC=null;SCR=performance.now()+ms;wake()};
+  return{start,stop,rest,follow,PR,_pt:()=>PT.length,_s:id=>ST.get(id),_st:()=>({scene,iv:IV,raf:!!raf,n:ST.size,drops:DROPS.length})}})();
 window.BubFX=BubFX;

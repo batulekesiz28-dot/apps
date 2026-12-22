@@ -67,13 +67,17 @@ const DraftFX=(()=>{
     let a=0;while(a<n.length&&n[a]===v[a])a++;let z=0;while(z<n.length-a&&n[n.length-1-z]===v[v.length-1-z])z++;if(a+z!==n.length)return;try{vanish(e.target,v,a,v.length-z,s.st)}catch(er){console.warn('draftfx',er)}},true);
   /* ── iniş (2026-12-22c, kullanıcı: “yere düşme gereksiz fazla; direkt aşağı inen, sadece etrafında hava balonu oluşan sadelik”):
      balon dümdüz aşağı iner, çevresinde ince bir hava balonu belirir, yerine varınca söner. Sekme, ateş, rüzgâr, toz YOK. Hepsi tarayıcının kendi animasyonu (ekran kartı) ── */
-  function fall(L,rows,done){const lr=L.getBoundingClientRect(),st0=L.scrollTop,sh0=L.scrollHeight,kids=[...L.children].filter(e=>!rows.includes(e)),B=new Map();
+  /* dy(satır): inen satırın yerine göre şu anki kayması (px). Üst tuvaldeki su/kar (bubfx.js) ve sahnenin engelleri (look.js) bununla hizalanır.
+     Üst tuval açıkken iniş ana iş parçacığında oynar (outlineOffset: ekran kartına alınamayan özellik) → tuval ve balon AYNI karede çizilir, su havada kalmaz */
+  const FL=new Map(),dy=e=>{const f=FL.size&&FL.get(e);if(!f)return 0;const p=f.a.effect?.getComputedTiming().progress;return p==null?0:-f.d*(1-p)};
+  function fall(L,rows,done){const ov=!!L.parentElement?.querySelector('.bfx-ov');const lr=L.getBoundingClientRect(),st0=L.scrollTop,sh0=L.scrollHeight,kids=[...L.children].filter(e=>!rows.includes(e)),B=new Map();
     for(const e of kids){const r=e.getBoundingClientRect();if(r.bottom>lr.top-260&&r.top<lr.bottom+40)B.set(e,r.top)}
     rows.forEach(r=>r.style.display='none');const dh=sh0-L.scrollHeight;L.scrollTop=Math.max(0,st0-dh);
     const M=[];for(const[e,t0]of B){const d=e.getBoundingClientRect().top-t0;if(Math.abs(d)>1)M.push([e,d])}
-    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(260+Math.sqrt(d)*13,280,480):320;T=Math.max(T,ms);e.animate([{translate:`0 ${-d}px`},{translate:'0 0'}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});
+    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(260+Math.sqrt(d)*13,280,480):320;T=Math.max(T,ms);const o=ov?{outlineOffset:'0px'}:{},a=e.animate([{translate:`0 ${-d}px`,...o},{translate:'0 0',...o}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});FL.set(e,{a,d});
       const w=d>0&&e.matches('.ch-m:not(.big):not(.drw)')&&e.querySelector('.ch-bw>.ch-b');if(w){const i=D.createElement('i');i.className='ch-air';i.setAttribute('aria-hidden','true');i.style.cssText=`left:${w.offsetLeft-5}px;top:${w.offsetTop-5}px;width:${w.offsetWidth+10}px;height:${w.offsetHeight+10}px`;(w.offsetParent||w.parentElement).append(i);air.push(i);
         i.animate([{opacity:0,scale:.94},{opacity:1,scale:1,offset:.35},{opacity:.9,scale:1.01,offset:.8},{opacity:0,scale:1.04}],{duration:ms+140,easing:'ease-out',fill:'both'})}}
-    setTimeout(()=>{air.forEach(i=>i.remove());done()},M.length?T+(air.length?150:20):0)}
-  return{vanish,fall,kind,FX}})();
+    window.BubFX?.follow?.(T+200);window.Look?.lay?.();
+    setTimeout(()=>{FL.clear();air.forEach(i=>i.remove());done()},M.length?T+(air.length?150:20):0)}
+  return{vanish,fall,dy,falling:()=>FL.size>0,kind,FX}})();
 window.DraftFX=DraftFX;

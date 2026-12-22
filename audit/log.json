@@ -13615,5 +13615,24 @@
     "text": "Gerçek Reddit, Instagram ve TikTok gönderisiyle ve gerçek telefonda denenmedi; örnek gönderi ve yavaşlatılmış tarayıcıda ölçüldü."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T21:50",
+  "change": "Toplantı: mesaj silinince üsttekiler inerken üstlerindeki yağmur suyu ve kar da onlarla birlikte iniyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Mesaj aşağı inerken üstündeki su ve damlalar havada asılı kalıyordu.",
+    "fix": "Su ve kar artık balonla aynı anda iniyor."
+   }
+  ]
  }
 ]

@@ -1,6 +1,6 @@
 /* CTC önek araması. Aynı metne giden zamanlamaların olasılıklarını topla.
    b: boşla, p: bir simgeyle biten yollar. Her karede yeniden ölçekle. */
-export function decode(scores,tokens,width=12){
+export function decode(scores,tokens,width=12,context=false){
   let primary='',previous=-1,confidence=0,count=0;
   const size=tokens.length;
   let beam=[{key:'',last:-1,b:1,p:0,total:1,text:''}];
@@ -30,7 +30,7 @@ export function decode(scores,tokens,width=12){
       same.b+=path.total*blank;
       if(path.last>=0)same.p+=path.p*Math.exp(scores[off+path.last]);
       for(const {id,prob} of top){
-        const mass=Math.exp(-.5)*(id===path.last?path.b:path.total)*prob;
+        const mass=(context?1:Math.exp(-.5))*(id===path.last?path.b:path.total)*prob;
         if(mass<1e-8)continue;
         get(path.key+','+id,id,path.text+tokens[id]).p+=mass;
       }
@@ -52,5 +52,5 @@ export function decode(scores,tokens,width=12){
   const text=primary.replaceAll('▁',' ').trim().toLowerCase();
   const alternatives=ranked.filter(([t,p])=>t&&t!==text&&p>.05*ranked[0][1]);
   const weak=!count||confidence/count<Math.log(.45)||(alternatives[0]?.[1]||0)>.6*(combined.get(text)||0);
-  return {text,weak,alternatives:alternatives.slice(0,3).map(([t])=>t)};
+  return {text,weak,candidates:context?ranked.slice(0,8).map(([t,v])=>[t,Math.log(v)]):undefined,alternatives:alternatives.slice(0,3).map(([t])=>t)};
 }

@@ -13291,6 +13291,78 @@
   ]
  },
  {
+  "at": "2026-12-22T16:31:02+03:00",
+  "change": "Dudak · Konuşma sırasında görüntüyü işler, tekrarlanan düzeltmeleri dikkate alır.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "İngilizce yazı geç geliyordu.",
+    "fix": "Üç örnek klipte son kareden yazıya ortanca süre 2,82 saniyeden 0,88 saniyeye indi."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kişisel mod benzer hareketleri karıştırıyordu.",
+    "fix": "Hareket hızı ve süre de hesaba katıldı. Tek konuşmacıyla 617 denemede yanlış kabul 175’ten 120’ye düştü. Daha sık onay gerekiyor."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Sessiz İngilizcede 180 klipte kelime hatası %30,8. Serbest Türkçe için mikrofon gerekli. Gerçek kullanıcı mikrofonuyla doğruluk ölçülmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T16:51:40+03:00",
+  "change": "Dudak · 10 Türkçe ifadeyi öğretmeden dene. Kendi kelimelerini görüntüyle öğret, İngilizcede hız veya bağlam seç.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Öğretilen benzer sözcükler sık karışıyordu.",
+    "fix": "Görüntü özellikleriyle 617 denemede yanlış kabul 120’den 51’e indi."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Sesli modda aynı cümle iki kez eklenebiliyordu.",
+    "fix": "Tarayıcının tekrarladığı sonuçlar ayıklandı."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Hazır Türkçe listesi 10 ifadeyle sınırlı. Liste dışındaki sözler karışabiliyor. Serbest Türkçe için mikrofon gerekli."
+   }
+  ]
+ },
+ {
   "at": "2026-12-22T17:30",
   "change": "Toplantı: şifreli gruplar, geçici sohbet, sohbete çizim, yardımcı, toplu mesaj, favori videolar, sohbette oynayan sosyal medya videoları, arka planı izle ve yağmurlu cam geldi; Yenilikler düzeldi, + menüsü ve profil kartı yenilendi.",
   "scores": {

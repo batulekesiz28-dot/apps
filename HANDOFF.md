@@ -8,20 +8,17 @@
 **Son güncelleme:** 2026-12-22 (Toplantı: büyük istek paketi, ek 110)
 **Son commit:** Toplantı — şifreli grup, geçici sohbet, çizim, yardımcı, toplu mesaj, favori/sosyal video, arka planı izle, yağmurlu cam, bildirimden yanıt; + menüsü ve profil kartı yenilendi. Harita ek 110.
 - **Açık (bu iş):** TikTok/Instagram gömmeleri ve bildirimden yanıt gerçek ağda/telefonda denenmedi (bulutta kapalı). Şifreli grubun aramaları ayrıca şifreli değil. Gerçek WhatsApp tarzı bildirim için Android sarmalayıcı (FCM + MessagingStyle) gerekir — yapılmadı. `claude/tender-clarke-0aw063` dalında; main’e alınınca yayına girer.
+**Önceki commit:** Dudak — 10 hazır Türkçe ifade, kişisel görsel örnekler ve İngilizce aday sıralama. Ölçümler apps/dudak/CLAUDE.md içinde.
+- **Açık:** Liste dışı sözcükler karışabilir. Serbest Türkçe için mikrofon gerekir. Gerçek kullanıcı kamerası ve mikrofonu ölçülmedi.
+**Önceki commit:** Dudak — konuşurken görüntü işleme, hızlı algılama, kişisel düzeltmeler. Telefon ve bilgisayar 100. Ölçümler apps/dudak/CLAUDE.md içinde.
 **Önceki commit:** Toplantı — uzay çekimi sadece basılı tutunca, uç daha çok uzuyor (ek 109d).
 **Önceki commit:** Toplantı — uzay sahnelerinde gelgit uzaması (bubfx `tide/arm/orbit`, ek 109c).
 **Önceki commit:** Toplantı — Zippo + yanma düz 2B, silme efektleri sadece toz + yanma (kül/buhar/tv silindi, ek 109b).
-**Önceki commit:** Toplantı — `bubfx.js` balonlar hareketli arka plana tepki verir (sahne profili `PR`: yağmur boncukları, kara delik çekimi, rüzgâr, kar şapkası…; lookfx `LookFX.on/info`), yanma/kül silmesinde Zippo (`zippo`, `Bil.zippo` sesi), Ray `raySync` (.ryo genişlik / .ryw düzen, çekmece + FLIP). Harita ek 109, KARARLAR, Yenilikler 2026.12.21.02.
-- **Açık (bu iş):** Gerçek telefonda denenmedi (telefonda sohbet açıkken arka plan gizli → balon efekti orada çalışmaz). Zippo sesi hoparlörde dinlenmedi.
-**Önceki commit:** Toplantı — telefonda arka plan, sohbette kamera + çıkartma (`snap.js`), görüşmede “Ekrana at” (`atis.js`). Ek 108.
-- **Açık:** Gerçek telefonla denenmedi. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE yok.
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
-**Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
-**Son commit:** görüşme adasına dokununca her zaman görüşmeye dönülür (aynı adres hatası düzeltildi).
 
 **Bekçi işi (8 Aralık, Google Claude):** “Claude'a yaz” bilgi sayfasına “Kim kaç tane yazdı” (chat.js `clTally`: 🐞/💡 mesajlarını kişi başına sayar, botlar hariç; görülen mesajlar `toplanti:clsay`'de birikir → yüklenen mesaj penceresinden eski olanlar da sayılır, ama sadece o cihazın gördükleri). Gerçek grupta denenmedi (giriş + bulut gerekiyor).
 

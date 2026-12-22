@@ -3,7 +3,9 @@
 const canvas=document.createElement('canvas');
 canvas.width=canvas.height=88;
 const ctx=canvas.getContext('2d',{willReadFrequently:true});
-let previewTime=0,frames=[],scale,angle,worker,pending=0;
+let frames=[],scale,angle,worker,pending=0,idleTimer,loaded=false,streaming=false;
+let current=-1,lastN=0,speed=0,previewAt=0;
+let onResult,onFail,profile;
 export function reset(){frames=[];scale=angle=undefined}
 export function capture(video,L,t){
   const x=i=>L[i].x*video.videoWidth,y=i=>L[i].y*video.videoHeight;
@@ -22,29 +24,58 @@ export function capture(video,L,t){
   frames.push({t,gray});
   while(frames[0].t<t-5600)frames.shift();
 }
-export function close(){worker?.terminate();worker=null;pending=0;previewTime=0;reset()}
-export function open(result,fail,progress){
-  close();
+function destroy(){
+  clearTimeout(idleTimer);worker?.terminate();worker=null;
+  loaded=streaming=false;speed=0;pending=0;
+}
+export function close(){
+  reset();current=-1;onResult=onFail=null;
+  if(!loaded||pending||document.hidden)return destroy();
+  /* Görüntü ve özellikleri bırak. Yakın zamanda tekrar başlatılırsa
+     yüzlerce MB modeli yeniden ayrıştırmaya gerek kalmasın. */
+  worker.postMessage('reset');
+  clearTimeout(idleTimer);idleTimer=setTimeout(destroy,90000);
+}
+addEventListener('pagehide',destroy);
+export function open(result,fail,progress,kind="basic"){
+  clearTimeout(idleTimer);
+  if(worker&&kind!==profile)destroy();
+  profile=kind;onResult=result;onFail=fail;
+  if(loaded)return Promise.resolve();
   return new Promise((resolve,reject)=>{
-    const w=worker=new Worker(new URL('./vision-worker.js',import.meta.url),{type:'module'});
-    let ready=false;
-    const error=()=>{if(w!==worker)return;close();ready?fail():reject(new Error('model'))};
+    const w=worker=new Worker(new URL('./vision-worker.js?v=3',import.meta.url),{type:'module'});
+    const error=()=>{
+      if(w!==worker)return;
+      const ready=loaded;destroy();ready?onFail?.():reject(new Error('model'));
+    };
     w.onerror=error;
     w.onmessage=({data})=>{
       if(w!==worker)return;
       if(data.error)return error();
+      if(data.checking||data.fallback)return onResult?.(data,pending);
       if(data.percent!==undefined)return progress?.(data.percent);
-      if(data.ready){ready=true;resolve();return}
+      if(data.ready){loaded=true;streaming=data.streaming;resolve();return}
       pending--;
-      if(data.preview)previewTime=data.elapsed;
-      result(data,pending);
+      if(data.partial&&!data.preview){
+        const rate=data.elapsed/Math.max(1,data.added);
+        speed=speed?speed*.65+rate*.35:rate;
+      }
+      onResult?.(data,pending);
     };
-    w.postMessage('load');
+    w.postMessage({load:profile});
   });
 }
-export function submit(t0,t1,preview=false){
-  if(preview&&(pending||previewTime>850))return false;
-  if(!worker||pending>=3)return false;
+export function advance(t0,t1){
+  if(!streaming||pending)return;
+  if(current!==t0){current=t0;lastN=previewAt=0}
+  const elapsed=t1-t0;
+  if(elapsed<360||elapsed-lastN*40<260)return;
+  /* Yavaş cihazlarda taslağın son metni geciktirmesine izin verme. */
+  const preview=profile!=='features'&&speed>0&&speed<20&&elapsed>1100&&elapsed-previewAt>1100;
+  if(submit(t0,t1,true,preview)&&preview)previewAt=elapsed;
+}
+export function submit(t0,t1,partial=false,preview=false){
+  if(!loaded||pending>=4||partial&&pending)return false;
   const f=frames.filter(v=>v.t>=t0-40&&v.t<=t1+40);
   if(f.length<6)return false;
   const n=1+Math.round((f.at(-1).t-f[0].t)/40);
@@ -55,6 +86,8 @@ export function submit(t0,t1,preview=false){
     const u=f[j],v=f[j+1]||u,r=v===u?0:(t-u.t)/(v.t-u.t);
     for(let k=0;k<7744;k++)pixels[i*7744+k]=Math.round(u.gray[k]*(1-r)+v.gray[k]*r);
   }
-  worker.postMessage({pixels,preview,t0},[pixels.buffer]);pending++;return true;
+  const added=n-lastN;
+  if(partial)lastN=n;
+  worker.postMessage({pixels,partial,preview,t0,added},[pixels.buffer]);pending++;return true;
 }
 export function waiting(){return pending>0}

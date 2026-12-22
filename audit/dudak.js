@@ -60,6 +60,89 @@ async function check(){
       await page.reload();
       assert.equal(await page.innerText('#count'),'3 kelime');
       assert.deepEqual(errors,[]);
+      /* Düzeltme yalnız aynı dil ve aynı ilk sonuçta, iki ayrı onaydan
+         sonra belirsiz adayların sırasını değiştirmeli. */
+      await page.evaluate(()=>{
+        const {S}=window.__dudak;
+        S.fl={detectForVideo:()=>({})};
+        S.log.push(...[1,2].map(()=>({m:'v',l:'tr-TR',x:'Defne',from:'defter',t:Date.now()})));
+      });
+      await page.click('#go');
+      await page.waitForFunction(()=>window.__dudak.S.recOn);
+      const chosen=await page.evaluate(()=>{
+        const {S,SEG}=window.__dudak;
+        S.faceT=performance.now();SEG.act=Array(6).fill(S.faceT);
+        const results=[];
+        for(const confidence of [.55,.95]){
+          const r=[{transcript:'defter',confidence},{transcript:'Defne',confidence:.41}];
+          r.isFinal=true;results.push(r);
+          S.rec.onresult({resultIndex:results.length-1,results});
+        }
+        return S.log.slice(-2).map(x=>x.x);
+      });
+      assert.deepEqual(chosen,['Defne','defter']);
+      const phrase=await page.evaluate(()=>{
+        const {S}=__dudak;
+        for(const prefix of ['dün','bugün']){
+          S.log.push({m:'v',l:S.lang,from:prefix+' defter geldi',x:prefix+' Defne geldi',t:Date.now()});
+        }
+        S.faceT=performance.now();__dudak.SEG.act=Array(6).fill(S.faceT);
+        const previous=S.log.length;
+        const final=[{transcript:'yarın defter gelecek',confidence:.44},{transcript:'yarın Defne gelecek',confidence:.4}];
+        final.isFinal=true;
+        for(let i=0;i<2;i++)S.rec.onresult({resultIndex:0,results:[final]});
+        return [S.log.length-previous,S.log.at(-1).x,S.log.at(-1).alternatives[0]];
+      });
+      assert.deepEqual(phrase,[1,'yarın Defne gelecek','yarın defter gelecek']);
+      await page.click('#go');
+      const cuts=await page.evaluate(()=>{
+        const {S,SEG,pushFrame}=window.__dudak;
+        S.mode='s';
+        const f=Array(19).fill(0),out=[];
+        for(let i=0;i<60;i++){
+          const a=f.slice();
+          if(i>=8&&i<=22)a[0]=.5*Math.sin((i-8)*Math.PI/14);
+          if(pushFrame(a,i*40))out.push(i*40-SEG.last);
+        }
+        return out;
+      });
+      assert.equal(cuts.length,1);
+      assert(cuts[0]<=400);
+      assert.deepEqual(errors,[]);
+      await page.reload();
+      await page.click('[data-mode=s]');
+      await page.click('[data-reader=tr]');
+      assert.equal(await page.innerText('#go'),'Başlat');
+      assert.match(await page.innerText('#modeHint'),/afiyet olsun/);
+      const test=await page.evaluate(async()=>{
+        const {vector,match}=await import('./phrases.mjs');
+        const {phrases:tr}=await (await fetch('./tr.json')).json();
+        const v=vector(Float32Array.from({length:768*7},(_,i)=>Math.sin(i)));
+        const inverse=vector(Float32Array.from({length:768*7},(_,i)=>-Math.sin(i)));
+        const words=[{text:'a',vectors:[v,v]},{text:'b',vectors:[inverse,inverse]}];
+        return [tr.length,tr.every(w=>match(w.center,tr,true).word===w),
+          match(v,words).ok,match(v,words).word.text,
+          match(v,[words[0],{text:'c',vectors:[v,v]}]).ok,
+          __dudak.S.run,document.body.scrollWidth<=innerWidth];
+      });
+      assert.deepEqual(test,[10,true,true,'a',false,false,true]);
+      await page.click('[data-reader=light]');
+      await page.reload();
+      assert.equal(await page.getAttribute('[data-reader=light]','aria-pressed'),'true');
+      await page.click('[data-mode=ai]');
+      await page.click('[data-reader=basic]');
+      await page.reload();
+      assert.equal(await page.getAttribute('[data-reader=basic]','aria-pressed'),'true');
+      const rerank=await page.evaluate(async()=>{
+        const {rank,tokenizer}=await import('./context.mjs');
+        const encode=tokenizer({model:{vocab:{I:1,'Ġ':2,a:3,'.':4},merges:[]}});
+        const draft={text:'a',candidates:[['a',0],['b',-.1]]};
+        const fake={run:async()=>({logits:{dims:[2,2,3],data:new Float32Array([5,0,0,0,0,0,0,0,5,0,0,0])}})};
+        const r=await rank({Tensor:class{}},fake,s=>[0,s==='a'?1:2],draft);
+        return [encode('i a'),r.text,r.alternatives[0],r.weak];
+      });
+      assert.deepEqual(rerank,[[50256,1,2,3,4],'b','a',true]);
+      assert.deepEqual(errors,[]);
       await page.close();
       console.log(width+' px · canlı yazı, kişisel eşleşme, düzeltme ve son sözler geçti');
     }

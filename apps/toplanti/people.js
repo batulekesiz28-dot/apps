@@ -707,7 +707,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
   /* Ray açılıp kapanma (2026-12-21, kullanıcı: “kayarken animasyon ve yazı uyuşmuyor”): genişlik (.ryo) ile düzen (.ryw) ayrı — uikit.css “Ray”.
      İstek = üstünde fare | klavye odağı (focus-visible) | .pin. Açılış: .ryo+.ryw birlikte, .ryr 260 ms (yazılar kenarla birlikte belirir).
      Kapanış: .ryo gider (yazılar söner, şerit daralır), daralma bitince .ryw gider (+ .ryn: dar şerit başlığı yumuşak belirir). Beklemez (2026-12-22, kullanıcı: “kapanırken hafif bir delay var”): fare çıktığı an kapanır, daralma .15 sn + yerine oturma .15 sn. */
-  const RAY={h:0,t:0,c:0};
+  const RAY={h:0,t:0,c:0},NAR=matchMedia('(max-width:640.98px)');
   /* düzen değişince avatarlar ve başlık simgeleri bir anda zıplamasın: eski yerinden yenisine kayar (FLIP, sadece transform) */
   function rayFlip(sb,fn,ms=260){const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';if(RMo){fn();return}
     const els=[...sb.querySelectorAll('.sb-h>.sb-ib,.sb-h .sb-av,.sb-l .sb-av,.sb-ft .sb-ib,.sb-ft .sb-av')].slice(0,48),R0=new Map();
@@ -715,7 +715,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     for(const [e,a] of R0){const r=e.getBoundingClientRect();if(!r.width)continue;const dx=a.left-r.left,dy=a.top-r.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)continue;
       if(r.bottom<0||r.top>innerHeight)continue;e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'})}}
   function raySync(now){const sb=$('#sb');if(!sb)return;clearTimeout(RAY.c);
-    if(!document.documentElement.classList.contains('ray')||innerWidth<641){sb.classList.remove('ryo','ryw','ryr','ryn');return}
+    if(!document.documentElement.classList.contains('ray')||NAR.matches){sb.classList.remove('ryo','ryw','ryr','ryn');return}
     const want=!!(RAY.h||sb.matches(':has(:focus-visible)')||sb.classList.contains('pin'));
     if(want){if(sb.classList.contains('ryo'))return;const fresh=!sb.classList.contains('ryw');if(fresh)rayFlip(sb,()=>sb.classList.add('ryo','ryw'));else sb.classList.add('ryo');sb.classList.remove('ryn');
       if(fresh){sb.classList.add('ryr');clearTimeout(RAY.t);RAY.t=setTimeout(()=>sb.classList.remove('ryr'),280)}return}

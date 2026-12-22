@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.06',d:'22 Aralık 2026',t:'🫧 Titreme bitti, önizlemeler büyüyor',items:[
+      ['🧷','Mesajlar yerinde duruyor','Kar, yağmur, okyanus gibi arka planlarda balonlar artık geri ileri titremiyor. Ekrana basılı tutunca eskisi gibi hareket ederler.'],
+      ['🔍','Önizlemeyi istediğin kadar büyüt','Reddit, X, Instagram, TikTok ve YouTube önizlemesini aç, alttaki çizgiden sürükle. Boyu hatırlanır, çift dokununca ilk boya döner. Üstünde tam ekran düğmesi de var. Yazılar ve düğmeler artık gönderinin üstüne binmiyor.'],
+      ['🫧','Sade iniş','Mesaj silinince üsttekiler dümdüz iner, çevrelerinde ince bir hava balonu belirip söner.'],
+      ['⚡','Görüşme hafifledi','Ses parıltısı aynı ama telefonu çok daha az yoruyor.']]},
     {v:'2026.12.22.05',d:'22 Aralık 2026',t:'⚡ Telefonda çok daha akıcı',items:[
       ['⚡','Kasma gitti','Canlı arka planlar artık telefonun ayrı bir çekirdeğinde çiziliyor. Yazarken, kaydırırken ve mesaj gönderirken takılmıyor. Görüntü aynı.'],
       ['💬','Sohbet daha hızlı','Mesaj gelince ya da gönderince bütün liste baştan çizilmiyor, sadece yeni satır ekleniyor.'],

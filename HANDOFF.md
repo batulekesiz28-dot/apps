@@ -5,9 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-22 (telefon akıcılığı: Toplantı + hub; ek 114)
-**Son commit:** Akıcılık — Toplantı'da canlı arka plan telefonda ayrı iş parçacığında, sohbet listesi parça parça çizilir, efekt hızı kendini ayarlar; hub galaksisi telefonda daha ucuz. Harita ek 114, ölçüm `audit/tp-test/perf-tel.js`, test `akici.js`.
-- **Açık:** Gerçek telefonda denenmedi (4× yavaşlatılmış tarayıcıda ölçüldü). `duman.js tel` “katıl formu” ve `sikayet-en.js` çeviri adımı ile `audit/toplanti.js pc` “Bekleme odasından girilemiyor” bu değişiklikten önce de kırmızıydı.
+**Son güncelleme:** 2026-12-22 (Toplantı: titreme, önizleme boyu, sade iniş, görüşme yükü; ek 115)
+**Son commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu, ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
+- **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
+**Önceki commit:** Akıcılık — Toplantı'da canlı arka plan telefonda ayrı iş parçacığında, sohbet listesi parça parça çizilir, efekt hızı kendini ayarlar; hub galaksisi telefonda daha ucuz. Harita ek 114, ölçüm `audit/tp-test/perf-tel.js`, test `akici.js`.
+- **Açık:** Gerçek telefonda denenmedi (4× yavaşlatılmış tarayıcıda ölçüldü).
 **Önceki commit:** Toplantı — kar ve yağmur baştan (derinlik, esinti, ışık), balonda biriken/süpürülen kar, kenardan akıp damlayan su; telefon listesinde bulanık cam kalktı. Harita ek 113, test `audit/tp-test/hava.js`.
 - **Açık:** Gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — geçici sohbet ayrı boş ekran, kapatınca hepsi iki tarafta silinir, telefonda yukarı çek; Zippo küçük ve ortadan yakar. Harita ek 112.
@@ -16,8 +18,6 @@
 - **Açık:** Gerçek telefonda denenmedi (canlıda).
 **Önceki commit:** Toplantı — şifreli grup, geçici sohbet, çizim, yardımcı, toplu mesaj, favori/sosyal video, arka planı izle, yağmurlu cam, bildirimden yanıt; + menüsü ve profil kartı yenilendi. Harita ek 110.
 - **Açık:** TikTok/Instagram gömmeleri ve bildirimden yanıt gerçek ağda/telefonda denenmedi (bulutta kapalı). Şifreli grubun aramaları ayrıca şifreli değil. Gerçek WhatsApp tarzı bildirim için Android sarmalayıcı (FCM + MessagingStyle) gerekir — yapılmadı.
-**Önceki commit:** Dudak — 10 hazır Türkçe ifade, kişisel görsel örnekler ve İngilizce aday sıralama. Ölçümler apps/dudak/CLAUDE.md içinde.
-- **Açık:** Liste dışı sözcükler karışabilir. Serbest Türkçe için mikrofon gerekir. Gerçek kullanıcı kamerası ve mikrofonu ölçülmedi.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

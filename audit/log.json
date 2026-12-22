@@ -13569,5 +13569,51 @@
     "text": "Ölçümler yavaşlatılmış tarayıcıda yapıldı, gerçek telefonda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T21:33",
+  "change": "Toplantı: mesajlar artık titremiyor, sosyal medya önizlemeleri büyütülebiliyor, silinince mesajlar sade iniyor, görüşme telefonu daha az yoruyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Kar, yağmur, okyanus gibi arka planlarda mesajlar durduğu yerde geri ileri titriyordu.",
+    "fix": "Dokunulmayan mesaj artık hiç kıpırdamıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Sosyal medya önizlemesi küçüktü, kapatma düğmesi ve yazılar gönderinin üstüne biniyordu.",
+    "fix": "Büyüdü, sürükleyerek boyu değişiyor ve hatırlanıyor, tam ekran var, düğmeler üst şeritte."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Mesaj silinince üsttekilerin düşüşü fazla gösterişliydi.",
+    "fix": "Dümdüz iniyor, sadece ince bir hava balonu çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Görüşmede ses parıltısı işlemciyi sürekli yoruyordu.",
+    "fix": "Aynı parıltı yaklaşık üçte bir işle çiziliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek Reddit, Instagram ve TikTok gönderisiyle ve gerçek telefonda denenmedi; örnek gönderi ve yavaşlatılmış tarayıcıda ölçüldü."
+   }
+  ]
  }
 ]

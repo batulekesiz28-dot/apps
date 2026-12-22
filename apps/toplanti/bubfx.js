@@ -1,5 +1,6 @@
 /* Etkileşimli sohbet balonları (2026-12-21, kullanıcı: “EN BÜYÜK yeniliğimiz interaktif sohbet kutuları: yağmurda damlalar balona çarpsın,
    kara delik yazıları hafifçe kendine çeksin; bunun gibi binlercesini ekle”).
+   DURURKEN HAREKETSİZ (2026-12-22c, kullanıcı: “mesajlar titriyor”): bob/wind/heat/rise/glitch ve yağmur/yaprak itmesi SADECE sahneye basılı tutulunca (`hq`); dokunulmayan balon kıpırdamaz.
    Hareketli arka plan seçiliyken ekrandaki her balon (`.ch-list .ch-b`) sahneye göre küçük bir yay-sönüm cismi gibi davranır:
    kuvvetler sahne PROFİLİNDEN (`PR`) gelir, birleştirilebilir “davranış”lardır → her sahne (ve sonradan eklenen her sahne) kendi tepkisini alır:
      grav  kara delik/galaksi odağına çekilir (yazı balonun içinde biraz daha fazla — “yazı ona doğru gider”), basılı tutunca güçlenir; swirl teğet + dönme
@@ -39,7 +40,7 @@ const BubFX=(()=>{
   document.addEventListener('pointerover',e=>{HOV=e.pointerType==='touch'?null:e.target.closest?.('.ch-bw')||null},{passive:true});
   const sceneName=()=>{const l=document.getElementById('lkbg');if(!l||!l.getClientRects().length)return''; /* arka plan gizliyse (telefonda sade sohbet) balonlar da durur */const m=/\ba-([a-z0-9]+)/.exec(l.className);if(!m)return'';if(m[1]==='fx')return window.LookFX?.info()?.n||'';return m[1]==='yok'?'':m[1]};
   const enabled=()=>!RM()&&!document.hidden&&window.Look?.cfg?.bfx!==false&&document.documentElement.classList.contains('lk-anim');
-  const st=id=>{let s=ST.get(id);if(!s){s={x:0,y:0,vx:0,vy:0,r:0,vr:0,s:1,vs:0,tx:0,ty:0,k:0,vk:0,wet:0,ux:0,uy:1,ph:Math.random()*6.28};ST.set(id,s)}return s};
+  const st=id=>{let s=ST.get(id);if(!s){s={hq:0,x:0,y:0,vx:0,vy:0,r:0,vr:0,s:1,vs:0,tx:0,ty:0,k:0,vk:0,wet:0,ux:0,uy:1,ph:Math.random()*6.28};ST.set(id,s)}return s};
   function write(bw,s){const B=bw.firstElementChild?.classList?.contains('ch-b')?bw.firstElementChild:bw.querySelector(':scope>.ch-b');
     if(Math.abs(s.x)<.05&&Math.abs(s.y)<.05&&Math.abs(s.r)<.01&&Math.abs(s.s-1)<.0005&&Math.abs(s.tx)<.05&&Math.abs(s.ty)<.05&&Math.abs(s.k)<.002){if(bw.style.translate){bw.style.translate=bw.style.rotate=bw.style.scale='';if(bw._wc){bw._wc=0;bw.style.willChange=''}B?.classList.remove('bfx');if(B)tide(B,s)}return}
     /* KESKİN YAZI (2026-12-22, kullanıcı: “yazılar biraz bulanık”): dururken balon TAM piksele oturur, dönmez, ölçeklenmez. Döndürme/ölçek sadece tutarken
@@ -97,8 +98,8 @@ const BubFX=(()=>{
     if(t==='shock'){wave(x,y,k);return}if(t==='light'){FL.push({x,y,c:col||[255,255,255],k,t:0,T:.9});if(FL.length>6)FL.shift();return}
     if(t==='rain'||t==='land'||t==='snow'){for(const [id,s] of ST){const q=s.lb;if(!q||x<q.l||x>q.l+q.w||Math.abs(y-q.t)>8)continue;const side=(x-(q.l+q.w/2))/(q.w/2);
         if(t==='snow'){snowOn(id,x-q.l-s.x,k);return true}
-        if(t==='rain'){s.vy+=Math.max(0,1-Math.max(0,s.y)/2.5)*30*k/q.M;s.vr+=side*1.1*k/q.M;s.wet=Math.min(1,s.wet+.035*k);splash(x,q.t+s.y,k);if(prof.rain&&DROPS.length<70&&Math.random()<.1)DROPS.push(drop(id,q,x-q.l-s.x))}
-        else{s.vy+=34*k/q.M;s.vr+=side*2*k/q.M}return true}}}
+        if(t==='rain'){s.vy+=Math.max(0,1-Math.max(0,s.y)/2.5)*30*k/q.M*s.hq;s.vr+=side*1.1*k/q.M*s.hq;s.wet=Math.min(1,s.wet+.035*k);splash(x,q.t+s.y,k);if(prof.rain&&DROPS.length<70&&Math.random()<.1)DROPS.push(drop(id,q,x-q.l-s.x))}
+        else{s.vy+=34*k/q.M*s.hq;s.vr+=side*2*k/q.M*s.hq}return true}}}
   /* sıçrama: çok kısa (¼ sn) bir taç — birkaç zerre yana-yukarı fırlar (hareket iziyle çizilir), vurduğu yerde ince bir su sisi parlar */
   function splash(x,y,k){if(PT.length>230||Math.random()>.42)return;const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++)PT.push({m:'w',x,y:y-1,vx:(Math.random()-.5)*190*k,vy:-(45+Math.random()*120)*k,r:.55+Math.random()*.5,t:0,T:.27,g:950});PT.push({m:'f',x,y,vx:0,vy:0,r:3+Math.random()*4*k,t:0,T:.13})}
   /* ── balonun gerçek kenarı: köşe yarıçapları (sol üst, sağ üst, sağ alt, sol alt); sınıf değişmedikçe yeniden okunmaz ── */
@@ -131,14 +132,14 @@ const BubFX=(()=>{
     const r=OR&&OR.L===L?OR.r:L.getBoundingClientRect(),dpr=Math.min(LOW?1.25:1.5,devicePixelRatio||1),W=Math.round(r.width*dpr),Hh=Math.round(r.height*dpr);if(ov.width!==W||ov.height!==Hh){ov.width=W;ov.height=Hh}oc.setTransform(dpr,0,0,dpr,-r.left*dpr,-r.top*dpr);return r}
   /* kendini ayarlayan hız (yalnız telefon): kareler gecikiyorsa — telefon yetişemiyor, yazıyor/gönderiyorsun — efekt 30'dan 20'ye, 15'e iner; rahatlayınca 3 sn'de geri çıkar. Yazı ve kaydırma hep önce gelir */
   let IV=33,LG=0,IVT=0;const pace=(now,d)=>{LG=LG*.88+(d>IV+13?.12:0);if(LG>.45&&IV<66){IV+=16.7;LG=.1;IVT=now}else if(LG<.12&&IV>34&&now-IVT>3000){IV=Math.max(33,IV-16.7);IVT=now}};
-  let SLP=0,TM=0,SCT=0,SCN='',LT=0,LD=0;const wake=()=>{if(SLP){clearTimeout(SLP);SLP=0;raf=requestAnimationFrame(frame)}};
+  let SLP=0,TM=0,SCR=0,SCT=0,SCN='',LT=0,LD=0;const wake=()=>{if(SLP){clearTimeout(SLP);SLP=0;raf=requestAnimationFrame(frame)}};
   function frame(now){raf=0;SLP=0;const tm=TM;TM=0;if(LOW&&!tm&&last&&now-last<29&&now>=last){raf=requestAnimationFrame(frame);return}if(!enabled()){stop();return}const list=document.querySelector('.ch-list');if(!list||!list.getClientRects().length){stop();return}
     if(LOW&&tm&&last)pace(now,now-last);const dt=Math.min(LOW?.07:.05,(now-(last||now))/1000)||.016;last=now;const t=now/1000;if(now-SCT>250||!SCN){SCT=now;SCN=sceneName()}const nm=SCN;if(!nm){stop();return}if(nm!==scene){scene=nm;prof=PR[nm]||D;DROPS.length=PT.length=WV.length=FL.length=0;SNOW.clear();SN0=t}
     const I=window.LookFX?.info?.()||null,he=I&&I.n===nm?I.he:0,P=prof,sel=!!getSelection?.()?.toString(),mon=now-MT<4000;
     /* rüzgâr cephesi soldan sağa ilerler: sağdaki balona aynı esinti sonra gelir */
     const gb=x=>{const T=t-x/520;return Math.sin(T*.27)*.5+Math.sin(T*.71)*.3+.25+Math.max(0,Math.sin(T*1.9))*.18},gust=x=>I?.gu!=null?I.gu*.55+gb(x)*.45*(I.gu<0?-1:1):gb(x),G=I?.g||null;
     const LR=list.getBoundingClientRect(),B=bubbles(list,LR,now),seen=new Set();{const L=list.parentElement;OR=L&&ov&&L===lw?{L,r:L.getBoundingClientRect()}:null}BEAT*=Math.pow(.02,dt);for(const q of B)st(q.id);waves(B,dt);
-    for(const q of B){const s=st(q.id);seen.add(q.id);s.lb=q;s.bw=q.bw;s.hl=he>.02;const hq=Math.min(1,he*2.5),cx=q.l+q.w/2,cy=q.t+q.h/2;let X=0,Y=0,Rt=0,Sc=1,TX=0,TY=0,TK=0,TUX=s.ux,TUY=s.uy;
+    for(const q of B){const hq=he>.004?Math.min(1,he*2.5):0,s=st(q.id);seen.add(q.id);s.lb=q;s.bw=q.bw;s.hl=he>.02;s.hq=hq;const cx=q.l+q.w/2,cy=q.t+q.h/2;let X=0,Y=0,Rt=0,Sc=1,TX=0,TY=0,TK=0,TUX=s.ux,TUY=s.uy;
       /* çekim SADECE basılı tutunca (2026-12-21d, kullanıcı: “basmadan içe çekilme olmasın; ucu daha fazla uzasın”): g = tutma enerjisi he (0 → hiç çekim yok);
          yakın uç en çok ~95 px uzar (k ≤ 1.3), kayma ≤ 26 px, yazı ≤ 8 px */
       if(P.grav&&I&&he>.004){const g=he,gx=G?G.x:I.fx,gy=G?G.y:I.fy,dx=gx-cx,dy=gy-cy,d=Math.hypot(dx,dy)+1,R0=G?Math.max(190,G.R*.95):Math.max(220,I.fr),
@@ -154,13 +155,15 @@ const BubFX=(()=>{
       /* ışık hızı: balon merkezden sana doğru gelir — dış ucu büyür (tersine huni), gövde titrer */
       if(P.warp&&I){const dx=cx-I.fx,dy=cy-I.fy,d=Math.hypot(dx,dy)+1,m=(2.5+he*18)*P.warp;X+=dx/d*m*.4;Y+=dy/d*m*.4;if(he>.01){TUX=dx/d;TUY=dy/d;/* dış uç ekrandan taşmasın: uzama kalan boşluk kadar, genişleme (huni) ondan bağımsız */const room=Math.max(2,dx>0?LR.right-(q.l+q.w)-6:q.l-LR.left-6);TK=Math.max(.012,Math.min(.2*he,room/q.w));s.fl=-.3*he/TK;const j=he*he*.8;X+=Math.sin(t*53+s.ph*5)*j;Y+=Math.sin(t*59+s.ph)*j}}else s.fl=1;
       /* su: aynı dalga bütün balonların altından sırayla geçer; geniş balon dalgayı ortalar (az oynar, az yatar), eğim dalganın eğimidir */
-      if(P.bob){const a=P.bob*(1+he*2.2),k1=.0105,k2=.023,f1=Math.max(.25,Math.sin(q.w*k1/2)/(q.w*k1/2)),f2=Math.max(.1,Math.sin(q.w*k2/2)/(q.w*k2/2)),p1=cx*k1+cy*.004-t*1.25,p2=cx*k2-cy*.006-t*1.9;
+      /* TİTREME YOK (2026-12-22, kullanıcı: “mesajlar niye titriyor, geri ileri”): su, rüzgâr, sıcak hava, kabarcık ve matrix kayması SADECE sahneye basılı tutunca
+         (hq). Dururken 1-2 px'lik salınım tam piksele yuvarlanınca balon geri-ileri zıplıyordu. Kendi haline bırakılan balon kıpırdamaz. */
+      if(P.bob&&hq>0){const a=P.bob*(1+he*2.2)*hq,k1=.0105,k2=.023,f1=Math.max(.25,Math.sin(q.w*k1/2)/(q.w*k1/2)),f2=Math.max(.1,Math.sin(q.w*k2/2)/(q.w*k2/2)),p1=cx*k1+cy*.004-t*1.25,p2=cx*k2-cy*.006-t*1.9;
         Y+=(Math.sin(p1)*3.6*f1+Math.sin(p2)*1.3*f2)*a;X+=Math.cos(p1)*1.7*f1*a;Rt+=(Math.cos(p1)*3.6*f1*k1+Math.cos(p2)*1.3*f2*k2)*57.3*a*.9*hq}
       /* rüzgâr: balon yazışma kenarından asılı bir tabela gibi — kendi mesajın sağdan, gelen soldan menteşeli; uç titreşimi esintiyle artar */
-      if(P.wind){const g=gust(cx)*(1+he*2),lt=1/q.M,r=(g*1.5+Math.sin(t*5.3+cx*.02+s.ph)*.3*Math.abs(g))*P.wind*lt*hq;Rt+=r;Y+=(q.me?-1:1)*Math.sin(r*Math.PI/180)*q.w/2;X+=g*3.6*P.wind*lt+Math.sin(t*2.3+s.ph)*.5*P.wind*lt}
-      if(P.heat){Y+=(Math.sin(t*7.3+s.ph*3)*.35+Math.sin(t*11.1+cx*.05)*.25)*P.heat-1.2*P.heat*(1+he);Sc+=Math.sin(t*5+s.ph)*.002*P.heat}
-      if(P.rise){Y-=(1.2+Math.sin(t*.9+s.ph)*1.1)*P.rise*(1+he*2)}
-      if(P.glitch&&Math.sin(t*3.7+s.ph*9)>.985){X+=(Math.random()-.5)*6*P.glitch}
+      if(P.wind&&hq>0){const g=gust(cx)*(1+he*2)*hq,lt=1/q.M,r=(g*1.5+Math.sin(t*5.3+cx*.02+s.ph)*.3*Math.abs(g))*P.wind*lt*hq;Rt+=r;Y+=(q.me?-1:1)*Math.sin(r*Math.PI/180)*q.w/2;X+=g*3.6*P.wind*lt+Math.sin(t*2.3+s.ph)*.5*P.wind*lt*hq}
+      if(P.heat&&hq>0){Y+=((Math.sin(t*7.3+s.ph*3)*.35+Math.sin(t*11.1+cx*.05)*.25)*P.heat-1.2*P.heat*(1+he))*hq;Sc+=Math.sin(t*5+s.ph)*.002*P.heat*hq}
+      if(P.rise){Y-=(1.2+Math.sin(t*.9+s.ph)*1.1)*P.rise*(1+he*2)*hq}
+      if(P.glitch&&hq>0&&Math.sin(t*3.7+s.ph*9)>.985){X+=(Math.random()-.5)*6*P.glitch}
       if((P.repel||P.magnet)&&mon){const dx=cx-MX,dy=cy-MY,d=Math.hypot(dx,dy)+1,R0=200+Math.max(q.w,q.h)*.5;if(d<R0){const f=(1-d/R0)*(1-d/R0)*(P.repel?7*P.repel:-5*P.magnet)*(1+he*2);X+=dx/d*f;Y+=dy/d*f}}
       if(he&&I?.hx!=null&&!P.grav&&!P.warp){const dx=I.hx-cx,dy=I.hy-cy,d=Math.hypot(dx,dy)+1;if(d<420){const f=(1-d/420)*he*6;X+=dx/d*f;Y+=dy/d*f}}
       Sc+=BEAT*.018;
@@ -175,11 +178,13 @@ const BubFX=(()=>{
     for(const [id,s] of ST)if(!seen.has(id)){if(s.bw?.isConnected&&s.bw.style.translate){s.bw.style.translate=s.bw.style.rotate=s.bw.style.scale='';if(s.bw._wc){s.bw._wc=0;s.bw.style.willChange=''}const B=s.bw.querySelector(':scope>.ch-b');if(B){B.style.transform=B.style.transformOrigin=''}}ST.delete(id);SNOW.delete(id)}
     deco(dt,t,he,G,I);
     /* sakin sahne (galaksi, kara delik…): basılı tutma, dalga, parça yok ve balonlar durduysa her karede hesap yapma — saniyede 7 kez bak, dokununca/olayda hemen uyan */
-    let calm=he<.004&&BEAT<.01&&!WV.length&&!FL.length&&!PT.length&&!DROPS.length&&!(P.bob||P.wind||P.heat||P.rise||P.glitch||P.rain||P.snow)&&!((P.repel||P.magnet)&&mon);
+    let calm=he<.004&&BEAT<.01&&!WV.length&&!FL.length&&!PT.length&&!DROPS.length&&now>SCR&&!((P.repel||P.magnet)&&mon);
     if(calm)for(const q of B){const s=ST.get(q.id);if(Math.abs(s.vx)>.4||Math.abs(s.vy)>.4||Math.abs(s.vr)>.2||Math.abs(s.vs)>.004||Math.abs(s.vk)>.01){calm=false;break}}
     if(calm){raf=-1;SLP=setTimeout(()=>frame(performance.now()),140)}else if(LOW){raf=-1;SLP=setTimeout(()=>{SLP=0;TM=1;raf=requestAnimationFrame(frame)},Math.max(4,IV-6-(performance.now()-now)))} /* boş kare istemek bile tarayıcıya sayfayı baştan toplatıyor; telefonda ancak sıradaki kare gelince iste */
     else raf=requestAnimationFrame(frame)}
   addEventListener('pointerdown',()=>wake(),{passive:true,capture:true});
+  /* kaydırırken ve liste değişince kar tepesi / su çizgisi balonla birlikte gitsin: uykudan kalk */
+  document.addEventListener('scroll',e=>{if(raf&&e.target?.classList?.contains('ch-list')){SCR=performance.now()+220;wake()}},{passive:true,capture:true});
   /* kopan madde: tutarken deliğe bakan kenardan balonun renginde zerreler ayrılır. Yakın balon daha çok verir. Ateşte alt kenardan kor kalkar, ışık hızında dıştan iz */
   let AC=0;function matter(B,I,dt,he,P){if(he<.18||PT.length>420)return;const cap=innerWidth<=760?.5:1;
     if(P.grav&&P.tide){for(const q of B){if(!q.near||q.m.matches('.big'))continue;let n=q.near*q.near*P.grav*he*he*150*dt*cap;while(n>0){if(Math.random()>n)break;n--;const s=ST.get(q.id),ex=q.w/2,ey=q.h/2,z=Math.min(ex/Math.max(.01,Math.abs(s.ux)),ey/Math.max(.01,Math.abs(s.uy))),w=(Math.random()-.5)*Math.min(q.w,q.h)*.8,
@@ -250,7 +255,7 @@ const BubFX=(()=>{
   function start(){if(raf||!enabled()||!sceneName())return;last=0;if(!offF&&window.LookFX?.on)offF=LookFX.on(onEv);raf=requestAnimationFrame(frame)}
   function stop(){clearTimeout(SLP);SLP=0;SCN='';BC=null;if(raf){cancelAnimationFrame(raf);raf=0}clear();scene='';ov?.remove();ov=null}
   /* liste yeniden çizilince (innerHTML) yeni balonlara aynı karede eski kaymayı yaz — yoksa bir kare 0'a zıplar */
-  function watchList(){const list=document.querySelector('.ch-list');if(!list||list._bfx)return;list._bfx=1;list.addEventListener('load',()=>{BC=null},{capture:true,passive:true});new ResizeObserver(()=>{BC=null}).observe(list);mo=new MutationObserver(()=>{BC=null;if(!raf)return;for(const m of list.querySelectorAll('.ch-m[data-id]')){const s=ST.get(m.dataset.id);if(!s)continue;const bw=m.querySelector('.ch-bw');if(bw&&bw!==s.bw){s.bw=bw;write(bw,s)}}});mo.observe(list,{childList:true,subtree:true})}
+  function watchList(){const list=document.querySelector('.ch-list');if(!list||list._bfx)return;list._bfx=1;list.addEventListener('load',()=>{BC=null},{capture:true,passive:true});new ResizeObserver(()=>{BC=null;if(raf){SCR=performance.now()+220;wake()}}).observe(list);mo=new MutationObserver(()=>{BC=null;if(!raf)return;SCR=performance.now()+400;wake();for(const m of list.querySelectorAll('.ch-m[data-id]')){const s=ST.get(m.dataset.id);if(!s)continue;const bw=m.querySelector('.ch-bw');if(bw&&bw!==s.bw){s.bw=bw;write(bw,s)}}});mo.observe(list,{childList:true,subtree:true})}
   setInterval(()=>{if(enabled()&&document.querySelector('.ch-list')){watchList();start()}else if(raf)stop()},600);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   /* look.js boş alan bulucu: balonun duran yeri (salınım/çekim hariç) */

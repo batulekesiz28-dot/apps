@@ -1,9 +1,9 @@
-/* Toplantı · yazarken silinen harfler + silinen mesajın üstündekilerin düşüşü (2026-12-22).
+/* Toplantı · yazarken silinen harfler + silinen mesajın üstündekilerin inişi (2026-12-22).
    Kullanıcı: “taslakta sildiğimiz harfler temaya uygun yok olsun — galaksideysek galaksi yutsun; ayrılsın sohbetten” ve
-   “bir mesaj silinince üstündekiler anında inmesin, meteormuş gibi hava etrafından geçsin ve insin yere”.
+   “yere düşme gereksiz fazla; direkt aşağı inen, sadece etrafında hava balonu oluşan sadelik”.
    DraftFX : yazma kutusunda (.ch-f textarea) silinen her harf kendi yerinden kopar, seçili arka plana göre yok olur (KIND). Metnin kendisine dokunmaz:
              beforeinput'ta eski metin saklanır, input'ta fark alınır, harflerin yeri görünmez bir ayna kutuda ölçülür. Kendiliğinden temizleme (gönder) sayılmaz.
-   Fall.run: silinen satırlar kalkar, üstündekiler yerçekimiyle hızlanarak düşer; önünde ısınan hava, iki yanında rüzgâr çizgileri, yere değince toz.
+   fall: silinen satırlar kalkar, üstündekiler dümdüz iner; çevrelerinde ince bir hava balonu belirip söner.
    Tek sabit tuval; sadece iş varken çizer. Hareket azaltılmışsa hiçbiri çalışmaz. */
 const DraftFX=(()=>{
   const D=document,root=D.documentElement,RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.dataset.motion==='off',R=Math.random,TAU=Math.PI*2,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -65,25 +65,15 @@ const DraftFX=(()=>{
   D.addEventListener('beforeinput',e=>{if(isTa(e)&&!RM())S0={ta:e.target,v:e.target.value,st:e.target.scrollTop}},true);
   D.addEventListener('input',e=>{if(!isTa(e))return;const s=S0;S0=null;if(!s||s.ta!==e.target||RM())return;const n=e.target.value,v=s.v;if(n.length>=v.length)return;
     let a=0;while(a<n.length&&n[a]===v[a])a++;let z=0;while(z<n.length-a&&n[n.length-1-z]===v[v.length-1-z])z++;if(a+z!==n.length)return;try{vanish(e.target,v,a,v.length-z,s.st)}catch(er){console.warn('draftfx',er)}},true);
-  /* ── meteor düşüşü ── */
+  /* ── iniş (2026-12-22c, kullanıcı: “yere düşme gereksiz fazla; direkt aşağı inen, sadece etrafında hava balonu oluşan sadelik”):
+     balon dümdüz aşağı iner, çevresinde ince bir hava balonu belirir, yerine varınca söner. Sekme, ateş, rüzgâr, toz YOK. Hepsi tarayıcının kendi animasyonu (ekran kartı) ── */
   function fall(L,rows,done){const lr=L.getBoundingClientRect(),st0=L.scrollTop,sh0=L.scrollHeight,kids=[...L.children].filter(e=>!rows.includes(e)),B=new Map();
     for(const e of kids){const r=e.getBoundingClientRect();if(r.bottom>lr.top-260&&r.top<lr.bottom+40)B.set(e,r.top)}
     rows.forEach(r=>r.style.display='none');const dh=sh0-L.scrollHeight;L.scrollTop=Math.max(0,st0-dh);
-    const F=[],up=[];for(const[e,t0]of B){const t1=e.getBoundingClientRect().top,d=t1-t0;if(d>1&&t0+e.offsetHeight>lr.top-200)F.push({e,H:d});else if(d<-1)up.push([e,-d])}
-    up.forEach(([e,d])=>e.animate([{translate:`0 ${d}px`},{translate:'0 0'}],{duration:320,easing:'cubic-bezier(.32,0,.18,1)'}));
-    if(!F.length){setTimeout(done,up.length?330:0);return}F.reverse();const warm='#ffb05a',acc=col('--acc')||'#7aa2ff',ink=col('--ink2')||'#99a';
-    F.slice(0,16).forEach((f,i)=>{f.d=i*.055;f.T=cl(.3+Math.sqrt(f.H)*.026,.38,.8);const b=f.e.querySelector('.ch-b')||f.e;const r=b.getBoundingClientRect();f.x=r.left;f.w=r.width;f.y=r.top;f.h=r.height;f.m=f.e.matches('.ch-m')});F.slice(16).forEach(f=>{f.d=.9;f.T=.3;f.w=0});
-    F.forEach(f=>{f.e.style.translate=`0 ${-f.H}px`;f.e.style.willChange='translate'});let t=0,ended=0;const fin=()=>{if(ended)return;ended=1;F.forEach(f=>{f.e.style.translate=f.e.style.scale=f.e.style.transformOrigin=f.e.style.willChange=''});done()};
-    JOBS.add(dt=>{t+=dt;let live=0;c.save();c.beginPath();c.rect(lr.left,lr.top,lr.width,lr.height);c.clip();
-      for(const f of F){const u=(t-f.d)/f.T;if(u<0){live=1;continue}if(u<1){live=1;const k=Math.pow(u,2.1),y=-f.H*(1-k),v=2.1*Math.pow(u,1.1);f.e.style.translate=`${Math.sin(t*70+f.d*9)*.7*u}px ${y.toFixed(1)}px`;f.e.style.scale=`${1-.012*v} ${1+.02*v}`;
-          if(f.w&&f.m){const X=f.x,Y=f.y+y,W=f.w,Hh=f.h,pw=cl(v/2,0,1)*cl(f.H/40,.45,1);
-            /* önünde ısınan hava: yay biçimli parlama */
-            const g=c.createRadialGradient(X+W/2,Y+Hh-2,2,X+W/2,Y+Hh-2,W*.62);g.addColorStop(0,'rgba(255,214,150,.85)');g.addColorStop(.35,'rgba(255,140,60,.42)');g.addColorStop(1,'rgba(255,110,40,0)');c.save();c.translate(0,Y+Hh);c.scale(1,.22);c.translate(0,-(Y+Hh));c.globalAlpha=pw*.85;c.fillStyle=g;c.fillRect(X-W*.2,Y+Hh-W*.1,W*1.4,W*.7);c.restore();
-            /* iki yanından ve üstünden kayan hava */
-            c.lineCap='round';for(let j=0;j<7;j++){const s=(j*37%11)/11,left=j&1,ex=j<4?(left?X-3-s*7:X+W+3+s*7):X+W*(.12+.76*s),ey=(j<4?Y+Hh*(.25+s*.7):Y-2)-((t*900+j*53)%46),l=(16+s*30)*pw*(.5+f.H/160);c.globalAlpha=pw*(.55-s*.25);c.strokeStyle=j%3?ink:warm;c.lineWidth=1.1+s;c.beginPath();c.moveTo(ex,ey);c.quadraticCurveTo(ex+(j<4?(left?-3:3):0),ey-l*.5,ex+(j<4?(left?4:-4):0),ey-l);c.stroke()}
-            if(R()<.6*pw)mote(X+R()*W,Y+Hh,(R()-.5)*40,-60-R()*120,.4,1.5,R()<.5?warm:'#ff7a3a')}}
-        else{const q=(u-1)*f.T/.2;if(!f.l){f.l=1;f.e.style.transformOrigin='50% 100%';if(f.w&&f.m){const n=Math.min(12,4+f.H/14|0);for(let j=0;j<n;j++){const sd=j&1?1:-1;mote(sd>0?f.x+f.w*.8+R()*8:f.x+f.w*.2-R()*8,f.y+f.h,sd*(30+R()*90),-12-R()*40,.45+R()*.3,1.6+R(),ink,90)}}}
-          if(q<1){live=1;const s=Math.sin(q*Math.PI)*(1-q);f.e.style.translate=`0 ${(-Math.abs(Math.sin(q*Math.PI*2))*(1-q)*Math.min(5,f.H*.08)).toFixed(1)}px`;f.e.style.scale=`${1+.02*s} ${1-.05*s}`}else{f.e.style.translate='0 0';f.e.style.scale=''}}}
-      c.restore();if(!live){fin();return false}});go();setTimeout(fin,2200)}
+    const M=[];for(const[e,t0]of B){const d=e.getBoundingClientRect().top-t0;if(Math.abs(d)>1)M.push([e,d])}
+    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(260+Math.sqrt(d)*13,280,480):320;T=Math.max(T,ms);e.animate([{translate:`0 ${-d}px`},{translate:'0 0'}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});
+      const w=d>0&&e.matches('.ch-m:not(.big):not(.drw)')&&e.querySelector('.ch-bw>.ch-b');if(w){const i=D.createElement('i');i.className='ch-air';i.setAttribute('aria-hidden','true');i.style.cssText=`left:${w.offsetLeft-5}px;top:${w.offsetTop-5}px;width:${w.offsetWidth+10}px;height:${w.offsetHeight+10}px`;(w.offsetParent||w.parentElement).append(i);air.push(i);
+        i.animate([{opacity:0,scale:.94},{opacity:1,scale:1,offset:.35},{opacity:.9,scale:1.01,offset:.8},{opacity:0,scale:1.04}],{duration:ms+140,easing:'ease-out',fill:'both'})}}
+    setTimeout(()=>{air.forEach(i=>i.remove());done()},M.length?T+(air.length?150:20):0)}
   return{vanish,fall,kind,FX}})();
 window.DraftFX=DraftFX;

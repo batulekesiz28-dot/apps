@@ -74,7 +74,7 @@ body.has-cisl:not(.ci-call):not(.ci-min) #app{height:calc(100% - 58px);margin-to
 body.has-cisl.ci-call #tm{visibility:hidden}
 body.has-cisl.ci-call .schip{top:74px}
 .cisl{--cx:-50%;position:fixed;z-index:130;top:calc(7px + env(safe-area-inset-top));left:50%;translate:var(--cx) 0;width:max-content;max-width:calc(100vw - 24px);border-radius:24px;color:#fff;
-  background:rgba(11,12,16,.94);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.09);animation:ciIn .5s var(--spring) both}
+  background:rgba(11,12,16,.96);box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.09);animation:ciIn .5s var(--spring) both}
 .cisl.out{animation:ciOut .24s ease both}
 .ci-m{display:flex;align-items:center;gap:8px;padding:5px;min-width:230px}
 .ci-r{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:38px;padding:0 8px 0 2px;border-radius:19px;color:inherit;text-align:left}
@@ -265,12 +265,18 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .tile .ava{box-shadow:0 0 0 4px rgba(0,0,0,.22)!important;transition:box-shadow .12s}
 .tile.talk .ava{box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 0 6px #23a55a,0 0 calc(10px + var(--tl,0) * 18px) rgba(35,165,90,.55)!important}
 .tile.talk{box-shadow:inset 0 0 0 2px #23a55a}
-.ci-av::after{inset:calc(-3px - var(--vr,0) * 5px);box-shadow:0 0 0 2px var(--ok),0 0 calc(var(--vr,0) * 16px) color-mix(in srgb,var(--ok) 60%,transparent)}
-.cisl{box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 calc(var(--vl,0) * 3px) color-mix(in srgb,var(--ok) 55%,transparent),0 0 calc(var(--vr,0) * 22px) color-mix(in srgb,var(--ok) 35%,transparent);transition:box-shadow .09s linear}
-.cb[data-a=mic]:not(.off) svg.i{scale:calc(1 + var(--vl,0) * .22);filter:drop-shadow(0 0 calc(var(--vl,0) * 8px) var(--ok));transition:scale .09s linear}
-.cb[data-a=mic] .lv{scale:calc(.85 + var(--vl,0) * .7)!important;box-shadow:0 0 0 2px var(--ok),0 0 calc(var(--vl,0) * 18px) var(--ok)}
-.cb.leave{box-shadow:0 0 0 calc(var(--vr,0) * 4px) rgba(229,72,77,.25)}
-.vlx{transition:box-shadow .09s linear,scale .09s linear;box-shadow:0 0 0 calc(var(--vl,0) * 6px) color-mix(in srgb,var(--acc) 35%,transparent)}
+.ci-av::after{--vr:inherit;scale:calc(1 + var(--vr) * .2);box-shadow:0 0 0 2px var(--ok),0 0 9px color-mix(in srgb,var(--ok) 60%,transparent);transition:opacity .25s,scale .09s linear}
+/* PARILTI EKRAN KARTINDA (2026-12-22c): gölgenin BOYU değişmez, sadece opaklığı/ölçeği değişir (yumuşak geçişi tarayıcı ekran kartında yapar). Eskiden değişen gölge
+   saniyede 60 kez stil + boyama demekti (telefonda ana iş parçacığının ~%50'si). --vl/--vr miras KALMAZ: sadece kullanan öğeye yazılır (VLL/VRL), ::before/::after `inherit` ile alır. */
+@property --vl{syntax:'<number>';inherits:false;initial-value:0}
+@property --vr{syntax:'<number>';inherits:false;initial-value:0}
+.cisl::before,.cisl::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;transition:opacity .09s linear}
+.cisl::before{--vl:inherit;opacity:var(--vl);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 55%,transparent)}
+.cisl::after{--vr:inherit;opacity:var(--vr);box-shadow:0 0 22px color-mix(in srgb,var(--ok) 35%,transparent)}
+.cb[data-a=mic]:not(.off) svg.i{scale:calc(1 + var(--vl,0) * .22);filter:drop-shadow(0 0 calc(var(--vl,0) * 8px) var(--ok));transition:scale .09s linear,filter .09s linear}
+.cb[data-a=mic] .lv{scale:calc(.85 + var(--vl,0) * .7)!important;box-shadow:0 0 0 2px var(--ok),0 0 11px var(--ok)}
+/* ses seviyesinin ara geçişi yok: seviye zaten 70 ms'de bir, sönerek yazılır; ek geçiş her karede stil demekti (6 sn'de 3,6 sn iş → 1,1 sn) */
+.cisl::before,.cisl::after,.ci-av::after,.cb[data-a=mic]:not(.off) svg.i,.tile,.tile .ava{transition:none}
 @media (prefers-reduced-motion:reduce){.tile .ava,.cb[data-a=mic] svg.i{scale:none}}
 .cb .lb{display:block;margin:0;font-size:12px;font-weight:500;color:inherit;white-space:nowrap}
 .cb[aria-pressed=true]{color:var(--ink);background:var(--sf2)}
@@ -278,7 +284,7 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .cb.on-share{background:rgba(61,220,132,.14);color:var(--ok)}
 .cb.leave{background:var(--red);color:#fff;min-width:84px;margin-left:6px}.cb.leave:hover{background:#DC474C}
 .cb .dot{position:absolute;top:4px;right:14px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;display:grid;place-items:center}
-.cb .lv{position:absolute;top:8px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;box-shadow:0 0 0 2px var(--ok);opacity:0;scale:.8;pointer-events:none;transition:opacity .1s,scale .1s}
+.cb .lv{position:absolute;top:8px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;box-shadow:0 0 0 2px var(--ok);opacity:0;scale:.8;pointer-events:none}
 .sep{width:1px;height:32px;background:var(--line);margin:0 6px}
 [data-tip]{position:relative}
 /* üstüne gelince yazı balonu YOK (kullanıcı istemedi): düğmenin altında ince çizgi belirir */
@@ -402,7 +408,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261222g">
+<link rel="stylesheet" href="chat.css?v=20261222h">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
@@ -440,17 +446,17 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="i18n.js?v=20261212b"></script>
 <script src="lookfx.js?v=20261222g"></script>
 <script src="look.js?v=20261222g"></script>
-<script src="bubfx.js?v=20261222g"></script>
+<script src="bubfx.js?v=20261222h"></script>
 <script src="zippo.js?v=20261222e"></script>
-<script src="news.js?v=20261222g"></script>
+<script src="news.js?v=20261222h"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="draftfx.js?v=20261222a"></script>
+<script src="draftfx.js?v=20261222h"></script>
 <script src="kilit.js?v=20261222a"></script>
 <script src="sosyal.js?v=20261222a"></script>
 <script src="cizim.js?v=20261222a"></script>
-<script src="chat.js?v=20261222g"></script>
+<script src="chat.js?v=20261222h"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -458,7 +464,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261222a"></script>
+<script src="people.js?v=20261222h"></script>
 <script src="yardimci.js?v=20261222a"></script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
@@ -1067,16 +1073,16 @@ setInterval(netTick,2000);
 /* konuşan vurgusu + "mikrofonun kapalı" uyarısı + düğmedeki ses halkası */
 let hot=0,lastWarn=0;
 /* ses seviyesi her yere: --tl kutucuk başına, --vl (sen) / --vr (en yüksek konuşan) → avatarlar, ada, düğmeler sesle nefes alır.
-   Performans (2026-12-09): değerler 0.02 adımla yuvarlanır, değişmeyen yazılmaz; --vl/--vr html'e DEĞİL sadece onları kullanan kaplara (VLT) yazılır
-   — kökteki değişken her 70 ms'de bütün sayfanın stilini yeniden hesaplatıyordu (tek kişilik görüşmede ~50 ms/sn). Yeni kullanan öğe eklersen VLT'ye ekle. */
-const VLT='.pv,.cisl,.cb[data-a=mic],.cb.leave,.vlx,.ch-vcb';
+   Performans (2026-12-09): değerler 0.02 adımla yuvarlanır, değişmeyen yazılmaz; --vl/--vr/--tl kaplara DEĞİL, doğrudan onu kullanan öğeye yazılır (VLL/VRL; --vl/--vr miras kalmaz)
+   — kökteki değişken her 70 ms'de bütün sayfanın stilini yeniden hesaplatıyordu (tek kişilik görüşmede ~50 ms/sn). Yeni kullanan öğe eklersen VLL/VRL'ye ekle; geçişli özellik opacity/scale/filter olsun (gölge boyu değil). */
+const VLL='.pv,.pv .av .ava,.pv .rb[data-a=mic],.cisl,.cb[data-a=mic] svg.i,.cb[data-a=mic] .lv,.ch-vcb:not([hidden])',VRL='.cisl,.ci-av,.ch-vcb:not([hidden])';
 const SM=(o,k,v)=>{const x=+(o.style.getPropertyValue(k)||0),n=Math.round((v>x?v:x*.6+v*.4)*50)/50;if(n!==x){if(n)o.style.setProperty(k,String(n));else o.style.removeProperty(k)}};
 const STY=(o,k,v)=>{if(o.style[k]!==v)o.style[k]=v};
 setInterval(()=>{if(!C.in&&!$('.pv')&&!$('#shMeter'))return;
-  let vr=0;TL.forEach(t=>{const v=t.lvl?t.lvl():0;t.el.classList.toggle('talk',v>.08);SM(t.el,'--tl',v<.03?0:Math.min(1,v));if(!t.me)vr=Math.max(vr,v)});
+  let vr=0;TL.forEach(t=>{const v=t.lvl?t.lvl():0;t.el.classList.toggle('talk',v>.08);if(t.el.classList.contains('off'))t.el.querySelectorAll('.av>.tkr,.av>.ava').forEach(e=>SM(e,'--tl',v<.03?0:Math.min(1,v)));if(!t.me)vr=Math.max(vr,v)});
   if(!C.in)P.forEach(p=>vr=Math.max(vr,level(p.an)));
   const lv=level(L.an),vl=L.micOn&&lv>.03?Math.min(1,lv):0;vr=vr>.03?Math.min(1,vr):0;
-  document.querySelectorAll(VLT).forEach(e=>{SM(e,'--vl',vl);SM(e,'--vr',vr)});
+  document.querySelectorAll(VLL).forEach(e=>SM(e,'--vl',vl));document.querySelectorAll(VRL).forEach(e=>SM(e,'--vr',vr));
   const ring=$('[data-a=mic] .lv');if(ring)STY(ring,'opacity',L.micOn&&lv>.06?'1':'0');
   const pm=$('#pvMeter');if(pm)STY(pm,'scale',`${L.micOn?Math.round(Math.min(1,lv*1.4)*50)/50:0} 1`);const sm=$('#shMeter');if(sm)STY(sm,'scale',`${Math.round(Math.min(1,lv*1.4)*50)/50} 1`);
   if(C.in&&!L.micOn&&L.raw){hot=lv>.12?hot+1:Math.max(0,hot-1);if(hot>10&&Date.now()-lastWarn>30000){lastWarn=Date.now();hot=0;toast('Konuşuyorsun ama mikrofonun kapalı.','Aç',()=>micSet(true))}}},70);

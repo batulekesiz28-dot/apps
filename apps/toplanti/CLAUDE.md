@@ -147,6 +147,12 @@ epo`, fetch + reset origin/main — kullanıcının çalışmasına dokunmaz) ek
   - **+ menüsü** `.pg` simge ızgarası, kalanlar “Daha fazla”. **Profil kartı** `.pc2`. **Etkinlik:** metin sonuna `🏁<bitiş>` / `🔔<dk>` satırları.
   - **Bildirim:** `Chat.onSend` gruplara da ping atar; kök `sw.js` grup bildirimini ancak `tp-act` önbelleğindeki `info` listesindeyse gösterir (notify.js `swInfo`). Yanıtla/Okundu işi `tp-act`e yazılır, `acts()` yapar — adresten asla mesaj gönderme. Şifreli grupta gövde “🔒 Yeni mesaj”.
   - **Test:** `node audit/tp-test/ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]`, `node audit/tp-test/sw-bildirim.js`.
+- **Toplantı ek 115 (2026.12.22.06) — titreme, önizleme boyu, sade iniş, görüşme yükü (KARARLAR 2026-12-22c):**
+  - `bubfx.js`: ortam salınımları `hq` (basılı tutma) ile çarpılır, dururken 0 → yağmur/kar/okyanusta da uyku; kaydırma ve liste değişimi `SCR` ile uyandırır. Test `titreme.js`.
+  - `chat.js` önizleme: `lkK` site anahtarı, `LKD` ilk boylar, `ONZ`=`toplanti:onz` (kökte `--lk-<k>`/`--lk-<k>-h`), `lkMount` çevreyi iframe'i oynatmadan kurar (`.ch-lkb` şerit, `.ch-lkr` tutamak), `lkGrip` sürükle/ok/çift tık, `lkFull` popover ile tam ekran. Site kendi yüksekliğini bildirirse (`resize.embed`, `MEASURE`, `twttr.private.resize`) ona uyar. Açık oynatıcı varken de liste parça parça çizilir. Test `onizleme.js`.
+  - `draftfx.js fall`: dümdüz iniş + `.ch-air`. Test `inis.js`.
+  - Ses parıltısı (`index.html` VLL/VRL): `--vl`/`--vr` `@property inherits:false`, doğrudan kullanan öğeye yazılır; geçiş ve değişken gölge YOK (6 sn görüşmede telefon 3,6 → 1,3 sn iş). Ölçüm `iz.js gorusme`.
+  - `people.js raySync`: `innerWidth` yerine `NAR` (yerleşimi zorluyordu). Açılış ölçümü `acilis.js`.
 - **Toplantı ek 114 (2026.12.22.05) — telefon akıcılığı (KARARLAR 2026-12-22):**
   - `lookfx-worker.js`: telefonda (`LookFX.low`) sahne OffscreenCanvas'ta, işçide. İşçi `lookfx.js`'in AYNISINI yükler (belge/matchMedia taklit edilir) → sahne kodu tek yerde. `mount`→`mountW` (koşul `WKOK`), eski yerel yol `mountL`; işçi 8 sn'de cevap vermezse ya da hata verirse yerele düşer (`wkFail`). Dene: `?nowk`. **Yeni dışa açık LookFX işlevi yazarsan `toW` ile işçiye de ilet; sahnenin içinden sayfa öğesine (DOM) DOKUNMA.** Engeller `k:1` = balon.
   - `bubfx.js` `LOW`: kare zamanlayıcıyla istenir (`TM`), `pace` hızı kendi ayarlar (`IV` 33/50/66 ms, `BubFX._st().iv`), sakinken 140 ms uyku (`SLP`, `wake`), balon ölçüsü önbellekte (`BC`, listede değişince silinir), kar tepeleri kıpırdamadıysa yeniden çizilmez.

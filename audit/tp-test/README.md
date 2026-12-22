@@ -14,5 +14,10 @@
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
 - `node perf-tel.js [kar,yagmur|yok] [--sade] [--ui=] [--cpu=4]` — telefonda akıcılık (Pixel 7, işlemci 4× yavaş, 120 mesaj): liste, sohbet açma, boşta, kaydırma, yazma, gönderme → kare/sn, en uzun kare, ana iş yükü. Tek başına çalıştır (paralel koşarsan sayı bozulur); sahne başına ~25 sn.
 - `node akici.js` — akıcılık parçaları doğru mu: sahne işçide, tema/gizle-geri gel, işçisiz yedek, gönderince liste baştan kurulmuyor, tepki/düzenleme/yeni mesaj doğru satırda.
+- `node titreme.js [sahne,…] [tel|pc|hepsi]` — dokunulmayan balonlar titriyor mu (4 sn'de yön değişimi).
+- `node onizleme.js [tel] [--png=klasör]` — sosyal medya önizlemesi: taşma, üst üste binme, sürükleyip büyütme, boyun hatırlanması, tam ekran.
+- `node inis.js [tel] [--png=dosya]` — mesaj silinince üstündekilerin inişi (dümdüz, sekmesiz, iz bırakmaz).
+- `node acilis.js` — açılış süresi (telefon, işlemci 4× yavaş) ve dosya/işlev başına betik. Tek başına çalıştır.
+- `node iz.js acilis|gorusme|sohbet|gonder [tel|pc] [sahne=kar] [sebep] [css=…]` — tarayıcı izi: stil, yerleşim, boyama ve onları tetikleyen satırlar. Tek başına çalıştır.
 
 Ortak kurulum `h.js` (tek kişi, sahte sinyal) ve `two.js` (iki kişi). Firebase'e erişim gerekmez. Yeni Firestore özelliği kullanırsan (`where`, `arrayUnion`…) `fakefs.js`'e de ekle. Çıktıda ✗ olan satır = hata.

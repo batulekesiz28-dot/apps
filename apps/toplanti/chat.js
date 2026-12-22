@@ -563,10 +563,38 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if((r=/(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/i.exec(u))){const tm=/[?&#]t=(\d+)/.exec(u);return{k:'yt',id:r[1],u,s:tm?+tm[1]:0,v:/shorts\//i.test(u)}}
     if((r=/vimeo\.com\/(?:video\/)?(\d{6,12})/i.exec(u)))return{k:'vm',id:r[1],u};
     if(/^https:\/\/[^\s]+\.(mp4|webm|m4v|mov)(?:[?#][^\s]*)?$/i.test(u))return{k:'f',id:u,u};return typeof Sosyal!=='undefined'?Sosyal.of(u.replace(/[),.!?;:]+$/,'')):null}
-  function lkvHTML(m){const v=vidOf(m.t);if(!v)return'';
-    if(v.k==='so'){const d=LP.get(v.u);if(!d)lpLoad(v.u);const t=(d?.t||'').replace(/\s+/g,' ').trim().slice(0,90);return`<span class="ch-lkv so${v.v?' vt':''}" data-lkv="${m.id}" data-lvu="${esc(v.u)}">${LKO.has(m.id)?'':`<button class="ch-lvp so-${v.p}" data-ch="lkv" data-id="${m.id}" aria-label="${v.n} ${v.post?'gönderisini':'videosunu'} burada aç">${d?.img?`<img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<i class="ch-lki" aria-hidden="true">${ti('play')}</i><b>${Sosyal.logo(v.p)}${v.n}</b>${t?`<small>${esc(t)}</small>`:''}</button>`}</span>`}
+  /* ÖNİZLEME BOYU (2026-12-22c, kullanıcı: “her şey çok küçük, istediğim gibi büyütebileyim; bazı şeyler iç içe giriyor”): site başına bir boy
+     (`toplanti:onz` {rd:[g,y]…}, --lk-<k>/--lk-<k>-h kökte). Yazı/düğme gönderinin ÜSTÜNE binmez: kapakta başlık resmin altında, açıkken ad + tam ekran + kapat üstteki
+     şeritte (`.ch-lkb`), boy tutamağı alttaki şeritte (`.ch-lkr`: sürükle · ok tuşları · çift tık = ilk boy). Satır metni açık olup olmamasına bağlı değil (LKO) → satır yerinde kalır. */
+  const LKF=new Set(['rd','x','ig','pn']),LKD={rd:[480,620],x:[480,560],ig:[400,680],pn:[380,600],tt:[340],v:[320],y:[480]};let ONZ=get('toplanti:onz',{})||{};
+  const lkK=v=>v.k==='so'&&(LKF.has(v.p)||v.v)?(LKD[v.p]?v.p:'v'):v.v?'v':'y';
+  const onzPut=()=>{const S=document.documentElement.style;for(const k in LKD){const o=ONZ[k];if(o?.[0]>0)S.setProperty('--lk-'+k,o[0]+'px');else S.removeProperty('--lk-'+k);if(o?.[1]>0)S.setProperty('--lk-'+k+'-h',o[1]+'px');else S.removeProperty('--lk-'+k+'-h')}};onzPut();
+  const lkSpan=(m,v,k)=>`<span class="ch-lkv${v.k==='so'?' so':''}${v.v?' vt':''}${LKF.has(k)?' fr':''}" data-lkv="${m.id}" data-lk="${k}"${v.k==='so'?` data-lvu="${esc(v.u)}"`:''} style="--lw:var(--lk-${k},${LKD[k][0]}px)${LKD[k][1]?`;--lh:var(--lk-${k}-h,min(${LKD[k][1]}px,74vh))`:''}">`;
+  function lkvHTML(m){const v=vidOf(m.t);if(!v)return'';const k=lkK(v);
+    if(v.k==='so'){const d=LP.get(v.u);if(!d)lpLoad(v.u);const t=(d?.t||'').replace(/\s+/g,' ').trim().slice(0,140);return`${lkSpan(m,v,k)}<button class="ch-lvp so-${v.p}" data-ch="lkv" data-id="${m.id}" aria-label="${v.n} ${v.post?'gönderisini':'videosunu'} burada aç"><i class="ch-lvm">${d?.img?`<img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<i class="ch-lki" aria-hidden="true">${ti('play')}</i></i><i class="ch-lvt"><b>${Sosyal.logo(v.p)}${v.n}</b>${t?`<small>${esc(t)}</small>`:''}</i></button></span>`}
     const th=v.k==='yt'?`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`:v.k==='vm'?`https://vumbnail.com/${v.id}.jpg`:'';
-    return`<span class="ch-lkv${v.v?' vt':''}" data-lkv="${m.id}">${LKO.has(m.id)?'':`<button class="ch-lvp" data-ch="lkv" data-id="${m.id}" aria-label="Videoyu burada oynat">${th?`<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<video src="${esc(v.u)}#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>`}<i class="ch-lki" aria-hidden="true">${ti('play')}</i><b>${v.k==='yt'?(v.v?'YouTube Shorts':'YouTube'):v.k==='vm'?'Vimeo':'Video'}</b></button>`}</span>`}
+    return`${lkSpan(m,v,k)}<button class="ch-lvp" data-ch="lkv" data-id="${m.id}" aria-label="Videoyu burada oynat">${th?`<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<video src="${esc(v.u)}#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>`}<i class="ch-lki" aria-hidden="true">${ti('play')}</i><b>${v.k==='yt'?(v.v?'YouTube Shorts':'YouTube'):v.k==='vm'?'Vimeo':'Video'}</b></button></span>`}
+  /* açık oynatıcıyı satırına yerleştir: el yerinden OYNAMADAN çevresi kurulur (çerçeve taşınırsa yeniden yüklenir) */
+  function lkMount(w,id,el){const m=room(V.code).msgs.get(id),v=m&&vidOf(m.t),n=v?(v.k==='so'?Sosyal.logo(v.p)+esc(v.n):v.k==='yt'?'YouTube':v.k==='vm'?'Vimeo':'Video'):'';if(el.parentNode!==w){try{MV&&el.isConnected?w.moveBefore(el,w.firstChild):w.prepend(el)}catch{w.prepend(el)}}
+    for(const c of [...w.childNodes])if(c!==el)c.remove();w.classList.add('on');V.el.list?.classList.add('lkon');
+    el.insertAdjacentHTML('beforebegin',`<span class="ch-lkb"><b>${n}</b>${el._vp?'':`<button type="button" data-ch="lkf" data-id="${id}" aria-label="Tam ekran" title="Tam ekran"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>`}<button type="button" class="ch-lkx" data-ch="lkx" data-id="${id}" aria-label="Kapat" title="Kapat">${ti('x')}</button></span>`);
+    el.insertAdjacentHTML('afterend',`<span class="ch-lkr" role="separator" tabindex="0" aria-label="Boyutlandır: sürükle ya da ok tuşları" title="Sürükle, büyüt · çift tık: ilk boy"></span>`);lkGrip(w,el)}
+  function lkGrip(w,el){const h=$('.ch-lkr',w),k=w.dataset.lk,fr=!!LKD[k][1];let g=null;
+    const set=(W,H)=>{const mx=w.parentElement.closest('.ch-m').clientWidth-24;W=Math.round(Math.max(220,Math.min(mx,1200,W)));H=Math.round(Math.max(200,Math.min(innerHeight*1.4,H)));w.style.setProperty('--lw',W+'px');if(fr)w.style.setProperty('--lh',H+'px');return fr?[W,H]:[W]};
+    /* bitince boy kökte saklanır; aynı sitenin öbür önizlemeleri de o boya gelir → bu gönderi ekranda yerinde kalsın */
+    const save=o=>{const L=V.el.list,y=w.getBoundingClientRect().top;if(o)ONZ[k]=o;else delete ONZ[k];put('toplanti:onz',ONZ);onzPut();w.style.setProperty('--lw',`var(--lk-${k},${LKD[k][0]}px)`);if(fr)w.style.setProperty('--lh',`var(--lk-${k}-h,min(${LKD[k][1]}px,74vh))`);if(L)L.scrollTop+=w.getBoundingClientRect().top-y};
+    h.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();e.stopPropagation();const r=el.getBoundingClientRect();g={x:e.clientX,y:e.clientY,w:r.width,h:r.height,me:!!w.closest('.ch-m.me'),o:null};try{h.setPointerCapture(e.pointerId)}catch{}w.classList.add('rs')});
+    h.addEventListener('pointermove',e=>{if(!g)return;const dx=(e.clientX-g.x)*(g.me?-1:1),dy=e.clientY-g.y;g.o=fr?set(g.w+dx,g.h+dy):set(g.w+(Math.abs(dx)>Math.abs(dy)?dx:dy*g.w/g.h),0)});
+    const end=()=>{if(!g)return;w.classList.remove('rs');const o=g.o;g=null;if(o)save(o)};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);h.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+    h.addEventListener('dblclick',()=>save(null));h.addEventListener('keydown',e=>{const d={ArrowRight:[40,0],ArrowLeft:[-40,0],ArrowDown:[0,40],ArrowUp:[0,-40]}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();const r=el.getBoundingClientRect();save(fr?set(r.width+d[0],r.height+d[1]):set(r.width+d[0]+d[1],0))})}
+  /* tam ekran: tarayıcının üst katmanı (popover) — çerçeve yer değiştirmez, yani baştan yüklenmez */
+  let LKS='';function lkFull(id,on=LKS!==id){const w=V.el.list?.querySelector(`[data-lkv="${CSS.escape(id)}"]`);if(LKS){const o=document.querySelector('.ch-lkv.fs');if(o){o.classList.remove('fs');o.removeAttribute('popover')}LKS=''}if(!on||!w||!w.showPopover){if(on&&w?.requestFullscreen)w.requestFullscreen().catch(()=>{});return}
+    w.setAttribute('popover','manual');w.classList.add('fs');try{w.showPopover();LKS=id}catch{w.classList.remove('fs');w.removeAttribute('popover')}}
+  /* site kendi gerçek yüksekliğini bildirir (Reddit resize.embed · Instagram MEASURE · X twttr.private.resize) → altta boşluk/iç kaydırma kalmasın. Kendin boy seçtiysen dokunulmaz */
+  addEventListener('message',e=>{if(!LKO.size||!e.source)return;let d=e.data;try{if(typeof d==='string'&&d[0]==='{')d=JSON.parse(d)}catch{return}if(!d||typeof d!=='object')return;
+    const h=+(d.type==='resize.embed'?d.data:d.type==='MEASURE'?d.details?.height:d['twttr.embed']?.method==='twttr.private.resize'?d['twttr.embed'].params?.[0]?.height:0);if(!(h>120))return;
+    for(const el of LKO.values()){const w=el.closest?.('.ch-lkv.fr.on');if(!w||el.querySelector('iframe')?.contentWindow!==e.source||ONZ[w.dataset.lk]?.[1])continue;const L=V.el.list,end=L&&L.scrollHeight-L.scrollTop-L.clientHeight<24;w.style.setProperty('--lh',Math.round(Math.min(h,innerHeight*.85))+'px');if(end)L.scrollTop=L.scrollHeight}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&LKS){e.preventDefault();e.stopImmediatePropagation();lkFull(LKS,false)}},true);
   function lkOpen(id){const m=room(V.code).msgs.get(id),v=m&&vidOf(m.t),w=V.el.list?.querySelector(`[data-lkv="${CSS.escape(id)}"]`);if(!v||!w)return;let el;
     if(v.k==='so')el=Sosyal.frame(v);
     else if(typeof VP!=='undefined'&&v.k!=='vm'){const o=v.k==='yt'?{yt:v.id,start:v.s}:{src:v.u},ttl=v.k==='yt'?'YouTube':'Video';
@@ -574,13 +602,13 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     else if(v.k==='f'){el=document.createElement('video');el.src=v.u;el.controls=true;el.autoplay=true;el.playsInline=true}
     else{el=document.createElement('iframe');el.src=v.k==='yt'?`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${v.s?'&start='+v.s:''}`:`https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1`;
       el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';el.title='Video'}
-    el.classList.add('ch-lvf');LKO.set(id,el);w.replaceChildren(el);const x=document.createElement('button');x.className='ch-lkx';x.dataset.ch='lkx';x.dataset.id=id;x.setAttribute('aria-label','Videoyu kapat');x.innerHTML=ti('x');w.append(x)}
-  function lkClose(id){const o=LKO.get(id);try{o?._vp?.off()}catch{}o?.remove();LKO.delete(id);V.full=true;sched(V.code,true)}
+    el.classList.add('ch-lvf');LKO.set(id,el);lkMount(w,id,el)}
+  function lkClose(id){const o=LKO.get(id);try{o?._vp?.off()}catch{}if(LKS===id)lkFull(id,false);o?.remove();LKO.delete(id);if(!LKO.size)V.el.list?.classList.remove('lkon');
+    const w=V.el.list?.querySelector(`[data-lkv="${CSS.escape(id)}"]`),m=room(V.code).msgs.get(id);if(w&&m){const t=document.createElement('template');t.innerHTML=lkvHTML(m);if(t.content.firstElementChild)w.replaceWith(t.content.firstElementChild)}else sched(V.code,true)}
   const MV=typeof Element.prototype.moveBefore==='function';
   function lkPark(){if(!LKO.size)return null;let h=document.getElementById('chLkHold');if(!h){h=document.createElement('div');h.id='chLkHold';h.setAttribute('aria-hidden','true');h.style.cssText='position:fixed;left:-10000px;top:0;width:320px;height:180px;overflow:hidden;pointer-events:none';document.body.append(h)}
     LKO.forEach(el=>{if(el.isConnected){try{MV?h.moveBefore(el,null):h.append(el)}catch{h.append(el)}}});return h}
-  function lkBack(h){if(!h)return;LKO.forEach((el,id)=>{const w=V.el.list?.querySelector(`[data-lkv="${CSS.escape(id)}"]`);if(!w){el.remove();LKO.delete(id);return}
-    try{MV?w.moveBefore(el,null):w.append(el)}catch{w.append(el)}const x=document.createElement('button');x.className='ch-lkx';x.dataset.ch='lkx';x.dataset.id=id;x.setAttribute('aria-label','Videoyu kapat');x.innerHTML=ti('x');w.append(x)})}
+  function lkBack(h){if(!h)return;LKO.forEach((el,id)=>{const w=V.el.list?.querySelector(`[data-lkv="${CSS.escape(id)}"]`);if(!w){el.remove();LKO.delete(id);return}lkMount(w,id,el);if(LKS===id)lkFull(id,true)})}
   /* mini oynatıcı (Notlar media.js pip birebir): başlıktan sürükle, sağ alt köşeden boyutlandır, başlığa çift tık büyük/küçük; yer ve boy hatırlanır (toplanti:pip) */
   function vpPip(o){const old=document.querySelector('.mpip');old?._off?.();old?.remove();const t0=Math.max(0,Math.floor(+o.start||0));let P={w:440,x:null,y:null};try{P=Object.assign(P,get('toplanti:pip',{})||{})}catch{}
     const el=document.createElement('div');el.className='mpip';el.setAttribute('role','dialog');el.setAttribute('aria-label','Video: '+(o.title||''));
@@ -620,12 +648,12 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(V.code===SIK)return`<div class="ch-e"><div class="ch-eic">📣</div><b>Şikayetler ve öneriler</b><p>Bozuk bir şey, eksik bir özellik, kötü bir his — ne varsa buraya yaz. Ekran görüntüsü de ekleyebilirsin. Hepsi okunup düzeltilir.</p></div>`;
     return`<div class="ch-e"><div class="ch-eic">${ic('chat')}</div><b>Henüz mesaj yok</b><p>İlk mesajı sen yaz. Mesajlar kaydedilir; bağlantıyı bilen herkes bu sohbeti görebilir.</p>${V.mode==='full'?`<button class="btn sec" data-ch="invite">${ic('copy')}Sohbet bağlantısını kopyala</button>`:''}</div>`}
   /* liste düğümleri ↔ satır metinleri. listKeep: tam çizimden sonra eşleştir · listPlan: yeni metinlerle karşılaştır (kalan/giden/gelen) · listPut: uygula.
-     Tam çizime düşülen yerler: force, silme efekti sonrası ve geçici sohbet geçişi (V.lastH=''), açık video oynatıcı (LKO), satırlar birebir eşleşmiyorsa. */
+     Tam çizime düşülen yerler: force, silme efekti sonrası ve geçici sohbet geçişi (V.lastH=''), satırı değişen açık oynatıcı (LKO), satırlar birebir eşleşmiyorsa. */
   function listKeep(L,CK){const n=[...L.children].filter(e=>!e.classList.contains('ch-tyb'));return n.length===CK.length?{L,r:CK.map((h,i)=>({h,e:n[i]}))}:null}
-  function listPlan(L,CK){const K=V.LK;if(!K||K.L!==L||!V.lastH||LKO.size||!K.r.length||K.r.some(x=>x.e.parentNode!==L))return null;
+  function listPlan(L,CK){const K=V.LK;if(!K||K.L!==L||!V.lastH||!K.r.length||K.r.some(x=>x.e.parentNode!==L))return null;
     const by=new Map();K.r.forEach((x,i)=>{const a=by.get(x.h);a?a.push(i):by.set(x.h,[i])});let last=-1,kept=0;const nw=[],use=new Set();
     for(const h of CK){const a=by.get(h);let i=-1;while(a&&a.length){const j=a.shift();if(j>last){i=j;break}}if(i>=0){last=i;kept++;use.add(i);nw.push({h,e:K.r[i].e})}else nw.push({h,e:null})}
-    if(kept<CK.length*.4)return null;const t=document.createElement('template');for(const x of nw)if(!x.e){t.innerHTML=x.h;if(t.content.childNodes.length!==1||!t.content.firstElementChild)return null;x.n=document.importNode(t.content.firstElementChild,true)}
+    if(kept<CK.length*.4||LKO.size&&K.r.some((x,i)=>!use.has(i)&&x.e.querySelector('.ch-lkv.on')))return null;const t=document.createElement('template');for(const x of nw)if(!x.e){t.innerHTML=x.h;if(t.content.childNodes.length!==1||!t.content.firstElementChild)return null;x.n=document.importNode(t.content.firstElementChild,true)}
     return{nw,drop:K.r.filter((x,i)=>!use.has(i)).map(x=>x.e)}}
   function listPut(L,p){for(const e of p.drop)e.remove();let at=L.firstElementChild;for(const x of p.nw){if(x.e){at=x.e.nextElementSibling;continue}L.insertBefore(x.n,at);x.e=x.n}V.LK={L,r:p.nw.map(x=>({h:x.h,e:x.e}))}}
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;lkPaint(s);vnPaint(s);
@@ -1024,7 +1052,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* efekt bitince satır yumuşakça kapanır (kullanıcı: “silme bitince yukarıdan mesaj animasyonsuz düşüyor”): satır kalkar,
      üstteki mesajlar düşerek yerine gelir (draftfx.js); ancak ondan sonra liste yeniden çizilir (aynı düzen → zıplama yok). V.dz = bu sürede çizim bekler (pointerup V.pd'yi sıfırlasa da). */
   function shut(els,done,inst){const L=V.el?.list,rs=[...new Set(els.map(e=>e?.closest?.('.ch-m')).filter(Boolean))].filter(r=>r.parentElement===L);if(!rs.length||RM()||typeof DraftFX==='undefined'){done();return}
-    V.lastH='';V.dz=Date.now()+2600; /* 2026-12-22: satır kalkar, üstündekiler meteor gibi düşer (draftfx.js fall); çizim düşüş bitince */
+    V.lastH='';V.dz=Date.now()+2600; /* 2026-12-22: satır kalkar, üstündekiler dümdüz iner, çevrelerinde hava balonu (draftfx.js fall); çizim düşüş bitince */
     try{DraftFX.fall(L,rs,done)}catch(e){console.warn('düşüş',e);done()}}
   /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
   /* aynı anda birden çok silme (2026-12-15, kullanıcı: “3'ten fazla mesajı aynı anda silince animasyonsuz silinsin; yukarıdaki mesajlar
@@ -1936,7 +1964,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(a==='cam'){camOpen();return}
     if(a==='vtx'){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',String(o));return}
     if(a==='plus'){if(POP?.classList.contains('ch-qr')&&POP.querySelector('.ch-plm')){closePop();return}plusMenu(b);return}
-    if(a==='lkv'){e.preventDefault();lkOpen(id);return}if(a==='lkx'){lkClose(id);return}
+    if(a==='lkv'){e.preventDefault();lkOpen(id);return}if(a==='lkx'){lkClose(id);return}if(a==='lkf'){lkFull(id);return}
     if(a==='poll'){if(POP?.classList.contains('ch-pfp')){closePop();return}pollPicker(b);return}
     if(a==='vote'){react(V.code,id,b.dataset.e);return}
     if(a==='rsvp'){const m=room(V.code).msgs.get(id),was=m?.re?.[uid];react(V.code,id,b.dataset.e);planRemind(V.code,m,was===b.dataset.e?'':b.dataset.e);if(was!==b.dataset.e&&b.dataset.e!=='❌')toast(b.dataset.e==='✅'?'Katılıyorsun ✅ — '+rmTx(planOf(m?.t)?.rm||10)+' kala hatırlatırım':'Belki 🤔 — '+rmTx(planOf(m?.t)?.rm||10)+' kala hatırlatırım');return}

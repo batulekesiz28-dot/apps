@@ -6,14 +6,14 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-22 (Dudak)
-**Son commit:** Dudak — konuşurken görüntü işleme, hızlı algılama, kişisel düzeltmeler. Telefon ve bilgisayar 100. Ölçümler apps/dudak/CLAUDE.md içinde.
-- **Açık:** Sessiz EN 180 klipte %30,8 kelime hatası. Serbest Türkçe mikrofon gerektiriyor. Gerçek kullanıcıda ses ve görüntü doğruluğu ölçülmedi.
+**Son commit:** Dudak — 10 hazır Türkçe ifade, kişisel görsel örnekler ve İngilizce aday sıralama. Ölçümler apps/dudak/CLAUDE.md içinde.
+- **Açık:** Liste dışı sözcükler karışabilir. Serbest Türkçe için mikrofon gerekir. Gerçek kullanıcı kamerası ve mikrofonu ölçülmedi.
+**Önceki commit:** Dudak — konuşurken görüntü işleme, hızlı algılama, kişisel düzeltmeler. Telefon ve bilgisayar 100. Ölçümler apps/dudak/CLAUDE.md içinde.
 **Önceki commit:** Toplantı — uzay çekimi sadece basılı tutunca, uç daha çok uzuyor (ek 109d).
 **Önceki commit:** Toplantı — uzay sahnelerinde gelgit uzaması (bubfx `tide/arm/orbit`, ek 109c).
 **Önceki commit:** Toplantı — Zippo + yanma düz 2B, silme efektleri sadece toz + yanma (kül/buhar/tv silindi, ek 109b).
 **Önceki commit:** Toplantı — `bubfx.js` balonlar hareketli arka plana tepki verir (sahne profili `PR`: yağmur boncukları, kara delik çekimi, rüzgâr, kar şapkası…; lookfx `LookFX.on/info`), yanma/kül silmesinde Zippo (`zippo`, `Bil.zippo` sesi), Ray `raySync` (.ryo genişlik / .ryw düzen, çekmece + FLIP). Harita ek 109, KARARLAR, Yenilikler 2026.12.21.02.
 - **Açık (bu iş):** Gerçek telefonda denenmedi (telefonda sohbet açıkken arka plan gizli → balon efekti orada çalışmaz). Zippo sesi hoparlörde dinlenmedi.
-**Önceki commit:** Toplantı — telefonda arka plan, sohbette kamera + çıkartma (`snap.js`), görüşmede “Ekrana at” (`atis.js`). Ek 108.
 - **Açık:** Gerçek telefonla denenmedi. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE yok.
 - **Açık (bu iş):** .vcf/.ics aktarma gerçek dışa aktarma dosyasıyla denenmedi. 2028+ bayramlar yok (Diyanet). Bulutta denenmedi (`?local`).
 - **Açık (bu iş):** Steam durumu gerçek Steam'le denenmedi (sahte XML ile geçti); Steam profili gizliyse oyun görünmez. Uzaktan kontrol/masaüstüne çizim tarayıcıda imkânsız — exe'de kaldı.
@@ -30,9 +30,6 @@
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
 - **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.
-**Son güncelleme:** 2026-12-22 (Dudak)
-**Son commit:** Dudak — konuşurken görüntü işleme, hızlı algılama, kişisel düzeltmeler. Telefon ve bilgisayar 100. Ölçümler apps/dudak/CLAUDE.md içinde.
-- **Açık:** Sessiz EN 180 klipte %30,8 kelime hatası. Serbest Türkçe mikrofon gerektiriyor. Gerçek kullanıcıda ses ve görüntü doğruluğu ölçülmedi.
 
 **Bekçi işi (8 Aralık, Google Claude):** “Claude'a yaz” bilgi sayfasına “Kim kaç tane yazdı” (chat.js `clTally`: 🐞/💡 mesajlarını kişi başına sayar, botlar hariç; görülen mesajlar `toplanti:clsay`'de birikir → yüklenen mesaj penceresinden eski olanlar da sayılır, ama sadece o cihazın gördükleri). Gerçek grupta denenmedi (giriş + bulut gerekiyor).
 

@@ -2,6 +2,12 @@
    oturuma ayır. Ağırlıklar değişmez. Uyuşmazlıkta tam model kullanılır.
    GraphProto alanları: 1 düğüm, 5 ağırlık, 11 giriş, 12 çıkış. */
 const bridge=Uint8Array.from(atob('CiQvZW5jb2Rlci9mcm9udGVuZC9SZXNoYXBlXzFfb3V0cHV0XzASFAoSCAESDgoCCAEKAxIBVAoDCIAE'),c=>c.charCodeAt(0));
+/* Kişisel modda son dil katmanları yerine beşinci Conformer bloğu.
+   Bu sabit sürümün çıkışı [1, T, 768]. Bağımlılıklar modelin düğüm ve
+   ağırlık sıralarına göre seçilir, kullanılmayan bloklar yüklenmez. */
+const featureInfo=Uint8Array.from(atob('CkMvZW5jb2Rlci9lbmNvZGVycy9lbmNvZGVycy40L25vcm1fZmluYWwvTGF5ZXJOb3JtYWxpemF0aW9uX291dHB1dF8wEhQKEggBEg4KAggBCgMSAVQKAwiABg=='),c=>c.charCodeAt(0));
+const blocks=[[38,82],[111,331],[757,787],[795,799],[807,812],[820,824],[832,838],
+  [846,850],[858,863],[871,876],[884,1595]];
 function* fields(bytes){
   let pos=0;
   function read(){
@@ -41,18 +47,21 @@ function patchConv(bytes){
 export function splitModel(data){
   const model=[...fields(new Uint8Array(data))],graph=model.find(f=>f.id===7);
   const entries=[...fields(graph.value)];
-  function build(front){
+  function build(front,features=false){
     let node=0,weight=0;
     const chunks=[];
     for(const {id,raw} of entries){
       if(id===1){
         const i=node++;
         if(front!==(i<20||i>=21&&i<=37||i>=661&&i<=756))continue;
+        if(features&&!front&&!blocks.some(([lo,hi])=>lo<=i&&i<=hi))continue;
         chunks.push(front&&i===662?patchConv(raw):raw);
       }else if(id===5){
         const i=weight++;
+        if(features&&!front&&!(i<=110||i>=288&&i<=297||i>=312&&i<=479))continue;
         if(front===(i>=268&&i<=287||i>=714))chunks.push(raw);
       }else if(id===(front?12:11))chunks.push(header(id,bridge.length),bridge);
+      else if(features&&!front&&id===12)chunks.push(header(12,featureInfo.length),featureInfo);
       else if(id!==13)chunks.push(raw);
     }
     if(node!==2620||weight!==734)throw Error('Model sürümü değişti');
@@ -92,6 +101,6 @@ export class StreamReader{
     const input=new this.ort.Tensor('float32',this.features,[1,limit,512]);
     const out=await this.back.run({[this.back.inputNames[0]]:input});
     if(final)this.reset();
-    return out.log_probs.data;
+    return out[this.back.outputNames[0]].data;
   }
 }

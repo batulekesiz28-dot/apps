@@ -47,7 +47,7 @@ function patchConv(bytes){
 export function splitModel(data){
   const model=[...fields(new Uint8Array(data))],graph=model.find(f=>f.id===7);
   const entries=[...fields(graph.value)];
-  function build(front,features=false){
+  function build(front,features=false,english=false){
     let node=0,weight=0;
     const chunks=[];
     for(const {id,raw} of entries){
@@ -64,6 +64,7 @@ export function splitModel(data){
       else if(features&&!front&&id===12)chunks.push(header(12,featureInfo.length),featureInfo);
       else if(id!==13)chunks.push(raw);
     }
+    if(english&&!front&&!features)chunks.push(header(12,featureInfo.length),featureInfo);
     if(node!==2620||weight!==734)throw Error('Model sürümü değişti');
     const h=header(7,chunks.reduce((n,a)=>n+a.length,0));
     const parts=model.flatMap(f=>f===graph?[h,...chunks]:[f.raw]);
@@ -82,7 +83,7 @@ export class StreamReader{
   constructor(ort,front,back){
     this.ort=ort;this.front=front;this.back=back;this.reset();
   }
-  reset(){this.key=null;this.features=new Float32Array(0)}
+  reset(){this.english=null;this.key=null;this.features=new Float32Array(0)}
   async run(pixels,key,final,preview){
     const total=pixels.length/N,limit=final?total:total-3;
     if(this.key!==key||this.features.length>limit*512){this.reset();this.key=key}
@@ -100,7 +101,10 @@ export class StreamReader{
     if(!final&&!preview)return null;
     const input=new this.ort.Tensor('float32',this.features,[1,limit,512]);
     const out=await this.back.run({[this.back.inputNames[0]]:input});
-    if(final)this.reset();
+    if(final){
+      this.reset();
+      if(this.back.outputNames.length===2)this.english=out[this.back.outputNames[1]].data;
+    }
     return out[this.back.outputNames[0]].data;
   }
 }

@@ -165,7 +165,9 @@
 <div class="pop" id="pop" hidden role="dialog" aria-label="Düzelt"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import * as vision from "./vision.js?v=3";
+import * as vision from "./vision.js?v=6";
+import {loadEnglish,voiceEnglish,learnEnglish,hints} from "./english.mjs?v=6";
+import {personalEnglish} from "./personal-en.mjs?v=6";
 import {match} from "./phrases.mjs?v=4";
 /* Dudak — dudak okuyucu.
    Sessiz mod: yüz MediaPipe FaceLandmarker (tarayıcıda, cihazda) → her karede ağız özellikleri (blendshape + dudak açıklığı/genişliği)
@@ -206,7 +208,14 @@ async function loadStarter(){
 const saveW=()=>{if(!lss('dudak:words',S.words))toast('Depolama doldu: eski örnekler silinmeli.')};
 const saveL=()=>{if(S.log.length>400){popClose();S.log=S.log.slice(-400)}
   let n=0;for(let i=S.log.length-1;i>=0;i--)if(S.log[i].q&&++n>150)delete S.log[i].q;   // eski parçaların hareket verisini at (yer)
-  if(!lss('dudak:log',S.log)){S.log.forEach(e=>delete e.q);lss('dudak:log',S.log)}};
+  let samples=0;for(let i=S.log.length-1;i>=0;i--)if(S.log[i].en&&++samples>80)delete S.log[i].en;
+  if(!lss('dudak:log',S.log)){
+    S.log.forEach(e=>delete e.q);
+    if(!lss('dudak:log',S.log)){
+      S.log.forEach(e=>delete e.en);
+      if(!lss('dudak:log',S.log))toast('Depolama doldu. Son değişiklikler kaydedilemedi.');
+    }
+  }};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const norm=(t,l)=>String(t||'').toLocaleLowerCase(l&&l.startsWith('en')?'en':'tr').replace(/[.,!?;:"“”'’()…]/g,' ').replace(/\s+/g,' ').trim();
 
@@ -472,7 +481,7 @@ function correctWord(e,lang,source){
   e.original=e.x;e.x=chosen;
   e.alternatives=[e.original,...e.alternatives.filter(a=>a!==chosen)].slice(0,3);
 }
-const personalMatches=new Map(),recentSamples=new WeakMap();
+const personalMatches=new Map(),recentSamples=new WeakMap(),englishSamples=new WeakMap();
 function rememberSample(e,q){
   /* Yalnızca bu sayfadaki öğretme isteği için. Görüntü tutulmaz. */
   if(q&&q.length>=6)recentSamples.set(e,q);
@@ -482,7 +491,7 @@ function taughtMatch(q){
   const match=classify(q);
   return match.ok&&match.conf==='hi'&&match.r[0].w.s.length>=3?match.r[0].w.text:'';
 }
-function visualResult({text,weak,alternatives,partial,t0,sample,checking,fallback},pending){
+function visualResult({text,weak,alternatives,partial,t0,sample,checking,fallback,motion,frames},pending){
   if(fallback){toast('Dil modeli açılamadı. Hızlı okuma devam ediyor.');return}
   if(checking){if(!SEG.on||SEG.t0===t0)flashLive(text,'Bağlam kontrol ediliyor…');return}
   if(sample){
@@ -512,16 +521,22 @@ function visualResult({text,weak,alternatives,partial,t0,sample,checking,fallbac
     else if(norm(text,'en')!==norm(taught,'en'))alternatives=[taught,...alternatives].slice(0,3);
   }
   const e={t:Date.now(),m:'ai',x:text,weak,alternatives};
+  if(motion&&q){
+    vectors.set(q,motion);
+    englishSamples.set(e,{motion,frames});
+    personalEnglish(e,{motion,frames},S.words,S.log);
+  }
   rememberSample(e,q);
-  if(!text){e.u=1;if(taught)e.alternatives=[taught,...alternatives].slice(0,3)}else preferCorrection(e);
+  if(!e.x){e.u=1;if(taught)e.alternatives=[taught,...alternatives].slice(0,3)}
+  else if(!e.personal){preferCorrection(e);learnEnglish(e,S.log)}
   S.log.push(e);saveL();if(S.log.length===400)renderAll();else render(e);
-  flashLive(e.x||'?',weak?'Emin değilim · kontrol et':'');
+  flashLive(e.x||'?',e.personal?'Kişisel eşleşme':e.weak?'Emin değilim · kontrol et':'');
   if(!pending&&S.finishing){finishReading();return}
   if(!pending&&!SEG.on)stat('ok',listenTxt());
 }
 function onSeg(seg){
   if(S.mode==='ai'){
-    if(vision.submit(seg.t0,seg.t1)){
+    if(vision.submit(seg.t0,seg.t1,false,false,hints(S.words,S.log))){
       stat('read','Cümle çözülüyor…');
       const taught=taughtMatch(seg.q);
       personalMatches.set(seg.t0,{taught,q:seg.q});
@@ -588,7 +603,7 @@ function teach(ids){const q=ids.map(id=>S.words.find(w=>w.id===id)).filter(Boole
   if(S.busy)return;
   if(S.interim.trim())saveDraft();
   if(S.mode!=='s'||readyTR()){if(S.run)stop();
-    if(S.personal==='tr'){S.personal='mine';lss('dudak:personal','mine')}
+    if(S.personal==='tr'||S.mode==='ai'){S.personal='mine';lss('dudak:personal','mine')}
     S.mode='s';lss('dudak:mode','s');modeUI()}
   if(S.run){
     if(personalMatches.size){toast('Önce son okumanın bitmesini bekle.');return}
@@ -734,6 +749,10 @@ function final(result){
     else e.o=1;
   }
   preferCorrection(e);
+  if(S.lang==='en-US'&&mine&&!e.original){
+    if(txt===options[0])voiceEnglish(e,result[0].confidence);
+    learnEnglish(e,S.log);
+  }
   flashLive(e.x.slice(-100),mine?'':warming?'Kamera hazırlanıyor · sesli taslak':'Dudak hareketi doğrulanamadı');S.log.push(e);saveL();if(S.log.length===400)renderAll();else render(e);
   if(mine&&!e.weak&&txt===options[0]&&result[0].confidence>=.8&&!SEG.on)autoLearn(txt,t0,t1)}
 /* listedeki kelime/cümle duyulduysa, o andaki dudak parçası ona örnek olur */
@@ -848,15 +867,17 @@ $('#go').onclick=toggle;
 /* ── mod / dil ── */
 function modeUI(){document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===S.mode);if(b.dataset.mode==='v'&&!SR){b.disabled=true;b.title='Bu tarayıcı sesi yazıya dökemiyor: Chrome ya da Edge kullan'}});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));$('#langSeg').hidden=S.mode!=='v';
+  if(S.mode==='ai'||S.mode==='v'&&S.lang==='en-US')loadEnglish();
   const options=S.mode==='ai'?[['basic','Hızlı'],['context','Bağlamlı']]:[['tr','Hazır TR'],['mine','Öğrettiklerim'],['light','Hafif']];
   const selected=S.mode==='ai'?(S.context?'context':'basic'):S.personal;
   $('#reading').hidden=S.mode==='v';
   $('#reading').innerHTML=options.map(([id,name])=>`<button data-reader="${id}" aria-pressed="${id===selected}">${name}</button>`).join('');
   const info='Auto-AVSR · Yalnızca ticari olmayan araştırmalar için.';
-  $('#modeHint').textContent=S.mode==='ai'?(S.context?'İlk indirme yaklaşık 289 MB. İlk tahminin ardından dil modeli adayları sıralar. ':'İlk indirme 203 MB. Noktalı ifadeleri kontrol et. ')+info
+  $('#modeHint').textContent=S.mode==='ai'?(S.context?'Türk aksanı için Kelimelerim’den İngilizce telaffuz listesini öğretebilirsin. İlk indirme yaklaşık 291 MB. ':'Düzeltmek için kelimeye dokun. İlk indirme yaklaşık 205 MB. ')+info
     :readyTR()?'Merhaba, selam, günaydın, başla, bitir, teşekkür ederim, afiyet olsun, görüşmek üzere, hoş geldiniz, özür dilerim. Sadece bu ifadeler tanınır. İlk indirme 203 MB. '+info
     :deep()?'En az iki ifadeyi üçer kez öğret. Eski kelimeler için Pekiştir’e dokun. Hareket örnekleri cihazında saklanır. İlk indirme 203 MB. '+info
     :S.mode==='s'?'Mikrofon kapalı. Öğrettiğin ifadeler yalnızca ağız hareketleriyle eşleştirilir.'
+    :S.lang==='en-US'?'Telaffuz önerileri için metne dokun. Kamera ve mikrofon kullanılır. Tarayıcın sesi çevrim içi işleyebilir.'
     :'Kamera ve mikrofon kullanılır. Tarayıcın sesi çevrim içi işleyebilir.';
   if(!S.run&&!S.busy)idle()}
 $('#reading').onclick=e=>{
@@ -904,7 +925,7 @@ function pop(i,anchor){const e=S.log[i];if(!e)return;PI=i;const el=$('#pop');
   const cand=e.neural?(e.k||[]).filter(id=>id!==e.w):e.m==='s'?(e.u?e.k||[]:classify(e.q||[]).r.map(x=>x.w.id).filter(id=>id!==e.w).slice(0,3)):[];
   const cw=cand.map(id=>S.words.find(w=>w.id===id)).filter(Boolean);
   el.innerHTML=e.o?`<h3>${e.draft?'Yarım kalan metin':'Başka bir ses olabilir'}</h3><p>${e.draft?'Tarayıcı son sözleri doğrulayamadı.':'Dudak hareketi doğrulanamadı.'} Onaylarsan metne eklenir.</p><div class="packs"><button class="chip" data-p="keep">Yine de ekle</button></div><button class="rm" data-p="rm">Sil</button>`
-    :`<h3>${e.u?'Ne dedin?':'Doğrusu ne?'}</h3><p>${e.m==='s'?'Seçtiğin kelime bu söyleyişten öğrenir.':'Yazdığım yerine doğrusunu yaz.'}</p>
+    :`<h3>${e.u?'Ne dedin?':'Doğrusu ne?'}</h3><p>${e.m==='s'?'Seçtiğin kelime bu söyleyişten öğrenir.':englishSamples.has(e)?'Düzelttiğin kısa sözün hareket örneği bu cihazda kalır. Geçmişi silince unutulur.':'Yazdığım yerine doğrusunu yaz.'}</p>
     ${e.alternatives?.length?`<div class="packs">${e.alternatives.map((v,n)=>`<button class="chip" data-p="alt" data-n="${n}">${esc(v)}</button>`).join('')}</div>`:''}
     ${e.m!=='s'&&e.x?`<div class="packs"><button class="chip" data-p="learn">Kişisel sözlüğe öğret</button></div>`:''}
     ${cw.length?`<div class="packs">${cw.map(w=>`<button class="chip" data-p="w" data-id="${w.id}">${esc(w.text)}</button>`).join('')}</div>`:''}
@@ -920,6 +941,11 @@ function label(i,text){const e=S.log[i];text=text.trim();if(!e||!text)return;
     addSample(w,e.q);PC.clear();e.x=w.text;e.w=w.id;delete e.u;delete e.weak;e.c='me';retune();list();saveL();renderAll();
     const n=resolveUnknown();toast(`Öğrendim: “${w.text}”${w.s.length<2?' (bir örnek daha gerekiyor)':''}${n?` · ${n} “?” daha çözüldü`:''}`)}
   else{if(e.x&&text!==e.x)e.from=e.from||e.original||e.x;
+    if(englishSamples.has(e)&&text!==e.x&&text.split(/\s+/).length<=4){
+      e.en=englishSamples.get(e);
+      delete e.personal;
+    }
+    if(e.en&&text.split(/\s+/).length>4)delete e.en;
     e.alternatives=[e.x,...(e.alternatives||[])].filter(v=>v&&v!==text).slice(0,3);e.x=text;delete e.weak;delete e.u;saveL();renderAll()}}
 document.addEventListener('click',e=>{const w=e.target.closest('#out .w');if(w){pop(+w.dataset.i,w);return}
   const p=e.target.closest('#pop [data-p]');if(p&&p.tagName!=='FORM'){const k=p.dataset.p,i=PI;
@@ -943,7 +969,7 @@ $('#pop').addEventListener('submit',e=>{e.preventDefault();const v=e.target.quer
 $('#out').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.w')){e.preventDefault();pop(+e.target.dataset.i,e.target)}});
 
 /* ── kelimeler paneli ── */
-const PACKS={'Günlük ifadeler':['nasılsın','iyiyim','günaydın','iyi geceler','görüşürüz','seni seviyorum','özür dilerim','anlamadım','tekrar eder misin','bir dakika','bilmiyorum','buradayım','ne zaman','neredesin','geliyorum','hazırım'],'İhtiyaçlar':['su istiyorum','acıktım','üşüyorum','yoruldum','ağrım var','kendimi iyi hissetmiyorum','yardıma ihtiyacım var','telefonumu getir','ışığı aç','ışığı kapat','biraz bekle','beni ara'],'Temel Türkçe':['evet','hayır','tamam','merhaba','teşekkürler','lütfen','su','yardım','bekle','dur'],'Basic English':['yes','no','okay','hello','thank you','please','water','help','wait','stop']};
+const PACKS={'Günlük ifadeler':['nasılsın','iyiyim','günaydın','iyi geceler','görüşürüz','seni seviyorum','özür dilerim','anlamadım','tekrar eder misin','bir dakika','bilmiyorum','buradayım','ne zaman','neredesin','geliyorum','hazırım'],'İhtiyaçlar':['su istiyorum','acıktım','üşüyorum','yoruldum','ağrım var','kendimi iyi hissetmiyorum','yardıma ihtiyacım var','telefonumu getir','ışığı aç','ışığı kapat','biraz bekle','beni ara'],'Temel Türkçe':['evet','hayır','tamam','merhaba','teşekkürler','lütfen','su','yardım','bekle','dur'],'İngilizce telaffuz':['thank you','think','this','that','three','tree','very','well','what','want','work','with'],'Basic English':['yes','no','okay','hello','thank you','please','water','help','wait','stop']};
 const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function list(){const n=S.words.length,ready=S.words.filter(w=>w.s.length>=2).length,todo=S.words.filter(w=>w.s.length<NEED);$('#wc').textContent=ready;
   $('#packs').innerHTML=Object.keys(PACKS).map(k=>`<button class="chip" data-pk="${esc(k)}" title="${esc(PACKS[k].join(', '))}">+ ${esc(k)}</button>`).join('');

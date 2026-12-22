@@ -13696,5 +13696,34 @@
     "fix": "Sohbetteki ⋯ menüsüne Çizimleri gizle eklendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T00:33:47+03:00",
+  "change": "Dudak İngilizcede benzer telaffuzları cümle içinde karşılaştırıyor. Kısa sözleri düzelttikçe kendi söyleyişini öğreniyor. Kelimelerim’e İngilizce telaffuz listesi eklendi.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "İngilizce bir kelimenin düzeltmesi başka bir cümlede işe yaramıyordu.",
+    "fix": "Tekrarlanan düzeltmeler, komşu kelimeler ve kişisel söyleyiş örnekleri birlikte değerlendiriliyor."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Türk aksanlı İngilizce ses kayıtlarında ve ayrı İngilizce videolarda denendi. Kullanıcının kamerasında denenmedi. Öğretilmeyen kelimelerde yanlış eşleşmeler hâlâ mümkün."
+   }
+  ]
  }
 ]

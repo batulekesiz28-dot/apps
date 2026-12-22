@@ -1,7 +1,8 @@
-import {splitModel,StreamReader} from './stream.mjs?v=3';
+import {splitModel,StreamReader} from './stream.mjs?v=6';
 import {decode} from './decoder.mjs?v=3';
 import {vector} from './phrases.mjs';
-import {tokenizer,rank} from './context.mjs';
+import {tokenizer,rank} from './context.mjs?v=6';
+import {loadEnglish,fastEnglish,accentCandidates,preferTerms} from './english.mjs?v=6';
 /* Auto-AVSR (Ma et al., ICASSP 2023), LRS3, research/non-commercial only.
    https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx */
 const base='https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx/resolve/9359b251b8d9b8e2d63bada99013bb92eee3b087/';
@@ -31,6 +32,7 @@ async function file(name,root=base){
 }
 async function load(profile){
   mode=profile;
+  if(mode!=='features')loadEnglish();
   const [runtime,vocab,data]=await Promise.all([import(dist+'ort.wasm.min.mjs'),
     mode==='features'?null:file('tokens.json').then(r=>r.json()),file('lipread_ctc.int8.onnx').then(r=>r.arrayBuffer())]);
   ort=runtime;
@@ -42,7 +44,7 @@ async function load(profile){
   try{
     const build=splitModel(data);
     front=await create(build(true));
-    const back=await create(build(false,mode==='features'));
+    const back=await create(build(false,mode==='features',mode!=='features'));
     stream=new StreamReader(ort,front,back);
   }catch(err){
     if(mode==='features')throw err;
@@ -60,24 +62,33 @@ async function load(profile){
     }catch{postMessage({fallback:true})}
   }
 }
-async function read({pixels,t0,partial,preview}){
+async function read({pixels,t0,partial,preview,terms}){
   if(stream){
     const scores=await stream.run(pixels,t0,!partial,preview);
     if(!scores)return null;
     if(mode==='features')return {sample:vector(scores)};
-    return interpret(scores,t0,partial);
+    const hidden=stream.english;stream.english=null;
+    const r=await interpret(scores,t0,partial,terms);
+    if(hidden&&hidden.length<=768*60){
+      try{r.motion=vector(hidden);r.frames=hidden.length/768}catch{}
+    }
+    return r;
   }
   if(partial)return null;
   const n=pixels.length/(88*88);
   const x=Float32Array.from(pixels,v=>(v/255-.421)/.165);
   const out=await session.run({video:new ort.Tensor('float32',x,[1,1,n,88,88])});
-  return interpret(out.log_probs.data,t0,false);
+  return interpret(out.log_probs.data,t0,false,terms);
 }
-async function interpret(scores,t0,partial){
-  if(!lm||partial)return decode(scores,tokens);
-  const draft=decode(scores,tokens,32,true);
+async function interpret(scores,t0,partial,terms){
+  if(partial)return decode(scores,tokens);
+  const draft=preferTerms(decode(scores,tokens,32,true),terms);
+  if(!lm)return fastEnglish(draft);
   if(draft.text)postMessage({checking:true,t0,text:draft.text});
-  try{return await rank(ort,lm,encode,draft)}
+  try{
+    draft.accent=accentCandidates(draft);
+    return await rank(ort,lm,encode,draft);
+  }
   catch{
     const old=lm;lm=null;
     postMessage({fallback:true});

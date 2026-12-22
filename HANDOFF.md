@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-23 (Toplantı: çizim sohbetin üstünde; ek 116)
-**Son commit:** Toplantı — çizim çizdiğin yerde (en yakın mesaja tutturulur) kalır, çizen de oynarken görür, balon zemini yok, ⋯ menüsünden gizlenir. Harita ek 116, test `cizim.js`.
+**Son güncelleme:** 2026-12-23 (Dudak, Türk aksanlı İngilizce)
+**Son commit:** Dudak — İngilizcede yakın telaffuzlar, cümle içi düzeltmeler ve videodan öğrenilen kişisel eşleşme. Kelimelerim → İngilizce telaffuz. Ölçümler apps/dudak/CLAUDE.md içinde.
+- **Açık:** Türk aksanlı İngilizce kayıtlar sesli. Sessiz testler ayrı İngilizce videolarla. Canlı kullanıcı kamerası denenmedi.
+**Önceki commit:** Toplantı — çizim çizdiğin yerde (en yakın mesaja tutturulur) kalır, çizen de oynarken görür, balon zemini yok, ⋯ menüsünden gizlenir. Harita ek 116, test `cizim.js`.
 - **Açık:** Gerçek telefonda denenmedi. Eski sürümde kalan kişi çizimi eskisi gibi ayrı satırda görür. Çizimi gizleyene bildirimi yine gelir.
 **Önceki commit:** Dudak — 517 kliple Hazır TR, konuşma hızına göre eşleştirme ve yeni örnekle bekleyen kişisel sözleri tekrar deneme. 192 klipte kararsız 38 → 27, yanlış 5 → 2. Ayrıntılar apps/dudak/CLAUDE.md içinde.
 - **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
@@ -15,8 +17,6 @@
 **Önceki commit:** Akıcılık — Toplantı'da canlı arka plan telefonda ayrı iş parçacığında, sohbet listesi parça parça çizilir, efekt hızı kendini ayarlar; hub galaksisi telefonda daha ucuz. Harita ek 114, ölçüm `audit/tp-test/perf-tel.js`, test `akici.js`.
 - **Açık:** Gerçek telefonda denenmedi (4× yavaşlatılmış tarayıcıda ölçüldü).
 **Önceki commit:** Toplantı — kar ve yağmur baştan (derinlik, esinti, ışık), balonda biriken/süpürülen kar, kenardan akıp damlayan su; telefon listesinde bulanık cam kalktı. Harita ek 113, test `audit/tp-test/hava.js`.
-- **Açık:** Gerçek telefonda denenmedi.
-**Önceki commit:** Toplantı — geçici sohbet ayrı boş ekran, kapatınca hepsi iki tarafta silinir, telefonda yukarı çek; Zippo küçük ve ortadan yakar. Harita ek 112.
 - **Açık:** Gerçek telefonda denenmedi.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).

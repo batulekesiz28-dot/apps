@@ -1,0 +1,10 @@
+<script type="importmap">{"imports":{"three":"/veri/npm/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import {yuz,oyna} from '/tools/claude-goz/sanal-yuz.mjs';import {NOKTA,BAS,KONTROL} from '/apps/claude-goz/plan.mjs';import {FaceLandmarker,FilesetResolver} from '/veri/mp/vision_bundle.mjs';
+window.basla=async(kisi)=>{const obj=await(await fetch('/veri/canon.obj')).text(),Y=await yuz(obj,kisi.yuz),W=Y.W,H=Y.H;const fs=await FilesetResolver.forVisionTasks('/veri/mp/wasm'),L=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'/veri/face.task',delegate:'CPU'},runningMode:'VIDEO',numFaces:2,outputFacialTransformationMatrixes:true,outputFaceBlendshapes:true});
+ let sd=kisi.oyna.seed*7919%1;const R=()=>(sd=(sd*9301.13+.49297)%1),rast=(n,bas)=>Array.from({length:n},()=>({u:.04+R()*.92,v:.04+R()*.92,ms:1100,bas}));
+ const plan=[...NOKTA,...BAS,...KONTROL,...rast(9,0),...rast(9,'gez')],K=oyna(plan,kisi.oyna);window.plan=plan;window.K=K;window.L=L;window.Y=Y;window.n=0;const cx=Y.canvas.getContext('2d',{willReadFrequently:true});
+ window.parca=(m)=>{const out=[];for(let e=Math.min(K.length,n+m);n<e;n++){const f=K[n];Y.ciz(f.q);const r=L.detectForVideo(Y.canvas,Math.round(f.t)+1+n*0),l=r.faceLandmarks[0];if(!l){out.push({...f,yok:1});continue}const P=l.map(p=>[+(p.x*W).toFixed(2),+(p.y*H).toFixed(2)]).flat();
+   const xs=[33,133,362,263].map(i=>l[i].x*W),ys=[33,133,362,263].map(i=>l[i].y*H),ew=Math.hypot(xs[1]-xs[0],ys[1]-ys[0]),x0=Math.round(Math.min(...xs)-ew*.35),x1=Math.round(Math.max(...xs)+ew*.35),y0=Math.round(Math.min(...ys)-ew*.6),y1=Math.round(Math.max(...ys)+ew*.6),d=cx.getImageData(x0,y0,x1-x0,y1-y0).data;let s='';for(let i=0;i<d.length;i+=4)s+=String.fromCharCode((d[i]*.5+d[i+1]*.4+d[i+2]*.1)|0);
+   out.push({...f,lm:P,m:Array.from(r.facialTransformationMatrixes[0].data),bs:r.faceBlendshapes[0].categories.map(c=>+c.score.toFixed(3)),img:{x:x0,y:y0,w:x1-x0,h:y1-y0,d:btoa(s)}})}return{out,bitti:n>=K.length,say:n+'/'+K.length}};return{W,H,plan}};window.hazir=1;
+</script>

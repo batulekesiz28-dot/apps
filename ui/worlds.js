@@ -441,17 +441,19 @@ const MG={WD:[['study','Çalışma'],['todo','Bugün'],['note','Son not']],
       ns.forEach((n,gi)=>{const w=rc[gi]*2;if(rows[rows.length-1].length&&rw+gap+w>aw){rows.push([]);rw=0}rows[rows.length-1].push(gi);rw+=(rw?gap:0)+w});
       const rh=rows.map(r=>Math.max(...r.map(gi=>rc[gi]*2))+(G.length>1?30:0)),tot=rh.reduce((a,b)=>a+b,0)+(rows.length-1)*(m?14:24);
       if(tot<=ah||tries===7){place={rows,rc,rh,tot,gap};break}c*=.9;D=Math.max(40,Math.min(D,c/1.32))}
+    // telefonda uygulama çoğalınca altıgen kümeler ortada iç içe giriyordu: sıkışınca her küme ekran genişliğinde sıralara dizilir
+    let iz=null;if(m&&c<62){const cols=Math.max(4,Math.floor((W-16)/61)),cw=(W-16)/cols,nr=ns.reduce((a,n)=>a+Math.ceil(n/cols),0),lb=G.length>1?32:0,rh=Math.max(58,Math.min(86,(ah-lb*ns.length)/nr));D=Math.max(38,Math.min(46,rh-26));iz=[];let y=ay+Math.max(0,(ah-rh*nr-lb*ns.length)/2)+D/2;ns.forEach(n=>{const q=[];for(let j=0;j<n;j++){const r=Math.floor(j/cols),k=Math.min(cols,n-r*cols);q.push({x:W/2+(j%cols-(k-1)/2)*cw,y:y+r*rh})}iz.push(q);y+=Math.ceil(n/cols)*rh+lb})}S.iz=!!iz;
     S.D=D;S.R=Math.min(280,Math.max(170,c*3.2));const ctr=[];let y=ay+(ah-place.tot)/2;
     place.rows.forEach((r,ri)=>{const w=r.reduce((a,gi)=>a+place.rc[gi]*2,0)+(r.length-1)*place.gap;let x=ax+(aw-w)/2;r.forEach(gi=>{ctr[gi]={x:x+place.rc[gi],y:y+place.rh[ri]/2-(G.length>1?12:0)};x+=place.rc[gi]*2+place.gap});y+=place.rh[ri]+(m?14:24)});
     const k=new Array(G.length).fill(0);let wj=0;
-    its.forEach((it,i)=>{let h;if(it.w){h=wpos[wj++];S.d[i]=Dw}else{const g=ctr[it.gi],o=off(k[it.gi]++);h={x:g.x+o.x*c,y:g.y+o.y*c};S.d[i]=D}
+    its.forEach((it,i)=>{let h;if(it.w){h=wpos[wj++];S.d[i]=Dw}else{const g=ctr[it.gi],q=k[it.gi]++,o=off(q);h=iz?iz[it.gi][q]:{x:g.x+o.x*c,y:g.y+o.y*c};S.d[i]=D}
       const sp=MG.cfg.pos[it.k];if(sp)h={x:sp.x*W,y:sp.y*Hh};S.h[i]=MG.clamp(h,S.d[i]);if(!S.p[i]){S.p[i]={...S.h[i]};S.v[i]={x:0,y:0}}
       S.b[i].style.setProperty('--d',S.d[i]+'px');S.a[i].style.setProperty('--d',S.d[i]+'px')});
     root.style.setProperty('--D',D+'px');MG.labels(root)},
   clamp(h,d){const m=mobile();return{x:Math.max(d/2+6,Math.min(innerWidth-d/2-6,h.x)),y:Math.max((m?100:104)+d/2,Math.min(innerHeight-(m?104:112)-d/2,h.y))}},
   // grup adları: kümenin altında, üyelerin bulunduğu yere göre
   labels(root){const S=MG.S;root.querySelectorAll('.mg-gl').forEach(el=>{const gi=+el.dataset.g,ix=MG.items.map((it,i)=>it.gi===gi&&!it.w?i:-1).filter(i=>i>=0);if(!ix.length){el.hidden=true;return}
-    const x=ix.reduce((a,i)=>a+S.h[i].x,0)/ix.length,y=Math.max(...ix.map(i=>S.h[i].y))+S.D/2+22;el.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`})},
+    const x=ix.reduce((a,i)=>a+S.h[i].x,0)/ix.length,y=Math.max(...ix.map(i=>S.h[i].y))+S.D/2+(S.iz?40:22);el.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`})},
   // bırakınca: yer kaydedilir, üst üste binen damlalar itilir, başka kümenin yanındaysa o gruba geçer
   drop(root,i){const S=MG.S,it=MG.items[i],W=innerWidth,Hh=innerHeight,moved=new Set([i]);
     for(let r=0;r<24;r++){let any=false;for(let j=0;j<S.h.length;j++){if(j===i)continue;for(const a of [i,...moved]){if(a===j)continue;const A=S.h[a],B=S.h[j],dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy)||1,mn=(S.d[a]+S.d[j])/2+6;

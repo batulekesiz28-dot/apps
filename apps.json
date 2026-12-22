@@ -144,6 +144,14 @@
    "ai": true
   },
   {
+   "slug": "claude-goz",
+   "name": "Claude Göz",
+   "icon": "gaze",
+   "color": "blue",
+   "desc": "Göz takibi: kamera gözlerini izler, ekranda nereye baktığını gösterir · kalibrasyon, Windows'ta bütün ekranda nokta",
+   "ai": true
+  },
+  {
    "slug": "toplanti",
    "name": "Toplantı",
    "icon": "video",

@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-23 (yeni uygulama: Claude Klavye)
-**Son commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
+**Son güncelleme:** 2026-12-23 (yeni uygulama: Claude Göz)
+**Son commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
+- **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
+**Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
 - **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
 **Önceki commit:** (ChatGPT) apps/klavye — kamerada iki işaret parmağı, dört köşeyle hizalama, Türkçe Q ve metin kopyalama. Uygulama haritası klasöründe.
 - **Açık:** Fiziksel masada vuruş hassasiyeti kullanıcı kamerasıyla denenmeli. Örnek el görüntüsü ve yapay hareketle test edildi.
@@ -16,8 +18,6 @@
 - **Açık:** Türk aksanlı İngilizce kayıtlar sesli. Sessiz testler ayrı İngilizce videolarla. Canlı kullanıcı kamerası denenmedi.
 **Önceki commit:** Toplantı — çizim çizdiğin yerde (en yakın mesaja tutturulur) kalır, çizen de oynarken görür, balon zemini yok, ⋯ menüsünden gizlenir. Harita ek 116, test `cizim.js`.
 - **Açık:** Eski sürümde kalan kişi çizimi ayrı satırda görür. Çizimi gizleyene bildirimi yine gelir.
-**Önceki commit:** Dudak — 517 kliple Hazır TR, konuşma hızına göre eşleştirme ve yeni örnekle bekleyen kişisel sözleri tekrar deneme. 192 klipte kararsız 38 → 27, yanlış 5 → 2. Ayrıntılar apps/dudak/CLAUDE.md içinde.
-- **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

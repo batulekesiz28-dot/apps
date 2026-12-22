@@ -1,0 +1,3 @@
+{"a":{"yuz":{"seed":0.31},"oyna":{"seed":0.41}},
+"b":{"yuz":{"seed":0.52,"iris":"#5f7f95","ten":"#e0b59a","kappa":[5.5,-1],"goz":1.18,"derin":2.75,"fov":50,"gren":8,"olcek":[0.96,1.04,1]},"oyna":{"seed":0.77,"z":62,"x":3,"y":-9,"pitch":-4}},
+"c":{"yuz":{"seed":0.73,"iris":"#2e1c12","ten":"#8a5a3e","kappa":[3,3],"goz":1.3,"derin":2.55,"fov":38,"isik":0.55,"gren":14,"olcek":[1.05,0.97,1.02],"W":1280,"H":720},"oyna":{"seed":0.13,"z":50,"x":-2,"y":-4,"pitch":5,"sal":1.5}}}

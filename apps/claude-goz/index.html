@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Claude Göz</title>
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../dudak/Geist-Variable.woff2) format('woff2')}
+:root{--bg:#FAFAFA;--card:#fff;--ink:#18181B;--ink2:#52525B;--ink3:#6E6E77;--line:rgba(0,0,0,.09);--hover:rgba(0,0,0,.05);--acc:#2563EB;--font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+[data-theme=dark]{--bg:#0E0E10;--card:#18181B;--ink:#EDEDEF;--ink2:#B4B4BC;--ink3:#92929C;--line:rgba(255,255,255,.1);--hover:rgba(255,255,255,.07);--acc:#7DB2FF;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:12px}
+.top{position:fixed;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:4px;height:64px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}h1{flex:1;font-size:18px;font-weight:650;letter-spacing:-.02em}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:550;text-decoration:none;transition:background .15s}.b:hover{background:var(--hover)}.b.ic{width:44px;padding:0}
+.b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b.pri{min-height:50px;padding:0 28px;border-radius:14px;font-size:16px;background:var(--ink);color:var(--bg)}.b.pri:hover{opacity:.88}.b.pri:disabled{opacity:.4;cursor:default}
+.ek{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:72px 24px 32px;text-align:center;overflow:auto}
+.ek h2{font-size:clamp(26px,4vw,36px);font-weight:650;letter-spacing:-.03em;line-height:1.15}.ek p{max-width:460px;color:var(--ink2)}.ek small{font-size:13px;color:var(--ink3)}.sat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.goz{width:132px;height:80px;color:var(--ink)}.goz circle{transition:translate .18s var(--ease)}
+.ayna{position:relative;width:min(560px,86vw);aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0c0c0e}.ayna video{width:100%;height:100%;object-fit:cover;scale:-1 1}.ayna svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.5;stroke-dasharray:5 7}.ayna.iyi svg{stroke:#4ADE80;stroke-dasharray:none}
+.dur{min-height:24px;font-weight:550;color:var(--ink)!important}
+.bar{width:200px;height:4px;border-radius:2px;background:var(--hover);overflow:hidden}.bar i{display:block;height:100%;width:30%;background:var(--ink);border-radius:2px;animation:kay 1.1s ease-in-out infinite alternate}@keyframes kay{to{translate:140px 0}}
+#kal{position:fixed;inset:0;z-index:5;background:#101013;color:#EDEDEF;cursor:none}
+.hd{position:absolute;left:-28px;top:-28px;width:56px;height:56px;will-change:transform}.hd i{position:absolute;inset:0;border-radius:50%;background:rgba(125,178,255,.2);transform:scale(var(--k,1))}.hd::after{content:"";position:absolute;left:22px;top:22px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px #7DB2FF}
+.yon{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;padding:24px;font-size:22px;font-weight:600;letter-spacing:-.02em}.yon small{font-size:15px;font-weight:400;letter-spacing:0;color:#B4B4BC}
+#nokta{position:fixed;left:-32px;top:-32px;z-index:9;width:64px;height:64px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(64,132,255,.5) 0 12%,rgba(64,132,255,.16) 13% 100%);box-shadow:inset 0 0 0 2px rgba(64,132,255,.75);will-change:transform;transition:opacity .2s}#nokta.yok{opacity:0}
+#can{position:fixed;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(4,1fr);padding:72px 3vw 84px}#can i{place-self:center;width:18px;height:18px;border-radius:50%;background:var(--ink3);opacity:.45;transition:scale .25s var(--ease),opacity .25s,background .25s}#can i.on{scale:3.4;opacity:1;background:var(--acc)}
+.alt{position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom));z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.pop{position:fixed;right:16px;top:64px;z-index:6;width:min(330px,calc(100vw - 32px));padding:8px 16px 12px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.28)}.pop{animation:ac .18s var(--ease)}@keyframes ac{from{opacity:0;transform:translateY(-6px) scale(.98)}}.pop label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-size:15px}.pop small{display:block;font-size:12.5px;color:var(--ink3);line-height:1.35}.pop select{max-width:180px;height:42px;padding:0 8px;border:0;border-radius:10px;background:var(--hover);font-size:14px}.pop option{background:var(--card);color:var(--ink)}.pop input{width:140px;height:42px;accent-color:var(--acc)}
+@media (max-width:600px){.top .w span{display:none}}
+@media (prefers-reduced-motion:reduce){.bar i{animation-duration:3s}#can i,.goz circle{transition:none}.pop{animation:none}}
+</style>
+<script>try{var f=JSON.parse(localStorage.getItem('notlar:theme'));if(f)document.documentElement.dataset.theme=f}catch(e){}</script>
+<script src="../../shared/skin.js?v=20261129b"></script>
+</head>
+<body>
+<header class="top"><h1>Claude Göz</h1><button class="b ic" id="set" aria-label="Ayarlar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
+<main>
+<section class="ek" id="s-bos">
+  <svg class="goz" viewBox="0 0 132 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40C24 14 44 6 66 6s42 8 60 34c-18 26-38 34-60 34S24 66 6 40z"/><circle cx="66" cy="40" r="17" fill="var(--acc)" stroke="none"/><circle cx="66" cy="40" r="7" fill="var(--bg)" stroke="none"/></svg>
+  <h2>Nereye baktığını gör</h2><p id="bosT">Kameran gözlerini izler. Bir dakikadan kısa süren bir ayardan sonra, baktığın yeri bir nokta takip eder.</p>
+  <div class="sat"><button class="b pri" id="go">Kamerayı aç</button><button class="b" id="hizli" hidden>Son ayarımla devam et</button></div><small>Görüntü bu cihazdan çıkmaz.</small></section>
+<section class="ek" id="s-yuk" hidden><p id="yukT" role="status">Kamera açılıyor…</p><div class="bar"><i></i></div></section>
+<section class="ek" id="s-yer" hidden><div class="ayna"><video playsinline muted></video><svg viewBox="0 0 160 90" aria-hidden="true"><ellipse cx="80" cy="45" rx="21" ry="30"/></svg></div>
+  <p class="dur" id="yerT" role="status">Yüzünü çerçeveye getir</p><p>Birazdan çıkan noktalara sadece gözünle bak. Rahat otur, ışık yüzüne gelsin.</p><button class="b pri" id="basla" disabled>Başla</button></section>
+<section class="ek" id="s-son" hidden><h2 id="sonB"></h2><p id="sonT"></p><div class="sat"><button class="b pri" id="devam">Noktayı göster</button><button class="b" id="tekrar">Yeniden ayarla</button></div></section>
+<section id="s-can" hidden aria-label="Deneme alanı"><div id="can"></div><div class="alt"><button class="b" id="yeni">Yeniden ayarla</button><a class="b" id="exe" href="../../download/ClaudeGoz.exe" download="ClaudeGoz.exe">Bütün ekranda göster (Windows)</a></div></section>
+</main>
+<div id="kal" hidden><div class="hd" hidden><i></i></div><div class="yon" role="status" hidden></div></div>
+<div id="nokta" class="yok" aria-hidden="true" hidden></div>
+<div class="pop" id="pop" role="dialog" aria-label="Ayarlar" hidden><label>Kamera<select id="cam"><option value="">Kamera açılınca seçilir</option></select></label><label><span>Yumuşaklık<small>Titriyorsa artır, geride kalıyorsa azalt</small></span><input type="range" id="sakin" min="0.6" max="2" step="0.1"></label></div>
+<script type="module" src="uygulama.mjs?v=1"></script>
+</body>
+</html>

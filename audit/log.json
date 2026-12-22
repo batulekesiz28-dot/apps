@@ -13844,5 +13844,43 @@
     "fix": "Çanlar küçüldü, uzun adlar kısaltıldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T01:40",
+  "change": "Yeni uygulama Claude Göz: kamera gözlerini izler, ekranda baktığın yeri bir nokta gösterir. Windows uygulamasıyla bütün ekranda çalışır.",
+  "scores": {
+   "Claude Göz telefon": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Claude Göz",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Hazır göz tanıma yukarı aşağı bakışı neredeyse hiç görmüyordu.",
+    "fix": "Göz bebeği görüntünün kendisinden ayrıca bulunuyor."
+   },
+   {
+    "app": "Claude Göz",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek yüzle ve gözlükle henüz denenmedi, isabeti sanal yüzle ölçüldü."
+   },
+   {
+    "app": "Hub",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda Mıknatıs arayüzünde uygulamalar ortada üst üste yığılıyordu.",
+    "fix": "Kümeler ekran genişliğine sıralanıyor."
+   },
+   {
+    "app": "Hub",
+    "sev": "warn",
+    "status": "open",
+    "text": "Petek arayüzünde telefonda düğmeler küçüldü; büyüteçle kullanılıyor."
+   }
+  ]
  }
 ]

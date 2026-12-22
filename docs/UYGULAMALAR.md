@@ -22,3 +22,4 @@
 - `apps/kurulum` — **Kurulum** (format sonrası uygulama geri yükleme, winget). Ayrıntı: `apps/kurulum/CLAUDE.md`.
 - `apps/netlestir` — yarım yamalak isteği Claude'a uygun isteğe çevirir (kendi Claude anahtarı / ücretsiz Pollinations / çevrimdışı).
 - **Claude Klavye** (`apps/claude-klavye/`): kamera masadaki elleri görür, masaya vurulan parmağı harfe çevirir (MediaPipe el noktaları + tık sesi + kelime düzeltme). Harita `apps/claude-klavye/CLAUDE.md`.
+- **Claude Göz** (`apps/claude-goz/`): kamerayla göz takibi, bakılan yeri nokta gösterir; `download/ClaudeGoz.exe` (`tools/goz-exe/`) noktayı bütün ekranda çizer. Harita `apps/claude-goz/CLAUDE.md`.

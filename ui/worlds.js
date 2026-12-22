@@ -515,15 +515,17 @@ const RZ={
   html:d=>{const{G,list}=WG.of(d);RZ.list=list;return`<div class="rz">${wxTop(d)}<div class="rz-rails" aria-hidden="true"></div>${WG.many()?`<div class="rz-gl">${G.map((g,gi)=>WG.lab(g,gi,'rz-l')).join('')}</div>`:''}
     <div class="rz-hs" role="list" aria-label="Uygulamalar">${list.map((a,i)=>`<div class="rz-h" data-i="${i}"><i class="rz-str" aria-hidden="true"></i><button class="rz-b" role="listitem" data-app="${esc(a.key)}" aria-label="${esc(a.name)}" title="${esc(a.desc)}">${appIcon(a)}<b>${esc(a.name)}</b></button></div>`).join('')}</div>
     ${wxNav('Rüzgâr')}<p class="wx-hint">${mobile()?'Parmağını çanların arasından geçir':'İmleci çanların arasından geçir — rüzgâr eser'}${WG.hint()}</p></div>`},
-  lay(root){const T=RZ.T,m=mobile(),W=innerWidth,Hh=innerHeight,n=T.n,B=m?54:68,gap=m?12:30;root.style.setProperty('--bz',B+'px');
+  lay(root){const T=RZ.T,m=mobile(),W=innerWidth,Hh=innerHeight,n=T.n,gap=m?12:30;let B=m?54:68;root.style.setProperty('--bz',B+'px');
     let per=Math.max(3,Math.floor((W-(m?20:140))/(B+gap)));if(!WG.many()){const rows=Math.ceil(n/per);per=Math.ceil(n/rows)}
     const top=m?112:122,avail=Hh-top-(m?118:126),many=WG.many();
     // kümeler: her küme kendi rayında (sığmazsa aynı rayda aralıklı); rayın başında küme adı
     const F=WG.flow(WG.G.map(g=>g.apps.length),per,Math.max(1,Math.floor(avail/(B+(many?96:70))))),rows=F.rows,lt=many?26:0,rowH=(avail-lt)/rows,
       wide=[];F.at.forEach(o=>{wide[o.r]=Math.max(wide[o.r]||0,o.c)});const st=Math.min(B+gap*2.2,(W-(m?20:140))/(Math.max(...wide)+1));
+    // telefonda sıra çoğalınca küme adı üstteki çanın adını örtüyordu: yer dar ise çan küçülür, ipi kısalır
+    const dar=m&&many&&rowH<140;if(dar){B=46;root.style.setProperty('--bz',B+'px')}
     const rails=[];T.e=[];
     for(let i=0;i<n;i++){const o=F.at[i],r=o.r,c=o.c,x=W/2+(c-wide[r]/2)*st,y=top+lt+r*rowH,
-        L=Math.max(24,Math.min(rowH-B-(many?60:34),rowH*(c%2?.34:.58)*(.82+.36*prand(i+5))));T.e[i]={x,y,L,lp:L+B/2,th:T.e?.[i]?.th||0,w:0};
+        L=dar?Math.max(8,Math.min(rowH-B-62,rowH*.3)*(c%2?.8:1)):Math.max(24,Math.min(rowH-B-(many?60:34),rowH*(c%2?.34:.58)*(.82+.36*prand(i+5))));T.e[i]={x,y,L,lp:L+B/2,th:T.e?.[i]?.th||0,w:0};
       const h=T.el[i];h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--L',L+'px');const rk=many?r+':'+o.gi:r;
       if(!rails[rk])rails[rk]={y,x0:x,x1:x,gi:o.gi};rails[rk].x0=Math.min(rails[rk].x0,x);rails[rk].x1=Math.max(rails[rk].x1,x)}
     const rl=Object.values(rails);root.querySelector('.rz-rails').innerHTML=rl.map(r=>`<i style="left:${r.x0-st*.42}px;top:${r.y}px;width:${r.x1-r.x0+st*.84}px${many?';--gc:'+esc(WG.G[r.gi].color):''}"></i>`).join('');

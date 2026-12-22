@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-23 (yeni uygulama: Claude Klavye)
-**Son commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`.
+**Son commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
 - **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
 **Önceki commit:** (ChatGPT) apps/klavye — kamerada iki işaret parmağı, dört köşeyle hizalama, Türkçe Q ve metin kopyalama. Uygulama haritası klasöründe.
 - **Açık:** Fiziksel masada vuruş hassasiyeti kullanıcı kamerasıyla denenmeli. Örnek el görüntüsü ve yapay hareketle test edildi.

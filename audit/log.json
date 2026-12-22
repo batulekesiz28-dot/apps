@@ -13806,7 +13806,7 @@
   "scores": {
    "Claude Klavye telefon": {
     "before": 96,
-    "after": 98
+    "after": 100
    }
   },
   "items": [
@@ -13835,6 +13835,13 @@
     "status": "fixed",
     "text": "Telefonda Harita arayüzünde bazı uygulamalar ekranın altından taşıyordu.",
     "fix": "Sığmayınca sütunlara diziliyor."
+   },
+   {
+    "app": "Hub",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda Rüzgâr arayüzünde küme adı bazı uygulamaların adını örtüyordu.",
+    "fix": "Çanlar küçüldü, uzun adlar kısaltıldı."
    }
   ]
  }

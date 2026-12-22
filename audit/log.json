@@ -13289,5 +13289,41 @@
     "fix": "Çekim sadece basılı tutunca; uç ~95 px'e kadar uzuyor, bırakınca yerine dönüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T16:31:02+03:00",
+  "change": "Dudak · Konuşma sırasında görüntüyü işler, tekrarlanan düzeltmeleri dikkate alır.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "İngilizce yazı geç geliyordu.",
+    "fix": "Üç örnek klipte son kareden yazıya ortanca süre 2,82 saniyeden 0,88 saniyeye indi."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Kişisel mod benzer hareketleri karıştırıyordu.",
+    "fix": "Hareket hızı ve süre de hesaba katıldı. Tek konuşmacıyla 617 denemede yanlış kabul 175’ten 120’ye düştü. Daha sık onay gerekiyor."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Sessiz İngilizcede 180 klipte kelime hatası %30,8. Serbest Türkçe için mikrofon gerekli. Gerçek kullanıcı mikrofonuyla doğruluk ölçülmedi."
+   }
+  ]
  }
 ]

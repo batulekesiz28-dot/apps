@@ -60,6 +60,42 @@ async function check(){
       await page.reload();
       assert.equal(await page.innerText('#count'),'3 kelime');
       assert.deepEqual(errors,[]);
+      /* Düzeltme yalnız aynı dil ve aynı ilk sonuçta, iki ayrı onaydan
+         sonra belirsiz adayların sırasını değiştirmeli. */
+      await page.evaluate(()=>{
+        const {S}=window.__dudak;
+        S.fl={detectForVideo:()=>({})};
+        S.log.push(...[1,2].map(()=>({m:'v',l:'tr-TR',x:'Defne',from:'defter',t:Date.now()})));
+      });
+      await page.click('#go');
+      await page.waitForFunction(()=>window.__dudak.S.recOn);
+      const chosen=await page.evaluate(()=>{
+        const {S,SEG}=window.__dudak;
+        S.faceT=performance.now();SEG.act=Array(6).fill(S.faceT);
+        const results=[];
+        for(const confidence of [.55,.95]){
+          const r=[{transcript:'defter',confidence},{transcript:'Defne',confidence:.41}];
+          r.isFinal=true;results.push(r);
+          S.rec.onresult({resultIndex:results.length-1,results});
+        }
+        return S.log.slice(-2).map(x=>x.x);
+      });
+      assert.deepEqual(chosen,['Defne','defter']);
+      await page.click('#go');
+      const cuts=await page.evaluate(()=>{
+        const {S,SEG,pushFrame}=window.__dudak;
+        S.mode='s';
+        const f=Array(19).fill(0),out=[];
+        for(let i=0;i<60;i++){
+          const a=f.slice();
+          if(i>=8&&i<=22)a[0]=.5*Math.sin((i-8)*Math.PI/14);
+          if(pushFrame(a,i*40))out.push(i*40-SEG.last);
+        }
+        return out;
+      });
+      assert.equal(cuts.length,1);
+      assert(cuts[0]<=400);
+      assert.deepEqual(errors,[]);
       await page.close();
       console.log(width+' px · canlı yazı, kişisel eşleşme, düzeltme ve son sözler geçti');
     }

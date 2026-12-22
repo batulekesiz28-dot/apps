@@ -13411,5 +13411,48 @@
     "text": "TikTok ve Instagram oynatıcıları ile bildirimden yanıtlama gerçek telefonda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T17:40",
+  "change": "Toplantı: kendi Zippo'nu tasarla (19 model, renkler, yazı), silinen mesajı hep o yakar. Basılı tutunca galaksi ve kara delik yerinde durur, mesaj balonları sahnenin ışığına, dalgasına ve yağmuruna gerçekçi tepki verir, yazılar net.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Basılı tutarken galaksi ve kara delik yerinden kayıyordu.",
+    "fix": "Tutarken sahnenin yeri donuyor; fare gezdirilirken ölçülen kayma 0."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Hareketli arka planda mesaj yazıları bulanık görünüyordu.",
+    "fix": "Boştayken balon tam piksele oturuyor, dönmüyor ve ölçeklenmiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yağmur damlaları yazının üstünden geçiyordu.",
+    "fix": "Su üst kenarda birikip balonun uçlarından damlıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Yeni balon tepkileri ve Zippo gerçek telefonda denenmedi."
+   }
+  ]
  }
 ]

@@ -155,7 +155,7 @@ const Look=(()=>{
   document.addEventListener('pointercancel',e=>end(e,true),{passive:true}); /* dokunmatikte kaydırma başladı → efekt iptal */
   addEventListener('blur',()=>end(null,true));
   /* arka planın arayüzle etkileşimi: balonlar/paneller engel olur (yağmur çarpıp sıçrar, yapraklar konar), galaksi ana panelin kapatmadığı boş alana kayar */
-  function layoutFX(){if(!FXH||document.hidden)return;const W=innerWidth,Hh=innerHeight,ob=[];
+  function layoutFX(){if(!FXH||document.hidden||LookFX.locked?.())return; /* basılı tutarken yerleşim donar: çekilen balonlar “boş alanı” değiştirip sahneyi kaydırıyordu */const W=innerWidth,Hh=innerHeight,ob=[];
     for(const el of document.querySelectorAll('.ch-list .ch-b,.hm-x,.hm-main,.ch-f,.lk-pv,.gi-q button')){const r=el.getBoundingClientRect();if(r.width<24||r.height<14||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;ob.push({l:r.left,t:r.top,r:r.right,b:r.bottom});if(ob.length>90)break}
     LookFX.obs(ob);
     /* 2026-12-12b (kullanıcı: “çok fazla küçültüyor, daha büyük olsun; ana sayfada yazıların arkasından görünsün”): ANA EKRANDA sahne boşluk aramaz —
@@ -171,7 +171,7 @@ const Look=(()=>{
        arayüzün kapattığı hücreler (kenar çubuğu, başlık, mesaj balonları, yazma çubuğu, paneller, ayarlar…) işaretlenir, en büyük BOŞ kare bulunur →
        sahne oraya kayar ve o boşluğa sığacak kadar küçülür; hiç yer yoksa soluklaşır (a). Eskiden sadece ana ekranda bakılıyordu, sohbette sağ-ortaya düşüyordu. */
     const u=Math.max(16,Hh/26),cw=u*2,nc=Math.ceil(W/cw),nr=Math.ceil(Hh/u),G=new Uint8Array(nc*nr),pad=14;
-    for(const el of document.querySelectorAll(FOCSEL)){const r=el.getBoundingClientRect();if(r.width<8||r.height<8||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;
+    for(const el of document.querySelectorAll(FOCSEL)){const r=window.BubFX?.rest?.(el)||el.getBoundingClientRect(); /* balonun DURAN yeri (salınım sahneyi oynatmasın) */if(r.width<8||r.height<8||r.bottom<0||r.top>Hh||r.right<0||r.left>W)continue;
       const c0=Math.max(0,Math.floor((r.left-pad)/cw)),c1=Math.min(nc-1,Math.floor((r.right+pad-1)/cw)),r0=Math.max(0,Math.floor((r.top-pad)/u)),r1=Math.min(nr-1,Math.floor((r.bottom+pad-1)/u));
       for(let y=r0;y<=r1;y++)G.fill(1,y*nc+c0,y*nc+c1+1)}
     const D=new Uint16Array(nc*nr),P0=LF.p;let best=0,bx=0,by=0,bd=1e9;
@@ -403,12 +403,12 @@ const Look=(()=>{
       ${sec('st','Hazır stiller',secPack(),'<p class="lk-how">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra diğer sekmelerden ince ayar yapabilirsin.</p>')}
       ${sec('rk','Tema',secTheme())}${sec('rk','Gece / gündüz',secMode())}
       ${sec('yz','Yazı tipi',secFont())}${sec('yz','Yazı boyutu',secSize())}
-      ${sec('gr','Köşeler',segOf('rd',RDS))}${sec('gr','Düğme stili',secBtn())}${sec('gr','Mesaj balonun',secBub(),'<p class="lk-how">Sadece senin gönderdiğin mesajlar.</p>')}
+      ${sec('gr','Köşeler',segOf('rd',RDS))}${sec('gr','Düğme stili',secBtn())}${sec('gr','Mesaj balonun',secBub(),'<p class="lk-how">Sadece senin gönderdiğin mesajlar.</p>')}${window.Zippo?sec('gr','Zippo\'n',Zippo.settingsHTML(),'<p class="lk-how">Herkesten sildiğin mesajları bu çakmak yakar; karşı taraf da senin çakmağını görür. Desenler: game-icons.net (CC BY 3.0).</p>'):''}
       ${sec('ap','Hareketli arka plan',secAnim(1),'<p class="lk-how">Boş bir yere dokun → patlar; <b>basılı tut</b> → enerji dolar, bırakınca büyük patlama.</p>')}
       ${sec('dg2','Parlaklık',secBr(),'<p class="lk-how">Soldaki kare zar zor görünene kadar kaydır. Sol alttaki ☀ düğmesinden de hızlıca ayarlarsın.</p>')}
       ${sec('dg2','Performans',secFps())}${sec('dg2','Dil · Language',secLang())}${sec('dg2','Araç çubukları',secTb())}
       <section class="lk-s" data-tab="dg2"><button type="button" class="btn sec" data-lk="onb">✨ Kurulumu yeniden göster</button> <button type="button" class="btn sec" data-lk="news">📰 Yenilikler</button></section></div></div></div>`;
-    try{Chat.tb.wire(el)}catch{}thumbs(el);const sc=el.closest('.st-p,.sh-b,main');if(sc&&sy!=null)sc.scrollTop=sy}
+    try{Chat.tb.wire(el)}catch{}try{window.Zippo?.wire(el)}catch(e){console.warn('zippo',e)}thumbs(el);const sc=el.closest('.st-p,.sh-b,main');if(sc&&sy!=null)sc.scrollTop=sy}
   function tabGo(v){LT=v;try{sessionStorage.setItem('toplanti:lkt',v)}catch{}const w=$('.lk-set .lk-set')||$('.lk-set');if(!w)return;
     $$('.lk-set').forEach(x=>x.dataset.t=v);$$('.lk-nav [data-lk=go]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
     if(!RM())$$(`.lk-main>[data-tab="${v}"]`).forEach((x,i)=>x.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:260,delay:i*45,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'}));

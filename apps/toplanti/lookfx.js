@@ -43,7 +43,7 @@ const LookFX=(()=>{
   /* yerel (tuval) koordinata çevrilmiş engeller */
   const obs=S=>{if(S.thumb||!OB.length||!S.rect)return null;if(S.obv!==OB){S.obv=OB;const L=S.rect.left,T=S.rect.top;S.ob=OB.map(o=>({l:o.l-L,t:o.t-T,r:o.r-L,b:o.b-T}))}return S.ob};
   /* balonlarla konuşma (2026-12-21, bubfx.js): sahne bir balona çarptığında / patladığında / ritimde dinleyicilere ekran koordinatıyla haber verir */
-  const LS=new Set();const emit=(S,t,x,y,k=1)=>{if(!LS.size||S.thumb||!S.rect)return;for(const f of LS)try{f(t,S.rect.left+x,S.rect.top+y,k)}catch{}};
+  const LS=new Set();const emit=(S,t,x,y,k=1,col)=>{if(!LS.size||S.thumb||!S.rect)return;for(const f of LS)try{f(t,S.rect.left+x,S.rect.top+y,k,col)}catch{}};
   const hitTop=(ob,x,y0,y1)=>{if(!ob)return null;for(const o of ob)if(x>o.l+2&&x<o.r-2&&y0<=o.t&&y1>=o.t)return o;return null};
   const inside=(ob,x,y)=>{if(!ob)return null;for(const o of ob)if(x>o.l&&x<o.r&&y>o.t&&y<o.b)return o;return null};
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
@@ -62,7 +62,7 @@ const LookFX=(()=>{
   const area=S=>S.w*S.h/(1280*800);
   const cnt=(S,base,min=6)=>Math.max(min,Math.round(base*S.dn*Math.min(1.6,area(S))));
   /* 2026-12-10 yeni sahnelerin ortak parçaları: odak noktası (arayüzün kapatmadığı boş alana yumuşakça kayar), açı farkı, dağ silueti, 3B çokyüzlüler */
-  function fcs(S,dt,wx=.72){const wide=!S.thumb&&S.w>1000,fx=S.thumb?.5:FOC.set?FOC.x:wide?wx:.5,fy=S.thumb?.5:FOC.set?FOC.y:.5,fr=S.thumb?.62:FOC.set?FOC.r:wide?.68:.6,k=S.fx0==null||S.thumb?1:Math.min(1,dt*1.5);
+  function fcs(S,dt,wx=.72){const wide=!S.thumb&&S.w>1000,fx=S.thumb?.5:FOC.set?FOC.x:wide?wx:.5,fy=S.thumb?.5:FOC.set?FOC.y:.5,fr=S.thumb?.62:FOC.set?FOC.r:wide?.68:.6,k=S.fx0==null||S.thumb?1:S.lk?0:Math.min(1,dt*1.5);
     const fa=S.thumb||!FOC.set?1:FOC.a;S.fx0=S.fx0==null?fx:S.fx0+(fx-S.fx0)*k;S.fy0=S.fy0==null?fy:S.fy0+(fy-S.fy0)*k;S.fr0=S.fr0==null?fr:S.fr0+(fr-S.fr0)*k;S.fa0=S.fa0==null?fa:S.fa0+(fa-S.fa0)*k;
     /* 2026-12-10 (kullanıcı: “bazen çok küçük kalabiliyor, büyüt”): boşluk dar olsa da en az kısa kenarın %34'ü */
     return{x:S.w*S.fx0,y:S.h*S.fy0,r:Math.min(S.w,S.h)*Math.max(S.fr0,S.thumb?0:.42),a:S.fa0}}
@@ -138,8 +138,8 @@ const LookFX=(()=>{
         S.bgst=Array.from({length:cnt(S,140,20)},()=>({x:R(),y:R(),s:R()*1.2+.2,p:R()*TAU}))},
       /* basılı tut: kollar hızlanır, merkez parlar, galaksi hafifçe toplanır (S.he); bırakınca eski hızına döner */
       frame(S,dt,t){const c=S.c,{w,h}=S,wide=!S.thumb&&w>1000,fx=S.thumb?.5:FOC.set?FOC.x:wide?.76:.5,fy=S.thumb?.5:FOC.set?FOC.y:wide?.6:.5,fr=S.thumb?.62:FOC.set?FOC.r:wide?.7:.62;
-        S.gx=S.gx==null||S.thumb?fx:S.gx+(fx-S.gx)*Math.min(1,dt*1.5);S.gy=S.gy==null||S.thumb?fy:S.gy+(fy-S.gy)*Math.min(1,dt*1.5);S.gr=S.gr==null||S.thumb?fr:S.gr+(fr-S.gr)*Math.min(1,dt*1.5);
-        const cx=w*S.gx+S.mx*w*.04,cy=h*S.gy+S.my*h*.04,rad=Math.min(w,h)*Math.max(S.gr,S.thumb?0:.62)*(1+S.he*.14);/* en az kısa kenarın %62'si (küçük kalmasın); zirvede biraz kabarır */c.clearRect(0,0,w,h);
+        {const k=S.lk?0:Math.min(1,dt*1.5);S.gx=S.gx==null||S.thumb?fx:S.gx+(fx-S.gx)*k;S.gy=S.gy==null||S.thumb?fy:S.gy+(fy-S.gy)*k;S.gr=S.gr==null||S.thumb?fr:S.gr+(fr-S.gr)*k}
+        const cx=w*S.gx+S.mx*w*.04,cy=h*S.gy+S.my*h*.04,rad=Math.min(w,h)*Math.max(S.gr,S.thumb?0:.62)*(1+S.he*.14);/* en az kısa kenarın %62'si (küçük kalmasın); zirvede biraz kabarır */c.clearRect(0,0,w,h);S.geo=[cx,cy,-.35,.5,rad*.05,rad];S.lum=[[cx,cy,P.warm,.75+S.he*.6,rad*.7]];
         {const ta=S.thumb||!FOC.set?1:FOC.a;S.ga=S.ga==null?ta:S.ga+(ta-S.ga)*Math.min(1,dt*1.5);c.globalAlpha=S.ga}
         for(const b of S.bgst){c.fillStyle=css(P.ink,.25+.25*Math.sin(t*1.5+b.p));c.fillRect(b.x*w,b.y*h,b.s,b.s)}
         c.save();c.translate(cx,cy);c.rotate(-.35);c.scale(1,.5);const core=c.createRadialGradient(0,0,0,0,0,rad*(.7+S.he*.35));core.addColorStop(0,css(mixc(P.warm,[255,255,255],.4),Math.min(1,.6+S.he*.35)));core.addColorStop(.12,css(P.warm,.3+S.he*.25));core.addColorStop(.45,css(P.c2,.1));core.addColorStop(1,css(P.acc,0));c.fillStyle=core;c.fillRect(-rad,-rad*2,rad*2,rad*4);c.restore();
@@ -156,14 +156,14 @@ const LookFX=(()=>{
           c.strokeStyle=css(s.c?P.acc:P.ink,clamp(1.2-s.z,0,1));c.lineWidth=clamp((1-s.z)*2.6,.4,3);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}}},
     /* Ateş böcekleri: yumuşak parıltılar dolaşır, yanıp söner; fareye doğru meraklanır */
     bocek:{op:.9,click(S,x,y){S.att={x,y,t:2.6}},init(S){S.b=Array.from({length:cnt(S,70,10)},()=>({x:R()*S.w,y:R()*S.h,a:R()*TAU,v:R()*14+8,p:R()*TAU,f:R()*1.5+.6,s:R()*10+8,c:R()<.7}))},
-      frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';if(S.att)S.att.t-=dt;
+      frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';S.lum=[];if(S.att)S.att.t-=dt;
         for(const b of S.b){b.a+=(noise(b.x*.004,t*.15+b.p)*2.4)*dt;let vx=Math.cos(b.a)*b.v,vy=Math.sin(b.a)*b.v;
           if(S.mon){const dx=S.px-b.x,dy=S.py-b.y,d=Math.hypot(dx,dy);if(d<260&&d>30){vx+=dx/d*22;vy+=dy/d*22}}
           if(S.att?.t>0){const dx=S.att.x-b.x,dy=S.att.y-b.y,d=Math.hypot(dx,dy)+1;vx+=dx/d*90;vy+=dy/d*90}
           if(S.he){const dx=S.hpx-b.x,dy=S.hpy-b.y,d=Math.hypot(dx,dy)+1;if(d>24){vx+=dx/d*120*S.he;vy+=dy/d*120*S.he}}
           {const o=inside(obs(S),b.x,b.y);if(o){const dl=b.x-o.l,dr=o.r-b.x,dt2=b.y-o.t,db=o.b-b.y,m=Math.min(dl,dr,dt2,db);if(m===dl)vx-=60;else if(m===dr)vx+=60;else if(m===dt2)vy-=60;else vy+=60}}
           b.x+=vx*dt*S.sp;b.y+=vy*dt*S.sp;if(b.x<-20)b.x=w+20;if(b.x>w+20)b.x=-20;if(b.y<-20)b.y=h+20;if(b.y>h+20)b.y=-20;
-          const k=Math.pow(.5+.5*Math.sin(t*b.f*2+b.p),3),r=b.s*(S.thumb?.5:1)*(1.6+k*2.4)*(1+S.he*.5);c.globalAlpha=Math.min(1,.15+.85*k+S.he*.35);c.drawImage(glow(b.c?P.warm:P.c3,.25),b.x-r,b.y-r,r*2,r*2)}
+          const k=Math.pow(.5+.5*Math.sin(t*b.f*2+b.p),3),r=b.s*(S.thumb?.5:1)*(1.6+k*2.4)*(1+S.he*.5);if(k>.3&&!S.thumb)S.lum.push([b.x,b.y,b.c?P.warm:P.c3,k*.8,85]);c.globalAlpha=Math.min(1,.15+.85*k+S.he*.35);c.drawImage(glow(b.c?P.warm:P.c3,.25),b.x-r,b.y-r,r*2,r*2)}
         c.globalAlpha=1;c.globalCompositeOperation='source-over'}},
     /* Takımyıldız ağı: noktalar yavaşça süzülür, yakın olanlar çizgiyle bağlanır; fare de bir yıldız olur */
     ag:{op:.9,click(S,x,y){for(const p of S.nd){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<260){const f=(1-d/260)*120;p.vx+=dx/d*f;p.vy+=dy/d*f;p.f=1}}},init(S){S.nd=Array.from({length:Math.min(170,cnt(S,110,14))},()=>({x:R()*S.w,y:R()*S.h,vx:(R()-.5)*18,vy:(R()-.5)*18,r:R()*1.6+.8}))},
@@ -193,7 +193,7 @@ const LookFX=(()=>{
         S.hzf=S.hzf==null?th:S.hzf+(th-S.hzf)*k;S.sxf=S.sxf==null?tx:S.sxf+(tx-S.sxf)*k;S.srf=S.srf==null?ts:S.srf+(ts-S.srf)*k;const hz=h*S.hzf;
         const sky=c.createLinearGradient(0,0,0,hz);sky.addColorStop(0,css(P.bg,0));sky.addColorStop(1,css(P.c2,.35));c.fillStyle=sky;c.fillRect(0,0,w,hz);
         for(const s of S.st){c.fillStyle=css(P.ink,.3+.3*Math.sin(t*2+s.p));c.fillRect(s.x*w,s.y*h,s.s,s.s)}
-        S.pu=(S.pu||0)*Math.pow(.15,dt);const sr=Math.min(w,h)*S.srf*(1+(S.pu||0)*.18+S.he*.45),sx=w*S.sxf+S.mx*w*.03,sy=hz-sr*.15,sg=c.createLinearGradient(0,sy-sr,0,sy+sr);sg.addColorStop(0,css([255,224,120],1));sg.addColorStop(.55,css(P.c2,1));sg.addColorStop(1,css(P.acc,1));
+        S.pu=(S.pu||0)*Math.pow(.15,dt);const sr=Math.min(w,h)*S.srf*(1+(S.pu||0)*.18+S.he*.45),sx=w*S.sxf+S.mx*w*.03,sy=hz-sr*.15+(S.lum=[[sx,hz-sr*.15,P.warm,.6+S.he*.6,sr*2.2]],0),sg=c.createLinearGradient(0,sy-sr,0,sy+sr);sg.addColorStop(0,css([255,224,120],1));sg.addColorStop(.55,css(P.c2,1));sg.addColorStop(1,css(P.acc,1));
         c.save();c.beginPath();c.arc(sx,sy,sr,0,TAU);c.clip();c.fillStyle=sg;c.fillRect(sx-sr,sy-sr,sr*2,sr*2);c.globalCompositeOperation='destination-out';
         for(let i=0;i<7;i++){const y=sy+sr*(.05+i*.14)+((t*12*sp)%(sr*.14)),hh=1+i*1.6;c.fillRect(sx-sr,y,sr*2,hh)}c.restore();
         const mt=(arr,col,a)=>{c.fillStyle=css(col,a);c.beginPath();c.moveTo(0,hz);arr.forEach((v,i)=>c.lineTo(i/(arr.length-1)*w,hz-v*h));c.lineTo(w,hz);c.fill()};mt(S.m1,mixc(P.bg,P.acc,.25),.95);mt(S.m2,mixc(P.bg,P.c2,.2),1);
@@ -212,7 +212,7 @@ const LookFX=(()=>{
     /* Yağmur: eğik damlalar, yerde sıçrama, ara sıra uzakta şimşek */
     yagmur:{op:.9,click(S,x,y){for(let i=0;i<6;i++)S.sp2.push({x:x+(R()-.5)*60,y:y+(R()-.5)*20,r:R()*8,a:.8})},init(S){S.d=Array.from({length:cnt(S,420,40)},()=>this.mk(S,true));S.sp2=[];S.fl=0;S.nf=8+R()*20},mk(S,any){return{x:R()*(S.w+200)-100,y:any?R()*S.h:-R()*60,l:R()*16+10,v:R()*500+700,z:R()*.7+.3}},
       frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);const wind=(S.mon?(S.px/w-.5)*.9:.18)*S.sp;
-        S.nf-=dt;if(S.nf<0){S.fl=1;S.nf=12+R()*25}if(S.fl>0){c.fillStyle=css(P.light?P.acc:mixc(P.acc,[255,255,255],.7),S.fl*.12);c.fillRect(0,0,w,h);S.fl-=dt*(S.fl>.5?1.2:3)}
+        S.nf-=dt;if(S.nf<0){S.fl=1;S.nf=12+R()*25}if(S.fl>0){c.fillStyle=css(P.light?P.acc:mixc(P.acc,[255,255,255],.7),S.fl*.12);c.fillRect(0,0,w,h);S.fl-=dt*(S.fl>.5?1.2:3)}S.lum=S.fl>.02?[[w*.5,-h*.25,[215,230,255],S.fl*1.3,h]]:null;S.gu=wind*1.4;
         /* basılı tut: fırtına yavaşça güçlenir, zirvede şimşek çakar; bırakınca yağmur eski hâline iner */
         const ob=obs(S),storm=S.he;if(storm>.97&&!S.pk){S.pk=1;S.fl=1}else if(storm<.5)S.pk=0;c.lineCap='round';
         for(const d of S.d){const v=d.v*d.z*S.sp*(S.thumb?.4:1)*(1+storm*1.8),y0=d.y,wd=wind+(storm?(S.hpx-d.x)/w*storm*2.2:0);d.y+=v*dt;d.x+=v*wd*dt;
@@ -268,7 +268,7 @@ const LookFX=(()=>{
       frame(S,dt,t){const c=S.c,{w,h,C}=S,L=P.light,e=S.he,T=t*S.sp,storm=1+e*1.6,q=S.thumb?.42:1,D=Math.max(w,h);
         /* gök */
         const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,css(C.t));g.addColorStop(.5,css(C.m));g.addColorStop(.74,css(C.b));g.addColorStop(.86,css(mixc(C.b,C.t,.55)));g.addColorStop(1,css(C.t));c.fillStyle=g;c.fillRect(0,0,w,h);
-        S.nf-=dt*(1+e*5);if(S.nf<0){S.fl=1;S.lx=R();S.nf=(e>.5?1.1:13)+R()*(e>.5?2:20)}const fl=S.fl>0?(S.fl>.7||S.fl<.5?S.fl:.15):0;if(S.fl>0)S.fl-=dt*1.9;
+        S.nf-=dt*(1+e*5);if(S.nf<0){S.fl=1;S.lx=R();S.nf=(e>.5?1.1:13)+R()*(e>.5?2:20)}const fl=S.fl>0?(S.fl>.7||S.fl<.5?S.fl:.15):0;if(S.fl>0)S.fl-=dt*1.9;S.lum=fl?[[S.lx*w,h*.1,[205,226,255],fl*1.3,D*.6]]:null;
         for(const b of S.cl){b.x+=b.v*dt*S.sp*storm;if(b.x-b.r>1.1)b.x=-b.r;const r=b.r*D;c.globalAlpha=Math.min(1,b.a*(L?1.2:.5)+fl*.5);c.drawImage(haze(C.cl),b.x*w-r+S.mx*-14,b.y*h-r*.42,r*2,r*.84)}c.globalAlpha=1;
         if(fl){const lg=c.createRadialGradient(S.lx*w,h*.18,0,S.lx*w,h*.18,D*.7);lg.addColorStop(0,css([214,232,255],(L?.5:.55)*fl));lg.addColorStop(1,css([150,190,255],0));c.fillStyle=lg;c.fillRect(0,0,w,h)}
         /* geçen ışıklar (yolculuk): yakındaki hızlı ve büyük */
@@ -369,7 +369,7 @@ const LookFX=(()=>{
         const HOT=[255,244,222],AM=mixc([255,166,72],P.acc,.12),OUT=mixc(P.acc,[255,112,92],.28);S.pal={HOT,AM,OUT};
         S.col=u=>u<.1?HOT:u<.42?mixc(HOT,AM,(u-.1)/.32):mixc(AM,OUT,Math.min(1,(u-.42)/.5));for(const p of S.d)p.c=S.col(p.u)},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt,.7),m=Math.min(w,h),e=S.he,cx=F.x+S.mx*w*.03,cy=F.y+S.my*h*.03,{HOT,AM,OUT}=S.pal,
-          rad=Math.max(F.r*1.25,m*(S.thumb?.44:.32))*(1+e*.05),rh=rad*.18*(1+e*.1),r0=rh*1.6,lt=P.light,cmp=lt?'source-over':'lighter',A=F.a,A2=.6+.4*A;c.clearRect(0,0,w,h);
+          rad=Math.max(F.r*1.25,m*(S.thumb?.44:.32))*(1+e*.05),rh=rad*.18*(1+e*.1),r0=rh*1.6,lt=P.light,cmp=lt?'source-over':'lighter',A=F.a,A2=.6+.4*A;c.clearRect(0,0,w,h);S.geo=[cx,cy,-.12,.17,rh,rad];S.lum=[[cx,cy,AM,.8+e*.7+S.fl*.4,rad*.8]];
         S.kv*=Math.pow(.35,dt);S.fl*=Math.pow(.25,dt);if(e>.97&&!S.pk){S.pk=1;S.fl=1}else if(e<.5)S.pk=0;
         const fl=1+S.fl*.6+e*.75,tilt=.17,ang=-.12,cs=Math.cos(ang),sn=Math.sin(ang),spin=1+S.kv+e*e*5;c.globalCompositeOperation=cmp;
         /* arka yıldızlar: deliğin çevresinde bükülür (mercek); basılıyken daha da içeri bükülmüş görünür (konumları değişmez) */
@@ -448,7 +448,7 @@ const LookFX=(()=>{
     havai:{op:1,click(S,x,y){this.go(S,x,y)},hold(S,x,y,k,dt){S.hc=(S.hc||0)-dt;if(S.hc<0){S.hc=.55-S.he*.42;this.go(S,x+(R()-.5)*(160+S.he*220),y+(R()-.5)*(90+S.he*120))}},/* basılı tut: gösteri giderek hızlanır ve yayılır (final), bırakınca durur */
       go(S,tx,ty){if(S.rk.length>12)return;S.rk.push({x0:tx+(R()-.5)*S.w*.12,y0:S.h+8,tx,ty,t:0,T:1+R()*.35,k:Math.floor(R()*4),ty2:Math.floor(R()*4),lx:null,ly:null})},
       init(S){S.rk=[];S.pt=[];S.nx=.4;S.c.clearRect(0,0,S.w,S.h)},
-      boom(S,r){emit(S,'shock',r.tx,r.ty,.8);const m=Math.min(S.w,S.h),n=Math.round((S.thumb?36:80)*clamp(S.dn,.5,1.6)),cols=[P.acc,P.c2,P.c3,P.warm],c1=cols[r.k],c2=cols[(r.k+1+Math.floor(R()*3))%4],v0=m*(S.thumb?.55:.36);
+      boom(S,r){emit(S,'shock',r.tx,r.ty,.8);const m=Math.min(S.w,S.h),n=Math.round((S.thumb?36:80)*clamp(S.dn,.5,1.6)),cols=[P.acc,P.c2,P.c3,P.warm],c1=(emit(S,'light',r.tx,r.ty,1.5,cols[r.k]),cols[r.k]),c2=cols[(r.k+1+Math.floor(R()*3))%4],v0=m*(S.thumb?.55:.36);
         S.pt.push({x:r.tx,y:r.ty,fl:1,t:0,L:.5,c:mixc(c1,[255,255,255],.4),v:v0});
         for(let i=0;i<n;i++){const a=i/n*TAU+R()*.05;let v,L=1.3+R()*.7,g=70,dr=.9,c=c1,tw=0;
           if(r.ty2===0)v=v0*Math.sqrt(R());else if(r.ty2===1)v=v0*(.95+R()*.05);else if(r.ty2===2){v=v0*(.4+R()*.4);L=2.4+R()*.8;g=40;dr=1.6;c=P.warm;tw=1}else{v=v0*(i%2?.55:1)*(.9+R()*.1);c=i%2?c2:c1}
@@ -556,7 +556,7 @@ const LookFX=(()=>{
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,hz=h*.56;c.clearRect(0,0,w,h);
         const sk=c.createLinearGradient(0,0,0,hz);sk.addColorStop(0,css(P.bg,0));sk.addColorStop(1,css(mixc(P.acc,P.bg,.5),P.light?.22:.38));c.fillStyle=sk;c.fillRect(0,0,w,hz);
         for(const s of S.st){c.fillStyle=css(P.light?P.acc:P.white,(.3+.3*Math.sin(T*1.4+s.f))*(P.light?.35:1));c.fillRect(s.x*w,s.y*hz*.92,s.s,s.s)}
-        const mr=Math.min(w,h)*(.055+e*.015)*(S.thumb?1.3:1),mx=F.x,my=Math.max(mr*1.6,Math.min(hz-mr*2,F.y-F.r*.35)),mc=mixc(P.warm,P.white,.55);
+        const mr=Math.min(w,h)*(.055+e*.015)*(S.thumb?1.3:1),mx=F.x,my=Math.max(mr*1.6,Math.min(hz-mr*2,F.y-F.r*.35)),mc=mixc(P.warm,P.white,.55);S.lum=[[mx,my,mc,.6+e*.5,w*.42]];
         c.globalAlpha=(P.light?.25:.4)+e*.35;c.drawImage(glow(P.warm,1),mx-mr*6,my-mr*6,mr*12,mr*12);c.globalAlpha=1;c.fillStyle=css(mc,.95);c.beginPath();c.arc(mx,my,mr,0,TAU);c.fill();
         S.rp=S.rp.filter(r=>(r.t+=dt)<3.2);const bump=x=>{let v=0;for(const r of S.rp){const d=Math.abs(x-r.x),k=1-r.t/3.2;v+=Math.sin(d*.045-r.t*7)*Math.exp(-d/260)*34*k*k}return v};
         const NL=S.thumb?4:6,step=S.thumb?8:14;
@@ -641,7 +641,7 @@ const LookFX=(()=>{
       init(S){S.sp2=[];S.acc=0;S.em=Array.from({length:cnt(S,40,10)},()=>({x:R(),y:R(),v:R()*.02+.01,f:R()*TAU,s:R()*1.5+.8}))},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,s=S.thumb?.5:1;c.clearRect(0,0,w,h);const fx=F.x,fy=h-6*s,fr=Math.min(w,h)*(.15+e*.08)*(S.thumb?1.4:1);
         c.globalCompositeOperation=P.light?'source-over':'lighter';
-        const fl=1+.08*Math.sin(T*9)+.06*Math.sin(T*13.7);c.globalAlpha=(P.light?.3:.5)*(1+e*.6);c.drawImage(glow([255,120,40],1),fx-fr*4*fl,fy-fr*3.2*fl,fr*8*fl,fr*6*fl);
+        const fl=1+.08*Math.sin(T*9)+.06*Math.sin(T*13.7);S.lum=[[fx,fy-fr*.6,[255,132,48],(1+e*.7)*(1+(fl-1)*3),fr*3.4]];c.globalAlpha=(P.light?.3:.5)*(1+e*.6);c.drawImage(glow([255,120,40],1),fx-fr*4*fl,fy-fr*3.2*fl,fr*8*fl,fr*6*fl);
         for(let i=0;i<5;i++){const k=i/4,x=fx+Math.sin(T*(3+i)+i*2)*fr*.18,yy=fy-fr*(.4+k*1.1)*fl*(1+e*.5),r=fr*(1.1-k*.6);c.globalAlpha=(P.light?.35:.55)*(1-k*.5);c.drawImage(glow(mixc([255,90,30],[255,230,140],k),.8),x-r,yy-r,r*2,r*2)}
         c.globalAlpha=1;for(const m of S.em){m.y-=m.v*dt*S.sp;if(m.y<0){m.y=1;m.x=R()}const X=m.x*w+Math.sin(T*.6+m.f)*20,Y=m.y*h,a=(.25+.25*Math.sin(T*2+m.f))*(1-m.y*.6)*(1+e);c.fillStyle=css([255,150,70],a*(P.light?.7:1));c.fillRect(X,Y,m.s*s,m.s*s)}
         S.acc+=dt*(45+e*120)*S.dn*S.sp*(S.thumb?.5:1);while(S.acc>1){S.acc--;S.sp2.push(this.mk(S,fx+(R()-.5)*fr*.9,fy-fr*.5,0))}
@@ -729,7 +729,7 @@ const LookFX=(()=>{
         S.st.sort((p,q)=>p.k-q.k);S.bg=Array.from({length:cnt(S,160,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}));S.sn=S.sn||[];S.sx=0},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp;c.clearRect(0,0,w,h);c.globalAlpha=F.a;
         for(const b of S.bg){c.fillStyle=css(P.ink,.2+.2*Math.sin(T*1.4+b.p));c.fillRect(b.x*w,b.y*h,b.s,b.s)}
-        S.kv=(S.kv||0)*Math.pow(.35,dt);S.sx+=((S.kv||0)+e*e*2.4)*dt;const rot=T*.045+S.sx,inc=1.02+S.my*.35,ci=Math.cos(inc),si=Math.sin(inc),pa=-.42+S.mx*.25,cp=Math.cos(pa),sp=Math.sin(pa),rad=F.r*1.08*(1+e*.08);
+        S.kv=(S.kv||0)*Math.pow(.35,dt);S.sx+=((S.kv||0)+e*e*2.4)*dt;const rot=T*.045+S.sx,inc=1.02+S.my*.35,ci=Math.cos(inc),si=Math.sin(inc),pa=-.42+S.mx*.25,cp=Math.cos(pa),sp=Math.sin(pa),rad=F.r*1.08*(1+e*.08);S.geo=[F.x,F.y,pa,Math.max(.25,ci),rad*.05,rad];S.lum=[[F.x,F.y,P.warm,(.7+e*.6)*F.a,rad*.7]];
         c.save();c.translate(F.x,F.y);c.rotate(pa);c.scale(1,Math.max(.25,ci));const cg=c.createRadialGradient(0,0,0,0,0,rad*.55);cg.addColorStop(0,css(mixc(P.warm,P.white,.55),Math.min(1,.55+e*.4)));cg.addColorStop(.18,css(P.warm,.28+e*.2));cg.addColorStop(.6,css(mixc(P.acc,P.c2,.4),.07));cg.addColorStop(1,css(P.acc,0));
         c.fillStyle=cg;c.fillRect(-rad,-rad*2,rad*2,rad*4);c.restore();
         const COL=[mixc(P.warm,P.white,.35),mixc(P.acc,[175,205,255],.45),P.c2,mixc(P.ink,P.warm,.45),mixc(P.bg,[8,4,2],.55)],A=[.75,.8,.55,.32,.38];let ck=-1;
@@ -752,6 +752,7 @@ const LookFX=(()=>{
         S.bg=Array.from({length:cnt(S,150,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}))},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp;c.clearRect(0,0,w,h);
         for(const b of S.bg){c.fillStyle=css(P.ink,(.2+.2*Math.sin(T*1.4+b.p))*F.a);c.fillRect(b.x*w,b.y*h,b.s,b.s)}
+        S.geo=[F.x,F.y,-.2,.6,F.r*.06,F.r];S.lum=[[F.x,F.y,P.warm,(.6+e*.6)*F.a,F.r*.6]];
         const H=Math.min(.12,dt*S.sp*.42*(1+e*2.6)),N=Math.ceil(H/.012),hh=H/N,[A,B]=S.cr,E2=.0064;
         for(let k=0;k<N;k++){const dx=B.x-A.x,dy=B.y-A.y,r2=dx*dx+dy*dy+.02,ir=1/(r2*Math.sqrt(r2)),rvx=B.vx-A.vx,rvy=B.vy-A.vy,fr=.05/(r2+.15);
           A.vx+=(B.m*dx*ir+rvx*fr*B.m)*hh;A.vy+=(B.m*dy*ir+rvy*fr*B.m)*hh;B.vx-=(A.m*dx*ir+rvx*fr*A.m)*hh;B.vy-=(A.m*dy*ir+rvy*fr*A.m)*hh;
@@ -772,7 +773,7 @@ const LookFX=(()=>{
       init(S){const n=cnt(S,1300,240);S.nr=()=>.17+Math.pow(R(),1.5)*.83;S.d=Array.from({length:n},()=>({r:S.nr(),a:R()*TAU,f:1,z:R()*1.3+.6}));
         S.j=Array.from({length:cnt(S,460,100)},()=>({s:R(),v:.22+R()*.3,ph:R()*TAU,d:R()<.5?1:-1,o:(R()-.5)*.6}));S.kn=S.kn||[];S.fl=0;
         S.bg=Array.from({length:cnt(S,150,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}))},
-      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,rad=F.r*.82*(1+e*.08),pa=-.32+S.mx*.4,ci=Math.max(.12,.22+S.my*.18),cp=Math.cos(pa),sp=Math.sin(pa),jx=-sp,jy=cp,sh=rad*.11;c.clearRect(0,0,w,h);
+      frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp,rad=F.r*.82*(1+e*.08),pa=-.32+S.mx*.4,ci=Math.max(.12,.22+S.my*.18),cp=Math.cos(pa),sp=Math.sin(pa),jx=-sp,jy=cp,sh=rad*.11;c.clearRect(0,0,w,h);S.geo=[F.x,F.y,pa,ci,sh,rad];S.lum=[[F.x,F.y,P.warm,(.9+e*.7+(S.fl||0)*.4)*F.a,rad*.8]];
         for(const b of S.bg){c.fillStyle=css(P.ink,(.2+.2*Math.sin(T*1.4+b.p))*F.a);c.fillRect(b.x*w,b.y*h,b.s,b.s)}
         S.fl=(S.fl||0)*Math.pow(.2,dt);const L=1+e*.8+S.fl*.5,hot=mixc(P.warm,P.white,.6),mid=mixc(P.warm,P.white,.12),out=mixc(P.c2,P.acc,.35),blue=P.light?mixc(P.acc,[20,50,150],.4):mixc(P.acc,[200,225,255],.55),red=P.light?mixc(P.c2,[160,40,10],.4):mixc(P.c2,[255,110,60],.45);
         c.globalCompositeOperation='lighter';c.globalAlpha=F.a*(P.light?.07:.2);const hr=rad*3.2;c.drawImage(haze(mixc(P.acc,P.c2,.4)),F.x-hr,F.y-hr*.8,hr*2,hr*1.6);
@@ -814,7 +815,7 @@ const LookFX=(()=>{
         S.st.sort((p,q)=>p.k-q.k);S.sw=S.sw||[];S.sx=0;S.bg=Array.from({length:cnt(S,160,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}))},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp;c.clearRect(0,0,w,h);
         for(const b of S.bg){c.fillStyle=css(P.ink,(.2+.2*Math.sin(T*1.4+b.p))*F.a);c.fillRect(b.x*w,b.y*h,b.s,b.s)}
-        S.kv=(S.kv||0)*Math.pow(.35,dt);S.sx+=((S.kv||0)+e*e*1.8)*dt;const yw=T*.07+S.sx+S.mx*.9,pt=.32+S.my*.7,cy=Math.cos(yw),sy=Math.sin(yw),cx=Math.cos(pt),sx=Math.sin(pt),rad=F.r*1.15*(1-e*.18);
+        S.kv=(S.kv||0)*Math.pow(.35,dt);S.sx+=((S.kv||0)+e*e*1.8)*dt;const yw=T*.07+S.sx+S.mx*.9,pt=.32+S.my*.7,cy=Math.cos(yw),sy=Math.sin(yw),cx=Math.cos(pt),sx=Math.sin(pt),rad=F.r*1.15*(1-e*.18);S.geo=[F.x,F.y,0,.85,rad*.06,rad];S.lum=[[F.x,F.y,P.warm,(.65+e*.6)*F.a,rad*.6]];
         c.globalCompositeOperation='lighter';c.globalAlpha=F.a*(.32+e*.4);const cr=rad*.6;c.drawImage(glow(mixc(P.warm,P.white,.3),.9),F.x-cr,F.y-cr,cr*2,cr*2);
         S.sw=S.sw.filter(q=>(q.t+=dt)<2.4);const COL=[mixc(P.ink,P.warm,.35),mixc(P.warm,[255,120,80],.4),mixc(P.acc,[170,200,255],.5)];let ck=-1;
         for(const s of S.st){if(s.k!==ck){ck=s.k;c.fillStyle=css(COL[ck],1)}let x=s.x*cy+s.z*sy,z=-s.x*sy+s.z*cy,y=s.y*cx-z*sx;z=s.y*sx+z*cx;const f=2.6/(2.6+z),X=F.x+x*rad*f,Y=F.y+y*rad*f;
@@ -834,7 +835,7 @@ const LookFX=(()=>{
         S.bg=Array.from({length:cnt(S,170,20)},()=>({x:R(),y:R(),s:R()*1.2+.3,p:R()*TAU}))},
       frame(S,dt,t){const c=S.c,{w,h}=S,F=fcs(S,dt),e=S.he,T=t*S.sp;c.clearRect(0,0,w,h);const until=performance.now()+(S.thumb?2:5);
         for(const b of S.bg){c.fillStyle=css(P.ink,(.2+.2*Math.sin(T*1.4+b.p))*F.a);c.fillRect(b.x*w,b.y*h,b.s,b.s)}
-        const RR=F.r*1.08,ci=Math.max(.16,.3+S.my*.22),si=Math.sqrt(1-ci*ci),pa=-.12+S.mx*.2,cp=Math.cos(pa),sp=Math.sin(pa),od=dt*S.sp*(1+e*4),sr=Math.max(S.thumb?4:10,RR*.07)*(1+e*.12),dpr=S.dpr||1;S.sx0=F.x;S.sy0=F.y;S.GM=Math.pow(RR,3)*.5;
+        const RR=F.r*1.08,ci=Math.max(.16,.3+S.my*.22),si=Math.sqrt(1-ci*ci),pa=-.12+S.mx*.2,cp=Math.cos(pa),sp=Math.sin(pa),od=dt*S.sp*(1+e*4),sr=Math.max(S.thumb?4:10,RR*.07)*(1+e*.12),dpr=S.dpr||1;S.sx0=F.x;S.sy0=F.y;S.geo=[F.x,F.y,pa,ci,sr,RR];S.lum=[[F.x,F.y,P.warm,(.8+e*.6)*F.a,RR*.6]];S.GM=Math.pow(RR,3)*.5;
         const P2=(a,th)=>{const x=Math.cos(th)*a*RR,y=Math.sin(th)*a*RR*ci;return[F.x+x*cp-y*sp,F.y+x*sp+y*cp,Math.sin(th)]};
         c.globalAlpha=F.a;c.strokeStyle=css(P.ink,P.light?.13:.08);c.lineWidth=1;for(const p of S.pl){c.beginPath();c.ellipse(F.x,F.y,p.a*RR,p.a*RR*ci,pa,0,TAU);c.stroke()}
         for(const p of S.pl){p.th+=od*.12/Math.pow(p.a,1.5);p.rot=(p.rot||0)+od*p.sp}
@@ -901,7 +902,7 @@ const LookFX=(()=>{
       const ik=P0.light&&INK.has(S.n);P=ik?PD:P0;if(ik)inkCtx(S.c);S.c.__ink=ik;
       if(size(S)||S.pv!==PV||!S.ok){S.pv=PV;try{SC[S.n].init(S)}catch(e){console.warn('lookfx',e)}S.ok=1}
       const r=S.cv.getBoundingClientRect();S.rect=r;const on=!S.thumb&&S.mx_on&&M.t&&now-M.t<8000;S.mon=on;S.px=on?M.x-r.left:S.w/2;S.py=on?M.y-r.top:S.h/2;
-      const tx=on?(M.x/innerWidth-.5):0,ty=on?(M.y/innerHeight-.5):0;S.mx+=(tx-S.mx)*Math.min(1,dt*2);S.my+=(ty-S.my)*Math.min(1,dt*2);
+      const tx=on?(M.x/innerWidth-.5):0,ty=on?(M.y/innerHeight-.5):0;S.lk=!S.thumb&&(HD.on||S.he>.01);if(!S.lk){S.mx+=(tx-S.mx)*Math.min(1,dt*2);S.my+=(ty-S.my)*Math.min(1,dt*2)}/* 2026-12-22 (kullanıcı: “basılı tutunca galaksinin, kara deliğin yeri değişmesin, sabit kalsın”): tutarken fareyle kayma (paralaks) ve boş alana kayma (fcs, galaksi) durur */
       try{if(st){for(let i=0;i<90;i++)SC[S.n].frame(S,1/30,9+i/30);S.done=1}else{if(!S.thumb)henv(S,sdt);SC[S.n].frame(S,S.thumb?sdt:sdt*(1+AUL*1.4),t);try{holdDraw(S,sdt);fxDraw(S,sdt)}catch{S.fx=[]}}if(ik&&!INKT.has(S.n))inkBoost(S)}catch(e){console.warn('lookfx',e);H.delete(S)}}
     P=P0;if(st){for(const S of H)if(S.done)H.delete(S)}
     if(H.size&&!document.hidden){if(vis)raf=requestAnimationFrame(tick);else if(!slp)slp=setTimeout(()=>{slp=0;kick()},700)}} /* hepsi görünmez: 0,7 sn'de bir bak */
@@ -919,6 +920,11 @@ const LookFX=(()=>{
   function focus(f){if(!f){FOC.set=0;FOC.a=1;return}FOC.x=clamp(f.x,.04,.96);FOC.y=clamp(f.y,.06,.94);FOC.r=clamp(f.r,.1,.75);FOC.a=clamp(f.a??1,.5,1);FOC.set=1}
   /* ana (küçük resim olmayan, görünen) sahnenin durumu, ekran koordinatlı: ad, tutma enerjisi, tutma noktası, odak (kara delik/galaksi merkezi), rüzgâr */
   function info(){for(const S of H){if(S.thumb||!S.rect||!S.w||!S.cv.isConnected)continue;const L=S.rect.left,T=S.rect.top,fx=S.fx0??(FOC.set?FOC.x:.5),fy=S.fy0??(FOC.set?FOC.y:.5),fr=S.fr0??(FOC.set?FOC.r:.6);
-      return{n:S.n,he:S.he||0,hx:S.hpx!=null?L+S.hpx:null,hy:S.hpy!=null?T+S.hpy:null,fx:L+S.w*fx,fy:T+S.h*fy,fr:Math.min(S.w,S.h)*Math.max(fr,.42),gu:S.gu??null,sp:S.sp,st:still()}}return null}
-  return{mount,burst,beat,level,hold,holdMove,release,holding:()=>!!HD.on,obs:setObs,focus,pal,has:n=>!!SC[n],op:n=>SC[n]?.op??1,kick,info,on:f=>{LS.add(f);return()=>LS.delete(f)}}})();
+      return{n:S.n,he:S.he||0,hx:S.hpx!=null?L+S.hpx:null,hy:S.hpy!=null?T+S.hpy:null,fx:L+S.w*fx,fy:T+S.h*fy,fr:Math.min(S.w,S.h)*Math.max(fr,.42),gu:S.gu??null,sp:S.sp,st:still(),
+        /* bubfx: gerçek çizim merkezi + disk düzlemi (açı, basıklık, ufuk, yarıçap) ve sahnedeki ışıklar [x,y,renk,güç,menzil] — ekran koordinatı */
+        g:S.geo?{x:L+S.geo[0],y:T+S.geo[1],a:S.geo[2],q:S.geo[3],rh:S.geo[4],R:S.geo[5]}:null,lum:S.lum?S.lum.map(l=>[L+l[0],T+l[1],l[2],l[3],l[4]]):null,warm:P.warm,acc:P.acc}}return null}
+  /* balonlardan kopan madde deliğe düştü: disk bir an parlar (bubfx.js) */
+  function feed(k=.04){for(const S of H)if(!S.thumb&&(S.n==='karadelik'||S.n==='kuasar'))S.fl=Math.max(S.fl||0,Math.min(.7,(S.fl||0)+k))}
+  const locked=()=>{if(HD.on)return true;for(const S of H)if(!S.thumb&&S.he>.01)return true;return false};
+  return{mount,burst,beat,level,hold,holdMove,release,holding:()=>!!HD.on,obs:setObs,focus,pal,has:n=>!!SC[n],op:n=>SC[n]?.op??1,kick,info,feed,locked,on:f=>{LS.add(f);return()=>LS.delete(f)}}})();
 window.LookFX=LookFX;

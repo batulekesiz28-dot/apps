@@ -980,35 +980,13 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const hidOf=code=>new Set(get('toplanti:hid:'+code,[]));
   function hideMsg(code,id){const h=[...hidOf(code)].filter(x=>x!==id);h.push(id);put('toplanti:hid:'+code,h.slice(-2000));const r=code===V.code&&V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);r?shut([r],()=>{V.dz=0;paint(true)}):paint(true);
     toast('Mesaj senden silindi','Geri al',()=>{put('toplanti:hid:'+code,[...hidOf(code)].filter(x=>x!==id));paint(true)})}
-  /* 💨 herkesten sil (2026-12-08j, kullanıcı: “mesaj partiküllerine ayrılıp yok olsun”): balon soldan sağa silinirken silinen kenardan
-     tozlar kopup sağ yukarı uçar (balonun renginden + yazı renginden), sonra mesaj gerçekten silinir. Hareket azaltılmışsa hemen siler. */
-  function dust(el,done){const r=el?.getBoundingClientRect();if(!r||!r.width||RM()){done();return}
-    const cs=getComputedStyle(el),tr=x=>!x||/rgba\([^)]*,\s*0\)|transparent/.test(x),bg=tr(cs.backgroundColor)?'#5b6070':cs.backgroundColor,fg=cs.color||'#fff',pad=120,dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad*2;
-    const cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
-    Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);
-    const P=[],T0=performance.now(),WIPE=Math.min(1100,520+r.width*1.6),st=r.width*r.height>40000?4:3,rad=Math.min(18,r.height/2);let col=0;
-    const inside=(x,y)=>{const dx=x<rad?rad-x:x>r.width-rad?x-(r.width-rad):0,dy=y<rad?rad-y:y>r.height-rad?y-(r.height-rad):0;return dx*dx+dy*dy<=rad*rad};
-    el.style.willChange='mask-image';
-    const f=now=>{const t=now-T0,p=Math.min(1,t/WIPE),fx=p*r.width;
-      el.style.webkitMaskImage=el.style.maskImage=`linear-gradient(90deg,transparent ${fx-2}px,#000 ${fx+14}px)`;
-      for(;col<=fx&&col<r.width;col+=st)for(let y=0;y<r.height;y+=st){if(!inside(col,y)||Math.random()<.25)continue;
-        P.push({x:col+pad,y:y+pad,vx:40+Math.random()*90,vy:-(30+Math.random()*90),a:1,s:st*(.6+Math.random()*.6),l:.6+Math.random()*.7,w:Math.random()*6.28,c:Math.random()<.22?fg:bg})}
-      c.clearRect(0,0,W,H);const dt=1/60;let live=0;
-      for(const q of P){if(q.a<=0)continue;live++;q.w+=dt*6;q.vx+=Math.sin(q.w)*8;q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;c.globalAlpha=Math.max(0,q.a);c.fillStyle=q.c;c.fillRect(q.x,q.y,q.s,q.s)}
-      if(p<1||live){requestAnimationFrame(f);if(p>=1&&!el._done){el._done=1;el.style.visibility='hidden';done()}}else{cv.remove();if(!el._done){el._done=1;done()}}};
-    requestAnimationFrame(f)}
-  /* 🗑 silme animasyonları (2026-12-09, kullanıcı: “mesaj silme için 5 yeni animasyon, mesela yanma”): toz (dust) + yanma, parçalanma,
-     erime, girdap, TV kapanışı; HER SİLMEDE RASTGELE (2026-12-10, kullanıcı: “random gelecek, seçili olmayacak”) — seçim yok; 2026-12-12 sonrası mesaj kimliğinden (`fxOf`).
-     Hepsi transform/opacity/mask + tek tuval; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
-  /* 2026-12-12 (kullanıcı şikâyeti: “gereksiz silme animasyonları yerine yanma, yok olma tarzı daha entelektüel şeyler”):
-     kayma/sönme/katlanma SİLİNDİ. 2026-12-21b (kullanıcı: “yok oluş ve yanma dışındakileri kaldır”): kül, buhar, tv (ve ortak `dissolve`) SİLİNDİ → sadece toz (yok oluş) + yanma (Zippo ile).
-     Efekt mesaj kimliğinden seçilir (`fxOf`) → silen ve karşı taraf AYNI efekti görür (sunucuya ek alan yazmadan). */
-  const DFX=['toz','yanma'];const DJ=new Map();
-  const fxOf=id=>{let h=2166136261;for(const ch of String(id))h=Math.imul(h^ch.charCodeAt(0),16777619);return DFX[(h>>>0)%DFX.length]};
+  /* 🗑 silme animasyonu TEK: yanma (2026-12-22, kullanıcı: “tek silme animasyonu yakarak olsun”) — mesaj sahibinin Zippo'su (zippo.js) gelir, balonu tutuşturur, `burn` yakar.
+     Toz (dust) ve kimlikten seçim (fxOf) SİLİNDİ. Tek tuval + mask; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
+  const DJ=new Map();
   function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.classList.add('ch-fxc');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
   /* yanma (2026-12-21, Zippo ile): ateş alevin değdiği noktadan (o.ix, alt kenar) elips hâlinde yayılır — yanlara daha hızlı, yukarı doğru; kenarda kor çizgisi */
-  function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1600,900+r.height*5+r.width*.5),T0=performance.now(),P=[];let hid=0;
+  function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1600,900+r.height*5+r.width*.5),T0=performance.now(),P=[],C1=o.F?.[2][1]||'#ff7a2f',C2=o.F?.[2][2]||'#ffd23f';let hid=0; /* o.F: çakmağın alev rengi */
     const rad=Math.min(18,r.height/2),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ix=(o.ix??.5)*r.width,cy=r.height+6,RY=r.height+16,RX=Math.max(Math.max(ix,r.width-ix)+26,RY*2.2);
     const edge=(x,t)=>Math.sin(x*.09+t*.006)*3.2+Math.sin(x*.31-t*.011)*1.8+Math.sin(x*.023+1.7)*4;
     const f=now=>{const t=now-T0,p=Math.min(1,t/D),e=ease(p),ry=Math.max(.01,e*RY),rx=Math.max(.01,e*RX),fade=Math.min(1,(1-p)/.18),k=Math.max(0,(ry-2)/(ry+7))*100;
@@ -1017,57 +995,17 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       if(p<1){c.save();c.beginPath();c.roundRect(pad-2,pad-2,r.width+4,r.height+4,rad+2);c.clip();c.globalAlpha=fade;const wb=Math.min(1,ry/12),pts=[];
         c.beginPath();for(let a=0;a<=40;a++){const th=Math.PI+a/40*Math.PI,x=ix+Math.cos(th)*rx,y=cy+Math.sin(th)*ry+edge(x,t)*wb;c.lineTo(pad+x,pad+y);if(x>0&&x<r.width&&y>0&&y<r.height)pts.push([pad+x,pad+y])}
         /* düz 2B (2026-12-21b): parlama/gölge yok — koyu yanık kenar + turuncu bant + sarı iç çizgi */
-        c.lineCap='round';c.lineJoin='round';c.strokeStyle='#3a2a22';c.lineWidth=8;c.stroke();c.strokeStyle='#ff7a2f';c.lineWidth=4.5;c.stroke();c.strokeStyle='#ffd23f';c.lineWidth=1.8;c.stroke();c.restore();
+        c.lineCap='round';c.lineJoin='round';c.strokeStyle='#3a2a22';c.lineWidth=8;c.stroke();c.strokeStyle=C1;c.lineWidth=4.5;c.stroke();c.strokeStyle=C2;c.lineWidth=1.8;c.stroke();c.restore();
         if(pts.length)for(let i=0,n=Math.round(3*fade+.4);i<n;i++){const [x,y]=pts[Math.random()*pts.length|0];P.push({x,y,vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.5+Math.random()*.6,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
       const dt=1/60;let live=0;c.globalCompositeOperation='source-over';
       for(const q of P){if(q.a<=0)continue;live++;q.vy-=(q.k==='s'?30:60)*dt;q.vx+=(Math.random()-.5)*30*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;const a=Math.max(0,q.a);
         if(q.k==='s'){c.fillStyle=`rgba(140,145,155,${(a*.35).toFixed(3)})`;c.beginPath();c.arc(q.x,q.y,q.s*2.2+(1-a)*6,0,6.28);c.fill()}
-        else{c.fillStyle=a>.55?'#ffd23f':'#ff7a2f';c.beginPath();c.arc(q.x,q.y,q.s*(.45+a*.55),0,6.28);c.fill()}}
+        else{c.fillStyle=a>.55?C2:C1;c.beginPath();c.arc(q.x,q.y,q.s*(.45+a*.55),0,6.28);c.fill()}}
       if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
       if(p<1||live)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
-  /* Zippo (2026-12-21, kullanıcı: “yanma animasyonuna zippo ekle, zippoyla yakalım”): yanma efektinden önce düz çizim bir Zippo
-     balonun altına süzülür → kapak çınlayarak açılır → çark döner, kıvılcım, alev → yükselip balonun alt kenarını yalar (go() = ateş burada başlar)
-     → çekilir, kapak kapanınca alev söner, aşağı süzülüp kaybolur. Hepsi kendi tuvalinde (fxCanvas), ses notify.js Bil.zippo. ~0,8 sn sonra tutuşur. */
-  /* 2026-12-21b (kullanıcı: “çok gerçekçi, 2D ortamımıza uysun”): düz (flat) çizim — degrade, gölge, parlama YOK; iki ton çelik + tek açık şerit,
-     alev iki düz damla (turuncu dış, sarı iç), sq = basılınca ezilme/uzama (çizgi film esnemesi) */
-  function zipDraw(c,x,y,lid,wh,fl,t,lean,sq=0){const W=26,BH=30,LH=14,CH=11,x0=x-W/2,top=y-BH,S1='#c3cad3',S2='#9ea7b3',S3='#7d8794',HO='#4a5260';
-    c.save();c.translate(x,y);c.scale(1+sq*.12,1-sq*.12);c.translate(-x,-y);
-    if(lid>.05){const cx0=x-9;c.fillStyle=S2;c.beginPath();c.roundRect(cx0,top-CH,18,CH+2,[3,3,0,0]);c.fill();
-      c.fillStyle=HO;for(let rw=0;rw<2;rw++)for(let i=0;i<4;i++){c.beginPath();c.arc(cx0+3+i*4,top-CH+3.4+rw*4,1.2,0,6.28);c.fill()}
-      const wx=x+5.5,wy=top-CH-1.5;c.fillStyle=HO;c.beginPath();c.arc(wx,wy,3.6,0,6.28);c.fill();c.fillStyle=S1;
-      for(let i=0;i<4;i++){const a=wh+i*1.571;c.beginPath();c.arc(wx+Math.cos(a)*2.3,wy+Math.sin(a)*2.3,.9,0,6.28);c.fill()}
-      c.fillStyle='#f1ead8';c.beginPath();c.roundRect(x-3.8,top-CH-3,3,3.4,1);c.fill() /* fitil */}
-    c.fillStyle=S1;c.beginPath();c.roundRect(x0,top,W,BH,[2,2,6,6]);c.fill();
-    c.fillStyle=S2;c.beginPath();c.roundRect(x0+W*.68,top,W*.32,BH,[0,2,6,0]);c.fill();
-    c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.roundRect(x0+4,top+4,3,BH-10,1.5);c.fill();
-    c.save();c.translate(x0+W,top);c.rotate(lid*2.72);c.fillStyle=S1;c.beginPath();c.roundRect(-W,-LH,W,LH,[6,6,2,2]);c.fill();
-    c.fillStyle=S2;c.beginPath();c.roundRect(-W*.32,-LH,W*.32,LH,[0,6,2,0]);c.fill();c.fillStyle=S3;c.fillRect(-W,-1.5,W,1.5);c.restore();c.restore();
-    if(fl>.01){const fx=x-2.3,fy=top-CH-3,wob=Math.sin(t*.018)*.08+Math.sin(t*.041)*.05,h=24*fl*(1+wob),w=11*fl*(1-wob*.6),tx=fx+lean*h*.5+Math.sin(t*.03)*1.2;
-      const drop=(sc,col)=>{const hh=h*sc,ww=w*sc,tp=fx+(tx-fx)*sc;c.fillStyle=col;c.beginPath();c.moveTo(tp,fy-hh);
-        c.bezierCurveTo(tp+ww*.25,fy-hh*.62,fx+ww*.55,fy-hh*.42,fx+ww*.5,fy-hh*.18);c.arc(fx,fy-hh*.18,ww*.5,0,Math.PI);c.bezierCurveTo(fx-ww*.55,fy-hh*.42,tp-ww*.25,fy-hh*.62,tp,fy-hh);c.fill()};
-      drop(1,'#ff7a2f');drop(.6,'#ffd23f')}}
-  function zippo(el,ix,go){const r=el.getBoundingClientRect();if(!r.width){go();return}
-    const pad=40,padB=150,{cv,c,W,H}=fxCanvas(r,pad,padB),side=el.closest('.ch-m')?.classList.contains('me')?1:-1,bx=pad+r.width*ix,bb=pad+r.height,FH=26,BH=30,CH=11,SP=[];
-    const yTouch=bb-5+FH+CH+BH,yReady=yTouch+22,ease=k=>1-Math.pow(1-k,3),back=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
-    const snd=k=>{try{Bil?.zippo?.(k)}catch{}};let st=0,fired=0,lx=null;const T0=performance.now();
-    const f=now=>{const t=now-T0;c.clearRect(0,0,W,H);
-      /* yol: aşağıdan gelir (0–300), bekler, yükselir (560–760), çekilir (1000–1450) */
-      const kin=back(cl(t,0,320)),kup=io(cl(t,560,760)),kdn=io(cl(t,1000,1450));
-      let x=bx+side*70*(1-kin)+side*26*kdn,y=yReady+110*(1-kin);y+=(yTouch-yReady)*kup;y+=110*kdn;
-      const lean=lx==null?0:Math.max(-.6,Math.min(.6,-(x-lx)*.25));lx=x;
-      /* kapak: 300–430 açılır (hafif sekme), 1080–1180 kapanır */
-      const ko=cl(t,300,430),lid=(ko<1?ease(ko)*1.06:1-.06*Math.max(0,1-(t-430)/120))*(1-io(cl(t,1080,1180)));
-      if(t>=300&&st<1){st=1;snd('open')}if(t>=440&&st<2){st=2;snd('strike');for(let i=0;i<9;i++)SP.push({x:x+5.5,y:y-BH-CH-2,vx:(Math.random()-.75)*140,vy:-(60+Math.random()*160),a:1,l:.18+Math.random()*.2,k:Math.random()<.4})}
-      if(t>=1080&&st<3){st=3;snd('close')}
-      const fl=Math.min(cl(t,470,600),1-cl(t,1060,1110)),wh=t<440?0:t<520?(t-440)*.05:4;
-      if(t>=770&&!fired){fired=1;try{go()}catch(e){console.warn(e)}}
-      c.globalAlpha=1-cl(t,1250,1500);const sq=Math.sin(Math.PI*cl(t,300,420))*.5+Math.sin(Math.PI*cl(t,440,540))*.35-Math.sin(Math.PI*cl(t,560,700))*.3;zipDraw(c,x,y,Math.max(0,lid),wh,fl,t,lean,sq);c.globalAlpha=1;
-      for(const q of SP){if(q.a<=0)continue;q.vy+=420/60;q.x+=q.vx/60;q.y+=q.vy/60;q.a-=1/60/q.l;const a=Math.max(0,q.a);c.fillStyle=q.k?'#ff7a2f':'#ffd23f';c.beginPath();c.arc(q.x,q.y,1.6*a+.6,0,6.28);c.fill()}
-      if(t<1500)requestAnimationFrame(f);else{cv.remove();if(!fired){fired=1;go()}}};
-    requestAnimationFrame(f)}
-  function delFx(el,done,k){if(!el||RM()){done();return}if(!DFX.includes(k))k=DFX[Math.random()*DFX.length|0];let ok=0;const d=()=>{if(!ok){ok=1;done()}};
-    const zp=k==='yanma',ix=.3+Math.random()*.4;
-    try{if(zp)zippo(el,ix,()=>{try{burn(el,d,{ix})}catch(e){console.warn('silme animasyonu',e);d()}});else dust(el,d)}catch(e){console.warn('silme animasyonu',e);d()}setTimeout(d,zp?3300:2400)}
+  function delFx(el,done,u){if(!el||RM()){done();return}let ok=0;const d=()=>{if(!ok){ok=1;done()}},fire=(ix,F)=>{try{burn(el,d,{ix,F})}catch(e){console.warn('silme animasyonu',e);d()}};
+    const id=el.closest('.ch-m')?.dataset.id;u=u||room(V.code).msgs.get(id)?.u||uid;setTimeout(d,4300);
+    if(!window.Zippo){fire(.5);return}Zippo.of(u).then(Z=>{const r=el.getBoundingClientRect();if(!r.width||el._dqx){d();return}Zippo.fly(r,!!el.closest('.ch-m.me'),Z,fire)}).catch(()=>fire(.5))}
   /* efekt bitince satır yumuşakça kapanır (kullanıcı: “silme bitince yukarıdan mesaj animasyonsuz düşüyor”): satır kalkar,
      üstteki mesajlar düşerek yerine gelir (draftfx.js); ancak ondan sonra liste yeniden çizilir (aynı düzen → zıplama yok). V.dz = bu sürede çizim bekler (pointerup V.pd'yi sıfırlasa da). */
   function shut(els,done,inst){const L=V.el?.list,rs=[...new Set(els.map(e=>e?.closest?.('.ch-m')).filter(Boolean))].filter(r=>r.parentElement===L);if(!rs.length||RM()||typeof DraftFX==='undefined'){done();return}
@@ -1080,23 +1018,23 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
      Aynı anda 3'ten fazla silinen varsa efekt YOK: balonlar anında kaybolur, boşluk yumuşakça kapanır (shut inst). */
   const DQ={n:0,r:[],c:''},DQMAX=3;
   function dqEnd(code){if(DQ.n>0)return;const rs=DQ.r.splice(0);shut(rs,()=>{if(DQ.n>0)return;V.pd=0;V.dz=0;sched(code)},DQ.inst);DQ.inst=0}
-  function delAnim(code,bs,ks){bs=bs.filter(b=>b&&!b._del);if(!bs.length)return;bs.forEach(b=>b._del=1);
-    if(RM()){sched(code);return}V.pd=Date.now()+3400;V.dz=Date.now()+4000;
+  function delAnim(code,bs){bs=bs.filter(b=>b&&!b._del);if(!bs.length)return;bs.forEach(b=>b._del=1);
+    if(RM()){sched(code);return}V.pd=Date.now()+4400;V.dz=Date.now()+5000;
     if(DQ.n+bs.length>DQMAX){/* çok mesaj: yanan efektler de kesilir, hepsi anında */DQ.inst=1;for(const b of bs)DQ.r.push(b);
       for(const b of DQ.r){b._dqx=1;b.getAnimations?.().forEach(a=>a.cancel());b.style.visibility='hidden'}document.querySelectorAll('.ch-fxc').forEach(x=>x.remove());DQ.n=0;dqEnd(code);return}
-    bs.forEach((b,i)=>{DQ.n++;delFx(b,()=>{if(b._dqx)return;DQ.r.push(b);DQ.n=Math.max(0,DQ.n-1);dqEnd(code)},ks[i])})}
+    bs.forEach(b=>{DQ.n++;delFx(b,()=>{if(b._dqx)return;DQ.r.push(b);DQ.n=Math.max(0,DQ.n-1);dqEnd(code)})})}
   /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
-  function delSeen(code,ids){if(code!==V.code||RM())return;const L=V.el?.list;if(!L)return;const lr=L.getBoundingClientRect();const bs=[],ks=[];
-    for(const id of ids){const b=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`),r=b?.getBoundingClientRect();if(!r||r.bottom<lr.top||r.top>lr.bottom||b._del)continue;bs.push(b);ks.push(fxOf(id))}
-    delAnim(code,bs,ks)}
+  function delSeen(code,ids){if(code!==V.code||RM())return;const L=V.el?.list;if(!L)return;const lr=L.getBoundingClientRect();const bs=[];
+    for(const id of ids){const b=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`),r=b?.getBoundingClientRect();if(!r||r.bottom<lr.top||r.top>lr.bottom||b._del)continue;bs.push(b)}
+    delAnim(code,bs)}
   /* toplu herkesten sil: yazmalar hemen, görüntü tek seferde (delAnim) */
   function delMany(code,ids){const s=room(code);ids=ids.filter(id=>{const m=s.msgs.get(id);return m&&mine(m.u)&&!m.x});if(!ids.length)return;
-    if(code===V.code){const L=V.el?.list,bs=[],ks=[];for(const id of ids){const b=L?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b){bs.push(b);ks.push(fxOf(id))}}
+    if(code===V.code){const L=V.el?.list,bs=[];for(const id of ids){const b=L?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b)bs.push(b)}
       if(ids.length>DQMAX){bs.forEach(b=>b._del=1);if(!RM()){V.pd=Date.now()+3400;V.dz=Date.now()+4000;DQ.inst=1;DQ.r.push(...bs);bs.forEach(b=>b.style.visibility='hidden');if(!DQ.n)dqEnd(code)}}
-      else delAnim(code,bs,ks)}
+      else delAnim(code,bs)}
     ids.forEach(id=>delMsg(code,id,1))}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
-    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){delAnim(code,[b],[fxOf(id)]);delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; çizim efekt bitene kadar bekler (V.pd) */
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){delAnim(code,[b]);delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; çizim efekt bitene kadar bekler (V.pd) */
     const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))

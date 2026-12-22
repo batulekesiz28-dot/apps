@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.02',d:'22 Aralık 2026',t:'🔥 Kendi Zippo’n ve canlı balonlar',items:[
+      ['🔥','Kendi Zippo’n','Ayarlar → Kişiselleştir → Şekil → Zippo’n: 19 model (kurukafa, iskelet, aslan, kaplan, kurt, kartal arması, motor kulübü…), gövde, kazıma ve alev rengi, üstüne kendi yazın. Çakmağa dokun, yansın.'],
+      ['🗑️','Silinen mesaj yanar','Herkesten sildiğin mesajı artık hep senin çakmağın yakar. Karşı taraf da senin çakmağını görür.'],
+      ['🌌','Galaksi yerinde durur','Basılı tutarken galaksi ve kara delik artık kaymaz, tam yerinde kalır.'],
+      ['✨','Balonlar sahnenin parçası','Galaksi, ay, ateş, şimşek ve havai fişek balonun o yöne bakan kenarını aydınlatır. Kara delik balonu huni gibi uzatır, kenarından kopan toz sarmal çizerek içine düşer. Yağmur üst kenarda birikip uçlardan damlar.'],
+      ['🔎','Yazılar net','Hareketli arka planda mesaj yazıları bulanıklaşmıyor.']]},
     {v:'2026.12.22.01',d:'22 Aralık 2026',t:'🔒 Şifreli grup, çizim, yardımcı ve çok daha fazlası',items:[
       ['🔒','Şifreli gruplar','Yeni grup açarken “Şifre koy”u aç: gruba sadece şifreyi bilen girer ve mesajlar, fotoğraflar, dosyalar cihazında şifrelenip gönderilir. Şifreyi unutursan geri getirilemez. Var olan gruba da Grup bilgisi’nden konur.'],
       ['👻','Geçici sohbet','Sohbette + → Geçici: görülen mesajlar sohbetten çıkınca iki tarafta da silinir.'],

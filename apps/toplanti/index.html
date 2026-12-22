@@ -415,7 +415,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="board.css?v=20261215a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
-<link rel="stylesheet" href="look.css?v=20261212f">
+<link rel="stylesheet" href="look.css?v=20261222d">
 <link rel="stylesheet" href="trailer.css?v=20261215t1">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
@@ -438,10 +438,11 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="notify.js?v=20261222a"></script>
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212b"></script>
-<script src="lookfx.js?v=20261222a"></script>
-<script src="look.js?v=20261222a"></script>
-<script src="bubfx.js?v=20261222a"></script>
-<script src="news.js?v=20261222b"></script>
+<script src="lookfx.js?v=20261222d"></script>
+<script src="look.js?v=20261222d"></script>
+<script src="bubfx.js?v=20261222d"></script>
+<script src="zippo.js?v=20261222d"></script>
+<script src="news.js?v=20261222d"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
@@ -449,7 +450,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="kilit.js?v=20261222a"></script>
 <script src="sosyal.js?v=20261222a"></script>
 <script src="cizim.js?v=20261222a"></script>
-<script src="chat.js?v=20261222a"></script>
+<script src="chat.js?v=20261222d"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -484,7 +485,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;
-  const K='theme ui look sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv tpm vtx lkt mhs ray hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
+  const K='theme ui look zippo sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv tpm vtx lkt mhs ray hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
   let later=false;const re=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload()};
   document.addEventListener('visibilitychange',()=>{if(later)re()});
   PrefSync.start({name:'toplanti',keys:K,strip:{'toplanti:cfg':['mic','cam','spk']},
@@ -1308,7 +1309,7 @@ const SHT_MAIN=['kis','ses','gor','bil','hes'];
 /* 2026-12-13 sadeleştirme (kullanıcı: “ayarlar sade, kolay erişilebilir, herkes ne olduğunu anlasın”): her sayfanın başında tek cümle ne işe yaradığı (SHD),
    üstte “Ayar ara” (SHK anahtar kelimeleri → sekme), Ses'te uzman ayarlar kapalı “Gelişmiş ayarlar” altında (SH.adv). */
 const SHD={kis:'Renkler, arka plan, yazı tipi ve açılış animasyonu.',ses:'Mikrofonun, hoparlörün ve karşı tarafın seni nasıl duyduğu.',bil:'Mesaj ve arama gelince nasıl haber verileceği.',gor:'Kameran ve görüntü kalitesi.',ekr:'Ekranını paylaşırken akıcılık ve netlik.',alt:'Konuşulanları yazıya çevirme ve dil.',kay:'Görüşmeyi kendi bilgisayarına kaydetme.',cz:'Paylaşılan ekranın üstüne çizim.',bag:'İnternet bağlantısı ve sunucu ayarları.',hes:'Adın, fotoğrafın, durumun ve giriş/çıkış.',eng:'Engellediğin kişiler.',yed:'Sohbetlerini ve ayarlarını yedekleme.',stm:'Steam hesabını bağlama.',reh:'Uygulamayı adım adım tanı.'};
-const SHK={kis:'tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
+const SHK={kis:'zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
 const stFold=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function stFind(q){const n=$('.st-n');if(!n)return[];const f=stFold(q).trim(),hits=[];$$('[data-sht]',n).forEach(b=>{const k=b.dataset.sht,t=SHT.find(x=>x[0]===k),ok=!f||stFold(t[1]+' '+(SHK[k]||'')+' '+(SHD[k]||'')).includes(f);b.hidden=!ok;if(ok)hits.push(b)});
   n.classList.toggle('srch',!!f);let e=$('.st-q0',n);if(f&&!hits.length){if(!e){e=document.createElement('p');e.className='st-q0';n.append(e)}e.textContent='Sonuç yok'}else if(e)e.outerHTML='';return hits}

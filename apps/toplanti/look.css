@@ -32,16 +32,12 @@ html.lk-light .lkbg.a-yildiz::before,html.lk-light .lkbg.a-yildiz::after{filter:
 /* renk akışı */
 /* filtresiz: dönen üç yumuşak renk lekesi (eskiden 80px bulanık konik degrade — en ağır arka plandı) */
 .lkbg.a-akis::before{inset:-50%;background:radial-gradient(34% 34% at 36% 38%,var(--c1),transparent 72%),radial-gradient(34% 34% at 64% 40%,var(--c2),transparent 72%),radial-gradient(36% 36% at 50% 66%,var(--c3),transparent 72%);opacity:calc(var(--o)*.9);will-change:transform;animation:lkSpin 40s linear infinite}
-/* kabarcık + kar: 8 parça */
+/* kabarcık: 8 parça (kar 2026-12-22 lookfx.js sahnesi oldu) */
 .lkbg>i{position:absolute;bottom:-12vh;left:calc(var(--x)*1%);width:var(--s);height:var(--s);border-radius:50%;opacity:0;will-change:transform,opacity}
 .lkbg.a-kabarcik>i{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,#fff 70%,var(--c1)),color-mix(in srgb,var(--c1) 60%,transparent) 55%,transparent 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c1) 50%,transparent);animation:lkRise var(--d) linear var(--w) infinite}
-.lkbg.a-kar>i{top:-6vh;bottom:auto;background:radial-gradient(circle,var(--ink) 55%,transparent 72%);animation:lkFall var(--d) linear var(--w) infinite}
-html.lk-light .lkbg.a-kar>i{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,#9aa7c0) 55%,transparent 72%)}
 .lkbg>i:nth-child(1){--x:6;--s:34px;--d:19s;--w:-2s}.lkbg>i:nth-child(2){--x:18;--s:16px;--d:14s;--w:-9s}.lkbg>i:nth-child(3){--x:31;--s:46px;--d:24s;--w:-5s}.lkbg>i:nth-child(4){--x:44;--s:12px;--d:12s;--w:-1s}
 .lkbg>i:nth-child(5){--x:57;--s:28px;--d:20s;--w:-14s}.lkbg>i:nth-child(6){--x:69;--s:20px;--d:16s;--w:-7s}.lkbg>i:nth-child(7){--x:81;--s:40px;--d:23s;--w:-17s}.lkbg>i:nth-child(8){--x:92;--s:14px;--d:13s;--w:-4s}
-.lkbg.a-kar>i{--s:7px}.lkbg.a-kar>i:nth-child(3n){--s:4px}.lkbg.a-kar>i:nth-child(4n){--s:9px}
 @keyframes lkRise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:calc(var(--o)*1.6)}50%{transform:translate3d(24px,-60vh,0)}90%{opacity:calc(var(--o)*1.2)}100%{transform:translate3d(-14px,-120vh,0);opacity:0}}
-@keyframes lkFall{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:calc(var(--o)*2)}50%{transform:translate3d(-30px,55vh,0)}100%{transform:translate3d(20px,112vh,0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lkbg::before,.lkbg::after,.lkbg>i{animation:none!important}.lkbg>i{display:none}}
 html[data-motion=off] .lkbg::before,html[data-motion=off] .lkbg::after,html[data-motion=off] .lkbg>i{animation-play-state:paused}
 
@@ -73,7 +69,7 @@ html.lk-light .lk-cal{background:#fff}
 .lk-a{display:flex;flex-direction:column;gap:7px;padding:6px;border-radius:16px;font-size:13px;font-weight:500;color:var(--ink2);text-align:left;transition:background .15s,scale .25s var(--spring)}
 .lk-a:hover{background:var(--sf)}.lk-a:active{scale:.96}.lk-a span{padding:0 4px}
 .lk-a>.lkbg.mini{position:relative;inset:auto;z-index:auto;display:block;height:64px;border-radius:12px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);--o:.6;contain:paint}
-.lk-a>.lkbg.mini>i{bottom:-20px}.lk-a>.lkbg.a-kar>i{top:-10px}
+.lk-a>.lkbg.mini>i{bottom:-20px}
 .lkbg.a-fx>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:calc(var(--o-fx,1) * var(--lk-ao,1))}
 .lkbg.a-fx{background:transparent}
 .lk-a>.lkbg.mini.a-fx{background:var(--bg)}.lk-a>.lkbg.mini.a-fx>canvas{opacity:1}

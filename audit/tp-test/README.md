@@ -10,6 +10,7 @@
 - `node misafir.js` — misafir onayı: istek → ret → yeniden istek → onay → perde kalkar (`?gonay`, yönetici kimliğiyle).
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız).
+- `node hava.js <klasör> [kar,yagmur] [--light] [--tel] [--hold]` — kar ve yağmur sahnesi: sohbet görüntüsü, kare süresi, konsol hatası.
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
 
 Ortak kurulum `h.js` (tek kişi, sahte sinyal) ve `two.js` (iki kişi). Firebase'e erişim gerekmez. Yeni Firestore özelliği kullanırsan (`where`, `arrayUnion`…) `fakefs.js`'e de ekle. Çıktıda ✗ olan satır = hata.

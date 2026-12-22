@@ -493,7 +493,7 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
    üstündeki cam (%34, dokununca Ray kuralıyla %56) + düz alt menü sahneyi örtüyordu. Telefonda cam ince, alt menü yarı saydam; yazı okunsun diye hafif gölge.
    backdrop-filter YOK (hareketli zeminde takılma yapar — ek 67). */
 @media (max-width:760px){
-  html.ph-z.lk-anim .sb::before,html.ph-z.lk-anim.ray .sb.ryo::before{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+  html.ph-z.lk-anim .sb::before,html.ph-z.lk-anim.ray .sb.ryo::before{background:color-mix(in srgb,var(--bg) 12%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none/* bulanık cam kar/yağmur tanelerini yutuyordu */}
   html.ph-z.lk-anim .sb-bn{background:color-mix(in srgb,var(--bg) 62%,transparent);border-top-color:color-mix(in srgb,var(--ink) 8%,transparent)}
   html.ph-z.lk-anim .sb-in{background:color-mix(in srgb,var(--bg) 18%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
   html.ph-z.lk-anim:not(.lk-light) .sb :is(.sb-ti,.sb-r,.sb-in,.sb-bn) :is(b,span,small,p,h3,div:not(:has(*))){text-shadow:0 1px 3px rgba(0,0,0,.55)}

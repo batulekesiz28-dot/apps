@@ -9,20 +9,20 @@ const Look=(()=>{
   const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
   const PRE=[['gece','Gece','#0B0C10','#7AA2FF'],['okyanus','Okyanus','#06121C','#4FC3F7'],['orman','Orman','#07130D','#3DDC84'],['lav','Lav','#170B08','#FF7A59'],
     ['mor','Mor','#0F0A1A','#B794FF'],['gul','Gül','#170A12','#FF7EB6'],['altin','Altın','#13100A','#F5C451'],['amoled','Simsiyah','#000000','#E9E9EE']];
-  const ANIM=[['','Sade'],['aurora','Kutup ışığı'],['yildiz','Yıldızlar'],['dalga','Dalga'],['kabarcik','Kabarcık'],['akis','Renk akışı'],['kar','Kar']];
+  const ANIM=[['','Sade'],['aurora','Kutup ışığı'],['yildiz','Yıldızlar'],['dalga','Dalga'],['kabarcik','Kabarcık'],['akis','Renk akışı']];
   /* çizimli (canvas) arka planlar — lookfx.js; fareyle etkileşenler 🖱 */
   const FX=[['galaksi','Galaksi'],['warp','Işık hızı'],['ag','Takımyıldız ağı'],
     /* 2026-12-12 yeni sahneler */['okyanus','Okyanus'],['sehir','Gece şehri'],['bulut','Bulutlar'],['ates','Kamp ateşi'],['sonbahar','Sonbahar'],['lav','Lav lambası'],
     /* 2026-12-10 yeni sahneler (lookfx.js) */['kuzey','Kuzey ışıkları'],['karadelik','Kara delik'],['nebula','Bulutsu'],['kayan','Kayan yıldızlar'],['havai','Havai fişek'],['denizanasi','Denizanası'],['koi','Koi gölü'],['kristal','Kristal'],
     ['akim','Rüzgâr akımı'],['ipek','İpek dalgalar'],['retro','Retro ufuk'],
-    ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['camda','Yağmurlu cam'],['bocek','Ateş böcekleri'],
+    ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['kar','Kar'],['yagmur','Yağmur'],['camda','Yağmurlu cam'],['bocek','Ateş böcekleri'],
     /* 2026-12-12b sade + etkileşimli */['izgara','Nokta ızgarası'],['pusula','Pusula'],['zen','Zen bahçesi'],['halka','Halkalar'],['kure','Yüzen küreler'],
     /* 2026-12-12b evren (galaksi tarzı, ayrıntılı) */['sarmal','Sarmal gökada'],['carpisma','Gökada çarpışması'],['kuasar','Kuasar'],['kume','Yıldız kümesi'],['yorunge','Gezegenler']];
   /* 2026-12-12b (kullanıcı: “arka planları kategorile, alt alta koy, EVREN SADE gibi etiketlerle”): seçici kategori kategori, alt alta.
      Her anahtar (FX + ANIM) bir kategoride olmalı — yeni sahne eklerken buraya da ekle (eklenmezse son kategoriye düşer). */
   const CATS=[['EVREN',['galaksi','sarmal','carpisma','kuasar','kume','yorunge','karadelik','nebula','warp','ag','kayan']],
-    ['SADE',['','izgara','pusula','zen','halka','kure','aurora','dalga','akis','yildiz','kabarcik','kar']],
-    ['DOĞA',['okyanus','bulut','kuzey','sonbahar','sakura','koi','denizanasi','camda','yagmur','ates','bocek']],
+    ['SADE',['','izgara','pusula','zen','halka','kure','aurora','dalga','akis','yildiz','kabarcik']],
+    ['DOĞA',['okyanus','bulut','kuzey','sonbahar','sakura','koi','denizanasi','kar','yagmur','camda','ates','bocek']],
     ['ŞEHİR VE NEON',['sehir','retro','havai','matrix']],
     ['SOYUT',['lav','kristal','akiskan','akim','ipek','bokeh']]];
   /* yazı tipi, köşeler, düğme ve balon stili (2026-12-07) — yazı tipleri Google Fonts'tan sadece seçilince iner (Türkçe harfli olanlar) */
@@ -111,15 +111,15 @@ const Look=(()=>{
   const MXD={ag:1,koi:1,izgara:1,pusula:1,zen:1,halka:1,kure:1},mxOn=()=>MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
   const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn(),bl:cfg.ab||0}); /* bl: bulanıkken tuval düşük çözünürlükte çizilir (zaten bulanık görünecek → çok daha az iş) */
   function bgLayer(){let l=$('#lkbg');if(!cfg.anim){FXH?.stop();FXH=null;l?.remove();return}if(!l){l=document.createElement('div');l.id='lkbg';l.setAttribute('aria-hidden','true');document.body.prepend(l)}
-    const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik'||cfg.anim==='kar',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
+    const mo=document.documentElement.dataset.motion||'',pt=cfg.anim==='kabarcik',key=cfg.anim+'|'+mo+(pt?'|'+(cfg.ad??1)+'|'+(cfg.as??1):'');
     if(l.dataset.a!==key){l.dataset.a=key;FXH?.stop();FXH=null;
       if(isFx(cfg.anim)){l.className='lkbg a-fx';l.innerHTML='<canvas></canvas><b class="lk-scr"></b>';const cv=l.firstChild;cv.style.setProperty('--o-fx',LookFX.op(cfg.anim));FXH=LookFX.mount(cv,cfg.anim,fxo())}
       else{l.className='lkbg a-'+cfg.anim;l.innerHTML=(cfg.anim==='foto'?'<i class="lk-ph"></i>':pt?parts(cfg.anim):'')+'<b class="lk-hz"></b><b class="lk-scr"></b>'}}
     if(cfg.anim==='foto'){const ph=l.querySelector('.lk-ph'),u=bgImg();if(ph&&ph._u!==u){ph._u=u;ph.style.backgroundImage=u?`url("${u}")`:''}}
     else if(FXH){FXH.set(fxo());LookFX.kick()}}
-  /* kar / kabarcık: tane sayısı yoğunluğa, hız ayara göre (rastgele yer, boy, süre) */
+  /* kabarcık: tane sayısı yoğunluğa, hız ayara göre (rastgele yer, boy, süre) */
   function parts(a){const n=Math.round(10*(cfg.ad??1)),sp=cfg.as??1,R=Math.random;let h='';
-    for(let i=0;i<n;i++){const d=(a==='kar'?11+R()*12:12+R()*13)/sp,s=a==='kar'?3+R()*7:12+R()*36;h+=`<i style="--x:${(R()*98).toFixed(1)};--s:${s.toFixed(0)}px;--d:${d.toFixed(1)}s;--w:${(-R()*d).toFixed(1)}s"></i>`}return h}
+    for(let i=0;i<n;i++){const d=(12+R()*13)/sp,s=12+R()*36;h+=`<i style="--x:${(R()*98).toFixed(1)};--s:${s.toFixed(0)}px;--d:${d.toFixed(1)}s;--w:${(-R()*d).toFixed(1)}s"></i>`}return h}
   /* arka plana tıkla → sahne tepki verir (çizimli: LookFX.burst, sade olanlar: dalga halkası). Düğme, yazı, mesaj vb. üstünde değil. */
   /* Tıkla / basılı tut — her yerde (sohbetin boşlukları dahil). Yazının, düğmenin, balonun ÜSTÜNDE çalışmaz (tıklama/seçme bozulmasın);
      efekt bir kare sonra başlar → tıklamayı asla geciktirmez. Kısa dokunuş = patlama; basılı tut = imlecin altında enerji dolar
@@ -214,7 +214,7 @@ const Look=(()=>{
   const favs=()=>{try{const a=JSON.parse(localStorage.getItem('toplanti:bgfav')||'[]');return Array.isArray(a)?a:[]}catch{return[]}};
   const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
   const aBtn=([k,n],fx)=>{const f=favs().includes(k);return`<div class="lk-aw${f?' fav':''}" data-fk="${k}">${aBtn0([k,n],fx)}<button type="button" class="lk-fv" data-lk="fav" data-v="${k}" aria-pressed="${f}" aria-label="${n}: ${f?'favorilerden çıkar':'favorilere ekle'}" data-tip="${f?'Favorilerden çıkar':'Favorilere ekle'}">${STAR}</button></div>`};
-  const aBtn0=([k,n],fx)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'||k==='kar'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
+  const aBtn0=([k,n],fx)=>`<button type="button" class="lk-a${cfg.anim===k?' on':''}" data-lk="anim" data-v="${k}" aria-pressed="${cfg.anim===k}">${fx?`<i class="lkbg mini a-fx"><canvas data-fx="${k}"></canvas></i>`:`<i class="lkbg mini a-${k||'yok'}">${k==='kabarcik'?'<i></i><i></i><i></i><i></i>':''}</i>`}<span>${n}</span></button>`;
   /* 📷 kendi fotoğrafın arka plan (2026-12-12, kullanıcı: “dışarıdan istediğimiz fotoğrafı arka plan yap”): cihazda kalır (toplanti:bgimg, en çok 1920 px JPEG),
      cfg.anim='foto'. Belirginlik/bulanıklık/yazı zemini ayarları aynen çalışır; hareket açıksa çok yavaş yakınlaşıp kayar (Ken Burns). */
   const bgImg=()=>{try{return localStorage.getItem('toplanti:bgimg')||''}catch{return''}};
@@ -360,7 +360,7 @@ const Look=(()=>{
       <label><span>Yazı zemini</span><input type="range" data-lk="rp" min="0" max="1" step="0.02" value="${cfg.rp??.5}" aria-label="Yazıların arkasındaki buzlu zemin"></label>
       <label><span>Bulanıklık</span><input type="range" data-lk="ab" min="0" max="24" step="1" value="${cfg.ab??0}" aria-label="Arka planın bulanıklığı"></label>
       <label><span>Yoğunluk</span><input type="range" data-lk="ad" min="0.3" max="2" step="0.05" value="${cfg.ad??1}" aria-label="Arka planın yoğunluğu"></label>
-      ${isFx(cfg.anim)||cfg.anim==='kar'||cfg.anim==='kabarcik'?`<label><span>Hız</span><input type="range" data-lk="as" min="0.2" max="2.5" step="0.05" value="${cfg.as??1}" aria-label="Arka planın hızı"></label>`:''}
+      ${isFx(cfg.anim)||cfg.anim==='kabarcik'?`<label><span>Hız</span><input type="range" data-lk="as" min="0.2" max="2.5" step="0.05" value="${cfg.as??1}" aria-label="Arka planın hızı"></label>`:''}
       ${isFx(cfg.anim)?`<div class="lk-tg"><span>İmleci takip etsin<small>Tıklama her zaman çalışır: boş bir yere tıkla, sahne tepki versin</small></span><button type="button" class="sw" role="switch" data-lk="amx" aria-checked="${mxOn()}" aria-label="İmleci takip etsin"></button></div>`:''}
       <div class="lk-tg"><span>Balonlar tepki versin<small>Mesaj balonları arka plana göre hareket eder: yağmur çarpar, kara delik çeker, rüzgâr sallar</small></span><button type="button" class="sw" role="switch" data-lk="bfx" aria-checked="${cfg.bfx!==false}" aria-label="Balonlar arka plana tepki versin"></button></div>
       ${favs().includes(cfg.anim)?'<small class="lk-fvh">★ Favorin — bu ayarlar onunla birlikte saklanır</small>':''}
@@ -370,7 +370,7 @@ const Look=(()=>{
   const secPack=()=>`<div class="lk-pk">${PACKS.map(([k,n,o])=>{const P=PRE.find(x=>x[0]===(o.p||cfg.p))||pre(),on=['ff','rd','bs','bb'].every(x=>(cfg[x]||'')===(o[x]||''))&&(!o.anim||cfg.anim===o.anim);
       return`<button type="button" class="lk-pc${on?' on':''}" data-lk="pack" data-v="${k}" aria-pressed="${on}" style="--tb:${P[2]};--ta:${P[3]};font-family:${pvf(fam(o.ff))}var(--fontT)" data-rd="${o.rd||''}" data-bs="${o.bs||''}"><i><b>Aa</b><em></em></i><span>${n}</span></button>`}).join('')}</div>`;
   /* önizlemenin arkasında seçili hareketli arka plan (canlı) — “sohbetlerinin arkasında böyle görünür” */
-  const pvBg=()=>!cfg.anim?'':`<div class="lk-pvbg" style="opacity:${cfg.ao??1}">${cfg.anim==='foto'?`<div class="lkbg a-foto"><i class="lk-ph" style="background-image:url('${bgImg()}')"></i></div>`:isFx(cfg.anim)?`<canvas data-fx="${cfg.anim}"></canvas>`:`<div class="lkbg a-${cfg.anim}">${cfg.anim==='kar'||cfg.anim==='kabarcik'?parts(cfg.anim):''}</div>`}</div>`;
+  const pvBg=()=>!cfg.anim?'':`<div class="lk-pvbg" style="opacity:${cfg.ao??1}">${cfg.anim==='foto'?`<div class="lkbg a-foto"><i class="lk-ph" style="background-image:url('${bgImg()}')"></i></div>`:isFx(cfg.anim)?`<canvas data-fx="${cfg.anim}"></canvas>`:`<div class="lkbg a-${cfg.anim}">${cfg.anim==='kabarcik'?parts(cfg.anim):''}</div>`}</div>`;
   /* her bölümün altındaki küçük canlı örnek: ayar değişince hemen görünür */
   const mini=(note='')=>`<div class="lk-mini" aria-hidden="true">${pvBg()}<p class="lk-pvb">Akşam görüşelim mi? 🎮</p><p class="lk-pvb me">Olur, 9'da arıyorum!</p><span class="btn pri sm">Katıl</span>${note?`<small>${note}</small>`:''}</div>`;
   const how=(w,t)=>`<p class="lk-how"><b>${w}</b> ${t}</p>`;

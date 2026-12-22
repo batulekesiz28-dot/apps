@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.04',d:'22 Aralık 2026',t:'❄️ Kar ve yağmur baştan yapıldı',items:[
+      ['❄️','Gerçek kar','Taneler artık yuvarlak nokta değil: uzaktakiler ince ve sık, yakındakiler iri ve bulanık, esintiyle birlikte savruluyor. Arkada sisli bir çam ormanı var.'],
+      ['🧤','Balonda biriken kar','Her tane düştüğü yeri yükseltir. Fareyle üstünden geç, karı süpür. Boş bir yere basılı tut, tipi çıksın.'],
+      ['🌧️','Gerçek yağmur','Damlalar ince ışık izleri gibi yağıyor, ıslak yerde halkalar açılıyor. Su balonun kenarından dolanıp altta sallanıyor, sonra damlıyor.'],
+      ['📱','Telefonda daha net','Sohbet listesinin arkasındaki kar ve yağmur artık bulanıklaşmıyor.']]},
     {v:'2026.12.22.03',d:'22 Aralık 2026',t:'👻 Geçici sohbet Instagram’daki gibi',items:[
       ['👻','Kapatınca hepsi yok olur','Geçici sohbet açılınca boş, karanlık bir ekran gelir. Kapattığın an orada yazılanların hepsi iki tarafta da silinir, eski sohbetin geri gelir.'],
       ['☝️','Yukarı çek','Telefonda sohbetin en altındayken yukarı çek, halka dolunca bırak: geçici sohbet açılır ya da kapanır.'],

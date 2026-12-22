@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-22 (Toplantı: geçici sohbet Instagram gibi, küçük Zippo; ek 112)
-**Son commit:** Toplantı — geçici sohbet ayrı boş ekran, kapatınca hepsi iki tarafta silinir, telefonda yukarı çek; Zippo küçük ve ortadan yakar. Harita ek 112.
+**Son güncelleme:** 2026-12-22 (Toplantı: gerçekçi kar ve yağmur; ek 113)
+**Son commit:** Toplantı — kar ve yağmur baştan (derinlik, esinti, ışık), balonda biriken/süpürülen kar, kenardan akıp damlayan su; telefon listesinde bulanık cam kalktı. Harita ek 113, test `audit/tp-test/hava.js`.
+- **Açık:** Gerçek telefonda denenmedi.
+**Önceki commit:** Toplantı — geçici sohbet ayrı boş ekran, kapatınca hepsi iki tarafta silinir, telefonda yukarı çek; Zippo küçük ve ortadan yakar. Harita ek 112.
 - **Açık:** Gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kişisel Zippo (19 model, renk, yazı), tek silme efekti yakma, basılı tutunca sahne sabit, balonlar ışık/kütle/dalga ile sahnenin parçası, yazılar net. Harita ek 111.
 - **Açık:** Gerçek telefonda denenmedi (canlıda).
@@ -15,7 +17,6 @@
 **Önceki commit:** Dudak — 10 hazır Türkçe ifade, kişisel görsel örnekler ve İngilizce aday sıralama. Ölçümler apps/dudak/CLAUDE.md içinde.
 - **Açık:** Liste dışı sözcükler karışabilir. Serbest Türkçe için mikrofon gerekir. Gerçek kullanıcı kamerası ve mikrofonu ölçülmedi.
 **Önceki commit:** Dudak — konuşurken görüntü işleme, hızlı algılama, kişisel düzeltmeler. Telefon ve bilgisayar 100. Ölçümler apps/dudak/CLAUDE.md içinde.
-**Önceki commit:** Toplantı — uzay çekimi sadece basılı tutunca, uç daha çok uzuyor (ek 109d).
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

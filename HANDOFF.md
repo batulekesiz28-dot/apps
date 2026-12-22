@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-22 (Toplantı: titreme, önizleme boyu, sade iniş, görüşme yükü; ek 115)
-**Son commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu (su/kar da balonla iner), ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
+**Son güncelleme:** 2026-12-23 (Dudak, kararsız okumalar)
+**Son commit:** Dudak — 517 kliple Hazır TR, konuşma hızına göre eşleştirme ve yeni örnekle bekleyen kişisel sözleri tekrar deneme. 192 klipte kararsız 38 → 27, yanlış 5 → 2. Ayrıntılar apps/dudak/CLAUDE.md içinde.
+- **Açık:** Hazır TR 10 ifadeyle sınırlı. Ayrı 240 klipte kararsız 56 → 41, yanlış 3 → 4. Gerçek kullanıcı kamerası denenmedi.
+**Önceki commit:** Toplantı — dokunulmayan balon kıpırdamaz, sosyal medya önizlemesi sürükleyip büyütülür (boy hatırlanır, tam ekran), silince dümdüz iniş + hava balonu (su/kar da balonla iner), ses parıltısı görüşmede ~%60 daha az iş. Harita ek 115, testler `titreme/onizleme/inis/acilis/iz.js`.
 - **Açık:** Gerçek Reddit/Instagram/TikTok gömmesi ve gerçek telefon denenmedi. `duman.js tel` “katıl formu”, `sikayet-en.js` çeviri adımı ve `audit/toplanti.js` “Bekleme odasından girilemiyor” önceden de kırmızı.
 **Önceki commit:** Akıcılık — Toplantı'da canlı arka plan telefonda ayrı iş parçacığında, sohbet listesi parça parça çizilir, efekt hızı kendini ayarlar; hub galaksisi telefonda daha ucuz. Harita ek 114, ölçüm `audit/tp-test/perf-tel.js`, test `akici.js`.
 - **Açık:** Gerçek telefonda denenmedi (4× yavaşlatılmış tarayıcıda ölçüldü).
@@ -16,8 +18,6 @@
 - **Açık:** Gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kişisel Zippo (19 model, renk, yazı), tek silme efekti yakma, basılı tutunca sahne sabit, balonlar ışık/kütle/dalga ile sahnenin parçası, yazılar net. Harita ek 111.
 - **Açık:** Gerçek telefonda denenmedi (canlıda).
-**Önceki commit:** Toplantı — şifreli grup, geçici sohbet, çizim, yardımcı, toplu mesaj, favori/sosyal video, arka planı izle, yağmurlu cam, bildirimden yanıt; + menüsü ve profil kartı yenilendi. Harita ek 110.
-- **Açık:** TikTok/Instagram gömmeleri ve bildirimden yanıt gerçek ağda/telefonda denenmedi (bulutta kapalı). Şifreli grubun aramaları ayrıca şifreli değil. Gerçek WhatsApp tarzı bildirim için Android sarmalayıcı (FCM + MessagingStyle) gerekir — yapılmadı.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

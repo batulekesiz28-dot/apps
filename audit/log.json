@@ -13634,5 +13634,34 @@
     "fix": "Su ve kar artık balonla aynı anda iniyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T00:13:51+03:00",
+  "change": "Dudak artık farklı hızlarda söylediğin ifadeleri daha iyi eşleştiriyor. Bir kelime öğrettiğinde aynı oturumda soru işareti kalan kişisel okumaları tekrar deniyor.",
+  "scores": {
+   "Dudak telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Dudak bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Konuşma hızı değişince çok sayıda kelime soru işareti olarak kalıyordu.",
+    "fix": "Hareketler farklı hızlarda karşılaştırılıyor. Hazır TR için 517 örnek kullanıldı. 192 klipte kararsız sonuçlar 38’den 27’ye indi."
+   },
+   {
+    "app": "dudak",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Hazır TR yalnızca 10 ifadeyi tanır. Ayrı 240 klipte kararsız sonuçlar 56’dan 41’e inerken yanlışlar 3’ten 4’e çıktı. Gerçek kullanıcı kamerası denenmedi."
+   }
+  ]
  }
 ]

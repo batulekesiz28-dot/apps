@@ -115,8 +115,8 @@ async function check(){
       assert.equal(await page.innerText('#go'),'Başlat');
       assert.match(await page.innerText('#modeHint'),/afiyet olsun/);
       const test=await page.evaluate(async()=>{
-        const {vector,match}=await import('./phrases.mjs');
-        const {phrases:tr}=await (await fetch('./tr.json')).json();
+        const {vector,match}=await import('./phrases.mjs?v=4');
+        const {phrases:tr}=await (await fetch('./tr.json?v=4')).json();
         const v=vector(Float32Array.from({length:768*7},(_,i)=>Math.sin(i)));
         const inverse=vector(Float32Array.from({length:768*7},(_,i)=>-Math.sin(i)));
         const words=[{text:'a',vectors:[v,v]},{text:'b',vectors:[inverse,inverse]}];
@@ -142,6 +142,46 @@ async function check(){
         return [encode('i a'),r.text,r.alternatives[0],r.weak];
       });
       assert.deepEqual(rerank,[[50256,1,2,3,4],'b','a',true]);
+      /* Aynı hareketi iki farklı ifadeye öğretince karar verme.
+         Düzeltmeden sonra yalnız açıkta kalan örnek yeniden çözülür. */
+      await page.click('[data-mode=s]');
+      await page.click('[data-reader=mine]');
+      await page.evaluate(async()=>{
+        const {S,retune,renderAll}=__dudak;
+        const {vector}=await import('./phrases.mjs?v=4');
+        const sample=i=>vector(Float32Array.from({length:768*8},(_,j)=>i*Math.cos(j)));
+        const q=n=>Array.from({length:10},()=>Array(19).fill(n));
+        S.log=[];renderAll();S.fl={detectForVideo:()=>({})};
+        S.words=['evet','hayır'].map((text,i)=>({text,id:String(i),s:[q(1),q(2)],vectors:[sample(1),sample(1)]}));
+        retune();
+        window.Worker=class{
+          postMessage(msg){
+            if(msg==='reset')return;
+            const data=msg.load?{ready:true,streaming:true}:{sample:sample(msg.t0===100?1:-1),t0:msg.t0};
+            queueMicrotask(()=>this.onmessage({data}));
+          }
+          terminate(){}
+        };
+        window.trial=async t=>{
+          const v=await import('./vision.js?v=3');
+          const frame=document.createElement('canvas');
+          frame.width=frame.height=frame.videoWidth=frame.videoHeight=88;
+          const L=Array.from({length:478},()=>({x:.5,y:.5}));
+          L[33]=L[133]={x:.2,y:.1};L[263]=L[362]={x:.8,y:.1};
+          for(let j=0;j<10;j++)v.capture(frame,L,t+40*j);
+          __dudak.onSeg({t0:t,t1:t+360,q:q(t===100?4:5)});
+        };
+      });
+      await page.click('#go');
+      await page.waitForFunction(()=>__dudak.S.run);
+      await page.evaluate(async()=>{await trial(100);await trial(900)});
+      await page.waitForFunction(()=>__dudak.S.log.length===2);
+      assert.equal(await page.locator('#out .unk').count(),2);
+      await page.locator('#out .unk').last().click();
+      await page.click('[data-p="w"][data-id="1"]');
+      await page.waitForFunction(()=>__dudak.S.log[0].x==='evet',{},{timeout:5000});
+      assert.deepEqual(await page.evaluate(()=>__dudak.S.log.map(e=>[e.x,e.c])),[['evet','visual'],['hayır','me']]);
+      await page.click('#go');
       assert.deepEqual(errors,[]);
       await page.close();
       console.log(width+' px · canlı yazı, kişisel eşleşme, düzeltme ve son sözler geçti');

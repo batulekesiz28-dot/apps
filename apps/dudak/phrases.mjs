@@ -23,43 +23,111 @@ function encode(v){
 }
 function unpack(s){
   if(typeof s!=='string'||s.length!==N*4/3)return null;
-  try{return Float32Array.from(atob(s),c=>c.charCodeAt(0)-128)}catch{return null}
+  try{
+    const raw=atob(s);
+    return raw.length===N?Float32Array.from(raw,c=>c.charCodeAt(0)-128):null;
+  }catch{return null}
 }
 function mean(rows){
   const x=new Float32Array(N);
   for(const row of rows)for(let i=0;i<N;i++)x[i]+=row[i]/rows.length;
   return x;
 }
-function similarity(a,b,center){
+function classifierScore(a,b,center){
   let ab=0,aa=0,bb=0;
   for(let i=0;i<N;i++){
-    const x=a[i]-center[i],y=b[i]-center[i];
+    const x=a[i]-center[i],y=b[i];
     ab+=x*y;aa+=x*x;bb+=y*y;
   }
   return ab/Math.sqrt(aa*bb||1);
 }
-const cached=new WeakMap();
-function profile(w){
-  if(w.center){
-    if(!cached.has(w))cached.set(w,unpack(w.center));
-    return cached.get(w);
+/* Her aralığı ayrı normalize et. Böylece tek bir güçlü hareket tüm
+   ifadenin benzerliğini belirlemez. */
+function phases(v,center){
+  const x=new Float32Array(N);
+  for(let start=0;start<N;start+=D){
+    let sum=0;
+    for(let k=start;k<start+D;k++){
+      const d=v[k]-center[k];x[k]=d;sum+=d*d;
+    }
+    const scale=1/Math.sqrt(sum||1);
+    for(let k=start;k<start+D;k++)x[k]*=scale;
   }
-  if(!w.vectors)return;
-  if(cached.has(w.vectors))return cached.get(w.vectors);
-  const rows=w.vectors.map(unpack).filter(Boolean);
-  if(rows.length<2)return;
-  const centroid=mean(rows);
-  cached.set(w.vectors,centroid);
-  return centroid;
+  return x;
+}
+/* İki yönde de en iyi zaman eşleşmelerini bul. Uzak aralıkların
+   eşleşmesini cezalandır. Aynı özellikleri yeniden çıkarmak gerekmez. */
+function aligned(a,b,penalty){
+  const best=new Float32Array(BINS).fill(-2);
+  let sum=0;
+  for(let i=0;i<BINS;i++){
+    let high=-2;
+    for(let j=0;j<BINS;j++){
+      let s=0;
+      for(let k=0;k<D;k++)s+=a[i*D+k]*b[j*D+k];
+      s-=penalty*Math.abs(i-j);
+      if(s>high)high=s;
+      if(s>best[j])best[j]=s;
+    }
+    sum+=high;
+  }
+  for(const x of best)sum+=x;
+  return sum/(2*BINS);
+}
+const cache=new WeakMap();
+function dictionary(words,starter){
+  const prev=cache.get(words);
+  if(prev&&prev.starter===starter&&prev.refs.length===words.length&&
+     words.every((w,i)=>prev.refs[i]===w&&prev.samples[i]===w.vectors))return prev;
+  const groups=[];
+  for(const w of words){
+    if(starter){
+      const c=unpack(w.center),weights=unpack(w.weights);
+      if(c&&weights)groups.push({w,c,weights});
+    }else{
+      const rows=(w.vectors||[]).map(unpack).filter(Boolean);
+      if(rows.length>=2)groups.push({w,c:mean(rows),rows});
+    }
+  }
+  if(groups.length<2)return;
+  const center=mean(groups.map(g=>g.c));
+  for(const g of groups){
+    g.template=phases(g.c,center);
+    if(g.rows)g.rows=g.rows.map(row=>phases(row,center));
+  }
+  const dict={starter,groups,center,refs:words.slice(),samples:words.map(w=>w.vectors)};
+  cache.set(words,dict);
+  return dict;
+}
+function personalScore(v,g){
+  let first=-Infinity,second=-Infinity;
+  for(const example of g.rows){
+    const s=aligned(v,example,.05);
+    if(s>first){second=first;first=s}
+    else if(s>second)second=s;
+  }
+  /* İki ayrı örnek ile kelime ortalamasına eşit ağırlık ver. */
+  return (first+second)*.25+aligned(v,g.template,.04)*.5;
 }
 export function match(sample,words,starter=false){
   const v=unpack(sample);
   if(!v)return;
-  const groups=words.map(w=>({w,c:profile(w)})).filter(g=>g.c);
-  if(groups.length<2)return;
-  const center=mean(groups.map(g=>g.c));
-  const ranked=groups.map(({w,c})=>({w,score:similarity(v,c,center)})).sort((a,b)=>b.score-a.score);
+  const dict=dictionary(words,starter);
+  if(!dict)return;
+  const {groups,center}=dict;
+  const x=phases(v,center);
+  const ranked=groups.map(g=>({
+    w:g.w,score:starter?starterScore(v,x,g,center):personalScore(x,g)
+  })).sort((a,b)=>b.score-a.score);
   const best=ranked[0],gap=best.score-ranked[1].score;
-  const ok=best.score>=(starter ? .36 : .30)&&gap>=(starter ? .12 : .10);
+  const ok=starter
+    ?best.score>=.29&&gap>=.05
+    :best.score>=.40&&gap>=.055;
   return {ok,word:best.w,score:best.score,gap,ids:ranked.slice(0,3).map(r=>r.w.id)};
+}
+function starterScore(v,x,g,center){
+  /* Görüntülerin zaman uyumunu, önceden eğitilen doğrusal sınıflandırıcının
+     aynı ifade için verdiği puanla birleştir. */
+  const margin=classifierScore(v,g.weights,center);
+  return .5*aligned(x,g.template,.075)+.7*margin;
 }

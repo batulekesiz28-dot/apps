@@ -166,7 +166,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 import * as vision from "./vision.js?v=3";
-import {match} from "./phrases.mjs";
+import {match} from "./phrases.mjs?v=4";
 /* Dudak — dudak okuyucu.
    Sessiz mod: yüz MediaPipe FaceLandmarker (tarayıcıda, cihazda) → her karede ağız özellikleri (blendshape + dudak açıklığı/genişliği)
    → dudak hareketi varken bir “söyleyiş” parçası kesilir → kullanıcının öğrettiği kelimelerin örnekleriyle DTW karşılaştırma.
@@ -196,10 +196,10 @@ const vectors=new WeakMap();
 let starter;
 async function loadStarter(){
   if(!starter){
-    const r=await fetch('./tr.json');
+    const r=await fetch('./tr.json?v=4');
     if(!r.ok)throw Error('İfade listesi alınamadı');
     const {phrases}=await r.json();
-    if(!Array.isArray(phrases)||phrases.length!==10)throw Error('İfade listesi eksik');
+    if(!Array.isArray(phrases)||phrases.length!==10||phrases.some(w=>w.center?.length!==5120||w.weights?.length!==5120))throw Error('İfade listesi eksik');
     starter=phrases;
   }
 }
@@ -548,7 +548,7 @@ function onSeg(seg){
   readPersonal(seg);
 }
 function readStarter(seg,sample){
-  const hit=match(sample,starter,true);
+  const hit=match(sample,starter,true)??{ok:false,ids:[]};
   const e={t:Date.now(),m:'tr',x:hit.ok?hit.word.text:'',weak:!hit.ok||hit.score<.45};
   if(!hit.ok)e.u=1;
   e.alternatives=hit.ids.map(id=>starter.find(w=>w.id===id).text).filter(t=>t!==e.x);
@@ -568,7 +568,7 @@ function readPersonal(seg,sample){
     }
     if(!old||hit.ok){
       e.neural=true;e.k=hit.ids;
-      if(hit.ok){e.x=hit.word.text;e.w=hit.word.id;e.c='visual';e.weak=hit.gap<.16}
+      if(hit.ok){e.x=hit.word.text;e.w=hit.word.id;e.c='visual';e.weak=hit.gap<.10}
       else e.u=1;
       S.log.push(e);saveL();if(S.log.length===400)renderAll();else render(e);
       flashLive(e.x||'?',e.u?'Emin değilim · dokunup düzelt':'');
@@ -611,8 +611,41 @@ function teachEnd(done){S.teach=[];$('#prompt').hidden=true;retune();list();
   const n=resolveUnknown();toast(done?`Öğrendim ✓${n?` · bekleyen ${n} “?” çözüldü`:''}`:'Öğretme bitti.');stat('ok',listenTxt())}
 $('#prompt').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.dataset.t==='skip'){S.teach.shift();S.teach.length?teachUI():teachEnd(true)}else teachEnd(false)});
 /* yeni öğrenince bekleyen “?”leri yeniden dene */
-function resolveUnknown(){let n=0;for(const e of S.log)if(e.u&&e.q&&!e.neural){const c=classify(e.q);if(c.ok){e.x=c.r[0].w.text;e.w=c.r[0].w.id;e.c=c.conf;delete e.u;n++}}
-  if(n){saveL();renderAll()}return n}
+function resolveUnknown(){
+  let n=0;
+  const pending=[];
+  for(const e of S.log){
+    if(!e.u||!e.q)continue;
+    if(e.neural){
+      if(vectors.has(e.q))pending.push(e);
+      continue;
+    }
+    const c=classify(e.q);
+    if(c.ok){e.x=c.r[0].w.text;e.w=c.r[0].w.id;e.c=c.conf;delete e.u;n++}
+  }
+  if(n){saveL();renderAll()}
+  /* Aynı oturumdaki belirsiz görsel örnekleri yeni sözlükle tekrar dene.
+     Kullanıcının düzenlediği veya sildiği söze dokunma. */
+  const version=++retryVersion;
+  function retry(){
+    if(version!==retryVersion)return;
+    let changed=false;
+    const until=now()+5;
+    while(pending.length&&now()<until){
+      const e=pending.pop();
+      if(!e.u||!e.q||!S.log.includes(e)||S.log[PI]===e)continue;
+      const h=match(vectors.get(e.q),S.words);
+      if(!h?.ok||h.score<.48||h.gap<.11)continue;
+      e.x=h.word.text;e.w=h.word.id;e.c='visual';e.k=h.ids;e.weak=true;
+      delete e.u;changed=true;
+    }
+    if(changed){saveL();renderAll()}
+    if(pending.length)setTimeout(retry,S.run?80:12);
+  }
+  if(pending.length)setTimeout(retry,40);
+  return n;
+}
+let retryVersion=0;
 
 /* ── sesli mod (Web Speech) ── */
 async function recStart(){if(!SR)return;const r=S.rec=new SR();r.lang=S.lang;r.continuous=true;r.interimResults=true;r.maxAlternatives=4;

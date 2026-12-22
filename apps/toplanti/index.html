@@ -402,13 +402,13 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261221b">
+<link rel="stylesheet" href="chat.css?v=20261222a">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261221b">
+<link rel="stylesheet" href="people.css?v=20261222a">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -419,8 +419,8 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="trailer.css?v=20261215t1">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
-<link rel="stylesheet" href="uikit.css?v=20261221a">
-<link rel="stylesheet" href="anim.css?v=20261212a">
+<link rel="stylesheet" href="uikit.css?v=20261222a">
+<link rel="stylesheet" href="anim.css?v=20261222a">
 <link rel="stylesheet" href="snap.css?v=20261221a">
 <link rel="stylesheet" href="atis.css?v=20261221a">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
@@ -435,17 +435,21 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="intro.js?v=20261216c"></script>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="notify.js?v=20261221a"></script>
+<script src="notify.js?v=20261222a"></script>
 <script src="qr.js?v=20261218a"></script>
 <script src="i18n.js?v=20261212b"></script>
-<script src="lookfx.js?v=20261221a"></script>
-<script src="look.js?v=20261221b"></script>
-<script src="bubfx.js?v=20261221c"></script>
-<script src="news.js?v=20261221e"></script>
+<script src="lookfx.js?v=20261222a"></script>
+<script src="look.js?v=20261222a"></script>
+<script src="bubfx.js?v=20261222a"></script>
+<script src="news.js?v=20261222b"></script>
 <script src="trailer.js?v=20261213a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
-<script src="chat.js?v=20261221c"></script>
+<script src="draftfx.js?v=20261222a"></script>
+<script src="kilit.js?v=20261222a"></script>
+<script src="sosyal.js?v=20261222a"></script>
+<script src="cizim.js?v=20261222a"></script>
+<script src="chat.js?v=20261222a"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -453,7 +457,9 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
-<script src="people.js?v=20261221a"></script>
+<script src="people.js?v=20261222a"></script>
+<script src="yardimci.js?v=20261222a"></script>
+<script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
 <script src="sfx.js?v=20261210a"></script>
@@ -466,10 +472,11 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="board.js?v=20261215a"></script>
 <script src="vox.js?v=20261206u"></script>
 <script src="arena.js?v=20261207b"></script>
-<script src="rehber.js?v=20261222b"></script>
+<script src="rehber.js?v=20261222c"></script>
 <script src="steam.js?v=20261216b"></script>
 <script src="material.js?v=20261216a"></script>
 <script src="anim.js?v=20261215t1"></script>
+<script src="iconfx.js?v=20261222a"></script>
 <script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if(!b)return;const z=!document.documentElement.classList.contains('ph-z');try{Chat.closePop?.()}catch{}
   try{Look.set({ph:z?'z':''})}catch{}try{toast(z?'Zengin görünüm açık — + menüsünden sadeye dönebilirsin':'Sade görünüm açık')}catch{}});
@@ -477,7 +484,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;
-  const K='theme ui look sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv tpm vtx lkt mhs ray hm ftag clists star away cfg'.split(' ').map(k=>'toplanti:'+k);
+  const K='theme ui look sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv tpm vtx lkt mhs ray hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
   let later=false;const re=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload()};
   document.addEventListener('visibilitychange',()=>{if(later)re()});
   PrefSync.start({name:'toplanti',keys:K,strip:{'toplanti:cfg':['mic','cam','spk']},
@@ -542,7 +549,7 @@ const IC={atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.
   back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',rec:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/>',
   fx:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',video:'<rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>'};
-const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const ic=(k,c='')=>`<svg class="i ${c}" data-i="${k}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const HUES=[[122,162,255],[156,134,255],[61,200,160],[255,153,102],[240,110,150],[90,190,230],[230,180,70]];
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return HUES[h%HUES.length]};
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr')||'?';
@@ -1107,7 +1114,7 @@ function nsPaint(){$$('[data-ns]').forEach(b=>{b.setAttribute('aria-pressed',S.n
   $$('#nsH,#nsH2').forEach(h=>h.textContent=S.aq==='music'?'Müzik / stüdyo modunda ses hiç işlenmez (gürültü engelleme kapalı).':(NSM.find(x=>x[0]===S.ns)||[])[2]||'')}
 async function ecPaint(){$$('[data-ec]').forEach(b=>{b.setAttribute('aria-pressed',S.ec===b.dataset.ec);b.disabled=S.aq==='music'});const h=$('#ecH');if(!h)return;  if(S.aq==='music'){h.textContent='Müzik / stüdyo modunda yankı önleme kapalı — kulaklık tak.';return}  const t=(ECM.find(x=>x[0]===S.ec)||[])[2]||'';h.textContent=t;if(S.ec!=='auto')return;const hs=await hsNow();if($('#ecH')===h)h.textContent=t+(hs?' Şu an: kulaklık bulundu → kapalı.':' Şu an: kulaklık bulunamadı → açık. Kulaklık takılıysa “Kapalı”yı seç.')}
 
-async function enter(){const b=$('[data-a=enter]');if(b)b.disabled=true;const lm=$('#lm');if(lm)lm.textContent='Bağlanıyor…';
+async function enter(){try{if(Chat.locked(C.code)){toast('🔒 Bu grup şifreli — önce sohbetinde şifreyi gir');People.go('sohbet='+C.code);return}}catch{}const b=$('[data-a=enter]');if(b)b.disabled=true;const lm=$('#lm');if(lm)lm.textContent='Bağlanıyor…';
   C.name=($('#nm')?.value||C.name||'').trim()||'Misafir';lss('toplanti:name',C.name==='Misafir'?'':C.name);
   ensureCtx();if(!L.raw&&L.micOn)await buildMic().catch(e=>{L.micErr=errTxt(e,'Mikrofon');L.micOn=false});
   try{C.es?.close();C.es=await subscribe(C.code,onSig)}catch(e){if(lm){lm.textContent=e.message;lm.className='msg err'}if(b)b.disabled=false;return}
@@ -1277,9 +1284,11 @@ function pfRecv(p,e){const d=e.data;
 function pfFail(id){const r=PF.rx.get(id);if(!r)return;PF.rx.delete(id);r.parts=[];if(r.al)return;try{Chat.pfDone(r.code,r.mid,null)}catch{}}
 function chatDC(code,m){if(!C.in||(code!==C.code&&code!==callDM()))return;P.forEach(p=>{if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(m))}catch{}})}
 function chatIn(p,m){if(C.in)Chat.fromDC(m.k==='live'&&callDM()||C.code,m,p)}
-/* gönderince: minik ses; özel sohbette karşı taraf çevrimdışıysa telefonuna bildirim (ntfy) */
-Chat.onSend=(k,m)=>{if(m.k==='call')return;Bil.play('sent');try{if(!String(k).startsWith('dm:')||!People.signed||C.in&&k===callDM())return;const u=k.slice(3).split('_').find(x=>x!==People.uid),t=People.ntOf(u);
-  if(t&&!People.online(u))Bil.ping(t,{key:k,gap:6e3,title:(People.me?.n||C.name||'Arkadaşın')+' mesaj gönderdi',body:m.k==='game'?'🎮 Seni oyuna çağırıyor':m.f?'📎 '+(m.f.nm||'Dosya'):/^https:\/\/(i\.|media\d?\.giphy)/.test(m.t)?'🖼️ GIF':String(m.t).slice(0,200),prio:4,tags:['speech_balloon'],icon:People.me?.ph,url:location.origin+location.pathname+'#dm='+People.uid})}catch{}};
+/* gönderince: minik ses; karşı taraf çevrimdışıysa telefonuna bildirim. 2026-12-22 (kullanıcı: “gerçek WhatsApp bildirimleri gibi”): başlık = kişi / grup adı,
+   gövde = mesaj; gruplarda da gider (grubu susturan / çıkan kişide kök sw.js göstermez). Şifreli grubun içeriği bildirime ASLA yazılmaz. */
+Chat.onSend=(k,m)=>{if(m.k==='call')return;Bil.play('sent');try{if(!People.signed||C.in&&(k===callDM()||k===C.code))return;const dm=String(k).startsWith('dm:'),me=People.me?.n||C.name||'Arkadaşın',home=location.origin+location.pathname;
+  if(!dm&&(!Chat.titleOf||k===Chat.CL||k===Chat.SIK||m.k==='live'))return;const body=m.lk?'🔒 Yeni mesaj':m.k==='game'?'🎮 Seni oyuna çağırıyor':String(Chat.preview?.(m)||m.t).replace(/\s+/g,' ').slice(0,200);
+  for(const u of dm?[k.slice(3).split('_').find(x=>x!==People.uid)]:Chat.mems(k).slice(0,30)){const t=People.ntOf(u);if(t&&!People.online(u)&&!People.isBlk(u))Bil.ping(t,{key:k,gap:6e3,title:dm?me:Chat.titleOf(k)||'Grup',body:dm?body:me+': '+body,prio:4,tags:['speech_balloon'],icon:People.me?.ph,url:home+(dm?'#dm='+People.uid:'#sohbet='+k)})}}catch{}};
 Chat.onIncoming=(code,m)=>{if(C.in&&(code===C.code||code===callDM())&&m.k!=='call'){if(C.side!=='chat'&&m.k!=='call'){C.unread++;paintDock();toast(`${People.nameOf(m.u)||m.n||'Biri'}: ${String(Chat.preview?.(m)||m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}return}People.incoming(code,m)};
 function chatView(code){if(!C.in){stopMedia();C.code=code}People.openChat(code);miniBar()}
 
@@ -1590,7 +1599,7 @@ const knownRoom=c=>{try{return Chat.rooms().some(r=>r.c===c)}catch{return false}
 function stageOn(){const s=$('.call .stage');if(!s)return false;const r=s.getBoundingClientRect();return getComputedStyle(s).visibility!=='hidden'&&r.width>120&&r.height>80}
 const call0=()=>!!$('.call')&&stageOn();
 /* görüşmeye git/katıl: TEK giriş noktası. Zaten o görüşmedeysen görüşme ekranına döner; adres aynıysa (hashchange olmaz) route'u kendisi çağırır. d → C.direct (hazırlık ekranını atla) */
-function goOda(c,d){c=String(c||'').toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;if(C.in&&C.code===c){goCall();return}if(d)C.direct={c,...d};const h='oda='+c;if(location.hash.slice(1)===h)route();else location.hash=h}
+function goOda(c,d){c=String(c||'').toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;if(C.in&&C.code===c){goCall();return}try{if(Chat.locked(c)){toast('🔒 Önce grubun şifresini gir');People.go('sohbet='+c);return}}catch{}if(d)C.direct={c,...d};const h='oda='+c;if(location.hash.slice(1)===h)route();else location.hash=h}
 function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.classList.remove('open');
   /* görüşmeyi örtebilecek her şey kapanır: yan sohbet, açılır pencereler */
   document.querySelectorAll('.sh-bg,.pcard-bg,.ch-vw,.fxp').forEach(x=>{const c=x.querySelector('.sd-x,[data-vw=x],.pc-x,[aria-label=Kapat]');if(c)c.click();else x.remove()});
@@ -1676,9 +1685,9 @@ People.start();
 route();setTimeout(backBar,600);
 /* Geri tuşu / geri hareketi (telefon) ve tarayıcının Geri'si: açık pencere (ayarlar, profil, profil kartı, fotoğraf görüntüleyici, efekt paneli…)
    varken SAYFADAN ÇIKMAZ, önce o pencereyi kapatır. Pencere açılınca geçmişe bir adım eklenir; X ile kapanınca o adım geri alınır. */
-(()=>{const SEL='.sh-bg,.pcard-bg,.ch-vw,.fxp,.ch-mhs,.tt,.ch-pop';/* bütün küçük pencereler (Sohbet görünümü, Sohbeti gönder…): geri tuşu önce onu kapatır, sohbetten çıkmaz */let armed=false,skip=false;
+(()=>{const SEL='.sh-bg,.pcard-bg,.ch-vw,.fxp,.ch-mhs,.tt,.ch-pop,.zen-p,.cz-k';/* bütün küçük pencereler (Sohbet görünümü, Sohbeti gönder…): geri tuşu önce onu kapatır, sohbetten çıkmaz */let armed=false,skip=false;
   const top=()=>{const l=[...document.querySelectorAll(SEL)].filter(e=>e.isConnected&&!e.classList.contains('out'));return l[l.length-1]||null};
-  const shut=t=>{if(t.matches('.ch-pop')){Chat.closePop();if(t.isConnected&&!t.style.pointerEvents)t.remove();return}const x=t.querySelector('.sd-x,[data-vw="x"],[aria-label="Kapat"]');if(x){x.click();return}
+  const shut=t=>{if(t.matches('.zen-p')){Zen.off();return}if(t.matches('.cz-k')){Cizim.close();return}if(t.matches('.ch-pop')){Chat.closePop();if(t.isConnected&&!t.style.pointerEvents)t.remove();return}const x=t.querySelector('.sd-x,[data-vw="x"],[aria-label="Kapat"]');if(x){x.click();return}
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));setTimeout(()=>{if(t.isConnected&&t===top())t.remove()},400)};
   new MutationObserver(()=>{const t=top();
     if(t&&!armed){armed=true;try{history.pushState({tpOv:1},'',location.href)}catch{}}

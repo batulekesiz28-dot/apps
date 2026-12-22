@@ -28,7 +28,7 @@ html:not([data-motion=off]){
   .ch-m.qc .ch-b{animation:anHit .9s ease-out}
   /* başlık / kenar çubuğu simgeleri üstüne gelince kıpırdar */
   @media (hover:hover){
-    .ch-hb:hover>svg,.sb-acts button:hover svg,.st-n button:hover svg,.lk-nav button:hover svg{animation:anWig .55s ease}
+    :is(.ch-hb:hover>svg,.sb-acts button:hover svg,.st-n button:hover svg,.lk-nav button:hover svg):not([data-i]){animation:anWig .55s ease}
     .sb-r .sb-av{transition:scale .3s cubic-bezier(.34,1.56,.64,1)}.sb-r:hover .sb-av{scale:1.08}
     .lk-a>.lkbg.mini{transition:translate .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.lk-a:hover>.lkbg.mini{translate:0 -3px}
   }
@@ -45,3 +45,6 @@ html:not([data-motion=off]){
 @keyframes anHit{0%{scale:1;box-shadow:0 0 0 0 rgb(232 197 71/.7),0 0 0 2px #E8C547}25%{scale:1.035}60%{box-shadow:0 0 0 12px rgb(232 197 71/0),0 0 0 2px #E8C547}100%{scale:1;box-shadow:0 0 0 0 rgb(232 197 71/0),0 0 0 2px #E8C547}}
 @keyframes anWig{30%{rotate:-12deg;scale:1.14}60%{rotate:8deg}100%{rotate:0deg;scale:1}}
 @keyframes anFocus{from{outline-offset:6px}}
+/* draftfx.js: silinen harfler + meteor düşüşü (tek sabit tuval) ve ölçü aynası */
+.dfx-c{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:420}
+.dfx-m{position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;pointer-events:none;height:auto}

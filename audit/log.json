@@ -13289,5 +13289,55 @@
     "fix": "Çekim sadece basılı tutunca; uç ~95 px'e kadar uzuyor, bırakınca yerine dönüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-22T17:30",
+  "change": "Toplantı: şifreli gruplar, geçici sohbet, sohbete çizim, yardımcı, toplu mesaj, favori videolar, sohbette oynayan sosyal medya videoları, arka planı izle ve yağmurlu cam geldi; Yenilikler düzeldi, + menüsü ve profil kartı yenilendi.",
+  "scores": {
+   "toplanti telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "toplanti masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Yenilikler son günlerdekileri göstermiyordu.",
+    "fix": "Okunmamış bütün yenilikler tek listede çıkıyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Dar kenar şeridi kapanmadan önce bekliyordu.",
+    "fix": "İlk karede kapanmaya başlıyor, ~0,2 saniyede bitiyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Silinen mesajın üstündekiler bir anda kayboluyordu.",
+    "fix": "Meteor gibi süzülüp yerine iniyor."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "fixed",
+    "text": "Profil kartı ve + menüsü basit ve dağınıktı.",
+    "fix": "Simge düğmeler, simgeli satırlar ve simge ızgarası."
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "TikTok ve Instagram oynatıcıları ile bildirimden yanıtlama gerçek telefonda denenmedi."
+   }
+  ]
  }
 ]

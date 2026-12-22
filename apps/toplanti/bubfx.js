@@ -19,7 +19,7 @@ const BubFX=(()=>{
        YAKIN ucu ona doğru uzar, uzak ucu yerinde kalır (yan yana daralır); arm = galakside uzama spiral kol yönünde (radyalden saparak dolanır); orbit = gezegen gibi küçük dolanma */
     karadelik:{grav:1.5,swirl:.35,text:1,tide:1.5},kuasar:{grav:1.2,swirl:.3,text:.8,tide:1.2},galaksi:{grav:1,swirl:.6,text:.6,tide:.85,arm:.6},sarmal:{grav:1,swirl:.75,text:.6,tide:.85,arm:.75},
     kume:{grav:.8,text:.5,tide:.5},carpisma:{grav:.75,swirl:.25,text:.5,tide:.6},yorunge:{grav:.55,swirl:.3,text:.4,tide:.3,orbit:1},nebula:{grav:.4,bob:.35,text:.3,tide:.3},kristal:{grav:.45,swirl:.7,text:.3,tide:.3,arm:.4},
-    warp:{warp:1},yagmur:{rain:1,wind:.25},okyanus:{bob:1.25},denizanasi:{bob:.8,rise:.3},koi:{bob:.7,repel:.4},lav:{bob:.6,heat:.5},akiskan:{bob:.6,repel:.4},
+    warp:{warp:1},yagmur:{rain:1,wind:.25},camda:{rain:.7,bob:.12},okyanus:{bob:1.25},denizanasi:{bob:.8,rise:.3},koi:{bob:.7,repel:.4},lav:{bob:.6,heat:.5},akiskan:{bob:.6,repel:.4},
     dalga:{bob:1.1},kabarcik:{bob:.5,rise:1},akis:{bob:.35},aurora:{wind:.3,bob:.25},kuzey:{wind:.35,bob:.25},ipek:{wind:.6},akim:{wind:.5,repel:.3},
     sonbahar:{wind:1.1,land:1},sakura:{wind:.7,land:1},bulut:{wind:.55,bob:.3},kar:{wind:.4,snow:1},ates:{heat:1,rise:.4},havai:{shock:1.2},
     kayan:{bob:.2},yildiz:{bob:.2},izgara:{repel:1},pusula:{magnet:1},zen:{repel:.7},halka:{magnet:.7},kure:{repel:1.3},ag:{repel:.8},bokeh:{bob:.4,repel:.5},

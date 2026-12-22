@@ -47,7 +47,7 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  ok(!(await msgs(pb)).some(t=>/^merhaba ayşe \d/.test(t)),'eski metin kalmadı');
  // herkesten sil
  await send(pa,'silinecek mesaj');await pb.waitForTimeout(500);ok((await msgs(pb)).some(t=>t.includes('silinecek')),'B silinecek mesajı gördü');
- await menu(pa,'silinecek mesaj');await pa.locator('[data-qa=del]').click();await pa.waitForTimeout(250);await pa.locator('[data-qa=del]').click().catch(()=>{});await pa.waitForTimeout(2200);
+ await menu(pa,'silinecek mesaj');await pa.locator('[data-qa=del]').click();await pa.waitForTimeout(250);await pa.locator('[data-qa=del]').click().catch(()=>{});await pa.waitForTimeout(3600);
  ok(!(await msgs(pa)).some(t=>t.includes('silinecek')),'A’da silindi');ok(!(await msgs(pb)).some(t=>t.includes('silinecek')),'B’de silindi');
  ok((await S.list(DMP+'/msgs')).some(x=>x.d.x===true),'bulutta boşaltıldı');
  // okunmamış

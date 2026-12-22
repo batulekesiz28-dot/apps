@@ -10,6 +10,21 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.22.01',d:'22 Aralık 2026',t:'🔒 Şifreli grup, çizim, yardımcı ve çok daha fazlası',items:[
+      ['🔒','Şifreli gruplar','Yeni grup açarken “Şifre koy”u aç: gruba sadece şifreyi bilen girer ve mesajlar, fotoğraflar, dosyalar cihazında şifrelenip gönderilir. Şifreyi unutursan geri getirilemez. Var olan gruba da Grup bilgisi’nden konur.'],
+      ['👻','Geçici sohbet','Sohbette + → Geçici: görülen mesajlar sohbetten çıkınca iki tarafta da silinir.'],
+      ['🎨','Sohbete çiz','+ → Çiz: doğrudan sohbetin üstüne çiz, gönder. Karşı tarafta çizgiler çizildiği sırayla canlanır.'],
+      ['🤖','Yardımcı','Ana ekranda “Yardımcı” (Ctrl+J): “Ali ve Ayşe ile grup kur”, “Cem’i engelle”, “Ayşe’ye yoldayım yaz” de, yapsın. Engelleme ve gönderme gibi işlerde önce sorar.'],
+      ['📣','Toplu mesaj','+ → Toplu mesaj: bir mesajı seçtiğin herkese ayrı ayrı gönder. Kimse başkasına da gittiğini görmez.'],
+      ['▶️','Video sohbetin içinde oynar','TikTok, Instagram, X, Facebook, Twitch ve Reddit videoları siteye gitmeden sohbette açılır.'],
+      ['❤️','Favori videolar','Beğendiğin videoyu favorilere ekle (bağlantı ya da dosya), sonra istediğin sohbete tek dokunuşla gönder.'],
+      ['🌌','Arka planı izle','Ana ekranda “İzle” ya da Z: her şey kaybolur, sadece arka plan kalır. Herhangi bir tuş geri getirir.'],
+      ['🌧️','Yağmurlu cam','Yeni canlı arka plan: gece şehir ışıkları önünde camdan süzülen damlalar. Kişiselleştir › Arka plan.'],
+      ['📅','Etkinlik saati','Etkinliğe başlangıç ve bitiş saati, hatırlatma süresi seçilir; kuran sonradan saati değiştirebilir.'],
+      ['⬆️','İlk mesaja git','Sohbetin ⋯ menüsünden ya da bilgi ekranından sohbetin en başına atla.'],
+      ['🔔','WhatsApp gibi bildirim','Uygulama kapalıyken grup mesajları da bildirim olur. Android ve bilgisayarda Chrome’da bildirimin içinden yanıtlayabilir ya da “Okundu” diyebilirsin.'],
+      ['☄️','Silme animasyonları','Göndermeden sildiğin harfler arka plana göre yok olur (galakside yutulur). Silinen mesajın üstündekiler meteor gibi yerine iner.'],
+      ['✨','Daha derli toplu','Profil kartı ve sohbetteki + menüsü yenilendi, her simgenin kendi hareketi var, dar kenar şeridi beklemeden kapanıyor. Özel sohbetten gruba mesaj taşınamaz; gruptan özele yanıtlanabilir.']]},
     {v:'2026.12.21.02',d:'21 Aralık 2026',t:'🌧️ Balonlar arka plana tepki veriyor',items:[
       ['🌧️','Yağmur balona çarpar','Yağmurlu arka planda damlalar mesaj balonlarına çarpar: balon hafifçe çöker, üstünde damlacıklar birikir ve yüzünden süzülüp alttan damlar.'],
       ['🕳️','Kara delik çeker','Kara delik, galaksi ve kuasar balonları kendine çeker: balonun yakın ucu ona doğru uzar, yazılar içeride ona kayar. Galakside balonlar spiral kol yönünde kıvrılır. Çekim sadece boş bir yere basılı tutunca başlar; bırakınca balonlar yerine döner.'],
@@ -433,9 +448,10 @@ const News=(()=>{
   ];
   const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const seen=()=>{try{return JSON.parse(localStorage.getItem('toplanti:news'))||''}catch{return''}},mark=()=>{try{localStorage.setItem('toplanti:news',JSON.stringify(LOG[0].v))}catch{}};
-  function open(all){if($('.nws'))return;mark();const old=seen();
+  function open(all){if($('.nws'))return;const old=seen();mark();
     const bg=document.createElement('div');bg.className='nws sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Yenilikler');
-    const L=all?LOG:LOG.slice(0,1);
+    /* son bakıştan beri çıkan BÜTÜN sürümler (eskiden sadece en yenisi görünürdü: arada bir gün girmeyen kaçırıyordu); en çok 6 */
+    const oi=LOG.findIndex(e=>e.v===old||e.v<old),L=all?LOG:LOG.slice(0,Math.max(1,Math.min(6,oi<0?1:oi)));
     bg.innerHTML=`<div class="nws-c"><button class="sd-x nws-x" aria-label="Kapat">✕</button><div class="nws-hd"><span class="nws-tag">Sürüm ${esc(LOG[0].v)}</span><h2>Yenilikler</h2></div>
       <div class="nws-b">${L.map((e,j)=>`<section class="nws-s"><header><b>${esc(e.t)}</b><small>${esc(e.d)}</small></header><ul>${e.items.map((x,i)=>{const[ic,t,d]=typeof x==='string'?['•',x]:x;return`<li style="--i:${j?0:i}"><span class="nws-i">${ic}</span><span>${d?`<b>${esc(t)}</b> ${esc(d)}`:esc(t)}</span></li>`}).join('')}</ul></section>`).join('')}
       ${all?'':'<button class="lnk nws-all" data-nws="all">Önceki sürümler</button>'}</div>

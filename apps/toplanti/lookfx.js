@@ -222,6 +222,83 @@ const LookFX=(()=>{
           const L=d.l*d.z*(S.thumb?.4:1)*(1+storm*1.3);c.strokeStyle=css(P.ink,Math.min(1,(.2+.45*d.z)*(1+storm*.7)));c.lineWidth=d.z*1.5*(1+storm*.4);c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x-wind*L,d.y-L);c.stroke()}
         c.lineWidth=1;S.sp2=S.sp2.filter(s=>{if(s.dr){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=520*dt;s.a-=dt*1.4;if(s.a<=0)return false;c.fillStyle=css(P.ink,s.a*.6);c.fillRect(s.x,s.y,1.6,1.6);return true}
           s.r+=dt*(s.e?26:40);s.a-=dt*1.6;if(s.a<=0)return false;c.strokeStyle=css(P.ink,s.a*.5);c.beginPath();c.ellipse(s.x,s.y,s.r,s.r*(s.e?.22:.3),0,s.e?Math.PI:0,TAU);c.stroke();return true})}},
+    /* Yağmurlu cam (2026-12-22, kullanıcı bir gece treni karesi gösterdi: “fotodaki gibi, onun canlısı”): gece yolculuğunda buğulu pencere — dışarıda bulutlar,
+       geçip giden şehir ışıkları ve eğik yağmur; camda duran boncuklar, birleşip süzülen damlalar ve bıraktıkları iz; pencereden dışarı bakan (özgün çizim) bir yolcu:
+       nefes alır, göz kırpar, saç telleri salınır, camda yansıması görünür. Tıkla → o yere damla serpilir; basılı tut → fırtına, zirvede şimşek içeriyi aydınlatır.
+       Yolcu ve cam tek kez küçük tuvallere çizilir (S.k), karede sadece taşınır → hafif. */
+    camda:{op:1,beat(S,k){S.gl=Math.max(S.gl||0,k*.5)},
+      click(S,x,y){for(let i=0;i<14;i++){const a=R()*TAU,r=R()*70;this.bead(S,x+Math.cos(a)*r,y+Math.sin(a)*r*.8,R()*2.4+1.2)}for(let i=0;i<2;i++)this.run(S,x+(R()-.5)*50,y,R()*2+3.4)},
+      init(S){const{w,h}=S,q=S.thumb?.42:1,L=P.light;S.u=Math.max(h,w*.42);
+        S.C=L?{t:[196,213,232],m:[168,194,224],b:[214,226,240],cl:[236,243,250],wm:[255,196,120],cy:[120,170,225],dr:[255,255,255],dk:[92,122,164]}:{t:mixc([4,9,26],P.bg,.2),m:mixc([13,32,78],P.acc,.1),b:mixc([38,84,164],P.acc,.16),cl:[70,116,196],wm:[255,190,110],cy:[110,190,255],dr:[190,222,255],dk:[2,6,20]};
+        S.cl=Array.from({length:S.thumb?4:9},()=>({x:R(),y:R()*.55+.05,r:R()*.22+.18,v:R()*.006+.003,a:R()*.3+.2}));
+        S.li=Array.from({length:cnt(S,34,9)},()=>({x:R()*1.3-.15,y:.52+Math.pow(R(),1.6)*.4,r:(R()*.022+.007),z:R()*.8+.3,k:R()<.55?0:R()<.7?1:2,p:R()*TAU}));
+        S.rn=Array.from({length:cnt(S,150,18)},()=>({x:R()*1.2,y:R(),z:R()*.7+.3}));S.rd=[];S.nf=9+R()*14;S.fl=0;S.bl=S.bl||0;S.ey=1;S.nb=2+R()*3;
+        /* buğu + duran boncuklar kendi tuvalinde birikir; süzülen damla yolunu siler */
+        const g=S.g=document.createElement('canvas'),d=S.gd=S.thumb?1:Math.min(1,S.dpr||1);g.width=Math.max(1,w*d);g.height=Math.max(1,h*d);S.gc=g.getContext('2d');S.gc.setTransform(d,0,0,d,0,0);
+        const n=cnt(S,760,80);for(let i=0;i<n;i++)this.bead(S,R()*w,R()*h,(Math.pow(R(),2.6)*4.4+.8)*q);for(let i=0;i<(S.thumb?3:22);i++)this.run(S,R()*w,R()*h*.8,(R()*3+2.4)*q);S.k=S.k&&S.kh===Math.round(S.u)&&S.kl===L?S.k:this.girl(S);S.kh=Math.round(S.u);S.kl=L},
+      /* tek damla: üstü koyu, altı parlak (ışığı ters kırar) */
+      bead(S,x,y,r,c=S.gc){const C=S.C;c.globalAlpha=.5;c.fillStyle=css(C.dk,.55);c.beginPath();c.ellipse(x,y,r,r*1.12,0,0,TAU);c.fill();c.globalAlpha=.85;c.fillStyle=css(C.dr,.55);c.beginPath();c.ellipse(x,y+r*.38,r*.68,r*.5,0,0,TAU);c.fill();c.globalAlpha=1;if(r>1.6){c.fillStyle=css(C.dr,.95);c.beginPath();c.arc(x-r*.35,y-r*.42,r*.2,0,TAU);c.fill()}},
+      run(S,x,y,r){if(S.rd.length<(S.thumb?5:46))S.rd.push({x,y,r,v:0,p:R()*TAU,st:R()*.6,m:0})},
+      girl(S){const s=S.u*.66/260,W=Math.ceil(250*s),HH=Math.ceil(268*s),dp=S.thumb?1:Math.min(1.5,S.dpr||1),L=P.light,mk=f=>{const v=document.createElement('canvas');v.width=W*dp;v.height=HH*dp;const c=v.getContext('2d');c.scale(s*dp,s*dp);c.lineCap=c.lineJoin='round';f(c);return v};
+        const hair=L?['#5b6b92','#36456b']:['#1a2b5e','#070d22'],rim=L?'rgba(255,255,255,.75)':'rgba(132,186,255,.85)',skin=L?['#fbe3da','#dcb9b6']:['#a9c3f2','#3f5da0'],coat=L?['#8fa6cb','#6b83ad']:['#14275c','#060c20'],scarf=L?['#e7b3a8','#b98186']:['#5d4a8c','#1c1c4a'];
+        const lg=(c,x0,y0,x1,y1,a)=>{const g=c.createLinearGradient(x0,y0,x1,y1);a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g};
+        const body=mk(c=>{ /* palto + atkı */
+          c.fillStyle=lg(c,10,150,220,262,coat);c.beginPath();c.moveTo(88,158);c.bezierCurveTo(62,172,34,180,22,206);c.bezierCurveTo(12,228,8,250,6,270);c.lineTo(244,270);c.bezierCurveTo(240,232,230,204,204,188);c.bezierCurveTo(184,176,164,170,150,158);c.closePath();c.fill();
+          c.strokeStyle=rim;c.lineWidth=1.8;c.beginPath();c.moveTo(76,166);c.bezierCurveTo(54,176,34,182,23,206);c.bezierCurveTo(13,228,9,250,7,268);c.stroke();
+          c.strokeStyle=L?'rgba(60,80,120,.35)':'rgba(0,0,0,.45)';c.lineWidth=1.6;c.beginPath();c.moveTo(52,196);c.quadraticCurveTo(46,232,50,268);c.moveTo(196,200);c.quadraticCurveTo(206,232,202,268);c.stroke();
+          c.fillStyle=lg(c,70,140,170,180,scarf);c.beginPath();c.moveTo(76,146);c.bezierCurveTo(66,158,70,174,86,178);c.bezierCurveTo(112,186,146,184,164,172);c.bezierCurveTo(176,162,170,146,156,140);c.bezierCurveTo(132,132,96,134,76,146);c.closePath();c.fill();
+          c.strokeStyle=rim;c.globalAlpha=.6;c.lineWidth=1.4;c.beginPath();c.moveTo(75,148);c.bezierCurveTo(66,160,71,173,85,177);c.stroke();c.globalAlpha=.3;c.beginPath();c.moveTo(84,154);c.bezierCurveTo(108,164,138,162,160,152);c.moveTo(82,166);c.bezierCurveTo(108,175,140,174,164,162);c.stroke()});
+        const head=mk(c=>{ /* boyun + yüz (sola, dışarı bakıyor) */
+          c.fillStyle=lg(c,84,110,140,160,[skin[0],skin[1]]);c.beginPath();c.moveTo(88,118);c.bezierCurveTo(90,136,88,150,84,160);c.lineTo(150,160);c.bezierCurveTo(142,146,140,130,142,112);c.closePath();c.fill();
+          c.fillStyle=lg(c,50,80,120,112,[skin[0],skin[0],skin[1]]);c.beginPath();c.moveTo(66,54);c.bezierCurveTo(60,66,58,76,58.5,84);c.bezierCurveTo(56,91,51,96,50,99.5);c.bezierCurveTo(50,102,54,102.5,55.5,103.5);c.bezierCurveTo(54,106,54,107.5,56.5,109);c.bezierCurveTo(55,111,55.5,113,58,114.5);c.bezierCurveTo(58,121,62,127,70,129);c.bezierCurveTo(84,131,100,124,108,112);c.lineTo(120,60);c.closePath();c.fill();
+          c.fillStyle=L?'rgba(240,130,130,.28)':'rgba(255,120,150,.2)';c.beginPath();c.ellipse(70,106,8,4.5,-.15,0,TAU);c.fill();
+          c.strokeStyle=rim;c.lineWidth=1.5;c.beginPath();c.moveTo(58.5,84);c.bezierCurveTo(56,91,51,96,50,99.5);c.bezierCurveTo(50,102,54,102.5,55.5,103.5);c.bezierCurveTo(54,106,54,107.5,56.5,109);c.bezierCurveTo(55,111,55.5,113,58,114.5);c.bezierCurveTo(58,121,62,127,70,129);c.stroke();
+          c.strokeStyle=hair[1];c.lineWidth=1.6;c.beginPath();c.moveTo(60,79);c.quadraticCurveTo(67,75.5,75,78);c.stroke();
+          /* saç: arkadan toplanmış, ensede topuz */
+          const hg=lg(c,60,20,180,120,[hair[0],hair[1],hair[1]]);c.fillStyle=hg;c.beginPath();c.ellipse(170,112,25,23,.35,0,TAU);c.fill();
+          c.beginPath();c.moveTo(63,84);c.bezierCurveTo(56,66,58,44,72,29);c.bezierCurveTo(88,12,122,7,146,20);c.bezierCurveTo(170,33,180,64,172,94);c.bezierCurveTo(168,112,156,126,138,132);c.bezierCurveTo(124,134,112,128,107,116);c.bezierCurveTo(104,110,103,104,102,98);c.bezierCurveTo(98,106,94,112,90,116);c.bezierCurveTo(92,102,90,90,88,80);c.bezierCurveTo(84,86,79,89,75,90);c.bezierCurveTo(77,82,77,76,76,70);c.bezierCurveTo(72,76,67,81,63,84);c.closePath();c.fill();
+          c.fillStyle=lg(c,92,88,106,112,skin);c.beginPath();c.ellipse(99,101,5.6,9,-.2,0,TAU);c.fill();c.strokeStyle=L?'rgba(120,80,90,.4)':'rgba(10,20,60,.6)';c.lineWidth=1.2;c.beginPath();c.moveTo(97,96);c.quadraticCurveTo(103,99,99,107);c.stroke();
+          c.fillStyle=L?'#fff':'#dff0ff';c.beginPath();c.arc(98,111.5,1.7,0,TAU);c.fill();
+          /* tel parlamaları */
+          c.strokeStyle=rim;c.lineWidth=1.5;c.beginPath();c.moveTo(62,80);c.bezierCurveTo(57,64,60,44,73,30);c.bezierCurveTo(88,14,112,9,132,14);c.stroke();
+          c.lineWidth=.9;for(let i=0;i<15;i++){const k=i/14,z=Math.sin(i*2.7)*.5+.5;c.globalAlpha=.07+z*.16;c.beginPath();c.moveTo(66+k*66,50-Math.sin(k*2.6)*32+z*3);c.bezierCurveTo(88+k*62,40+k*4-z*4,126+k*38,62+k*4,148+k*6,104+z*5-k*4);c.stroke()}
+          c.globalAlpha=.42;for(let i=0;i<4;i++){c.beginPath();c.ellipse(170,112,21-i*5,19-i*4.6,.35,3.3+i*.4,5.4+i*.5);c.stroke()}
+          c.globalAlpha=1;c.strokeStyle=scarf[0];c.lineWidth=4;c.beginPath();c.moveTo(151,100);c.quadraticCurveTo(155,113,150,126);c.stroke()});
+        return{s,W,H:HH,body,head,rim,hair}},
+      frame(S,dt,t){const c=S.c,{w,h,C}=S,L=P.light,e=S.he,T=t*S.sp,storm=1+e*1.6,q=S.thumb?.42:1,D=Math.max(w,h);
+        /* gök */
+        const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,css(C.t));g.addColorStop(.5,css(C.m));g.addColorStop(.74,css(C.b));g.addColorStop(.86,css(mixc(C.b,C.t,.55)));g.addColorStop(1,css(C.t));c.fillStyle=g;c.fillRect(0,0,w,h);
+        S.nf-=dt*(1+e*5);if(S.nf<0){S.fl=1;S.lx=R();S.nf=(e>.5?1.1:13)+R()*(e>.5?2:20)}const fl=S.fl>0?(S.fl>.7||S.fl<.5?S.fl:.15):0;if(S.fl>0)S.fl-=dt*1.9;
+        for(const b of S.cl){b.x+=b.v*dt*S.sp*storm;if(b.x-b.r>1.1)b.x=-b.r;const r=b.r*D;c.globalAlpha=Math.min(1,b.a*(L?1.2:.5)+fl*.5);c.drawImage(haze(C.cl),b.x*w-r+S.mx*-14,b.y*h-r*.42,r*2,r*.84)}c.globalAlpha=1;
+        if(fl){const lg=c.createRadialGradient(S.lx*w,h*.18,0,S.lx*w,h*.18,D*.7);lg.addColorStop(0,css([214,232,255],(L?.5:.55)*fl));lg.addColorStop(1,css([150,190,255],0));c.fillStyle=lg;c.fillRect(0,0,w,h)}
+        /* geçen ışıklar (yolculuk): yakındaki hızlı ve büyük */
+        S.gl=(S.gl||0)*Math.pow(.08,dt);c.globalCompositeOperation=L?'source-over':'lighter';for(const l of S.li){l.x-=l.z*.035*dt*S.sp;if(l.x<-.12){l.x=1.12;l.y=.52+Math.pow(R(),1.6)*.4}const r=l.r*S.u*(l.z+.5)*(1+S.gl*.4),X=l.x*w-S.mx*30*l.z,Y=l.y*h;
+          c.globalAlpha=(L?.34:.46)*(.75+.25*Math.sin(T*1.3+l.p))*(1+S.gl);c.fillStyle=css(l.k===0?C.wm:l.k===1?C.cy:P.c2,.55);c.beginPath();c.arc(X,Y,r,0,TAU);c.fill();c.globalAlpha*=.8;c.drawImage(glow(l.k===0?C.wm:l.k===1?C.cy:P.c2,1),X-r*2.6,Y-r*2.6,r*5.2,r*5.2)}c.globalCompositeOperation='source-over';c.globalAlpha=1;
+        /* dışarıda eğik yağmur */
+        c.strokeStyle=css(C.dr,L?.5:.3);c.lineWidth=q;c.beginPath();for(const r of S.rn){r.y+=(1.5+r.z)*dt*S.sp*storm;r.x-=.34*r.z*dt*S.sp*storm;if(r.y>1.05){r.y=-.08;r.x=R()*1.25}const X=r.x*w,Y=r.y*h,l=(16+22*r.z)*q*storm;c.moveTo(X,Y);c.lineTo(X+l*.24,Y-l)}c.stroke();
+        /* cam: yansıma + yolcu */
+        const F=fcs(S,dt,.78),K=S.k,br=Math.sin(T*1.15)*.5+.5,gx=clamp(F.x-K.W*.5,w*.06,Math.max(w*.06,w-K.W*.9)),gy=h-K.H+2*q,hd=Math.sin(T*.38)*.012+S.mx*-.02,ks=K.s;
+        c.save();c.globalAlpha=(L?.1:.13)+fl*.1;c.translate(gx-K.W*.04,0);c.scale(-.94,.94);c.drawImage(K.head,0,h/.94-K.H*1.02,K.W,K.H);c.drawImage(K.body,0,h/.94-K.H*1.02,K.W,K.H);c.restore();
+        /* damlalar: birik, süzül, iz bırak */
+        const G=S.gc,ob=obs(S);if((S.wp=(S.wp||0)+dt)>.6){S.wp=0;G.globalCompositeOperation='destination-out';G.fillStyle='rgba(0,0,0,.022)';G.fillRect(0,0,w,h);G.globalCompositeOperation='source-over'} /* izler yavaşça kurur */
+        if(R()<dt*(S.thumb?1:9)*S.dn*storm)this.run(S,R()*w,R()*h*.5-10,(R()*3+2.4)*q);if(R()<dt*26*storm)this.bead(S,R()*w,R()*h,(Math.pow(R(),3)*3+.6)*q);
+        S.rd=S.rd.filter(d=>{d.st-=dt;if(d.st<0&&R()<dt*.7){d.st=R()*.5}const tv=d.st>0?6:(60+d.r*44)*S.sp*(1+e);d.v+=(tv-d.v)*Math.min(1,dt*3);const y0=d.y;d.p+=dt*2.2;d.y+=d.v*dt;d.x+=Math.sin(d.p)*d.v*.055*dt*4*(R()*.6+.7);
+          G.globalCompositeOperation='destination-out';G.lineWidth=d.r*2.1;G.lineCap='round';G.strokeStyle='#000';G.beginPath();G.moveTo(d.x,y0-1);G.lineTo(d.x,d.y);G.stroke();G.globalCompositeOperation='source-over';G.lineCap='butt';G.lineWidth=d.r*.9;G.strokeStyle=css(C.dr,.05);G.beginPath();G.moveTo(d.x,y0);G.lineTo(d.x,d.y);G.stroke();
+          d.m+=d.y-y0;if(d.m>11*q){d.m=0;if(R()<.62)this.bead(S,d.x+(R()-.5)*d.r,y0-d.r*1.6,d.r*(R()*.2+.2));d.r*=.992}
+          const o=d.v>30&&hitTop(ob,d.x,y0,d.y);if(o)emit(S,'rain',d.x,o.t,.7);return d.y<h+20&&d.r>.8*q});
+        c.drawImage(S.g,0,0,w,h);for(const d of S.rd){c.save();c.translate(d.x,d.y);const sy=1.15+Math.min(.9,d.v/260);c.scale(1,sy);c.translate(-d.x,-d.y);this.bead(S,d.x,d.y,d.r,c);c.restore()}
+        /* yolcu: nefes + baş */
+        c.save();c.translate(gx+S.mx*8,gy);c.save();c.translate(0,K.H);c.scale(1,1+br*.008);c.translate(0,-K.H);const hp=()=>{c.translate(120*ks,150*ks-br*1.6*ks);c.rotate(hd);c.translate(-120*ks,-150*ks)};
+        c.save();hp();c.drawImage(K.head,0,0,K.W,K.H);
+        /* göz: kırpar */
+        S.nb-=dt;if(S.nb<0)S.nb=R()<.2?.35:2.6+R()*4;const op=S.nb<.16?Math.abs(S.nb-.08)/.08:1;c.save();c.scale(ks,ks);c.lineCap='round';c.fillStyle=L?'#2c3a5e':'#0a1230';c.beginPath();c.ellipse(64.5,90,2.5,4.7*op+.3,.05,0,TAU);c.fill();if(op>.5){c.fillStyle=L?'#fff':'#cfe6ff';c.beginPath();c.arc(63.5,88,1,0,TAU);c.fill();c.fillStyle=css(C.wm,.7);c.beginPath();c.arc(65.2,92,.8,0,TAU);c.fill()}
+        c.strokeStyle=L?'#2c3a5e':'#060b1e';c.lineWidth=1.7;c.beginPath();c.moveTo(60,90-5*op+op*0);c.quadraticCurveTo(65,84.4+5*(1-op),71,88);c.stroke();
+        /* saç telleri rüzgârla / hareketle salınır */
+        const st=(x0,y0,l,k,a,wd,cl)=>{const s1=Math.sin(T*1.25+k)*4*a+Math.sin(T*.53+k*2)*3*a-e*5*a;c.strokeStyle=cl||K.hair[1];c.lineWidth=wd;c.beginPath();c.moveTo(x0,y0);c.bezierCurveTo(x0-3,y0+l*.35,x0+s1*.4,y0+l*.7,x0-4+s1,y0+l);c.stroke()};
+        st(80,76,42,0,1,2.4);st(83,78,54,.7,1.15,2);st(76,66,22,1.6,.6,1.8);st(106,112,34,2.2,.8,1.8);st(136,128,24,3,.8,1.6);st(148,126,20,3.8,.9,1.3);st(79,77,40,.2,1,.7,K.rim);c.restore();c.restore();
+        c.drawImage(K.body,0,0,K.W,K.H);c.restore();c.restore();
+        /* pencere çerçevesi + içerinin loşluğu */
+        const v=c.createLinearGradient(0,0,w,0);v.addColorStop(0,css(C.dk,L?.04:.3));v.addColorStop(.3,css(C.dk,0));v.addColorStop(.72,css(C.dk,0));v.addColorStop(1,css(C.dk,L?.12:.5));c.fillStyle=v;c.fillRect(0,0,w,h);if(fl){c.fillStyle=css([200,224,255],fl*.12);c.fillRect(0,0,w,h)}}},
     /* Sakura: dönerek düşen kiraz çiçeği yaprakları; fare rüzgâr gibi iter */
     sakura:{op:1,click(S,x,y){for(const p of S.p){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1;if(d<320){const f=(1-d/320)*260;p.kx=(p.kx||0)+dx/d*f;p.ky=(p.ky||0)+dy/d*f;p.va+=(R()-.5)*8}}},init(S){S.p=Array.from({length:cnt(S,46,8)},()=>this.mk(S,true))},mk(S,any){return{x:R()*S.w,y:any?R()*S.h:-20,s:(R()*6+6)*(S.thumb?.5:1),v:R()*30+28,a:R()*TAU,va:(R()-.5)*2,f:R()*TAU,vf:R()*2+1,sw:R()*TAU,c:R()}},
       frame(S,dt,t){const c=S.c,{w,h}=S;c.clearRect(0,0,w,h);const pink=mixc([255,183,197],P.acc,.18),pink2=mixc([255,214,224],P.c2,.15);

@@ -171,6 +171,9 @@
       for(const b of D.qa('.st-n [data-sht]')){const k=b.dataset.sht;await D.click(b,{wait:650});const h=D.q('#stH');D.step='Ayarlar › '+label(b);
         D.expect(b.getAttribute('aria-pressed')==='true','Ayar sekmesine basınca açılmıyor','',b);D.expect(D.q('#shb')&&D.q('#shb').children.length,`“${label(b)}” ayar sekmesi boş`,'',b);
         scan(D,true);if(D.m){/* telefonda sekme şeridi ve içerik */}}}},
+    {ad:'Arka planı izle + Yardımcı',run:async D=>{await D.closeAll();await D.go('');const w=D.w||D.q('#app').ownerDocument.defaultView;
+      if(!w.Zen){D.add('calismadi','o','Arka planı izle yüklenmedi','zen.js yok.');return}w.Zen.on();await new Promise(r=>setTimeout(r,700));D.expect(w.Zen.active,'Arka planı izle açılmıyor','Zen.on sonrası kapalı.');w.Zen.off();await new Promise(r=>setTimeout(r,600));D.expect(!w.Zen.active&&D.vis(D.q('#app')),'Arka plan izlemeden geri dönülmüyor','Arayüz geri gelmedi.');
+      const y=D.v('[data-yardim]');if(y){await D.click(y,{wait:500});D.expect(D.q('.ya'),'Yardımcı açılmıyor','Düğme bir şey yapmadı.');scan(D,true);await D.closeAll()}}},
     {ad:'Sohbet',opt:'chat',run:async D=>{let code='';for(let i=0;i<6;i++)code+=ALPH[Math.floor(Math.random()*ALPH.length)];D.code=code;
       await D.go('sohbet='+code);const nmf=await until(()=>D.v('.ch-nm input')||D.v('.ch-f textarea'),5000);if(nmf&&nmf.matches('.ch-nm input')){await D.type(nmf,'Denetçi');nmf.form.requestSubmit();await new Promise(r=>setTimeout(r,300))}const ta=await until(()=>{const t=D.q('.ch-f textarea');return D.vis(t)&&t},6000);
       if(!D.expect(ta,'Sohbet açılmıyor (yazma kutusu çıkmadı)',`#sohbet=${code}`))return;scan(D,true);

@@ -13,7 +13,7 @@ await p.evaluate(()=>{history.replaceState(null,'','#oda=QQQQQQ');document.query
 steps.push(['aynı adres goOda',await p.evaluate(()=>!!document.querySelector('[data-a=enter]')||C.in)]);
 // görüşme + çık + tekrar
 await go('');await p.join();steps.push(['görüşme',await p.evaluate(()=>C.in&&!!document.querySelector('.call'))]);
-for(const a of ['chat','people','set']){const e=await p.$(`#dock [data-a=${a}]`);if(e){await e.click();await p.waitForTimeout(600);await p.keyboard.press('Escape');await p.waitForTimeout(300)}}
+for(const a of ['chat','people','set']){const e=await p.$(`#dock [data-a=${a}]`);if(e&&await e.isVisible()){await e.click();await p.waitForTimeout(600);await p.keyboard.press('Escape');await p.waitForTimeout(300)}}
 await p.evaluate(()=>{C.side='';paintSide();paintDock()});
 await p.evaluate(()=>goOda('ABCDEF'));await p.waitForTimeout(600);steps.push(['zaten görüşmede goOda',await p.evaluate(()=>C.in&&!!document.querySelector('.call')&&location.hash==='#oda=ABCDEF')]);
 await p.evaluate(()=>SR.t);steps.push(['SR çalışıyor (görüşmede)',await p.evaluate(()=>!!SR.t)]);

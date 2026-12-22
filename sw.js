@@ -10,25 +10,34 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 let TPRING=0;const tpWait=ms=>new Promise(r=>setTimeout(r,ms));
 const tpApp=()=>self.registration.scope+'apps/toplanti/';
 async function tpClose(tag){(await self.registration.getNotifications({tag})).forEach(n=>n.close())}
+/* tarayıcı “gösterilmeyen push”a izin vermez: susturulan sohbette sessiz bildirim gösterilip hemen kapatılır */
+async function tpQuiet(){await self.registration.showNotification('Toplantı',{body:'Sessize alınmış sohbette yeni mesaj',tag:'tp-quiet',silent:true,icon:tpApp()+'icon-192.png'});await tpClose('tp-quiet')}
+/* bildirimden Yanıtla / Okundu: iş önbelleğe yazılır, sayfa yapar (oturum sayfada). Açık sayfa yoksa: yanıtta sohbet açılır, okunduda bir şey açılmaz */
+async function tpAct(e){const url=e.notification.data?.url||tpApp(),text=e.action==='reply'?String(e.reply||'').trim():'',c=await caches.open('tp-act'),key=tpApp()+'act-'+Date.now()+Math.random().toString(36).slice(2,7);
+  await c.put(key,new Response(JSON.stringify({url,text,at:Date.now()})));const cs=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(x=>/\/toplanti\//.test(new URL(x.url).pathname));for(const x of cs)x.postMessage({tpAct:1});
+  if(!text)return;for(let i=0;i<8&&cs.length;i++){await tpWait(200);if(!await c.match(key))return}if(cs[0])try{return await cs[0].focus()}catch{}return self.clients.openWindow(url)}
 async function tpPush(d){const m=d&&d.message||{};
   if(d&&d.event==='subscription_expiring')return self.registration.showNotification('Toplantı',{body:'Bildirimler devam etsin diye Toplantı’yı bir kez aç.',tag:'tp-exp',icon:tpApp()+'icon-192.png',data:{url:tpApp()}});
   let url=String(m.click||'');try{if(new URL(url).origin!==self.location.origin)url=tpApp()}catch{url=tpApp()}
   const h=new URL(url).hash,title=String(m.title||'Toplantı').slice(0,80),body=String(m.message||'').slice(0,200),icon=/^https:/.test(m.icon||'')?m.icon:tpApp()+'icon-192.png';
   const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),front=cs.some(c=>c.visibilityState==='visible'&&c.focused&&/\/toplanti\//.test(new URL(c.url).pathname));
   if(/^#cevap=/.test(h)){TPRING=0;return tpClose('tp-call')}
-  if(/^#iptal=/.test(h)){const was=TPRING;TPRING=0;await tpClose('tp-call');if(front)return;return self.registration.showNotification(title,{body,tag:'tp-miss',icon,badge:tpApp()+'icon-192.png',data:{url:tpApp()},renotify:!!was})}
+  if(/^#iptal=/.test(h)){const was=TPRING;TPRING=0;await tpClose('tp-call');if(front)return;return self.registration.showNotification(title,{body,tag:'tp-miss',icon,badge:tpApp()+'badge-96.png',data:{url:tpApp()},renotify:!!was})}
   const test=/^#test/.test(h);if(front&&!test)return;
-  if((/^#oda=/.test(h)||h==='#test-call')&&(m.priority|0)>=5){const id=++TPRING,opt={body,tag:'tp-call',icon,badge:tpApp()+'icon-192.png',data:{url},requireInteraction:true,renotify:true,silent:false,vibrate:[700,300,700,300,700],actions:[{action:'yes',title:'Aç'},{action:'no',title:'Reddet'}]};
+  if((/^#oda=/.test(h)||h==='#test-call')&&(m.priority|0)>=5){const id=++TPRING,opt={body,tag:'tp-call',icon,badge:tpApp()+'badge-96.png',data:{url},requireInteraction:true,renotify:true,silent:false,vibrate:[700,300,700,300,700],actions:[{action:'yes',title:'Aç'},{action:'no',title:'Reddet'}]};
     for(let i=0;i<10&&TPRING===id;i++){await self.registration.showNotification(title,opt);await tpWait(3500)}
     if(TPRING===id){TPRING=0;await tpClose('tp-call');return self.registration.showNotification('Cevapsız arama',{body:title.replace(/ arıyor$/,'')+' aradı',tag:'tp-miss',icon,data:{url:tpApp()}})}return}
+  /* 2026-12-22: grup bildirimi sadece üye olunan ve susturulmayan gruptan; susturulan özel sohbet de susar (liste: notify.js swInfo → 'tp-act' önbelleği) */
+  let inf=null;try{inf=await(await(await caches.open('tp-act')).match(tpApp()+'info'))?.json()}catch{}
+  const gm=/^#sohbet=([A-Z0-9]{6})/.exec(h);if(gm&&!(inf&&inf.g.includes(gm[1])))return tpQuiet();if(inf&&inf.m.includes(h.slice(1)))return tpQuiet();
   /* aynı sohbetten gelenler alt alta birikir (ekrandaki bildirim varsa gövdesine eklenir, en çok 5 satır) — yoksa yeni mesaj öncekini siliyordu */
   const tag='tp-'+h.slice(1,60);let lines=[];try{const o=(await self.registration.getNotifications({tag}))[0];if(o&&o.body)lines=String(o.body).split('\n')}catch{}
   if(lines[lines.length-1]!==body)lines.push(body);
-  return self.registration.showNotification(title,{body:lines.slice(-5).join('\n'),tag,icon,badge:tpApp()+'icon-192.png',data:{url},renotify:true,silent:false,vibrate:[200,100,200]})}
+  return self.registration.showNotification(title,{body:lines.slice(-5).join('\n'),tag,icon,badge:tpApp()+'badge-96.png',data:{url},renotify:true,silent:false,vibrate:[200,100,200],timestamp:Date.now(),actions:/^#(dm|sohbet)=/.test(h)?[{action:'reply',type:'text',title:'Yanıtla',placeholder:'Mesaj yaz'},{action:'read',title:'Okundu'}]:[]})}
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch{try{d={message:{message:e.data.text()}}}catch{}}e.waitUntil(tpPush(d))});
 self.addEventListener('notificationclose',e=>{if(e.notification.tag==='tp-call')TPRING=0});
 self.addEventListener('notificationclick',e=>{if(e.notification.tag==='tp-call'){TPRING=0;if(e.action==='no'){e.notification.close();return}}});
-self.addEventListener('notificationclick',e=>{if(e.notification.tag==='tp-call'&&e.action==='no')return;e.notification.close();const url=e.notification.data?.url;e.waitUntil((async()=>{if(url){/* açık pencere varsa onu öne getir (Toplantı adrese gider), yoksa yeni pencere */const p=new URL(url).pathname,cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),w=cs.find(x=>new URL(x.url).pathname===p);if(w){w.postMessage({tpGo:url});return w.focus()}return self.clients.openWindow(url)}
+self.addEventListener('notificationclick',e=>{if(e.notification.tag==='tp-call'&&e.action==='no')return;e.notification.close();if(e.action==='read'||e.action==='reply'&&String(e.reply||'').trim())return e.waitUntil(tpAct(e));const url=e.notification.data?.url;e.waitUntil((async()=>{if(url){/* açık pencere varsa onu öne getir (Toplantı adrese gider), yoksa yeni pencere */const p=new URL(url).pathname,cs=await self.clients.matchAll({type:'window',includeUncontrolled:true}),w=cs.find(x=>new URL(x.url).pathname===p);if(w){w.postMessage({tpGo:url});return w.focus()}return self.clients.openWindow(url)}
   const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=cs.find(x=>new URL(x.url).pathname.startsWith(new URL(self.registration.scope).pathname));
   if(c)return c.focus();return self.clients.openWindow(self.registration.scope)})())});
 /* Taşı: telefonda “Paylaş → Taşı” (fotoğraf, video, dosya, yazı, bağlantı) → tasi-share deposu → sayfa açılınca kendiliğinden öbür cihaza gönderir */

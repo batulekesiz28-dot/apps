@@ -5,38 +5,21 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-21 (Toplantı: etkileşimli balonlar, Zippo, Ray akıcı)
-**Son commit:** Toplantı — uzay çekimi sadece basılı tutunca, uç daha çok uzuyor (ek 109d).
+**Son güncelleme:** 2026-12-22 (Toplantı: büyük istek paketi, ek 110)
+**Son commit:** Toplantı — şifreli grup, geçici sohbet, çizim, yardımcı, toplu mesaj, favori/sosyal video, arka planı izle, yağmurlu cam, bildirimden yanıt; + menüsü ve profil kartı yenilendi. Harita ek 110.
+- **Açık (bu iş):** TikTok/Instagram gömmeleri ve bildirimden yanıt gerçek ağda/telefonda denenmedi (bulutta kapalı). Şifreli grubun aramaları ayrıca şifreli değil. Gerçek WhatsApp tarzı bildirim için Android sarmalayıcı (FCM + MessagingStyle) gerekir — yapılmadı. `claude/tender-clarke-0aw063` dalında; main’e alınınca yayına girer.
+**Önceki commit:** Toplantı — uzay çekimi sadece basılı tutunca, uç daha çok uzuyor (ek 109d).
 **Önceki commit:** Toplantı — uzay sahnelerinde gelgit uzaması (bubfx `tide/arm/orbit`, ek 109c).
 **Önceki commit:** Toplantı — Zippo + yanma düz 2B, silme efektleri sadece toz + yanma (kül/buhar/tv silindi, ek 109b).
 **Önceki commit:** Toplantı — `bubfx.js` balonlar hareketli arka plana tepki verir (sahne profili `PR`: yağmur boncukları, kara delik çekimi, rüzgâr, kar şapkası…; lookfx `LookFX.on/info`), yanma/kül silmesinde Zippo (`zippo`, `Bil.zippo` sesi), Ray `raySync` (.ryo genişlik / .ryw düzen, çekmece + FLIP). Harita ek 109, KARARLAR, Yenilikler 2026.12.21.02.
 - **Açık (bu iş):** Gerçek telefonda denenmedi (telefonda sohbet açıkken arka plan gizli → balon efekti orada çalışmaz). Zippo sesi hoparlörde dinlenmedi.
 **Önceki commit:** Toplantı — telefonda arka plan, sohbette kamera + çıkartma (`snap.js`), görüşmede “Ekrana at” (`atis.js`). Ek 108.
 - **Açık:** Gerçek telefonla denenmedi. `duman.js tel` önceden de takılıyor. Repo herkese açık ama LICENSE yok.
-**Önceki commit:** Dudak — yeni canlı metin arayüzü, ses ve kişisel dudak örneklerini birlikte değerlendirme, taslaklar, alternatifler. node audit/dudak.js ve Denetçi geçti.
-- **Açık:** Sessiz EN ilk sonuç 180 klipte %30,8 kelime hatası. Serbest Türkçede mikrofon gerekli. Gerçek kullanıcı kamerası ve mikrofonu denenmedi.
-**Önceki commit:** Dudak — Sessiz EN (yerel Auto-AVSR), kişisel kelime dizileri ve yazıdan öğretme. Harita apps/dudak/CLAUDE.md. Telefon ve bilgisayar 100.
-- **Açık:** Serbest sessiz Türkçe yok. Gerçek kamera ve mikrofonla denenmedi. Üç İngilizce test klibinde 24 kelimede 3 hata.
-**Önceki commit:** Notlar takvimi baştan tasarlandı: yan panel kalktı (gün kartı), tek “Ekle” + yazarken önizleme, Doğum günleri ekranı (tek satır/toplu/.vcf-.ics aktarma), telefonda hafta şeridi. KARARLAR “Notlar takvimi” güncellendi.
-- **Açık (bu iş):** .vcf/.ics aktarma gerçek dışa aktarma dosyasıyla denenmedi. 2028+ bayramlar yok (Diyanet). Bulutta denenmedi (`?local`).
-**Önceki commit:** Toplantı — tarayıcıda oyun durumu Steam'den (`Steam.playing`), bilgisayar sesi doğrudan paylaşım sesi, indir simgesi = Uygulama olarak yükle (exe isteğe bağlı), çizim/uzaktan kontrol metinleri indirmeye yönlendirmiyor. Ek 107, KARARLAR “web = exe”.
-- **Açık (bu iş):** Steam durumu gerçek Steam'le denenmedi (sahte XML ile geçti); Steam profili gizliyse oyun görünmez. Uzaktan kontrol/masaüstüne çizim tarayıcıda imkânsız — exe'de kaldı.
-**Önceki commit:** Toplantı beyaz tahta, Kaydedilenler, büyük dosya (veri kanalı), akıcı toplu silme (ek 105).
-- **Açık:** Beyaz tahta ve büyük dosya iki GERÇEK kişiyle denenmedi. Toplantı Denetçisi görüşmeye giremiyor (“Şimdi katıl”, önceden de böyle).
-**Önceki commit:** Telefonda Sade görünüm arka planı gizlediği için seçim hiçbir şey yapmıyordu → arka plan seçilince Zengin'e geçer (look.js `bgZ`, ek 106).
-**Önceki commit:** Ekrana çiz: araç çubuğu çizim katmanının altında kalıyordu (Kapat çiziyordu), Toplanti.exe yeniden derlendi (ek 104).
-- **Açık:** Hesap değişimi ve atma gerçek Firebase/iki kişiyle denenmedi. Atılma engeli sunucu kuralında yok.
-- **Açık:** Gerçek sunucu + telefonla denenmedi (sahte ws sunucusunda ölü soket 5 sn'de yenilendi). Gecikme sürerse: sunucu tarafı (store.js `push`) ve push bildirimi yolu incelenmeli.
-- **Açık:** KLIPY anahtarı relay.json'da (test, saatte 100). Production (video) istenmedi. Gerçek KLIPY API'siyle buradan denenemedi.
-- **Açık:** KLIPY anahtarı kullanıcıda (panele yapıştıracak / relay.json `klipy`). Gerçek API ile HİÇ denenmedi. Onay alınca sınırsız anahtar.
-- **Açık (bu iş):** Toplantı Denetçisi (`audit/toplanti.js`) “Daha fazla” ayar sekmelerini açamıyor + 12 adımlı kurulumu bitiremiyor — değişiklikten ÖNCE de aynı; denetçi adımları yeni Ayarlar düzenine güncellenmeli.
 - **GEÇİŞ YAPILDI (2026-12-10):** kullanıcı kolay.ps1'i çalıştırıp “bitti” dedi → `relay.json` `"db":1` (Toplantı artık Cloudflare'de). Bekleyen: ~1 saat sonra aynı tek satırı bir kez daha (`--yeni`, arada Firestore'a yazılanlar). Sorun bildirilirse önce konsolda `CFS.errs`.
 - **DİKKAT:** iki oturum aynı anda çalışıyorsa işe başlamadan `git fetch && git merge origin/main`; bu dal main'e birleşmeden canlıda görünmez.
 
-- **Açık (stiller):** Bu bilgisayarda Playwright yok → `audit/run.py` ve `audit/tp-test/stiller.js` çalışmadı; denetim uygulama içi tarayıcıda `denetim.html` ile yapıldı.
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
-- **Açık:** Denetçi “Sohbet açılmıyor” (misafirde ad formu) ve “rehber İleri ile kapanmıyor” diyor — incelenmedi.
 **Son güncelleme:** 2026-12-08 (PC Claude bekçisi)
 **Son commit:** görüşme adasına dokununca her zaman görüşmeye dönülür (aynı adres hatası düzeltildi).
 

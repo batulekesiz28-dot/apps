@@ -15,14 +15,14 @@ const Look=(()=>{
     /* 2026-12-12 yeni sahneler */['okyanus','Okyanus'],['sehir','Gece şehri'],['bulut','Bulutlar'],['ates','Kamp ateşi'],['sonbahar','Sonbahar'],['lav','Lav lambası'],
     /* 2026-12-10 yeni sahneler (lookfx.js) */['kuzey','Kuzey ışıkları'],['karadelik','Kara delik'],['nebula','Bulutsu'],['kayan','Kayan yıldızlar'],['havai','Havai fişek'],['denizanasi','Denizanası'],['koi','Koi gölü'],['kristal','Kristal'],
     ['akim','Rüzgâr akımı'],['ipek','İpek dalgalar'],['retro','Retro ufuk'],
-    ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['bocek','Ateş böcekleri'],
+    ['akiskan','Akışkan renk'],['bokeh','Bokeh'],['sakura','Sakura'],['matrix','Matrix'],['yagmur','Yağmur'],['camda','Yağmurlu cam'],['bocek','Ateş böcekleri'],
     /* 2026-12-12b sade + etkileşimli */['izgara','Nokta ızgarası'],['pusula','Pusula'],['zen','Zen bahçesi'],['halka','Halkalar'],['kure','Yüzen küreler'],
     /* 2026-12-12b evren (galaksi tarzı, ayrıntılı) */['sarmal','Sarmal gökada'],['carpisma','Gökada çarpışması'],['kuasar','Kuasar'],['kume','Yıldız kümesi'],['yorunge','Gezegenler']];
   /* 2026-12-12b (kullanıcı: “arka planları kategorile, alt alta koy, EVREN SADE gibi etiketlerle”): seçici kategori kategori, alt alta.
      Her anahtar (FX + ANIM) bir kategoride olmalı — yeni sahne eklerken buraya da ekle (eklenmezse son kategoriye düşer). */
   const CATS=[['EVREN',['galaksi','sarmal','carpisma','kuasar','kume','yorunge','karadelik','nebula','warp','ag','kayan']],
     ['SADE',['','izgara','pusula','zen','halka','kure','aurora','dalga','akis','yildiz','kabarcik','kar']],
-    ['DOĞA',['okyanus','bulut','kuzey','sonbahar','sakura','koi','denizanasi','yagmur','ates','bocek']],
+    ['DOĞA',['okyanus','bulut','kuzey','sonbahar','sakura','koi','denizanasi','camda','yagmur','ates','bocek']],
     ['ŞEHİR VE NEON',['sehir','retro','havai','matrix']],
     ['SOYUT',['lav','kristal','akiskan','akim','ipek','bokeh']]];
   /* yazı tipi, köşeler, düğme ve balon stili (2026-12-07) — yazı tipleri Google Fonts'tan sadece seçilince iner (Türkçe harfli olanlar) */
@@ -536,5 +536,7 @@ const Look=(()=>{
   if(cfg.fps)setTimeout(()=>fpsOn(true),0);
   /* PrefSync: öbür cihazdan gelen tema → sayfayı yenilemeden uygula */
   function reload(){cfg={...D,...(get('toplanti:theme',{})||{})};apply();if($('.lk-set'))paintSet($('.lk-set'))}
-  return{apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
+  /* sadece arka plan modu (zen.js): arka plan kapalıysa geçici galaksi — kayıtlı ayar değişmez */
+  let ZK;function zen(on){if(on){if(OVR?OVR.anim:cfg.anim)return;ZK=[OVR];OVR={...(OVR||{}),anim:'galaksi'};apply()}else if(ZK){OVR=ZK[0];ZK=null;apply()}}
+  return{zen,FX,apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
 window.Look=Look;

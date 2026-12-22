@@ -1,0 +1,11 @@
+// kök sw.js'i sahte ortamda çalıştır
+const fs=require('fs'),vm=require('vm');const H={},sent=[],st=new Map(),open=[];let cl=[];
+const caches={open:async()=>({match:async k=>st.has(k)?new Response(st.get(k)):undefined,put:async(k,r)=>{st.set(k,await r.text())},delete:async k=>st.delete(k)})};
+const N=[];const self={location:{origin:'https://x.io'},registration:{scope:'https://x.io/apps/',showNotification:async(t,o)=>{const i=N.findIndex(n=>n.tag===o.tag);const n={title:t,...o,close(){N.splice(N.indexOf(n),1)}};if(i>=0)N.splice(i,1,n);else N.push(n);sent.push(n)},getNotifications:async({tag})=>N.filter(n=>n.tag===tag)},clients:{matchAll:async()=>cl,openWindow:async u=>open.push(u)},addEventListener:(k,f)=>(H[k]=H[k]||[]).push(f),skipWaiting(){}};
+vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'../../sw.js'),'utf8'),{self,caches,URL,Response,Request,setTimeout,Date,Math,JSON,String,console,fetch,indexedDB:{}});
+const fire=async(k,e)=>{const w=[];for(const f of H[k])f({...e,waitUntil:p=>w.push(p)});await Promise.all(w)};const push=(t,m,h)=>fire('push',{data:{json:()=>({message:{title:t,message:m,click:'https://x.io/apps/apps/toplanti/'+h}})}});
+const ok=(c,m)=>{if(!c)process.exitCode=1;console.log(c?'✓':'✗ HATA',m)};
+(async()=>{await push('Ali','selam','#dm=u1');await push('Ali','naber','#dm=u1');ok(N.length===1&&N[0].body==='selam\nnaber'&&N[0].actions[0].type==='text','özel mesaj birikir, yanıtla var');
+await push('Grup','Ali: hey','#sohbet=ABC123');ok(N.length===1,'bilinmeyen grup susar');st.set('https://x.io/apps/apps/toplanti/info',JSON.stringify({g:['ABC123'],m:['dm=u2']}));await push('Grup','Ali: hey','#sohbet=ABC123');ok(N.length===2,'üye olunan grup gelir');await push('C','x','#dm=u2');ok(N.length===2,'susturulan kişi susar');
+await fire('notificationclick',{notification:N[0],action:'reply',reply:'iyiyim'});ok(open[0]?.endsWith('#dm=u1')&&[...st.values()].some(v=>/iyiyim/.test(v)),'kapalıyken yanıt → sohbet açılır, metin saklı');
+let got=0;cl=[{url:'https://x.io/apps/apps/toplanti/',postMessage:()=>{got++;for(const k of st.keys())if(/act-/.test(k))st.delete(k)},focus(){}}];await fire('notificationclick',{notification:N[0],action:'reply',reply:'tamam'});ok(got===1&&open.length===1,'açık sayfa gönderir, pencere açılmaz')})();

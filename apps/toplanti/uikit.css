@@ -116,11 +116,12 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
      .ryo = genişlik (açık), .ryw = geniş DÜZEN. Açılırken ikisi birlikte gelir, içerik baştan 360px dizilir ve kenarla açılır (çekmece gibi, kırpılı);
      kapanırken önce yazılar söner, şerit daralır, düzen SADECE daralma bitince dar şeride döner. */
   html.ray .sb.ryo{width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
+  html.ray .sb.ryw:not(.ryo){transition:width .15s cubic-bezier(.3,0,.2,1),box-shadow .15s} /* kapanış açılıştan hızlı: 2026-12-22 “kapanırken delay var” */
   html.ray .sb.ryw>*{width:359px;max-width:none}
   html.ray .sb:is(.ryw:is(.ryr,:not(.ryo)),.ryn){overflow:clip}
   html.ray .sb.ryr :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryr>:not(.sb-h,.sb-l,.sb-ft){animation:rayIn .26s cubic-bezier(.2,.8,.2,1) both}
-  html.ray .sb.ryw:not(.ryo) :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryw:not(.ryo)>:not(.sb-h,.sb-l,.sb-ft){opacity:0;transform:translateX(-6px);transition:opacity .12s,transform .16s}
-  html.ray .sb.ryn .sb-h,html.ray .sb.ryn .sb-ft{animation:rayHd .2s ease-out both}
+  html.ray .sb.ryw:not(.ryo) :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryw:not(.ryo)>:not(.sb-h,.sb-l,.sb-ft){opacity:0;transform:translateX(-6px);transition:opacity .08s,transform .12s}
+  html.ray .sb.ryn .sb-h,html.ray .sb.ryn .sb-ft{animation:rayHd .14s ease-out both}
   html.ray .sb:not(.ryw)>:not(.sb-h,.sb-l,.sb-ft){display:none}
   html.ray .sb:not(.ryw) .sb-h{flex-direction:column;gap:6px;padding:12px 0 8px}
   html.ray .sb:not(.ryw) .sb-h>:is(.sb-ti,.sb-x){display:none}
@@ -198,7 +199,7 @@ html .hm-x+.hm-x{margin-top:16px}
 .hm-x.hm-s:empty{display:none}
 @media(max-width:640px){html .hm-x:not(:empty){padding:20px 16px 18px;border-radius:24px}}
 /* hızlı işlemler: dört net kutucuk (eski dağınık bağlantı satırının yerine) */
-.hm-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.hm-q{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
 .hm-qa{display:flex;flex-direction:column;align-items:center;gap:9px;padding:15px 6px 13px;border-radius:20px;color:var(--ink);font-size:13.5px;font-weight:550;
   background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);
   transition:background .18s,translate .3s var(--spring,cubic-bezier(.2,1.2,.3,1)),box-shadow .18s}
@@ -209,7 +210,7 @@ html .hm-x+.hm-x{margin-top:16px}
   background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
 .hm-qa>i svg{width:21px;height:21px}
 .hm-qa>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-@media(max-width:520px){.hm-q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hm-q{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hm-more{justify-content:center;margin:16px 0 0;gap:2px 20px}
 .hm-more .lnk{color:var(--ink3);font-size:13px;font-weight:500}
 .hm-more .lnk:hover{color:var(--ink)}

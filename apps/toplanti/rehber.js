@@ -19,6 +19,12 @@ const R=[
   ['Konuşan avatar','Kamera kapalıyken kutucukta çizgi film gibi bir avatar durur; konuştukça ağzı oynar, göz kırpar. Kapatmak için Ayarlar → Görüntü → “Konuşan avatar”.'],
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],
  ['💬','Sohbet',[
+  ['Şifreli grup','Yeni grup penceresinde “Şifre koy” ya da Grup bilgisi → Şifre. Şifreyi bilmeyen mesajları göremez ve yazamaz; şifreyi sen söylersin. Grup adı, fotoğrafı, tepkiler ve aramalar şifrelenmez. Şifre unutulursa eski mesajlar geri gelmez.'],
+  ['Geçici sohbet','+ → Geçici (ya da /gecici). Açıkken yazılanlar, görülüp sohbetten çıkınca iki tarafta da silinir. Kapatana kadar sürer. Ekran görüntüsünü engellemez.'],
+  ['Çizim','+ → Çiz: sohbetin üstüne çiz, renk ve kalınlık seç, gönder. Gelen çizime dokununca yeniden çizilir.'],
+  ['Favori videolar','+ → Favoriler. Bağlantı yapıştır ya da dosya seç; sohbetteki videoya basılı tutup da ekleyebilirsin. Dosyalar yalnız bu cihazda durur.'],
+  ['Yardımcı ve toplu mesaj','Ana ekranda “Yardımcı” (Ctrl+J): grup kur, engelle, mesaj yaz, ara, sessize al, arka plan değiştir… İnternete bir şey göndermez, komutları bu cihazda anlar. “Toplu mesaj” seçtiklerine ayrı ayrı yollar.'],
+  ['Arka planı izleme','Ana ekranda “İzle” ya da Z tuşu: her şey gizlenir. Herhangi bir tuş, “Geri getir” ya da telefonda geri tuşu ile döner.'],
   ['Spoiler ve +18','Yazı alanındaki göz düğmesi (spoiler): mesaj dokununca açılır. Ayrı “18+” düğmesi: mesaj bulanık gider, açmadan önce uyarı çıkar. İkisi aynı anda seçilemez.'],
   ['Sesli mesajı göndermeden dinle','Kaydı ■ ile durdur: dalga çubuğu açılır, ▶ ile dinle, dalgaya dokunarak ileri sar. Beğenmezsen 🗑, beğenirsen Gönder.'],
   ['Eki büyütmek','Göndermeden önce yazı alanının üstündeki resme/videoya dokun: büyük açılır (resmi büyütüp kaydırabilirsin), Esc ile kapanır.'],

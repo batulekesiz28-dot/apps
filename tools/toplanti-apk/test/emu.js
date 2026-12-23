@@ -14,6 +14,8 @@ const post=(p,b)=>fetch(R.url+p,{method:'POST',headers:{'content-type':'applicat
 const gel=()=>console.log(sh('adb logcat -d -v time',1).split('\n').filter(x=>/Toplanti|GCM|c2dm|BroadcastQueue.*toplanti|app\.toplanti.*(denied|blocked|not allowed)|NotificationService.*toplanti/i.test(x)&&!/AndroidRuntime|NetworkScheduler|AppsFilter|GcmTask/.test(x)).slice(-25).join('\n').slice(0,6000));
 const gcm=()=>console.log('GCM:\n'+adb('dumpsys activity service com.google.android.gms/.gcm.GcmService',1).split('\n').filter(x=>/toplanti|register|fail|error|removed|uninstall|android.?id/i.test(x)).slice(0,60).join('\n').slice(0,6000));
 const p2=async f=>{const x=await page();try{return await f(x)}finally{x?.x()}};
+/* bildirimi yeni işlemiş uygulamayı sistem hemen öldürmez → tekrarla */
+const oldur=()=>until(()=>{adb('am kill '+PK);return !adb('pidof '+PK,1).trim()},20);
 const log=()=>console.log(sh('adb logcat -d',1).split('\n').filter(x=>/AndroidRuntime|toplanti|Toplanti|chromium|F DEBUG|libc +:/.test(x)).slice(-90).join('\n').slice(0,14000));
 const gercek=(title,message,hash,priority=3)=>post('/send',{title,message,priority,click:REAL+hash,icon:''});
 /* deneme sürümüne Google'sız bildirim (PushReceiver “duz”): ekran davranışları hattın o günkü keyfine bağlı kalmasın */
@@ -34,12 +36,12 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
   p.x();adb('input keyevent HOME');await W(1500);
   if(s.ok){let g=null,t1=0,n=0;for(;n<6&&!g;n++){t1=Date.now();await gercek('Google hattı','gerçek deneme '+n,'#dm=gercekuid01');g=await until(()=>chan('mesaj').find(x=>x.includes('gerçek deneme')),10);if(!g&&n===2){const e0=s.endpoint;await p2(x=>x.ev("And.post({t:'unpush'});1"));await W(5000);s=JSON.parse(await p2(x=>x.ev(`And.ask({t:'push',key:${JSON.stringify(R.key)},topic:'${TOPIC}',relay:${JSON.stringify(R.url)}}).then(JSON.stringify)`)));console.log('  yeniden kayıt, adres değişti:',s.endpoint!==e0,s.why||'')}if(!g){await post('/sub',{sub:{endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}}})}}
    ok(g,`GERÇEK Google hattından bildirim (${n}. denemede, ${(Date.now()-t1)/1000} sn)`);
-   if(g){adb('am kill '+PK);await W(1500);ok(!adb('pidof '+PK,1).trim(),'uygulama kapandı');t1=Date.now();await gercek('Google hattı','kapalıyken geldi','#dm=gercekuid02');ok(await until(()=>chan('mesaj').find(x=>x.includes('kapalıyken geldi')),30),'KAPALIYKEN gerçek hattan '+(Date.now()-t1)/1000+' sn')}
+   if(g){ok(await oldur(),'uygulama kapandı');t1=Date.now();await gercek('Google hattı','kapalıyken geldi','#dm=gercekuid02');ok(await until(()=>chan('mesaj').find(x=>x.includes('kapalıyken geldi')),30),'KAPALIYKEN gerçek hattan '+(Date.now()-t1)/1000+' sn')}
    if(bad)gcm();0}
   await send('Ayşe','Selam, naber? ğüşİ 👋','#dm=denemeuid01');let t0=Date.now();const n1=await until(()=>chan('mesaj').find(x=>x.includes('naber? ğüşİ')),30);ok(n1,'arkadayken mesaj bildirimi '+((Date.now()-t0)/1000)+' sn');
   await send('Ayşe','İkinci mesaj','#dm=denemeuid01');ok(await until(()=>chan('mesaj').find(x=>x.includes('İkinci mesaj')&&x.includes('naber')),30),'aynı kişinin mesajları birikti');
   /* uygulama tamamen kapalı */
-  adb('am kill '+PK);await W(1500);ok(!adb('pidof '+PK,1).trim(),'uygulama kapandı');await send('Okul grubu','Mehmet: yarın buluşuyor muyuz?','#dm=grupyerine01');
+  ok(await oldur(),'uygulama kapandı');await send('Okul grubu','Mehmet: yarın buluşuyor muyuz?','#dm=grupyerine01');
   ok(await until(()=>chan('mesaj').find(x=>x.includes('buluşuyor')),40),'KAPALIYKEN mesaj bildirimi');adb('cmd statusbar expand-notifications');await W(2500);shot('bildirimler');
   /* bildirimden yanıt */
   adb('uiautomator dump /sdcard/u.xml',1);for(let i=0;i<4&&!/"(Yanıtla|Reply)"/.test(adb('cat /sdcard/u.xml',1));i++){await tap('Expand|Genişlet');await W(900);adb('uiautomator dump /sdcard/u.xml',1)}ok(!chan('mesaj').some(x=>/String \(·\)/.test(x)),'adres yoklaması görünmez');let yn=await tap('Yanıtla|Reply');if(yn){await W(1200);adb("input text 'tamam'");await W(800);yn=await tap('Send|Gönder');await W(2500);shot('yanit')}
@@ -57,7 +59,7 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
   await p.ev("window.goOda=(c,d)=>{window.__G=[c,d.v]};1");await W(1500);adb('input keyevent HOME');await W(1000);await send('Zeynep arıyor','Sesli arama','#oda=QWE567',5);await until(()=>chan('arama').length,30);adb('cmd statusbar expand-notifications');await W(1500);
   ok(await tap('Answer|Cevapla|Video'),'bildirimden Cevapla');await W(12000);const G=await p.ev('JSON.stringify(window.__G||null)');ok(G==='["QWE567",1]','cevap sayfaya ulaştı '+G);ok(top().includes('MainActivity'),'uygulama öne geldi');
   /* görüşme servisi */
-  await p.ev("And.post({t:'gorusme',on:true,title:'Zeynep'});1");await W(2000);ok(/CallService/.test(adb('dumpsys activity services '+PK,1)),'görüşme servisi');adb('input keyevent HOME');await W(1500);ok(chan('gorusme').length,'“Görüşme sürüyor” bildirimi');ok(await p.ev('document.hidden')===true,'arkada: gizli sayılır (çevrimdışı)');await p.ev("And.post({t:'gorusme',on:false});1");ok(await until(()=>!chan('gorusme').length,6),'görüşme bitince kalktı');
+  await p.ev("And.post({t:'gorusme',on:true,title:'Zeynep'});1");await W(2000);ok(/CallService/.test(adb('dumpsys activity services '+PK,1)),'görüşme servisi');adb('input keyevent HOME');await W(1500);ok(chan('gorusme').length,'“Görüşme sürüyor” bildirimi');ok(await p.ev('document.hidden')===true,'arkada: gizli sayılır (çevrimdışı)');await p.ev("And.post({t:'gorusme',on:false});1");if(!ok(await until(()=>!chan('gorusme').length,6),'görüşme bitince kalktı'))console.log('SERVİS '+adb('dumpsys activity services '+PK,1).slice(0,1500)+'\nKAYIT '+chan('gorusme').map(x=>x.slice(0,1500)).join('\n---\n'));
   /* dosya indirme + geri tuşu */
   adb(`am start -n ${PK}/.MainActivity`);await W(1500);await p.ev("{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['merhaba'],{type:'text/plain'}));a.download='toplanti-deneme.txt';a.click()};1");await W(2500);ok(/toplanti-deneme/.test(adb('ls /sdcard/Download')),'dosya İndirilenler’e kaydedildi');
   await p.ev("People.go('ayarlar/bil');1");await W(2000);shot('ayarlar');adb('input keyevent BACK');await W(1200);ok(await p.ev('location.hash.length')<2,'geri tuşu ayarlardan çıkardı');adb('input keyevent BACK');await W(1500);ok(!top().includes(PK),'ana ekranda geri → arkaya geçti');

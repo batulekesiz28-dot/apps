@@ -33,6 +33,15 @@ if ($Durum -eq 'webview2-yok') {
 }
 $dl = "$env:TEMP\indirilenler"; New-Item -ItemType Directory -Force $dl | Out-Null
 Copy-Item "$root/download/Toplanti.exe" "$dl\Toplanti.exe"
+# Windows Defender dosyaya ne diyor? (guncel tanimlarla) 0 = temiz, 2 = tehdit
+if ($Durum -eq 'normal') {
+  $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+  & $mp -SignatureUpdate | Select-Object -Last 2
+  $t = (& $mp -Scan -ScanType 3 -File "$dl\Toplanti.exe" -DisableRemediation) -join ' | '; $k = $LASTEXITCODE
+  "DEFENDER kod=$k $t"
+  (Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated | Out-String).Trim()
+  Ok 'Defender temiz buldu' ($k -eq 0 -and $t -match 'found no threats')
+}
 Start-Process "$dl\Toplanti.exe"
 $loaded = WaitLog 'sayfa' ($Durum -eq 'normal' ? 60 : 240)
 Start-Sleep 9

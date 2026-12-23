@@ -13,12 +13,13 @@ const DraftFX=(()=>{
   const scene=()=>{const l=D.getElementById('lkbg');if(!l||!l.getClientRects().length)return'';const m=/\ba-([a-z0-9]+)/.exec(l.className);if(!m)return'';return m[1]==='fx'?window.LookFX?.info?.()?.n||'':m[1]};
   const kind=()=>KM[scene()]||(root.dataset.lkUi==='terminal'?'kod':'toz');
   /* ── ortak tuval ── */
-  let cv=null,c=null,raf=0,last=0;const P=[],JOBS=new Set();
+  /* HIZ: harfler çabuk gitsin (2026-12-23, “ne yazdığımızı görebilelim”); yeni harf yazınca (HUR) kalanlar yazının üstünden hemen çekilir */
+  const HIZ=2;let HUR=1;let cv=null,c=null,raf=0,last=0;const P=[],JOBS=new Set();
   function canvas(){if(!cv?.isConnected){cv=D.createElement('canvas');cv.className='dfx-c';cv.setAttribute('aria-hidden','true');D.body.append(cv);c=cv.getContext('2d')}const d=Math.min(1.5,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}c.setTransform(d,0,0,d,0,0)}
   function tick(now){raf=0;const dt=Math.min(.04,(now-(last||now))/1000);last=now;canvas();c.clearRect(0,0,innerWidth,innerHeight);
     for(const j of JOBS)if(j(dt,now)===false)JOBS.delete(j);
-    for(let i=P.length-1;i>=0;i--){const p=P[i];p.t+=dt;if(p.t<0)continue;if(p.t>=p.T||p.f(p,dt,p.t/p.T)===false)P.splice(i,1)}c.globalAlpha=1;
-    if(P.length||JOBS.size)raf=requestAnimationFrame(tick);else{last=0;cv.remove();cv=null}}
+    const pt=dt*HIZ*HUR;for(let i=P.length-1;i>=0;i--){const p=P[i];p.t+=pt;if(p.t<0)continue;if(p.t>=p.T||p.f(p,pt,p.t/p.T)===false)P.splice(i,1)}c.globalAlpha=1;
+    if(P.length||JOBS.size)raf=requestAnimationFrame(tick);else{last=0;HUR=1;cv.remove();cv=null}}
   const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
   const col=n=>getComputedStyle(root).getPropertyValue(n).trim();
   const glyph=(p,x,y,s,r,a,cl2,sx=1,sy=1)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s*sx,s*sy);c.globalAlpha=cl(a,0,1);c.fillStyle=cl2||p.c;c.font=p.fn;c.textAlign='center';c.textBaseline='middle';c.fillText(p.ch,0,0);c.restore()};
@@ -59,11 +60,11 @@ const DraftFX=(()=>{
       const x=r.left+q.left-mr.left+q.width/2,y=r.top+q.top-mr.top-st+q.height/2;if(y<r.top-4||y>r.bottom+4)continue;out.push({ch,x,y})}mir.textContent='';
     return{l:out,fn:`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,c:cs.color,s:parseFloat(cs.fontSize)||16}}
   function vanish(ta,v,a,b,st){if(RM()||b<=a)return;const q=rects(ta,v,a,b,st);if(!q.l.length)return;const k=kind(),I=window.LookFX?.info?.(),acc=col('--acc')||'#7aa2ff',o={x:innerWidth*.5,y:innerHeight*.35,c:k==='yagmur'?'#bcdcff':k==='balon'?'#cfeeff':acc,dir:R()<.5?-1:1};
-    if(I){const hx=I.he>.2&&I.hx!=null;o.x=hx?I.hx:I.fx;o.y=hx?I.hy:I.fy}
+    HUR=1;if(I){const hx=I.he>.2&&I.hx!=null;o.x=hx?I.hx:I.fx;o.y=hx?I.hy:I.fy}
     q.l.forEach((g,i)=>{if(P.length>360)return;const p={ch:g.ch,x:g.x,y:g.y,fn:q.fn,c:q.c,s:q.s,t:-Math.min(.45,(q.l.length-1-i)*.014),T:1};(FX[k]||FX.toz)(p,o,i);P.push(p)});go()}
   let S0=null;const isTa=e=>e.target?.matches?.('.ch-f textarea');
   D.addEventListener('beforeinput',e=>{if(isTa(e)&&!RM())S0={ta:e.target,v:e.target.value,st:e.target.scrollTop}},true);
-  D.addEventListener('input',e=>{if(!isTa(e))return;const s=S0;S0=null;if(!s||s.ta!==e.target||RM())return;const n=e.target.value,v=s.v;if(n.length>=v.length)return;
+  D.addEventListener('input',e=>{if(!isTa(e))return;const s=S0;S0=null;if(!s||s.ta!==e.target||RM())return;const n=e.target.value,v=s.v;if(n.length>=v.length){if(P.length)HUR=6;return}
     let a=0;while(a<n.length&&n[a]===v[a])a++;let z=0;while(z<n.length-a&&n[n.length-1-z]===v[v.length-1-z])z++;if(a+z!==n.length)return;try{vanish(e.target,v,a,v.length-z,s.st)}catch(er){console.warn('draftfx',er)}},true);
   /* ── iniş (2026-12-22c, kullanıcı: “yere düşme gereksiz fazla; direkt aşağı inen, sadece etrafında hava balonu oluşan sadelik”):
      balon dümdüz aşağı iner, çevresinde ince bir hava balonu belirir, yerine varınca söner. Sekme, ateş, rüzgâr, toz YOK. Hepsi tarayıcının kendi animasyonu (ekran kartı) ── */
@@ -74,10 +75,10 @@ const DraftFX=(()=>{
     for(const e of kids){const r=e.getBoundingClientRect();if(r.bottom>lr.top-260&&r.top<lr.bottom+40)B.set(e,r.top)}
     rows.forEach(r=>r.style.display='none');const dh=sh0-L.scrollHeight;L.scrollTop=Math.max(0,st0-dh);
     const M=[];for(const[e,t0]of B){const d=e.getBoundingClientRect().top-t0;if(Math.abs(d)>1)M.push([e,d])}
-    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(260+Math.sqrt(d)*13,280,480):320;T=Math.max(T,ms);const o=ov?{outlineOffset:'0px'}:{},a=e.animate([{translate:`0 ${-d}px`,...o},{translate:'0 0',...o}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});FL.set(e,{a,d});
+    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(150+Math.sqrt(d)*9,180,300):200;T=Math.max(T,ms);const o=ov?{outlineOffset:'0px'}:{},a=e.animate([{translate:`0 ${-d}px`,...o},{translate:'0 0',...o}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});FL.set(e,{a,d});
       const w=d>0&&e.matches('.ch-m:not(.big):not(.drw)')&&e.querySelector('.ch-bw>.ch-b');if(w){const i=D.createElement('i');i.className='ch-air';i.setAttribute('aria-hidden','true');i.style.cssText=`left:${w.offsetLeft-5}px;top:${w.offsetTop-5}px;width:${w.offsetWidth+10}px;height:${w.offsetHeight+10}px`;(w.offsetParent||w.parentElement).append(i);air.push(i);
-        i.animate([{opacity:0,scale:.94},{opacity:1,scale:1,offset:.35},{opacity:.9,scale:1.01,offset:.8},{opacity:0,scale:1.04}],{duration:ms+140,easing:'ease-out',fill:'both'})}}
+        i.animate([{opacity:0,scale:.94},{opacity:1,scale:1,offset:.35},{opacity:.9,scale:1.01,offset:.8},{opacity:0,scale:1.04}],{duration:ms,easing:'ease-out',fill:'both'})}}
     window.BubFX?.follow?.(T+200);window.Look?.lay?.();
-    setTimeout(()=>{FL.clear();air.forEach(i=>i.remove());done()},M.length?T+(air.length?150:20):0)}
+    setTimeout(()=>{FL.clear();air.forEach(i=>i.remove());done()},M.length?T+20:0)}
   return{vanish,fall,dy,falling:()=>FL.size>0,kind,FX}})();
 window.DraftFX=DraftFX;

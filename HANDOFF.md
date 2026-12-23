@@ -6,8 +6,10 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-24 gece (Toplantı telefon akıcılığı)
-**Son commit:** Toplantı — telefon hafif modu, satır satır güncelleme, Toplantı önbelleği (kök `sw.js`), sade artı menüsü ve arkadaş satırı. Harita ek 122, ölçüm `hiz.js`/`mikro.js`, test `onbellek.js`.
+**Son commit:** Toplantı — telefon hafif modu, satır satır güncelleme, Toplantı önbelleği (kök `sw.js`), sade artı menüsü ve arkadaş satırı. Harita ek 123, ölçüm `hiz.js`/`mikro.js`, test `onbellek.js`.
 - **Açık:** Yavaşlatılmış sanal telefonda ölçüldü, gerçek Samsung A'da denenmedi. `akici.js`'teki yağmur/galaksi hataları eski (telefonda o sahneler 2026-12-23'te kaldırıldı, test güncellenmedi).
+**Önceki commit:** Toplantı — silerken sohbet beklemez (`HOLD`), animasyonlar kısaldı, kar/su tuvali kaydırmaya bağlı (harita ek 122). Exe siteyi açtığı için yeniden derlenmedi. Test `silme.js`, `kaydir.js`.
+- **Açık:** Gerçek exe'de ve iki gerçek kişiyle denenmedi. `akici.js`'teki 4 hata bu işten önce de vardı (telefonda sade arka plan kararından beri test eski).
 **Önceki commit:** Toplantı — gerçek Android uygulaması (`tools/toplanti-apk` → `download/Toplanti.apk`, site tarafı `android.js`; harita ek 121). Kapalıyken bildirim, tam ekran arama, bildirimden yanıt, tarayıcıda Google girişi, kendini güncelleme.
 - Sonra: kullanıcı “indir tuşu yok” dedi → düğme her yerde yazılı (ana ekran, + menüsü, Ayarlar), bilgisayarda karekod, paylaşım adresi `apps/toplanti/#indir`.
 - **Açık:** Sanal telefonda denendi (GitHub), gerçek telefonda ve gerçek hesapla denenmedi. İmza anahtarı depoda YOK: kullanıcıya dosya olarak verildi (`toplanti-anahtar.jks` + `sifre.txt`); yeni APK yayını için ondan iste. APK sadece `tools/toplanti-apk` değişince yeniden yapılır.
@@ -18,8 +20,6 @@
 - **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
 **Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
 - **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
-**Önceki commit:** (ChatGPT) apps/klavye — kamerada iki işaret parmağı, dört köşeyle hizalama, Türkçe Q ve metin kopyalama. Uygulama haritası klasöründe.
-- **Açık:** Fiziksel masada vuruş hassasiyeti kullanıcı kamerasıyla denenmeli. Örnek el görüntüsü ve yapay hareketle test edildi.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

@@ -25,3 +25,5 @@
 - `node iz.js acilis|gorusme|sohbet|gonder [tel|pc] [sahne=kar] [sebep] [css=…]` — tarayıcı izi: stil, yerleşim, boyama ve onları tetikleyen satırlar. Tek başına çalıştır.
 
 Ortak kurulum `h.js` (tek kişi, sahte sinyal) ve `two.js` (iki kişi). Firebase'e erişim gerekmez. Yeni Firestore özelliği kullanırsan (`where`, `arrayUnion`…) `fakefs.js`'e de ekle. Çıktıda ✗ olan satır = hata.
+- `node silme.js [tel]` — silerken sohbet beklemiyor mu: yanarken yazılan/gelen mesaj, yeniden çizim, başarısız silme, kutuda silinen harfler.
+- `node kaydir.js` — çok hızlı kaydırırken kar balondan ayrılmıyor mu.

@@ -20,17 +20,17 @@ const Anim=(()=>{
   const busy=el=>!!el?.getAnimations?.().some(a=>a.playState==='running');
   const phone=()=>innerWidth<=640;
 
-  /* kademeli giriş */
+  /* kademeli giriş — süre ve bekleme burada topluca kısılır (2026-12-23, kullanıcı: “her animasyon olabildiğince gecikmesiz”) */
   function stagger(els,o={}){if(RM()||LT())return;const{y=10,x=0,s=.96,d=260,step=18,max=18,delay=0,e=SP,r=0}=o;
-    els.slice(0,max).forEach((el,i)=>{try{el.animate([{opacity:0,translate:`${x}px ${y}px`,scale:s,rotate:r+'deg'},{opacity:1,translate:'0 0',scale:1,rotate:'0deg'}],{duration:d,delay:delay+i*step,easing:e,fill:'backwards'})}catch{}})}
+    els.slice(0,max).forEach((el,i)=>{try{el.animate([{opacity:0,translate:`${x}px ${y}px`,scale:s,rotate:r+'deg'},{opacity:1,translate:'0 0',scale:1,rotate:'0deg'}],{duration:d*.7,delay:(delay+i*step)*.4,easing:e,fill:'backwards'})}catch{}})}
 
   /* ── 1) pencereler ── */
   const OVL='.sh-bg,.memo-bg,.pcard-bg,.wa-bg,.rc-bg,.lk-cbg';
   function overlay(bg){requestAnimationFrame(()=>{if(!bg.isConnected||RM())return;const p=bg.querySelector(':scope>.sh,:scope>.mh,:scope>.pcard,:scope>.rc-d,:scope>div')||bg.firstElementChild;if(!p)return;
-    if(!busy(p)&&!busy(bg)){bg.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+    if(!busy(p)&&!busy(bg)){bg.animate([{opacity:0},{opacity:1}],{duration:140,easing:'ease-out'});
       /* telefonda alta yapışık pencere: gerçek alt sayfa gibi ekranın altından kayar (yarı saydam sıçrama yok) */
       const dock=phone()&&Math.abs(p.getBoundingClientRect().bottom-innerHeight)<6;
-      p.animate(dock?[{translate:'0 100%'},{translate:'0 0'}]:[{opacity:0,scale:.92,translate:'0 18px'},{opacity:1,scale:1.012,translate:'0 0',offset:.7},{opacity:1,scale:1,translate:'0 0'}],{duration:dock?340:360,easing:dock?'cubic-bezier(.2,.85,.25,1)':SP})}
+      p.animate(dock?[{translate:'0 100%'},{translate:'0 0'}]:[{opacity:0,scale:.92,translate:'0 18px'},{opacity:1,scale:1.012,translate:'0 0',offset:.7},{opacity:1,scale:1,translate:'0 0'}],{duration:dock?260:240,easing:dock?'cubic-bezier(.2,.85,.25,1)':SP})}
     const b=p.querySelector('.sh-b,.st-b')||p;stagger([...b.children].filter(x=>x.offsetParent!==null),{y:12,step:28,max:10,delay:70,d:320})})}
 
   /* ── 2) açılır menüler ── */

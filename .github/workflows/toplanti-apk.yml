@@ -29,8 +29,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 36]
-        hat: ['', '1']
+        include:
+          - {api: 34, hat: '', hedef: google_apis}
+          - {api: 36, hat: '', hedef: google_apis}
+          # Google hattı: Play'li sanal telefon (Play'siz olanın yeni adreslerini Google çoğu kez ölü sayıyor)
+          - {api: 34, hat: '1', hedef: google_apis_playstore}
+          - {api: 36, hat: '1', hedef: google_apis_playstore}
+          - {api: 34, hat: '1', hedef: google_apis}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -45,7 +50,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
+          target: ${{ matrix.hedef }}
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M

@@ -12,6 +12,8 @@ public class PushReceiver extends BroadcastReceiver {
       try {
         if ("com.google.android.c2dm.intent.REGISTRATION".equals(i.getAction())) {
           String id = i.getStringExtra("registration_id"); String[] a = id == null ? new String[0] : id.split(":", 3); if (a.length == 3 && "0".equals(a[0])) Push.renew(a[2]);
+        } else if (BuildConfig.DEBUG && i.hasExtra("duz")) { /* sadece deneme sürümü: sanal telefon testi Google'sız bildirim yollar */
+          Notif.push(c, new JSONObject(new String(Push.ub(i.getStringExtra("duz")), "UTF-8")));
         } else if (Push.SUB.equals(i.getStringExtra("subtype"))) {
           Push.ack(i); byte[] raw = i.getByteArrayExtra("rawData"); if (raw != null) Notif.push(c, new JSONObject(Push.decrypt(raw)).optJSONObject("message"));
         }

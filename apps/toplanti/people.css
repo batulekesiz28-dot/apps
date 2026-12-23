@@ -547,5 +547,5 @@ html.zen :is(#lkbg,#lkfxl){display:block!important}html.zen-i,html.zen-i *{curso
 @media (max-width:760px){.ya-x,.ya-b .btn{min-height:40px}}
 
 /* Android uygulaması önerisi / yeni sürüm (telefon listesinin başı; people.js appBar) */
-.sb-app{display:flex;align-items:center;gap:12px;margin:2px 0 10px;padding:12px;border-radius:18px;background:var(--sf2)}.sb-app .in-ic{flex:none}.sb-app>span:not(.in-ic){flex:1;min-width:0}.sb-app b{display:block;font-size:15px}.sb-app small{color:var(--ink2);font-size:13px}.sb-app .btn{min-height:40px;flex:none}.sb-app .sb-ib{width:40px;height:40px;margin:0 -6px;flex:none}
+.sb-app{display:flex;align-items:center;gap:12px;margin:2px 6px 10px;padding:12px;border-radius:18px;background:var(--sf2)}.sb-app .in-ic{flex:none}.sb-app>span:not(.in-ic){flex:1;min-width:0}.sb-app b{display:block;font-size:15px}.sb-app small{color:var(--ink2);font-size:13px}.sb-app .btn{min-height:40px;flex:none}.sb-app .sb-ib{width:40px;height:40px;margin:0 -6px;flex:none}
 html.and .sb-qr{display:none}.qr-a a.btn{text-decoration:none}.and-p{margin-top:6px}

@@ -1,0 +1,19 @@
+// Kar/su çok hızlı kaydırırken balonun üstünden ayrılmasın: iki çizim ARASINDA bile (telefonda efekt 15-30 kare/sn) tuval balonla birlikte kaymalı
+// node audit/tp-test/kaydir.js [tel] [--png=dosya]   (python3 -m http.server 8811, depo kökünden)
+const {chromium}=require('playwright');const FF=require('./fakefs.js');const tel=process.argv.includes('tel'),png=(process.argv.find(x=>x.startsWith('--png='))||'').slice(6);
+const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'};let bad=0;const ok=(n,v,x='')=>{console.log((v?'✓ ':'✗ ')+n,x);if(!v)bad++};
+(async()=>{const S=FF.store();for(const u of [A,B]){S.set('toplanti_ok/'+u.uid,{x:1});S.set('toplanti_users/'+u.uid,{n:u.name,h:u.name.split(' ')[0].toLowerCase(),on:Date.now()})}
+ S.set(`toplanti_users/${A.uid}/friends/${B.uid}`,{s:'ok'});S.set(`toplanti_users/${B.uid}/friends/${A.uid}`,{s:'ok'});
+ for(let i=0;i<120;i++)S.set(`toplanti_dm/${A.uid}_${B.uid}/msgs/m${String(i).padStart(3,'0')}`,{u:i%3?A.uid:B.uid,n:'x',t:i%4?'mesaj '+i:'uzunca bir mesaj satırı '.repeat(6)+i,at:{__ts:Date.now()-(120-i)*6e4},re:{}});
+ const b=await chromium.launch(),ctx=await b.newContext(tel?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:800}});await ctx.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const p=await ctx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+ await p.addInitScript(()=>{for(const [k,v] of [['toplanti:theme',JSON.stringify({v:4,p:'gece',mode:'dark',ui:'md3',ph:'z',anim:'kar'})],['toplanti:onb','2'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:name','"Ben"']])localStorage.setItem(k,v)});
+ await S.attach(p,A);await p.goto('http://localhost:8811/apps/toplanti/');await p.waitForTimeout(3000);await p.evaluate(()=>document.querySelectorAll('.nws,.sh-bg').forEach(x=>x.remove()));await p.evaluate(u=>People.go('dm='+u),B.uid);await p.waitForTimeout(3500);
+ /* tuvalin kayması = son çizimden beri kaydırma; her karede ve kaydırmanın hemen ardından (yeni çizim olmadan) ölç */
+ const r=await p.evaluate(async()=>{const L=document.querySelector('.ch-list'),cv=()=>document.querySelector('.bfx-ov');if(!cv())return{yok:1};const K=()=>{const lr=L.parentElement.getBoundingClientRect(),c=cv().getBoundingClientRect(),m=[...L.querySelectorAll('.ch-m[data-id]')].map(m=>[BubFX._s(m.dataset.id),m.querySelector('.ch-bw>.ch-b')]).filter(([s,b])=>s?.lb&&s.lb.b===b);let e=0;
+   for(const [s,b] of m){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;/* karın ekrandaki yeri: çizildiği yer + tuvalin kayması */e=Math.max(e,Math.abs(s.lb.t+s.y+(c.top-lr.top)-r.top))}return e};
+  const h0=L.querySelectorAll('.ch-m').length;let en=0,n=0,gordu=0,kir=0;new MutationObserver(()=>kir=1).observe(L,{childList:true});for(let i=0;i<60;i++){const d=(i%20<14?-1:1)*(120+i*4);
+    await new Promise(r=>requestAnimationFrame(()=>{kir=0;const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)}));/* kare çizildikten sonra */if(!kir){en=Math.max(en,K());n++}/* kir: bu karede liste değişti, yenisi henüz ekrana çizilmedi */L.scrollTop+=d;gordu=Math.max(gordu,Math.abs(d))}
+  await new Promise(r=>setTimeout(r,400));return{en:+en.toFixed(1),son:+K().toFixed(1),n,adim:gordu,onceki:h0,simdi:L.querySelectorAll('.ch-m').length,bagli:cv().getAnimations().some(a=>a.timeline instanceof ScrollTimeline)}});
+ ok('kar tuvali var ve kaydırmaya bağlı',!r.yok&&r.bagli,JSON.stringify(r));ok('hızlı kaydırırken kar balondan ayrılmıyor (≤2 px)',r.en<=2,r.en+' px');ok('durunca da üstünde',r.son<=2,r.son+' px');
+ if(png){await p.evaluate(()=>{const L=document.querySelector('.ch-list');L.scrollTop-=500});await p.waitForTimeout(900);await p.screenshot({path:png})}
+ ok('sayfa hatası yok',!er.length,er.join(' | '));console.log(bad?'✗ '+bad+' hata':'HEPSİ GEÇTİ');await b.close();process.exit(bad?1:0)})();

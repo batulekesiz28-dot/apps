@@ -106,8 +106,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* 2026-12-08: Şikayetler sadece onaylı hesaplara (kurallar okd()) → misafirin listesinde yok; hesap ancak onaydan sonra setMe ile gelir */
   /* yeni mesajın giriş hareketi arayüz stiline göre (uikit.css ÖZEL STİLLER): null = hareketsiz (Klasik masaüstü), undefined = varsayılan */
   const NA=r=>{const u=document.documentElement.dataset.lkUi,s=r?1:-1;switch(u){
-    case 'piksel':return[[{opacity:0,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'}];/* steps(4) 15 kare/sn gibi takılıyordu (2026-12-11) */
-    case 'retro':return[[{opacity:0,translate:`${s*8}px 4px`},{opacity:1,translate:'0 0'}],{duration:170,easing:'cubic-bezier(.2,.8,.2,1)'}]/* 2026-12-12: hareketsiz giriş “kasıyor” gibi görünüyordu */}};
+    case 'piksel':return[[{opacity:.5,translate:`${s*12}px 0`},{opacity:1,translate:'0 0'}],{duration:140,easing:'cubic-bezier(.2,.9,.3,1)'}];/* steps(4) 15 kare/sn gibi takılıyordu (2026-12-11) */
+    case 'retro':return[[{opacity:.5,translate:`${s*8}px 4px`},{opacity:1,translate:'0 0'}],{duration:130,easing:'cubic-bezier(.2,.8,.2,1)'}]/* 2026-12-12: hareketsiz giriş “kasıyor” gibi görünüyordu */}};
   const rooms=()=>{const r=get('toplanti:rooms',[]),a=Array.isArray(r)?r.filter(x=>x&&KEYRX.test(x.c)&&(x.c!==SIK||uid!==GUEST&&!SIK_OFF)&&(x.c!==CL||clOn)):[];
     if(clOn&&!a.some(x=>x.c===CL)){let t=get('toplanti:clr',0);if(!t){t=Date.now();put('toplanti:clr',t)}a.push({c:CL,at:t,read:t})}
     if(uid!==GUEST&&!SIK_OFF&&!a.some(x=>x.c===SIK)){let t=get('toplanti:sikr',0);if(!t){t=Date.now();put('toplanti:sikr',t)}a.push({c:SIK,at:t,read:t})}return a};
@@ -150,7 +150,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   let saveT=0;const dirty=new Set();function save(s){dirty.add(s);clearTimeout(saveT);saveT=setTimeout(()=>{dirty.forEach(s=>{const l=list(s).filter(m=>!m.pend&&!m.dc&&!vnAt(s,m.at)).slice(-80);put('toplanti:msgs:'+s.code,l);
     const last=l[l.length-1];if(last&&roomOf(s.code))track(s.code,{at:Math.max(roomOf(s.code)?.at||0,last.at)})});dirty.clear()},400)}
   /* herkesten silinen (x) hiç görünmez — “Bu mesaj silindi” yok (2026-12-08m, kullanıcı isteği) */
-  const list=s=>lkShut(s)?[]:[...s.msgs.values()].filter(m=>!m.x&&!vnEnd(s,m.at)&&!lkFake(s,m)&&(isDM(s.code)||!skHide(s,m))&&!(m.u!==uid&&P()?.isBlk?.(m.u))).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
+  const byAt=(a,b)=>a.at-b.at||(a.id<b.id?-1:1);
+  const list=s=>lkShut(s)?[]:[...s.msgs.values()].filter(m=>!m.x&&!vnEnd(s,m.at)&&!lkFake(s,m)&&(isDM(s.code)||!skHide(s,m))&&!(m.u!==uid&&P()?.isBlk?.(m.u))).sort(byAt);
   const nameOf=m=>P()?.nameOf?.(m.u)||m.n||'Misafir';
   /* gruptan atılan (K) kişi üstteki profil şeridinden, üye listesinden, “X, Y ve sen”den de düşer (kullanıcı 2026-12-12) */
   const people=s=>{const n=new Map(),B=s.ban||(s.ban=new Map(get('toplanti:ban:'+s.code,[]))),out=k=>k!==ADMU&&!!B.get(k)?.on;for(const m of list(s))if(!mine(m.u)&&m.n&&!m.dc&&!out(m.u))n.set(m.u,nameOf(m));for(const[k,v]of s.seen)if(!mine(k)&&v.n&&!n.has(k)&&!out(k))n.set(k,P()?.nameOf?.(k)||v.n);return[...n]};
@@ -669,7 +670,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function paint(force){const s=R.get(V.code),L=V.el.list;if(!s||!L||!L.isConnected)return;lkPaint(s);vnPaint(s);
     /* mesajdan yazı seçerken liste yeniden çizilmesin (seçim kaybolup kopyalanamıyordu) — seçim bitince çizilir */
     const sel=getSelection();if(!force&&sel&&!sel.isCollapsed&&sel.anchorNode&&L.contains(sel.anchorNode)){V.selWait=1;return}V.selWait=0;if(!force&&(V.pd&&Date.now()-V.pd<1500||V.dz&&Date.now()<V.dz)){V.pdWait=1;return}V.pdWait=0;V.mrx=mentRx(s);pinBar(s);
-    const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<24,vn=vnOn(s),l=vnView(s,list(s).filter(m=>!hd.has(m.id)&&!czHid(m)));let h='',pd='';
+    const hd=hidOf(s.code),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<24,vn=vnOn(s),HL=holds(L),l=vnView(s,list(s).filter(m=>!hd.has(m.id)&&!czHid(m)&&!HL.has(m.id)));let h='',pd='';
+    /* silinmekte olan satırlar (HOLD) bitene kadar eski yerinde durur; liste bu sırada akmaya devam eder */
+    if(HL.size){for(const x of HL.values())l.push(x.m);l.sort(byAt);if(force===true){V.hf=1;force=2}}
     /* WhatsApp gibi: sadece son V.win (50) mesaj çizilir; yukarı kaydırınca 50 daha (older) */
     const off=Math.max(0,l.length-(V.win||(V.win=50)));
     try{if(s.code!==CL&&typeof Recap!=='undefined')Recap.seen(s.code,l)}catch{} /* 💬 konu algılama (recap.js) */
@@ -685,7 +688,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     l.forEach((m,i)=>{if(i<off)return;const d=new Date(m.at).toDateString();if(d!==pd){ck(`<div class="ch-day"><span>${dayName(m.at)}</span></div>`);pd=d}
       if(isL(m)&&(i===off||!(isL(l[i-1])&&l[i-1].c===m.c))){let n=0;for(let j=i;j<l.length&&isL(l[j])&&l[j].c===m.c;j++)n++;const cl=shut.has(m.c);
         ck(`<button class="ch-lv${cl?' cl':''}" data-ch="lv" data-c="${esc(m.c)}" aria-expanded="${!cl}">${ic('video')}<span>Görüşme sırasında · ${n} mesaj</span><i aria-hidden="true">▾</i></button>`)}
-      if(!(isL(m)&&shut.has(m.c)))ck(msgHTML(s,m,nb(i,-1),nb(i,1)));
+      if(!(isL(m)&&shut.has(m.c)))ck(HL.get(m.id)?.h||msgHTML(s,m,nb(i,-1),nb(i,1)));
       if(m===lm&&rr&&(rr.read.length||rr.dlv.length))ck(`<button type="button" class="ch-sn" data-ch="minfo" data-id="${m.id}">${rr.read.length?'Görüldü '+hm(rr.read[0][2]):'İletildi'}</button>`);
       const ar=ra.get(m.id);if(ar)ck(`<button type="button" class="ch-ra${mine(m.u)?' me':''}" data-ch="minfo" data-id="${m.id}" aria-label="Görenler: ${esc(ar.map(x=>x[1]).join(', '))}" title="${esc(ar.map(([,n,t])=>n+' · '+when(t)).join('\n'))}">${ar.slice(0,6).map(([k,n])=>avatar(n,k,k)).join('')}${ar.length>6?`<i>+${ar.length-6}</i>`:''}</button>`)});
     /* yazıyor balonu: kimin yazdığı (fotoğraf + grupta ad) görünür; balon her çizimde YENİDEN KURULMAZ (animasyon her seferinde baştan
@@ -702,7 +705,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(same){if(oty&&oty.dataset.k===tyKey&&tyk.length){}else{oty?.remove();if(tyh)L.insertAdjacentHTML('beforeend',tyh)}}
     else if(plan){V.lastH=h;const ks=oty&&oty.dataset.k===tyKey&&tyk.length;if(!ks)oty?.remove();listPut(L,plan);if(!ks&&tyh)L.insertAdjacentHTML('beforeend',tyh)}
     else{const pk=lkPark();V.lastH=l.length?h:'';const keep=oty&&tyk.length&&oty.dataset.k===tyKey?oty:null;
-      L.innerHTML=l.length?h+(keep?'':tyh):vn?vnHTML():(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}V.LK=l.length?listKeep(L,CK):null;lkBack(pk)}
+      L.innerHTML=l.length?h+(keep?'':tyh):vn?vnHTML():(s.loaded||!navigator.onLine||!isDM(s.code)&&skBanned(s,uid)?emptyHTML():'<div class="ch-e"><p>Yükleniyor…</p></div>');if(s.loaded&&!isDM(s.code)&&skBanned(s,uid))kicked(s.code);if(keep&&l.length){if(L.moveBefore)try{L.moveBefore(keep,null)}catch{L.append(keep)}else L.append(keep)}for(const[id,x]of HL)L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`)?.replaceWith(x.e);V.LK=l.length?listKeep(L,CK):null;lkBack(pk)}
     if(V.sel)$$('.ch-m[data-id]',L).forEach(e=>e.classList.toggle('sel',V.sel.has(e.dataset.id)));
     agWake(L,s.code);if(typeof Cizim!=='undefined')Cizim.wake(L);
     if(window.War)War.decorate(s.code,L);
@@ -710,8 +713,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       /* yeni mesaj: sadece sona eklenenler (geçmiş yüklenince eski mesajlar toplu oynamasın); aynı anda çok gelirse sırayla */
       const nw=V.seenIds.size?l.filter(m=>!V.seenIds.has(m.id)&&m.at>=V.lastAt-2000):[];
       if(nw.length&&nw.length<=8)nw.forEach((m,i)=>{const e=L.querySelector(`.ch-m[data-id="${CSS.escape(m.id)}"]`);if(!e)return;const r=e.classList.contains('me');
-        const na=NA(r);if(na===null)return;const [kf,o]=na||[[{opacity:0,translate:r?'14px 10px':'-14px 10px',scale:.94},{opacity:1,translate:r?'-1px -1px':'1px -1px',scale:1.01,offset:.65},{opacity:1,translate:'0 0',scale:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'}];
-        e.animate(kf,{...o,delay:i*45,fill:'backwards'})});
+        const na=NA(r);if(na===null)return;const [kf,o]=na||[[{opacity:.5,translate:r?'10px 8px':'-10px 8px',scale:.96},{opacity:1,translate:'0 0',scale:1}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'}];
+        e.animate(kf,{...o,delay:i*15,fill:'backwards'})});
       /* yeni tepki zıplar, tik değişince (gönderildi → iletildi → görüldü) küçük sıçrama */
       pre.forEach((p,id)=>{const e=L.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);if(!e)return;
         $$('.ch-re button',e).forEach(b=>{if(!p.re.has(b.dataset.e+'|'+b.textContent))b.animate([{scale:.3,opacity:0},{scale:1.25,opacity:1,offset:.55},{scale:.95,offset:.8},{scale:1}],{duration:420,easing:'ease-out'})});
@@ -802,6 +805,8 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     vnPull(V.el.list);swReply(V.el.list);
     {const us=()=>{V.us=Date.now()};['wheel','touchmove'].forEach(ev=>V.el.list.addEventListener(ev,us,{passive:true}));V.el.list.addEventListener('pointerdown',e=>{if(e.target===V.el.list)us()},{passive:true});V.el.list.addEventListener('keydown',us)}
     V.att=[];V.sel=null;V.el.selb=$('.ch-selb',host);lookApply();vcWatch(code);
+    /* silme animasyonu çakmağı beklemesin: son yazanların Zippo'su önceden gelir (5 dk önbellek) */
+    setTimeout(()=>{if(V.code!==code||!window.Zippo||RM())return;[...new Set(list(room(code)).slice(-50).map(m=>m.u))].filter(u=>!mine(u)).slice(-6).forEach(u=>Zippo.of(u))},2500);
     V.toEnd=1;paint(true);paintHead();if(!MOBILE)setTimeout(()=>(named()?ta:$('.ch-nm input',host))?.focus(),60)}
   /* gönderilecek dosyalar tepsisi */
   function trayAdd(files){const l=[...files].filter(Boolean);if(!l.length)return;V.att=V.att||[];
@@ -1033,25 +1038,36 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
      Herkesten sil: sadece kendi mesajın; belge kalır, içi boşalır (x:true) → herkeste “Bu mesaj silindi”. Kurallar sadece yazana izin verir.
      Benden sil: sadece bu cihazda gizler (toplanti:hid:<sohbet>, en çok 500), 6 sn geri alınabilir. */
   const hidOf=code=>new Set(get('toplanti:hid:'+code,[]));
-  function hideMsg(code,id){const h=[...hidOf(code)].filter(x=>x!==id);h.push(id);put('toplanti:hid:'+code,h.slice(-2000));const r=code===V.code&&V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);r?shut([r],()=>{V.dz=0;paint(true)}):paint(true);
+  function hideMsg(code,id){const h=[...hidOf(code)].filter(x=>x!==id);h.push(id);put('toplanti:hid:'+code,h.slice(-2000));const r=code===V.code&&V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`);r?shut([r],()=>sched(code)):paint(true);
     toast('Mesaj senden silindi','Geri al',()=>{put('toplanti:hid:'+code,[...hidOf(code)].filter(x=>x!==id));paint(true)})}
   /* 🗑 silme animasyonu TEK: yanma (2026-12-22, kullanıcı: “tek silme animasyonu yakarak olsun”) — mesaj sahibinin Zippo'su (zippo.js) gelir, balonu tutuşturur, `burn` yakar.
      Toz (dust) ve kimlikten seçim (fxOf) SİLİNDİ. Tek tuval + mask; hareket azaltılmışsa hemen siler. done() tam bir kez çağrılır. */
   const DJ=new Map();
+  /* SİLERKEN SOHBET BEKLEMEZ (2026-12-23, kullanıcı: “animasyon gecikmeli; ne yazdığımızı görebilelim”): eskiden efekt bitene kadar liste hiç çizilmiyordu (V.pd/V.dz),
+     karşıdan gelen mesaj ~2,5 sn bekliyordu. Artık silinen satır HOLD'da: aynı düğüm + aynı satır metni (h) ile listede kalır, yeni mesajlar hemen çizilir.
+     shut() bitince unhold → satır gerçekten kalkar (silme başarısızsa sağlam olarak yeniden kurulur). Bu sırada istenen tam çizim (force) V.hf ile sona kalır. */
+  const HOLD=new Map(),rowOf=e=>e?.closest?.('.ch-m');
+  const holds=L=>{for(const[id,x]of HOLD)if(x.L!==L)HOLD.delete(id);return HOLD};
+  function hold(rs){const L=V.el?.list,s=R.get(V.code);if(!L||!s)return;for(const e of rs){const id=e?.dataset.id,m=id&&s.msgs.get(id);if(!m||HOLD.has(id)||e.parentElement!==L)continue;
+    HOLD.set(id,{L,e,m:{...m,x:false},h:V.LK?.L===L&&V.LK.r.find(x=>x.e===e)?.h||e.outerHTML})}}
+  function unhold(rs){const g=new Set(rs);let n=0;for(const[id,x]of HOLD)if(g.has(x.e)){HOLD.delete(id);n++}if(!n)return;V.LK?.r.forEach(x=>{if(g.has(x.e))x.h=''});V.lastH='\n'/* boş değil: parça parça çizim sürsün */;
+    if(V.hf&&!HOLD.size){V.hf=0;V.full=true}}
+  /* efekt tuvali balonla birlikte kaysın (bu sırada yeni mesaj gelince balon yukarı çıkar) */
+  const fxStick=(cv,el,r)=>{const q=el.isConnected&&el.getBoundingClientRect();if(q&&q.width)cv.style.translate=`${q.left-r.left}px ${q.top-r.top}px`};
   function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.classList.add('ch-fxc');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
   /* yanma (2026-12-21, Zippo ile): ateş alevin değdiği noktadan (o.ix, alt kenar) elips hâlinde yayılır — yanlara daha hızlı, yukarı doğru; kenarda kor çizgisi */
-  function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1600,900+r.height*5+r.width*.5),T0=performance.now(),P=[],C1=o.F?.[2][1]||'#ff7a2f',C2=o.F?.[2][2]||'#ffd23f';let hid=0; /* o.F: çakmağın alev rengi */
+  function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(700,360+r.height*1.6+r.width*.2),T0=performance.now(),P=[],C1=o.F?.[2][1]||'#ff7a2f',C2=o.F?.[2][2]||'#ffd23f';let hid=0; /* o.F: çakmağın alev rengi */
     const rad=Math.min(18,r.height/2),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ix=(o.ix??.5)*r.width,cy=Math.max(r.height*.6,r.height-24),RY=(Math.max(cy,r.height-cy)+8)*1.45,RX=Math.max((Math.max(ix,r.width-ix)+10)*1.42,RY*1.3); /* 2026-12-22b: ateş balonun ORTASINDA delik açar, dört yana büyür */
     const edge=(x,t)=>Math.sin(x*.09+t*.006)*3.2+Math.sin(x*.31-t*.011)*1.8+Math.sin(x*.023+1.7)*4;
-    const f=now=>{const t=now-T0,p=Math.min(1,t/D),e=ease(p),ry=Math.max(.01,e*RY),rx=Math.max(.01,e*RX),fade=Math.min(1,(1-p)/.18),k=Math.max(0,(ry-2)/(ry+7))*100;
+    const f=now=>{fxStick(cv,el,r);const t=now-T0,p=Math.min(1,t/D),e=ease(p),ry=Math.max(.01,e*RY),rx=Math.max(.01,e*RX),fade=Math.min(1,(1-p)/.18),k=Math.max(0,(ry-2)/(ry+7))*100;
       el.style.webkitMaskImage=el.style.maskImage=`radial-gradient(${rx+7}px ${ry+7}px at ${ix}px ${cy}px,transparent ${k.toFixed(1)}%,#000 100%)`;
       c.clearRect(0,0,W,H);c.globalCompositeOperation='source-over';
       if(p<1){c.save();c.beginPath();c.roundRect(pad-2,pad-2,r.width+4,r.height+4,rad+2);c.clip();c.globalAlpha=fade;const wb=Math.min(1,ry/12),pts=[];
         c.beginPath();for(let a=0;a<=72;a++){const th=a/72*Math.PI*2,x=ix+Math.cos(th)*rx,y=cy+Math.sin(th)*ry+edge(x,t)*wb;c.lineTo(pad+x,pad+y);if(x>0&&x<r.width&&y>0&&y<r.height)pts.push([pad+x,pad+y])}
         /* düz 2B (2026-12-21b): parlama/gölge yok — koyu yanık kenar + turuncu bant + sarı iç çizgi */
         c.lineCap='round';c.lineJoin='round';c.strokeStyle='#3a2a22';c.lineWidth=8;c.stroke();c.strokeStyle=C1;c.lineWidth=4.5;c.stroke();c.strokeStyle=C2;c.lineWidth=1.8;c.stroke();c.restore();
-        if(pts.length)for(let i=0,n=Math.round(3*fade+.4);i<n;i++){const [x,y]=pts[Math.random()*pts.length|0];P.push({x,y,vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.5+Math.random()*.6,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
+        if(pts.length)for(let i=0,n=Math.round(3*fade+.4);i<n;i++){const [x,y]=pts[Math.random()*pts.length|0];P.push({x,y,vx:(Math.random()-.5)*40,vy:-(50+Math.random()*110),a:1,l:.3+Math.random()*.35,s:1.2+Math.random()*2,k:Math.random()<.18?'s':'e'})}}
       const dt=1/60;let live=0;c.globalCompositeOperation='source-over';
       for(const q of P){if(q.a<=0)continue;live++;q.vy-=(q.k==='s'?30:60)*dt;q.vx+=(Math.random()-.5)*30*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a-=dt/q.l;const a=Math.max(0,q.a);
         if(q.k==='s'){c.fillStyle=`rgba(140,145,155,${(a*.35).toFixed(3)})`;c.beginPath();c.arc(q.x,q.y,q.s*2.2+(1-a)*6,0,6.28);c.fill()}
@@ -1059,23 +1075,23 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
       if(p<1||live)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
   function delFx(el,done,u){if(!el||RM()){done();return}let ok=0;const d=()=>{if(!ok){ok=1;done()}},fire=(ix,F)=>{try{burn(el,d,{ix,F})}catch(e){console.warn('silme animasyonu',e);d()}};
-    const id=el.closest('.ch-m')?.dataset.id;u=u||room(V.code).msgs.get(id)?.u||uid;setTimeout(d,4300);
-    if(!window.Zippo){fire(.5);return}Zippo.of(u).then(Z=>{const r=el.getBoundingClientRect();if(!r.width||el._dqx){d();return}Zippo.fly(r,!!el.closest('.ch-m.me'),Z,fire)}).catch(()=>fire(.5))}
+    const id=el.closest('.ch-m')?.dataset.id;u=u||room(V.code).msgs.get(id)?.u||uid;setTimeout(d,2600);
+    if(!window.Zippo){fire(.5);return}Zippo.of(u).then(Z=>{const r=el.getBoundingClientRect();if(!r.width||el._dqx){d();return}Zippo.fly(r,!!el.closest('.ch-m.me'),Z,fire,cv=>fxStick(cv,el,r))}).catch(()=>fire(.5))}
   /* efekt bitince satır yumuşakça kapanır (kullanıcı: “silme bitince yukarıdan mesaj animasyonsuz düşüyor”): satır kalkar,
-     üstteki mesajlar düşerek yerine gelir (draftfx.js); ancak ondan sonra liste yeniden çizilir (aynı düzen → zıplama yok). V.dz = bu sürede çizim bekler (pointerup V.pd'yi sıfırlasa da). */
-  function shut(els,done,inst){const L=V.el?.list,rs=[...new Set(els.map(e=>e?.closest?.('.ch-m')).filter(Boolean))].filter(r=>r.parentElement===L);if(!rs.length||RM()||typeof DraftFX==='undefined'){done();return}
-    V.lastH='';V.dz=Date.now()+2600; /* 2026-12-22: satır kalkar, üstündekiler dümdüz iner, çevrelerinde hava balonu (draftfx.js fall); çizim düşüş bitince */
-    try{DraftFX.fall(L,rs,done)}catch(e){console.warn('düşüş',e);done()}}
+     üstteki mesajlar düşerek yerine gelir (draftfx.js); satırlar iniş bitene kadar HOLD'da kalır (liste bu sırada da çizilir). */
+  function shut(els,done){const L=V.el?.list,all=[...new Set(els.map(rowOf).filter(Boolean))],rs=all.filter(r=>r.parentElement===L),end=()=>{unhold(all);done()};if(!rs.length||RM()||typeof DraftFX==='undefined'){end();return}
+    hold(rs); /* satır kalkar, üstündekiler dümdüz iner, çevrelerinde hava balonu (draftfx.js fall) */
+    try{DraftFX.fall(L,rs,end)}catch(e){console.warn('düşüş',e);end()}}
   /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
   /* aynı anda birden çok silme (2026-12-15, kullanıcı: “3'ten fazla mesajı aynı anda silince animasyonsuz silinsin; yukarıdaki mesajlar
      tak diye değil yumuşakça düşsün”): bütün efektler BİR sayaçta (DQ) toplanır, sonuncusu bitince satırların hepsi BİRLİKTE kapanır, liste bir kez çizilir
      (eskiden ilk biten efekt listeyi yeniden çizip öbür satırları birden siliyordu → üstteki mesajlar tak diye düşüyordu).
-     Aynı anda 3'ten fazla silinen varsa efekt YOK: balonlar anında kaybolur, boşluk yumuşakça kapanır (shut inst). */
-  const DQ={n:0,r:[],c:''},DQMAX=3;
-  function dqEnd(code){if(DQ.n>0)return;V.lastH='';const rs=DQ.r.splice(0);shut(rs,()=>{if(DQ.n>0)return;V.pd=0;V.dz=0;sched(code)},DQ.inst);DQ.inst=0}
-  function delAnim(code,bs){bs=bs.filter(b=>b&&!b._del);if(!bs.length)return;V.lastH='';bs.forEach(b=>b._del=1);
-    if(RM()){sched(code);return}V.pd=Date.now()+4400;V.dz=Date.now()+5000;
-    if(DQ.n+bs.length>DQMAX){/* çok mesaj: yanan efektler de kesilir, hepsi anında */DQ.inst=1;for(const b of bs)DQ.r.push(b);
+     Aynı anda 3'ten fazla silinen varsa efekt YOK: balonlar anında kaybolur, boşluk yumuşakça kapanır. */
+  const DQ={n:0,r:[]},DQMAX=3;
+  function dqEnd(code){if(DQ.n>0)return;shut(DQ.r.splice(0),()=>sched(code))}
+  function delAnim(code,bs){bs=bs.filter(b=>b&&!b._del);if(!bs.length)return;bs.forEach(b=>b._del=1);
+    if(RM()){sched(code);return}hold(bs.map(rowOf));
+    if(DQ.n+bs.length>DQMAX){/* çok mesaj: yanan efektler de kesilir, hepsi anında */for(const b of bs)DQ.r.push(b);
       for(const b of DQ.r){b._dqx=1;b.getAnimations?.().forEach(a=>a.cancel());b.style.visibility='hidden'}document.querySelectorAll('.ch-fxc').forEach(x=>x.remove());DQ.n=0;dqEnd(code);return}
     bs.forEach(b=>{DQ.n++;delFx(b,()=>{if(b._dqx)return;DQ.r.push(b);DQ.n=Math.max(0,DQ.n-1);dqEnd(code)})})}
   /* karşı taraf (ve benim öbür cihazım): açık sohbette ekranda görünen bir mesaj silinmiş geldiyse aynı efekt oynar, sonra liste çizilir */
@@ -1085,11 +1101,11 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* toplu herkesten sil: yazmalar hemen, görüntü tek seferde (delAnim) */
   function delMany(code,ids){const s=room(code);ids=ids.filter(id=>{const m=s.msgs.get(id);return m&&mine(m.u)&&!m.x});if(!ids.length)return;
     if(code===V.code){const L=V.el?.list,bs=[];for(const id of ids){const b=L?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b)bs.push(b)}
-      if(ids.length>DQMAX){bs.forEach(b=>b._del=1);if(!RM()){V.pd=Date.now()+3400;V.dz=Date.now()+4000;DQ.inst=1;DQ.r.push(...bs);bs.forEach(b=>b.style.visibility='hidden');if(!DQ.n)dqEnd(code)}}
+      if(ids.length>DQMAX){bs.forEach(b=>b._del=1);if(!RM()){hold(bs.map(rowOf));DQ.r.push(...bs);bs.forEach(b=>b.style.visibility='hidden');if(!DQ.n)dqEnd(code)}}
       else delAnim(code,bs)}
     ids.forEach(id=>delMsg(code,id,1))}
   function delMsg(code,id,now){const s=room(code),m=s.msgs.get(id);if(!m||!mine(m.u))return;
-    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){delAnim(code,[b]);delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; çizim efekt bitene kadar bekler (V.pd) */
+    if(!now&&code===V.code){const b=V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"] .ch-b`);if(b&&!RM()){delAnim(code,[b]);delMsg(code,id,1);return}}/* yazma hemen: karşı taraf da aynı anda görsün; yanan satır HOLD'da kalır */
     const old={...m};
     Object.assign(m,{x:true,t:'',f:null,g:null,rp:null,k:'',c:'',re:{}});save(s);sched(code);
     db().then(f=>col(f,code,'msgs').doc(id).update({x:true,t:'',re:{},rp:FS.delete(),f:FS.delete(),g:FS.delete(),k:FS.delete(),c:FS.delete()}))
@@ -1178,7 +1194,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       p.addEventListener('click',e=>{const b=e.target.closest('[data-sd]');if(!b)return;
         if(b.dataset.sd==='all'){if(!b.classList.contains('arm')){b.classList.add('arm');b.querySelector('span').textContent='Emin misin? Geri alınamaz';setTimeout(()=>{b.classList.remove('arm');const sp=b.querySelector('span');if(sp)sp.textContent='Herkesten sil'},4000);return}
           closePop();selEnd();delMany(code,live.map(m=>m.id));toast(live.length+' mesaj herkesten silindi');selEnd();return}
-        closePop();const ids=l.map(m=>m.id),h0=[...hidOf(code)];put('toplanti:hid:'+code,[...h0.filter(x=>!ids.includes(x)),...ids].slice(-2000));selEnd();{const rs=ids.map(id=>V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`)).filter(Boolean);rs.length?shut(rs,()=>{V.dz=0;paint(true)},1):paint(true)}
+        closePop();const ids=l.map(m=>m.id),h0=[...hidOf(code)];put('toplanti:hid:'+code,[...h0.filter(x=>!ids.includes(x)),...ids].slice(-2000));selEnd();{const rs=ids.map(id=>V.el?.list?.querySelector(`.ch-m[data-id="${CSS.escape(id)}"]`)).filter(Boolean);rs.length?shut(rs,()=>sched(code)):paint(true)}
         toast(ids.length+' mesaj senden silindi','Geri al',()=>{put('toplanti:hid:'+code,[...hidOf(code)].filter(x=>!ids.includes(x)));paint(true)})})}}
 
   /* ── düzenleme + sabitleme: kural değişmesin diye ayrı “işlem mesajı” (görünmez işaretli metin) olarak yazılır ──
@@ -1298,11 +1314,11 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     if(was!==on&&!on)setTimeout(()=>{save(s);vnSweep(s.code)},900);/* önce kapatma haberi karşıya varsın, sonra silmeler */
     if(was!==on&&s.loaded&&V.code===s.code&&V.el?.list){vnFlip(s,on);if(!on&&c.u&&!mine(c.u))toast(`👻 ${c.n||'Karşı taraf'} geçici sohbeti kapattı — mesajlar silindi`)}else sched(s.code,true);try{GI?.()}catch{}}
   /* geçiş: açılırken sohbet yukarı süzülüp boş ekran gelir; kapanırken balonlar alttan yukarı sırayla uçup yok olur, normal sohbet geri gelir */
-  function vnFlip(s,on){const L=V.el.list,code=s.code,fin=()=>{V.dz=0;if(V.code!==code||V.el.list!==L)return;V.win=50;V.toEnd=1;V.lastH='';V.seenIds=new Set();paint(true);if(!RM())L.animate([{opacity:0,translate:`0 ${on?36:-20}px`},{opacity:1,translate:'0 0'}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1)'})};
-    changed();closePop();if(RM()){fin();return}V.dz=Date.now()+1500;
-    if(on){L.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -56px'}],{duration:240,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).finished.then(a=>{fin();a.cancel()},fin);return}
-    const r=L.getBoundingClientRect(),es=[...L.children].filter(e=>{const q=e.getBoundingClientRect();return q.bottom>r.top&&q.top<r.bottom}).reverse(),D=380;
-    es.forEach((e,i)=>e.animate([{opacity:1,translate:'0 0',scale:1},{opacity:0,translate:'0 -34px',scale:.9}],{duration:D,delay:Math.min(i,12)*26,easing:'cubic-bezier(.4,0,.7,.5)',fill:'forwards'}));setTimeout(fin,es.length?D+Math.min(es.length,12)*26+20:0)}
+  function vnFlip(s,on){const L=V.el.list,code=s.code,fin=()=>{V.dz=0;if(V.code!==code||V.el.list!==L)return;V.win=50;V.toEnd=1;V.lastH='';V.seenIds=new Set();paint(true);if(!RM())L.animate([{opacity:0,translate:`0 ${on?36:-20}px`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'})};
+    changed();closePop();if(RM()){fin();return}V.dz=Date.now()+700;
+    if(on){L.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -56px'}],{duration:140,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).finished.then(a=>{fin();a.cancel()},fin);return}
+    const r=L.getBoundingClientRect(),es=[...L.children].filter(e=>{const q=e.getBoundingClientRect();return q.bottom>r.top&&q.top<r.bottom}).reverse(),D=200;
+    es.forEach((e,i)=>e.animate([{opacity:1,translate:'0 0',scale:1},{opacity:0,translate:'0 -34px',scale:.9}],{duration:D,delay:Math.min(i,12)*10,easing:'cubic-bezier(.4,0,.7,.5)',fill:'forwards'}));setTimeout(fin,es.length?D+Math.min(es.length,12)*10+20:0)}
   function vnSet(code,on){sendCtl(code,'V',Date.now().toString(36)+cid(8),on?'1':'0');toast(on?'👻 Geçici sohbet açık':'👻 Kapandı — geçici mesajların hepsi silindi')}
   const vnHTML=()=>`<div class="ch-e vn-e"><div class="vn-g">${ti('ghost')}</div><b>Geçici sohbet</b><p>Burada yazılanlar kapatınca ya da sohbetten çıkınca yok olur. Önceki mesajların duruyor, kapatınca geri gelir.</p></div>`;
   function vnPaint(s){const h=V.host;if(!h)return;const on=vnOn(s)&&!lkShut(s),was=h.classList.contains('ch-van');h.classList.toggle('ch-van',on);let b=$('.vn-b',h);if(!on){b?.remove();return}if(b)return;

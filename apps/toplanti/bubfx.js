@@ -81,7 +81,7 @@ const BubFX=(()=>{
     for(const b of document.querySelectorAll('.ch-b.bfx')){b.classList.remove('bfx');b.style.transform=b.style.transformOrigin='';b.style.removeProperty('--btx');b.style.removeProperty('--bty')}ST.clear();DROPS.length=PT.length=WV.length=FL.length=0;SNOW.clear();if(oc&&ov)oc.clearRect(0,0,ov.width,ov.height)}
   /* görünen balonlar: [{id,bw,b,r (kendi kaymasından arındırılmış dikdörtgen)}] */
   /* yerler listenin İÇİNE göre saklanır (BC); kaydırınca sadece scrollTop eklenir. Yeniden ölçme: liste değişince, resim yüklenince, boyut değişince (BC=null) ya da 0,9 sn'de bir */
-  let BC=null,BT=0,BL=null;
+  let BC=null,BT=0,BL=null,BH=0; /* BH: liste boyu; değiştiyse yerler de değişmiştir (kar yazının ortasında kalmasın) */
   const FDY=m=>window.DraftFX?.dy?.(m)||0,FALL=()=>!!window.DraftFX?.falling?.(); /* inen satır (draftfx.js fall): yer satırın DURACAĞI yere göre saklanır, o anki kayma her karede eklenir */
   function measure(list,LR){const out=[],sx=list.scrollLeft-LR.left,sy=list.scrollTop-LR.top;for(const b of list.querySelectorAll('.ch-m .ch-bw>.ch-b')){const m=b.closest('.ch-m'),id=m?.dataset.id;if(!id)continue;
       const bw=b.parentElement,s=ST.get(id);let l,t,w=b.offsetWidth,h=b.offsetHeight;
@@ -90,7 +90,7 @@ const BubFX=(()=>{
       let op=b.offsetParent,ox=0,oy=0;if(op===bw){ox=bw.offsetLeft;oy=bw.offsetTop;op=bw.offsetParent}if(op&&op.contains(bw)){const R=OPR.get(op)||OPR.set(op,op.getBoundingClientRect()).get(op);l=R.left+op.clientLeft+ox+b.offsetLeft-op.scrollLeft;t=R.top+op.clientTop+oy+b.offsetTop-op.scrollTop}
       else{const r=b.getBoundingClientRect();l=r.left-(s?.x||0);t=r.top-(s?.y||0);if(!s?.k){w=r.width;h=r.height}}
       if(w)t-=FDY(m);if(w)out.push({id,m,bw,b,x:l+sx,y:t+sy,w,h,me:m.classList.contains('me'),M:clamp(Math.sqrt(w*h)/120,.65,2.4)})}return out}
-  function bubbles(list,LR,now){if(!BC||BL!==list||now-BT>900||BC.some(o=>o.b._del)){OPR.clear();BC=measure(list,LR);BL=list;BT=now}
+  function bubbles(list,LR,now){const sh=list.scrollHeight;LY=list.scrollTop;LM=Math.max(0,sh-list.clientHeight);if(!BC||BL!==list||sh!==BH||now-BT>900||BC.some(o=>o.b._del)){OPR.clear();BC=measure(list,LR);BL=list;BT=now;BH=sh}
     const out=[],H=innerHeight,sx=LR.left-list.scrollLeft,sy=LR.top-list.scrollTop;for(const o of BC){const f=FDY(o.m),t=o.y+sy+f,b=o.b;if(t+o.h<-40||t>H+40||b._del||b.style.maskImage||b.style.visibility==='hidden')continue;
       const q={id:o.id,m:o.m,bw:o.bw,b,l:o.x+sx,t,w:o.w,h:o.h,me:o.me,M:o.M,f};b._bq=q;b._bt=last;out.push(q);if(out.length>=60)break}return out}
   const OPR=new Map();
@@ -128,8 +128,20 @@ const BubFX=(()=>{
   /* [a,b] sütunlarındaki kar kopar: topaklar + ince toz bulutu; keep = kalan oran */
   function shed(q,s,o,a,b,vx,vy,keep=.12){let m=0;for(let i=Math.max(0,a);i<=Math.min(o.n-1,b);i++){const h=o.h[i];if(h<.5)continue;const f=h*(1-keep);o.h[i]=h*keep;m+=f;const x=q.l+s.x+o.x0+i*o.dx,y=q.t+s.y+o.bs[i];let g=f*.55;while(g>0&&PT.length<300){if(Math.random()>g)break;g--;PT.push({m:'s',x:x+(Math.random()-.5)*4,y:y-Math.random()*h,vx:vx+(Math.random()-.5)*46,vy:vy-Math.random()*34,r:.55+Math.random()**2*1.9,t:0,T:.9+Math.random()*.7,g:380,dg:1.1})}
       if(Math.random()<f*.05&&PT.length<320)PT.push({m:'p',x,y:y-h*.5,vx:vx*.5+(Math.random()-.5)*24,vy:4+Math.random()*16,r:7+Math.random()*9,t:0,T:1.1+Math.random()*.5,g:16})}if(m)o.d=1;return m}
+  /* KAYDIRMAYA BAĞLI TUVAL (2026-12-23, kullanıcı: “çok hızlı yukarı kaydırınca kar yazının ortasına geliyor”): balonları tarayıcı kendi iş parçacığında kaydırır, tuval ise
+     bir iki kare (telefonda 60 ms'ye dek) geriden çiziliyordu. Şimdi tuval de listenin kaydırmasına bağlı (ScrollTimeline: transform −scrollTop) + çizildiği andaki yer (translate +S0)
+     → iki çizim arasında kar/su balonla birlikte kayar. Desteklemeyen tarayıcıda hızlı kaydırırken gizlenir. `.bfx-cl` = taşanı kırpan kap */
+  let LY=0,LM=0; /* kaydırma yeri ve boyu: kare başında (bubbles), yazmadan önce okunur */
+  let ow=null,TA=null,TMX=-1,TLL=null,S0=0;const STL=typeof ScrollTimeline==='function';
+  /* Aralık %110'a dek: en alttayken (%100) animasyon “bitti” sayılıp ekran kartından düşüyordu, kar yine geride kalıyordu. Aralığı bilmeyen tarayıcıda (RG 1) düz bağ */
+  let RG=1;const kf=m=>[{transform:'translate3d(0,0,0)'},{transform:`translate3d(0,${-m*RG}px,0)`}];
+  function tie(m){const l=lw?.querySelector('.ch-list');if(!STL||!ov||!l)return;const mx=m??Math.max(0,l.scrollHeight-l.clientHeight);if(TA&&TLL===l&&TMX===mx)return false;
+    if(!TA||TLL!==l){TA?.cancel();RG=1;TA=ov.animate(kf(mx),{timeline:new ScrollTimeline({source:l,axis:'block'}),fill:'both',easing:'linear',rangeStart:'0%',rangeEnd:'110%'});TLL=l;if(String(TA.rangeEnd?.offset||TA.rangeEnd)==='110%')RG=1.1}
+    TA.effect.setKeyframes(kf(mx));TMX=mx;return true}
+  function dropOv(){TA?.cancel();TA=TLL=null;TMX=-1;ow?.remove();ow=ov=null}
+  function stick(){const y=LY;tie(LM);if(STL){if(y!==S0||!ov.style.translate)ov.style.translate=`0 ${TMX>0?y:0}px`}else ov.style.opacity=Math.abs(y-S0)>18?'0':'';S0=y}
   let OR=null; /* üst tuvalin yeri: kare başında (yazmadan önce) ölçülür */
-  function overlay(){const L=document.querySelector('.ch-list')?.parentElement;if(!L)return null;if(L!==lw||!ov?.isConnected){ov?.remove();lw=L;ov=document.createElement('canvas');ov.className='bfx-ov';ov.setAttribute('aria-hidden','true');L.append(ov);oc=ov.getContext('2d')}
+  function overlay(){const L=document.querySelector('.ch-list')?.parentElement;if(!L)return null;if(L!==lw||!ov?.isConnected){dropOv();lw=L;ow=document.createElement('div');ow.className='bfx-cl';ov=document.createElement('canvas');ov.className='bfx-ov';ov.setAttribute('aria-hidden','true');ow.append(ov);L.append(ow);oc=ov.getContext('2d')}stick();
     const r=OR&&OR.L===L?OR.r:L.getBoundingClientRect(),dpr=Math.min(LOW?1.25:1.5,devicePixelRatio||1),W=Math.round(r.width*dpr),Hh=Math.round(r.height*dpr);if(ov.width!==W||ov.height!==Hh){ov.width=W;ov.height=Hh}oc.setTransform(dpr,0,0,dpr,-r.left*dpr,-r.top*dpr);return r}
   /* kendini ayarlayan hız (yalnız telefon): kareler gecikiyorsa — telefon yetişemiyor, yazıyor/gönderiyorsun — efekt 30'dan 20'ye, 15'e iner; rahatlayınca 3 sn'de geri çıkar. Yazı ve kaydırma hep önce gelir */
   let IV=33,LG=0,IVT=0;const pace=(now,d)=>{LG=LG*.88+(d>IV+13?.12:0);if(LG>.45&&IV<66){IV+=16.7;LG=.1;IVT=now}else if(LG<.12&&IV>34&&now-IVT>3000){IV=Math.max(33,IV-16.7);IVT=now}};
@@ -209,7 +221,7 @@ const BubFX=(()=>{
       else{p.vx+=Math.sin(t*4+i)*40*dt;c.fillStyle=`rgba(255,${Math.round(90+130*k)},${Math.round(30+60*k)},${k})`;c.beginPath();c.arc(p.x,p.y,p.r*(.5+k*.5),0,6.283);c.fill()}}}
   /* üst tuval: yağmur boncukları (üst kenarda toplanır, büyür, sonra balonun yüzünden süzülüp alttan damlar) ve kar şapkası */
   let DS='',DT=0,DA=0;
-  function deco(dt,t,he,G,I){const need=prof.rain||prof.snow||DROPS.length||PT.length;if(!need){if(ov&&ov.isConnected){ov.remove();ov=null}return}
+  function deco(dt,t,he,G,I){const need=prof.rain||prof.snow||DROPS.length||PT.length;if(!need){if(ov)dropOv();return}
     /* karlı sahnede (telefon) balonlar yerinde duruyorsa ve uçan parça yoksa yığını her karede baştan çizme: yer değişince ya da 0,18 sn'de bir */
     if(LOW&&prof.snow&&!PT.length&&!DROPS.length&&ov?.isConnected){let g='';const R=devicePixelRatio||1;for(const [id,s] of ST){const q=s.lb;if(q)g+=id+Math.round(q.l)+','+Math.round(q.t)+','+Math.round(s.x*R)+','+Math.round(s.y*R)+(s.shk?'!':'')+';'}DA+=dt;if(g===DS&&t-DT<.18)return;DS=g;dt=DA;DA=0;DT=t}else DA=0;
     const r=overlay();if(!r)return;const c=oc;c.clearRect(r.left,r.top,r.width,r.height);
@@ -254,9 +266,9 @@ const BubFX=(()=>{
         for(let i=2;i<o.n-2;i+=1){if(o.h[i]<1.4)continue;const z=Math.sin(i*12.9898+s.ph*78.2)*43758.5,f=z-Math.floor(z),x=i*o.dx+f*2,y=Y(i)+f*o.h[i]*.8;if(f<.42){c.fillStyle=light?'rgba(120,146,188,.28)':'rgba(116,138,182,.35)';c.fillRect(x,y+.6,1,1)}else if(f>.86){const w=Math.max(0,Math.sin(t*1.7+f*90))**6;if(w>.05){c.fillStyle=`rgba(255,255,255,${w.toFixed(2)})`;c.fillRect(x,y,1.1,1.1)}}}
         c.restore()}}}
   function start(){if(raf||!enabled()||!sceneName())return;last=0;if(!offF&&window.LookFX?.on)offF=LookFX.on(onEv);raf=requestAnimationFrame(frame)}
-  function stop(){clearTimeout(SLP);SLP=0;SCN='';BC=null;if(raf){cancelAnimationFrame(raf);raf=0}clear();scene='';ov?.remove();ov=null}
+  function stop(){clearTimeout(SLP);SLP=0;SCN='';BC=null;if(raf){cancelAnimationFrame(raf);raf=0}clear();scene='';dropOv()}
   /* liste yeniden çizilince (innerHTML) yeni balonlara aynı karede eski kaymayı yaz — yoksa bir kare 0'a zıplar */
-  function watchList(){const list=document.querySelector('.ch-list');if(!list||list._bfx)return;list._bfx=1;list.addEventListener('load',()=>{BC=null},{capture:true,passive:true});new ResizeObserver(()=>{BC=null;if(raf){SCR=performance.now()+220;wake()}}).observe(list);mo=new MutationObserver(()=>{BC=null;if(!raf)return;SCR=performance.now()+400;wake();for(const m of list.querySelectorAll('.ch-m[data-id]')){const s=ST.get(m.dataset.id);if(!s)continue;const bw=m.querySelector('.ch-bw');if(bw&&bw!==s.bw){s.bw=bw;write(bw,s)}}});mo.observe(list,{childList:true,subtree:true})}
+  function watchList(){const list=document.querySelector('.ch-list');if(!list||list._bfx)return;list._bfx=1;list.addEventListener('load',()=>{BC=null},{capture:true,passive:true});new ResizeObserver(()=>{BC=null;if(raf){SCR=performance.now()+220;wake()}}).observe(list);mo=new MutationObserver(()=>{BC=null;if(!raf)return;if(tie()&&LOW)TM=1;/* boy değişti (eski mesajlar yüklendi…): telefonda da sıradaki karede hemen çiz */SCR=performance.now()+400;wake();for(const m of list.querySelectorAll('.ch-m[data-id]')){const s=ST.get(m.dataset.id);if(!s)continue;const bw=m.querySelector('.ch-bw');if(bw&&bw!==s.bw){s.bw=bw;write(bw,s)}}});mo.observe(list,{childList:true,subtree:true})}
   setInterval(()=>{if(enabled()&&document.querySelector('.ch-list')){watchList();start()}else if(raf)stop()},600);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   /* look.js boş alan bulucu: balonun duran yeri (salınım/çekim hariç) */

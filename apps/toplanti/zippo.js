@@ -49,18 +49,18 @@ window.Zippo=(()=>{
   /* alevin ucuna göre yer: gövde altından alev köküne yükseklik */
   const REACH=ZipModel.REACH-1,BH=ZipModel.BH;
   /* ── silme: çakmak gelir, yakar, gider. r = balonun ekran dikdörtgeni; go(ix, renkler) = ateş balonda başlasın ── */
-  function fly(r,me,Z,go){const vw=innerWidth,vh=innerHeight,s=vw<=760?.36:.4,dpr=Math.min(2,devicePixelRatio||1),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+  const HIZ=2.2;function fly(r,me,Z,go,stick){const vw=innerWidth,vh=innerHeight,s=vw<=760?.36:.4,dpr=Math.min(2,devicePixelRatio||1),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
     /* 2026-12-22b (kullanıcı: “zipponun boyutunu küçült, daha ortadan yaksın”): küçük, hep balonun tam ortasının altından; alt kenarda yer azsa ekrandan taşmaz */
     const tx=Math.max(56*s,Math.min(vw-62*s,r.left+r.width/2)),ty=Math.min(vh-6,r.bottom-6+REACH*s),ix=Math.max(.04,Math.min(.96,(tx-r.left)/r.width));
     const side=me?-1:1,PW=350*s,PH=340*s,L=Math.round(tx-PW/2-20*s),T=Math.round(ty-PH+60*s),cv=document.createElement('canvas'),wd=PW+60*s,ht=PH+90*s;cv.className='ch-fxc';cv.setAttribute('aria-hidden','true');cv.width=Math.round(wd*dpr);cv.height=Math.round(ht*dpr);
     Object.assign(cv.style,{position:'fixed',left:L+'px',top:T+'px',width:wd+'px',height:ht+'px',pointerEvents:'none',zIndex:401});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);
     const back=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,ease=k=>1-Math.pow(1-k,3),F=flame(Z),SP=[],snd=k=>{try{Bil?.zippo?.(k)}catch{}};let st=0,fired=0,lx=null,ln=0,last=0;const T0=performance.now(),X=tx-L,Y=ty-T;
     const start=()=>{if(!fired){fired=1;try{go(ix,F)}catch(e){console.warn(e)}}};
-    const f=now=>{const t=now-T0,dt=Math.min(.04,(now-(last||now))/1000);last=now;c.clearRect(0,0,wd,ht);if(!cv.isConnected){start();return}
+    const f=now=>{stick?.(cv);const t=(now-T0)*HIZ,dt=Math.min(.04,(now-(last||now))/1000);last=now;c.clearRect(0,0,wd,ht);if(!cv.isConnected){start();return}
       const kin=back(cl(t,0,340)),kup=io(cl(t,600,790)),kdn=io(cl(t,1080,1480)),x=X+side*46*s*(1-kin)+side*34*s*kdn,y=Y+26*s*(1-kup)+80*s*(1-kin)+90*s*kdn;
-      const v=lx==null?0:(x-lx)/Math.max(.008,dt);lx=x;ln+=(Math.max(-.7,Math.min(.7,-v*.0035))-ln)*Math.min(1,dt*14);
+      const v=lx==null?0:(x-lx)/Math.max(.008,dt);lx=x;ln+=(Math.max(-.7,Math.min(.7,-v*.0035/HIZ))-ln)*Math.min(1,dt*14);
       const ko=cl(t,320,470),lid=Math.max(0,(ko<1?ease(ko)*1.08:1+.08*Math.cos((t-470)*.022)*Math.exp(-(t-470)/110))*(1-io(cl(t,1130,1230)))),wh=t<480?0:t<570?(t-480)*.045:4.05,fl=Math.min(ease(cl(t,510,680)),1-cl(t,1110,1170));
-      if(t>=320&&st<1){st=1;snd('open')}if(t>=480&&st<2){st=2;snd('strike');for(let i=0;i<14;i++)SP.push({x:x-24*s,y:y-(BH+26)*s,vx:(Math.random()*.9-.15)*190*s,vy:-(70+Math.random()*210)*s,l:.2+Math.random()*.28,a:1,k:Math.random()<.45})}if(t>=1130&&st<3){st=3;snd('close')}if(t>=810)start();
+      if(t>=320&&st<1){st=1;snd('open')}if(t>=480&&st<2){st=2;snd('strike');for(let i=0;i<14;i++)SP.push({x:x-24*s,y:y-(BH+26)*s,vx:(Math.random()*.9-.15)*190*s,vy:-(70+Math.random()*210)*s,l:.2+Math.random()*.28,a:1,k:Math.random()<.45})}if(t>=1130&&st<3){st=3;snd('close')}if(t>=700)start();
       c.globalAlpha=Math.min(1,t/90)*(1-cl(t,1300,1530));const sq=Math.sin(Math.PI*cl(t,320,450))*.4+Math.sin(Math.PI*cl(t,480,590))*.35-Math.sin(Math.PI*cl(t,600,760))*.3;draw(c,x,y,s,Z,{lid,wh,fl,t,lean:ln,sq,rot:side*(-.14*(1-kin)+.12*kdn)});c.globalAlpha=1;
       for(const p of SP){if(p.a<=0)continue;p.vy+=520*s*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a-=dt/p.l;const a=Math.max(0,p.a);c.strokeStyle=p.k?F[2][1]:F[2][2];c.globalAlpha=a;c.lineWidth=2.2*s;c.lineCap='round';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.016,p.y-p.vy*.016);c.stroke()}c.globalAlpha=1;
       if(t<1540)requestAnimationFrame(f);else{cv.remove();start()}};requestAnimationFrame(f)}
@@ -70,9 +70,9 @@ window.Zippo=(()=>{
   const ref=(f,u)=>f.collection('toplanti').doc(code(u)).collection('meta').doc('info');
   let pt=0;function share(){clearTimeout(pt);pt=setTimeout(async()=>{const u=window.firebase?.apps?.length?Chat.uid:'';if(!u)return;try{await ref(await Chat.db(),u).set({n:enc(mine(),u).slice(0,40),at:(firebase.firestore?.FieldValue||CFS.FieldValue).serverTimestamp()})}catch(e){console.warn('zippo paylaşılamadı',e?.code||e)}},1200)}
   const MC=new Map();
-  /* sahibin çakmağı; en çok 600 ms bekler (silme animasyonu gecikmesin), gelmezse varsayılan */
+  /* sahibin çakmağı: bilinen varsa hemen (eskiyse arkada yenilenir), yoksa en çok 250 ms bekler, gelmezse varsayılan. Sohbet açılınca chat.js yazanlarınkini önceden ister */
   function of(u){if(!u||u===Chat.uid)return Promise.resolve(mine());const c=MC.get(u);if(c&&Date.now()-c.at<5*60e3)return Promise.resolve(c.v);
-    const g=(async()=>{const d=await ref(await Chat.db(),u).get(),v=(d.exists&&dec(d.data().n,u))||cln(DEF);MC.set(u,{v,at:Date.now()});return v})().catch(()=>c?.v||cln(DEF));return Promise.race([g,new Promise(r=>setTimeout(()=>r(c?.v||cln(DEF)),600))])}
+    const g=(async()=>{const d=await ref(await Chat.db(),u).get(),v=(d.exists&&dec(d.data().n,u))||cln(DEF);MC.set(u,{v,at:Date.now()});return v})().catch(()=>c?.v||cln(DEF));if(c)return Promise.resolve(c.v);return Promise.race([g,new Promise(r=>setTimeout(()=>r(cln(DEF)),250))])}
   /* ── ayar: solda oynanabilir çakmak (dokun = aç/yak/kapat), sağda seçenekler ── */
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function settingsHTML(){const Z=mine(),dot=(k,v,n,bg)=>`<button type="button" class="zp-d" data-zp="${k}" data-v="${v}" aria-pressed="${Z[k]===v}" aria-label="${n}" data-tip="${n}" style="--c:${bg}"></button>`;

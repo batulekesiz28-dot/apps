@@ -14135,5 +14135,48 @@
     "text": "Uygulama gerçek bir telefonda ve gerçek hesapla henüz denenmedi; sadece sanal telefonda denendi"
    }
   ]
+ },
+ {
+  "at": "2026-12-23T23:27:01+03:00",
+  "change": "Toplantı'da animasyonlar artık bekletmiyor: mesaj silinirken yazdıkların hemen görünür. Hızlı kaydırınca kar da balonun üstünde kalıyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "yüksek",
+    "status": "fixed",
+    "text": "Mesaj silinirken sohbet donuyordu; gelen mesaj 2,5 saniye geç görünüyordu",
+    "fix": "Yanan mesaj yerinde kalırken sohbet akmaya devam ediyor; gelen mesaj 0,2 saniyede görünüyor, silme toplam 1 saniyeye indi"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Yazma kutusunda silinen harfler yeni yazının üstünde oyalanıyordu",
+    "fix": "Yeni harf yazınca hemen çekiliyorlar; diğer giriş animasyonları da kısaldı"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "yüksek",
+    "status": "fixed",
+    "text": "Çok hızlı yukarı kaydırınca balonların üstündeki kar yazının ortasına düşüyordu",
+    "fix": "Kar artık sohbetle birlikte kayıyor; ekran takılsa bile balondan ayrılmıyor"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "open",
+    "text": "Gerçek Windows uygulamasında ve iki gerçek kişiyle henüz denenmedi; tarayıcıda iki sahte hesapla denendi"
+   }
+  ]
  }
 ]

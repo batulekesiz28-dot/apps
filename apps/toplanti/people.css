@@ -149,8 +149,13 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 /* masaüstünde geri düğmesi gereksiz (liste solda duruyor) */
 @media (min-width:761px){.shell .ch-bk{display:none}}
 @media (max-width:760px){
-  .sb{width:100%;border:0}.shell.open .sb{display:none}.shell:not(.open) .pane{display:none}
+  /* sohbet açılınca liste silinmez, altında donuk bekler (content-visibility) → geri dönünce yeniden dizilmez, kaydığı yer kalır */
+  .sb{width:100%;border:0}.shell.open .sb{position:absolute;inset:0;visibility:hidden;content-visibility:hidden;pointer-events:none}.shell:not(.open) .pane{display:none}
   .sb-ok,.sb-tx{height:40px}.sb-ib{width:44px;height:44px}
+  /* hafif kip: dalga yerine anında koyulaşma (tarayıcı kendi yapar, kaydırırken tetiklenmez) */
+  html:not(.ph-z) .sb-r:active{background:var(--sf2)}
+  /* ekranda olmayan satırın içi hesaplanmaz/çizilmez (satır boyu sabit → kaydırma zıplamaz) */
+  .sb-l>.sb-r{content-visibility:auto;contain-intrinsic-size:auto 66px}
 }
 
 /* hareket: sekme vurgusu, düğmeler */
@@ -464,6 +469,8 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
   html:not(.ph-z) :is(#lkbg,#lkfxl,.mk,.mbar-sb,.wd-l,.sb-up:not(.sb-ap),.sb [data-p=cfnew],.sb-ti small){display:none!important}
   html:not(.ph-z) body{background:var(--bg)}
   html:not(.ph-z) .sb-ti b{font-size:22px;letter-spacing:-.01em}
+  html:not(.ph-z) .fr[data-fs=ok] :is([data-p=ftag],[data-p=dm].sb-ib){display:none}
+  .cf-bar{padding-top:5px}.fr-tf button{position:relative}.fr-tf button::after{content:'';position:absolute;inset:-5px 0}/* parmakla rahat dokunma */
 }
 @media (max-width:760px){html:not(.ph-z) .ch-hb.pri{background:none;color:var(--ink);box-shadow:none}html:not(.ph-z) .ch-hb.ch-mo{order:10}}
 .hm-s.hm-x:is(:empty,:has(>#aph:empty:only-child)){display:none} /* çevrimiçi arkadaş vb. yokken boş kutu görünmesin (#aph = yönetici onay yer tutucusu) */

@@ -18,6 +18,10 @@
 
 **Dudak (2026-12-23)** Hazır TR ve Öğrettiklerim farklı hızlarda söylenen ifadeleri zaman içindeki dudak hareketlerine göre eşleştirir. Hazır TR ayrıca 517 kliple eğitilmiş sınıflandırıcıyı kullanır. Öğrettiklerim aynı oturumda yeni örnek gelince bekleyen soru işaretlerini daha yüksek güven şartıyla tekrar dener. Kullanıcının düzelttiği söz değişmez.
 
+**Toplantı telefonda önce akıcılık (2026-12-24, kullanıcı: “Samsung A serisinde bile 0 drop, WhatsApp'tan farkı yok denecek; telefonu komplike değil basit tutacağız, gerekirse kaliteden ver”):** Telefon Sade görünümde (varsayılan) süs hareket YOK: simge oynatma, dalga, sıralı giriş, yaylı mesaj girişi kapalı; sadece kısa kayma/solma. “Bol hareket” kararı bilgisayarda ve telefon Zengin'de sürer. Artı menüsünde 8 temel simge, seyrekler “Daha fazla”da; arkadaş satırında yalnız arama. Yeni özellik telefonda ilk çizimi ağırlaştırmamalı (`hiz.js` ile ölç).
+
+**Toplantı önbelleği (2026-12-24):** “Önbellek yok” kuralı hub ve öbür uygulamalarda sürer; Toplantı'nın sürümlü dosyaları telefonda saklanır, sayfa yine önce ağdan gelir.
+
 **Toplantı sağa çekip yanıtlama (2026-12-23d):** Telefonda her mesaj (kendi mesajın da) sağa çekilince yanıtlanır, WhatsApp gibi. Basılı tutma menüsündeki “Yanıtla” da durur.
 
 **Toplantı telefonda sade arka plan (2026-12-23c, kullanıcı: “hareketli arka planları kaldır, sadece basit kar ve sade kutup ışığı kalsın; kaldırılanları kırmızı yap, altına telefonda kullanılamaz yaz; basılı tutup çekmeyi kaldır; isimler tam sığsın”):** Telefonda Sade, Kutup ışığı, Kar ve kendi fotoğrafın (duran) çalışır; ötekiler seçicide kırmızı durur, seçilemez. Bilgisayardaki seçim bozulmaz. Telefonda arka plana dokunma/basılı tutma etkisi yok. Adlar üç noktayla kesilmez: önce küçülür, sonra iki satır.

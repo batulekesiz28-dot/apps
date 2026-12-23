@@ -14165,5 +14165,47 @@
     "fix": "Bu genişlikte telefon düzeni açılıyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-24T00:41:38+03:00",
+  "change": "Toplantı telefonda çok daha akıcı ve sade: kaydırma takılmıyor, ikinci açılıştan sonra internet yavaşken bile hemen geliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Zayıf telefonda liste, menü ve geri dönüşlerde takılma vardı.",
+    "fix": "Sadece değişen satır yenileniyor, telefonda süs hareketler kapalı. Kaçan kare 473’ten 170’e indi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Her açılışta 78 dosya yeniden internetten soruluyordu.",
+    "fix": "Dosyalar telefonda saklanıyor; güncellemeler yine kendiliğinden geliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Emoji penceresinde sekmeye dokununca yanlış yere gidiyordu, uzun bilgi balonları dar sütun gibi görünüyordu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Yavaşlatılmış sanal telefonda ölçüldü, gerçek Samsung A’da denenmedi. Kişiselleştir sayfasının ilk açılışında kısa bir duraklama kaldı."
+   }
+  ]
  }
 ]

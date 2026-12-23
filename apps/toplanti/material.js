@@ -45,11 +45,13 @@ const MD=(()=>{
   function undo(){document.querySelectorAll('[data-mdo]').forEach(el=>{const o=el.dataset.mdo;delete el.dataset.mdo;
     if(o==='t'){const sp=el.querySelector(':scope>.md-ic');if(sp){sp.replaceWith(document.createTextNode(sp.dataset.mdt))}}
     else if(o!=='s')el.innerHTML=o})}
-  let q=0;function swap(){q=0;if(!on())return;document.querySelectorAll(SEL).forEach(one)}
-  new MutationObserver(()=>{if(!q&&on())q=requestAnimationFrame(swap)}).observe(document.documentElement,{childList:true,subtree:true});
+  /* sadece yeni eklenen parçaya bakar (eskiden her değişiklikte bütün sayfa taranıyordu) */
+  let q=0,NW=new Set();function swap(){q=0;NW.clear();if(!on())return;document.querySelectorAll(SEL).forEach(one)}
+  function swapNew(){q=0;const l=NW;NW=new Set();if(!on())return;for(const n of l){if(!n.isConnected)continue;if(n.matches(SEL))one(n);if(n.firstElementChild)n.querySelectorAll(SEL).forEach(one)}}
+  new MutationObserver(ms=>{if(!on())return;for(const m of ms){if(m.addedNodes.length&&m.target.nodeType===1&&m.target.matches(SEL))NW.add(m.target);for(const n of m.addedNodes)if(n.nodeType===1&&n.namespaceURI==='http://www.w3.org/1999/xhtml')NW.add(n)}if(!q&&NW.size)q=requestAnimationFrame(swapNew)}).observe(document.documentElement,{childList:true,subtree:true});
   /* dalga */
   const RS='.btn,.lnk,.seg button,.pm button,.rh-ot,.rc-o,.fr-tf button,.sb-ib,.rh-d>summary';
-  document.addEventListener('pointerdown',e=>{if(!on()||e.button>0)return;const t=e.target.closest?.(RS);if(!t||t.disabled)return;
+  document.addEventListener('pointerdown',e=>{if(!on()||e.button>0||window.tpHafif?.())return;const t=e.target.closest?.(RS);if(!t||t.disabled)return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||H.dataset.motion==='off')return;
     if(getComputedStyle(t).position==='static')t.style.position='relative';
     const r=t.getBoundingClientRect(),d=Math.hypot(Math.max(e.clientX-r.left,r.right-e.clientX),Math.max(e.clientY-r.top,r.bottom-e.clientY))*2;

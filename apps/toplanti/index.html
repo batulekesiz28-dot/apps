@@ -2,7 +2,7 @@
 <html lang="tr" data-keep-dark data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script>(()=>{const H=document.documentElement;let u='md3';try{const t=JSON.parse(localStorage.getItem('toplanti:theme')||'{}')||{};u=t.ui||'md3';if(t.ph==='z')H.classList.add('ph-z')}catch{}if(!['md3','retro','piksel','terminal'].includes(u))u='md3';try{if(localStorage.getItem('toplanti:ray')!=='0')H.classList.add('ray')}catch{}H.dataset.lkUi=u;H.classList.add(u==='md3'?'md3':'uk')})()</script>
+<script>(()=>{const H=document.documentElement;let u='md3';try{const t=JSON.parse(localStorage.getItem('toplanti:theme')||'{}')||{};u=t.ui||'md3';if(t.ph==='z')H.classList.add('ph-z')}catch{}if(!['md3','retro','piksel','terminal'].includes(u))u='md3';try{if(localStorage.getItem('toplanti:ray')!=='0')H.classList.add('ray')}catch{}H.dataset.lkUi=u;H.classList.add(u==='md3'?'md3':'uk');/* telefonda Sade = hafif kip: satır satır belirme, dalga, simge oynatma yok (zayıf telefon kare kaçırmasın) */const N=matchMedia('(max-width:760px)');window.tpHafif=()=>N.matches&&!H.classList.contains('ph-z')})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="application-name" content="Toplantı">
 <title>Toplantı</title>
@@ -377,7 +377,7 @@ html[data-motion=off] .end::before,html[data-motion=off] .end>div>*,html[data-mo
 .end h1{font-size:32px;font-weight:650;letter-spacing:-.02em}.end p{color:var(--ink2);margin-top:8px}.end .row{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 
 /* bildirim */
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 18px);translate:-50% 0;z-index:80;max-width:min(520px,calc(100% - 32px));padding:11px 16px;border-radius:14px;background:#22232B;box-shadow:0 14px 40px -12px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);font-size:14px;display:flex;align-items:center;gap:12px}
+.toast{position:fixed;left:50%;width:max-content;top:calc(env(safe-area-inset-top,0px) + 18px);translate:-50% 0;z-index:80;max-width:min(520px,calc(100% - 32px));padding:11px 16px;border-radius:14px;background:#22232B;box-shadow:0 14px 40px -12px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);font-size:14px;display:flex;align-items:center;gap:12px}
 body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cback .toast{top:calc(env(safe-area-inset-top,0px) + 70px)}
 /* bildirim üstte: etrafındaki (ve altındaki) düğmelere tıklamayı engellemez — sadece kendi düğmesi tıklanır (şikayet: “bildirim gelince tıklayamıyorum”) */
 .toast{pointer-events:none}.toast button{pointer-events:auto}
@@ -408,13 +408,13 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261223d">
+<link rel="stylesheet" href="chat.css?v=20261224a">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261223l">
+<link rel="stylesheet" href="people.css?v=20261224a">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -450,8 +450,8 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="bubfx.js?v=20261222i"></script>
 <script src="zippo-model.js?v=20261223f"></script>
 <script src="zippo-oyma.js?v=20261223f"></script>
-<script src="zippo.js?v=20261223f"></script>
-<script src="news.js?v=20261223l"></script>
+<script src="zippo.js?v=20261224a"></script>
+<script src="news.js?v=20261224a"></script>
 <script src="trailer.js?v=20261223a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
@@ -460,7 +460,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="sosyal.js?v=20261223b"></script>
 <script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261223d"></script>
+<script src="chat.js?v=20261224a"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -469,7 +469,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
 <script src="bio.js?v=20261223e"></script>
-<script src="people.js?v=20261223k"></script>
+<script src="people.js?v=20261224a"></script>
 <script src="yardimci.js?v=20261223h"></script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
@@ -486,9 +486,9 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="arena.js?v=20261207b"></script>
 <script src="rehber.js?v=20261223e"></script>
 <script src="steam.js?v=20261216b"></script>
-<script src="material.js?v=20261216a"></script>
-<script src="anim.js?v=20261215t1"></script>
-<script src="iconfx.js?v=20261222a"></script>
+<script src="material.js?v=20261224a"></script>
+<script src="anim.js?v=20261224a"></script>
+<script src="iconfx.js?v=20261224a"></script>
 <script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if(!b)return;const z=!document.documentElement.classList.contains('ph-z');try{Chat.closePop?.()}catch{}
   try{Look.set({ph:z?'z':''})}catch{}try{toast(z?'Zengin görünüm açık — + menüsünden sadeye dönebilirsin':'Sade görünüm açık')}catch{}});
@@ -1701,7 +1701,10 @@ document.addEventListener('pointerdown',e=>{const is=$('#cisl');if(is?.classList
 document.addEventListener('click',e=>{const x=e.target.closest('#cisl .ci-xr button');if(x)setTimeout(()=>{$('#cisl')?.classList.remove('open');x.blur()},150)});
 /* ekranlar arası yumuşak geçiş (kullanıcı 2026-12-12: “daha çok animasyon, her şey animasyonlu olsun”): tarayıcı destekliyorsa View Transitions ile
    eski ekran hafifçe söner, yenisi 8px yukarı kayarak gelir. Görüşmedeyken (video akışı) ve hareket kapalıyken yok. */
-addEventListener('hashchange',()=>{if(document.startViewTransition&&!RM()&&!C.in&&!document.hidden){try{const a=$('#app');a.style.viewTransitionName='tp-main';document.startViewTransition(()=>route()).finished.finally(()=>{a.style.viewTransitionName=''});return}catch{}}route()});
+/* telefonda View Transitions YOK: bütün sayfanın fotoğrafını çekip bekletiyordu (zayıf telefonda ~200 ms donma) → sadece gelen ekran kısa kayar (tek katman, ekran kartında) */
+const DAR=matchMedia('(max-width:760px)'),acikMi=()=>!!$('#app>.shell')?.classList.contains('open');
+addEventListener('hashchange',()=>{if(DAR.matches){const o=acikMi();route();const n=acikMi();if(o!==n&&!RM()&&!C.in)$(n?'#pane':'#sb')?.animate([{opacity:n?0:.4,translate:n?'32px 0':'-16px 0'},{opacity:1,translate:'0 0'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});return}
+  if(document.startViewTransition&&!RM()&&!C.in&&!document.hidden){try{const a=$('#app');a.style.viewTransitionName='tp-main';document.startViewTransition(()=>route()).finished.finally(()=>{a.style.viewTransitionName=''});return}catch{}}route()});
 People.start();
 {const bk=lsg('toplanti:back',null);if(bk&&typeof bk.c==='string'&&/^[A-Z0-9]{6}$/.test(bk.c)&&+bk.until>Date.now())C.back={c:bk.c,dm:String(bk.dm||''),v:!!bk.v,n:String(bk.n||'').slice(0,60),until:Math.min(+bk.until,Date.now()+BACKMS),at:+bk.at||Date.now()}}
 route();setTimeout(backBar,600);

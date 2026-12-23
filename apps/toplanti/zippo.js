@@ -87,7 +87,9 @@ window.Zippo=(()=>{
   let PV=null;
   /* küçük resimler: fantastikler kendi renginde, klasikler senin renginde/yüzeyinde; kare başına en çok ~10 ms çizilir (ekran takılmasın), değişmeyen yeniden çizilmez */
   function thumb(cv){const d=2,w=78,h=86,Z=mine(),x=DS.find(q=>q[0]===cv.dataset.k),z=cv.dataset.s?{...Z,d:'',t:'',s:cv.dataset.s,...(OYM(Z.d)?{m:Z.m}:{})}:x?.[3]?{...Z,d:x[0],...(Z.d===x[0]?{}:{m:x[3],f:x[4],i:x[5]||Z.i,s:x[6]||Z.s,t:''})}:{...Z,d:x[0],m:Z.d&&Z.d!=='cizgi'?DEF.m:Z.m,t:''},sg=JSON.stringify(z);if(cv.dataset.sg===sg)return;cv.dataset.sg=sg;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.scale(d,d);draw(c,w/2,h-3,FAN(z.d)?.4:.54,z,{lid:0,t:700})}
-  let TQ=0;function thumbs(el){const l=[...el.querySelectorAll('.zp-m canvas')],q=++TQ,go=()=>{if(q!==TQ)return;const t0=performance.now();do{const cv=l.shift();if(cv)thumb(cv)}while(l.length&&performance.now()-t0<10);if(l.length)requestAnimationFrame(go)};go()}
+  /* sadece ekranda görünen küçük resim çizilir (Zippo sekmesi açılmadan hiçbiri) — Ayarlar her açılışta ~1 sn bunu bekliyordu */
+  let TQ=0,TO=null;function thumbs(el){TO?.disconnect();const l=[],q=++TQ;let on=0;const go=()=>{on=0;if(q!==TQ)return;const t0=performance.now();do{const cv=l.shift();if(cv)thumb(cv)}while(l.length&&performance.now()-t0<8);if(l.length){on=1;requestAnimationFrame(go)}};
+    TO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){TO.unobserve(e.target);l.push(e.target)}if(l.length&&!on){on=1;requestAnimationFrame(go)}},{rootMargin:'120px'});el.querySelectorAll('.zp-m canvas').forEach(c=>TO.observe(c))}
   const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='off';
   function pv(el){const cv=el.querySelector('.zp-pv canvas');if(!cv)return;const old=PV?.cv?.isConnected||PV?.keep?PV:null,p=PV={cv,on:old?.on??true,l:old?.l??1,k:old?.k??1,w:old?.w||0,t:old?.t||0,sp:[],last:0};const d=Math.min(2,devicePixelRatio||1),W0=250,H0=270;cv.width=W0*d;cv.height=H0*d;const c=cv.getContext('2d');c.scale(d,d);
     const f=now=>{if(PV!==p||!cv.isConnected)return;const dt=Math.min(.04,(now-(p.last||now))/1000);p.last=now;p.t+=dt*1000;const vis=cv.offsetParent;if(vis){const a=now-(p.at||0);
@@ -95,7 +97,7 @@ window.Zippo=(()=>{
         else{p.k+=(0-p.k)*Math.min(1,dt*22);if(p.k<.25)p.l+=(0-p.l)*Math.min(1,dt*20);p.lit=0;p.w=0}
         c.clearRect(0,0,W0,H0);draw(c,104,H0-12,.94,mine(),{lid:p.l,wh:p.w,fl:p.k,t:p.t,lean:Math.sin(p.t*.0012)*.08});
         for(const s of p.sp){if(s.a<=0)continue;s.vy+=520*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.a-=dt/s.l;c.globalAlpha=Math.max(0,s.a);c.fillStyle='#ffd86b';c.beginPath();c.arc(s.x,s.y,1.8,0,6.283);c.fill()}c.globalAlpha=1}
-      if(!RM()||p.l>.01&&p.l<.99)requestAnimationFrame(f)};requestAnimationFrame(f);p.go=()=>requestAnimationFrame(f)}
+      if(!vis){setTimeout(()=>requestAnimationFrame(f),400);return}/* Zippo sekmesi kapalıyken saniyede 60 kez dönmesin */if(!RM()||p.l>.01&&p.l<.99)requestAnimationFrame(f)};requestAnimationFrame(f);p.go=()=>requestAnimationFrame(f)}
   function wire(el){if(!el?.querySelector('.zp'))return;thumbs(el);pv(el)}
   /* oymalı/fantastik model kendi rengi ve aleviyle gelir (sonra değiştirilebilir); sadeye dönünce çelik */
   function apply(o){if(o.d!=null&&o.d!==mine().d){const x=DS.find(q=>q[0]===o.d);if(x?.[3])o={m:x[3],f:x[4],...(x[5]?{i:x[5],s:x[6]}:{}),...o};else if(DS.find(q=>q[0]===mine().d)?.[3])o={m:DEF.m,f:DEF.f,i:DEF.i,s:DEF.s,...o}}const Z=cln({...mine(),...o});try{localStorage.setItem(K,JSON.stringify(Z))}catch{}share();return Z}

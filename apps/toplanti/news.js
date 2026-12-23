@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.01',d:'24 Aralık 2026',t:'⚡ Telefon çok daha akıcı',items:[
+      ['⚡','Takılmadan kayar','Sohbet listesi, mesajlar ve menüler telefonda baştan hafifletildi. Uygun fiyatlı telefonlar düşünülerek yapıldı.'],
+      ['🚀','Beklemeden açılır','Toplantı telefonunda saklanır: ikinci açılıştan sonra yavaş internette bile hemen gelir, yenilikler yine kendiliğinden iner.'],
+      ['🧹','Daha sade','Artı menüsünde sekiz temel şey var; Spoiler, +18 ve Geçici “Daha fazla”da. Arkadaş satırında sadece arama düğmesi kaldı: dokun mesaj yaz, basılı tut etiket ekle.'],
+      ['🛠️','Düzelenler','Emoji sekmesine dokununca doğru yere gidiyor, uzun bilgi balonları dar sütun gibi görünmüyor.']]},
     {v:'2026.12.23.06',d:'23 Aralık 2026',t:'📱 Android uygulaması',items:[
       ['📱','Gerçek Android uygulaması','Tarayıcı kısayolu değil. Telefonda siteyi aç, listenin başındaki “İndir”e dokun ve kur. Görmüyorsan Ayarlar › Uygulamayı indir; bilgisayardan da karekodla kurulur. Hesabın ve sohbetlerin aynı kalır.'],
       ['📞','Kapalıyken de çalar','Uygulama kapalı, ekran kapalı olsa bile arama tam ekran gelir ve telefonunun kendi zil sesiyle çalar.'],

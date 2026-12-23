@@ -4,7 +4,7 @@
    Sadece transform/opacity/çizgi izi; sistem “hareketi azalt” ya da Görünüm › Hareket kapalıysa hiç çalışmaz.
    Yeni simge eklersen: M'ye bir satır yaz — yoksa kendiliğinden “iz” olur. */
 const IconFX=(()=>{
-  const D=document,root=D.documentElement,RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.dataset.motion==='off';
+  const D=document,root=D.documentElement,RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.dataset.motion==='off'||!!window.tpHafif?.();
   const BO='cubic-bezier(.34,1.56,.64,1)',SM='cubic-bezier(.3,0,.2,1)',LN='ease-in-out';
   const R=(...a)=>a.map(d=>({rotate:d+'deg'})),S=(...a)=>a.map(s=>({scale:String(s)})),X=(...a)=>a.map(x=>({translate:x+'px 0'})),Y=(...a)=>a.map(y=>({translate:'0 '+y+'px'}));
   /* tek parça: {k:kareler, d:süre, o:dönme merkezi, e:eğri}; bütün simge = w, parça = numarası (0,1,2…); 'iz' = çizgi kendini çizer */

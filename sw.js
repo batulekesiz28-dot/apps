@@ -1,6 +1,6 @@
 /* AppShell service worker — bildirim göstermek (Android Chrome'da sayfa içinden bildirim ancak böyle gösterilir) ve
-   telefondan “Paylaş → Taşı / AppShell” ile gelenleri Taşı'ya vermek için. Bilerek önbellek YOK: site her zaman ağdan
-   güncel gelir (Ctrl+Shift+R alışkanlığı bozulmasın); fetch dinleyicisi sadece paylaşım POST'unu yakalar, gerisine dokunmaz. */
+   telefondan “Paylaş → Taşı / AppShell” ile gelenleri Taşı'ya vermek için. Hub ve öbür uygulamalar için önbellek YOK: her zaman
+   ağdan güncel gelir. Tek istisna Toplantı (2026-12-23, telefonda hızlı açılış): en alttaki “Toplantı önbelleği”. Ctrl+Shift+R onu da atlar. */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 /* Toplantı arka plan bildirimi (web push, sunucusuz): abonelik ntfy.sh'ın web push anahtarıyla açılır, ntfy.sh konuya gelen mesajı buraya iter.
@@ -52,3 +52,21 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
     const d=await new Promise((ok,no)=>{const r=indexedDB.open('galeri-share',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
     await new Promise((ok,no)=>{const t=d.transaction('f','readwrite');for(const f of files)t.objectStore('f').add(f);t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(err){}
     return Response.redirect(u.pathname+'?share=1',303)})())});
+/* Toplantı önbelleği: açılışta 78 dosya tek tek sorulmasın.
+   · Sürüm numaralı dosya (`?v=`) → saklanandan; yeni sürüm gelince aynı dosyanın eskisi silinir.
+   · Sayfanın kendisi → önce ağ; 0,7 sn içinde gelmezse (yavaş ağ, internetsiz) saklanan açılır, yenisi arkada saklanır.
+   · Sayfa değiştiyse ya da dosya 1 günden eskiyse arkada yeniden sorulur (`?v=` artırılması unutulsa da eskide kalınmaz).
+   localhost'ta kapalı (geliştirirken eski dosya gelmesin); denemek için sw.js?tpc=1 ile kaydet. */
+const TPC='tp-dosya',TPON=!/^(localhost|127\.)/.test(self.location.hostname||'')||/[?&]tpc=1/.test(self.location.search||'');
+const tpOk=r=>r&&r.ok&&r.type==='basic'&&!r.redirected;
+async function tpPut(c,req,r){const u=new URL(req.url);await c.put(req,r);for(const k of await c.keys()){const x=new URL(k.url);if(x.pathname===u.pathname&&x.search!==u.search)await c.delete(k)}}
+async function tpTaze(eski){const c=await caches.open(TPC);for(const k of await c.keys()){if(!/[?&]v=/.test(k.url))continue;if(eski){const r=await c.match(k),t=Date.parse(r?.headers.get('date')||'')||0;if(Date.now()-t<864e5)continue}
+  try{const r=await fetch(k.url,{cache:'no-cache'});if(tpOk(r))await c.put(k,r);else if(r.status===404)await c.delete(k)}catch{return}}}
+async function tpDosya(e){const c=await caches.open(TPC),h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(tpOk(r))e.waitUntil(tpPut(c,e.request,r.clone()).catch(()=>{}));return r}
+async function tpSayfa(e,key){const c=await caches.open(TPC),h=await c.match(key);
+  const ag=fetch(e.request).then(async r=>{if(tpOk(r)){const y=r.clone();e.waitUntil((async()=>{const t=await y.text(),o=h?await h.clone().text():'';if(t!==o){await c.put(key,new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}))}await tpWait(9000);await tpTaze(!h||t===o)})().catch(()=>{}))}return r});
+  if(!h)return ag;e.waitUntil(ag.catch(()=>{}));
+  return Promise.race([ag.then(r=>r.ok||r.type==='opaqueredirect'?r:h.clone(),()=>h.clone()),tpWait(700).then(()=>h.clone())])}
+self.addEventListener('fetch',e=>{if(!TPON||e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;
+  if(e.request.mode==='navigate'){if(/\/apps\/toplanti\/(index\.html)?$/.test(u.pathname))e.respondWith(tpSayfa(e,tpApp()));return}
+  if(/\.(js|css|woff2)$/.test(u.pathname)&&/[?&]v=/.test(u.search)&&/\/apps\/toplanti\//.test(e.request.referrer||'')&&!e.request.headers.has('range')&&!/^(reload|no-store)$/.test(e.request.cache))e.respondWith(tpDosya(e))});

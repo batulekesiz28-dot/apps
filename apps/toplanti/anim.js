@@ -15,11 +15,13 @@ const Anim=(()=>{
   const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.dataset.motion==='off';
   const SP='cubic-bezier(.2,.9,.3,1)',BO='cubic-bezier(.34,1.56,.64,1)';
   const $=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
+  /* telefonda Sade görünüm: sadece alttan kayan pencere kalır, geri kalan süs kapalı (KARARLAR 2026-12-23 “telefon hafif”) */
+  const LT=()=>!!window.tpHafif?.();
   const busy=el=>!!el?.getAnimations?.().some(a=>a.playState==='running');
   const phone=()=>innerWidth<=640;
 
   /* kademeli giriş */
-  function stagger(els,o={}){if(RM())return;const{y=10,x=0,s=.96,d=260,step=18,max=18,delay=0,e=SP,r=0}=o;
+  function stagger(els,o={}){if(RM()||LT())return;const{y=10,x=0,s=.96,d=260,step=18,max=18,delay=0,e=SP,r=0}=o;
     els.slice(0,max).forEach((el,i)=>{try{el.animate([{opacity:0,translate:`${x}px ${y}px`,scale:s,rotate:r+'deg'},{opacity:1,translate:'0 0',scale:1,rotate:'0deg'}],{duration:d,delay:delay+i*step,easing:e,fill:'backwards'})}catch{}})}
 
   /* ── 1) pencereler ── */
@@ -32,7 +34,7 @@ const Anim=(()=>{
     const b=p.querySelector('.sh-b,.st-b')||p;stagger([...b.children].filter(x=>x.offsetParent!==null),{y:12,step:28,max:10,delay:70,d:320})})}
 
   /* ── 2) açılır menüler ── */
-  function popover(p){requestAnimationFrame(()=>{if(!p.isConnected||RM())return;
+  function popover(p){requestAnimationFrame(()=>{if(!p.isConnected||RM())return;if(LT()){if(p.querySelector('.ch-plm'))$$('[data-ch=plus]').forEach(b=>b.classList.add('an-open'));return}
     const qr=$$('.ch-qrr>button',p);if(qr.length)stagger(qr,{y:12,s:.3,step:28,d:420,e:BO,r:-20});
     const it=$$('[role=menuitem],.ch-qa>button,.ch-mm>button',p);if(it.length)stagger(it,{y:6,x:-6,step:16,max:16,d:220,delay:40});
     if(p.matches('.ch-gp')){stagger($$('.ch-gtg>button',p),{y:8,s:.4,step:12,d:340,e:BO,max:24,delay:40});stagger($$('.ch-gps,.ch-gpn',p),{y:6,d:240,step:60})}
@@ -42,10 +44,10 @@ const Anim=(()=>{
   /* ── 3) GIF'ler: yeni hücreler (sonsuz kaydırmada da) ── */
   let GQ=[];const gifFlush=()=>{const l=GQ;GQ=[];l.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
     stagger(l,{y:16,s:.9,step:22,max:24,d:380});l.forEach(c=>{const im=c.querySelector('img');if(im&&!im.complete){c.classList.add('an-ld');const ok=()=>c.classList.remove('an-ld');im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})}})};
-  function burst(x,y,col='#FFC83D',n=10){if(RM())return;for(let i=0;i<n;i++){const d=D.createElement('i'),a=i/n*Math.PI*2+Math.random()*.4,r=22+Math.random()*16;d.className='an-sp';d.style.cssText=`left:${x}px;top:${y}px;background:${col}`;D.body.append(d);
+  function burst(x,y,col='#FFC83D',n=10){if(RM()||LT())return;for(let i=0;i<n;i++){const d=D.createElement('i'),a=i/n*Math.PI*2+Math.random()*.4,r=22+Math.random()*16;d.className='an-sp';d.style.cssText=`left:${x}px;top:${y}px;background:${col}`;D.body.append(d);
       d.animate([{translate:'-50% -50%',scale:1,opacity:1},{translate:`calc(-50% + ${Math.cos(a)*r}px) calc(-50% + ${Math.sin(a)*r}px)`,scale:.2,opacity:0}],{duration:520+Math.random()*180,easing:'cubic-bezier(.1,.8,.3,1)'}).finished.then(()=>d.remove(),()=>d.remove())}}
   /* bir şeyi (GIF resmi / emoji) yazma kutusuna uçur */
-  function fly(src,html){if(RM())return;const to=$('.ch-f textarea')||$('.ch-f');if(!to||!src)return;const a=src.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width)return;
+  function fly(src,html){if(RM()||LT())return;const to=$('.ch-f textarea')||$('.ch-f');if(!to||!src)return;const a=src.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width)return;
     const g=D.createElement('div');g.className='an-fly';g.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;g.innerHTML=html;D.body.append(g);
     const dx=b.left+Math.min(b.width/2,80)-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,up=Math.min(-40,dy*.35);
     g.animate([{translate:'0 0',scale:1,opacity:1,rotate:'0deg'},{translate:`${dx*.5}px ${dy*.5+up}px`,scale:.7,opacity:1,rotate:'-8deg',offset:.5},{translate:`${dx}px ${dy}px`,scale:.18,opacity:0,rotate:'6deg'}],{duration:560,easing:'cubic-bezier(.45,0,.2,1)'}).finished.then(()=>g.remove(),()=>g.remove())}
@@ -53,7 +55,8 @@ const Anim=(()=>{
   /* ── gözlemci: yeni eklenen parçalar ── */
   /* ana ekran sadece GİRİLİNCE kademeli gelir (arka planda yeniden çizilince değil): önceki turda .hm-x zaten varsa yeniden çizimdir */
   let HM=false;
-  new MutationObserver(ms=>{if(RM()){HM=!!$('.hm-x');return}const lists=new Map(),hm0=HM;
+  new MutationObserver(ms=>{if(RM()){HM=!!$('.hm-x');return}
+    if(LT()){for(const m of ms){if(m.target!==D.body)continue;for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches(OVL))overlay(n);else if(n.matches('.ch-pop'))popover(n)}for(const n of m.removedNodes)if(n.nodeType===1&&n.matches('.ch-pop')&&!$('.ch-pop .ch-plm'))$$('.an-open').forEach(b=>b.classList.remove('an-open'))}return}const lists=new Map(),hm0=HM;
     for(const m of ms){for(const n of m.addedNodes){
       if(n.nodeType===3){const p=n.parentElement;if(p?.matches('.ch-sr output')&&p.textContent)p.animate([{scale:1.35},{scale:1}],{duration:320,easing:BO});continue}
       if(n.nodeType!==1)continue;
@@ -70,7 +73,7 @@ const Anim=(()=>{
   const PRESS='button,.btn,[role=button],[role=tab],[role=menuitem],a.lnk,label.btn,.sb-r';
   const NOPRESS='input,textarea,select,.ch-list .ch-m,.stage,canvas';
   let PR=null;
-  D.addEventListener('pointerdown',e=>{if(RM()||e.button>0)return;const el=e.target.closest?.(PRESS);if(!el||el.disabled||el.closest(NOPRESS)||el.matches(NOPRESS))return;
+  D.addEventListener('pointerdown',e=>{if(RM()||LT()||e.button>0)return;const el=e.target.closest?.(PRESS);if(!el||el.disabled||el.closest(NOPRESS)||el.matches(NOPRESS))return;
     const r=el.getBoundingClientRect();if(r.width>900||r.height>260)return;
     PR?.a?.cancel();const big=r.width*r.height>9000;PR={el,a:el.animate([{scale:1},{scale:big?.985:.93}],{duration:140,easing:'ease-out',fill:'forwards'})};
     /* dalga: düğmenin üstünde, onun köşesiyle kırpılmış sabit katman (düğmenin yerleşimine dokunmaz) */
@@ -85,7 +88,7 @@ const Anim=(()=>{
   const GL='.seg,.sb-tabs,.st-n,.lk-nav,.ch-gtg';
   const selOf=c=>c&&$(':scope>[aria-pressed=true],:scope>[aria-selected=true]',c);
   let G0=null;
-  D.addEventListener('pointerdown',e=>{const c=e.target.closest?.(GL);G0=null;if(!c||RM())return;const s=selOf(c);if(s)G0={r:s.getBoundingClientRect(),x:e.clientX,y:e.clientY}},true);
+  D.addEventListener('pointerdown',e=>{const c=e.target.closest?.(GL);G0=null;if(!c||RM()||LT())return;const s=selOf(c);if(s)G0={r:s.getBoundingClientRect(),x:e.clientX,y:e.clientY}},true);
   D.addEventListener('click',e=>{if(!G0||RM())return;const g=G0;G0=null;setTimeout(()=>{const hit=D.elementFromPoint(g.x,g.y),c=hit?.closest(GL),s=selOf(c);if(!s)return;const n=s.getBoundingClientRect();
       if(Math.abs(n.left-g.r.left)<2&&Math.abs(n.top-g.r.top)<2)return;const cr=c.getBoundingClientRect(),cs=getComputedStyle(s),bgc=cs.backgroundColor,sh=cs.boxShadow;
       s.animate([{scale:.92},{scale:1}],{duration:300,easing:BO});

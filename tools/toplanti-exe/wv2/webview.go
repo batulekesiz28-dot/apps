@@ -57,6 +57,8 @@ type webview struct {
 	bindings   map[string]interface{}
 	dispatchq  []func()
 	hook       func(hwnd, msg, wp, lp uintptr) (uintptr, bool)
+	placed     func(hwnd uintptr) bool
+	retry      func(hwnd uintptr, err error) bool
 }
 
 // SetHook: pencere iletileri webview'den önce buradan geçer (true → işlendi). Toplantı eki: tepsi, kapatınca gizle.
@@ -96,6 +98,11 @@ type WebViewOptions struct {
 	// WindowOptions customizes the window that is created to embed the
 	// WebView2 widget.
 	WindowOptions WindowOptions
+
+	// Toplantı ekleri
+	Hook   func(hwnd, msg, wp, lp uintptr) (uintptr, bool) // pencere daha açılırken de çalışsın (açılış ekranı)
+	Placed func(hwnd uintptr) bool                         // pencereyi yerleştir ve göster; false → olağan gösterim
+	Retry  func(hwnd uintptr, err error) bool              // WebView2 açılmadı: true → aynı pencerede yeniden dene
 }
 
 // New creates a new webview in a new window.
@@ -113,6 +120,7 @@ func NewWithOptions(options WebViewOptions) WebView {
 	w := &webview{}
 	w.bindings = map[string]interface{}{}
 	w.autofocus = options.AutoFocus
+	w.hook, w.placed, w.retry = options.Hook, options.Placed, options.Retry
 
 	chromium := edge.NewChromium()
 	chromium.MessageCallback = w.msgcb
@@ -127,18 +135,13 @@ func NewWithOptions(options WebViewOptions) WebView {
 
 	settings, err := chromium.GetSettings()
 	if err != nil {
-		log.Fatal(err)
+		log.Print("ayarlar okunamadı: ", err)
+		return w
 	}
 	// disable context menu
-	err = settings.PutAreDefaultContextMenusEnabled(options.Debug)
-	if err != nil {
-		log.Fatal(err)
-	}
+	_ = settings.PutAreDefaultContextMenusEnabled(options.Debug)
 	// disable developer tools
-	err = settings.PutAreDevToolsEnabled(options.Debug)
-	if err != nil {
-		log.Fatal(err)
-	}
+	_ = settings.PutAreDevToolsEnabled(options.Debug)
 
 	return w
 }
@@ -341,7 +344,7 @@ func (w *webview) CreateWithOptions(opts WindowOptions) bool {
 		0,
 		uintptr(unsafe.Pointer(className)),
 		uintptr(unsafe.Pointer(windowName)),
-		0xCF0000, // WS_OVERLAPPEDWINDOW
+		0xCF0000|0x02000000, // WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN (açılış ekranı sayfanın üstüne çizmesin)
 		uintptr(posX),
 		uintptr(posY),
 		uintptr(windowWidth),
@@ -353,12 +356,22 @@ func (w *webview) CreateWithOptions(opts WindowOptions) bool {
 	)
 	setWindowContext(w.hwnd, w)
 
-	_, _, _ = w32.User32ShowWindow.Call(w.hwnd, w32.SWShow)
+	if w.placed == nil || !w.placed(w.hwnd) {
+		_, _, _ = w32.User32ShowWindow.Call(w.hwnd, w32.SWShow)
+	}
 	_, _, _ = w32.User32UpdateWindow.Call(w.hwnd)
 	_, _, _ = w32.User32SetFocus.Call(w.hwnd)
 
-	if !w.browser.Embed(w.hwnd) {
-		// Toplantı yaması: WebView2 yoksa boş pencere ekranda kalmasın (yeniden denenecek ya da tarayıcıda açılacak)
+	ok := w.browser.Embed(w.hwnd)
+	for !ok && w.retry != nil {
+		err := w.browser.(*edge.Chromium).Err
+		if err == edge.ErrClosed || !w.retry(w.hwnd, err) {
+			break
+		}
+		ok = w.browser.Embed(w.hwnd)
+	}
+	if !ok {
+		// Toplantı yaması: WebView2 yoksa boş pencere ekranda kalmasın
 		_, _, _ = w32.User32DestroyWindow.Call(w.hwnd)
 		w.hwnd = 0
 		return false

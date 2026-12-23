@@ -4,10 +4,12 @@
 package edge
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
 	"sync/atomic"
+	"time"
 	"unsafe"
 
 	"toplanti-exe/wv2/internal/w32"
@@ -43,6 +45,10 @@ type Chromium struct {
 	NavigationCompletedCallback  func(sender *ICoreWebView2, args *ICoreWebView2NavigationCompletedEventArgs)
 	AcceleratorKeyCallback       func(uint) bool
 	NewWindowCallback            func(uri string) bool // Toplantı eki
+	ProcessFailedCallback        func(kind int)        // Toplantı eki (process.go)
+
+	Err     error         // Toplantı eki: Embed neden olmadı (eskiden süreç sessizce kapanıyordu)
+	Timeout time.Duration // Toplantı eki: Embed en çok bu kadar bekler (0 → 60 sn)
 }
 
 func NewChromium() *Chromium {
@@ -72,6 +78,7 @@ func NewChromium() *Chromium {
 
 func (e *Chromium) Embed(hwnd uintptr) bool {
 	e.hwnd = hwnd
+	e.Err = nil
 
 	dataPath := e.DataPath
 	if dataPath == "" {
@@ -87,16 +94,34 @@ func (e *Chromium) Embed(hwnd uintptr) bool {
 
 	res, err := createCoreWebView2EnvironmentWithOptions(nil, windows.StringToUTF16Ptr(dataPath), 0, e.envCompleted)
 	if err != nil {
-		log.Printf("Error calling Webview2Loader: %v", err)
+		e.Err = fmt.Errorf("WebView2Loader yüklenemedi: %w", err)
+		log.Print(e.Err)
 		return false
 	} else if res != 0 {
-		log.Printf("Result: %08x", res)
+		e.Err = &HResult{"ortam", uint32(res)}
+		log.Print(e.Err)
 		return false
 	}
+	wait := e.Timeout
+	if wait == 0 {
+		wait = 60 * time.Second
+	}
+	end := time.Now().Add(wait)
+	timer, _, _ := user32SetTimer.Call(0, 0, 250, 0) // GetMessage ara ara uyansın (süre denetimi)
+	defer user32KillTimer.Call(0, timer)
 	var msg w32.Msg
 	for {
 		if atomic.LoadUintptr(&e.inited) != 0 {
 			break
+		}
+		if e.Err != nil {
+			log.Print(e.Err)
+			return false
+		}
+		if time.Now().After(end) {
+			e.Err = fmt.Errorf("WebView2 %d saniyede açılmadı", int(wait/time.Second))
+			log.Print(e.Err)
+			return false
 		}
 		r, _, _ := w32.User32GetMessageW.Call(
 			uintptr(unsafe.Pointer(&msg)),
@@ -104,8 +129,9 @@ func (e *Chromium) Embed(hwnd uintptr) bool {
 			0,
 			0,
 		)
-		if r == 0 {
-			break
+		if r == 0 { // WM_QUIT: pencere açılırken kapatıldı
+			e.Err = ErrClosed
+			return false
 		}
 		_, _, _ = w32.User32TranslateMessage.Call(uintptr(unsafe.Pointer(&msg)))
 		_, _, _ = w32.User32DispatchMessageW.Call(uintptr(unsafe.Pointer(&msg)))
@@ -138,8 +164,9 @@ func (e *Chromium) Init(script string) {
 
 func (e *Chromium) Eval(script string) {
 	_script, err := windows.UTF16PtrFromString(script)
-	if err != nil {
-		log.Fatal(err)
+	if err != nil || e.webview == nil {
+		log.Print("Eval: ", err)
+		return
 	}
 
 	_, _, _ = e.webview.vtbl.ExecuteScript.Call(
@@ -170,23 +197,27 @@ func (e *Chromium) Release() uintptr {
 }
 
 func (e *Chromium) EnvironmentCompleted(res uintptr, env *ICoreWebView2Environment) uintptr {
-	if int64(res) < 0 {
-		log.Fatalf("Creating environment failed with %08x", res)
+	if int32(res) < 0 || env == nil { // HRESULT 32 bittir: int64 ile bakınca hata hiç görülmüyordu
+		e.Err = &HResult{"ortam", uint32(res)}
+		return 0
 	}
 	_, _, _ = env.vtbl.AddRef.Call(uintptr(unsafe.Pointer(env)))
 	e.environment = env
 
-	_, _, _ = env.vtbl.CreateCoreWebView2Controller.Call(
+	if r, _, _ := env.vtbl.CreateCoreWebView2Controller.Call(
 		uintptr(unsafe.Pointer(env)),
 		e.hwnd,
 		uintptr(unsafe.Pointer(e.controllerCompleted)),
-	)
+	); int32(r) < 0 {
+		e.Err = &HResult{"pencere", uint32(r)}
+	}
 	return 0
 }
 
 func (e *Chromium) CreateCoreWebView2ControllerCompleted(res uintptr, controller *ICoreWebView2Controller) uintptr {
-	if int64(res) < 0 {
-		log.Fatalf("Creating controller failed with %08x", res)
+	if int32(res) < 0 || controller == nil {
+		e.Err = &HResult{"pencere", uint32(res)}
+		return 0
 	}
 	_, _, _ = controller.vtbl.AddRef.Call(uintptr(unsafe.Pointer(controller)))
 	e.controller = controller
@@ -222,6 +253,7 @@ func (e *Chromium) CreateCoreWebView2ControllerCompleted(res uintptr, controller
 
 	_ = e.controller.AddAcceleratorKeyPressed(e.acceleratorKeyPressed, &token)
 	e.addNewWindowHandler()
+	e.addProcessFailedHandler()
 
 	atomic.StoreUintptr(&e.inited, 1)
 
@@ -283,7 +315,8 @@ func (e *Chromium) PermissionRequested(_ *ICoreWebView2, args *iCoreWebView2Perm
 func (e *Chromium) WebResourceRequested(sender *ICoreWebView2, args *ICoreWebView2WebResourceRequestedEventArgs) uintptr {
 	req, err := args.GetRequest()
 	if err != nil {
-		log.Fatal(err)
+		log.Print(err)
+		return 0
 	}
 	if e.WebResourceRequestedCallback != nil {
 		e.WebResourceRequestedCallback(req, args)
@@ -294,7 +327,7 @@ func (e *Chromium) WebResourceRequested(sender *ICoreWebView2, args *ICoreWebVie
 func (e *Chromium) AddWebResourceRequestedFilter(filter string, ctx COREWEBVIEW2_WEB_RESOURCE_CONTEXT) {
 	err := e.webview.AddWebResourceRequestedFilter(filter, ctx)
 	if err != nil {
-		log.Fatal(err)
+		log.Print(err)
 	}
 }
 

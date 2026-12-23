@@ -2,16 +2,18 @@
 // WebView2 (Windows 10/11'de hazır gelen Microsoft bileşeni) ile siteyi CANLI açar → güncellemeler kendiliğinden gelir.
 // Tarayıcının yapamadıklarını kendisi yapar: oynadığın oyunu kendiliğinden bulur (Discord gibi), izin verdiğin kişiye
 // uzaktan kontrol verir, Toplantı dışında da ekranın üstüne çizer (Ctrl+Alt+D). Kapatınca tepside kalır → aramalar gelir.
-// WebView2 yoksa (çok eski Windows) eski yol: Chrome/Edge'de uygulama penceresi.
+// Çift tıklayınca kurulur (setup.go: Başlat menüsü, masaüstü, kaldırma kaydı), kendini günceller (update.go).
+// WebView2 yoksa kendi penceresinde kurar (splash.go); tarayıcıya hiç düşmez, sorun olursa nedenini söyler + günlüğe yazar.
 // Kaynak: tools/toplanti-exe, derleme: build.sh → download/Toplanti.exe
 package main
 
 import (
 	"encoding/json"
+	"log"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 	"unsafe"
@@ -21,6 +23,7 @@ import (
 
 	webview2 "toplanti-exe/wv2"
 	"toplanti-exe/wv2/pkg/edge"
+	"toplanti-exe/wv2/webviewloader"
 )
 
 const siteRoot = "https://batulekesiz28-dot.github.io/apps/"
@@ -52,24 +55,51 @@ func u16s(s string) []uint16 { return windows.StringToUTF16(s) }
 
 func main() {
 	url := appURL
-	hidden := false
+	hidden, quiet, removing := false, false, false
+	news := ""
+	var pass []string // kurulu kopyaya aktarılacaklar
 	for _, a := range os.Args[1:] {
 		switch {
+		case a == "--uninstall":
+			removing = true
+		case a == "--quiet":
+			quiet = true
+		case a == "--kuruldu":
+			news = "Toplantı kuruldu"
+		case a == "--yenilendi":
+			news = "Toplantı yeni sürüme geçti"
+		case strings.HasPrefix(a, "--after="): // kendini yeniden açtı: öncekinin kapanmasını bekle
+			if pid, err := strconv.Atoi(a[8:]); err == nil {
+				waitPid(uint32(pid), 10*time.Second)
+			}
+		case devMode && strings.HasPrefix(a, "--site="):
+			siteBase = a[7:]
 		case a == "--tray":
 			hidden = true
+			pass = append(pass, a)
 		case a == "--dev":
 			devMode = true
 		case strings.HasPrefix(a, siteRoot):
 			url = a
+			pass = append(pass, a)
 		case devMode && strings.HasPrefix(a, "http://"):
 			url = a
 		}
 	}
 
+	if removing {
+		uninstall(quiet)
+		return
+	}
+	openLog()
+	if !devMode && !samePath(exePath(), installPath()) && setup(pass) {
+		return
+	}
+
 	// tek kopya: ikinci kez açılınca var olan pencere öne gelir
 	_, _, merr := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(u16(`Local\ToplantiApp`))))
 	if merr == windows.ERROR_ALREADY_EXISTS {
-		if h, _, _ := pFindWindowW.Call(uintptr(unsafe.Pointer(u16("webview"))), uintptr(unsafe.Pointer(u16(title)))); h != 0 {
+		if h := findRunning(); h != 0 {
 			pShowWindow.Call(h, swShow)
 			if ic, _, _ := pIsIconic.Call(h); ic != 0 {
 				pShowWindow.Call(h, swRestore)
@@ -80,7 +110,20 @@ func main() {
 		return
 	}
 
-	updateInstalled() // yeni indirilen sürüm, masaüstü simgesinin açtığı kopyayı günceller
+	sweepOld()
+	badgeInit()
+	loadSplashIcon()
+	if err := webviewloader.UseDisk(filepath.Join(dataDir(), "bin")); err != nil {
+		log.Print("yükleyici diskten açılamadı, bellekten denenecek: ", err)
+	}
+	if v, err := webviewloader.GetInstalledVersion(); err != nil || v == "" {
+		log.Printf("WebView2 sürümü bulunamadı (%v)", err)
+	} else {
+		log.Print("WebView2 ", v)
+	}
+	// gelen arama sesi: sayfaya hiç tıklanmamışken de çalsın (tepsiden açılış)
+	const wvArgs = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"
+	_ = os.Setenv(wvArgs, strings.TrimSpace(os.Getenv(wvArgs)+" --autoplay-policy=no-user-gesture-required"))
 	dpi := systemDPI()
 	sw, _, _ := pGetSystemMetrics.Call(16) // SM_CXFULLSCREEN
 	sh, _, _ := pGetSystemMetrics.Call(17)
@@ -91,31 +134,46 @@ func main() {
 	if wh > uint(sh)*92/100 {
 		wh = uint(sh) * 92 / 100
 	}
-	data := filepath.Join(os.Getenv("LOCALAPPDATA"), "Toplanti")
-	mk := func() webview2.WebView {
-		return webview2.NewWithOptions(webview2.WebViewOptions{
-			Debug:         devMode,
-			AutoFocus:     true,
-			DataPath:      data,
-			WindowOptions: webview2.WindowOptions{Title: title, Width: ww, Height: wh, Center: true},
-		})
-	}
-	w := mk()
-	if w == nil && installWebView2() { // Windows 10'da WebView2 yoksa kur, yeniden dene
-		w = mk()
-	}
+	wantURL = url
+	w := webview2.NewWithOptions(webview2.WebViewOptions{
+		Debug:         devMode,
+		AutoFocus:     true,
+		DataPath:      dataDir(),
+		WindowOptions: webview2.WindowOptions{Title: title, Width: ww, Height: wh, Center: true},
+		Hook:          hook,
+		Placed: func(h uintptr) bool {
+			themeTitleBar(h)
+			splashSay(h, "Açılıyor…", true)
+			return restorePlace(h, !hidden) || hidden
+		},
+		Retry: webviewRetry,
+	})
 	if w == nil {
-		fallback(url)
+		log.Print("açılamadı, çıkılıyor")
 		return
 	}
+	log.Print("pencere hazır")
 	mainW = w
 	mainHwnd = uintptr(w.Window())
+	splashDone(mainHwnd)
 	setIcon()
-	themeTitleBar(mainHwnd) // Windows 10/11 koyu tema → koyu başlık çubuğu
 
 	c := w.Browser()
 	if st, err := c.GetSettings(); err == nil {
 		_ = st.PutAreDefaultContextMenusEnabled(true) // yazı alanlarında sağ tık → Yapıştır
+		_ = st.PutIsStatusBarEnabled(false)           // altta tarayıcı gibi adres çıkmasın
+		_ = st.PutIsBuiltInErrorPageEnabled(false)    // Edge'in hata sayfası yerine kendi ekranımız (navDone)
+	}
+	c.Background(bgR, bgG, bgB)
+	c.NavigationCompletedCallback = func(_ *edge.ICoreWebView2, a *edge.ICoreWebView2NavigationCompletedEventArgs) { navDone(a.Success()) }
+	c.ProcessFailedCallback = func(kind int) {
+		log.Print("WebView2 süreci durdu: ", kind)
+		switch kind {
+		case 0: // tarayıcı süreci öldü → pencere boş kalırdı
+			w.Dispatch(func() { restart() })
+		case 1: // sayfa süreci öldü
+			w.Dispatch(c.Reload)
+		}
 	}
 	for _, k := range []edge.CoreWebView2PermissionKind{edge.CoreWebView2PermissionKindMicrophone, edge.CoreWebView2PermissionKindCamera,
 		edge.CoreWebView2PermissionKindNotifications, edge.CoreWebView2PermissionKindClipboardRead} {
@@ -146,14 +204,21 @@ func main() {
 
 	registerHotkey()
 	trayAdd()
-	w.SetHook(hook)
 
 	w.Navigate(url)
 	if hidden {
 		pShowWindow.Call(mainHwnd, swHide)
 		pageVis(false)
-	} else {
-		go func() { time.Sleep(1800 * time.Millisecond); w.Dispatch(askShortcut) }()
+	}
+	if news != "" {
+		body := "Başlat menüsünden ya da masaüstündeki simgeden açarsın. İndirdiğin dosyayı silebilirsin."
+		if news != "Toplantı kuruldu" {
+			body = "Sürüm " + appVer
+		}
+		balloon(news, body, false)
+	}
+	if !devMode || siteBase != siteRoot {
+		go func() { runtime.LockOSThread(); updateLoop() }()
 	}
 	w.Run()
 	trayRemove()
@@ -162,15 +227,41 @@ func main() {
 
 // ── pencere iletileri: kapatınca tepsiye, tepsi, kısayol ──
 func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
+	if msg >= 0xC000 { // kayıtlı iletiler
+		switch msg {
+		case msgTaskbar:
+			if mainW != nil {
+				trayAdd()
+			}
+		case msgTaskBtn:
+			if badgeN > 0 {
+				badgeApply()
+			}
+		}
+		return 0, false
+	}
 	switch msg {
+	case wmPaint:
+		splashPaint(h)
+		return 0, true
+	case wmEraseBkgnd:
+		return 1, true
+	case wmTimer:
+		if wp == splashTimer {
+			pInvalidateRect.Call(h, 0, 0)
+			return 0, true
+		}
+	case 0x0232: // WM_EXITSIZEMOVE
+		savePlace(h)
 	case wmSettingChange: // Windows teması değişti
 		if lp != 0 && windows.UTF16PtrToString(*(**uint16)(unsafe.Pointer(&lp))) == "ImmersiveColorSet" {
 			themeTitleBar(h)
 		}
 	case wmClose:
-		if quitting {
+		if quitting || mainW == nil { // daha açılmadan kapatıldı → tamamen çık
 			return 0, false
 		}
+		savePlace(h)
 		pShowWindow.Call(h, swHide)
 		pageVis(false)
 		if !tipShown {
@@ -220,7 +311,16 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 		case 9:
 			quitting = true
 			rc.stop()
+			if v, _, _ := pIsWindowVisible.Call(h); v != 0 {
+				savePlace(h)
+			}
 			pDestroyWindow.Call(h)
+		case 5:
+			if mainW != nil {
+				mainW.Browser().Reload()
+			}
+		case 6:
+			restart()
 		}
 		return 0, true
 	}
@@ -236,6 +336,9 @@ func showMain() {
 		pShowWindow.Call(mainHwnd, swRestore)
 	}
 	pSetForegroundWindow.Call(mainHwnd)
+	if badgeN > 0 {
+		badgeApply()
+	}
 	pageVis(true)
 }
 
@@ -393,6 +496,7 @@ func trayMenu() {
 		dr += "\t" + hkText
 	}
 	add(2, dr, 0)
+	add(5, "Sayfayı yenile", 0)
 	var chk uintptr
 	if autostartOn() {
 		chk = 0x8 // MF_CHECKED
@@ -402,6 +506,9 @@ func trayMenu() {
 		add(4, "Masaüstüne simge ekle", 0)
 	}
 	add(0, "", 0x800) // ayırıcı
+	if updReady != "" {
+		add(6, "Yeni sürüme geç (yeniden açılır)", 0)
+	}
 	add(9, "Çıkış", 0)
 	p := cursorPos()
 	pSetForegroundWindow.Call(mainHwnd)
@@ -434,29 +541,4 @@ func setAutostart(on bool) {
 	} else {
 		_ = k.DeleteValue("Toplanti")
 	}
-}
-
-// ── WebView2 yoksa: tarayıcıda uygulama penceresi ──
-func fallback(url string) {
-	pf, pf86, local := os.Getenv("ProgramFiles"), os.Getenv("ProgramFiles(x86)"), os.Getenv("LOCALAPPDATA")
-	var c []string
-	for _, base := range []string{pf86, pf, local} {
-		if base != "" {
-			c = append(c, filepath.Join(base, "Microsoft", "Edge", "Application", "msedge.exe"))
-		}
-	}
-	for _, base := range []string{pf, pf86, local} {
-		if base != "" {
-			c = append(c, filepath.Join(base, "Google", "Chrome", "Application", "chrome.exe"))
-		}
-	}
-	for _, b := range c {
-		if _, err := os.Stat(b); err == nil && exec.Command(b, "--app="+url).Start() == nil {
-			return
-		}
-	}
-	if exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start() == nil {
-		return
-	}
-	msgBox("Toplantı açılamadı. Tarayıcında şu adresi aç:\n"+url, title, 0x40)
 }

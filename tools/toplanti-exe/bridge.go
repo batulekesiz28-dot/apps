@@ -10,7 +10,7 @@ import (
 	"unsafe"
 )
 
-const appVer = "2026.12.16a"
+const appVer = "2026.12.23a"
 
 var emitFn func(m map[string]any)
 
@@ -103,6 +103,14 @@ func handle(src, s string) []map[string]any {
 		}
 	case "notify":
 		trayBalloon(m.Title, m.Body, m.URL, m.Call)
+	case "badge": // okunmamış sayısı → görev çubuğu simgesi
+		if n, ok := m.Q.(float64); ok {
+			badgeSet(int(n))
+		}
+	case "restart": // quietRestart: sayfa boşta
+		if v, _, _ := pIsWindowVisible.Call(mainHwnd); v == 0 && updReady != "" {
+			mainW.Dispatch(func() { restart("--tray") })
+		}
 	case "focus":
 		showMain()
 	case "auto":

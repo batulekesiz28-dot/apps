@@ -1,16 +1,14 @@
 package main
 
-// Masaüstü simgesi: ilk açılışta “Masaüstüne Toplantı simgesi eklensin mi?” diye sorar (bir kez), tepsi menüsünde de var.
-// Simge, exe'nin %LOCALAPPDATA%\Programs\Toplanti\ altındaki kopyasını açar → İndirilenler'deki dosya silinse de çalışır.
-// Kısayol PowerShell'siz, doğrudan Windows'un kısayol bileşeniyle (IShellLink) yazılır.
+// Kısayollar (masaüstü + Başlat menüsü): PowerShell'siz, doğrudan Windows'un kısayol bileşeniyle (IShellLink) yazılır.
+// Kurulu kopyayı (%LOCALAPPDATA%\Programs\Toplanti) açar; indirilen dosya silinse de çalışır. Kurulum: setup.go
 
 import (
-	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
 	"syscall"
-	"time"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
@@ -38,49 +36,6 @@ func appExe() string {
 
 func samePath(a, b string) bool { return strings.EqualFold(filepath.Clean(a), filepath.Clean(b)) }
 
-// install: çalışan exe'yi kalıcı yere kopyalar (yeni indirilen sürüm eskisinin yerine geçer)
-func install() string {
-	me, dst := exePath(), installPath()
-	if samePath(me, dst) {
-		return dst
-	}
-	src, err := os.Open(me)
-	if err != nil {
-		return appExe()
-	}
-	defer src.Close()
-	_ = os.MkdirAll(filepath.Dir(dst), 0o755)
-	tmp := dst + ".yeni"
-	out, err := os.Create(tmp)
-	if err != nil {
-		return appExe()
-	}
-	_, err = io.Copy(out, src)
-	out.Close()
-	if err != nil {
-		os.Remove(tmp)
-		return appExe()
-	}
-	if err := os.Rename(tmp, dst); err != nil { // kopya çalışıyorsa üzerine yazılamaz → eskisi kalır
-		os.Remove(tmp)
-		return appExe()
-	}
-	return dst
-}
-
-// updateInstalled: kalıcı kopya varsa ve bu exe daha yeniyse sessizce günceller
-func updateInstalled() {
-	me, dst := exePath(), installPath()
-	if samePath(me, dst) {
-		return
-	}
-	a, e1 := os.Stat(me)
-	b, e2 := os.Stat(dst)
-	if e1 == nil && e2 == nil && (a.Size() != b.Size() || a.ModTime().After(b.ModTime())) {
-		install()
-	}
-}
-
 func desktopDir() string {
 	if p, err := windows.KnownFolderPath(windows.FOLDERID_Desktop, 0); err == nil && p != "" { // OneDrive\Masaüstü da doğru bulunur
 		return p
@@ -89,6 +44,14 @@ func desktopDir() string {
 }
 
 func shortcutPath() string { return filepath.Join(desktopDir(), title+".lnk") }
+
+// startPath: Başlat menüsündeki kısayol
+func startPath() string {
+	if p, err := windows.KnownFolderPath(windows.FOLDERID_Programs, 0); err == nil && p != "" {
+		return filepath.Join(p, title+".lnk")
+	}
+	return filepath.Join(os.Getenv("APPDATA"), "Microsoft", "Windows", "Start Menu", "Programs", title+".lnk")
+}
 
 func shortcutExists() bool { _, err := os.Stat(shortcutPath()); return err == nil }
 
@@ -99,12 +62,13 @@ func comCall(obj unsafe.Pointer, idx int, args ...uintptr) uintptr {
 	return r
 }
 
-func makeShortcut() bool {
-	target := install()
+// link: target'i açan kısayol yazar
+func link(at, target string) bool {
 	windows.CoInitializeEx(0, windows.COINIT_APARTMENTTHREADED) // zaten açıksa zararsız
 	var sl unsafe.Pointer
 	if r, _, _ := pCoCreateInstance.Call(uintptr(unsafe.Pointer(&clsidShellLink)), 0, 1, // CLSCTX_INPROC_SERVER
 		uintptr(unsafe.Pointer(&iidShellLinkW)), uintptr(unsafe.Pointer(&sl))); r != 0 || sl == nil {
+		log.Printf("kısayol bileşeni açılamadı 0x%08X", uint32(r))
 		return false
 	}
 	defer comCall(sl, 2)                                                                   // Release
@@ -117,42 +81,22 @@ func makeShortcut() bool {
 		return false
 	}
 	defer comCall(pf, 2)
-	return comCall(pf, 6, uintptr(unsafe.Pointer(u16(shortcutPath()))), 1) == 0 // IPersistFile::Save
+	_ = os.MkdirAll(filepath.Dir(at), 0o755)
+	r := comCall(pf, 6, uintptr(unsafe.Pointer(u16(at))), 1) // IPersistFile::Save
+	if r != 0 {
+		log.Printf("kısayol yazılamadı 0x%08X: %s", uint32(r), at)
+	}
+	return r == 0
 }
 
+// askedFile: eski sürüm masaüstü simgesini sorduysa bu dosya var (simge yoksa “hayır” demiştir)
 func askedFile() string {
 	return filepath.Join(os.Getenv("LOCALAPPDATA"), "Toplanti", "masaustu-soruldu")
 }
 
-// askShortcut: ilk açılışta bir kez sorar (pencere görününce)
-func askShortcut() {
-	if shortcutExists() {
-		return
-	}
-	if _, err := os.Stat(askedFile()); err == nil {
-		return
-	}
-	_ = os.MkdirAll(filepath.Dir(askedFile()), 0o755)
-	_ = os.WriteFile(askedFile(), []byte(time.Now().Format(time.RFC3339)), 0o644)
-	r, _, _ := pMessageBoxW.Call(mainHwnd,
-		uintptr(unsafe.Pointer(u16("Masaüstüne Toplantı simgesi eklensin mi?\n\nBir dahaki sefere masaüstünden çift tıklayıp açarsın. İstersen sonra tepsideki simgeye sağ tıklayıp da ekleyebilirsin."))),
-		uintptr(unsafe.Pointer(u16(title))), 0x4|0x20) // MB_YESNO | MB_ICONQUESTION
-	if r == 6 { // IDYES
-		shortcutNow()
-	}
-	// soru penceresi açıkken sayfanın köprü cevapları (iş parçacığı iletileri) sırada bekledi → şimdi akıt
-	if mainW != nil {
-		mainW.Dispatch(func() {})
-	}
-}
-
 func shortcutNow() {
-	if makeShortcut() {
-		msg := "Toplantı simgesi masaüstünde."
-		if !samePath(exePath(), installPath()) && samePath(appExe(), installPath()) {
-			msg += " İndirdiğin dosyayı silebilirsin, simge kendi kopyasını açar."
-		}
-		balloon("Masaüstüne eklendi", msg, false)
+	if link(shortcutPath(), appExe()) {
+		balloon("Masaüstüne eklendi", "Toplantı simgesi masaüstünde.", false)
 	} else {
 		msgBox("Masaüstü simgesi oluşturulamadı.", title, 0x30)
 	}

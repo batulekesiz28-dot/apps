@@ -1,0 +1,26 @@
+# Toplanti.exe gerçekten çalışıyor mu? GitHub'ın Windows makinesinde kullanıcı gibi dener:
+# indirilen dosyayı açar (kurulur), sayfa kendi penceresinde açılıyor mu, kapatınca tepside kalıyor mu, internetsiz ekran,
+# WebView2 yokken kendi kuruyor mu, kaldırınca iz kalıyor mu. Site ya da hesap kullanılmaz (giriş ekranına kadar).
+name: Toplanti.exe Windows denemesi
+on:
+  push:
+    paths: ['download/Toplanti.exe', 'tools/toplanti-exe/test/**', '.github/workflows/toplanti-exe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        durum: [normal, webview2-yok]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            download
+            tools/toplanti-exe/test
+      - run: tools/toplanti-exe/test/dene.ps1 -Durum ${{ matrix.durum }}
+        shell: pwsh

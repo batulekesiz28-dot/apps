@@ -1,7 +1,11 @@
 package webviewloader
 
 import (
+	"bytes"
+	"crypto/sha256"
 	"fmt"
+	"os"
+	"path/filepath"
 	"sync"
 	"unsafe"
 
@@ -10,7 +14,8 @@ import (
 )
 
 var (
-	nativeModule                                       = windows.NewLazyDLL("WebView2Loader")
+	// Toplantı eki: ada göre arama YOK (exe'nin yanındaki rastgele bir DLL yüklenmesin); UseDisk tam yolu verir
+	nativeModule                                       = windows.NewLazyDLL("WebView2Loader-yok.dll")
 	nativeCreate                                       = nativeModule.NewProc("CreateCoreWebView2EnvironmentWithOptions")
 	nativeCompareBrowserVersions                       = nativeModule.NewProc("CompareBrowserVersions")
 	nativeGetAvailableCoreWebView2BrowserVersionString = nativeModule.NewProc("GetAvailableCoreWebView2BrowserVersionString")
@@ -22,6 +27,35 @@ var (
 	memGetAvailableCoreWebView2BrowserVersionString winloader.Proc
 	memErr                                          error
 )
+
+// UseDisk (Toplantı eki): gömülü WebView2Loader.dll'i dir'e yazar ve oradan, tam yoluyla yükler.
+// Bellekten yüklenen DLL'in hata yakalama tabloları Windows'a kaydedilmediği için içindeki ilk istisna uygulamayı
+// SESSİZCE kapatıyordu; diskten yüklenince Windows her şeyi kendisi kurar. Bellek yolu sadece son çare.
+func UseDisk(dir string) error {
+	p := filepath.Join(dir, fmt.Sprintf("WebView2Loader-%x.dll", sha256.Sum256(WebView2Loader))[:27]+".dll")
+	if b, err := os.ReadFile(p); err != nil || !bytes.Equal(b, WebView2Loader) {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return err
+		}
+		tmp := fmt.Sprintf("%s.%d", p, os.Getpid())
+		if err := os.WriteFile(tmp, WebView2Loader, 0o644); err != nil {
+			return err
+		}
+		if err := os.Rename(tmp, p); err != nil {
+			os.Remove(tmp)
+			return err
+		}
+	}
+	m := windows.NewLazyDLL(p)
+	if err := m.Load(); err != nil {
+		return err
+	}
+	nativeModule = m
+	nativeCreate = m.NewProc("CreateCoreWebView2EnvironmentWithOptions")
+	nativeCompareBrowserVersions = m.NewProc("CompareBrowserVersions")
+	nativeGetAvailableCoreWebView2BrowserVersionString = m.NewProc("GetAvailableCoreWebView2BrowserVersionString")
+	return nil
+}
 
 // CompareBrowserVersions will compare the 2 given versions and return:
 //

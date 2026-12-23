@@ -41,8 +41,7 @@ final class Notif {
 
   /** aktarıcıdan gelen (arka plan iş parçacığı) */
   static void push(Context c, JSONObject m) {
-    if (m == null) return; String url = m.optString("click"); if (!ours(url)) url = App.SITE; String h = hash(url), ti = m.optString("title", "Toplantı"), b = m.optString("message"), ic = m.optString("icon");
-    if (h.startsWith("#cevap=")) { end(c, room(h)); return; }
+    if (m == null) return; String url = m.optString("click"); if (hash(url).startsWith("#cevap=")) { end(c, room(hash(url))); return; } /* hiçbir zaman görünmez */ if (!ours(url)) url = App.SITE; String h = hash(url), ti = m.optString("title", "Toplantı"), b = m.optString("message"), ic = m.optString("icon");
     if (h.startsWith("#iptal=")) { boolean was = room(h).equals(ring); end(c, room(h)); if (!MainActivity.front || was) missed(c, b); return; }
     boolean test = h.startsWith("#test"); if (MainActivity.front && !test) return;
     if ((h.startsWith("#oda=") || h.equals("#test-call")) && m.optInt("priority") >= 5) { call(c, ti, b, url, ic); return; }

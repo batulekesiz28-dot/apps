@@ -42,7 +42,7 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
   adb('am kill '+PK);await W(1500);ok(!adb('pidof '+PK,1).trim(),'uygulama kapandı');await send('Okul grubu','Mehmet: yarın buluşuyor muyuz?','#dm=grupyerine01');
   ok(await until(()=>chan('mesaj').find(x=>x.includes('buluşuyor')),40),'KAPALIYKEN mesaj bildirimi');adb('cmd statusbar expand-notifications');await W(2500);shot('bildirimler');
   /* bildirimden yanıt */
-  adb('uiautomator dump /sdcard/u.xml',1);if(!/Yanıtla|Reply/.test(adb('cat /sdcard/u.xml',1))){await tap('Expand|Genişlet');await W(900)}let yn=await tap('Yanıtla|Reply');if(yn){await W(1200);adb("input text 'tamam'");await W(800);yn=await tap('Send|Gönder');await W(2500);shot('yanit')}
+  adb('uiautomator dump /sdcard/u.xml',1);for(let i=0;i<4&&!/"(Yanıtla|Reply)"/.test(adb('cat /sdcard/u.xml',1));i++){await tap('Expand|Genişlet');await W(900);adb('uiautomator dump /sdcard/u.xml',1)}ok(!chan('mesaj').some(x=>/String \(·\)/.test(x)),'adres yoklaması görünmez');let yn=await tap('Yanıtla|Reply');if(yn){await W(1200);adb("input text 'tamam'");await W(800);yn=await tap('Send|Gönder');await W(2500);shot('yanit')}
   const pr=adb(`run-as ${PK} cat shared_prefs/tp.xml`,1);ok(yn&&/tamam/.test(pr),'bildirimden yanıt alındı');ok(/ActService/.test(adb('dumpsys activity services '+PK,1))||/isler/.test(pr),'yanıt için arkada açıldı');
   adb('cmd statusbar collapse');
   /* kapalı + ekran kapalıyken arama */

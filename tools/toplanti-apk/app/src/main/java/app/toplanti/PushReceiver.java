@@ -7,6 +7,7 @@ import org.json.JSONObject;
 public class PushReceiver extends BroadcastReceiver {
   @Override public void onReceive(Context c, Intent i) {
     boolean ord = isOrderedBroadcast(); PendingResult pr = goAsync();
+    if (BuildConfig.DEBUG) Log.i("Toplanti", "geldi " + i.getAction() + " " + i.getStringExtra("subtype") + " " + i.getStringExtra("google.delivered_priority"));
     new Thread(() -> {
       try {
         if ("com.google.android.c2dm.intent.REGISTRATION".equals(i.getAction())) {

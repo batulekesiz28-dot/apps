@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <!-- Google'ın bildirim hattı (Firebase projesi gerekmez: kendi VAPID anahtarımızla kaydolur) -->
+  <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <queries>
+    <package android:name="com.google.android.gms"/>
+    <intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https"/></intent>
+  </queries>
+
+  <application android:name=".App" android:label="Toplantı" android:icon="@mipmap/ic_launcher" android:theme="@style/T"
+    android:allowBackup="false" android:hardwareAccelerated="true" android:supportsRtl="false">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <!-- tarayıcıda giriş bitince “Uygulamaya dön” (toplanti://don): sadece öne getirir, içindeki hiçbir şey okunmaz -->
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="toplanti" android:host="don"/></intent-filter>
+    </activity>
+    <activity android:name=".CallActivity" android:exported="false" android:launchMode="singleInstance" android:excludeFromRecents="true" android:taskAffinity=""
+      android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@style/T.Call" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"/>
+    <receiver android:name=".PushReceiver" android:exported="true" android:permission="com.google.android.c2dm.permission.SEND">
+      <intent-filter><action android:name="com.google.android.c2dm.intent.RECEIVE"/><action android:name="com.google.android.c2dm.intent.REGISTRATION"/></intent-filter>
+    </receiver>
+    <receiver android:name=".ActReceiver" android:exported="false"/>
+    <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone|camera|mediaPlayback"/>
+    <service android:name=".ActService" android:exported="false" android:foregroundServiceType="shortService"/>
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="app.toplanti.dosya" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/yollar"/>
+    </provider>
+  </application>
+</manifest>

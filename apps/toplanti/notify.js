@@ -5,6 +5,7 @@
      Arayan/mesaj atan, karşı taraf çevrimdışıysa o konuya yollar → telefondaki ntfy uygulaması çalar (site kapalıyken de). */
 const Bil=(()=>{
   const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+  const AND=typeof And!=='undefined'?And:null; /* Android uygulaması (android.js) */
   const cfg=()=>({on:true,vol:.7,...get('toplanti:snd',{})});
   let AC=null;const ac=()=>{if(!AC)try{AC=new AudioContext({latencyHint:'interactive'})}catch{return null}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC};
   /* tarayıcı sesi ancak bir dokunuştan sonra açar: ilk dokunuş/tuşta ses motoru hazırlanır ve açık kalır → sekme arkadayken de ses gelir */
@@ -28,7 +29,7 @@ const Bil=(()=>{
     on:[[740,0,.18,.22]],off:[[494,0,.2,.22]],            // mikrofon/kamera açıldı/kapandı
     ring:[[659,0,.6,.5,'bell'],[784,.18,.6,.45,'bell'],[988,.36,1,.45,'bell']], // çalan arama (bir tur)
     hello:[[523,0,.6,.3],[784,.1,.6,.28],[1046,.2,1.1,.3,'bell']]};// görüşmeye girdin
-  function play(k,force){const c0=cfg();if(!force&&!c0.on)return;const l=S[k];if(!l)return;const c=ac();if(!c)return;
+  function play(k,force){if(AND&&document.hidden&&/^(msg|notify|ring)$/.test(k))return; /* Android uygulaması arkadayken sesi bildirim çalar */const c0=cfg();if(!force&&!c0.on)return;const l=S[k];if(!l)return;const c=ac();if(!c)return;
     const out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;out.gain.value=.55*c0.vol;out.connect(lp).connect(c.destination);
     const t0=c.currentTime+.02;l.forEach(([f,t,d,g,kind])=>note(c,out,f,t0+t,d,g,kind));setTimeout(()=>{try{out.disconnect();lp.disconnect()}catch{}},2500)}
   /* Zippo (2026-12-21, silmede yakma): kapak açılış “çınn”, çakmak taşı + alev “fuf”, kapanış “tak”. Dosya yok, gürültü + metal tınısı sentezi. */
@@ -43,11 +44,11 @@ const Bil=(()=>{
   /* çalan arama: 3 sn'de bir tur, durdurma fonksiyonu döner. o.title verilirse ve sayfa görünmüyorsa sistem bildirimi de her turda yeniden çalar */
   function ring(o){let on=true,i=0;const go=()=>{if(!on)return;play('ring',true);if(o?.title&&(o.when?o.when():document.visibilityState!=='visible')&&i++<15)show(o.title,o.body,{tag:'tp-call',sticky:true,silent:audible(),vibrate:[700,300,700,300,700],url:o.url,icon:o.icon});setTimeout(go,2800)};go();
     return()=>{on=false;closeTag('tp-call')}}
-  async function closeTag(tag){try{const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag})||[]).forEach(n=>n.close())}catch{}}
+  async function closeTag(tag){if(AND){AND.post({t:'kapat',tag});return}try{const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag})||[]).forEach(n=>n.close())}catch{}}
 
   /* ── tarayıcı bildirimi ── */
-  const can=()=>'Notification' in window,perm=()=>can()?Notification.permission:'unsupported';
-  async function ask(){if(!can())return'unsupported';try{return await Notification.requestPermission()}catch{return perm()}}
+  const can=()=>!!AND||'Notification' in window,perm=()=>AND?AND.st.bil||'default':can()?Notification.permission:'unsupported';
+  async function ask(){if(AND){const r=await AND.ask({t:'izin'},120e3);return r.st?.bil||perm()}if(!can())return'unsupported';try{return await Notification.requestPermission()}catch{return perm()}}
   /* aynı kişiden art arda gelen mesajlar tek bildirimde alt alta birikir (WhatsApp gibi); yoksa her yeni bildirim öncekinin yerine geçip
      önceki mesaj kayboluyordu. Sohbet açılınca (stackClear) ya da 10 dk sessizlikte sıfırlanır. */
   const STK=new Map();
@@ -57,6 +58,7 @@ const Bil=(()=>{
   async function show(title,body,o={}){
     /* Windows uygulamasında (Toplanti.exe): bildirimi uygulama gösterir (tepsi → Windows bildirimi); tıklayınca pencere açılır */
     if(typeof window.tpNative==='function'){if(o.stack)body=stack(o.tag||'toplanti',body);try{await window.tpNative(JSON.stringify({t:'notify',title:String(title||'Toplantı').slice(0,60),body:String(body||'').slice(-250),url:o.url||location.href,call:o.tag==='tp-call'}));return true}catch{return false}}
+    if(AND){if(perm()!=='granted')return false;AND.post({t:'bildir',title:String(title||'Toplantı').slice(0,80),body:String(body||'').slice(0,400),url:o.url||location.href,call:o.tag==='tp-call',icon:/^https:/.test(o.icon||'')?o.icon:''});return true} /* satırları uygulama biriktirir */
     if(perm()!=='granted')return false;if(o.stack)body=stack(o.tag||'toplanti',body);const url=o.url||location.href,opt={body:String(body||'').slice(-400),tag:o.tag||'toplanti',renotify:true,icon:o.icon||'icon-192.png',badge:'badge-96.png',data:{url},timestamp:Date.now(),requireInteraction:!!o.sticky,silent:o.silent??(cfg().on&&audible()),vibrate:o.vibrate||[180,90,180]};
     try{const r=navigator.serviceWorker&&await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(r,800))]);if(r?.showNotification){await r.showNotification(title,o.act?{...opt,actions:ACTS}:opt);return true}}catch{}
     try{const n=new Notification(title,opt);n.onclick=()=>{try{focus();parent.focus?.()}catch{}if(o.url)location.href=o.url;n.close()};return true}catch{return false}}
@@ -64,9 +66,14 @@ const Bil=(()=>{
      Adres satırından mesaj GÖNDERİLMEZ (bağlantıyla kandırma olmasın) — sadece bu sitenin kendi önbelleği. SW'nin bilmesi gereken susturulan/üye olunan
      gruplar da aynı yere yazılır. */
   const ACTS=[{action:'reply',type:'text',title:'Yanıtla',placeholder:'Mesaj yaz'},{action:'read',title:'Okundu'}];let actB=0;
-  async function acts(){if(actB||!window.caches||typeof People==='undefined'||!People.signed)return;actB=1;try{const c=await caches.open('tp-act');for(const q of await c.keys()){if(!/\/act-/.test(q.url))continue;const a=await(await c.match(q)).json().catch(()=>null);await c.delete(q);
-      if(!a||Date.now()-a.at>864e5)continue;const h=new URL(a.url).hash,d=/^#dm=([\w-]+)/.exec(h),g=/^#sohbet=([A-Z0-9]{6})/.exec(h),k=d?People.dmKey(d[1]):g?.[1];if(!k)continue;if(a.text)Chat.send(k,String(a.text).slice(0,4000));Chat.markRead(k,true)}}catch(e){console.warn('bildirim işi',e)}actB=0}
-  async function swInfo(){if(!window.caches||typeof Chat==='undefined'||typeof People==='undefined'||!People.signed)return;try{const g=Chat.rooms().map(r=>r.c).filter(c=>!c.startsWith('dm:')),j=JSON.stringify({g:g.filter(c=>!Chat.muted(c)),m:Chat.rooms().map(r=>r.c).filter(c=>c.startsWith('dm:')&&Chat.muted(c)).map(c=>'dm='+c.slice(3).split('_').find(x=>x!==People.uid))});if(j===swInfo.l)return;swInfo.l=j;await(await caches.open('tp-act')).put('info',new Response(j))}catch{}}
+  const actDo=a=>{if(!a||Date.now()-a.at>864e5)return;const h=new URL(a.url).hash,d=/^#dm=([\w-]+)/.exec(h),g=/^#sohbet=([A-Z0-9]{6})/.exec(h),k=d?People.dmKey(d[1]):g?.[1];if(!k)return;if(a.text)Chat.send(k,String(a.text).slice(0,4000));Chat.markRead(k,true);return k};
+  async function acts(){if(actB||typeof People==='undefined'||!People.signed)return;
+    if(AND){actB=1;try{const r=await AND.ask({t:'isler'});for(const a of r.l||[])actDo(a);
+        /* görünmeden açıldıysa: yazılanlar buluta ulaşınca uygulama kapatılır */
+        setTimeout(()=>AND.post({t:'isbitti'}),(r.l||[]).length?5000:300)}catch(e){console.warn('bildirim işi',e)}actB=0;return}
+    if(!window.caches)return;actB=1;try{const c=await caches.open('tp-act');for(const q of await c.keys()){if(!/\/act-/.test(q.url))continue;const a=await(await c.match(q)).json().catch(()=>null);await c.delete(q);
+      actDo(a)}}catch(e){console.warn('bildirim işi',e)}actB=0}
+  async function swInfo(){if(!AND&&!window.caches||typeof Chat==='undefined'||typeof People==='undefined'||!People.signed)return;try{const g=Chat.rooms().map(r=>r.c).filter(c=>!c.startsWith('dm:')),j=JSON.stringify({g:g.filter(c=>!Chat.muted(c)),m:Chat.rooms().map(r=>r.c).filter(c=>c.startsWith('dm:')&&Chat.muted(c)).map(c=>'dm='+c.slice(3).split('_').find(x=>x!==People.uid))});if(j===swInfo.l)return;swInfo.l=j;if(AND){AND.post({t:'bilgi',j});return}await(await caches.open('tp-act')).put('info',new Response(j))}catch{}}
   setTimeout(()=>{acts();swInfo()},4500);setInterval(swInfo,20e3);addEventListener('pagehide',swInfo);document.addEventListener('visibilitychange',()=>{swInfo();if(!document.hidden)acts()});navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data?.tpAct)acts()});
   window.__tpNativeGo=u=>{if(typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}};
   navigator.serviceWorker?.addEventListener?.('message',e=>{const u=e.data?.tpGo;if(u&&typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}});
@@ -109,17 +116,18 @@ const Bil=(()=>{
   const NKEY='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';
   const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
   const swURL=new URL('../../sw.js',location.href),swScope=new URL('../../',location.href);
-  const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&isSecureContext;
+  const pushCan=()=>!!AND||'serviceWorker' in navigator&&'PushManager' in window&&isSecureContext;
   const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
   const pushCfg=()=>get('toplanti:push',{on:false,at:0});
   async function swReg(){let r=await navigator.serviceWorker.getRegistration(swScope.href);if(!r)r=await navigator.serviceWorker.register(swURL.href,{scope:swScope.href});
     if(!r.active)await Promise.race([navigator.serviceWorker.ready,new Promise(x=>setTimeout(x,6000))]);return r}
   async function pushOn(){if(!pushCan())return{ok:false,why:IOS?'iPhone’da önce Safari’de Paylaş → Ana Ekrana Ekle, sonra uygulamayı oradan açıp tekrar dene.':'Bu tarayıcı arka plan bildirimini desteklemiyor — Chrome ya da Edge kullan.'};
     const pm=await ask();if(pm!=='granted')return{ok:false,why:pm==='denied'?'Bildirim izni engelli — adres çubuğundaki ayar simgesinden Bildirimler → İzin ver.':'Bildirim izni verilmedi.'};
-    try{const r=await swReg();let s=await r.pushManager.getSubscription();
-      const R=await relay(),KEY=R?R.key:NKEY;
+    try{const R=await relay(),KEY=R?R.key:NKEY;let s;
+      if(AND){const p0=ph(),a=await AND.ask({t:'push',key:KEY,topic:p0.topic,relay:R?.url||''},25e3);if(!a.ok)return{ok:false,why:a.why||'Telefon kaydı açılamadı.'};s={toJSON:()=>({endpoint:a.endpoint,keys:{p256dh:a.p256dh,auth:a.auth}})}}
+      else{const r=await swReg();s=await r.pushManager.getSubscription();
       const k=s?.options?.applicationServerKey;if(s&&k&&btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')!==KEY){await s.unsubscribe();s=null}
-      if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)});
+      if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)})}
       const j=s.toJSON(),p=setPh({on:true});
       const res=R?await jpost(R.url+'/sub',{topic:p.topic,sub:{endpoint:j.endpoint,keys:j.keys}}).catch(()=>({ok:false,status:0}))
         :await fetch('https://ntfy.sh/v1/webpush',{method:'POST',body:JSON.stringify({endpoint:j.endpoint,auth:j.keys.auth,p256dh:j.keys.p256dh,topics:[p.topic]})});
@@ -127,7 +135,7 @@ const Bil=(()=>{
       put('toplanti:push',{on:true,at:Date.now(),ep:j.endpoint,tp:p.topic,via:R?R.url:'ntfy'});try{People.syncNt?.()}catch{}return{ok:true}}
     catch(e){return{ok:false,why:'Açılamadı: '+(e?.message||e)}}}
   async function pushOff(){const c=pushCfg();put('toplanti:push',{on:false,at:0,off:true}); /* off: kullanıcı kendisi kapattı → kendiliğinden açılmaz */
-    try{const r=await navigator.serviceWorker.getRegistration(swScope.href),s=await r?.pushManager.getSubscription();
+    try{const r=AND?null:await navigator.serviceWorker.getRegistration(swScope.href),s=AND?{endpoint:c.ep||'',unsubscribe:async()=>AND.post({t:'unpush'})}:await r?.pushManager.getSubscription();
       if(s){const R=await relay();if(R)await jpost(R.url+'/unsub',{topic:ph().topic,endpoint:s.endpoint}).catch(()=>{});
         await fetch('https://ntfy.sh/v1/webpush',{method:'DELETE',body:JSON.stringify({endpoint:s.endpoint})}).catch(()=>{});await s.unsubscribe()}}catch{}return c}
   /* kayıt ntfy'da 60 gün, aktarıcıda 90 gün: günde bir yenile; konu değiştiyse (başka cihazın konusunu benimsedik) ya da aktarıcı yeni
@@ -139,4 +147,4 @@ const Bil=(()=>{
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{acts,play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

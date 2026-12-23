@@ -1,0 +1,60 @@
+// Sanal Android telefonda (GitHub, .github/workflows/toplanti-apk.yml) gerçek deneme: Google'ın bildirim hattı + bizim aktarıcımız gerçekten kullanılır.
+// Rastgele bir konuya abone olur, sonunda siler; hesap/giriş kullanılmaz.  node emu.js <debug.apk> <yayın.apk>
+const {execSync}=require('child_process');const [,,DBG,REL]=process.argv,PK='app.toplanti',SITE='http://localhost:8766/apps/toplanti/?local&denetim',REAL='https://batulekesiz28-dot.github.io/apps/apps/toplanti/';
+const R=require('../../push-relay/relay.json'),TOPIC='tp'+require('crypto').randomBytes(14).toString('hex');
+const sh=(c,q)=>{try{return execSync(c,{encoding:'utf8',maxBuffer:1<<26,timeout:60000,stdio:['ignore','pipe','pipe']})}catch(e){if(!q)console.log('  !',c.slice(0,120),String(e.stderr||e.message).slice(0,200));return String(e.stdout||'')}},adb=(c,q)=>sh('adb shell '+JSON.stringify(c),q),W=ms=>new Promise(r=>setTimeout(r,ms));
+let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t);return c};const until=async(f,s)=>{for(let i=0;i<s*2;i++){let x;try{x=await f()}catch{}if(x)return x;await W(500)}return null};
+const shot=n=>{sh(`adb exec-out screencap -p > /tmp/${n}.png`);sh(`convert /tmp/${n}.png -resize 360x -quality 60 /tmp/${n}.jpg`);const b=sh(`base64 -w0 /tmp/${n}.jpg`);console.log(`IMG:${n}:${b}`)};
+const notes=()=>adb('dumpsys notification --noredact',1),chan=c=>notes().split('NotificationRecord(').slice(1).filter(x=>x.includes('pkg='+PK)&&x.includes('channel='+c));
+const top=()=>adb('dumpsys activity activities',1).match(/(topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*/)?.[0]||'';
+async function page(){const pid=adb('pidof '+PK,1).trim();if(!pid)return null;sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);const l=await(await fetch('http://localhost:9333/json')).json(),t=l.find(x=>x.type==='page'&&/toplanti/.test(x.url));if(!t)return null;
+ const w=new WebSocket(t.webSocketDebuggerUrl);await new Promise((r,j)=>{w.onopen=r;w.onerror=j});let n=0;const m=new Map();w.onmessage=e=>{const d=JSON.parse(e.data);m.get(d.id)?.(d)};
+ return{ev:x=>new Promise(r=>{const id=++n;m.set(id,d=>r(d.result?.result?.value??(d.result?.exceptionDetails?'HATA '+JSON.stringify(d.result.exceptionDetails).slice(0,300):undefined)));w.send(JSON.stringify({id,method:'Runtime.evaluate',params:{expression:x,awaitPromise:true,returnByValue:true}}));setTimeout(()=>r('SÜRE'),40000)}),x:()=>w.close()}}
+const post=(p,b)=>fetch(R.url+p,{method:'POST',headers:{'content-type':'application/json',origin:'https://batulekesiz28-dot.github.io'},body:JSON.stringify({topic:TOPIC,...b})}).then(async r=>{const t=await r.text();console.log('  aktarıcı',p,r.status,t.slice(0,120));return r.ok});
+const send=(title,message,hash,priority=3)=>post('/send',{title,message,priority,click:REAL+hash,icon:''});
+const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',1);const x=adb('cat /sdcard/u.xml',1),n=x.split('<node').find(y=>new RegExp(`(text|content-desc)="(${re})"`,'i').test(y)),b=n?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b){adb(`input tap ${(+b[1]+ +b[3])/2|0} ${(+b[2]+ +b[4])/2|0}`);return true}await W(700)}return false};
+(async()=>{sh('adb logcat -c');sh('adb reverse tcp:8766 tcp:8766');adb('settings put global window_animation_scale 0');adb('settings put global transition_animation_scale 0');adb('svc power stayon true');adb('settings put system screen_off_timeout 600000');
+ /* 1 · yayındaki dosya kurulup açılıyor mu */
+ ok(/Success/.test(sh('adb install -r '+REL)),'yayın dosyası kuruldu');adb(`am start -W -n ${PK}/.MainActivity`);await W(12000);ok(adb('pidof '+PK).trim(),'yayın sürümü açık kaldı');shot('yayin');ok(/Status: ok|package:/.test(adb('pm path '+PK)),'paket var');sh('adb uninstall '+PK);
+ /* 2 · deneme sürümü + köprü */
+ ok(/Success/.test(sh('adb install -r '+DBG)),'deneme sürümü kuruldu');adb(`am start -W -n ${PK}/.MainActivity --es site '${SITE}'`);
+ let p=await until(async()=>{const x=await page();if(x&&await x.ev("typeof And!=='undefined'&&!!And&&typeof Bil!=='undefined'")===true)return x;x?.x()},60);if(!ok(p,'sayfa ve köprü hazır')){shot('hata');return}
+ await W(2500);console.log('  ',await p.ev('JSON.stringify({v:And.v,st:And.st,ua:navigator.userAgent})'));shot('ana');
+ /* 3 · izin penceresi */
+ p.ev("And.ask({t:'izin'},60000).then(r=>window.__iz=r.st)");await W(2500);shot('izin');ok(await tap('Allow|İzin ver'),'bildirim izni soruldu');await W(1500);ok((await p.ev('JSON.stringify(window.__iz||{})')).includes('granted'),'izin sayfaya döndü');
+ adb(`appops set ${PK} USE_FULL_SCREEN_INTENT allow`,1);adb(`pm grant ${PK} android.permission.RECORD_AUDIO`,1);
+ /* 4 · gerçek bildirim hattı */
+ let s;for(let i=0;i<5;i++){s=JSON.parse(await p.ev(`And.ask({t:'push',key:${JSON.stringify(R.key)},topic:'${TOPIC}',relay:${JSON.stringify(R.url)}}).then(JSON.stringify)`));if(s.ok)break;console.log('  kayıt:',s.why);await W(8000)}
+ if(!ok(s.ok,'Google Play servisine kayıt '+(s.why||s.endpoint?.slice(0,60)))){console.log(sh('adb logcat -d -t 300').split('\n').filter(l=>/GCM|FCM|c2dm|Toplanti/i.test(l)).slice(-25).join('\n'))}
+ if(s.ok){ok(await post('/sub',{sub:{endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}}}),'aktarıcıya abone');
+  p.x();adb('input keyevent HOME');await W(1500);
+  await send('Ayşe','Selam, naber? ğüşİ 👋','#dm=denemeuid01');let t0=Date.now();const n1=await until(()=>chan('mesaj').find(x=>x.includes('naber? ğüşİ')),30);ok(n1,'arkadayken mesaj bildirimi '+((Date.now()-t0)/1000)+' sn');
+  await send('Ayşe','İkinci mesaj','#dm=denemeuid01');ok(await until(()=>chan('mesaj').find(x=>x.includes('İkinci mesaj')&&x.includes('naber')),30),'aynı kişinin mesajları birikti');
+  /* uygulama tamamen kapalı */
+  adb('am kill '+PK);await W(1500);ok(!adb('pidof '+PK,1).trim(),'uygulama kapandı');await send('Okul grubu','Mehmet: yarın buluşuyor muyuz?','#sohbet=ABC234');
+  ok(await until(()=>chan('mesaj').find(x=>x.includes('buluşuyor')),40),'KAPALIYKEN mesaj bildirimi');adb('cmd statusbar expand-notifications');await W(2500);shot('bildirimler');
+  /* bildirimden yanıt */
+  adb('uiautomator dump /sdcard/u.xml',1);let yn=await tap('Yanıtla|Reply');if(yn){await W(1200);adb("input text 'tamam'");await W(800);yn=await tap('Send|Gönder');await W(2500);shot('yanit')}
+  const pr=adb(`run-as ${PK} cat shared_prefs/tp.xml`,1);ok(yn&&/tamam/.test(pr),'bildirimden yanıt alındı');ok(/ActService/.test(adb('dumpsys activity services '+PK,1))||/isler/.test(pr),'yanıt için arkada açıldı');
+  adb('cmd statusbar collapse');
+  /* kapalı + ekran kapalıyken arama */
+  adb('am force-stop com.android.chrome',1);await W(1000);adb('am kill '+PK);adb('svc power stayon false');adb('input keyevent SLEEP');await W(2500);await send('Ayşe arıyor','Görüntülü arama','#oda=ABC234',5);
+  ok(await until(()=>chan('arama').length,40),'arama bildirimi');ok(await until(()=>top().includes('CallActivity')||/mWakefulness=Awake/.test(adb('dumpsys power',1))&&top().includes('CallActivity'),12),'ekran kapalıyken TAM EKRAN arama: '+top().slice(0,90));await W(1200);shot('arama');
+  ok(/FLAG_INSISTENT|INSISTENT|flags=.*/.test(chan('arama')[0]||''),'zil sürekli çalar');ok(await tap('Reddet'),'Reddet’e basıldı');await W(1500);ok(!chan('arama').length&&!top().includes('CallActivity'),'reddedince sustu');
+  adb('input keyevent WAKEUP');adb('wm dismiss-keyguard');adb('svc power stayon true');adb('input keyevent HOME');
+  /* karşı taraf vazgeçti → cevapsız */
+  await send('Mehmet arıyor','Sesli arama','#oda=XYZ789',5);ok(await until(()=>chan('arama').length,30),'ikinci arama (telefon kullanılırken)');await W(1500);shot('arama-serit');await send('Cevapsız arama','Mehmet aradı','#iptal=XYZ789',5);ok(await until(()=>chan('kacan').length&&!chan('arama').length,30),'karşı taraf kapatınca “Cevapsız arama”');
+  /* cevapla → sayfaya iletilir */
+  adb(`am start -W -n ${PK}/.MainActivity --es site '${SITE}'`);p=await until(async()=>{const x=await page();if(x&&await x.ev("typeof And!=='undefined'&&!!And&&typeof goOda==='function'")===true)return x;x?.x()},40);
+  await p.ev("window.goOda=(c,d)=>{window.__G=[c,d.v]};1");await W(1500);adb('input keyevent HOME');await W(1000);await send('Zeynep arıyor','Sesli arama','#oda=QWE567',5);await until(()=>chan('arama').length,30);adb('cmd statusbar expand-notifications');await W(1500);
+  ok(await tap('Answer|Cevapla|Yanıtla|Ans.*'),'bildirimden Cevapla');await W(12000);const G=await p.ev('JSON.stringify(window.__G||null)');ok(G==='["QWE567",1]','cevap sayfaya ulaştı '+G);ok(top().includes('MainActivity'),'uygulama öne geldi');
+  /* görüşme servisi */
+  await p.ev("And.post({t:'gorusme',on:true,title:'Zeynep'});1");await W(2000);ok(/CallService/.test(adb('dumpsys activity services '+PK,1)),'görüşme servisi');adb('input keyevent HOME');await W(1500);ok(chan('gorusme').length,'“Görüşme sürüyor” bildirimi');ok(await p.ev('document.hidden')===true,'arkada: gizli sayılır (çevrimdışı)');await p.ev("And.post({t:'gorusme',on:false});1");await W(1500);ok(!chan('gorusme').length,'görüşme bitince kalktı');
+  /* dosya indirme + geri tuşu */
+  adb(`am start -n ${PK}/.MainActivity`);await W(1500);await p.ev("{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['merhaba'],{type:'text/plain'}));a.download='toplanti-deneme.txt';a.click()};1");await W(2500);ok(/toplanti-deneme/.test(adb('ls /sdcard/Download')),'dosya İndirilenler’e kaydedildi');
+  await p.ev("People.go('ayarlar/bil');1");await W(2000);shot('ayarlar');adb('input keyevent BACK');await W(1200);ok(await p.ev('location.hash.length')<2,'geri tuşu ayarlardan çıkardı');adb('input keyevent BACK');await W(1500);ok(!top().includes(PK),'ana ekranda geri → arkaya geçti');
+  await post('/unsub',{endpoint:s.endpoint})}
+ /* 5 · internetsiz ekran */
+ adb('am force-stop '+PK);sh('adb reverse --remove-all');adb('svc wifi disable');adb('svc data disable');await W(2500);adb(`am start -W -n ${PK}/.MainActivity`);await W(4000);shot('internetsiz');adb('svc wifi enable');adb('svc data enable');
+ const l=sh('adb logcat -d'),f=l.split('\n').filter(x=>/FATAL EXCEPTION|ANR in app\.toplanti|Fatal signal/.test(x));const near=l.split('\n').filter(x=>/AndroidRuntime|W Toplanti/.test(x)).slice(-40);ok(!near.some(x=>/Process: app\.toplanti/.test(x))&&!f.some(x=>/toplanti/.test(x)),'çökme yok');if(near.length)console.log(near.join('\n'));
+})().catch(e=>{console.error(e);bad++}).finally(()=>{console.log(bad?bad+' HATA':'HEPSİ TAMAM');process.exit(bad?1:0)});

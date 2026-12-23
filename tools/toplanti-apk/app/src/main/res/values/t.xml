@@ -1,0 +1,11 @@
+<resources>
+  <color name="bg">#0B0C10</color>
+  <color name="ikon">#E4F4F2</color>
+  <style name="T" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@drawable/acilis</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:navigationBarColor">@color/bg</item>
+    <item name="android:colorAccent">#7AA2FF</item>
+  </style>
+  <style name="T.Call"><item name="android:windowBackground">@color/bg</item></style>
+</resources>

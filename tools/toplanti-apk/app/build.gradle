@@ -1,0 +1,19 @@
+plugins{id 'com.android.application'}
+/* sürüm: surum.txt (YYYY.MM.DD + harf) → kod YYMMDDn (hep artar) */
+def ad=new File(rootDir,'surum.txt').text.trim()
+def p=(ad=~/20(\d\d)\.(\d\d)\.(\d\d)([a-j])/)[0]
+def kod=Integer.parseInt(p[1]+p[2]+p[3])*10+'abcdefghij'.indexOf(p[4])
+android{
+  namespace 'app.toplanti'
+  compileSdk 35
+  defaultConfig{applicationId 'app.toplanti';minSdk 24;targetSdk 34
+    versionName ad;versionCode kod}
+  buildFeatures{buildConfig true}
+  compileOptions{sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
+  buildTypes{release{minifyEnabled true;shrinkResources true;proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')}}
+  lint{abortOnError true;checkReleaseBuilds false}
+}
+dependencies{
+  implementation 'androidx.core:core:1.13.1'
+  implementation 'androidx.webkit:webkit:1.12.1'
+}

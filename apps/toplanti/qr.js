@@ -14,7 +14,7 @@ const QRLogin=(()=>{
   const TTL=180e3,sigc=(f,c)=>f.collection('toplanti').doc(c).collection('sig');
   const say=t=>{try{toast(t)}catch{}};
   const devName=()=>{const ua=navigator.userAgent,os=/Windows/.test(ua)?'Windows':/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iPhone / iPad':/Mac OS X/.test(ua)?'Mac':/Linux|CrOS/.test(ua)?'Linux':'Bilgisayar',
-    br=window.tpNative?'Toplantı uygulaması':/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'tarayıcı';return os+' · '+br};
+    br=typeof And!=='undefined'&&And?'Toplantı uygulaması':window.tpNative?'Toplantı uygulaması':/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'tarayıcı';return os+' · '+br};
   const ECDH={name:'ECDH',namedCurve:'P-256'};
   const aes=async(priv,raw)=>crypto.subtle.deriveKey({name:'ECDH',public:await crypto.subtle.importKey('raw',raw,ECDH,false,[])},priv,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   let qrLib=null;const lib=()=>qrLib||(qrLib=new Promise((y,n)=>{if(window.qrcode)return y();const s=document.createElement('script');s.src='vendor/qr/qrcode.js?v=1';s.onload=y;s.onerror=()=>{qrLib=null;n(new Error('qr'))};document.head.append(s)}));
@@ -26,8 +26,12 @@ const QRLogin=(()=>{
   const kd=bg=>{const f=e=>{if(e.key==='Escape'&&bg.isConnected){e.preventDefault();bg._close?.()}};document.addEventListener('keydown',f);return()=>document.removeEventListener('keydown',f)};
 
   /* ── bilgisayar: karekodu göster, telefondan gelen oturumu al ── */
-  async function show(){if(typeof Chat==='undefined')return;
-    const bg=sheet('qr-pc',`<h2 id="qrT">Telefonla giriş</h2><!--b--><p class="qr-d">Telefonunda Toplantı'ya girdiysen bu karekodu telefonun kamerasıyla okut. Bilgisayarda da aynı hesapla girersin.</p>
+  /* o.app (Android uygulaması, android.js): Google uygulama içindeki pencerede girişe izin vermiyor → aynı şifreli aktarım, karekod yerine telefonun
+     tarayıcısı `#qr=<KOD>&uyg` ile açılır; orada onaylanınca oturum uygulamaya gelir. Kod 10 dk geçerli (tarayıcıda Google girişi sürebilir). */
+  async function show(o={}){if(typeof Chat==='undefined')return;const app=!!o.app,ttl=app?600e3:TTL;let opened=false;
+    const bg=sheet('qr-pc',app?`<h2 id="qrT">Google ile giriş</h2><!--b--><p class="qr-d">Tarayıcın açılacak. Orada hesabını seçip <b>Giriş yap</b>’a dokun, sonra bu uygulamaya dön.</p>
+      <div class="qr-box" hidden><div class="qr-im"></div><b class="qr-k"></b></div>
+      <div class="qr-a"><button type="button" class="btn pri" data-qr="web" disabled>Tarayıcıyı aç</button></div><p class="qr-st" role="status" aria-live="polite">Hazırlanıyor…</p>`:`<h2 id="qrT">Telefonla giriş</h2><!--b--><p class="qr-d">Telefonunda Toplantı'ya girdiysen bu karekodu telefonun kamerasıyla okut. Bilgisayarda da aynı hesapla girersin.</p>
       <div class="qr-box"><div class="qr-im" aria-hidden="true"><span class="qr-ld">Hazırlanıyor…</span></div><div class="qr-kw"><small>ya da telefonda bu kodu yaz</small><b class="qr-k" aria-label="Giriş kodu"></b></div></div>
       <ol class="qr-s"><li>Telefonda kamerayı aç, karekodu okut.</li><li>Açılan sayfada <b>Giriş yap</b>'a dokun.</li></ol>
       <p class="qr-alt">Kamera okumazsa: telefonda Ayarlar › Hesap › <b>Bilgisayarda giriş yap</b>, sonra kodu yaz.</p><p class="qr-st" role="status" aria-live="polite"></p>`);
@@ -35,11 +39,12 @@ const QRLogin=(()=>{
     const st=t=>{const e=$('.qr-st',bg);if(e)e.textContent=t};
     const clean=()=>{try{off?.()}catch{}off=null;clearTimeout(tm);if(f&&code&&mine)sigc(f,code).doc(mine).delete().catch(()=>{});mine=null};
     bg._close=()=>{dead=true;clean();unk();bg.remove()};
-    async function gen(){clean();if(dead)return;try{await lib();f=await Chat.db()}catch{st('Bağlanılamadı. İnternetini kontrol et.');return}
+    if(app)$('[data-qr=web]',bg).onclick=()=>And.post({t:'ac',url:linkOf(code)+'&uyg'});
+    async function gen(){clean();if(dead)return;try{if(!app)await lib();f=await Chat.db()}catch{st('Bağlanılamadı. İnternetini kontrol et.');return}
       const kp=await crypto.subtle.generateKey(ECDH,false,['deriveKey']),pub=b64(await crypto.subtle.exportKey('raw',kp.publicKey));code=code6();mine=rid();
-      try{await sigc(f,code).doc(mine).set({f:'qrpc',to:'',z:JSON.stringify({t:'qrk',p:pub,d:devName(),x:Date.now()+TTL}),at:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){st('Kod oluşturulamadı: '+(e.code||e.message));return}
+      try{await sigc(f,code).doc(mine).set({f:'qrpc',to:'',z:JSON.stringify({t:'qrk',p:pub,d:devName(),x:Date.now()+ttl}),at:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){st('Kod oluşturulamadı: '+(e.code||e.message));return}
       if(dead){clean();return}
-      $('.qr-im',bg).innerHTML=svgOf(linkOf(code));$('.qr-k',bg).textContent=code.slice(0,3)+' '+code.slice(3);st('');
+      if(app){const w=$('[data-qr=web]',bg);w.disabled=false;if(!opened){opened=true;w.click()}}else $('.qr-im',bg).innerHTML=svgOf(linkOf(code));$('.qr-k',bg).textContent=code.slice(0,3)+' '+code.slice(3);st('');
       const t0=Date.now(),c0=code;
       off=sigc(f,code).onSnapshot(sn=>sn.docChanges().forEach(async ch=>{if(ch.type!=='added')return;const d=ch.doc.data();if(d.f!=='qrph')return;let z;try{z=JSON.parse(d.z)}catch{return}
         ch.doc.ref.delete().catch(()=>{});
@@ -49,23 +54,23 @@ const QRLogin=(()=>{
           if(!u||typeof u.uid!=='string'||!u.stsTokenManager?.refreshToken)throw new Error('eksik');
           await take(u);st('Giriş yapıldı — açılıyor…');$('.qr-box',bg)?.classList.add('ok');clean();setTimeout(()=>location.reload(),700)}
         catch(e){console.warn('qr',e);st('Oturum alınamadı. Yeni kodla tekrar dene.');gen()}}),()=>st('Bağlantı koptu.'));
-      tm=setTimeout(()=>{if(!dead&&code===c0)gen()},TTL-Math.max(0,Date.now()-t0))}
+      tm=setTimeout(()=>{if(!dead&&code===c0)gen()},ttl-Math.max(0,Date.now()-t0))}
     gen()}
   /* oturumu Firebase'in kendi kayıt yerine yaz: sayfa yenilenince SDK oradan açar (yenileme anahtarıyla) */
   async function take(u){const app=await Chat.fb(),key=app.options.apiKey,name=app.name;const o={...u,apiKey:key,appName:name};
     try{await app.auth().signOut()}catch{}localStorage.setItem(`firebase:authUser:${key}:${name}`,JSON.stringify(o))}
 
   /* ── telefon: kodu bul, onay iste, oturumu şifreli gönder ── */
-  async function phone(raw){const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){say('Kod 6 harf olmalı');return}
+  async function phone(raw,uy){const code=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){say('Kod 6 harf olmalı');return}
     if(typeof Chat==='undefined')return;let app,f;try{app=await Chat.fb();f=await Chat.db()}catch{say('Bağlanılamadı. İnternetini kontrol et.');return}
     const auth=app.auth(),u=auth.currentUser||await new Promise(r=>{const o=auth.onAuthStateChanged(x=>{o();r(x)});setTimeout(()=>r(auth.currentUser),6000)});
-    if(!u){const bg=sheet('qr-ph',`<h2 id="qrT">Önce bu telefonda giriş yap</h2><!--b--><p class="qr-d">Bilgisayara hesabını açmak için telefonda Google ile girmiş olman gerekir. Giriş yaptıktan sonra karekodu yeniden okut.</p><div class="qr-a"><button type="button" class="btn pri" data-qr="in">Google ile giriş yap</button></div>`);
-      const unk=kd(bg);bg._close=()=>{unk();bg.remove()};$('[data-qr=in]',bg).onclick=()=>{bg._close();document.querySelector('[data-p=signin]')?.click()};return}
+    if(!u){const bg=sheet('qr-ph',uy?`<h2 id="qrT">Google ile giriş yap</h2><!--b--><p class="qr-d">Hesabını burada seç, sonra uygulamaya kendiliğinden geçer.</p><div class="qr-a"><button type="button" class="btn pri" data-qr="in">Google ile giriş yap</button></div>`:`<h2 id="qrT">Önce bu telefonda giriş yap</h2><!--b--><p class="qr-d">Bilgisayara hesabını açmak için telefonda Google ile girmiş olman gerekir. Giriş yaptıktan sonra karekodu yeniden okut.</p><div class="qr-a"><button type="button" class="btn pri" data-qr="in">Google ile giriş yap</button></div>`);
+      const unk=kd(bg);bg._close=()=>{unk();bg.remove()};$('[data-qr=in]',bg).onclick=()=>{bg._close();if(uy){const o=auth.onAuthStateChanged(x=>{if(x){o();setTimeout(()=>phone(raw,uy),600)}});People.signIn()}else document.querySelector('[data-p=signin]')?.click()};return}
     let k=null;try{const sn=await sigc(f,code).get();sn.forEach(d=>{const x=d.data();if(x.f!=='qrpc')return;try{const z=JSON.parse(x.z);if(z.t==='qrk'&&z.x>Date.now()&&(!k||z.x>k.x))k=z}catch{}})}catch{}
     if(!k){say('Kod bulunamadı ya da süresi doldu. Bilgisayardaki yeni kodu okut.');return}
-    const bg=sheet('qr-ph',`<h2 id="qrT">Bilgisayarda giriş yapılsın mı?</h2><!--b-->
+    const bg=sheet('qr-ph',`<h2 id="qrT">${uy?'Uygulamada':'Bilgisayarda'} giriş yapılsın mı?</h2><!--b-->
       <div class="qr-dv"><b>${esc(k.d||'Bilgisayar')}</b><small>${esc(u.displayName||u.email||'Hesabın')} hesabıyla girecek</small></div>
-      <p class="qr-w">Sadece <b>kendi</b> bilgisayarındaki kodu onayla. Biri sana bir karekod okutup “onayla” diyorsa reddet — hesabına girer.</p>
+      <p class="qr-w">${uy?'Bunu <b>sen</b>, bu telefondaki Toplantı uygulamasından başlattıysan onayla. Bağlantıyı başkası gönderdiyse reddet — hesabına girer.':'Sadece <b>kendi</b> bilgisayarındaki kodu onayla. Biri sana bir karekod okutup “onayla” diyorsa reddet — hesabına girer.'}</p>
       <div class="qr-a"><button type="button" class="btn sec" data-qr="no">Reddet</button><button type="button" class="btn pri" data-qr="ok">Giriş yap</button></div>`);
     const unk=kd(bg);bg._close=()=>{unk();bg.remove()};$('[data-qr=ok]',bg).focus();
     const put=z=>sigc(f,code).doc(rid()).set({f:'qrph',to:'',z:JSON.stringify(z),at:firebase.firestore.FieldValue.serverTimestamp()});
@@ -73,8 +78,11 @@ const QRLogin=(()=>{
     $('[data-qr=ok]',bg).onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Gönderiliyor…';
       try{await u.getIdToken();const kp=await crypto.subtle.generateKey(ECDH,true,['deriveKey']),key=await aes(kp.privateKey,ub64(k.p)),iv=crypto.getRandomValues(new Uint8Array(12));
         const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(u.toJSON())));
-        await put({t:'qrt',p:b64(await crypto.subtle.exportKey('raw',kp.publicKey)),iv:b64(iv),c:b64(c)});bg._close();say('Bilgisayarda giriş yapıldı')}
+        await put({t:'qrt',p:b64(await crypto.subtle.exportKey('raw',kp.publicKey)),iv:b64(iv),c:b64(c)});bg._close();if(uy)back();else say('Bilgisayarda giriş yapıldı')}
       catch(err){console.warn('qr',err);b.disabled=false;b.textContent='Giriş yap';say('Gönderilemedi: '+(err.code||err.message||'hata'))}}}
+
+  /* uygulamaya oturum gitti: uygulamaya dön. Bu tarayıcının bildirimi kapanır (yoksa her mesaj iki kez gelirdi) */
+  function back(){try{if(Bil.pushOK)Bil.pushOff()}catch{}const bg=sheet('qr-ph',`<h2 id="qrT">Giriş yapıldı ✓</h2><!--b--><p class="qr-d">Toplantı uygulamasında hesabın açıldı. Bildirimler artık oradan gelecek.</p><div class="qr-a"><a class="btn pri" href="toplanti://don">Uygulamaya dön</a></div>`);const unk=kd(bg);bg._close=()=>{unk();bg.remove()};setTimeout(()=>{location.href='toplanti://don'},350)}
 
   /* telefonda elle: kodu yaz ya da kamerayla okut */
   function enter(){const cam='BarcodeDetector' in window;
@@ -89,7 +97,7 @@ const QRLogin=(()=>{
       catch{say('Kamera açılamadı — kodu yazabilirsin')}}}
 
   /* #qr=<KOD> ile açıldıysa (telefon kamerası) — adresi hemen temizle ki uygulamanın yönlendirmesi karışmasın */
-  function fromHash(){const m=/^#qr=([A-Za-z0-9]{6})$/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}setTimeout(()=>phone(m[1]),900)}
+  function fromHash(){const m=/^#qr=([A-Za-z0-9]{6})(&uyg)?$/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}setTimeout(()=>phone(m[1],!!m[2]),900)}
   fromHash();addEventListener('hashchange',fromHash);
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-qrpc],[data-qrp]');if(!b)return;e.preventDefault();if(b.matches('[data-qrpc]'))show();else enter()});
   return{show,phone,enter}

@@ -14119,7 +14119,7 @@
     "sev": "yüksek",
     "status": "fixed",
     "text": "Telefonda uygulama kapalıyken arama tam ekran çalmıyordu, bildirimden yanıt yazılamıyordu",
-    "fix": "Kurulabilen Android uygulaması yapıldı; Android 14 sanal telefonda açılış, kapalıyken bildirim, arama, reddet/cevapla, cevapsız arama ve geri tuşu denendi"
+    "fix": "Kurulabilen Android uygulaması yapıldı; Android 14 ve 16 sanal telefonda açılış, kapalıyken bildirim, arama, reddet/cevapla, cevapsız arama ve geri tuşu denendi"
    },
    {
     "app": "Toplantı",

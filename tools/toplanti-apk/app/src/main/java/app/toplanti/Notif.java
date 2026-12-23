@@ -63,10 +63,11 @@ final class Notif {
   static String tag(String url) { String h = hash(url); return h.length() > 1 ? "tp-" + h.substring(1, Math.min(60, h.length())) : "toplanti"; }
   static synchronized void msg(Context c, String title, String body, String url, String icon) {
     if (body.trim().isEmpty()) return; String t = tag(url); boolean grp = t.startsWith("tp-sohbet="), dm = t.startsWith("tp-dm="); JSONArray l = lines(t); long now = System.currentTimeMillis();
-    try { JSONObject last = l.length() > 0 ? l.getJSONObject(l.length() - 1) : null; if (last != null && last.optString("b").equals(body) && now - last.optLong("at") < 20000) return; /* aynı mesaj hem sayfadan hem hattan geldi */
+    try { for (int i = 0; i < l.length(); i++) { JSONObject x = l.getJSONObject(i); if (!x.optBoolean("me") && key(x.optString("b")).equals(key(body)) && now - x.optLong("at") < 20000) return; } /* aynı mesaj hem sayfadan hem hattan geldi */
       l.put(new JSONObject().put("b", body).put("at", now)); while (l.length() > 7) l.remove(0); } catch (JSONException ignored) { }
     App.sp().edit().putString("l:" + t, l.toString()).apply(); show(c, title, url, icon, l, grp, dm, false);
   }
+  static String key(String b) { b = b.replaceFirst("^\\d+ yeni mesaj · ", ""); return b.length() > 180 ? b.substring(0, 180) : b; }
   static JSONArray lines(String t) { try { return new JSONArray(App.sp().getString("l:" + t, "[]")); } catch (JSONException e) { return new JSONArray(); } }
   static void show(Context c, String title, String url, String icon, JSONArray l, boolean grp, boolean dm, boolean quiet) {
     String t = tag(url); Bitmap av = avatar(icon, title); int color = 0xFF7AA2FF; App.sp().edit().putString("t:" + t, title).putString("i:" + t, icon == null ? "" : icon).apply();

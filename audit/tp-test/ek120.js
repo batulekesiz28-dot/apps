@@ -1,5 +1,5 @@
 /* ek 120: profil açıklaması/bağlantıları, ayrıntılı Kişiselleştir + ilk kurulum, Zippo kodu, Yardımcı.
-   Önce repo kökünde python3 -m http.server 8811. Kullanım: node ek120.js <bio|kur|ayar|zippo|yardim> [tel] [acik] — görüntüler SHOT klasörüne (yoksa geçici klasör). */
+   Önce repo kökünde python3 -m http.server 8811. Kullanım: node ek120.js <ray|bio|kur|ayar|zippo|yardim> [tel] [acik] — görüntüler SHOT klasörüne (yoksa geçici klasör). */
 const {chromium}=require('playwright');const FF=require('./fakefs.js');const os=require('os'),path=require('path'),fs=require('fs');
 const U=[{uid:'useraaaaaaaaaaaa1',name:'Ali Test'},{uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'},{uid:'usercccccccccccc3',name:'Cem Test'}];
 const O=(process.env.SHOT||fs.mkdtempSync(path.join(os.tmpdir(),'ek120-')))+'/',tel=process.argv.includes('tel'),acik=process.argv.includes('acik'),T=(tel?'t':'p')+(acik?'a':'');
@@ -15,6 +15,10 @@ async function setup(n,ls={}){const S=FF.store(),now=Date.now();for(const u of U
  return{S,b,P}}
 const shot=(p,n)=>p.screenshot({path:`${O}${T}-${n}.png`});
 const B={};
+/* açılan yan çubuk (Ray): hiçbir satır çubuğun dışına taşmaz */
+B.ray=async()=>{for(const ui of['md3','ray','']){const{b,P:[A]}=await setup(1,{'toplanti:ui':JSON.stringify(ui)});await A.mouse.move(30,300);await A.waitForTimeout(900);for(const t of['chats','groups','friends']){await A.locator('.sb .sb-tabs button').nth(['chats','groups','friends'].indexOf(t)).click();await A.waitForTimeout(250);
+  const r=await A.evaluate(()=>{const s=document.querySelector('.sb'),R=s.getBoundingClientRect();return{ac:s.className,w:R.width,bad:[...s.querySelectorAll(':scope>*')].filter(e=>e.offsetParent&&e.getBoundingClientRect().right>R.right+.5).map(e=>e.className+' +'+Math.round(e.getBoundingClientRect().right-R.right))}});ok(!r.bad.length&&r.w>300,`yan çubuk ${ui||'varsayılan'}/${t}: taşma yok `+r.bad)}
+  if(ui!=='ray')await shot(A,'ray-'+(ui||'vars'));await b.close()}};
 B.bio=async()=>{const{b,P:[A,C]}=await setup(2);
  await A.evaluate(()=>People.pcard(People.uid));await A.waitForTimeout(700);ok(await A.locator('.pcard [data-bioe=b]').isVisible(),'“Açıklama ekle” düğmesi var');ok(await A.locator('.pcard [data-bioe=l]').isVisible(),'“Bağlantı ekle” düğmesi var');await shot(A,'bio-bos');
  await A.click('.pcard [data-bioe=b]');await A.waitForTimeout(500);ok(await A.evaluate(()=>document.activeElement?.id==='bioB'),'açıklama kutusu odakta');

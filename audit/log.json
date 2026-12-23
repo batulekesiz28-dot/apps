@@ -14076,5 +14076,28 @@
     "text": "Eski uygulamadan yeniye geçiş gerçek Windows’ta denenmedi, taklit ortamda denendi"
    }
   ]
+ },
+ {
+  "at": "2026-12-23T21:00:58+03:00",
+  "change": "Toplantı: yan çubuktaki arama kutusu ve sekmeler artık dışarı taşmıyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Açılan yan çubukta arama kutusu ve sekmeler sağdan 13 piksel taşıyordu",
+    "fix": "Genişlikleri kenar boşluğuna göre ayarlandı; taşma için otomatik deneme eklendi"
+   }
+  ]
  }
 ]

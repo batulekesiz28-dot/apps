@@ -118,6 +118,7 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
   html.ray .sb.ryo{width:360px;box-shadow:24px 0 60px -30px rgba(0,0,0,.6)}
   html.ray .sb.ryw:not(.ryo){transition:width .15s cubic-bezier(.3,0,.2,1),box-shadow .15s} /* kapanış açılıştan hızlı: 2026-12-22 “kapanırken delay var” */
   html.ray .sb.ryw>*{width:359px;max-width:none}
+  html.ray .sb.ryw>:is(.sb-q,.sb-tabs){width:331px}html.ray .sb.ryw>.sb-share{width:auto} /* 359 − iki yandaki 14px boşluk: kutu ve sekmeler çubuğun dışına taşıyordu (2026-12-23) */
   html.ray .sb:is(.ryw:is(.ryr,:not(.ryo)),.ryn){overflow:clip}
   html.ray .sb.ryr :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryr>:not(.sb-h,.sb-l,.sb-ft){animation:rayIn .26s cubic-bezier(.2,.8,.2,1) both}
   html.ray .sb.ryw:not(.ryo) :is(.sb-ti,.sb-x,.sb-rt,.sb-rm,.sb-ra,.sb-cx,.sb-ftg,.sb-l>:not(.sb-r)),html.ray .sb.ryw:not(.ryo)>:not(.sb-h,.sb-l,.sb-ft){opacity:0;transform:translateX(-6px);transition:opacity .08s,transform .12s}

@@ -15,13 +15,14 @@ jobs:
       fail-fast: false
       matrix:
         api: [34, 36]
+        hat: ['', '1']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.14.3'}
-      - run: gradle -q assembleDebug --console=plain
+      - run: for i in 1 2 3; do gradle -q assembleDebug --console=plain && exit 0; sleep 15; done; exit 1
         working-directory: tools/toplanti-apk
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -41,4 +42,4 @@ jobs:
           # -gpu guest: ötekiler (swiftshader) sayfanın tuvalinde sanal telefonu çökertiyor
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu guest
           disable-animations: true
-          script: node tools/toplanti-apk/test/emu.js tools/toplanti-apk/app/build/outputs/apk/debug/app-debug.apk download/Toplanti.apk
+          script: HAT='${{ matrix.hat }}' node tools/toplanti-apk/test/emu.js tools/toplanti-apk/app/build/outputs/apk/debug/app-debug.apk download/Toplanti.apk

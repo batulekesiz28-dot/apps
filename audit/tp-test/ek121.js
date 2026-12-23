@@ -26,6 +26,11 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  await p.evaluate(()=>Bil.show('Ayşe','selam',{tag:'tp-dm=x',url:location.href.split('#')[0]+'#dm=x',stack:true}));ok((await has(p,'bildir'))[0]?.body==='selam','bildirim uygulamaya gitti');
  // geri tuşu
  ok(await p.evaluate(()=>__tpGeri())===true,'geri: ayarlardan çıkar');await p.waitForTimeout(500);ok(await p.evaluate(()=>location.hash.length<2),'ana ekran');ok(await p.evaluate(()=>__tpGeri())===false,'ana ekranda geri → arkaya');
+ // Google yeni adresi ölü sayarsa (410) kendiliğinden yenisini alır
+ {let gon=0;const C={status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}};await p.route('https://r.test/**',r=>{const u=r.request().url();r.fulfill({...C,body:JSON.stringify(u.endsWith('/send')?{ok:gon>0,res:[gon++?201:410]}:{ok:true,n:1})})});
+  await p.evaluate(()=>{localStorage.setItem('toplanti:relay',JSON.stringify({at:Date.now(),url:'https://r.test',key:'K'.repeat(80),r:{url:'https://r.test',key:'K'.repeat(80)}}))});await p.route(/relay\.json/,r=>r.fulfill({...C,body:JSON.stringify({url:'https://r.test',key:'K'.repeat(80)})}));
+  await p.reload();await p.waitForTimeout(2200);await p.keyboard.press('Escape');
+  const n0=(await has(p,'push')).length,r=await p.evaluate(()=>Promise.all([Bil.pushOn(),Bil.pushOn()])),n1=(await has(p,'push')).length;ok(r[0].ok&&r[1].ok&&gon===2&&n1-n0===2&&(await has(p,'unpush')).length===1,'ölü telefon adresi yenilenir '+JSON.stringify([r[0],gon,n1-n0]))}
  // git
  await p.evaluate(u=>__tpAnd({t:'git',h:'#dm='+u}),B.uid);await p.waitForTimeout(1200);ok(await p.locator('.ch-f').count()>0,'bildirime dokununca sohbet');await shot(p,'and-dm');
  // indirme

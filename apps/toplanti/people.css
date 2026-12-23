@@ -92,6 +92,7 @@ svg.i.gg{stroke:none;width:20px;height:20px}
 .pcard .pc-md{display:block;margin:14px auto 0;color:var(--acc);font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:10px}.pcard .pc-md:hover{background:var(--sf2)}
 .sb-av .ava[data-u],.ch-ha .ava[data-u],.st-me .ava[data-u]{cursor:zoom-in}
 /* indir penceresi */
+.in-st{margin:8px 0 12px;padding-left:20px;display:grid;gap:5px}.in-st b,.in-sh .hint b{color:var(--ink)}.in-st kbd{padding:1px 6px;border-radius:6px;background:var(--sf3);color:var(--ink);font:600 12px/18px var(--font)}
 .in-l{display:grid;gap:8px;margin-top:14px}.in-r{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:16px;background:var(--sf2);text-align:left;color:var(--ink);text-decoration:none;transition:background .15s}
 .in-r:hover{background:var(--sf3)}.in-r b{display:block;font-size:15px}.in-r small{display:block;margin-top:2px;font-size:13px;color:var(--ink2)}.in-ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--acc);color:#fff}.in-ok{margin-top:10px;color:#3DD68C;font-weight:600}
 /* kenar çubuğunu gizle/göster (Ctrl+B) */

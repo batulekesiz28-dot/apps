@@ -74,7 +74,8 @@ window.__tpNativeEv=m=>NSock.all.forEach(s=>s.onmessage?.({data:JSON.stringify(m
 if(NATIVE)addEventListener('pagehide',()=>{try{window.tpNative('{"t":"rc","e":"stop"}');window.tpNative('{"t":"aud","on":false}')}catch{}});
 const jvSock=()=>NATIVE?new NSock():new WebSocket('ws://127.0.0.1:8765');
 const EXE_URL='../../download/Toplanti.exe';
-function getExe(){const a=document.createElement('a');a.href=EXE_URL;a.download='Toplanti.exe';document.body.append(a);a.click();a.remove();
+function getExe(){/* indirme penceresi: tarayıcı dosyayı tutarsa ne yapılacağı orada yazar */if(typeof instSheet==='function'){instSheet();const x=document.querySelector('.in-sh [data-in=exe]');if(x){x.click();return}}
+  const a=document.createElement('a');a.href=EXE_URL;a.download='Toplanti.exe';document.body.append(a);a.click();a.remove();
   toast('Windows uygulaması iniyor — çift tıkla, kendini kurar. Windows sorarsa: Ek bilgi → Yine de çalıştır.')}
 
 const RC=(()=>{

@@ -414,7 +414,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261223e">
+<link rel="stylesheet" href="people.css?v=20261223g">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -476,7 +476,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="sfx.js?v=20261210a"></script>
 <script src="atis.js?v=20261221a"></script>
 <script src="snap.js?v=20261221a"></script>
-<script src="ink.js?v=20261223e"></script>
+<script src="ink.js?v=20261223g"></script>
 <script src="cc.js?v=20261216a"></script>
 <script src="recap.js?v=20261214c"></script>
 <script src="watch.js?v=20261211a"></script>
@@ -1661,7 +1661,9 @@ function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: s
     if(a==='x')outAnim(bg);
     else if(a==='pwa'){if(window.ASInstall){try{await window.ASInstall.prompt();bg.remove()}catch{m.textContent='Yükleme başlatılamadı.'}}
       else m.innerHTML=ios?'Safari\'de alttaki <b>Paylaş</b> düğmesine dokun → <b>Ana Ekrana Ekle</b>.':sa?'Zaten yüklü.':'Adres çubuğunun sağındaki <b>Yükle</b> simgesine (ekran + ok) tıkla. Görmüyorsan menü ⋮ → <b>Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle</b>.'}
-    else if(a==='exe')setTimeout(()=>{m.textContent='İniyor. Dosyaya çift tıkla, gerisini kendi yapar. Windows “bilgisayarınızı korudu” derse: Ek bilgi → Yine de çalıştır (uygulama imzasız olduğu için sorar).'},400)})}
+    /* imzasız yeni dosyayı tarayıcı sessizce tutabilir → nereye basılacağını tarayıcıya göre söyle */
+    else if(a==='exe')setTimeout(()=>{const ua=navigator.userAgent,ed=/Edg\//.test(ua),ff=/Firefox\//.test(ua);
+      m.innerHTML=`<b>İndirme başladı.</b> Dosyaya çift tıkla, gerisini kendi yapar.<br><br><b>İnmediyse</b> tarayıcı dosyayı tutmuştur: uygulama yeni ve imzasız olduğu için sorar.<ol class="in-st">${ed?'<li><kbd>Ctrl</kbd>+<kbd>J</kbd> ile İndirilenler’i aç.</li><li>Toplanti.exe’nin üstüne gel, <b>⋯</b> → <b>Sakla</b>.</li><li><b>Daha fazla göster → Yine de sakla</b>.</li>':ff?'<li>Sağ üstteki indirme okuna tıkla.</li><li>Toplanti.exe’nin yanındaki <b>›</b> → <b>İndirmeye izin ver</b>.</li>':'<li><kbd>Ctrl</kbd>+<kbd>J</kbd> ile İndirilenler’i aç.</li><li>Toplanti.exe’nin yanında <b>Sakla</b> ya da <b>⋮</b> → <b>Yine de indir</b>.</li>'}<li>Açarken Windows sorarsa: <b>Ek bilgi → Yine de çalıştır</b>.</li></ol>Hiç izin vermiyorsa (okul bilgisayarı, Akıllı Uygulama Denetimi) üstteki <b>Tarayıcıyla yükle</b> dosya indirmeden kurar.`},400)})}
 /* tarayıcının yazılı ipucu (title) da çıkmasın — skin.js simge düğmelerine ekliyor; kullanıcı istemedi, yerine ince çizgi var (aria-label kalır) */
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button[title],a[title],label[title],[role=button][title]');if(b)b.removeAttribute('title')});
 /* Meet gibi: mikrofonun kapalıyken konuşursan uyarır */

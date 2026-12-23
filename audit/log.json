@@ -14018,5 +14018,34 @@
     "text": "İlk açılışta ağır dosya ve büyük sayfa uyarısı sürüyor"
    }
   ]
+ },
+ {
+  "at": "2026-12-23T20:52:22+03:00",
+  "change": "Toplantı: Windows uygulaması inmezse ne yapacağın indirme penceresinde adım adım yazıyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Tarayıcı Windows uygulamasını tutunca neden inmediği belli olmuyordu",
+    "fix": "Tıklayınca tarayıcına göre izin verme adımları çıkıyor; olmazsa dosyasız kurulum öneriliyor"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Uygulama imzasız olduğu için tarayıcı ve Windows ilk seferde sormaya devam eder (imza ücretli)"
+   }
+  ]
  }
 ]

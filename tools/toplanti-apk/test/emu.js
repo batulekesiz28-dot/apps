@@ -21,13 +21,13 @@ const gercek=(title,message,hash,priority=3)=>post('/send',{title,message,priori
 /* deneme sürümüne Google'sız bildirim (PushReceiver “duz”): ekran davranışları hattın o günkü keyfine bağlı kalmasın */
 const send=(title,message,hash,priority=3)=>{const b=Buffer.from(JSON.stringify({title,message,priority,click:REAL+hash})).toString('base64url');adb(`am broadcast -n ${PK}/.PushReceiver -a com.google.android.c2dm.intent.RECEIVE --es duz ${b}`)};
 const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',1);const x=adb('cat /sdcard/u.xml',1),n=x.split('<node').find(y=>new RegExp(`(text|content-desc)="(${re})"`,'i').test(y)),b=n?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b){adb(`input tap ${(+b[1]+ +b[3])/2|0} ${(+b[2]+ +b[4])/2|0}`);return true}await W(700)}return false};
-(async()=>{sh('adb root');await W(2500);sh('adb wait-for-device');sh('adb logcat -c');sh('adb reverse tcp:8766 tcp:8766');adb('settings put global window_animation_scale 0');adb('settings put global transition_animation_scale 0');adb('svc power stayon true');adb('settings put system screen_off_timeout 600000');
+(async()=>{sh('adb root');await W(2500);sh('adb wait-for-device');sh('adb logcat -c');sh('adb reverse tcp:8766 tcp:8766');adb('settings put global hide_error_dialogs 1');/* sanal telefonun kendi “yanıt vermiyor” pencereleri araya girmesin */adb('settings put global window_animation_scale 0');adb('settings put global transition_animation_scale 0');adb('svc power stayon true');adb('settings put system screen_off_timeout 600000');
  /* 2 · deneme sürümü + köprü */
  ok(/Success/.test(sh('adb install -r '+DBG)),'deneme sürümü kuruldu');adb(`am start -W -n ${PK}/.MainActivity --es site '${SITE}'`);
  let p=await until(async()=>{const x=await page();if(x&&await x.ev("typeof And!=='undefined'&&!!And&&typeof Bil!=='undefined'")===true)return x;x?.x()},60);if(!ok(p,'sayfa ve köprü hazır')){shot('hata');log();return}
  await W(2500);console.log('  ',await p.ev('JSON.stringify({v:And.v,st:And.st,ua:navigator.userAgent})'));shot('ana');
  /* 3 · izin penceresi */
- p.ev("And.ask({t:'izin'},60000).then(r=>window.__iz=r.st)");await W(2500);shot('izin');ok(await tap('Allow|İzin ver'),'bildirim izni soruldu');await W(1500);ok((await p.ev('JSON.stringify(window.__iz||{})')).includes('granted'),'izin sayfaya döndü');
+ p.ev("And.ask({t:'izin'},60000).then(r=>window.__iz=r.st)");await W(2500);shot('izin');ok(await tap('Allow|İzin ver'),'bildirim izni soruldu');ok(await until(async()=>(await p.ev('JSON.stringify(window.__iz||{})')).includes('granted'),10),'izin sayfaya döndü');
  adb(`appops set ${PK} USE_FULL_SCREEN_INTENT allow`,1);adb(`pm grant ${PK} android.permission.RECORD_AUDIO`,1);
  /* 4 · gerçek bildirim hattı */
  let s;for(let i=0;i<5;i++){s=JSON.parse(await p.ev(`And.ask({t:'push',key:${JSON.stringify(R.key)},topic:'${TOPIC}',relay:${JSON.stringify(R.url)}}).then(JSON.stringify)`));if(s.ok)break;console.log('  kayıt:',s.why);await W(8000)}
@@ -57,7 +57,7 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
   /* cevapla → sayfaya iletilir */
   adb(`am start -W -n ${PK}/.MainActivity --es site '${SITE}'`);p=await until(async()=>{const x=await page();if(x&&await x.ev("typeof And!=='undefined'&&!!And&&typeof goOda==='function'")===true)return x;x?.x()},40);
   await p.ev("window.goOda=(c,d)=>{window.__G=[c,d.v]};1");await W(1500);adb('input keyevent HOME');await W(1000);await send('Zeynep arıyor','Sesli arama','#oda=QWE567',5);await until(()=>chan('arama').length,30);adb('cmd statusbar expand-notifications');await W(1500);
-  ok(await tap('Answer|Cevapla|Video'),'bildirimden Cevapla');await W(12000);const G=await p.ev('JSON.stringify(window.__G||null)');ok(G==='["QWE567",1]','cevap sayfaya ulaştı '+G);ok(top().includes('MainActivity'),'uygulama öne geldi');
+  {let c=await tap('Answer|Cevapla|Video');for(let i=0;i<3&&c&&(await W(2500),chan('arama').length);i++){console.log('  dokunuş boşa gitti, yeniden');c=await tap('Answer|Cevapla|Video')}ok(c&&!chan('arama').length,'bildirimden Cevapla')}const G=await until(()=>p.ev('window.__G?JSON.stringify(window.__G):""'),25);ok(G==='["QWE567",1]','cevap sayfaya ulaştı '+G);ok(top().includes('MainActivity'),'uygulama öne geldi');
   /* görüşme servisi */
   await p.ev("And.post({t:'gorusme',on:true,title:'Zeynep'});1");await W(2000);ok(/CallService/.test(adb('dumpsys activity services '+PK,1)),'görüşme servisi');adb('input keyevent HOME');await W(1500);ok(chan('gorusme').length,'“Görüşme sürüyor” bildirimi');ok(await p.ev('document.hidden')===true,'arkada: gizli sayılır (çevrimdışı)');await p.ev("And.post({t:'gorusme',on:false});1");if(!ok(await until(()=>!chan('gorusme').length,6),'görüşme bitince kalktı'))console.log('SERVİS '+adb('dumpsys activity services '+PK,1).slice(0,1500)+'\nKAYIT '+chan('gorusme').map(x=>x.slice(0,1500)).join('\n---\n'));
   /* dosya indirme + geri tuşu */

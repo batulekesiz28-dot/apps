@@ -2,7 +2,7 @@
 // Rastgele bir konuya abone olur, sonunda siler; hesap/giriş kullanılmaz.  node emu.js <debug.apk> <yayın.apk>
 const {execSync}=require('child_process');const [,,DBG,REL]=process.argv,PK='app.toplanti',SITE='http://localhost:8766/apps/toplanti/?local&denetim',REAL='https://batulekesiz28-dot.github.io/apps/apps/toplanti/';
 const R=require('../../push-relay/relay.json'),TOPIC='tp'+require('crypto').randomBytes(14).toString('hex');
-const sh=(c,q)=>{try{return execSync(c,{encoding:'utf8',maxBuffer:1<<26,timeout:60000,stdio:['ignore','pipe','pipe']})}catch(e){if(!q)console.log('  !',c.slice(0,120),String(e.stderr||e.message).slice(0,200));return String(e.stdout||'')}},adb=(c,q)=>sh('adb shell '+JSON.stringify(c),q),W=ms=>new Promise(r=>setTimeout(r,ms));
+const sh=(c,q)=>{try{return execSync(c,{encoding:'utf8',maxBuffer:1<<26,timeout:60000,stdio:['ignore','pipe','pipe']})}catch(e){if(!q)console.log("  !",c.slice(0,120),String(e.stderr||e.message).slice(0,200).trim());return String(e.stdout||'')}},adb=(c,q)=>sh('adb shell '+JSON.stringify(c),q),W=ms=>new Promise(r=>setTimeout(r,ms));
 let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t);return c};const until=async(f,s)=>{for(let i=0;i<s*2;i++){let x;try{x=await f()}catch{}if(x)return x;await W(500)}return null};
 const shot=n=>{sh(`adb exec-out screencap -p > /tmp/${n}.png`);sh(`convert /tmp/${n}.png -resize 360x -quality 60 /tmp/${n}.jpg`);const b=sh(`base64 -w0 /tmp/${n}.jpg`);console.log(`IMG:${n}:${b}`)};
 const notes=()=>adb('dumpsys notification --noredact',1),chan=c=>notes().split('NotificationRecord(').slice(1).filter(x=>x.includes('pkg='+PK)&&x.includes('channel='+c));

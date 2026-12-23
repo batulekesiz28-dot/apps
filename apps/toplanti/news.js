@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.23.06',d:'23 Aralık 2026',t:'📱 Android uygulaması',items:[
+      ['📱','Gerçek Android uygulaması','Tarayıcı kısayolu değil. Telefonda siteyi aç, listenin başındaki “İndir”e dokun ve kur. Hesabın ve sohbetlerin aynı kalır.'],
+      ['📞','Kapalıyken de çalar','Uygulama kapalı, ekran kapalı olsa bile arama tam ekran gelir ve telefonunun kendi zil sesiyle çalar.'],
+      ['💬','Bildirimden yanıtla','Mesajlar kişi kişi toplanır; uygulamayı açmadan yanıt yazar ya da “Okundu” dersin.'],
+      ['🔔','Tek yerden izinler','Ayarlar › Bildirimler’de telefonunun üç izni var; hepsi “Açık ✓” olunca hiçbir şey kaçmaz.']]},
     {v:'2026.12.23.05',d:'23 Aralık 2026',t:'🐉 Oymalı Zippo’lar, profil açıklaması, akıllı yardımcı',items:[
       ['🔥','Gerçekçi Zippo’lar','23 oymalı model: siyah üstüne altın art deco, kıvrımlı ejder madalyonu, kabartma kartal, güller, büyük dalga… 13 fantastik model: ejderha başı, kraken, samuray, kristal… Rengi, yüzeyi, yazısı senin. Kişiselleştir › Zippo.'],
       ['🪪','Açıklama ve bağlantılar','Profil kartında “＋ Açıklama ekle” ve “Bağlantı ekle”. Instagram, YouTube ya da istediğin adres; profiline bakan herkes görür.'],

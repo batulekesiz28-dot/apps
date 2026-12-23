@@ -14099,5 +14099,41 @@
     "fix": "Genişlikleri kenar boşluğuna göre ayarlandı; taşma için otomatik deneme eklendi"
    }
   ]
+ },
+ {
+  "at": "2026-12-23T22:17:05+03:00",
+  "change": "Toplantı'nın gerçek Android uygulaması geldi: uygulama kapalıyken de mesaj düşer, arama tam ekran çalar, bildirimden yanıt yazılır.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "yüksek",
+    "status": "fixed",
+    "text": "Telefonda uygulama kapalıyken arama tam ekran çalmıyordu, bildirimden yanıt yazılamıyordu",
+    "fix": "Kurulabilen Android uygulaması yapıldı; Android 14 sanal telefonda açılış, kapalıyken bildirim, arama, reddet/cevapla, cevapsız arama ve geri tuşu denendi"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Google yeni kurulan telefonun bildirim adresini bazen geçersiz sayıyor",
+    "fix": "Uygulama adresini kendisi sessizce sınar, geçersizse yenisini alır"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "open",
+    "text": "Uygulama gerçek bir telefonda ve gerçek hesapla henüz denenmedi; sadece sanal telefonda denendi"
+   }
+  ]
  }
 ]

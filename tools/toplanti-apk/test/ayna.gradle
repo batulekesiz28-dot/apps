@@ -1,0 +1,2 @@
+def M='https://maven-central.storage-download.googleapis.com/maven2/'
+settingsEvaluated{s->s.pluginManagement.repositories{clear();google();maven{url M};gradlePluginPortal()};s.dependencyResolutionManagement.repositories{clear();google();maven{url M}}}

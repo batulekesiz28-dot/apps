@@ -14135,5 +14135,35 @@
     "text": "Uygulama gerçek bir telefonda ve gerçek hesapla henüz denenmedi; sadece sanal telefonda denendi"
    }
   ]
+ },
+ {
+  "at": "2026-12-23T23:48:00+03:00",
+  "change": "Toplantı: “Uygulamayı indir” düğmesi artık her yerde görünüyor; bilgisayardan karekodla telefona kurulabiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "İndir düğmesi Windows uygulamasında, masaüstü sitesi kipinde, tablette ve ✕'e basınca görünmüyordu",
+    "fix": "Ana ekranda yazılı düğme, + menüsünde ve Ayarlar'da hep duran satır, bilgisayarda karekod"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Katlanan telefon genişliğinde sohbet listesi hiç görünmüyordu",
+    "fix": "Bu genişlikte telefon düzeni açılıyor"
+   }
+  ]
  }
 ]

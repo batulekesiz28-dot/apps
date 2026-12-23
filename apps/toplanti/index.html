@@ -414,7 +414,7 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261223k">
+<link rel="stylesheet" href="people.css?v=20261223l">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -425,13 +425,13 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="trailer.css?v=20261215t1">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
-<link rel="stylesheet" href="uikit.css?v=20261223i">
+<link rel="stylesheet" href="uikit.css?v=20261223j">
 <link rel="stylesheet" href="anim.css?v=20261222a">
 <link rel="stylesheet" href="snap.css?v=20261221a">
 <link rel="stylesheet" href="atis.css?v=20261221a">
 <script>/* otomatik “yükle” çubuğu görüşmede alttaki düğmelerin üstüne biniyordu → kapalı; yerine ana ekranda kendi İndir düğmesi */try{localStorage.setItem("appshell:instno:toplanti","1")}catch(e){}</script>
 <script>/* Denetim modu (denetim.html çerçevesi, ?denetim): giriş yok sayılır (gerçek hesap kullanılmaz), hatalar en baştan toplanır */
-window.TP_DENETIM=/[?&]denetim/.test(location.search);if(window.TP_DENETIM){window.__dErr=[];const P=(k,m)=>__dErr.push({k,m:String(m||'').slice(0,300),at:Date.now()});
+window.TP_DENETIM=/[?&]denetim\b/.test(location.search);window.TP_INDIR=location.hash==='#indir';if(window.TP_DENETIM){window.__dErr=[];const P=(k,m)=>__dErr.push({k,m:String(m||'').slice(0,300),at:Date.now()});
 addEventListener('error',e=>P('hata',e.message+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':'')));addEventListener('unhandledrejection',e=>P('söz',e.reason&&(e.reason.message||e.reason)));
 const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||x).join(' '));ce.apply(console,a)}}</script>
 <script src="../../shared/skin.js?v=20261206a"></script>
@@ -443,16 +443,16 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <div id="auds" hidden></div>
 <script src="android.js?v=20261223a"></script>
 <script src="notify.js?v=20261223b"></script>
-<script src="qr.js?v=20261223a"></script>
+<script src="qr.js?v=20261223b"></script>
 <script src="i18n.js?v=20261223e"></script>
 <script src="lookfx.js?v=20261223c"></script>
-<script src="look.js?v=20261223e"></script>
+<script src="look.js?v=20261223f"></script>
 <script src="bubfx.js?v=20261222i"></script>
 <script src="zippo-model.js?v=20261223f"></script>
 <script src="zippo-oyma.js?v=20261223f"></script>
 <script src="zippo.js?v=20261223f"></script>
-<script src="news.js?v=20261223k"></script>
-<script src="trailer.js?v=20261213a"></script>
+<script src="news.js?v=20261223l"></script>
+<script src="trailer.js?v=20261223a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
 <script src="draftfx.js?v=20261222i"></script>
@@ -469,7 +469,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
 <script src="bio.js?v=20261223e"></script>
-<script src="people.js?v=20261223j"></script>
+<script src="people.js?v=20261223k"></script>
 <script src="yardimci.js?v=20261223h"></script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
@@ -545,7 +545,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={tel:'<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.2h2.4"/>',atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -1331,7 +1331,7 @@ document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng'
 function setPage(tab){SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
   /* 2026-12-12 sadeleştirme (kullanıcı: “karışık olanları gider, herkes anlasın”): sık kullanılan 5 sekme görünür, gerisi “Daha fazla”nın altında */
   const bt=([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`,more=SH.more||!SHT_MAIN.includes(SH.tab);
-  People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}
+  People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}<button data-bl="inst">${ic('dl')}<span>${typeof And!=='undefined'&&And?'Uygulama sürümü':'Uygulamayı indir'}</span></button>
     <button class="st-mo" data-shm aria-expanded="${more}"><span>${more?'Daha az':'Daha fazla'}</span><b aria-hidden="true">${more?'−':'+'}</b></button>${SHT.filter(x=>!SHT_MAIN.includes(x[0])).map(bt).join('')}</nav>
     <div class="st-c"><h1 id="stH"></h1><p class="st-d" id="stD"></p><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
 document.addEventListener('input',e=>{if(e.target.id==='stq')stFind(e.target.value)});
@@ -1624,6 +1624,8 @@ function route(){Chat.closePop();const h=location.hash;
   /* son açık sohbet (görüşmeden çıkınca oraya dönülür — kullanıcı 2026-12-12) */
   {const m=h.match(/^#(sohbet=[A-Z0-9]{6}|dm=[A-Za-z0-9]{10,40})/i);if(m)try{sessionStorage.setItem('toplanti:lastchat',m[1])}catch{}}
   if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
+  /* #indir = paylaşılabilir indirme bağlantısı (karekod bunu açar) */
+  if(h==='#indir'){history.replaceState(null,'',location.pathname+location.search);home();setTimeout(instSheet,50);return}
   const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}
   const sc=h.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}
   const dm=h.match(/dm=([A-Za-z0-9]{10,40})/);if(dm){if(!C.in)stopMedia();People.openDM(dm[1]);miniBar();return}
@@ -1648,7 +1650,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bl]'
   else if(a==='phtest'){const m=$('#blM');if(m)m.textContent='Gönderiliyor…';const ok=await Bil.ping(Bil.ph().topic,{key:'test',gap:3e3,title:'Toplantı',body:'Deneme — telefonun bunu gösterdiyse hazırsın ✓',prio:5,tags:['bell'],url:location.origin+location.pathname});
     if(m)m.textContent=ok===true?'Gönderildi. Telefonuna geldi mi?':ok===429?'ntfy bu internet bağlantısı için bugünkü ücretsiz sınırı doldurdu — yarın sıfırlanır.':'Gönderilemedi — internetini kontrol et.'}});
 /* İndir: uygulama olarak yükle (tarayıcı) ya da Windows uygulaması download/Toplanti.exe (tools/toplanti-exe: kendi penceresi, oyun durumu, uzaktan kontrol, ekrana çiz, tepside kalır) */
-function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),win=/Windows/.test(navigator.userAgent),nat=typeof window.tpNative==='function',old=exeOld(),droid=/Android/.test(navigator.userAgent),and=typeof And!=='undefined'&&!!And;
+function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),win=/Windows/.test(navigator.userAgent),nat=typeof window.tpNative==='function',old=exeOld(),droid=isDroid(),and=typeof And!=='undefined'&&!!And;
   /* eski uygulamanın içinde: indirme varsayılan tarayıcıda açılır (yeni pencere isteğini uygulama oraya yollar) */
   const exe=`<a class="in-r" href="../../download/Toplanti.exe" ${old?'target="_blank" rel="noopener"':'download="Toplanti.exe"'} data-in="exe"><span class="in-ic">${ic('pip')}</span><span><b>${old?'Yeni sürümü indir':'Windows uygulaması'}</b><small>${old?'Tarayıcında iner. Açınca eskisini kapatıp yerine geçer; hesabın ve sohbetlerin kalır. Bundan sonra kendini günceller.</small><small hidden>':''}Kendini kurar, masaüstüne simge koyar, kendi penceresinde açılır. Kapatınca saatin yanında bekler, okunmamış sayısını simgede gösterir, kendini günceller.</small></span></a>`;
   const apk=`<a class="in-r" href="../../download/Toplanti.apk" download="Toplanti.apk" data-in="apk"><span class="in-ic">${ic('dl')}</span><span><b>Android uygulaması</b><small>Kapalıyken de mesaj gelir, arama tam ekran çalar, bildirimden yanıtlarsın. Android 7 ve üstü.</small></span></a>`;
@@ -1658,13 +1660,14 @@ function instSheet(){$('.sh-bg')?.remove();const sa=matchMedia('(display-mode: s
     ${(sa||nat)&&!old?`<p class="in-ok">${nat?'Windows uygulaması güncel ✓':'Zaten uygulama olarak açıksın ✓'}</p>`:''}
     ${and?`<p class="in-ok">${And.yeni?'Yeni sürüm hazır':'Uygulama güncel ✓'}</p>${And.yeni?'<button class="btn pri" data-and="gun">Güncelle</button>':''}`:''}
     <div class="in-l">${droid&&!and?apk:''}${win&&(!nat||old)?exe:''}<button class="in-r" data-in="pwa"${nat||and?' hidden':''}><span class="in-ic">${ic('dl')}</span><span><b>${win?'Tarayıcıyla yükle':droid?'Sadece ana ekrana ekle':'Uygulama olarak yükle'}</b><small>${ios?'Paylaş → Ana Ekrana Ekle':droid?'Dosya indirmeden kurulur ama arama tam ekran çalmaz':win?'İndirme yok — Chrome ya da Edge kurar':'Tarayıcı kurar — telefon ve bilgisayar'}</small></span></button>
-    ${!win&&!ios&&!droid?exe:''}${!droid&&!ios&&!nat?apk.replace('Android uygulaması','Android telefon için dosya (APK)'):''}</div>
+    ${!win&&!ios&&!droid?exe:''}${!droid&&!ios&&!old?`<button class="in-r" data-in="tel"><span class="in-ic">${ic('tel')}</span><span><b>Android telefonuna kur</b><small>Karekodu telefonunun kamerasıyla okut, orada iner.</small></span></button>`:''}</div>
     <p class="hint" id="inM" role="status"></p></div></div>`;
   document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'});
   bg.addEventListener('click',async e=>{if(e.target===bg){outAnim(bg);return}const b=e.target.closest('[data-in]');if(!b)return;const a=b.dataset.in,m=$('#inM',bg);
     if(a==='x')outAnim(bg);
     else if(a==='pwa'){if(window.ASInstall){try{await window.ASInstall.prompt();bg.remove()}catch{m.textContent='Yükleme başlatılamadı.'}}
       else m.innerHTML=ios?'Safari\'de alttaki <b>Paylaş</b> düğmesine dokun → <b>Ana Ekrana Ekle</b>.':sa?'Zaten yüklü.':'Adres çubuğunun sağındaki <b>Yükle</b> simgesine (ekran + ok) tıkla. Görmüyorsan menü ⋮ → <b>Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle</b>.'}
+    else if(a==='tel'){const u=new URL('./#indir',location.href).href;m.innerHTML='<span class="qr-im in-qr"></span>Telefonunda aç: <b>'+esc(u.replace('https://',''))+'</b>';try{$('.in-qr',m).innerHTML=await QRLogin.svg(u)}catch{$('.in-qr',m).remove()}m.scrollIntoView({block:'nearest'})}
     else if(a==='apk'&&droid)setTimeout(()=>{m.innerHTML='<b>İniyor…</b><ol class="in-st"><li>Bitince alttaki <b>Aç</b>’a dokun (ya da bildirimden Toplanti.apk).</li><li>Telefon “bilinmeyen uygulama” derse: <b>Ayarlar → Bu kaynağa izin ver</b>, geri dön, <b>Yükle</b>.</li><li>Play Koruma sorarsa: <b>Diğer ayrıntılar → Yine de yükle</b>.</li><li>Açılınca Google ile giriş yap, bildirimlere izin ver.</li></ol>Uygulama mağazada olmadığı için telefon sorar.'},300);
     /* imzasız yeni dosyayı tarayıcı sessizce tutabilir → nereye basılacağını tarayıcıya göre söyle */
     else if(a==='exe')setTimeout(()=>{const ua=navigator.userAgent,ed=!old&&/Edg\//.test(ua),ff=/Firefox\//.test(ua);

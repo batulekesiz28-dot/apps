@@ -7,6 +7,7 @@
 
 **Son güncelleme:** 2026-12-23 gece (Toplantı Android uygulaması)
 **Son commit:** Toplantı — gerçek Android uygulaması (`tools/toplanti-apk` → `download/Toplanti.apk`, site tarafı `android.js`; harita ek 121). Kapalıyken bildirim, tam ekran arama, bildirimden yanıt, tarayıcıda Google girişi, kendini güncelleme.
+- Sonra: kullanıcı “indir tuşu yok” dedi → düğme her yerde yazılı (ana ekran, + menüsü, Ayarlar), bilgisayarda karekod, paylaşım adresi `apps/toplanti/#indir`.
 - **Açık:** Sanal telefonda denendi (GitHub), gerçek telefonda ve gerçek hesapla denenmedi. İmza anahtarı depoda YOK: kullanıcıya dosya olarak verildi (`toplanti-anahtar.jks` + `sifre.txt`); yeni APK yayını için ondan iste. APK sadece `tools/toplanti-apk` değişince yeniden yapılır.
 **Önceki commit:** Toplantı — profil açıklaması + bağlantılar (`bio.js`), 17 adımlı ilk kurulum ve ayrıntılı Kişiselleştir, gerçekçi Zippo + 23 oymalı (`zippo-oyma.js`, kullanıcının 4 fotoğrafının tarzı) + 13 fantastik model (`zippo-model.js`), Yardımcı 2, kendini kuran gerçek Toplanti.exe. Sonra: kullanıcı “exe'yi indiremiyorum” dedi → dosya sağlam iniyor, tarayıcı tutuyor olmalı; `instSheet` artık “İnmediyse” adımlarını gösterir (asıl neden: kullanıcı ESKİ uygulamanın içindeydi, düğme orada gizliydi → `exeOld()` ile “Yeni sürüm”). Harita ek 120, test `ek120.js`.
 - **Açık:** Exe gerçek Windows'ta (GitHub makinesi) kuruldu/açıldı/kaldırıldı; kendini güncelleme ve simgedeki sayı orada denenmedi. İmzasız olduğu için SmartScreen sorar. İki gerçek kişiyle denenmedi.

@@ -326,7 +326,7 @@ const Trailer=(()=>{
     e.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease',fill:'forwards'}).finished.then(done,done);try{lastFocus?.focus?.({preventScroll:true})}catch{}}
 
   /* yeni kullanıcıya bir kez: açılış animasyonu bitince */
-  const fresh=(()=>{try{return !localStorage.getItem(SEEN)&&!(typeof News!=='undefined'&&News.old)&&!window.TP_DENETIM&&!/oda=|bitti|sohbet=|ekle=|ayarlar/.test(location.hash)&&document.visibilityState==='visible'}catch{return false}})();
+  const fresh=(()=>{try{return !localStorage.getItem(SEEN)&&!(typeof News!=='undefined'&&News.old)&&!window.TP_DENETIM&&!window.TP_INDIR&&!/oda=|bitti|sohbet=|ekle=|ayarlar/.test(location.hash)&&document.visibilityState==='visible'}catch{return false}})();
   if(fresh&&!OFF()&&!CALM()){PEND=true;const start=()=>setTimeout(()=>{if(!EL&&PEND)open({auto:true})},350);
     const after=()=>{if(window.Intro&&Intro.on)addEventListener('intro-done',start,{once:true});else start()};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(after,50));else setTimeout(after,50)}

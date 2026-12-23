@@ -11,7 +11,7 @@ const News=(()=>{
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
     {v:'2026.12.23.06',d:'23 Aralık 2026',t:'📱 Android uygulaması',items:[
-      ['📱','Gerçek Android uygulaması','Tarayıcı kısayolu değil. Telefonda siteyi aç, listenin başındaki “İndir”e dokun ve kur. Hesabın ve sohbetlerin aynı kalır.'],
+      ['📱','Gerçek Android uygulaması','Tarayıcı kısayolu değil. Telefonda siteyi aç, listenin başındaki “İndir”e dokun ve kur. Görmüyorsan Ayarlar › Uygulamayı indir; bilgisayardan da karekodla kurulur. Hesabın ve sohbetlerin aynı kalır.'],
       ['📞','Kapalıyken de çalar','Uygulama kapalı, ekran kapalı olsa bile arama tam ekran gelir ve telefonunun kendi zil sesiyle çalar.'],
       ['💬','Bildirimden yanıtla','Mesajlar kişi kişi toplanır; uygulamayı açmadan yanıt yazar ya da “Okundu” dersin.'],
       ['🔔','Tek yerden izinler','Ayarlar › Bildirimler’de telefonunun üç izni var; hepsi “Açık ✓” olunca hiçbir şey kaçmaz.']]},

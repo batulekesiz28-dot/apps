@@ -12,15 +12,14 @@ async function page(){const pid=adb('pidof '+PK,1).trim();if(!pid)return null;sh
  return{ev:x=>new Promise(r=>{const id=++n;m.set(id,d=>r(d.result?.result?.value??(d.result?.exceptionDetails?'HATA '+JSON.stringify(d.result.exceptionDetails).slice(0,300):undefined)));w.send(JSON.stringify({id,method:'Runtime.evaluate',params:{expression:x,awaitPromise:true,returnByValue:true}}));setTimeout(()=>r('SÜRE'),40000)}),x:()=>w.close()}}
 const post=(p,b)=>fetch(R.url+p,{method:'POST',headers:{'content-type':'application/json',origin:'https://batulekesiz28-dot.github.io'},body:JSON.stringify({topic:TOPIC,...b})}).then(async r=>{const t=await r.text();console.log('  aktarıcı',p,r.status,t.slice(0,120));return r.ok});
 const gel=()=>console.log(sh('adb logcat -d -v time',1).split('\n').filter(x=>/Toplanti|GCM|c2dm|BroadcastQueue.*toplanti|app\.toplanti.*(denied|blocked|not allowed)|NotificationService.*toplanti/i.test(x)&&!/AndroidRuntime|NetworkScheduler|AppsFilter|GcmTask/.test(x)).slice(-25).join('\n').slice(0,6000));
-const gcm=()=>console.log('GCM:\n'+adb('dumpsys activity service com.google.android.gms/.gcm.GcmService',1).split('\n').filter(x=>/toplanti|connect|heartbeat|status|register|fail|error/i.test(x)).slice(0,60).join('\n').slice(0,6000));
+const gcm=()=>console.log('GCM:\n'+adb('dumpsys activity service com.google.android.gms/.gcm.GcmService',1).split('\n').filter(x=>/toplanti|register|fail|error|removed|uninstall|android.?id/i.test(x)).slice(0,60).join('\n').slice(0,6000));
+const p2=async f=>{const x=await page();try{return await f(x)}finally{x?.x()}};
 const log=()=>console.log(sh('adb logcat -d',1).split('\n').filter(x=>/AndroidRuntime|toplanti|Toplanti|chromium|F DEBUG|libc +:/.test(x)).slice(-90).join('\n').slice(0,14000));
 const gercek=(title,message,hash,priority=3)=>post('/send',{title,message,priority,click:REAL+hash,icon:''});
 /* deneme sürümüne Google'sız bildirim (PushReceiver “duz”): ekran davranışları hattın o günkü keyfine bağlı kalmasın */
 const send=(title,message,hash,priority=3)=>{const b=Buffer.from(JSON.stringify({title,message,priority,click:REAL+hash})).toString('base64url');adb(`am broadcast -n ${PK}/.PushReceiver -a com.google.android.c2dm.intent.RECEIVE --es duz ${b}`)};
 const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',1);const x=adb('cat /sdcard/u.xml',1),n=x.split('<node').find(y=>new RegExp(`(text|content-desc)="(${re})"`,'i').test(y)),b=n?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);if(b){adb(`input tap ${(+b[1]+ +b[3])/2|0} ${(+b[2]+ +b[4])/2|0}`);return true}await W(700)}return false};
 (async()=>{sh('adb root');await W(2500);sh('adb wait-for-device');sh('adb logcat -c');sh('adb reverse tcp:8766 tcp:8766');adb('settings put global window_animation_scale 0');adb('settings put global transition_animation_scale 0');adb('svc power stayon true');adb('settings put system screen_off_timeout 600000');
- /* 1 · yayındaki dosya kurulup açılıyor mu */
- ok(/Success/.test(sh('adb install -r '+REL)),'yayın dosyası kuruldu');adb(`am start -W -n ${PK}/.MainActivity`);await W(12000);if(!ok(adb('pidof '+PK).trim(),'yayın sürümü açık kaldı'))log();if(!/device/.test(sh('adb get-state'))){console.log('SANAL TELEFON ÇÖKTÜ');bad++;return}shot('yayin');ok(/Status: ok|package:/.test(adb('pm path '+PK)),'paket var');sh('adb uninstall '+PK);
  /* 2 · deneme sürümü + köprü */
  ok(/Success/.test(sh('adb install -r '+DBG)),'deneme sürümü kuruldu');adb(`am start -W -n ${PK}/.MainActivity --es site '${SITE}'`);
  let p=await until(async()=>{const x=await page();if(x&&await x.ev("typeof And!=='undefined'&&!!And&&typeof Bil!=='undefined'")===true)return x;x?.x()},60);if(!ok(p,'sayfa ve köprü hazır')){shot('hata');log();return}
@@ -33,7 +32,7 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
  if(!ok(s.ok,'Google Play servisine kayıt '+(s.why||s.endpoint?.slice(0,60)))){console.log(sh('adb logcat -d -t 300').split('\n').filter(l=>/GCM|FCM|c2dm|Toplanti/i.test(l)).slice(-25).join('\n'))}
  {if(s.ok)ok(await post('/sub',{sub:{endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}}}),'aktarıcıya abone');
   p.x();adb('input keyevent HOME');await W(1500);
-  if(s.ok){let g=null,t1=0,n=0;for(;n<6&&!g;n++){t1=Date.now();await gercek('Google hattı','gerçek deneme '+n,'#dm=gercekuid01');g=await until(()=>chan('mesaj').find(x=>x.includes('gerçek deneme')),10);if(!g){await post('/sub',{sub:{endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}}})}}
+  if(s.ok){let g=null,t1=0,n=0;for(;n<6&&!g;n++){t1=Date.now();await gercek('Google hattı','gerçek deneme '+n,'#dm=gercekuid01');g=await until(()=>chan('mesaj').find(x=>x.includes('gerçek deneme')),10);if(!g&&n===2){const e0=s.endpoint;await p2(x=>x.ev("And.post({t:'unpush'});1"));await W(5000);s=JSON.parse(await p2(x=>x.ev(`And.ask({t:'push',key:${JSON.stringify(R.key)},topic:'${TOPIC}',relay:${JSON.stringify(R.url)}}).then(JSON.stringify)`)));console.log('  yeniden kayıt, adres değişti:',s.endpoint!==e0,s.why||'')}if(!g){await post('/sub',{sub:{endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}}})}}
    ok(g,`GERÇEK Google hattından bildirim (${n}. denemede, ${(Date.now()-t1)/1000} sn)`);
    if(g){adb('am kill '+PK);await W(1500);ok(!adb('pidof '+PK,1).trim(),'uygulama kapandı');t1=Date.now();await gercek('Google hattı','kapalıyken geldi','#dm=gercekuid02');ok(await until(()=>chan('mesaj').find(x=>x.includes('kapalıyken geldi')),30),'KAPALIYKEN gerçek hattan '+(Date.now()-t1)/1000+' sn')}
    if(bad)gcm();0}
@@ -43,7 +42,7 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
   adb('am kill '+PK);await W(1500);ok(!adb('pidof '+PK,1).trim(),'uygulama kapandı');await send('Okul grubu','Mehmet: yarın buluşuyor muyuz?','#dm=grupyerine01');
   ok(await until(()=>chan('mesaj').find(x=>x.includes('buluşuyor')),40),'KAPALIYKEN mesaj bildirimi');adb('cmd statusbar expand-notifications');await W(2500);shot('bildirimler');
   /* bildirimden yanıt */
-  adb('uiautomator dump /sdcard/u.xml',1);let yn=await tap('Yanıtla|Reply');if(yn){await W(1200);adb("input text 'tamam'");await W(800);yn=await tap('Send|Gönder');await W(2500);shot('yanit')}
+  adb('uiautomator dump /sdcard/u.xml',1);if(!/Yanıtla|Reply/.test(adb('cat /sdcard/u.xml',1))){await tap('Expand|Genişlet');await W(900)}let yn=await tap('Yanıtla|Reply');if(yn){await W(1200);adb("input text 'tamam'");await W(800);yn=await tap('Send|Gönder');await W(2500);shot('yanit')}
   const pr=adb(`run-as ${PK} cat shared_prefs/tp.xml`,1);ok(yn&&/tamam/.test(pr),'bildirimden yanıt alındı');ok(/ActService/.test(adb('dumpsys activity services '+PK,1))||/isler/.test(pr),'yanıt için arkada açıldı');
   adb('cmd statusbar collapse');
   /* kapalı + ekran kapalıyken arama */
@@ -65,5 +64,8 @@ const tap=async(re)=>{for(let i=0;i<8;i++){adb('uiautomator dump /sdcard/u.xml',
   if(s.ok)await post('/unsub',{endpoint:s.endpoint})}
  /* 5 · internetsiz ekran */
  adb('am force-stop '+PK);sh('adb reverse --remove-all');adb('svc wifi disable');adb('svc data disable');await W(2500);adb(`am start -W -n ${PK}/.MainActivity`);await W(4000);shot('internetsiz');adb('svc wifi enable');adb('svc data enable');
+ /* 6 · yayındaki dosya kurulup açılıyor mu (EN SON: önce kurulup silinirse Google “uygulama silindi” bilgisini geç işleyip yeni adresi öldürüyor → 410) */
+ sh('adb uninstall '+PK);adb('svc wifi enable');adb('svc data enable');await W(3000);
+ ok(/Success/.test(sh('adb install -r '+REL)),'yayın dosyası kuruldu');adb(`am start -W -n ${PK}/.MainActivity`);await W(12000);if(!ok(adb('pidof '+PK).trim(),'yayın sürümü açık kaldı'))log();if(!/device/.test(sh('adb get-state'))){console.log('SANAL TELEFON ÇÖKTÜ');bad++;return}shot('yayin');ok(/Status: ok|package:/.test(adb('pm path '+PK)),'paket var');
  const l=sh('adb logcat -d'),f=l.split('\n').filter(x=>/FATAL EXCEPTION|ANR in app\.toplanti|Fatal signal/.test(x));const near=l.split('\n').filter(x=>/E AndroidRuntime|W Toplanti/.test(x)).slice(-40);ok(!near.some(x=>/Process: app\.toplanti/.test(x))&&!f.some(x=>/toplanti/.test(x)),'çökme yok');if(near.length)console.log(near.join('\n'));
 })().catch(e=>{console.error(e);bad++}).finally(()=>{console.log(bad?bad+' HATA':'HEPSİ TAMAM');process.exit(bad?1:0)});

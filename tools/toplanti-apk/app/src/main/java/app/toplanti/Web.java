@@ -41,6 +41,7 @@ final class Web {
       case "hazir": ready = true; for (String x : new ArrayList<>(wait)) js(x); wait.clear(); js(new JSONObject().put("t", "st").put("st", MainActivity.perms(c)).toString()); break;
       case "push": App.sp().edit().putString("topic", m.optString("topic")).putString("relay", m.optString("relay")).apply(); Push.register(m.optString("key"), r -> reply(m, r)); break;
       case "unpush": Push.unregister(); break;
+      case "dene": if (BuildConfig.DEBUG) App.sp().edit().putString("dene", m.optString("o", "{}")).commit(); break;
       case "bildir": { String u = m.optString("url"), ti = m.optString("title", "Toplantı"), b = m.optString("body"), ic = m.optString("icon"); if (!Notif.ours(u) && !BuildConfig.DEBUG) u = App.SITE; final String url = u;
         new Thread(() -> { if (m.optBoolean("call")) Notif.call(c, ti, b, url, ic); else Notif.msg(c, ti, b, url, ic); }).start(); break; }
       case "kapat": { String g = m.optString("tag"); if (g.equals("tp-call")) Notif.end(c, ""); else if (!g.isEmpty()) Notif.clear(c, g); break; }

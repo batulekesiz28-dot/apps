@@ -52,7 +52,10 @@ final class Push {
   }
   static Bundle attrs(String vapid, String kid) {
     Bundle x = new Bundle(); x.putString("scope", "GCM"); x.putString("sender", vapid); x.putString("subscription", vapid); x.putString("X-subscription", vapid);
-    x.putString("subtype", SUB); x.putString("X-subtype", SUB); x.putString("kid", kid); return x;
+    x.putString("subtype", SUB); x.putString("X-subtype", SUB); x.putString("kid", kid);
+    /* sadece deneme sürümü: sanal telefon testi kayıt biçimlerini karşılaştırır (değer null → alan çıkar) */
+    if (BuildConfig.DEBUG) try { JSONObject o = new JSONObject(App.sp().getString("dene", "{}")); for (java.util.Iterator<String> k = o.keys(); k.hasNext(); ) { String n = k.next(); if (o.isNull(n)) x.remove(n); else x.putString(n, o.getString(n)); } } catch (Exception ignored) { }
+    return x;
   }
   static JSONObject err(String m) { try { return new JSONObject().put("ok", false).put("why", m); } catch (Exception e) { return new JSONObject(); } }
   static JSONObject sub() {

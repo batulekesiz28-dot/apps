@@ -18,7 +18,9 @@ import javax.crypto.spec.*;
     Google Play servisiyle konuşma biçimi UnifiedPush “embedded-fcm-distributor” 3.1.0'dan (Apache-2.0) öğrenildi.
     Gelen içerik RFC 8291 ile şifreli: özel anahtar sadece bu telefonda. */
 final class Push {
-  static final String GMS = "com.google.android.gms", SUB = "wp:toplanti";
+  static final String GMS = "com.google.android.gms";
+  /** Bu kurulumun kayıt adı. BENZERSİZ olmalı: Google aynı adı bütün telefonlarda tek kayıt sayar, biri silinince hepsinin adresi ölür (410). Kayıt silinince yenisi üretilir. */
+  static synchronized String alt() { String a = App.sp().getString("alt", ""); if (a.isEmpty()) { a = java.util.UUID.randomUUID().toString(); App.sp().edit().putString("alt", a).commit(); } return a; }
   interface Done { void on(JSONObject r); }
   static final class Hata extends Exception { Hata(String m) { super(m); } }
 
@@ -38,7 +40,7 @@ final class Push {
   /* ── kayıt ── */
   static void register(String vapid, Done d) {
     try { keys(); } catch (Exception e) { d.on(err("Anahtar oluşturulamadı")); return; }
-    Bundle x = attrs(vapid, "0:toplanti");
+    Bundle x = attrs(vapid, "0:" + alt());
     gms(1, x, false, r -> {
       String id = r == null ? null : r.getString("registration_id");
       String[] a = id == null ? new String[0] : id.split(":", 3);
@@ -48,14 +50,11 @@ final class Push {
   }
   static void unregister() {
     String v = App.sp().getString("vapid", null); if (v == null) return;
-    Bundle x = attrs(v, "2:toplanti"); x.putString("delete", "1"); gms(1, x, false, r -> { }); App.sp().edit().remove("tok").apply();
+    Bundle x = attrs(v, "2:" + alt()); x.putString("delete", "1"); gms(1, x, false, r -> { }); App.sp().edit().remove("tok").remove("alt").commit();
   }
   static Bundle attrs(String vapid, String kid) {
     Bundle x = new Bundle(); x.putString("scope", "GCM"); x.putString("sender", vapid); x.putString("subscription", vapid); x.putString("X-subscription", vapid);
-    x.putString("subtype", SUB); x.putString("X-subtype", SUB); x.putString("kid", kid);
-    /* sadece deneme sürümü: sanal telefon testi kayıt biçimlerini karşılaştırır (değer null → alan çıkar) */
-    if (BuildConfig.DEBUG) try { JSONObject o = new JSONObject(App.sp().getString("dene", "{}")); for (java.util.Iterator<String> k = o.keys(); k.hasNext(); ) { String n = k.next(); if (o.isNull(n)) x.remove(n); else x.putString(n, o.getString(n)); } } catch (Exception ignored) { }
-    return x;
+    String s = "wp:" + alt(); x.putString("subtype", s); x.putString("X-subtype", s); x.putString("kid", kid); return x;
   }
   static JSONObject err(String m) { try { return new JSONObject().put("ok", false).put("why", m); } catch (Exception e) { return new JSONObject(); } }
   static JSONObject sub() {

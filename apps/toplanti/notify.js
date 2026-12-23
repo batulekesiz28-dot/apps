@@ -121,7 +121,7 @@ const Bil=(()=>{
   const pushCfg=()=>get('toplanti:push',{on:false,at:0});
   async function swReg(){let r=await navigator.serviceWorker.getRegistration(swScope.href);if(!r)r=await navigator.serviceWorker.register(swURL.href,{scope:swScope.href});
     if(!r.active)await Promise.race([navigator.serviceWorker.ready,new Promise(x=>setTimeout(x,6000))]);return r}
-  /* Android uygulaması: Google yeni adresi bazen geçersiz sayar (410; uygulama silinip hemen yeniden kurulunca) → geçici konuya sessiz deneme (#cevap= hiçbir şey göstermez) */
+  /* Android uygulaması: Google adresi geçersiz saydıysa (410) yenisi alınır → geçici konuya sessiz deneme (#cevap= hiçbir şey göstermez) */
   async function epDead(R,sub){const topic='tp'+[...crypto.getRandomValues(new Uint8Array(14))].map(x=>x.toString(16).padStart(2,'0')).join('');
     try{if(!(await jpost(R.url+'/sub',{topic,sub})).ok)return false;const d=await(await jpost(R.url+'/send',{topic,title:'·',message:'·',priority:4,click:new URL('./#cevap=000000',location.href).href})).json();
       jpost(R.url+'/unsub',{topic,endpoint:sub.endpoint}).catch(()=>{});return(d.res||[]).some(x=>x===404||x===410)}catch{return false}}

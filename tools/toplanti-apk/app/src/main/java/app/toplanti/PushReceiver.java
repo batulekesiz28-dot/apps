@@ -11,10 +11,10 @@ public class PushReceiver extends BroadcastReceiver {
     new Thread(() -> {
       try {
         if ("com.google.android.c2dm.intent.REGISTRATION".equals(i.getAction())) {
-          String id = i.getStringExtra("registration_id"); String[] a = id == null ? new String[0] : id.split(":", 3); if (a.length == 3 && "0".equals(a[0])) Push.renew(a[2]);
+          String id = i.getStringExtra("registration_id"); String[] a = id == null ? new String[0] : id.split(":", 3); if (a.length == 3 && "0".equals(a[0]) && Push.alt().equals(a[1])) Push.renew(a[2]);
         } else if (BuildConfig.DEBUG && i.hasExtra("duz")) { /* sadece deneme sürümü: sanal telefon testi Google'sız bildirim yollar */
           Notif.push(c, new JSONObject(new String(Push.ub(i.getStringExtra("duz")), "UTF-8")));
-        } else if (Push.SUB.equals(i.getStringExtra("subtype")) || BuildConfig.DEBUG && String.valueOf(i.getStringExtra("subtype")).startsWith(Push.SUB)) {
+        } else if (("wp:" + Push.alt()).equals(i.getStringExtra("subtype"))) {
           Push.ack(i); byte[] raw = i.getByteArrayExtra("rawData"); if (raw != null) Notif.push(c, new JSONObject(Push.decrypt(raw)).optJSONObject("message"));
         }
       } catch (Exception e) { Log.w("Toplanti", "bildirim çözülemedi", e); }

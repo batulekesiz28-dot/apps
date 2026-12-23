@@ -20,5 +20,6 @@ public class CallService extends Service {
     try { ServiceCompat.startForeground(this, Notif.ID_LIVE, n, ty); } catch (Exception e) { try { ServiceCompat.startForeground(this, Notif.ID_LIVE, n, Build.VERSION.SDK_INT >= 29 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK : 0); } catch (Exception x) { stopSelf(); } }
     return START_NOT_STICKY;
   }
+  @Override public void onDestroy() { ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE); Notif.nm(this).cancel(Notif.ID_LIVE); super.onDestroy(); }
   @Override public void onTaskRemoved(Intent i) { stopSelf(); }
 }

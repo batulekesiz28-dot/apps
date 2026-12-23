@@ -14125,8 +14125,8 @@
     "app": "Toplantı",
     "sev": "orta",
     "status": "fixed",
-    "text": "Google yeni kurulan telefonun bildirim adresini bazen geçersiz sayıyor",
-    "fix": "Uygulama adresini kendisi sessizce sınar, geçersizse yenisini alır"
+    "text": "Bütün telefonlar Google'a aynı adla kaydoluyordu; biri çıkınca hepsinin bildirimi kesilirdi",
+    "fix": "Her telefon kendine özel adla kaydoluyor; uygulama adresini sessizce sınıyor, geçersizse yenisini alıyor"
    },
    {
     "app": "Toplantı",

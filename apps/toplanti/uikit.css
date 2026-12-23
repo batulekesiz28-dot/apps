@@ -104,7 +104,7 @@ html.uk[data-lk-ui=terminal] .sb-tabs button[aria-pressed=true]::after{content:"
 /* 11 · Ray — dar simge şeridi: kenar çubuğu sadece yüzlerden oluşur, üstüne gelince (ya da klavyeyle) tam genişler, sohbet hep geniş */
 /* Ray düzeni artık AYRI bir aç/kapa (2026-12-08w, kullanıcı: “Ray'i Material ile birleştir, sol üste kapatma düğmesi”): html.ray — her stille, varsayılan açık;
    sol üstteki ▥ düğmesi (people.js data-p=ray) kapatır → toplanti:ray='0'. */
-@media (min-width:641px){
+@media (min-width:761px){
   html.ray .shell{position:relative}
   html.ray .sb{position:absolute;inset:0 auto 0 0;z-index:30;width:76px;background:var(--bg);border-right:1px solid var(--line);transition:width .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
   /* 2026-12-11: eskiden stilin --uk-ease'i kullanılıyordu → Klasik'te steps(1,end) = 220 ms hiçbir şey olmayıp sonra sıçrama (kullanıcı “kasma” dedi).
@@ -143,7 +143,7 @@ html .sb-ray{display:none}
 @keyframes rayHd{from{opacity:.25}}
 @media (prefers-reduced-motion:reduce){html.ray .sb{transition:none}html.ray .sb :is(*){animation:none!important}}
 html[data-motion=off].ray .sb{transition:none}html[data-motion=off].ray .sb *{animation:none!important}
-@media (min-width:641px){html .sb-ray{display:grid}html.ray .sb-ray{color:var(--acc)}}
+@media (min-width:761px){html .sb-ray{display:grid}html.ray .sb-ray{color:var(--acc)}}
 }
 
 /* hareketi azalt */
@@ -221,7 +221,7 @@ html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:co
 html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,#fff 74%,transparent)}
 html.lk-anim{--hm-a:var(--lk-rp,.5)}
 @media (max-width:640px){.uk-pv .ukm{font-size:11px;padding:4px 7px}}
-@media (max-width:640px){html .sb-h .sb-ray{display:none!important}}
+@media (max-width:760px){html .sb-h .sb-ray{display:none!important}}
 /* Sade ana ekran (2026-12-10, kullanıcı: “yapay zekâ gibi duran arayüzler, basitleştir”): panel içinde kutu yok — hızlı işlemler düz simge+yazı, süreler düz sayı */
 html .hm-qa,html.uk .hm-qa{background:none;box-shadow:none;padding:10px 6px;border-radius:14px}
 html .hm-qa:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);translate:none}
@@ -260,7 +260,7 @@ html.uk[data-lk-ui=retro] .btn{font-weight:400}
 html.uk[data-lk-ui=retro] .btn.pri{font-weight:700}
 html.uk[data-lk-ui=retro] .btn.sec:not(:disabled):active{box-shadow:var(--dn)}
 html.uk[data-lk-ui=retro] *{scrollbar-color:var(--rs) var(--rf)}
-@media (min-width:641px){
+@media (min-width:761px){
   html.uk[data-lk-ui=retro] .shell{padding:10px;gap:10px}
   html.uk[data-lk-ui=retro].ray .sb{inset:10px auto 10px 10px}
   html.uk[data-lk-ui=retro].ray .shell:not(.sbx) .pane{margin-left:86px}

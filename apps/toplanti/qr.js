@@ -100,5 +100,5 @@ const QRLogin=(()=>{
   function fromHash(){const m=/^#qr=([A-Za-z0-9]{6})(&uyg)?$/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}setTimeout(()=>phone(m[1],!!m[2]),900)}
   fromHash();addEventListener('hashchange',fromHash);
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-qrpc],[data-qrp]');if(!b)return;e.preventDefault();if(b.matches('[data-qrpc]'))show();else enter()});
-  return{show,phone,enter}
+  return{show,phone,enter,svg:async t=>{await lib();return svgOf(t)}}
 })();

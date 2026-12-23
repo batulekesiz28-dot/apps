@@ -563,7 +563,7 @@ const Look=(()=>{
       put('toplanti:onb',2);obStop();if(!RM())bg.animate([{opacity:1},{opacity:0}],{duration:240}).finished.then(()=>bg.remove());else bg.remove();
       try{if(typeof People!=='undefined'&&(!location.hash||location.hash==='#'))People.home()}catch{}
       if(OB.pet&&typeof Pets!=='undefined'&&!Pets.list().length)setTimeout(()=>{try{Pets.create('home','*')}catch{}},400)})}
-  apply();document.addEventListener('DOMContentLoaded',()=>{apply();setTimeout(()=>{if(!/oda=|bitti/.test(location.hash))onboard()},900)});
+  apply();document.addEventListener('DOMContentLoaded',()=>{apply();setTimeout(()=>{if(!window.TP_INDIR&&!/oda=|bitti/.test(location.hash))onboard()},900)});
   if(cfg.fps)setTimeout(()=>fpsOn(true),0);
   /* PrefSync: öbür cihazdan gelen tema → sayfayı yenilemeden uygula */
   function reload(){cfg={...D,...(get('toplanti:theme',{})||{})};apply();if($('.lk-set'))paintSet($('.lk-set'))}

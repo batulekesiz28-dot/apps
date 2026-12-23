@@ -530,3 +530,16 @@ html.zen :is(#lkbg,#lkfxl){display:block!important}html.zen-i,html.zen-i *{curso
   :is(.sb-rt,.ch-ht,.sb-ti)>b.nm2{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;overflow-wrap:break-word}
 }
 @media (max-width:340px){.ch-hd .ch-hb{width:33px}.ch-ht>b.nm2{-webkit-line-clamp:3}.ch-ht:has(>b.nm2)>small:not(.ty){display:none}}
+
+/* ── Profil açıklaması + bağlantılar (bio.js, 2026-12-23) ── */
+.pc-bio{margin:10px 24px 0;text-align:center}.pc-bio:empty{display:none}
+.pc-bt{display:block;width:100%;margin:0;padding:4px 6px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;background:none}button.pc-bt:hover{background:var(--sf)}
+.pc-ba{min-height:40px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--acc)}.pc-ba:hover{background:var(--sf)}
+.pc-lks a.gi-r{text-decoration:none;color:inherit}
+.bio-e .lb small{font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}.st-bio{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.bio-b{display:block;font-family:inherit;font-size:15px;width:100%;height:auto;min-height:64px;padding-top:12px;padding-bottom:12px;line-height:1.45;resize:none}
+.bio-l{display:flex;flex-direction:column;gap:10px}.bio-l:not(:empty){margin-bottom:10px}
+.bio-r{display:grid;grid-template-columns:1.5fr 1fr 40px;gap:8px;align-items:center}.bio-r .in{min-width:0}.bio-r .in.bad{box-shadow:inset 0 0 0 1.5px var(--err)}
+.bio-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}.bio-x:hover{background:var(--sf);color:var(--ink)}.bio-x svg.i{width:18px;height:18px}
+@media (max-width:560px){.bio-r{grid-template-columns:1fr 40px}.bio-r .bio-t{grid-row:2;grid-column:1}.bio-add{min-height:40px}}
+.ya-s2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 12px}.ya-s2:not(:empty){padding:8px 12px 0}.ya-s2::-webkit-scrollbar{display:none}.ya-s2 .ya-x{flex:none;white-space:nowrap}.ya-m{white-space:pre-line}
+@media (max-width:760px){.ya-x,.ya-b .btn{min-height:40px}}

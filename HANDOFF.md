@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-23 (Toplantı telefon + sağa çekip yanıtlama)
-**Son commit:** Toplantı — telefonda sağa çekip yanıtlama (`swReply`, ek 119) ve telefonda sadeleşme: sadece Sade/Kutup ışığı/Kar, ötekiler kırmızı; basılı tutma etkisi yok; adlar tam sığıyor. Harita ek 118, test `telefon.js`. Gerçek telefonda denenmedi.
+**Son güncelleme:** 2026-12-23 akşam (Toplantı büyük paket)
+**Son commit:** Toplantı — profil açıklaması + bağlantılar (`bio.js`), 17 adımlı ilk kurulum ve ayrıntılı Kişiselleştir, gerçekçi Zippo + 23 oymalı (`zippo-oyma.js`, kullanıcının 4 fotoğrafının tarzı) + 13 fantastik model (`zippo-model.js`), Yardımcı 2, kendini kuran gerçek Toplanti.exe. Harita ek 120, test `ek120.js`.
+- **Açık:** Exe gerçek Windows'ta (GitHub makinesi) kuruldu/açıldı/kaldırıldı; kendini güncelleme ve simgedeki sayı orada denenmedi. İmzasız olduğu için SmartScreen sorar. İki gerçek kişiyle denenmedi.
+**Önceki commit:** Toplantı — telefonda sağa çekip yanıtlama (ek 119) ve sadeleşme (ek 118). Gerçek telefonda denenmedi.
 **Önceki commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
 - **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
 **Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
@@ -15,8 +17,6 @@
 - **Açık:** Fiziksel masada vuruş hassasiyeti kullanıcı kamerasıyla denenmeli. Örnek el görüntüsü ve yapay hareketle test edildi.
 **Önceki commit:** Toplantı — Reddit/X gönderisi ve yorumları sohbet içindeki okuyucuda (`okur.js`), hiçbir önizleme sekme açmıyor, resim büyütme, geri tuşu, kapalı önizleme ve bağlantı kartı da çekerek boyutlanıyor. Harita ek 117, test `okur.js`.
 - **Açık:** Reddit/X verisi burada ağ kapalı olduğu için gerçek siteyle denenmedi (biçim resmî belgelerden, test taklitle). Gerçek telefon denenmedi. Instagram/TikTok/YouTube yorumu yok.
-**Önceki commit:** Dudak — İngilizcede yakın telaffuzlar, cümle içi düzeltmeler ve videodan öğrenilen kişisel eşleşme. Kelimelerim → İngilizce telaffuz. Ölçümler apps/dudak/CLAUDE.md içinde.
-- **Açık:** Türk aksanlı İngilizce kayıtlar sesli. Sessiz testler ayrı İngilizce videolarla. Canlı kullanıcı kamerası denenmedi.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.23.05',d:'23 Aralık 2026',t:'🐉 Oymalı Zippo’lar, profil açıklaması, akıllı yardımcı',items:[
+      ['🔥','Gerçekçi Zippo’lar','23 oymalı model: siyah üstüne altın art deco, kıvrımlı ejder madalyonu, kabartma kartal, güller, büyük dalga… 13 fantastik model: ejderha başı, kraken, samuray, kristal… Rengi, yüzeyi, yazısı senin. Kişiselleştir › Zippo.'],
+      ['🪪','Açıklama ve bağlantılar','Profil kartında “＋ Açıklama ekle” ve “Bağlantı ekle”. Instagram, YouTube ya da istediğin adres; profiline bakan herkes görür.'],
+      ['🎨','Daha ayrıntılı Kişiselleştir','Mesaj balonuna istediğin renk, sıkı ya da ferah mesajlar, profil fotoğrafı şekli. İlk kurulum artık yazı tipini, balonları, çakmağını ve profilini de soruyor.'],
+      ['🤖','Yardımcı gelişti','Birkaç işi birden yapar (“arka planı galaksi yap ve yazıyı büyüt”), “onu ara” deyince kimi dediğini anlar, yazım hatasını düzeltir, yazarken öneri verir, “geri al” ve “bana göre ayarla” der. Ctrl+J.'],
+      ['🖥️','Yeni Windows uygulaması','Kendini kuran, kendi penceresinde açılan gerçek uygulama. Tarayıcı açmaz, okunmamış sayısını simgede gösterir, kendini günceller. Sağ üstteki indir simgesinden.']]},
     {v:'2026.12.23.04',d:'23 Aralık 2026',t:'↩️ Sağa çek, yanıtla',items:[
       ['↩️','Telefonda sağa çekerek yanıt','Bir mesajı sağa çek; ok maviye dönünce bırak, yanıt kutusu açılır. Kendi mesajlarında da olur.'],
       ['💬','Son mesaj görünür kalıyor','Yanıt kutusu açılınca en alttaki mesajın üstünü artık örtmüyor.']]},

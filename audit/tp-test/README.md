@@ -13,6 +13,7 @@
 - `node hava.js <klasör> [kar,yagmur] [--light] [--tel] [--hold]` — kar ve yağmur sahnesi: sohbet görüntüsü, kare süresi, konsol hatası.
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
 - `node perf-tel.js [kar,yagmur|yok] [--sade] [--ui=] [--cpu=4]` — telefonda akıcılık (Pixel 7, işlemci 4× yavaş, 120 mesaj): liste, sohbet açma, boşta, kaydırma, yazma, gönderme → kare/sn, en uzun kare, ana iş yükü. Tek başına çalıştır (paralel koşarsan sayı bozulur); sahne başına ~25 sn.
+- `node ek120.js [bio|kur|ayar|zippo|yardim] [tel] [acik]` — profil açıklaması/bağlantıları (taklit denemesi dahil), 17 adımlı kurulum, balon rengi/aralık, Zippo kodları, Yardımcı'nın 60 cümlesi.
 - `node akici.js` — akıcılık parçaları doğru mu: sahne işçide, tema/gizle-geri gel, işçisiz yedek, gönderince liste baştan kurulmuyor, tepki/düzenleme/yeni mesaj doğru satırda.
 - `node titreme.js [sahne,…] [tel|pc|hepsi]` — dokunulmayan balonlar titriyor mu (4 sn'de yön değişimi).
 - `node onizleme.js [tel] [--png=klasör]` — sosyal medya önizlemesi: taşma, üst üste binme, sürükleyip büyütme, boyun hatırlanması, tam ekran.

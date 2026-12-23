@@ -30,7 +30,10 @@ const Look=(()=>{
     ['nunito','Nunito','Nunito'],['quick','Quicksand','Quicksand'],['grotesk','Space Grotesk','Space Grotesk'],['lora','Lora','Lora'],['playfair','Playfair','Playfair Display'],['mono','JetBrains Mono','JetBrains Mono']];
   const RDS=[['sharp','Keskin'],['soft','Hafif'],['','Normal'],['round','Yuvarlak']];
   const BSS=[['','Dolu'],['soft','Yumuşak'],['line','Çizgili'],['grad','Gradyan'],['glass','Cam'],['3d','Kabarık']];
-  const BBS=[['','Varsayılan'],['acc','Vurgu rengi'],['grad','Gradyan'],['line','Çizgili'],['glass','Cam']];
+  const BBS=[['','Varsayılan'],['acc','Vurgu rengi'],['grad','Gradyan'],['line','Çizgili'],['glass','Cam'],['own','Kendi rengin']];
+  /* 2026-12-23 (kullanıcı: “kişiselleştir daha detaylı olmalı”): balon rengi, mesaj aralığı, profil fotoğrafı şekli */
+  const BCS=[['#2a62da','Mavi'],['#0c7a6b','Turkuaz'],['#1a7a43','Yeşil'],['#b84f14','Turuncu'],['#c23b4b','Kırmızı'],['#b8327a','Pembe'],['#7446d8','Mor'],['#3c4152','Gri'],['#f2c14e','Sarı'],['#f3dce6','Pudra']];
+  const MSS=[['sik','Sıkı'],['','Normal'],['ferah','Ferah']],AVS=[['','Varsayılan'],['daire','Daire'],['kare','Yumuşak kare'],['damla','Damla']];
   const PACKS=[['modern','Modern',{ff:'inter',rd:'',bs:'',bb:''}],['uzay','Uzay',{ff:'geist',rd:'',bs:'grad',bb:'grad',anim:'galaksi',p:'gece',acc:''}],
     ['yumusak','Yumuşak',{ff:'nunito',rd:'round',bs:'soft',bb:'acc',p:'gul',acc:''}],['keskin','Keskin',{ff:'grotesk',rd:'sharp',bs:'line',bb:'line'}],
     ['zarif','Zarif',{ff:'playfair',rd:'soft',bs:'glass',bb:'glass',p:'altin',acc:''}],['neon','Neon',{ff:'outfit',rd:'round',bs:'grad',bb:'grad',anim:'retro',p:'mor',acc:''}],
@@ -62,7 +65,7 @@ const Look=(()=>{
   const isFx=k=>!!k&&FX.some(x=>x[0]===k)&&!!window.LookFX;
   const FZ=[[.9,'Küçük'],[1,'Normal'],[1.1,'Büyük'],[1.2,'Çok büyük']];
   const MODES=[['dark','🌙 Gece'],['light','☀️ Gündüz'],['sun','🌍 Dünyayla eş'],['sys','💻 Cihaza göre']];
-  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.5,fz:1,ff:'',rd:'',bs:'',bb:'',ui:''};
+  const D={p:'gece',acc:'',mode:'dark',br:1,anim:'',loc:null,lang:'tr',as:1,ad:1,ao:1,ab:0,amx:false,rp:.5,fz:1,ff:'',rd:'',bs:'',bb:'',bc:'#2a62da',ms:'',av:'',ui:''};
   let cfg={...D,...(get('toplanti:theme',{})||{})};
   /* v2: imleç takibi varsayılan KAPALI (kullanıcı: “imleç takibi gereksiz, tıklayınca bir şey olsun”) */
   if(!(cfg.v>=2)){cfg.amx=false;cfg.v=2}if(cfg.v<3){if(cfg.ab===3||cfg.ab==null)cfg.ab=0;cfg.v=3;put('toplanti:theme',cfg)}if(cfg.v<4){if(cfg.rp==null||cfg.rp===.72)cfg.rp=.5;cfg.v=4;put('toplanti:theme',cfg)}
@@ -110,7 +113,7 @@ const Look=(()=>{
     {const u=uiOf(),U=UIS.find(x=>x[0]===u);root.dataset.lkUi=u;root.classList.toggle('uk',u!=='md3');root.classList.toggle('uk-ff',!!F);
       if(window.MD){if(MD.get()!==(u==='md3'?'md3':'klasik'))MD.set(u==='md3'?'md3':'klasik')}else root.classList.toggle('md3',u==='md3');
       fontLink('lkuif',U&&U[3]&&!F?'https://fonts.googleapis.com/css2?family='+U[3]+'&display=swap':'')}
-    for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];
+    for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb'],['ms','lkMs'],['av','lkAv']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];{const bc=/^#[0-9a-f]{6}$/i.test(cfg.bc||'')?cfg.bc:D.bc;st.setProperty('--lk-bc',bc);st.setProperty('--lk-bci',lum(bc)>.18?'#0B0C10':'#FFFFFF')}
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
     root.classList.toggle('lk-anim',!!cfg.anim);root.classList.toggle('lk-tel',TEL());if(document.body)bgLayer();root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
   let FXH=null;/* imleç takibi: genelde kapalı (kullanıcı tercihi); takımyıldız ağında fare sahnenin kendisi (bir yıldız olur, noktaları iter) → orada varsayılan açık, ayrı anahtarla kapanır (şikayet: “takımyıldızında mouse arka planı hareket ettirmiyor”) */
@@ -393,12 +396,14 @@ const Look=(()=>{
   const secFont=()=>`<div class="lk-ff">${FONTS.map(([k,n,f])=>`<button type="button" class="lk-f${(cfg.ff||'')===k?' on':''}" data-lk="ff" data-v="${k}" aria-pressed="${(cfg.ff||'')===k}" style="font-family:${pvf(f)}var(--fontT)"><b>Aa</b><span>${n}</span></button>`).join('')}</div>`;
   const secBtn=()=>`<div class="lk-bs">${BSS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.bs||'')===v?' on':''}" data-lk="bs" data-v="${v}" aria-pressed="${(cfg.bs||'')===v}"><span class="btn pri sm" data-bs="${v}">${n}</span></button>`).join('')}</div>`;
   const secBub=()=>`<div class="lk-bs">${BBS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.bb||'')===v?' on':''}" data-lk="bb" data-v="${v}" aria-pressed="${(cfg.bb||'')===v}"><p class="lk-pvb me" data-bb="${v}">${n}</p></button>`).join('')}</div>`;
+  const secBc=()=>`<div class="lk-bcs" role="group" aria-label="Balon rengi">${BCS.map(([v,n])=>`<button type="button" class="zp-d" data-lk="bc" data-v="${v}" aria-pressed="${cfg.bb==='own'&&cfg.bc===v}" aria-label="${n}" data-tip="${n}" style="--c:${v}"></button>`).join('')}<label class="zp-d zp-c" aria-pressed="${cfg.bb==='own'&&!BCS.some(x=>x[0]===cfg.bc)}" data-tip="İstediğin renk"><input type="color" data-lk="bcp" value="${cfg.bc||D.bc}" aria-label="Balon rengini kendin seç"></label></div>`;
+  const secAv=()=>`<div class="lk-bs lk-avs">${AVS.map(([v,n])=>`<button type="button" class="lk-bo${(cfg.av||'')===v?' on':''}" data-lk="av" data-v="${v}" aria-pressed="${(cfg.av||'')===v}"><i class="lk-avp" data-av="${v}" aria-hidden="true">A</i><span>${n}</span></button>`).join('')}</div>`;
   const secSize=()=>`<div class="seg lk-seg">${FZ.map(([v,n])=>`<button type="button" data-lk="fz" data-v="${v}" aria-pressed="${(cfg.fz||1)===v}" style="font-size:${Math.round(13*v)}px">${n}</button>`).join('')}</div>`;
   const secLang=()=>`<div class="seg lk-seg"><button type="button" data-lk="lang" data-v="tr" aria-pressed="${cfg.lang!=='en'}">🇹🇷 Türkçe</button><button type="button" data-lk="lang" data-v="en" aria-pressed="${cfg.lang==='en'}">🇬🇧 English</button></div>`;
   function secTb(){const T=typeof Chat!=='undefined'&&Chat.tb;if(!T)return'';const dk=typeof DKT!=='undefined'?DKT:[];
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
   /* sekmeli, sade düzen (kullanıcı: “her şey çok karmaşık”): bir anda tek sekme, solda/üstte tek canlı önizleme */
-  const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['ap','Arka plan','🌌'],['dg2','Diğer','⚙️']];
+  const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['bl','Mesajlar','💬'],['zp','Zippo','🔥'],['ap','Arka plan','🌌'],['dg2','Diğer','⚙️']];
   let LT=(()=>{try{const v=sessionStorage.getItem('toplanti:lkt')||'st';return v==='ac'?'st':v}catch{return'st'}})();
   const sec=(t,h,body,hw)=>`<section class="lk-s" data-tab="${t}"><h3>${h}</h3>${hw||''}${body}</section>`;
   function paintSet(el){fontPreviews();uiPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set" data-t="${LT}">
@@ -409,7 +414,8 @@ const Look=(()=>{
       ${sec('st','Hazır stiller',secPack(),'<p class="lk-how">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra diğer sekmelerden ince ayar yapabilirsin.</p>')}
       ${sec('rk','Tema',secTheme())}${sec('rk','Gece / gündüz',secMode())}
       ${sec('yz','Yazı tipi',secFont())}${sec('yz','Yazı boyutu',secSize())}
-      ${sec('gr','Köşeler',segOf('rd',RDS))}${sec('gr','Düğme stili',secBtn())}${sec('gr','Mesaj balonun',secBub(),'<p class="lk-how">Sadece senin gönderdiğin mesajlar.</p>')}${window.Zippo?sec('gr','Zippo\'n',Zippo.settingsHTML(),'<p class="lk-how">Herkesten sildiğin mesajları bu çakmak yakar; karşı taraf da senin çakmağını görür. Desenler: game-icons.net (CC BY 3.0).</p>'):''}
+      ${sec('gr','Köşeler',segOf('rd',RDS))}${sec('gr','Düğme stili',secBtn())}${sec('gr','Profil fotoğrafları',secAv())}
+      ${sec('bl','Mesaj balonun',secBub(),'<p class="lk-how">Sadece senin gönderdiğin mesajlar.</p>')}${sec('bl','Balon rengi',secBc())}${sec('bl','Mesaj aralığı',segOf('ms',MSS),'<p class="lk-how">Sıkı: ekrana daha çok mesaj sığar. Ferah: mesajlar arasında daha çok boşluk.</p>')}${window.Zippo?sec('zp','Zippo\'n',Zippo.settingsHTML(),'<p class="lk-how">Herkesten sildiğin mesajları bu çakmak yakar; karşı taraf da senin çakmağını görür. Desenler: game-icons.net (CC BY 3.0).</p>'):''}
       ${sec('ap','Hareketli arka plan',secAnim(1),TEL()?'<p class="lk-how">Telefon akıcı kalsın diye burada sadece sade olanlar çalışır. Kırmızı olanlar bilgisayarda kullanılır.</p>':'<p class="lk-how">Boş bir yere dokun → patlar; <b>basılı tut</b> → enerji dolar, bırakınca büyük patlama.</p>')}
       ${sec('dg2','Parlaklık',secBr(),'<p class="lk-how">Soldaki kare zar zor görünene kadar kaydır. Sol alttaki ☀ düğmesinden de hızlıca ayarlarsın.</p>')}
       ${sec('dg2','Performans',secFps())}${sec('dg2','Dil · Language',secLang())}${sec('dg2','Araç çubukları',secTb())}
@@ -419,14 +425,16 @@ const Look=(()=>{
     $$('.lk-set').forEach(x=>x.dataset.t=v);$$('.lk-nav [data-lk=go]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
     if(!RM())$$(`.lk-main>[data-tab="${v}"]`).forEach((x,i)=>x.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:260,delay:i*45,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'}));
     if(v==='ap')thumbs(w);$('.lk-nav [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:RM()?'auto':'smooth'})}
+  /* renk seçici açıkken ekran yeniden çizilirse seçici kapanır → sadece işaretler güncellenir */
+  function bcMark(t){const w=t.closest('.lk-set,.onb');w?.querySelectorAll('[data-lk=bb]').forEach(b=>{const on=b.dataset.v==='own';b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});w?.querySelectorAll('[data-lk=bc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===cfg.bc)));t.parentElement.setAttribute('aria-pressed',String(!BCS.some(x=>x[0]===cfg.bc)))}
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
-    if(k==='acc'){set({acc:t.value});return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
+    if(k==='acc'){set({acc:t.value});return}if(k==='bcp'){cfg.bc=t.value;cfg.bb='own';save();apply();bcMark(t);return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
     if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();favSnap();return}
     if(k==='bgimg'){bgPick(t.files?.[0]);t.value=''}
     if(k==='aufile'){auFiles(t.files);t.value=''}}
   function onClick(e){const t=e.target.closest('[data-lk]');if(!t||t.tagName==='INPUT')return;const k=t.dataset.lk,v=t.dataset.v;
     if(k==='p')set({p:v,acc:''});else if(k==='acc0')set({acc:''});else if(k==='mode'){set({mode:v});if(v==='sun'&&!cfg.loc)locate()}else if(k==='loc')locate();
-    else if(k==='br0')set({br:1});else if(k==='anim'&&telNo(v)){telMsg();return}else if(k==='anim')set({anim:v,...favRestore(v),...bgZ(v)});else if(k==='fsh'){set({fsh:v});if(v)put('toplanti:fshat',Date.now())}else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb'||k==='ph')set({[k]:v});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o){const q={...o};if(telNo(q.anim))delete q.anim;set({ff:'',rd:'',bs:'',bb:'',...q})}}else if(k==='go'){tabGo(v);return}else if(k==='bfx'){set({bfx:cfg.bfx===false})}else if(k==='amx'){set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});favSnap()}else if(k==='a0'){set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});favSnap()}
+    else if(k==='br0')set({br:1});else if(k==='anim'&&telNo(v)){telMsg();return}else if(k==='anim')set({anim:v,...favRestore(v),...bgZ(v)});else if(k==='fsh'){set({fsh:v});if(v)put('toplanti:fshat',Date.now())}else if(k==='lang')set({lang:v});else if(k==='fz')set({fz:+v});else if(k==='ff'||k==='rd'||k==='bs'||k==='bb'||k==='ph'||k==='ms'||k==='av')set({[k]:v});else if(k==='bc')set({bc:v,bb:'own'});else if(k==='pack'){const o=PACKS.find(x=>x[0]===v)?.[2];if(o){const q={...o};if(telNo(q.anim))delete q.anim;set({ff:'',rd:'',bs:'',bb:'',...q})}}else if(k==='go'){tabGo(v);return}else if(k==='bfx'){set({bfx:cfg.bfx===false})}else if(k==='amx'){set(MXD[cfg.anim]?{['amx_'+cfg.anim]:!mxOn()}:{amx:cfg.amx!==true});favSnap()}else if(k==='a0'){set({as:1,ad:1,ao:1,ab:0,amx:false,rp:.72});favSnap()}
     else if(k==='fav')favToggle(v);
     else if(k==='rnd'){const all0=[...(window.LookFX?FX:[]),...ANIM.slice(1)].filter(x=>!telNo(x[0])),fv=all0.filter(x=>favs().includes(x[0])),all=fv.length>1?fv:all0,pick=a=>a[Math.floor(Math.random()*a.length)];let a;do a=pick(all)[0];while(a===cfg.anim&&all.length>1);set({anim:a,p:pick(PRE)[0],acc:'',...favRestore(a),...bgZ(a)})}else if(k==='ui'||k==='md')set({ui:v});else if(k==='onb')onboard(true);else if(k==='news')window.News?.open(true);
     else if(k==='bgx'){try{localStorage.removeItem('toplanti:bgimg')}catch{}set(cfg.anim==='foto'?{anim:''}:{})}else if(k==='au')auStart(v);else if(k==='au0')auStop();else if(k==='aup'){if(AU.el){AU.el.paused?AU.el.play().catch(()=>{}):AU.el.pause()}}else if(k==='fps'){set({fps:!cfg.fps});fpsOn(!!cfg.fps)}}
@@ -439,7 +447,7 @@ const Look=(()=>{
   document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const w=e.target.closest?.('.lk-set .lk-aw,.onb .lk-aw,.lk-cbg .lk-aw');if(w){e.preventDefault();favToggle(w.dataset.fk)}}});
 
   /* ── ilk açılış: oyun tarzı kurulum ── */
-  const OB={i:0,d:1,noName:false};
+  const OB={i:0,d:1,noName:false,quick:false};
   /* adımlar: [başlık, açıklama, tür, simge]. Giriş yapmış ve adı olan kullanıcıda “ad” adımı atlanır. */
   /* 2026-12-12 (kullanıcı: “ilk açılış ekranında ayarlar yaptırt, ayarlara bir daha hiç gitmesine gerek kalmasın”): kurulum görünüşe ek olarak
      arayüz stili, ses (mikrofon testi + gürültü), kamera, bildirimler ve ana ekranı da sorar. Her adım tek karar; Atla her yerde var. */
@@ -448,16 +456,23 @@ const Look=(()=>{
     ['Arayüz','Uygulamanın genel görünüşü. En sade olanı Material.','ui','🖥️'],
     ['Tarzını seç','Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir.','pack','✨'],
     ['Renk ve ışık','Tema rengini ve gece/gündüz seç. “Dünyayla eş”: hava kararınca ekran da kararır.','theme','🎨'],
+    ['Yazı','Yazı tipini ve boyutunu seç — yukarıda hemen görürsün.','yazi','🔤'],
+    ['Köşeler ve düğmeler','Keskin mi, yumuşak mı? Düğmelerin ve profil fotoğraflarının biçimi de burada.','sekil','🧩'],
+    ['Mesajların','Gönderdiğin balonların biçimi, rengi ve mesajların sıklığı.','balon','💬'],
     ['Arka plan','Sohbetlerinin arkasında hareketli bir sahne. Dokun, basılı tut — sahne tepki verir.','anim','🌌'],
-    ['Parlaklık ve yazı','Soldaki kare zar zor görünene kadar kaydır. Yazı boyutunu da buradan seç.','br','☀️'],
+    ['Parlaklık','Soldaki kare zar zor görünene kadar kaydır.','br','☀️'],
     ['Sesin','Mikrofonunu seç ve konuş: çubuk oynuyorsa duyuluyorsun. Gürültü engelleme arkadaki sesleri siler.','ses','🎙️'],
     ['Kameran','Görüşmede seni böyle görecekler.','kam','📷'],
     ['Bildirimler','Biri arayınca ya da yazınca haberin olsun — uygulama kapalıyken de.','bil','🔔'],
     ['Ana ekran','Ana ekranda neler olsun? Sade kalsın istersen hepsini kapalı bırak.','ana','🏠'],
-    ['Hazırsın!','Hepsi ayarlandı. Bir şeyi değiştirmek istersen ⚙ Ayarlar’da duruyor.','done','🎉']];
+    ['Zippo’n','Herkesten sildiğin mesajları bu çakmak yakar; arkadaşların da senin çakmağını görür.','zp','🔥'],
+    ['Profilin','Kendinden kısaca bahset, istersen Instagram, YouTube gibi bağlantılarını ekle. Profiline bakan herkes görür.','prof','🪪'],
+    ['Hazırsın!','Değiştirmek istersen hepsi ⚙ Ayarlar’da. Bir şey yaptırmak istersen Yardımcı’ya yaz: “arka planı yağmurlu yap” gibi.','done','🎉']];
   /* telefonda Sade görünümde hareketli arka plan gösterilmez (people.css) → o adımı sorma */
   const phSade=()=>matchMedia('(max-width:760px)').matches&&!document.documentElement.classList.contains('ph-z');
-  const SS=()=>STEPS0.filter(x=>!(x[2]==='name'&&OB.noName)&&!(x[2]==='anim'&&phSade()));
+  const SS=()=>STEPS0.filter(x=>!(x[2]==='name'&&OB.noName)&&!(x[2]==='anim'&&phSade())&&!(x[2]==='zp'&&!window.Zippo)&&!(x[2]==='prof'&&!window.Bio)&&!(OB.quick&&!QK.includes(x[2])));
+  /* “Hızlı kurulum”: sadece olmazsa olmazlar */
+  const QK=['hi','name','theme','ses','bil','done'];
   const STEPS={get length(){return SS().length}};
   const FE=[['🎥','Görüntülü görüşme','Bağlantıyla, hesapsız da'],['💬','Sohbet ve gruplar','Sesli mesaj, GIF, anket'],['🎮','Oyunlar','Görüşmede ya da tek başına'],['🧩','Widget’lar','Ana ekranı kendin diz']];
   /* ── kurulumun cihaz adımları (2026-12-12): ayarlar index.html'deki S'ye (window.tpCfg) yazılır ── */
@@ -503,18 +518,26 @@ const Look=(()=>{
   let BW='';function beepWav(){if(BW)return BW;const sr=22050,n=sr/4|0,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
     w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
     for(let i=0;i<n;i++){const e=Math.min(1,i/400,(n-i)/1500);v.setInt16(44+i*2,Math.sin(i/sr*2*Math.PI*660)*9000*e,true)}let s='';for(const x of b)s+=String.fromCharCode(x);return BW=btoa(s)}
-  function onbPaint(){const bg=$('.onb');if(!bg)return;const L=SS(),[t,d,k,ic]=L[OB.i],nm=String(get('toplanti:name','')||''),last=OB.i===L.length-1;
+  const stage=()=>`<div class="onb-stage st">${secPrev(1)}</div>`;
+  function onbPaint(){const bg=$('.onb');if(!bg)return;const pk=bg.dataset.k,sc0=$('.onb-c',bg)?.scrollTop||0;const L=SS(),[t,d,k,ic]=L[OB.i],nm=String(get('toplanti:name','')||''),last=OB.i===L.length-1;
     const body=k==='hi'?`<ul class="onb-fe">${FE.map(([e,n,x])=>`<li><b aria-hidden="true">${e}</b><span>${n}<small>${x}</small></span></li>`).join('')}</ul>`
       :k==='name'?`<input class="in onb-in" maxlength="40" placeholder="Adın" aria-label="Adın" value="${esc(nm)}" autocomplete="name">`
       :k==='ui'?secUI()+mini():k==='pack'?secPack()+mini():k==='theme'?secTheme()+`<div class="onb-sp"></div>`+secMode()+mini():k==='anim'?`<div class="onb-stage">${secPrev(1)}</div>${secAnim()}`
+      :k==='yazi'?stage()+secFont()+`<div class="onb-sp"></div><b class="lk-sub">Yazı boyutu</b>`+secSize()
+      :k==='sekil'?stage()+`<b class="lk-sub">Köşeler</b>`+segOf('rd',RDS)+`<b class="lk-sub">Düğmeler</b>`+secBtn()+`<b class="lk-sub">Profil fotoğrafları</b>`+secAv()
+      :k==='balon'?stage()+secBub()+`<b class="lk-sub">Balon rengi</b>`+secBc()+`<b class="lk-sub">Mesaj aralığı</b>`+segOf('ms',MSS)
+      :k==='zp'?Zippo.settingsHTML():k==='prof'?Bio.editHTML()
       :k==='ses'?obSes():k==='kam'?obKam():k==='bil'?obBil():k==='ana'?obAna()
-      :k==='done'?`<div class="onb-stage">${secPrev(1)}</div>`:secBr()+`<div class="onb-sp"></div><b class="lk-sub">Yazı boyutu</b>`+secSize()+mini();
+      :k==='done'?`<div class="onb-stage">${secPrev(1)}</div>`:secBr()+mini();
     bg.classList.remove('peek');bg.dataset.k=k;const cd=$('.onb-c',bg),h0=cd.offsetHeight;
     cd.innerHTML=`<div class="onb-top"><div class="onb-dots">${L.map((_,i)=>`<i class="${i===OB.i?'on':i<OB.i?'ok':''}"></i>`).join('')}</div><small class="onb-n">${OB.i+1}/${L.length}</small></div>
       <div class="onb-hd" style="--dx:${OB.d*28}px"><span class="onb-ic" aria-hidden="true">${ic}</span><div><h2>${k==='done'&&nm?`Hazırsın, ${esc(nm.split(/\s+/)[0])}!`:t}</h2><p>${k==='anim'&&TEL()?'Sohbetlerinin arkasında sade bir hareket. Kırmızı olanlar bilgisayarda çalışır.':d}</p></div></div><div class="onb-b" style="--dx:${OB.d*28}px">${body}</div>
-      <div class="onb-f">${last?'':'<button type="button" class="lnk" data-ob="skip">Atla</button>'}${k==='anim'?'<button type="button" class="lnk" data-ob="peek">👁 Önizle</button>':''}<span></span>${OB.i?'<button type="button" class="btn sec" data-ob="back">Geri</button>':''}<button type="button" class="btn pri" data-ob="next">${k==='hi'?'Başlayalım':last?'Hadi başla':'İleri'}</button></div>`;
+      <div class="onb-f">${last?'':'<button type="button" class="lnk" data-ob="skip">Atla</button>'}${k==='anim'?'<button type="button" class="lnk" data-ob="peek">👁 Önizle</button>':''}${k==='hi'?'<button type="button" class="lnk" data-ob="quick">Hızlı kurulum</button>':''}<span></span>${OB.i?'<button type="button" class="btn sec" data-ob="back">Geri</button>':''}<button type="button" class="btn pri" data-ob="next">${k==='hi'?'Başlayalım':last?'Hadi başla':'İleri'}</button></div>`;
     /* kartın boyu adımdan adıma zıplamasın (telefonda alta yapışık: üst kenarı sıçrıyordu) → eski boydan yenisine yumuşak geçiş */
     const h1=cd.offsetHeight;if(!RM()&&h0&&Math.abs(h1-h0)>4){cd.getAnimations().forEach(a=>{if(a.id==='obh')a.cancel()});const a=cd.animate([{height:h0+'px'},{height:h1+'px'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});a.id='obh'}
+    /* aynı adımda seçim yapınca liste başa sarmasın, adım canlandırması yeniden oynamasın */
+    if(pk===k){cd.scrollTop=sc0;$$('.onb-hd,.onb-b',bg).forEach(x=>x.style.animation='none')}else cd.scrollTop=0;
+    if(k==='zp')try{Zippo.wire(bg)}catch(e){console.warn('zippo',e)}if(k==='prof')Bio.wire(bg);
     thumbs(bg);obMedia(k);const inp=$('.onb-in',bg);if(inp){setTimeout(()=>inp.focus(),60);inp.onkeydown=e=>{if(e.key==='Enter')$('[data-ob=next]',bg).click()}}
     if(!RM()){$$('.onb-fe li',bg).forEach((e,i)=>e.animate([{opacity:0,translate:'0 12px',scale:.96},{opacity:1,translate:'0 0',scale:1}],{duration:420,delay:180+i*80,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'backwards'}));
       if(k==='done')confetti(bg)}}
@@ -526,12 +549,14 @@ const Look=(()=>{
   /* toplanti:onb 2 = yeni kurulum görüldü. 1 (eski kurulumu görmüş) → yeni adımlar için bir kez daha (testlerde/otomasyonda değil) */
   function onboard(force){if($('.onb'))return;const ov=+get('toplanti:onb',0)||0;if(!force&&(ov>=2||ov===1&&navigator.webdriver))return;
     if(!force&&window.Intro&&Intro.on){addEventListener('intro-done',()=>setTimeout(()=>onboard(),500),{once:true});return} /* önce Lumen açılışı biter */if(!force&&typeof Trailer!=='undefined'&&(Trailer.pending||Trailer.on)){setTimeout(()=>onboard(),1200);return} /* yeni kullanıcı: önce tanıtım filmi */OB.i=0;
-    OB.noName=!force&&typeof People!=='undefined'&&!!People.me?.n;OB.d=1;OB.pet=false;
+    OB.noName=!force&&typeof People!=='undefined'&&!!People.me?.n;OB.d=1;OB.pet=false;OB.quick=false;
     const bg=document.createElement('div');bg.className='onb';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Kişiselleştir');
     bg.innerHTML='<div class="onb-c"></div>';document.body.append(bg);onbPaint();
     bg.addEventListener('change',e=>{const s=e.target.closest('select[data-obd]');if(s)obPick(s)});
     bg.addEventListener('click',e=>{if(bg.classList.contains('peek')){bg.classList.remove('peek');return}const x=e.target.closest('[data-obx]');if(x){obAct(x);return}const b=e.target.closest('[data-ob]');if(!b)return;const a=b.dataset.ob;
       if(a==='peek'){bg.classList.add('peek');return}
+      if(a==='quick'){OB.quick=true;OB.d=1;OB.i=1;onbPaint();return}
+      if(SS()[OB.i][2]==='prof'){const v=Bio.read(bg);if(!v){if(a==='next')return}else if(!Bio.same(v,Bio.mine()))Bio.save(v)}
       if(SS()[OB.i][2]==='name'){const v=($('.onb-in',bg)?.value||'').trim();if(v){put('toplanti:name',v);try{C.name=v}catch{}}}
       if(a==='back'){OB.d=-1;OB.i=Math.max(0,OB.i-1);onbPaint();return}
       if(a==='next'&&OB.i<STEPS.length-1){OB.d=1;OB.i++;onbPaint();return}
@@ -544,5 +569,5 @@ const Look=(()=>{
   function reload(){cfg={...D,...(get('toplanti:theme',{})||{})};apply();if($('.lk-set'))paintSet($('.lk-set'))}
   /* sadece arka plan modu (zen.js): arka plan kapalıysa geçici galaksi — kayıtlı ayar değişmez */
   let ZK;function zen(on){if(on){if(curA())return;ZK=[OVR];OVR={...(OVR||{}),anim:TEL()?'aurora':'galaksi'};apply()}else if(ZK){OVR=ZK[0];ZK=null;apply()}}
-  return{lay:layoutFX,zen,FX,apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
+  return{lay:layoutFX,zen,FX,apply,set,reload,get cfg(){return cfg},auStop,settings:paintSet,onboard,sunEl,PRE,ANIM,L:{FONTS,UIS,PACKS,FZ,RDS,MODES},chatBg,chatBgSheet,chatBgOf:c=>cbgMap()[c]||null}})();
 window.Look=Look;

@@ -13942,5 +13942,81 @@
     "fix": "Liste altta kalıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-23T20:27:13+03:00",
+  "change": "Toplantı: profiline açıklama ve bağlantı ekleyebiliyorsun; Zippo’lar oymalı ve kabartma desenlerle baştan çizildi; Kişiselleştir ve ilk kurulum ayrıntılandı; Yardımcı daha çok şey anlıyor; Windows için kendini kuran gerçek uygulama.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Profilde açıklama ve bağlantı alanı yoktu",
+    "fix": "“＋ Açıklama ekle” ve “＋ Bağlantı ekle” düğmeleri geldi; profiline bakan görür"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ayarlar › Hesap’taki “Profili düzenle” hiçbir şey yapmıyordu",
+    "fix": "Düğme düzeltildi"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Zippo’lar boş metale tek simge gibi duruyordu",
+    "fix": "23 oymalı model: desen kapaktan gövdeye boydan boya; ayrıca kendi şekli olan 13 fantastik model"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "İlk kurulum yüzeyseldi",
+    "fix": "Yazı, şekil, mesaj balonu, Zippo ve profil adımları eklendi; acelesi olana hızlı kurulum"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Yardımcı arkadaşlarla birebir sohbetlerdeki okunmamış mesajları saymıyordu",
+    "fix": "Artık hepsini sayıyor ve arıyor; birkaç işi birden yapıyor, yazım hatasını anlıyor"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "orta",
+    "status": "fixed",
+    "text": "Windows dosyası kısayol gibi davranıyordu",
+    "fix": "Kendini kuran, kendi penceresinde açılan gerçek uygulama"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Windows uygulaması imzasız: ilk açılışta mavi uyarı çıkar (Ek bilgi → Yine de çalıştır)"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Uygulamanın kendini güncellemesi ve simgedeki okunmamış sayısı gerçek Windows’ta denenmedi"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "İlk açılışta ağır dosya ve büyük sayfa uyarısı sürüyor"
+   }
+  ]
  }
 ]

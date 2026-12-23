@@ -195,7 +195,7 @@ const People=(()=>{
     Chat.rooms().forEach(r=>Chat.forget(r.c));for(const k of ['toplanti:rooms','toplanti:csync','toplanti:cseen','toplanti:cpend','toplanti:gone','toplanti:dmhide'])try{localStorage.removeItem(k)}catch{}ST.cset=null}
   function startUser(u){acctCheck(u.uid);Chat.setMe(u.uid);paint();setTimeout(askPerm,3500);
     Chat.db().then(f=>{clStart(f,u);
-      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();if(ST.me&&!ST.stmS){ST.stmS=1;setTimeout(()=>window.Steam?.sync?.(),2500)}
+      ST.un.push(users(f).doc(u.uid).onSnapshot(d=>{if(d.metadata.fromCache&&!d.exists)return;ST.me=d.exists?norm(d.data()):null;if(ST.me){const lb=lsg('toplanti:mynb');if(lb&&typeof lb==='object'){if(!ST.me.nc&&/^#[0-9a-f]{6}$/i.test(lb.nc||''))ST.me.nc=lb.nc.toLowerCase();if(!ST.me.bd&&/^\d\d-\d\d$/.test(lb.bd||''))ST.me.bd=lb.bd}}ST.meOk=true;syncNt();if(ST.me&&!ST.stmS){ST.stmS=1;setTimeout(()=>{window.Steam?.sync?.();window.Bio?.sync()},2500)}
         if(ST.me){ST.prof.set(u.uid,ST.me);if(C.name!==ST.me.n){C.name=ST.me.n;lss('toplanti:name',C.name)}}
         else if(!$('.pf'))profileSheet(true);
         paint();Chat.refresh?.()},e=>console.warn('profil',e)));
@@ -286,13 +286,14 @@ const People=(()=>{
     const bg=document.createElement('div');bg.className='pcard-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',n+' profili');
     /* 2026-12-22 (kullanıcı: “profildeki simgeler aşırı basit, WhatsApp'taki gibi, daha kompakt”): üstte foto+ad, simge düğmeler, altında simgeli satırlar */
     const R=(k,icn,t,sub='',c='')=>`<button type="button" class="gi-r ${c}" data-pc="${k}"><span class="gi-e" aria-hidden="true">${icn}</span><span class="gi-x"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span></button>`,T=k=>Chat.ti(k),bl=!mine&&isBlk(u);
-    bg.innerHTML=`<div class="pcard pc2"><button class="sd-x pc-x" data-pc="x" aria-label="Kapat">${ic('x')}</button>${avatar(n,u,u)}<h2${colOf(u)?` style="color:${colOf(u)}"`:''}>${esc(n)}</h2>${p?.h||st?`<p class="pc-l">${p?.h?`<span class="pc-h">@${esc(p.hd||p.h)}</span>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}</p>`:''}${!mine&&!p&&!st?'<p class="pc-l"><span class="pc-s">Henüz profili yok</span></p>':''}
-      ${mine||fr?`<div class="gi-q pc-q">${mine?`<button type="button" data-pc="edit">${T('edit')}Düzenle</button><button type="button" data-pc="mst">${T('clock')}Durum</button><button type="button" data-pc="mlink">${T('link')}Bağlantım</button>`:`<button type="button" data-pc="dm">${ic('chat')}Mesaj</button><button type="button" data-pc="voice">${T('phone')}Sesli</button><button type="button" data-pc="vcall">${T('video')}Görüntülü</button>`}</div>`:''}
-      <div class="pc-r">${bdOf(u)?`<div class="gi-r pc-bdr${bdToday(u)?' on':''}"><span class="gi-e" aria-hidden="true">${T('cal')}</span><span class="gi-x"><b>${bdToday(u)?'Bugün doğum günü!':bdTxt(bdOf(u))}</b><small>Doğum günü</small></span></div>`:''}${fr&&!mine?R('media',T('img'),'Medya, bağlantılar ve dosyalar'):''}${fr||mine?R('steam',T('game'),'Steam profili ve başarımlar','','pc-stm" hidden data-x="'):''}
+    bg.innerHTML=`<div class="pcard pc2"><button class="sd-x pc-x" data-pc="x" aria-label="Kapat">${ic('x')}</button>${avatar(n,u,u)}<h2${colOf(u)?` style="color:${colOf(u)}"`:''}>${esc(n)}</h2>${p?.h||st?`<p class="pc-l">${p?.h?`<span class="pc-h">@${esc(p.hd||p.h)}</span>`:''}${st?`<span class="pc-s${p?.gm&&(mine||online(u))?' gm':''}">${esc(st)}</span>`:''}</p>`:''}${!mine&&!p&&!st?'<p class="pc-l"><span class="pc-s">Henüz profili yok</span></p>':''}<div class="pc-bio"></div>
+      ${mine||fr?`<div class="gi-q pc-q">${mine?`<button type="button" data-pc="edit">${T('edit')}Düzenle</button><button type="button" data-pc="mst">${T('clock')}Durum</button><button type="button" data-pc="mlink">${T('link')}Davet et</button>`:`<button type="button" data-pc="dm">${ic('chat')}Mesaj</button><button type="button" data-pc="voice">${T('phone')}Sesli</button><button type="button" data-pc="vcall">${T('video')}Görüntülü</button>`}</div>`:''}
+      <div class="pc-r"><div class="pc-lks"></div>${bdOf(u)?`<div class="gi-r pc-bdr${bdToday(u)?' on':''}"><span class="gi-e" aria-hidden="true">${T('cal')}</span><span class="gi-x"><b>${bdToday(u)?'Bugün doğum günü!':bdTxt(bdOf(u))}</b><small>Doğum günü</small></span></div>`:''}${fr&&!mine?R('media',T('img'),'Medya, bağlantılar ve dosyalar'):''}${fr||mine?R('steam',T('game'),'Steam profili ve başarımlar','','pc-stm" hidden data-x="'):''}
       ${gc?gkd?R('unkick',T('unlock'),'Gruba geri al'):R('kick',T('out'),'Gruptan at','','dan'):''}${mine?'':bl?R('unblk',T('ban'),'Engeli kaldır','Bu kişiyi engelledin'):R('blk',T('ban'),'Engelle','','dan')}</div></div>`;
     document.body.append(bg);let smId='';if(fr||mine)steamOf(u).then(v=>{const b=$('.pc-stm',bg);if(v&&b){smId=v;b.hidden=false}});if(!RM()){$('.pcard',bg).animate([{opacity:0,scale:.86},{opacity:1,scale:1}],{duration:340,easing:'cubic-bezier(.2,1.25,.35,1)'});bg.animate([{opacity:0},{opacity:1}],{duration:200})}
     const close=()=>{document.removeEventListener('keydown',kd,true);if(RM()){bg.remove();return}bg.style.pointerEvents='none';$('.pcard',bg).animate([{opacity:1,scale:1},{opacity:0,scale:.92}],{duration:160,fill:'forwards'});bg.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});setTimeout(()=>bg.remove(),190)};
     const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+    window.Bio?.card(bg,u,mine,f=>{close();if(!ST.me)profileSheet(true);else profileSheet(false,f)});
     let barm=0,karm=0;bg.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b?.dataset.pc==='kick'&&!karm){karm=1;const lb=b.querySelector('b');lb.textContent='Emin misin? Dokun: gruptan at';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){karm=0;lb.textContent='Gruptan at';b.classList.remove('arm')}},4000);return}
       if(b?.dataset.pc==='kick'){close();Chat.kick(u,n,true,gc);return}if(b?.dataset.pc==='unkick'){close();Chat.kick(u,n,false,gc);return}if(b?.dataset.pc==='blk'&&!barm){barm=1;const lb=b.querySelector('b');lb.textContent='Emin misin? Dokun: engelle';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){barm=0;lb.textContent='Engelle';b.classList.remove('arm')}},4000);return}
       if(e.target===bg||b)close();if(!b)return;const a=b.dataset.pc;if(a==='blk'){block(u,n);return}if(a==='unblk'){unblock(u);return}
@@ -433,7 +434,7 @@ const People=(()=>{
   async function shrink(file){const bm=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null);if(!bm)throw new Error('Bu fotoğraf açılamadı.');
     const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),s=Math.min(bm.width,bm.height);x.drawImage(bm,(bm.width-s)/2,(bm.height-s)/2,s,s,0,0,S,S);bm.close?.();
     let q=.86,d=c.toDataURL('image/jpeg',q);while(d.length>110000&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}return d}
-  function profileSheet(first){if(!ST.user)return;$('.sh-bg')?.remove();const m=ST.me||{n:ST.user.displayName||'',h:'',ph:ST.user.photoURL?String(ST.user.photoURL).replace(/=s\d+(-c)?$/,'=s256-c'):''};
+  function profileSheet(first,fo=''){if(!ST.user)return;$('.sh-bg')?.remove();const m=ST.me||{n:ST.user.displayName||'',h:'',ph:ST.user.photoURL?String(ST.user.photoURL).replace(/=s\d+(-c)?$/,'=s256-c'):''};
     const D={ph:m.ph,ok:!!m.h,h:m.h,nc:(m.nc||'').toLowerCase()};const bg=document.createElement('div');bg.className='sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Profil');
     bg.innerHTML=`<div class="sh pf"><div class="sh-h"><h2>${first?'Profilini oluştur':'Profilin'}</h2><button class="sd-x" data-pf="x" aria-label="Kapat">${ic('x')}</button></div>
       <div class="sh-b">${first?'<p class="pf-in">Arkadaşların seni bu adla ve fotoğrafla görür.</p>':''}
@@ -442,11 +443,13 @@ const People=(()=>{
         <label class="lb" for="pfN">Adın</label><input class="in" id="pfN" maxlength="40" autocomplete="name" placeholder="Adın" value="${esc(m.n)}">
         <label class="lb" for="pfH">Kullanıcı adın</label><div class="pf-h"><span aria-hidden="true">@</span><input class="in" id="pfH" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullanici.adi" value="${esc(m.hd||m.h||'')}"></div>
         <p class="hint" id="pfHH" role="status">Arkadaşların seni bu adla bulur.</p>
+        ${window.Bio?Bio.editHTML():''}
         <span class="lb" id="pfCl">Sohbette adının rengi</span><div class="pf-cl" role="radiogroup" aria-labelledby="pfCl">${['',...NCOL].map(c=>`<button type="button" role="radio" aria-checked="${(m.nc||'')===c}" data-nc="${c}" aria-label="${c?'Renk '+c:'Otomatik'}" title="${c?'':'Otomatik'}"${c?` style="--c:${c}"`:' class="auto"'}></button>`).join('')}</div>
         <span class="lb" id="pfBdL">Doğum günün <small>· isteğe bağlı, arkadaşların o gün görür</small></span><div class="pf-bd" role="group" aria-labelledby="pfBdL"><select class="in" id="pfBdD" aria-label="Gün"><option value="">Gün</option>${Array.from({length:31},(_,i)=>`<option${+String(m.bd||'').slice(3)===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select class="in" id="pfBdM" aria-label="Ay"><option value="">Ay</option>${AYLAR.map((a,i)=>`<option value="${i+1}"${+String(m.bd||'').slice(0,2)===i+1?' selected':''}>${a}</option>`).join('')}</select></div>
         <button class="btn pri pf-go" data-pf="save">${first?'Başla':'Kaydet'}</button><p class="msg err" id="pfE" role="alert"></p>
         ${first?'':`<div class="pf-out"><span>${esc(ST.user.email||'')}</span><button class="lnk" data-pf="out">${pi('key')}Çıkış yap</button></div>`}</div></div>`;
-    document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,scale:.96,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
+    let Bio0=window.Bio?.mine();document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,scale:.96,translate:'0 10px'},{opacity:1,scale:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
+    window.Bio?.wire(bg);if(!first&&window.Bio)Bio.of(me()).then(v=>{const E=$('.bio-e',bg);if(E&&!Bio.same(v,Bio0)&&Bio.same(Bio.read(bg)||{},Bio0)){Bio0=v;E.outerHTML=Bio.editHTML(v);Bio.wire(bg)}});
     const nI=$('#pfN'),hI=$('#pfH'),hh=$('#pfHH'),fi=$('input[type=file]',bg),err=$('#pfE');
     const face=()=>{$('.pf-av',bg).innerHTML=D.ph?`<img src="${esc(D.ph)}" alt="">`:avatar(nI.value||'?',me());$('.pf-rm',bg).hidden=!D.ph};face();
     let ht=0;const check=()=>{const v=hI.value.trim().toLowerCase();clearTimeout(ht);D.ok=false;hh.className='hint';
@@ -468,17 +471,18 @@ const People=(()=>{
         const bdD=+$('#pfBdD',bg).value,bdM=+$('#pfBdM',bg).value;if(!!bdD!==!!bdM){err.textContent='Doğum günü için hem günü hem ayı seç (ya da ikisini de boş bırak).';return}
         if(bdD&&new Date(2024,bdM-1,bdD).getMonth()!==bdM-1){err.textContent=`${AYLAR[bdM-1]} ayında ${bdD} yok.`;return}
         const bd=bdD?String(bdM).padStart(2,'0')+'-'+String(bdD).padStart(2,'0'):'';
+        const bio=window.Bio?.read(bg);if(bio===null)return;
         b.disabled=true;b.textContent='Kaydediliyor…';
         try{const f=await Chat.db(),U=users(f).doc(me()),old=ST.me?.h||'',ts=FSV().serverTimestamp();
           const base={n,h,hd,ph:D.ph||'',on:ts,...(ST.me?{}:{at:ts})},nb={nc:(D.nc||'').toLowerCase(),bd};let local=false;
           const commit=x=>{const bt=f.batch();if(h!==old){bt.set(f.collection('toplanti_handles').doc(h),{u:me()});if(old)bt.delete(f.collection('toplanti_handles').doc(old))}bt.set(U,x,{merge:true});return bt.commit()};
           /* sunucudaki kural nc/bd'yi henüz tanımıyorsa (docs/firestore.rules yayınlanmadıysa) izin hatası gelir → onlarsız kaydet, renk/doğum günü bu cihazda kalsın */
           try{await commit({...base,...nb})}catch(e1){if(e1.code!=='permission-denied')throw e1;await commit(base);local=!!(nb.nc||nb.bd)}
-          lss('toplanti:mynb',local?nb:null);if(ST.me)Object.assign(ST.me,nb);Chat.refresh?.();
+          lss('toplanti:mynb',local?nb:null);if(bio&&!Bio.same(bio,Bio0))Bio.save(bio).then(ok=>{if(!ok)toast('Açıklama şimdilik bu cihazda — internet gelince gönderilir')});if(ST.me)Object.assign(ST.me,nb);Chat.refresh?.();
           C.name=n;lss('toplanti:name',n);outAnim(bg);toast(first?`Hoş geldin ${n}! Arkadaşlarını kullanıcı adıyla ekle.`:local?'Profil kaydedildi · ad rengi ve doğum günü şimdilik sadece bu cihazda':'Profil kaydedildi');if(first){ST.tab='friends';lss('toplanti:tab','friends');paint()}}
         catch(er){console.warn(er);b.disabled=false;b.textContent=first?'Başla':'Kaydet';err.textContent=er.code==='permission-denied'?(h!==(ST.me?.h||'')&&!D.ok?`@${h} alınmış. Başka bir kullanıcı adı dene.`:'Sunucu kaydı kabul etmedi. Biraz sonra tekrar dene.'):'Kaydedilemedi. İnternetini kontrol et.'}}});
     hI.addEventListener('keydown',e=>{if(e.key==='Enter')$('[data-pf=save]',bg).click()});nI.addEventListener('keydown',e=>{if(e.key==='Enter')hI.focus()});
-    setTimeout(()=>(m.n?hI:nI).focus(),60)}
+    setTimeout(()=>{if(fo==='b'){const t=$('.bio-b',bg);t.focus();t.setSelectionRange(t.value.length,t.value.length)}else if(fo==='l')$('.bio-add',bg).click();else(m.n?hI:nI).focus();if(fo)$('.bio-e',bg).scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})},60)}
 
   /* ── yeni grup / gruba arkadaş ekle ── */
   function okFriends(){return[...ST.friends].filter(([,v])=>v.s==='ok').map(([u])=>u).sort((a,b)=>(nameOf(a)||'').localeCompare(nameOf(b)||'','tr'))}
@@ -769,11 +773,11 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     else if(a==='cancel')drop(u,'İstek geri alındı');
     else if(a==='signin')signIn();
     else if(a==='apout')signOut();else if(a==='apre')location.reload();else if(a==='apok'||a==='apno')apDo(u,a==='apok',b);else if(a==='apusers')apUsers();else if(a==='apclose'){AP.uo=false;apHome()}else if(a==='apkick')apKick(u,b.dataset.n,b);else if(a==='apunkick'){const K=new Map(lsg('toplanti:kicked',[]));K.delete(u);lss('toplanti:kicked',[...K]);toast('Geri alındı — yeniden istek bırakırsa onaylayabilirsin');apHome()}
-    else if(a==='prof'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else go('ayarlar/hes')}
+    else if(a==='prof'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else if(b.closest('.st-me')){Chat.closePop?.();profileSheet(false)}else go('ayarlar/hes')}
     else if(a==='me'){if(!ST.user)signIn();else if(!ST.me)profileSheet(true);else stMenu(b)}
     else if(a==='st')setSt(b.dataset.s||'');
     else if(a==='gms')gameSheet();
-    else if(a==='prof'){Chat.closePop?.();profileSheet(false)}
+    else if(a==='bio'){Chat.closePop?.();profileSheet(false,b.dataset.f)}
     else if(a==='group')groupSheet();
     else if(a==='favs'){Chat.closePop();setTimeout(()=>Fav.sheet(),60)}
     else if(a==='saved'){Chat.closePop();setTimeout(()=>Chat.saved?.(),60)}
@@ -816,10 +820,14 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     document.addEventListener('click',e=>{const r=e.target.closest?.('.sb-r');if(r&&r._lp&&Date.now()-r._lp<800){e.preventDefault();e.stopPropagation();r._lp=0}},true)}
   /* çevrimiçi göstergesi kendiliğinden eskisin */
   setInterval(()=>{if(ST.friends.size)paint()},60e3);
-  Chat.onChange=paint;
+  /* Windows uygulaması: görev çubuğu simgesinde okunmamış sayısı (tools/toplanti-exe badge.go; sayı `q` alanında) */
+  /* okunmamışı olan sohbetler: gruplar + arkadaşlarla birebir (birebirler Chat.rooms'ta olmayabilir) */
+  const unreads=()=>[...Chat.rooms().filter(r=>!r.c.startsWith('dm:')).map(r=>Chat.peek(r.c)),...(ST.user?okFriends().map(u=>Chat.peek(dmKey(u))).filter(x=>x.last&&!dmHidden(x)):[])].filter(x=>x.unread);
+  let nbT=0,nbN=-1;const nBadge=()=>{if(typeof window.tpNative!=='function')return;clearTimeout(nbT);nbT=setTimeout(()=>{let n=0;try{for(const x of unreads())if(!Chat.muted(x.key))n+=x.unread}catch{return}if(n===nbN)return;nbN=n;try{Promise.resolve(window.tpNative(JSON.stringify({t:'badge',q:n}))).catch(()=>{})}catch{}},400)};
+  Chat.onChange=()=>{paint();nBadge()};
 
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='b'&&$('#app>.shell')&&!e.target.closest?.('input,textarea,[contenteditable]')){e.preventDefault();sbToggle()}});
   if(window.TP_DENETIM||location.hostname==='localhost')window.__ap={gate:k=>apPaint(k),admin:l=>{ST.user={uid:ADM};AP.reqs=l;home();apHome()},friends:(me,l)=>{ST.user={uid:me};ST.me={n:'Ben',h:'ben'};for(const[u,n,h]of l){ST.friends.set(u,{s:'ok',at:0});ST.prof.set(u,{n,h})}ST.tab='friends';paint()},AP};
-  return{isBlk,block,unblock,blkList,profOf,steamSet,steamOf,clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),makeGroup,stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
+  return{setSt,unreads:()=>unreads(),isBlk,block,unblock,blkList,profOf,steamSet,steamOf,clList:()=>[...CLM].map(([u,v])=>({u,...v})).sort((a,b)=>(a.at||0)-(b.at||0)),clSet,isAdm,okFriends,colOf,bdToday,bdOf,go,start,home,page,sbToggle,openChat,openDM,addLink,signIn,signOut,incoming,invitePick:code=>groupSheet(code),makeGroup,stopRing,callState,stOf,nameOf:u=>nameOf(u),ph,
     friendState:u=>ST.friends.get(u)?.s||'',gameTick,pcard,syncNt,ntOf,online,onAt:u=>ST.prof.get(u)?.on||0,leave,seenTxt:u=>{try{return seenTxt(u)}catch{return''}},handle:u=>ST.prof.get(u)?.hd||ST.prof.get(u)?.h||'',get me(){return ST.me},stOpts:ST_OPT,get curSt(){return curSt()},get user(){return ST.user},get uid(){return me()},get signed(){return!!ST.user},dmKey,
     __t:ST /* tarayıcı testleri için durum */}})();

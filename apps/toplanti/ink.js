@@ -75,7 +75,7 @@ if(NATIVE)addEventListener('pagehide',()=>{try{window.tpNative('{"t":"rc","e":"s
 const jvSock=()=>NATIVE?new NSock():new WebSocket('ws://127.0.0.1:8765');
 const EXE_URL='../../download/Toplanti.exe';
 function getExe(){const a=document.createElement('a');a.href=EXE_URL;a.download='Toplanti.exe';document.body.append(a);a.click();a.remove();
-  toast('Toplanti.exe iniyor — çift tıkla. Windows “tanınmayan uygulama” derse: Ek bilgi → Yine de çalıştır.')}
+  toast('Windows uygulaması iniyor — çift tıkla, kendini kurar. Windows sorarsa: Ek bilgi → Yine de çalıştır.')}
 
 const RC=(()=>{
   const NEEDV='2026.12.06a';

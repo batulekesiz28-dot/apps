@@ -14047,5 +14047,34 @@
     "text": "Uygulama imzasız olduğu için tarayıcı ve Windows ilk seferde sormaya devam eder (imza ücretli)"
    }
   ]
+ },
+ {
+  "at": "2026-12-23T20:56:47+03:00",
+  "change": "Toplantı: eski Windows uygulamasında “Yeni sürüm” düğmesi görünüyor; sağ tık menüsüne “Uygulamayı indir” eklendi.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Eski Windows uygulamasının içindeyken indirme düğmesi gizliydi, yeni sürüme geçilemiyordu",
+    "fix": "Sağ üstte “Yeni sürüm” düğmesi çıkıyor, dosya normal tarayıcıda iniyor"
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyarı",
+    "status": "open",
+    "text": "Eski uygulamadan yeniye geçiş gerçek Windows’ta denenmedi, taklit ortamda denendi"
+   }
+  ]
  }
 ]

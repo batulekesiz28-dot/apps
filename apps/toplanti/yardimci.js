@@ -102,7 +102,7 @@ const Yardim=(()=>{
     /* ── mesaj arama ── */
     if((m=/(?:mesaj\S*(?: içinde| arasında)?|sohbet\S*)\s+["“]?(.+?)["”]?\s+(?:ara|bul)\s*$/i.exec(t)||/["“](.+?)["”]\s+(?:yazan\S*|geçen\S*|ara|bul)/i.exec(t)||/^(.{2,60}?)\s+(?:nerede geçiyor|yazan mesaj\S*|geçen mesaj\S*|diye ara\S*)/i.exec(t))){const k=m[1].trim(),L=Chat.findAll([...new Set([...Chat.rooms().map(r=>r.c),...People.okFriends().map(u=>People.dmKey(u))])],k,6);return L.length?{say:`“${k}” geçen mesajlar:`,pick:L.map(x=>[`${x.n}: ${x.t.replace(/\s+/g,' ').slice(0,42)}`,()=>{close();if(Chat.code!==x.c)go(x.c);setTimeout(()=>Chat.jumpTo(x.id),700)}])}:{say:`Bu cihazdaki mesajlarda “${k}” geçmiyor.`}}
     if(is(/kurulum/)&&is(/goster|ac|basla|tekrar|yeniden/))return{run:()=>{close();setTimeout(()=>Look.onboard(true),200)}};
-    if(is(/(uygulama|exe|program)\S* (indir|yukle|kur)/)&&typeof instSheet==='function')return{run:()=>{close();setTimeout(instSheet,200)}};
+    if(is(/(uygulama|exe|program)\S* (indir|yukle|kur|guncelle)/)&&typeof instSheet==='function')return{run:()=>{close();setTimeout(instSheet,200)}};
     if(is(/ayar|\bac\b|goster/)&&is(/ayar/)){const p=PG.find(x=>x[1].test(f));if(p)return{run:()=>{close();People.go('ayarlar/'+p[0])}}}
     return null}
   function tab(k){try{sessionStorage.setItem('toplanti:lkt',k)}catch{}People.go('ayarlar/kis');setTimeout(()=>document.querySelector(`.lk-nav [data-v=${k}]`)?.click(),350)}

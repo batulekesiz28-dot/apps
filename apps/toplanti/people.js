@@ -8,6 +8,8 @@
      özel mesajlar chat.js: 'dm:<uidA>_<uidB>' → toplanti_dm/<çift>
    Arayüz: .shell = sol kenar çubuğu .sb (Sohbetler | Arkadaşlar) + sağ bölme .pane (sohbet ya da karşılama); telefonda tek bölme.
    Ana betiğin yardımcılarını (C, $, $$, esc, ic, avatar, toast, lsg, lss, RM, MOBILE, newCode, fmtCode, parseCode, link) ÇALIŞIRKEN kullanır. */
+/* 2026.12.23a'dan önceki uygulama kendini güncelleyemez → içindeyken bile “Yeni sürüm” düğmesi görünür (index.html instSheet) */
+window.exeOld=()=>typeof window.tpNative==='function'&&String(window.__tpNativeVer||'')<'2026.12.23a';
 const People=(()=>{
   const ST={auth:null,user:null,me:null,meOk:false,ready:false,friends:new Map(),fsBoot:false,prof:new Map(),want:new Set(),pun:new Map(),un:[],
     tab:(()=>{try{return JSON.parse(localStorage.getItem('toplanti:tab'))||'chats'}catch{return'chats'}})(),open:'',pendAdd:'',pa:null,skel:'',pt:0,err:''};
@@ -546,7 +548,7 @@ const People=(()=>{
     const nm=ST.me?.n||C.name||'',h=new Date().getHours(),hi=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':h<23?'İyi akşamlar':'İyi geceler',first=nm.trim().split(/\s+/)[0]||'';
     /* sade ana ekran (ilk gelen için tek bakışta anlaşılır): selam · Yeni toplantı + tek katıl satırı · iki küçük bağlantı · son toplantılar.
        Ekrana çiz (görüşmede paylaşım şeridinde ve Ayarlar'da) ve cihaz listesi (Ayarlar → Ses) buradan kaldırıldı — docs/KARARLAR.md */
-    $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`${typeof window.tpNative==='function'?'':`<button class="hm-ib" data-bl="inst" aria-label="Uygulama olarak yükle" data-tip="Uygulama olarak yükle">${ic('dl')}</button>`}<button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
+    $('#pane').innerHTML=`<div class="hm">${paneTop('Toplantılar',`${typeof window.tpNative==='function'?(exeOld()?`<button class="hm-up" data-bl="inst">${ic('dl')}Yeni sürüm</button>`:''):`<button class="hm-ib" data-bl="inst" aria-label="Uygulama olarak yükle" data-tip="Uygulama olarak yükle">${ic('dl')}</button>`}<button class="hm-ib" data-p="set" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button>`)}
       <div class="hm-b"><section class="hm-w hm-x">${mbarHTML()}<h1>${hi}${first?', '+esc(first):''}</h1><p class="hm-d">Görüntülü görüşme başlat ya da bir toplantıya katıl.</p>
         <div class="hm-main"><button class="btn pri hm-new" data-a="new">${ic('video')}Yeni toplantı</button>
           <form class="wj hm-j" autocomplete="off"><input class="in mono" id="wjc" maxlength="200" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı" aria-describedby="wjm">
@@ -807,7 +809,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     if(document.querySelector('.stage')&&!e.target.closest('#sdc'))return;
     const host=e.target.closest('.ch-host,#sdc');e.preventDefault();
     if(host&&Chat.moreAt){Chat.moreAt(e.clientX,e.clientY);return}
-    Chat.pop(`<div class="pm" role="menu"><button data-a="new">${ic('video')}Yeni toplantı</button><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-yardim>${Chat.ti('bot')}Yardımcı</button><button data-zen>${Chat.ti('planet')}Arka planı izle</button><button data-wadd>${Chat.ti('grid')}Widget ekle</button><hr><button data-p="set" data-t="kis">${Chat.ti('pal')}Kişiselleştir</button><button data-p="set" data-t="ses">${Chat.ti('gear')}Ayarlar</button><button data-p="set" data-t="reh">${Chat.ti('book')}Rehber</button><button data-news="1">${Chat.ti('news')}Yenilikler</button></div>`,Chat.ptAt(e.clientX,e.clientY),'pmp',false)});
+    Chat.pop(`<div class="pm" role="menu"><button data-a="new">${ic('video')}Yeni toplantı</button><button data-p="group">${pi('group')}Yeni grup</button><button data-p="addf">${pi('add')}Arkadaş ekle</button><button data-yardim>${Chat.ti('bot')}Yardımcı</button><button data-zen>${Chat.ti('planet')}Arka planı izle</button><button data-wadd>${Chat.ti('grid')}Widget ekle</button><hr><button data-p="set" data-t="kis">${Chat.ti('pal')}Kişiselleştir</button><button data-p="set" data-t="ses">${Chat.ti('gear')}Ayarlar</button><button data-p="set" data-t="reh">${Chat.ti('book')}Rehber</button><button data-news="1">${Chat.ti('news')}Yenilikler</button>${typeof window.tpNative==='function'&&!exeOld()?'':`<button data-bl="inst">${ic('dl')}${exeOld()?'Uygulamayı güncelle':'Uygulamayı indir'}</button>`}</div>`,Chat.ptAt(e.clientX,e.clientY),'pmp',false)});
   document.addEventListener('contextmenu',e=>{const r=e.target.closest('.sb-r');if(!r)return;const k=r.dataset.k,fu=r.dataset.fu;
     if(k&&r.dataset.p==='open'){e.preventDefault();cMenu(k,r)}
     else if(fu&&r.dataset.fs==='ok'){e.preventDefault();const p=Chat.pop(`<div class="pm"><button data-p="dm" data-u="${esc(fu)}">${pi('msg')}Mesaj yaz</button><button class="dan" data-unf="${esc(fu)}">${ic('x')}Arkadaşlıktan çıkar</button></div>`,r,'pmp',false);

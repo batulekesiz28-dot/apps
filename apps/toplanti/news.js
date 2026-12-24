@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.06',d:'24 Aralık 2026',t:'🧩 Her şeyi istediğin yere koy',items:[
+      ['✋','Düğmeleri tek tek taşı','“Arayüzünü yap”ta düğmeyi tut: başka çubuğa bırak, boş yere bırak yeni çubuk olsun, dışarı at kalksın. Görüntülü ara, GIF, emoji, saat… hepsi her çubukta durur.'],
+      ['🧲','Parçaları birleştir','Arkadaşları kısayol çubuğunun ya da listenin içine bırak. İki çubuğu üst üste bırakınca tek çubuk olur. En çok 3 çubuğun olabilir.'],
+      ['🪟','Liste, başlık ve yazma çubuğu da taşınır','Bilgisayarda liste ve başlık serbest yüzer; yazma çubuğunun ve sohbetin genişliğini, soldan sağa yerini sen seçersin.'],
+      ['🎨','İki tasarımı karıştır','Hazır bölümünde “Yerleşim”, “Renk” ya da “Mesajlar”ı seç: tasarımın sadece o yönü alınır.'],
+      ['⚡','Tıklayınca bekleme yok','Ayarlarda ve düğmelerde tıkladıktan sonra süren hareketler kısaldı; ekran hemen durulur.']]},
     {v:'2026.12.24.05',d:'24 Aralık 2026',t:'🧩 Kendi arayüzün baştan yapıldı',items:[
       ['🧩','Gerçek ekranın üstünde düzenle','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Arayüzünü yap”. Parçaya dokun, sürükle, kenarından çekip boyutlandır; sonuç anında görünür.'],
       ['🎨','22 yeni tasarım, renkler ve zeminler','Kuzey ışığı, Gün batımı, Dok, Sunucu, Neon… Her parçanın rengi, köşesi, gölgesi ve yüzeyi değişir. 🎲 rastgele dener.'],

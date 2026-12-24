@@ -1,5 +1,5 @@
 /* Toplantı — Material 3 katmanı (2026-12-08). html.md3 varsayılan; toplanti:ui='klasik' → eski görünüm (index.html <head> sınıfı erken koyar).
-   1) Dokununca dalga (ripple) düğmelerde. 2) Bilinen emoji simgeleri (ana ekran kısa yolları, menüler, Rehber, Kişiselleştir) → Material simgeleri (Apache-2.0, 24px yollar).
+   1) Dokununca dalga anim.js'te (tek yer). 2) Bilinen emoji simgeleri (ana ekran kısa yolları, menüler, Rehber, Kişiselleştir) → Material simgeleri (Apache-2.0, 24px yollar).
    Klasik'e geçince emojiler geri gelir (data-mdo'da saklı). */
 const MD=(()=>{
   const H=document.documentElement,on=()=>H.classList.contains('md3');
@@ -49,14 +49,6 @@ const MD=(()=>{
   let q=0,NW=new Set();function swap(){q=0;NW.clear();if(!on())return;document.querySelectorAll(SEL).forEach(one)}
   function swapNew(){q=0;const l=NW;NW=new Set();if(!on())return;for(const n of l){if(!n.isConnected)continue;if(n.matches(SEL))one(n);if(n.firstElementChild)n.querySelectorAll(SEL).forEach(one)}}
   new MutationObserver(ms=>{if(!on())return;for(const m of ms){if(m.addedNodes.length&&m.target.nodeType===1&&m.target.matches(SEL))NW.add(m.target);for(const n of m.addedNodes)if(n.nodeType===1&&n.namespaceURI==='http://www.w3.org/1999/xhtml')NW.add(n)}if(!q&&NW.size)q=requestAnimationFrame(swapNew)}).observe(document.documentElement,{childList:true,subtree:true});
-  /* dalga */
-  const RS='.btn,.lnk,.seg button,.pm button,.rh-ot,.rc-o,.fr-tf button,.sb-ib,.rh-d>summary';
-  document.addEventListener('pointerdown',e=>{if(!on()||e.button>0||window.tpHafif?.())return;const t=e.target.closest?.(RS);if(!t||t.disabled)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||H.dataset.motion==='off')return;
-    if(getComputedStyle(t).position==='static')t.style.position='relative';
-    const r=t.getBoundingClientRect(),d=Math.hypot(Math.max(e.clientX-r.left,r.right-e.clientX),Math.max(e.clientY-r.top,r.bottom-e.clientY))*2;
-    const w=document.createElement('span');w.className='md-rpw';const p=document.createElement('span');p.className='md-rp';
-    Object.assign(p.style,{width:d+'px',height:d+'px',left:e.clientX-r.left-d/2+'px',top:e.clientY-r.top-d/2+'px'});w.append(p);t.append(w);setTimeout(()=>w.remove(),600)},{passive:true,capture:true});
   function set(v){v=v==='klasik'?'klasik':'md3';try{localStorage.setItem('toplanti:ui',v)}catch{}H.classList.toggle('md3',v==='md3');if(v==='md3')swap();else undo()}
   const get=()=>on()?'md3':'klasik';
   if(document.readyState!=='loading')swap();else document.addEventListener('DOMContentLoaded',swap);

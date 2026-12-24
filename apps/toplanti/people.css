@@ -295,19 +295,17 @@ html[data-motion=off] .tt-h{transition:none}
 /* hareket cilası (şikayet: “animasyonu olmayan yerleri bul, bol animasyon ekle”) */
 .sb-r{transition:background .15s,translate .25s var(--spring),scale .2s var(--spring)}
 .sb-r:hover{translate:3px 0}.sb-r:active{scale:.98}
-.st-n button{transition:background .15s,color .15s,translate .25s var(--spring)}
+.st-n button{transition:background .1s,color .1s,translate .15s ease-out}
 .st-n button:hover{translate:3px 0}
-.st-n button[aria-pressed=true] svg.i{animation:stIc .5s var(--spring)}
-@keyframes stIc{from{scale:.5;rotate:-30deg}}
 .btn.pri{transition:transform .2s var(--spring),background .15s,opacity .15s,box-shadow .25s,translate .2s var(--spring)}
 .btn.pri:not(:disabled):hover{box-shadow:0 10px 24px -12px var(--acc);translate:0 -1px}
 .btn.sec{transition:transform .2s var(--spring),background .15s,opacity .15s,translate .2s var(--spring)}.btn.sec:not(:disabled):hover{translate:0 -1px}
 :is(.hm-ib,.sb-ib)[data-p=set] svg{transition:rotate .5s var(--spring)}:is(.hm-ib,.sb-ib)[data-p=set]:hover svg{rotate:75deg}
 .sb-bri svg{transition:rotate .6s var(--spring)}.sb-bri:hover svg{rotate:90deg}
-.sw::after{transition:translate .25s var(--spring),width .2s var(--spring)}.sw:active::after{width:28px}
+.sw::after{transition:translate .16s cubic-bezier(.2,.8,.2,1),width .12s ease-out}.sw:active::after{width:28px}
 .opt{transition:background .2s}
 .hm-r{transition:background .15s,translate .25s var(--spring)}.hm-r[data-p]:hover{translate:3px 0}
-@media (prefers-reduced-motion:reduce){.sb-r:hover,.st-n button:hover,.btn:hover,.hm-r:hover{translate:none!important}.st-n button[aria-pressed=true] svg.i{animation:none}}
+@media (prefers-reduced-motion:reduce){.sb-r:hover,.st-n button:hover,.btn:hover,.hm-r:hover{translate:none!important}}
 html[data-motion=off] :is(.sb-r,.st-n button,.btn,.hm-r):hover{translate:none!important}
 .sb-ti small.sb-gm{color:var(--ok);font-weight:600}
 /* WhatsApp arşivi (wa.js) */
@@ -442,7 +440,7 @@ html.ray .sb:not(.ryw) .sb-h>.sb-ib+.sb-ib{margin-left:0}
 .st-n .st-mo{justify-content:space-between;margin-top:8px;color:var(--ink3);font-size:13px;font-weight:600}
 .st-n .st-mo b{font-size:17px;font-weight:500;width:19px;text-align:center}
 .st-n:not(.mo) .st-mo~button{display:none}
-.st-n.mo .st-mo~button{animation:stMo .26s cubic-bezier(.2,.8,.2,1) backwards}
+.st-n.mo .st-mo~button{animation:stMo .14s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes stMo{from{opacity:0;translate:0 -6px}}
 @media (max-width:640px){.st-n .st-mo{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.st-n.mo .st-mo~button{animation:none}}
@@ -570,3 +568,5 @@ html.zen :is(#lkbg,#lkfxl){display:block!important}html.zen-i,html.zen-i *{curso
 /* Android uygulaması önerisi / yeni sürüm (telefon listesinin başı; people.js appBar) */
 .sb-app{display:flex;align-items:center;gap:12px;margin:2px 6px 10px;padding:12px;border-radius:18px;background:var(--sf2)}.sb-app .in-ic{flex:none}.sb-app>span:not(.in-ic){flex:1;min-width:0}.sb-app b{display:block;font-size:15px}.sb-app small{color:var(--ink2);font-size:13px}.sb-app .btn{min-height:40px;flex:none}.sb-app .sb-ib{width:40px;height:40px;margin:0 -6px;flex:none}
 html.and .sb-qr{display:none}.qr-a a.btn{text-decoration:none}.and-p{margin-top:6px}
+/* dar telefonda (≤380px) arkadaş satırında adlar kesiliyordu: etiket ve mesaj düğmesi çekilir (satıra dokun = mesaj, basılı tut = etiket) */
+@media (max-width:380px){.sb-r.fr .sb-ra>:is([data-p=ftag],[data-p=dm]){display:none}}

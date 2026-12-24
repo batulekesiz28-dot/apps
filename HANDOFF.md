@@ -5,17 +5,16 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-24 gece (Toplantı: kendi arayüzün 2)
-**Son commit:** Toplantı — kendi arayüzün baştan yazıldı (`duzen.js`/`duzen.css`: gerçek ekranda canlı düzenleme, ~60 ayar, 22 tasarım, kısayol çubuğu, serbest yer). Harita ek 127, test `ek124.js duzen|stil`.
+**Son güncelleme:** 2026-12-24 gece (Toplantı: kendi arayüzün 3 + gecikmesiz tıklama)
+**Son commit:** Toplantı — kendi arayüzün 3 (düğmeler çubuktan çubuğa, 3 çubuk, iç içe parçalar, serbest liste/başlık, tasarım karıştırma) + ayarlarda tıklama animasyonları gecikmesiz (~650 ms → ~250 ms). Harita ek 128, test `ek124.js yerles`, `tik.js`.
 - **Açık:** Gerçek telefonda ve Safari'de denenmedi.
+**Önceki commit:** Toplantı — kendi arayüzün baştan yazıldı (`duzen.js`/`duzen.css`: gerçek ekranda canlı düzenleme, ~60 ayar, 22 tasarım, kısayol çubuğu, serbest yer). Harita ek 127, test `ek124.js duzen|stil`.
 **Önceki commit:** Toplantı — “Fragman” düğmesi (`data-trailer`) ana ekranın hızlı işlemlerinde, + ve sağ tık menüsünde; + menüsü kısa ekranda kayar. Harita ek 126, test `fragman-tusu.js`.
 **Önceki commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
 - **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.
 - **Açık:** Gerçek Samsung A'da denenmedi. `hiz.js`'te “mesaj gelir/sohbet aç” kaçan karelerinin bir kısmı sahte Firestore'un bütün listeyi yeniden göndermesinden (uygulama değil).
 **Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, önbellek (kök `sw.js`), sade artı menüsü (ek 123).
-**Önceki commit:** Toplantı — silerken sohbet beklemez (`HOLD`), animasyonlar kısaldı, kar/su tuvali kaydırmaya bağlı (harita ek 122). Exe siteyi açtığı için yeniden derlenmedi. Test `silme.js`, `kaydir.js`.
-- **Açık:** Gerçek exe'de ve iki gerçek kişiyle denenmedi. `akici.js`'teki 4 hata bu işten önce de vardı (telefonda sade arka plan kararından beri test eski).
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

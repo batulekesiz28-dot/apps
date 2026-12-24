@@ -14417,5 +14417,48 @@
     "text": "Gerçek telefonda ve Safari’de henüz denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T19:46:00+03:00",
+  "change": "Toplantı: kendi arayüzünde her şey istediğin yere konuyor ve birleşiyor. Düğmeleri çubuktan çubuğa sürükle, boş yere bırakıp yeni çubuk yap, arkadaşları listenin ya da çubuğun içine koy, listeyi ve başlığı serbest bırak, iki tasarımı karıştır. Ayarlarda tıklayınca geç gelen animasyon da kısaldı.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı bilgisayar": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ayarlarda bir yere tıklayınca hareket yarım saniyeden uzun sürüyor, gecikmiş görünüyordu.",
+    "fix": "Çift dalga ve geri zıplama kalktı; ekran tıklamadan sonra yaklaşık 0,25 saniyede duruluyor (eskiden 0,6–0,8)."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kendi arayüzünde düğmeler kendi çubuğuna kilitliydi, liste ve başlık istenen yere konamıyordu.",
+    "fix": "Her düğme her çubukta durabiliyor; liste, başlık, çubuklar ve arkadaşlar serbest taşınıyor, iç içe girebiliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Küçük telefonda Arkadaşlar sekmesinde uzun adlar kesiliyordu.",
+    "fix": "Satırdaki fazla düğmeler dar ekranda çekildi, ada yer açıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek telefonda ve Safari’de henüz denenmedi."
+   }
+  ]
  }
 ]

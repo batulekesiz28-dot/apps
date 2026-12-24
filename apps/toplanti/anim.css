@@ -23,7 +23,7 @@ html:not([data-motion=off]){
   .ch-gsk i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.14) 50%,transparent 70%);translate:-100% 0;animation:anSheen 1.15s ease-in-out infinite}
   .ch-gp:has(.ch-gsk) .ch-gps svg{animation:anPulse .8s ease-in-out infinite alternate}
   /* + menüsü açıkken + → × */
-  [data-ch=plus] svg{transition:rotate .35s cubic-bezier(.34,1.56,.64,1)}[data-ch=plus].an-open svg{rotate:135deg}
+  [data-ch=plus] svg{transition:rotate .18s ease-out}[data-ch=plus].an-open svg{rotate:135deg}
   /* sohbette aramada bulunan mesaj parlar */
   .ch-m.qc .ch-b{animation:anHit .9s ease-out}
   /* başlık / kenar çubuğu simgeleri üstüne gelince kıpırdar */
@@ -33,7 +33,7 @@ html:not([data-motion=off]){
     .lk-a>.lkbg.mini{transition:translate .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.lk-a:hover>.lkbg.mini{translate:0 -3px}
   }
   /* anahtar basılıyken topuz uzar (iOS gibi) */
-  .sw::after{transition:translate .3s cubic-bezier(.34,1.56,.64,1),width .2s ease}
+  .sw::after{transition:translate .16s cubic-bezier(.2,.8,.2,1),width .12s ease-out}
   .sw:active::after{width:28px}.sw[aria-checked=true]:active::after{translate:12px 0}
   /* klavye odağı halkası içeri doğru oturur */
   :focus-visible{animation:anFocus .28s ease-out}

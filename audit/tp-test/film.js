@@ -1,0 +1,28 @@
+/* Tanıtım filmi oynatıcısı (ek 131): açılır, oynar, sesi var, sarar, bölümler, klavye, son kart, taşma, telefonda dikey dosya, hata ekranı.
+   Önce repo kökünde python3 -m http.server 8811. Kullanım: node film.js — görüntüler SHOT klasörüne. */
+const {chromium}=require('playwright');const FF=require('./fakefs.js');const os=require('os'),path=require('path'),fs=require('fs');
+const O=(process.env.SHOT||fs.mkdtempSync(path.join(os.tmpdir(),'film-')))+'/',U={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},D=path.join(__dirname,'../../apps/toplanti/');
+let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)};
+/* python sunucusu Range desteklemez (sarma çalışmaz) → GitHub Pages gibi parça parça ver */
+const ver=r=>{const f=path.join(D,new URL(r.request().url()).pathname.split('/').pop()),n=fs.statSync(f).size,m=/bytes=(\d+)-(\d*)/.exec(r.request().headers().range||'bytes=0-'),a=+m[1],b=Math.min(n-1,m[2]?+m[2]:a+3e6),B=Buffer.alloc(b-a+1),h=fs.openSync(f);fs.readSync(h,B,0,B.length,a);fs.closeSync(h);return r.fulfill({status:206,headers:{'content-type':'video/mp4','accept-ranges':'bytes','content-range':`bytes ${a}-${b}/${n}`,'content-length':String(B.length)},body:B})};
+(async()=>{const b=await chromium.launch();
+ await Promise.all([['bilgisayar',1366,768],['telefon',390,844,1],['yan',844,390,1]].map(async([ad,w,h,tel])=>{
+  const S=FF.store();S.set('toplanti_ok/'+U.uid,{at:{__fv:'ts'}});S.set('toplanti_handles/ali',{u:U.uid});S.set('toplanti_users/'+U.uid,{n:U.name,h:'ali',ph:'',on:{__fv:'ts'},at:{__fv:'ts'}});await S.flush?.();
+  const ctx=await b.newContext({viewport:{width:w,height:h},...(tel?{isMobile:true,hasTouch:true}:{})}),p=await ctx.newPage(),is=[];p.setDefaultTimeout(6000);
+  p.on('pageerror',e=>{BAD++;console.log('✗ SAYFA HATASI',ad,e.message)});p.on('request',r=>{if(/fragman/.test(r.url()))is.push(r.url())});
+  await ctx.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await ctx.route(/fragman[\w-]*\.mp4/,ver);
+  await p.addInitScript(()=>{/* tarayıcının “sesli otomatik oynatma yok” engeli */window.__eng=1;const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return window.__eng&&!this.muted?Promise.reject(new DOMException('engel','NotAllowedError')):P.call(this)};for(const[k,v]of Object.entries({'toplanti:onb':'2','toplanti:tour':'1','toplanti:trailer':'1','toplanti:news':'"2099"','toplanti:clk':'"x"','toplanti:name':'"Ben"'}))if(localStorage.getItem(k)==null)localStorage.setItem(k,v)});
+  await S.attach(p,U);await p.goto('http://localhost:8811/apps/toplanti/');await p.waitForTimeout(2300);await p.evaluate(()=>document.querySelectorAll('.nws,.sh-bg').forEach(x=>x.remove()));
+  const E=f=>p.evaluate(f),t=()=>E(()=>document.querySelector('.trl-v').currentTime),W=ms=>p.waitForTimeout(ms);
+  ok(!is.length,ad+': film açılmadan dosya inmiyor');await E(()=>Trailer.open());await W(1800);
+  ok(await t()>.3,ad+': kendiliğinden oynuyor (ses engelli olsa bile)');ok(await p.locator('.trl-snd').isVisible(),ad+': ses engellenince “Sesi aç” çıkıyor');ok(is.every(u=>/fragman-dik/.test(u)===(ad==='telefon')),ad+': doğru dosya '+[...new Set(is.map(u=>u.split('/').pop()))]);
+  await E(()=>{window.__eng=0});await p.locator('.trl-snd').click();await W(500);ok(await E(()=>Trailer.ses.caliyor),ad+': ses açıldı');
+  const v=await E(()=>{const v=document.querySelector('.trl-v');return{d:v.duration,w:v.videoWidth,h:v.videoHeight}});ok(Math.abs(v.d-await E(()=>Trailer.T))<.3,`${ad}: süre tutuyor ${v.d} ${v.w}×${v.h}`);
+  for(const s of await E(()=>Trailer.CH.map((c,i)=>(c[0]+(Trailer.CH[i+1]?.[0]||Trailer.T))/2))){await p.evaluate(s=>Trailer.seek(s),s);await W(350);const o=await E(()=>[...document.querySelectorAll('.trl button')].filter(e=>e.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>[e,e.getBoundingClientRect()]).filter(([,r])=>r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1||r.height<40).map(([e])=>e.textContent||e.ariaLabel));ok(!o.length&&Math.abs(await t()-s)<.2,`${ad}: ${s.toFixed(0)}. sn ${o}`);await p.screenshot({path:O+ad+'-'+s.toFixed(0).padStart(2,'0')+'.jpg',type:'jpeg'})}
+  if(!tel){await E(()=>Trailer.seek(30));await p.keyboard.press('ArrowRight');await W(300);ok(Math.abs(await t()-35)<.3,'→ 5 sn ileri');await p.keyboard.press('k');await W(500);ok(await E(()=>Trailer.ses.caliyor),'K oynatıyor');await p.keyboard.press('m');await W(80);ok(!await E(()=>Trailer.ses.caliyor),'M sesi kapatıyor');await p.keyboard.press('m');
+   const bar=await p.locator('.trl-pb').boundingBox();await p.mouse.click(bar.x+bar.width/2,bar.y+bar.height/2);await W(400);ok(Math.abs(await t()-await E(()=>Trailer.T)/2)<1.5,'çubuğa tıklayınca oraya gidiyor')}
+  await E(()=>Trailer.seek(Trailer.T-1));await E(()=>document.querySelector('[data-trl=play]').click());await W(1700);ok(await p.locator('.trl-cta .pri').isVisible(),ad+': son kart düğmeleri');await p.screenshot({path:O+ad+'-son.jpg',type:'jpeg'});
+  await p.locator('[data-trl=replay]').click();await W(700);const x=await t();ok(x<2&&x>.05,ad+': tekrar izle baştan '+x.toFixed(2));await p.locator('.trl-skip').click();await W(600);ok(!await E(()=>document.querySelector('.trl')),ad+': kapanıyor');
+  if(ad==='telefon'){await ctx.unroute(/fragman[\w-]*\.mp4/);await ctx.route(/fragman[\w-]*\.mp4/,r=>r.abort());await E(()=>Trailer.open());await W(700);ok(await p.locator('.trl-er button').isVisible(),'dosya inmezse hata + Tekrar dene');await p.screenshot({path:O+'hata.jpg',type:'jpeg'});await p.locator('.trl-skip').click({force:true});await W(500)}
+  await ctx.close()}));
+ await b.close();console.log(O,BAD?BAD+' HATA':'hepsi tamam');process.exit(BAD?1:0)})();

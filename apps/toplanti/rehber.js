@@ -114,7 +114,7 @@ const R=[
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const low=s=>s.toLocaleLowerCase('tr');
 function settings(b){
-  b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>2 dk</small></button><button type="button" class="btn sec rh-trl" data-rh="tour"><span aria-hidden="true">🧭</span> Tanıtım turunu başlat <small>1 dk</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir başlığa dokun, o bölüme gidersin.</p>
+  b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>1,5 dk</small></button><button type="button" class="btn sec rh-trl" data-rh="tour"><span aria-hidden="true">🧭</span> Tanıtım turunu başlat <small>1 dk</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir başlığa dokun, o bölüme gidersin.</p>
     <div class="rh-ov">${R.map(([e,t,it],i)=>`<button type="button" class="rh-ot" data-rh="go" data-i="${i}"><span aria-hidden="true">${e}</span><b>${esc(t)}</b><small>${it.length} konu</small></button>`).join('')}</div>
     <input class="in rh-q" type="search" placeholder="Rehberde ara… (ör. görüldü, stüdyo, medya)" aria-label="Rehberde ara">
     ${R.map(([e,t,it],i)=>`<section class="rh-s" data-i="${i}"><h3 class="rh-h"><span aria-hidden="true">${e}</span>${esc(t)}</h3>${it.map(([q,a])=>`<details class="rh-d"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')}

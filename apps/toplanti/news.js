@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.09',d:'24 Aralık 2026',t:'🎬 Fragman baştan çekildi',items:[
+      ['🎬','Yeni film','Bir cuma akşamı, dört arkadaş ve yanlış gruba yazılan bir mesaj. Mesajlar, arka planlar ve görüşme uygulamanın kendi ekranı. Ana ekrandaki “Fragman” düğmesinden aç; telefonda + menüsünde.'],
+      ['🎵','Yeni müzik','Broke For Free’nin “Night Owl” parçası. Gerçek bir müzisyenin kaydı.'],
+      ['🎆','Havai fişek arka planı','Fişekler artık küre gibi açılıyor, iz bırakıyor ve rengini koruyor. Altın sarısı da geldi.']]},
     {v:'2026.12.24.08',d:'24 Aralık 2026',t:'🎨 Kendi arayüzünde arka plan düzeldi',items:[
       ['🌌','Son seçtiğin arka plan görünür','“Arayüzünü yap”ta Duman gibi bir zemin seçtikten sonra Kuasar’a dokununca artık Kuasar gelir. Tema rengi ve balon rengi de öyle.'],
       ['🪟','Dar listede saydamlık kalıyor','Listeyi dar şeride aldığında üstüne gelince siyaha dönmüyor, arka planın görünmeye devam ediyor.']]},

@@ -14536,5 +14536,48 @@
     "fix": "Açılınca da şerit kadar saydam, arkası buzlu cam."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T20:55:00+03:00",
+  "change": "Toplantı’nın fragmanı baştan çekildi: bir cuma akşamının hikâyesi, gerçek bir müzisyenin parçası, gerçekçi masa çekimleri. Slogan yok. Havai fişek arka planı da güzelleşti.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 97,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Fragmanın müziği kötüydü, görüntüsü yapay duruyordu, yazıları rahatsız ediyordu.",
+    "fix": "Eski film silindi. Yenisi gerçek bir video: uygulamanın kendi ekranları, gerçekçi masa çekimleri ve Broke For Free’nin “Night Owl” parçası."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda film küçük kalıyordu.",
+    "fix": "Dik tutulan telefon için ayrı çekilmiş dikey film açılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Havai fişekler patlarken beyaz bir topa dönüşüyordu.",
+    "fix": "Kıvılcımlar küre gibi açılıyor, iz bırakıyor ve rengini koruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Yeni fragman gerçek bir iPhone’da ve Safari’de denenmedi."
+   }
+  ]
  }
 ]

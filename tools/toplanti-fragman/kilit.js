@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});await p.goto('file://'+process.cwd()+'/kilit.html');await p.waitForTimeout(900);await p.screenshot({path:'ui_kilit/0000.png'});await b.close()})()

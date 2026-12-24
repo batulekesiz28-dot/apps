@@ -137,7 +137,7 @@
       if(D.modal()===m){const x=[...m.querySelectorAll('[aria-label=Kapat],[data-tt=x],[data-tt=skip],.sd-x,.nws-x')].find(D.vis);if(x)await D.click(x,{force:true});if(D.modal()===m){D.add('esc','w','Açılan pencere Esc ile kapanmıyor','',m);m.remove()}}}}},
     {ad:'Tanıtım filmi',run:async D=>{await D.go('');await D.closeAll();let b=D.v('[data-trailer]');if(!b){await D.go('ayarlar/reh');b=await until(()=>D.v('[data-trailer]'),2500)}D.expect(b,'“Tanıtımı izle” düğmesi ne ana ekranda ne Ayarlar › Rehber’de görünüyor');
       if(b)await D.click(b,{wait:900});else if(D.win.Trailer)D.win.Trailer.open();const t=await until(()=>D.vis(D.q('.trl'))&&D.q('.trl'),3000);if(!D.expect(t,'Tanıtım filmi açılmadı'))return;
-      for(const s of [3,12,27,36,42,48,56,66,77,83,89,95,101,108,115]){D.win.Trailer.seek(s);await sleep(220);
+      for(const s of [3,12,20,33,45,56,66,78,85,89]){D.win.Trailer.seek(s);await sleep(220);
         const out=[...t.querySelectorAll('button')].filter(x=>{if(!D.vis(x))return false;const r=x.getBoundingClientRect();return r.right>D.win.innerWidth+2||r.bottom>D.win.innerHeight+2||r.left<-2||r.top<-2});
         if(out.length)D.add('ekrandisi','w','Tanıtım filminde düğme ekrandan taşıyor',`${s}. saniye: ${out.map(x=>x.textContent.trim()).join(', ')}`,out[0])}
       const sk=D.v('.trl-skip');if(!D.expect(sk,'Filmde “Geç” düğmesi görünmüyor'))return;await D.click(sk,{wait:700});

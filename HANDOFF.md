@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-24 gece (Toplantı: tasarım zemini temanın arka planını örtmüyor, Ray saydam)
-**Son commit:** Toplantı — Ayarlar’dan seçilen arka plan/renk tasarımınkinin önüne geçer (`Duzen.tema`), Ray açılınca liste saydam kalır. Harita ek 130, test `ek124.js zemin`.
+**Son güncelleme:** 2026-12-24 gece (Toplantı: film baştan)
+**Son commit:** Toplantı — tanıtım filmi baştan: hikâyeli gerçek video (`fragman.mp4`, telefonda `fragman-dik.mp4`), gerçek müzik (Broke For Free), slogan yok; `trailer.js` artık sadece oynatıcı. Üretim `tools/toplanti-fragman/README.md`. Harita ek 131, test `film.js`.
+- **Açık:** Gerçek telefonda ve Safari'de denenmedi.
+**Önceki commit:** Toplantı — Ayarlar’dan seçilen arka plan/renk tasarımınkinin önüne geçer (`Duzen.tema`), Ray açılınca liste saydam kalır. Harita ek 130, test `ek124.js zemin`.
 **Önceki commit:** Toplantı — Windows uygulaması 2026.12.24a (tek parça pencere, yüzen ada, fotoğraflı bildirim, her yerden mikrofon tuşu/bas-konuş) + ileri tarihli ve sessiz mesaj. Harita ek 129, test `ek129.js`, `zamanli.js`, `pencere.ps1`.
 - **Açık:** Canlıda (main); exe herkeste kendini günceller. Kullanıcının kendi bilgisayarında denenmedi. Her şey kapalıyken giden mesaj için `tools/push-relay` yayınlanmalı (`npx wrangler deploy`, `/steamx` ile birlikte).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
@@ -14,8 +16,6 @@
 - **Açık:** Gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — kendi arayüzün baştan yazıldı (`duzen.js`/`duzen.css`: gerçek ekranda canlı düzenleme, ~60 ayar, 22 tasarım, kısayol çubuğu, serbest yer). Harita ek 127, test `ek124.js duzen|stil`.
 **Önceki commit:** Toplantı — “Fragman” düğmesi (`data-trailer`) ana ekranın hızlı işlemlerinde, + ve sağ tık menüsünde; + menüsü kısa ekranda kayar. Harita ek 126, test `fragman-tusu.js`.
-**Önceki commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
-- **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

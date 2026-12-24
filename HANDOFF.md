@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-24 gece (Toplantı telefon akıcılığı)
-**Son commit:** Toplantı — telefon hafif modu, satır satır güncelleme, Toplantı önbelleği (kök `sw.js`), sade artı menüsü ve arkadaş satırı. Harita ek 123, ölçüm `hiz.js`/`mikro.js`, test `onbellek.js`.
+**Son güncelleme:** 2026-12-24 akşam (Toplantı: kendi arayüzün + yeni film)
+**Son commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 124, test `ek124.js`.
+- **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi. Dal `claude/peaceful-clarke-34bh6a`; canlıya geçmesi için main'e alınması gerekir.
+**Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, Toplantı önbelleği (kök `sw.js`), sade artı menüsü ve arkadaş satırı. Harita ek 123, ölçüm `hiz.js`/`mikro.js`, test `onbellek.js`.
 - **Açık:** Yavaşlatılmış sanal telefonda ölçüldü, gerçek Samsung A'da denenmedi. `akici.js`'teki yağmur/galaksi hataları eski (telefonda o sahneler 2026-12-23'te kaldırıldı, test güncellenmedi).
 **Önceki commit:** Toplantı — silerken sohbet beklemez (`HOLD`), animasyonlar kısaldı, kar/su tuvali kaydırmaya bağlı (harita ek 122). Exe siteyi açtığı için yeniden derlenmedi. Test `silme.js`, `kaydir.js`.
 - **Açık:** Gerçek exe'de ve iki gerçek kişiyle denenmedi. `akici.js`'teki 4 hata bu işten önce de vardı (telefonda sade arka plan kararından beri test eski).
@@ -16,10 +18,6 @@
 **Önceki commit:** Toplantı — profil açıklaması + bağlantılar (`bio.js`), 17 adımlı ilk kurulum ve ayrıntılı Kişiselleştir, gerçekçi Zippo + 23 oymalı (`zippo-oyma.js`, kullanıcının 4 fotoğrafının tarzı) + 13 fantastik model (`zippo-model.js`), Yardımcı 2, kendini kuran gerçek Toplanti.exe. Sonra: kullanıcı “exe'yi indiremiyorum” dedi → dosya sağlam iniyor, tarayıcı tutuyor olmalı; `instSheet` artık “İnmediyse” adımlarını gösterir (asıl neden: kullanıcı ESKİ uygulamanın içindeydi, düğme orada gizliydi → `exeOld()` ile “Yeni sürüm”). Harita ek 120, test `ek120.js`.
 - **Açık:** Exe gerçek Windows'ta (GitHub makinesi) kuruldu/açıldı/kaldırıldı; kendini güncelleme ve simgedeki sayı orada denenmedi. İmzasız olduğu için SmartScreen sorar. İki gerçek kişiyle denenmedi.
 **Önceki commit:** Toplantı — telefonda sağa çekip yanıtlama (ek 119) ve sadeleşme (ek 118). Gerçek telefonda denenmedi.
-**Önceki commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
-- **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
-**Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
-- **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).
@@ -50,7 +48,6 @@
 
 ## Son biten işler (Hesap B, 9 Aralık)
 - Emojiler artık her cihazda Twemoji (Discord/Twitter görünümü).
-- **Mesaj Savaşı** (⋯ → ⚔️ Savaş modu): sağda birlik seçimi (Asker, Tank, Topçu, Uçak), kendi mesajlarına yerleştir, sırayla ateş, rakibin balonlarını kır. Arkadaşa/grupta birine meydan okuma ya da bilgisayara karşı. Kapatınca sohbet eski hâli. Bilgisayara karşı denendi; iki gerçek kişiyle DENENMEDİ.
 - Video gönderirken tepside önizleme yoktu → ilk kare + süre. Yazarken basılan düğme kayboluyordu → “yazıyor” ve basılıyken liste yeniden çizilmiyor; telefonda 🙈 yazarken de görünüyor.
 - Sohbet büyük paket: dosyalar önce tepside (Claude gibi), kopyalama düzeldi, mesaj düzenleme/sabitleme/yıldız, :emoji (Steam), @bahsetme, sesli mesaj, anket, arka plan + yazı tipi, kalıcı sesli oda (Discord). Kural DEĞİŞMEDİ (işlem mesajları, KARARLAR'a bak). GIF arama: Reddit engellenirse aracı servis, o da olmazsa Wikimedia Commons.
 - Sohbet: Discord gibi spoiler ve +18 (🙈 düğmesi, bulanık, dokununca açılır; `||metin||`), GIF arama anahtarsız (Reddit, Türkçe de), GIF kaydet (☆ → GIF ve emoji panelinde ⭐), emoji arama (WhatsApp gibi). Windows 10: Noto emoji yazı tipi, exe'de koyu başlık + WebView2 yoksa kurulum.

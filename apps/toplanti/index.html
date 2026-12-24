@@ -120,7 +120,7 @@ body.has-cback:not(.has-cisl) #app{height:calc(100% - 58px);margin-top:58px;tran
 @keyframes ciIn{from{opacity:0;translate:var(--cx) -18px;scale:.9}}@keyframes ciOut{to{opacity:0;translate:var(--cx) -12px;scale:.94}}
 @keyframes ocP{from{opacity:.9;scale:1}to{opacity:0;scale:1.35}}
 @media (max-width:760px){body.ci-call .cisl{--cx:0;left:auto;right:8px}body.ci-call .ci-t{display:none}body.ci-call .ci-m{min-width:0}.ci-w{max-width:46vw}body.has-cisl.ci-call .schip{top:66px}
-  /* 2026-12-15: görüşme ekranında ada üst çubuktaki Arena düğmesinin üstüne biniyordu; kapat/mikrofon zaten alttaki çubukta → adada sadece kişi + süre */
+  /* 2026-12-15: kapat/mikrofon zaten alttaki çubukta → adada sadece kişi + süre */
   body.ci-call .ci-m>.ci-b.hang,body.ci-call .ci-m>.ci-mo{display:none}}
 @media (prefers-reduced-motion:reduce){.cisl,.cisl.out,.cisl.ring .ci-av::after{animation:none}.ci-x,.ci-xr{transition:none}body.has-cisl #app{transition:none}}
 html[data-motion=off] .cisl,html[data-motion=off] .cisl.out,html[data-motion=off] .cisl.ring .ci-av::after{animation:none}
@@ -281,7 +281,7 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .cb .lb{display:block;margin:0;font-size:12px;font-weight:500;color:inherit;white-space:nowrap}
 .cb[aria-pressed=true]{color:var(--ink);background:var(--sf2)}
 .cb.off{color:var(--err)}.cb.off:hover{background:rgba(229,72,77,.12)}
-.cb.on-share{background:rgba(61,220,132,.14);color:var(--ok)}
+.cb[data-a=studio].on{color:#FFD66B}.cb.on-share{background:rgba(61,220,132,.14);color:var(--ok)}
 .cb.leave{background:var(--red);color:#fff;min-width:84px;margin-left:6px}.cb.leave:hover{background:#DC474C}
 .cb .dot{position:absolute;top:4px;right:14px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;display:grid;place-items:center}
 .cb .lv{position:absolute;top:8px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;box-shadow:0 0 0 2px var(--ok);opacity:0;scale:.8;pointer-events:none}
@@ -408,24 +408,23 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261224b">
+<link rel="stylesheet" href="chat.css?v=20261224d">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
-<link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261224a">
+<link rel="stylesheet" href="people.css?v=20261224d">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="board.css?v=20261215a">
-<link rel="stylesheet" href="arena.css?v=20261206z">
-<link rel="stylesheet" href="look.css?v=20261223e">
-<link rel="stylesheet" href="trailer.css?v=20261215t1">
+<link rel="stylesheet" href="look.css?v=20261224d">
+<link rel="stylesheet" href="trailer.css?v=20261224d">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
 <link rel="stylesheet" href="uikit.css?v=20261223j">
+<link rel="stylesheet" href="duzen.css?v=20261224d">
 <link rel="stylesheet" href="anim.css?v=20261222a">
 <link rel="stylesheet" href="snap.css?v=20261221a">
 <link rel="stylesheet" href="atis.css?v=20261221a">
@@ -444,15 +443,16 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="android.js?v=20261223a"></script>
 <script src="notify.js?v=20261223b"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261223e"></script>
+<script src="i18n.js?v=20261224d"></script>
 <script src="lookfx.js?v=20261223c"></script>
-<script src="look.js?v=20261223f"></script>
+<script src="look.js?v=20261224d"></script>
 <script src="bubfx.js?v=20261223s"></script>
+<script src="duzen.js?v=20261224d"></script>
 <script src="zippo-model.js?v=20261223f"></script>
 <script src="zippo-oyma.js?v=20261223f"></script>
-<script src="zippo.js?v=20261224b"></script>
-<script src="news.js?v=20261224b"></script>
-<script src="trailer.js?v=20261223a"></script>
+<script src="zippo.js?v=20261224d"></script>
+<script src="news.js?v=20261224d"></script>
+<script src="trailer.js?v=20261224d"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
 <script src="draftfx.js?v=20261223s"></script>
@@ -460,17 +460,17 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="sosyal.js?v=20261223b"></script>
 <script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261224b"></script>
+<script src="chat.js?v=20261224d"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
 <script src="pets.js?v=20261222g"></script>
 <script src="backup.js?v=20261212c"></script>
 <script src="wa.js?v=20261212a"></script>
-<script src="war.js?v=20261209c"></script>
+<script src="canlipp.js?v=20261224d"></script>
 <script src="bio.js?v=20261223e"></script>
-<script src="people.js?v=20261224a"></script>
-<script src="yardimci.js?v=20261223h"></script>
+<script src="people.js?v=20261224d"></script>
+<script src="yardimci.js?v=20261224d"></script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
@@ -478,17 +478,16 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="atis.js?v=20261221a"></script>
 <script src="snap.js?v=20261221a"></script>
 <script src="ink.js?v=20261223h"></script>
-<script src="cc.js?v=20261216a"></script>
+<script src="cc.js?v=20261224d"></script>
 <script src="recap.js?v=20261214c"></script>
 <script src="watch.js?v=20261211a"></script>
 <script src="board.js?v=20261215a"></script>
 <script src="vox.js?v=20261206u"></script>
-<script src="arena.js?v=20261207b"></script>
-<script src="rehber.js?v=20261223e"></script>
+<script src="rehber.js?v=20261224d"></script>
 <script src="steam.js?v=20261216b"></script>
 <script src="material.js?v=20261224a"></script>
 <script src="anim.js?v=20261224b"></script>
-<script src="iconfx.js?v=20261224a"></script>
+<script src="iconfx.js?v=20261224d"></script>
 <script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if(!b)return;const z=!document.documentElement.classList.contains('ph-z');try{Chat.closePop?.()}catch{}
   try{Look.set({ph:z?'z':''})}catch{}try{toast(z?'Zengin görünüm açık — + menüsünden sadeye dönebilirsin':'Sade görünüm açık')}catch{}});
@@ -496,7 +495,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;
-  const K='theme ui look zippo sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv czoff tpm vtx lkt mhs ray hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
+  const K='theme ui look zippo zipoff sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv czoff tpm vtx lkt mhs ray duzen hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
   let later=false;const re=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload()};
   document.addEventListener('visibilitychange',()=>{if(later)re()});
   PrefSync.start({name:'toplanti',keys:K,strip:{'toplanti:cfg':['mic','cam','spk']},
@@ -545,7 +544,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={tel:'<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.2h2.4"/>',atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={tel:'<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.2h2.4"/>',atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -566,7 +565,7 @@ const HUES=[[122,162,255],[156,134,255],[61,200,160],[255,153,102],[240,110,150]
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return HUES[h%HUES.length]};
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr')||'?';
 /* u: girişli kullanıcı kimliği → profil fotoğrafı (People) */
-const avatar=(n,k,u)=>{const ph=u&&typeof People!=='undefined'?People.ph(u):'',du=u&&/^[A-Za-z0-9]{20,40}$/.test(u)?` data-u="${u}"`:'';if(ph)return`<div class="ava pic"${du}><img src="${esc(ph)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;const [r,g,b]=hue(k||n);return`<div class="ava"${du} style="background:rgb(${r} ${g} ${b})">${esc(initials(n))}</div>`};
+const avatar=(n,k,u)=>{const ph=u&&typeof People!=='undefined'?People.ph(u):'',du=u&&/^[A-Za-z0-9]{20,40}$/.test(u)?` data-u="${u}"`:'';if(ph){const[s,an]=window.Canli?Canli.img(ph,u):[ph,''];return`<div class="ava pic"${du}><img src="${esc(s)}"${an} alt="" loading="lazy" referrerpolicy="no-referrer"></div>`};const [r,g,b]=hue(k||n);return`<div class="ava"${du} style="background:rgb(${r} ${g} ${b})">${esc(initials(n))}</div>`};
 
 /* ── ayarlar ── */
 const avBack=(n,k,u)=>{const ph=u&&typeof People!=='undefined'?People.ph(u):'';if(ph)return`<div class="avbg"><img src="${esc(ph)}" alt="" referrerpolicy="no-referrer"></div>`;const [r,g,b]=hue(k||n);return`<div class="avbg" style="--abg:rgb(${Math.round(r*.55)} ${Math.round(g*.55)} ${Math.round(b*.55)})"></div>`};
@@ -845,7 +844,7 @@ function scrTo(p){if(!p.tr)return;const s=L.scr;
 const stateMsg=()=>({t:'st',md:C.mode,name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me,cc:CC.on,df:!!L.deaf,t0:C.t0||0,pf:1});
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
-function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='arena')Arena.recv(p,m);else if(m.t==='st'){if(m.uid&&C.ban.has(m.uid)&&amHost()){kick(p.id);return}if(m.md&&m.md!==C.mode&&p.st.md&&p.st.md!==m.md){C.mode=m.md;toast(m.md==='end'?`${p.name}: biri çıkınca görüşme bitecek`:`${p.name} görüşmeyi açık odaya çevirdi`)}const was=p.st.scr,wr=p.st.rec;p.st=m;if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
+function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){if(m.uid&&C.ban.has(m.uid)&&amHost()){kick(p.id);return}if(m.md&&m.md!==C.mode&&p.st.md&&p.st.md!==m.md){C.mode=m.md;toast(m.md==='end'?`${p.name}: biri çıkınca görüşme bitecek`:`${p.name} görüşmeyi açık odaya çevirdi`)}const was=p.st.scr,wr=p.st.rec;p.st=m;if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);paintAll()}
   else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(m.t==='cap')CC.recv(p,m);else if(m.t==='w')Watch.recv(p,m);else if(m.t==='wb')WB.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='kick'||m.t==='kicked')kickIn(p,m);else if(m.t==='bye')byeFrom(p.id)}
 /* ── görüşmeden çıkarma: sadece başlatan (en erken giren, durumdaki t0) yapabilir; herkes başlatanı kendisi doğrular ── */
 const hostId=()=>{let id=me,t=C.t0||Infinity;P.forEach(p=>{const x=+p.st.t0||Infinity;if(x<t){t=x;id=p.id}});return id};
@@ -1150,7 +1149,7 @@ function outCall(d){C.isl={...d,t0:Date.now()};miniBar()}
 function ocClose(){C.isl=null;miniBar()}
 function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   $('#app').innerHTML=`<div class="call"><header class="top"><div class="t1"><button class="hb" data-a="tohome" aria-label="Ana menü (görüşme sürer)" data-tip="Ana menü — görüşme sürer">${ic('back')}</button><b>Toplantı</b><button class="cd" data-a="invite" data-tip="Davet bağlantısını kopyala">${fmtCode(C.code)}${ic('copy')}</button></div>
-    <span class="rc" id="rcChip" hidden></span><button class="ar-b" data-a="arena" aria-pressed="${Arena.on}" aria-label="Gladyatör modu" data-tip="Gladyatör modu — konuştukça karakterlerin dövüşür">${ic('sword')}<span>Arena</span></button><span class="tm" id="tm">00:00</span></header>
+    <span class="rc" id="rcChip" hidden></span><span class="tm" id="tm">00:00</span></header>
   <div class="body"><section class="stage" id="stage"><div class="main" id="main"></div><div class="sdiv" id="sdiv" role="separator" aria-orientation="vertical" aria-label="Paylaşım ile kişiler arasındaki boyut — oklarla ayarla" tabindex="0" data-tip="Sürükle: boyutu ayarla · çift tık: varsayılan"></div><div class="strip" id="strip"></div><button class="lay-b" id="layB" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Görünüm düzeni" data-tip="Düzeni değiştir">${ic('lay')}<span>Düzen</span></button>
     <div class="alone" id="alone"><span>Henüz kimse yok. Bağlantıyı gönder, katılsınlar.</span><button class="btn pri" data-a="invite">${ic('copy')}Bağlantıyı kopyala</button></div></section>
     <aside class="side" id="side" hidden></aside></div>
@@ -1196,7 +1195,7 @@ function flip(fn,pre){if(RM()||!$('#main')){fn();return}const R=pre||rects();fn(
   R.forEach((a,el)=>{if(!el.isConnected)return;const b=el.getBoundingClientRect();if(!b.width)return;const dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
     if(Math.abs(dx)<2&&Math.abs(dy)<2&&Math.abs(sx-1)<.02&&Math.abs(sy-1)<.02)return;
     el.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:'0 0',transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1)'})})}
-function paintAll(){if(C.in){flip(paintStage,C.flipR);C.flipR=null;paintDock();Arena.remount();paintSide();paintChip();Rec.paint();miniBar()}else pvPaint()}
+function paintAll(){if(C.in){flip(paintStage,C.flipR);C.flipR=null;paintDock();paintSide();paintChip();Rec.paint();miniBar()}else pvPaint()}
 const callTime=()=>{const s=Math.floor((Date.now()-C.t0)/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 /* görüşme sürerken uygulamada gezinme: üstte iPhone'daki yeşil arama şeridi gibi ince çubuk (dokun → görüşmeye dön) */
 function islTitle(){const d=C.isl,ps=[...P.values()];if(d?.n)return d.n;if(ps.length===1)return ps[0].name;
@@ -1501,7 +1500,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='tocall')goCall();
   else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(C.in&&!call0())goCall();return}if(call0()){is?.classList.toggle('open')}else goCall()}
   else if(a==='pip'){pipOpen()}
-  else if(a==='arena'){Arena.toggle()}
   else if(a==='studio'){S.studio=!S.studio;save();if(L.raw)buildMic().catch(()=>{});P.forEach(tuneSenders);paintDock();shPaint();Bil.play(S.studio?'on':'off');toast(S.studio?'Stüdyo ses açık ✨ — sesin yakın, net ve temiz gidiyor':'Stüdyo ses kapalı')}
   else if(a==='cismin'){const is=$('#cisl');is?.classList.remove('open');lss('toplanti:cislmin','1');miniBar();document.activeElement?.blur?.();toast('Ada küçüldü — büyütmek için üstteki süreye dokun')}
   else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if(call0()){Sfx.close(true);location.hash=''}else goCall()}
@@ -1542,7 +1540,7 @@ function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createEleme
   clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% -12px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Arena.stop();Sfx.stopAll();Atis.stop();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
+function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Sfx.stopAll();Atis.stop();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
@@ -1626,6 +1624,7 @@ function route(){Chat.closePop();const h=location.hash;
   if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
   /* #indir = paylaşılabilir indirme bağlantısı (karekod bunu açar) */
   if(h==='#indir'){history.replaceState(null,'',location.pathname+location.search);home();setTimeout(instSheet,50);return}
+  if(h.startsWith('#arayuz='))return; /* duzen.js açar */
   const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}
   const sc=h.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}
   const dm=h.match(/dm=([A-Za-z0-9]{10,40})/);if(dm){if(!C.in)stopMedia();People.openDM(dm[1]);miniBar();return}

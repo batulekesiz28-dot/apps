@@ -14250,5 +14250,44 @@
     "text": "Yavaşlatılmış sanal telefonda ölçüldü, gerçek Samsung A’da denenmedi. Kişiselleştir sayfasının ilk açılışında kısa bir duraklama kaldı."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T18:36:00+03:00",
+  "change": "Toplantı: kendi arayüzünü yap, hareketli profil fotoğrafı, yeni müzikli tanıtım filmi, Zippo aç/kapat; savaş modları kaldırıldı.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Tanıtım filminin müziği kötüydü ve özelliklerin çoğu yoktu.",
+    "fix": "Yeni müzik ve 2 dakikalık yeni film: biriken kar, çakmak, ekran kontrolü, kendi arayüzün, hareketli fotoğraf ve daha fazlası."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Film oynarken henüz sırası gelmemiş sahneler de arkada çiziliyordu.",
+    "fix": "Artık yalnız ekrandaki sahne çiziliyor, film daha akıcı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Klasik masaüstü stilinde arkadaş şeridindeki adlar okunmuyordu.",
+    "fix": "Şeride düz zemin verildi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek telefonda, Safari’de ve iki gerçek kişiyle henüz denenmedi."
+   }
+  ]
  }
 ]

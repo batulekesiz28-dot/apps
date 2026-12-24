@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.02',d:'24 Aralık 2026',t:'🧩 Kendi arayüzünü yap',items:[
+      ['🧩','Parçaların yerini sen seç','Ayarlar › Kişiselleştir › Stiller › “Kendi arayüzün”: listeyi sağa, arkadaşları alta, menüyü dok gibi aşağıya sürükle. Tasarımını kaydet, bağlantıyla arkadaşına gönder. Bilgisayar ve telefon ayrı.'],
+      ['🎞️','Hareketli profil fotoğrafı','GIF ya da kısa bir video seç, profil fotoğrafın olsun. Ayarlar › Hesap’ta fotoğrafına dokun.'],
+      ['🎬','Yepyeni tanıtım filmi','Müziği de sahneleri de değişti: mesajların üstünde biriken kardan ekran kontrolüne kadar iki dakikada her şey. Ana ekranda “Tanıtımı izle”.'],
+      ['🔥','Zippo aç / kapat','Ayarlar › Kişiselleştir › Zippo’daki anahtar ya da sohbette + › Zippo. Kapalıyken silinen mesaj hemen gider.'],
+      ['🧹','Savaş modları kalktı','Mesaj Savaşı ve Gladyatör artık yok.']]},
     {v:'2026.12.24.01',d:'24 Aralık 2026',t:'⚡ Telefon çok daha akıcı',items:[
       ['⚡','Takılmadan kayar','Sohbet listesi, mesajlar ve menüler telefonda baştan hafifletildi. Uygun fiyatlı telefonlar düşünülerek yapıldı.'],
       ['🚀','Beklemeden açılır','Toplantı telefonunda saklanır: ikinci açılıştan sonra yavaş internette bile hemen gelir, yenilikler yine kendiliğinden iner.'],

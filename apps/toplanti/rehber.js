@@ -24,7 +24,7 @@ const R=[
   ['Çizim','+ → Çiz: sohbetin üstüne çiz, renk ve kalınlık seç, gönder. Gelen çizime dokununca yeniden çizilir.'],
   ['Favori videolar','+ → Favoriler. Bağlantı yapıştır ya da dosya seç; sohbetteki videoya basılı tutup da ekleyebilirsin. Dosyalar yalnız bu cihazda durur.'],
   ['Profil açıklaması ve bağlantılar','Profil kartında (fotoğrafına dokun) “＋ Açıklama ekle” ve “Bağlantı ekle”. En çok 5 bağlantı. Profiline bakan herkes görür.'],
-  ['Zippo’n','Ayarlar › Kişiselleştir › Zippo: 23 oymalı, 13 fantastik model, 11 yüzey, renk, alev ve yazı. Herkesten sildiğin mesajı bu çakmak yakar; karşı taraf da görür.'],
+  ['Zippo’n','Ayarlar › Kişiselleştir › Zippo: 23 oymalı, 13 fantastik model, 11 yüzey, renk, alev ve yazı. Herkesten sildiğin mesajı bu çakmak yakar; karşı taraf da görür. İstemezsen aynı yerden ya da sohbetteki + menüsünden kapat.'],
   ['Yardımcı ve toplu mesaj','Ana ekranda “Yardımcı” (Ctrl+J): grup kur, engelle, mesaj yaz, ara, plan yap, durumunu, temayı, yazıyı, çakmağını değiştir… “… ve …” ile birkaç iş birden, “onu ara”, “geri al”, “bana göre ayarla”, “kim çevrimiçi?” de olur. İnternete bir şey göndermez, komutları bu cihazda anlar. “Toplu mesaj” seçtiklerine ayrı ayrı yollar.'],
   ['Arka planı izleme','Ana ekranda “İzle” ya da Z tuşu: her şey gizlenir. Herhangi bir tuş, “Geri getir” ya da telefonda geri tuşu ile döner.'],
   ['Spoiler ve +18','Yazı alanındaki göz düğmesi (spoiler): mesaj dokununca açılır. Ayrı “18+” düğmesi: mesaj bulanık gider, açmadan önce uyarı çıkar. İkisi aynı anda seçilemez.'],
@@ -60,6 +60,9 @@ const R=[
   ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir. Telefonda sadece Sade, Kutup ışığı ve Kar kullanılır.'],
   ['Basılı tutma efekti (bilgisayarda)','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
   ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
+ ['🧩','Kendi arayüzün',[
+  ['Parçaların yerini değiştirme','Ayarlar › Kişiselleştir › Stiller › “Kendi arayüzün”. Küçük ekrandaki parçayı tutup istediğin yere sürükle: liste sağda, arkadaşlar altta, menü dok gibi… Hazır tasarımlardan da başlayabilirsin. Bilgisayar ve telefon ayrı ayrı ayarlanır.'],
+  ['Kaydetme ve paylaşma','Tasarımına ad verip sakla, “Paylaş” ile bağlantısını gönder. Bağlantıyı açan önce sorulur, isterse kendi ekranında kullanır. Eski hâle dönmek için “Klasik”i seç.']]],
  ['📌','Sohbet listesi',[
   ['Sabitle, favori, liste','Bir sohbete sağ tıkla (telefonda basılı tut ya da satırdaki ⌄): 📌 Sabitle (en çok 5, hep en üstte), ⭐ Favorilere ekle, 🗂 bir listeye ekle (İş, Okul… kendin kurarsın). Sadece bu cihazda tutulur.'],
   ['Süzgeçler','Sohbetler sekmesinin üstündeki çipler: Tümü, Okunmamış, Favoriler, Gruplar ve kurduğun listeler. ＋ ile yeni liste.'],
@@ -72,6 +75,7 @@ const R=[
   ['Arkadaş ekleme','Arkadaşlar sekmesi → arkadaşının e-postasını ya da adını yaz → İstek gönder. Kabul edince listende görünür; tek dokunuşla mesaj, sesli ya da görüntülü arama.'],
   ['Arkadaşlarını etiketle','Arkadaşlar sekmesinde bir kişinin yanındaki 🏷 düğmesine bas: Okul, İş, Aile, Oyun gibi hazır etiketlerden seç ya da kendin yaz. Etiketler sadece senin cihazında durur; arkadaşın görmez.'],
   ['Etikete göre süzme','Arkadaşlar listesinin üstündeki etiket çiplerine dokun: sadece o etiketteki kişiler kalır. “Tümü” ile geri dön.'],
+  ['Hareketli profil fotoğrafı','Ayarlar › Hesap’ta fotoğrafına dokun, GIF ya da kısa bir video seç (en çok 4 saniyesi kullanılır; videoda nereden başlayacağını sen seçersin). Arkadaşların profilinde, sohbette ve görüşmede oynadığını görür. Telefon Sade ayarındayken listelerde durur.'],
   ['Durum','Fotoğrafına dokunup Müsait, Dışarıda, Meşgul ya da Rahatsız etmeyin seç. Arkadaşların adının yanında görür.']]],
  ['🧭','Konu ve yıl özeti',[
   ['Konuşulan konu','Sohbet başlığının altındaki renkli küçük yazı, o sohbette şu an ne konuşulduğunu söyler (ör. “Akşam maçı”). Yapay zekâ son mesajlara bakarak bulur; konu değişince yazı da değişir.'],
@@ -106,7 +110,7 @@ const R=[
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const low=s=>s.toLocaleLowerCase('tr');
 function settings(b){
-  b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>1:18</small></button><button type="button" class="btn sec rh-trl" data-rh="tour"><span aria-hidden="true">🧭</span> Tanıtım turunu başlat <small>1 dk</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir başlığa dokun, o bölüme gidersin.</p>
+  b.innerHTML=`<div class="rh"><button type="button" class="btn rh-trl" data-trailer><span aria-hidden="true">🎬</span> Tanıtım filmini izle <small>2 dk</small></button><button type="button" class="btn sec rh-trl" data-rh="tour"><span aria-hidden="true">🧭</span> Tanıtım turunu başlat <small>1 dk</small></button><p class="hint rh-top">Uygulamadaki her şeyin ne işe yaradığı ve nasıl kullanıldığı. Bir başlığa dokun, o bölüme gidersin.</p>
     <div class="rh-ov">${R.map(([e,t,it],i)=>`<button type="button" class="rh-ot" data-rh="go" data-i="${i}"><span aria-hidden="true">${e}</span><b>${esc(t)}</b><small>${it.length} konu</small></button>`).join('')}</div>
     <input class="in rh-q" type="search" placeholder="Rehberde ara… (ör. görüldü, stüdyo, medya)" aria-label="Rehberde ara">
     ${R.map(([e,t,it],i)=>`<section class="rh-s" data-i="${i}"><h3 class="rh-h"><span aria-hidden="true">${e}</span>${esc(t)}</h3>${it.map(([q,a])=>`<details class="rh-d"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')}

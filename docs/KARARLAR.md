@@ -1,3 +1,10 @@
+**Toplantı kendi arayüzün, hareketli fotoğraf, film, Zippo anahtarı (2026-12-24, kullanıcı: “zippo modunu aç kapa yapma; savaş modlarını kaldır; fragman müzikleri çok kötü, özelliklerin çoğunu anlatmıyor, 1–2 dk'da her özelliği anlatsın; make your own ui, isteyen istediği tarzda ui'ler yapabilsin, alta arkadaşları koyabilsin; hareketli pp”):**
+- **Kendi arayüzün:** parçalar (liste, menü, arkadaşlar, başlık, yazma çubuğu) sürüklenerek yerleştirilir, adla saklanır, bağlantıyla paylaşılır; bilgisayar ve telefon ayrı. Hazır stillerin YERİNE geçmez, üstüne biner. Dokunmayanın ekranı bire bir aynı kalır. Paylaşılan tasarım sormadan uygulanmaz.
+- **Hareketli profil fotoğrafı:** GIF ya da video, en çok 4 sn. Az harekette ve telefonun Sade listelerinde durur (akıcılık önce).
+- **Zippo:** aç/kapa anahtarı cihazlar arası eşitlenir; kapalıyken silme anında olur, arkadaşın kendi ayarına göre görür.
+- **Savaş modları (Mesaj Savaşı, Gladyatör) KALDIRILDI**; geri getirilmez.
+- **Tanıtım filmi:** ~2 dk, her ana özellik kendi sahnesinde gösterilir (kar biriken mesajlar, Zippo, ekran kontrolü, kendi arayüzün, hareketli fotoğraf…). Müzik sentez değil, üretilmiş gerçek kayıt; dosya yalnız film açılınca iner. Yeni büyük özellik gelince filme de eklenir.
+
 **Toplantı animasyon bekletmez (2026-12-23d, kullanıcı: “silme animasyonu gecikmeli; her animasyonu olabildiğince gecikmesiz yap ki ne yazdığımızı görebilelim”):** Hiçbir animasyon mesaj listesini ya da yazıyı BEKLETMEZ: mesaj yanarken yeni mesajlar anında görünür, yanan balon yerinde yanmayı sürdürür. Silme toplam ~1 sn (eskiden ~3 sn). Yeni mesaj girişi 0,2 sn ve yazı baştan okunur. Kutuda silinen harfler yeni harf yazınca hemen çekilir. Zippo ile yanma ve “3'ten fazlası animasyonsuz” kararları geçerli, sadece hızlandı. Kar/su kaydırırken balondan ayrılmaz.
 
 **Toplantı profil, Kişiselleştir, Zippo, Yardımcı, exe (2026-12-23, kullanıcı: “profilimize açıklama bağlantı koyma tuşu; gerçekten çalışan, Google'ın küçük bir kısayolu olmayan exe; helper'ın gelişmesi; kişiselleştir daha detaylı, ilk açılışta da; daha gerçekçi zippo, cidden farklı fantastik modeller”):**

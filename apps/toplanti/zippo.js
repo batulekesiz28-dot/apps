@@ -43,6 +43,12 @@ window.Zippo=(()=>{
   const FS=[['o','Turuncu',['#f4511e','#ff8f1f','#ffe066'],'255,140,40'],['b','Mavi',['#1f5fe0','#3fa2ff','#c9ecff'],'70,150,255'],['g','Yeşil',['#0f9d58','#48d17f','#dcffd0'],'70,220,130'],['p','Mor',['#7a2fe0','#b36bff','#f1dcff'],'165,95,255'],['r','Pembe',['#e0266f','#ff6fa5','#ffe0ec'],'255,95,155']];
   const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch{return{}}};
   const cln=z=>({m:/^#[0-9a-f]{6}$/i.test(z.m||'')?z.m.toLowerCase():DEF.m,s:SS.some(x=>x[0]===z.s)?z.s:DEF.s,d:DS.some(x=>x[0]===z.d)?z.d:DEF.d,i:IS.some(x=>x[0]===z.i)?z.i:DEF.i,f:FS.some(x=>x[0]===z.f)?z.f:DEF.f,t:String(z.t||'').replace(/[:\n]/g,'').slice(0,10)});
+  /* aç/kapa (2026-12-24, kullanıcı: “zippo modunu aç kapa yapma ekle”): kapalıyken BU cihazda hiçbir silmede çakmak/ateş oynamaz; seçtiğin model saklı kalır,
+     arkadaşların kendi ayarına göre görür. `toplanti:zipoff` (cihazlar arası eşitlenir, index.html PrefSync). */
+  const OFFK='toplanti:zipoff';let off=false;try{off=localStorage.getItem(OFFK)==='1'}catch{}
+  addEventListener('storage',e=>{if(e.key===OFFK){off=e.newValue==='1';swPaint()}});
+  function setOn(v){off=!v;try{off?localStorage.setItem(OFFK,'1'):localStorage.removeItem(OFFK)}catch{}swPaint()}
+  const swPaint=()=>document.querySelectorAll('[data-zpon]').forEach(b=>{b.setAttribute('aria-checked',String(!off));b.closest('.zp-w')?.classList.toggle('off',off)});
   const mine=()=>cln({...DEF,...get()}),flame=Z=>FS.find(x=>x[0]===Z.f)||FS[0];
   const inkOf=Z=>IS.find(x=>x[0]===Z.i)?.[2]||IS[0][2];
   const draw=(c,x,y,s,Z,o={})=>ZipModel.draw(c,x,y,s,Z,{F:(FS.find(x=>x[0]===Z.f)||FS[0])[2].concat((FS.find(x=>x[0]===Z.f)||FS[0])[3]),ink:inkOf(Z),...o});
@@ -77,13 +83,13 @@ window.Zippo=(()=>{
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function settingsHTML(){const Z=mine(),dot=(k,v,n,bg)=>`<button type="button" class="zp-d" data-zp="${k}" data-v="${v}" aria-pressed="${Z[k]===v}" aria-label="${n}" data-tip="${n}" style="--c:${bg}"></button>`;
     const grid=(l,n)=>`<div class="zp-g" role="group" aria-label="${n}">${l.map(([k,n])=>`<button type="button" class="zp-m" data-zp="d" data-v="${k}" aria-pressed="${Z.d===k}"><canvas data-k="${k}"></canvas><span>${n}</span></button>`).join('')}</div>`;
-    return`<div class="zp" data-fan="${FAN(Z.d)}"><button type="button" class="zp-pv" data-zp="play" aria-label="Çakmağı yak ya da söndür"><canvas></canvas><small>Dokun: yak / söndür</small></button>
+    return`<div class="zp-w${off?' off':''}"><div class="zp-on"><span id="zpOnL">Zippo modu<small>Kapalıyken silinen mesajlar yanmadan, sessizce kaybolur.</small></span><button type="button" class="sw" role="switch" data-zpon aria-checked="${!off}" aria-labelledby="zpOnL"></button></div><div class="zp" data-fan="${FAN(Z.d)}"><button type="button" class="zp-pv" data-zp="play" aria-label="Çakmağı yak ya da söndür"><canvas></canvas><small>Dokun: yak / söndür</small></button>
       <div class="zp-o"><h5>Oymalı</h5>${grid(DS.filter(x=>OYM(x[0])),'Oymalı model')}<h5>Fantastik</h5>${grid(DS.filter(x=>FAN(x[0])),'Fantastik model')}<h5>Sade</h5>${grid(DS.filter(x=>!x[3]),'Sade model')}
       <div class="zp-kl"><h5>Yüzey</h5><div class="zp-g" role="group" aria-label="Yüzey">${SS.map(([k,n])=>`<button type="button" class="zp-m" data-zp="s" data-v="${k}" aria-pressed="${Z.s===k}"><canvas data-s="${k}"></canvas><span>${n}</span></button>`).join('')}</div></div>
       <div class="zp-r"><span>Renk</span><div>${MS.map(([v,n])=>dot('m',v,n,v)).join('')}<label class="zp-d zp-c" aria-pressed="${!MS.some(x=>x[0]===Z.m)}" data-tip="Kendi rengin"><input type="color" data-zp="m" value="${Z.m}" aria-label="Gövde rengini kendin seç"></label></div></div>
       <div class="zp-r zp-kl"><span>Kazıma</span><div>${IS.map(([v,n,b])=>dot('i',v,n,b)).join('')}</div></div>
       <div class="zp-r"><span>Alev</span><div>${FS.map(([v,n,b])=>dot('f',v,n,`linear-gradient(0deg,${b[2]},${b[1]} 45%,${b[0]})`)).join('')}</div></div>
-      <label class="zp-r zp-kl"><span>Yazı</span><input class="in" data-zp="t" maxlength="10" value="${esc(Z.t)}" placeholder="Adın, harflerin…" autocomplete="off"></label></div></div>`}
+      <label class="zp-r zp-kl"><span>Yazı</span><input class="in" data-zp="t" maxlength="10" value="${esc(Z.t)}" placeholder="Adın, harflerin…" autocomplete="off"></label></div></div></div>`}
   let PV=null;
   /* küçük resimler: fantastikler kendi renginde, klasikler senin renginde/yüzeyinde; kare başına en çok ~10 ms çizilir (ekran takılmasın), değişmeyen yeniden çizilmez */
   function thumb(cv){const d=2,w=78,h=86,Z=mine(),x=DS.find(q=>q[0]===cv.dataset.k),z=cv.dataset.s?{...Z,d:'',t:'',s:cv.dataset.s,...(OYM(Z.d)?{m:Z.m}:{})}:x?.[3]?{...Z,d:x[0],...(Z.d===x[0]?{}:{m:x[3],f:x[4],i:x[5]||Z.i,s:x[6]||Z.s,t:''})}:{...Z,d:x[0],m:Z.d&&Z.d!=='cizgi'?DEF.m:Z.m,t:''},sg=JSON.stringify(z);if(cv.dataset.sg===sg)return;cv.dataset.sg=sg;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.scale(d,d);draw(c,w/2,h-3,FAN(z.d)?.4:.54,z,{lid:0,t:700})}
@@ -102,6 +108,6 @@ window.Zippo=(()=>{
   /* oymalı/fantastik model kendi rengi ve aleviyle gelir (sonra değiştirilebilir); sadeye dönünce çelik */
   function apply(o){if(o.d!=null&&o.d!==mine().d){const x=DS.find(q=>q[0]===o.d);if(x?.[3])o={m:x[3],f:x[4],...(x[5]?{i:x[5],s:x[6]}:{}),...o};else if(DS.find(q=>q[0]===mine().d)?.[3])o={m:DEF.m,f:DEF.f,i:DEF.i,s:DEF.s,...o}}const Z=cln({...mine(),...o});try{localStorage.setItem(K,JSON.stringify(Z))}catch{}share();return Z}
   let TT=0;function put(o,box){const Z=apply(o);box.dataset.fan=FAN(Z.d);box.querySelectorAll('[data-zp][data-v]').forEach(b=>b.setAttribute('aria-pressed',String(Z[b.dataset.zp]===b.dataset.v)));box.querySelector('.zp-c')?.setAttribute('aria-pressed',String(!MS.some(x=>x[0]===Z.m)));const ci=box.querySelector('.zp-c input');if(ci&&!o.t&&document.activeElement!==ci)ci.value=Z.m;clearTimeout(TT);TT=setTimeout(()=>thumbs(box),140);if(PV&&RM())PV.go?.()}
-  document.addEventListener('click',e=>{const b=e.target.closest?.('.zp [data-zp]');if(!b||b.tagName==='INPUT')return;const box=b.closest('.zp'),k=b.dataset.zp;if(k==='play'){if(!PV)return;PV.on=!PV.on;PV.at=performance.now();try{Bil?.zippo?.(PV.on?'open':'close')}catch{}if(RM()){PV.l=PV.k=PV.on?1:0;PV.lit=PV.on;PV.go()}return}put({[k]:b.dataset.v},box)});
+  document.addEventListener('click',e=>{if(e.target.closest?.('[data-zpon]')){setOn(off);return}const b=e.target.closest?.('.zp [data-zp]');if(!b||b.tagName==='INPUT')return;const box=b.closest('.zp'),k=b.dataset.zp;if(k==='play'){if(!PV)return;PV.on=!PV.on;PV.at=performance.now();try{Bil?.zippo?.(PV.on?'open':'close')}catch{}if(RM()){PV.l=PV.k=PV.on?1:0;PV.lit=PV.on;PV.go()}return}put({[k]:b.dataset.v},box)});
   document.addEventListener('input',e=>{const b=e.target.closest?.('.zp input[data-zp]');if(b)put({[b.dataset.zp]:b.value},b.closest('.zp'))});
-  return{draw,fly,of,mine,flame,settingsHTML,wire,put:o=>{const b=document.querySelector('.zp');b?put(o,b):apply(o)},DS,FAN,OYM,MS,FS,IS,SS,_enc:enc,_dec:dec}})();
+  return{get on(){return !off},setOn,draw,fly,of,mine,flame,settingsHTML,wire,put:o=>{const b=document.querySelector('.zp');b?put(o,b):apply(o)},DS,FAN,OYM,MS,FS,IS,SS,_enc:enc,_dec:dec}})();

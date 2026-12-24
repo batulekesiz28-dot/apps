@@ -10,7 +10,7 @@
   const LANES=[{id:'pc',ad:'Bilgisayar',w:1366,h:860,m:false,box:700},{id:'tel',ad:'Telefon',w:390,h:844,m:true,box:300}];
   const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   /* basılmayacaklar: hesap, silme, indirme, arama/çağrı, dışarı paylaşım, kayıt başlatma, kamera açan girişler (görüşme ayrı adımda) */
-  const RISKY=/giriş|google|çıkış|oturum|\bsil\b|silin|herkesten|delete|indir|download|kaldır|ayrıl|bitir|engelle|şikayet et|yükle|install|sıfırla|temizle|gruptan çık|hesab|sesli arama|görüntülü arama|^ara$|aramayı|kopyala|paylaş|kayd(ı|a) başla|kaydet|yeni toplantı|toplantıya gir|katıl|^gir$|rastgele|zar|arena|gladyatör|ekrana çiz|uzaktan|test et|dene\b|çal\b|bildirim gönder|kendini duy|ses testi/i;
+  const RISKY=/giriş|google|çıkış|oturum|\bsil\b|silin|herkesten|delete|indir|download|kaldır|ayrıl|bitir|engelle|şikayet et|yükle|install|sıfırla|temizle|gruptan çık|hesab|sesli arama|görüntülü arama|^ara$|aramayı|kopyala|paylaş|kayd(ı|a) başla|kaydet|yeni toplantı|toplantıya gir|katıl|^gir$|rastgele|zar|ekrana çiz|uzaktan|test et|dene\b|çal\b|bildirim gönder|kendini duy|ses testi/i;
   const KIND={calismadi:'Çalışmayan özellik',tasma:'Sayfa / öğe taşıyor',ekrandisi:'Ekran dışında kalan',kesik:'Kesilen yazı',kapali:'Üstü kapanan düğme',
     esc:'Kapanmayan pencere',tepkisiz:'Basınca bir şey olmuyor',hata:'Hata (JavaScript)',kucuk:'Küçük dokunma alanı / yazı',denetci:'Genel denetim',not:'Not'};
   const ORDER=['calismadi','hata','tasma','ekrandisi','kesik','kapali','esc','tepkisiz','kucuk','denetci','not'];
@@ -137,11 +137,16 @@
       if(D.modal()===m){const x=[...m.querySelectorAll('[aria-label=Kapat],[data-tt=x],[data-tt=skip],.sd-x,.nws-x')].find(D.vis);if(x)await D.click(x,{force:true});if(D.modal()===m){D.add('esc','w','Açılan pencere Esc ile kapanmıyor','',m);m.remove()}}}}},
     {ad:'Tanıtım filmi',run:async D=>{await D.go('');await D.closeAll();let b=D.v('[data-trailer]');if(!b){await D.go('ayarlar/reh');b=await until(()=>D.v('[data-trailer]'),2500)}D.expect(b,'“Tanıtımı izle” düğmesi ne ana ekranda ne Ayarlar › Rehber’de görünüyor');
       if(b)await D.click(b,{wait:900});else if(D.win.Trailer)D.win.Trailer.open();const t=await until(()=>D.vis(D.q('.trl'))&&D.q('.trl'),3000);if(!D.expect(t,'Tanıtım filmi açılmadı'))return;
-      for(const s of [3,12,27,36,44,56,62,70,76]){D.win.Trailer.seek(s);await sleep(220);
+      for(const s of [3,12,27,36,42,48,56,66,77,83,89,95,101,108,115]){D.win.Trailer.seek(s);await sleep(220);
         const out=[...t.querySelectorAll('button')].filter(x=>{if(!D.vis(x))return false;const r=x.getBoundingClientRect();return r.right>D.win.innerWidth+2||r.bottom>D.win.innerHeight+2||r.left<-2||r.top<-2});
         if(out.length)D.add('ekrandisi','w','Tanıtım filminde düğme ekrandan taşıyor',`${s}. saniye: ${out.map(x=>x.textContent.trim()).join(', ')}`,out[0])}
       const sk=D.v('.trl-skip');if(!D.expect(sk,'Filmde “Geç” düğmesi görünmüyor'))return;await D.click(sk,{wait:700});
       D.expect(!D.q('.trl'),'Tanıtım filmi “Geç” ile kapanmıyor','',D.q('.trl'));if(D.q('.trl')){await D.key('Escape');await sleep(500);D.q('.trl')?.remove()}await D.closeAll()}},
+    {ad:'Kendi arayüzün',run:async D=>{if(!D.expect(D.win.Duzen,'Kendi arayüzün modülü yüklenmemiş'))return;const K='toplanti:duzen',old=D.win.localStorage.getItem(K);try{D.win.Duzen.open();const e=await until(()=>D.vis(D.q('.dz-bg'))&&D.q('.dz-bg'),2500);
+      if(!D.expect(e,'“Kendi arayüzün” penceresi açılmadı'))return;scan(D,true);const w=D.win.innerWidth,h=D.win.innerHeight;const out=[...e.querySelectorAll('button:not(.dz-ts *)')]/* tasarım şeridi yana kaydırılır */.filter(x=>{const r=x.getBoundingClientRect();return r.width&&(r.right>w+2||r.left<-2)});if(out.length)D.add('ekrandisi','w','Kendi arayüzün penceresinde düğme ekrandan taşıyor',out.map(x=>x.textContent.trim()).join(', '),out[0]);
+      await D.key('Escape');await sleep(450);D.expect(!D.vis(D.q('.dz-bg')),'“Kendi arayüzün” penceresi Esc ile kapanmıyor','',D.q('.dz-bg'));
+      D.win.localStorage.setItem(K,JSON.stringify({pc:{fr:'b'},tel:{fr:'b'}}));D.win.Duzen.apply();await sleep(400);scan(D,false);D.expect(D.win.document.documentElement.scrollWidth<=w+2,'Arkadaşlar alta alınınca sayfa yana taşıyor')}
+      finally{D.q('.dz-bg')?.remove();old==null?D.win.localStorage.removeItem(K):D.win.localStorage.setItem(K,old);D.win.Duzen.apply();await sleep(200)}}},
     {ad:'Ana ekran ve katılma formu',run:async D=>{await D.go('');const nw=D.v('[data-a=new]');D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor');
       let c=D.v('#wjc');if(!c&&D.m){let j=D.v('.sb-acts [data-p=join]');if(!j){const pl=D.v('.sb-h [data-p=new]');if(pl){await D.click(pl,{wait:400});j=D.v('.pm [data-p=join]')}}if(j){await D.click(j);c=D.v('#jc')}}
       if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda + › “Kodla katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});

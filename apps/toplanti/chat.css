@@ -766,7 +766,7 @@ html[data-motion=off] :is(.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx.open 
 .gi-cln{margin:0 18px 8px;font-size:13px;line-height:1.5;color:var(--ink2)}
 .gi-clm .btn{margin-left:auto;flex:none}
 .gi-clm:hover{background:none}
-.ch-mmcl :is([data-mm="h:call"],[data-mm="h:voice"],[data-mm="h:vc"],[data-mm=invite],[data-mm=gpic],[data-mm="h:addp"],[data-mm=plan],[data-mm=war],[data-mm=tb]){display:none!important}
+.ch-mmcl :is([data-mm="h:call"],[data-mm="h:voice"],[data-mm="h:vc"],[data-mm=invite],[data-mm=gpic],[data-mm="h:addp"],[data-mm=plan],[data-mm=tb]){display:none!important}
 .ch-cla button{display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left}
 .ch-cla .ava{width:28px;height:28px;flex:none;font-size:12px}
 .ch-cla .gi-mn{display:block;max-width:240px;padding:6px 10px;font-size:13px;line-height:1.45;color:var(--ink2)}

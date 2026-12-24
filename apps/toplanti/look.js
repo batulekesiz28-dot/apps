@@ -410,6 +410,7 @@ const Look=(()=>{
       <nav class="lk-nav" role="tablist">${NAV.map(([k,n,e])=>`<button type="button" role="tab" data-lk="go" data-v="${k}" aria-selected="${LT===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</nav>
       <div class="lk-body"><aside class="lk-side">${secPrev(1)}<button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma bırak</button></aside><div class="lk-main">
       ${sec('st','Telefon görünümü',segOf('ph',[['','Sade'],['z','Zengin']]),'<p class="lk-how">Sade: WhatsApp gibi — düz arka plan, sadece sohbet listesi; mini karakter, widget ve hareketli arka plan telefonda gizli. Zengin: hepsi açık. Bilgisayarı etkilemez.</p>')}
+      ${window.Duzen?sec('st','Kendi arayüzün',Duzen.settingsHTML()):''}
       ${sec('st','Arayüz stili',secUI(),'<p class="lk-how">Bütün uygulamanın biçimi: düğmeler, kartlar, mesaj balonları, menüler, yazı tipi ve hareket. Renk teması ve gece/gündüz her stilde çalışır.</p>')}
       ${sec('st','Hazır stiller',secPack(),'<p class="lk-how">Tek dokunuşla yazı tipi, köşeler, düğmeler ve balonlar birlikte değişir. Sonra diğer sekmelerden ince ayar yapabilirsin.</p>')}
       ${sec('rk','Tema',secTheme())}${sec('rk','Gece / gündüz',secMode())}

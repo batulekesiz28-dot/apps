@@ -64,6 +64,7 @@ Yazı/renk ölçüleri: metin için en az 12px (telefon), dokunma alanı ≥ 24p
 - `fitPal`, `palFix`, `lookExtra` hub (`applyLook`) ve `shared/skin.js`'te AYNI fonksiyon: birini değiştirirsen öbürünü de. `skin.js` değişince uygulamalardaki `skin.js?v=`, `apps/notlar/tasks.js` değişince hub'daki `tasks.js?v=` numarasını artır.
 - Başka sitelerin içeriğini okuyan kod `shared/cors.js` (`Cors.get`) kullansın.
 - `extensions/appshell-gom`'a site eklerken: rules.json + manifest host_permissions + isaret.js hosts + sürüm artır, `extensions/appshell-gom.zip`'i yeniden üret. Exe'leri değiştirirsen `build.sh` ile yeniden derle.
+- `apps/toplanti/` içinde bir dosya değişince `node tools/toplanti-eski/derle.js` çalıştır (eski telefon sürümünü yeniden üretir) ve çıktısını commit'le.
 - Yeni uygulamada `node tools/app-pwa.js` çalıştır (manifest + simgeler).
 - Kullanıcıya gösterilen değişiklik metni (`audit/log.json` `change`) sade Türkçe.
 - **Tarih:** Yenilikler/günlük/not tarihini ASLA tahmin etme ya da ileri atma — `TZ=Europe/Istanbul date` ile bugünü al (kullanıcı Türkiye'de, makine UTC). Windows Git Bash'te TZ çalışmayabilir (UTC basar) → `date -u -d '+3 hours'`. Toplantı `news.js` sürümü `YYYY.MM.DD.NN` (aynı gün sıra no).

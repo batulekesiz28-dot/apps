@@ -48,7 +48,7 @@ exports.cevir=(css,mod)=>{const CM=[],HAS=[],AR=[],GAP=[],uy=new Set(),say={cm:0
 
 /* ── yalnız en eskiler: translate/scale/rotate → transform; oran ve boşluk listeleri ── */
 const kd0=(r,x)=>{const n=r.nodes.find(n=>n.prop==='flex-direction');return n?/column/.test(n.value):x.k};
-const son=s=>{const m=s.match(/[^\s>+~]*(?:\([^)]*\)[^\s>+~]*)*$/);return m?m[0]:s},BIR=['translate','rotate','scale'];
+const son=s=>{const m=s.match(/[^\s>+~]*(?:\([^)]*\)[^\s>+~]*)*$/);const k=m?m[0]:s;/* yalnız etiketse (button, span) atasıyla birlikte: başka yerin düğmesiyle karışmasın */return/^[a-z]\w*$/.test(k)&&k!==s?s.replace(/:(hover|active|focus[\w-]*)/g,'').split(/[\s>+~]+/).slice(-2).join(' '):k},BIR=['translate','rotate','scale'];
 function eskit(root,{AR,GAP,say}){const IDX=[],FL=new Map();
   const parca=s=>{const k=son(s),pe=(k.match(/::?(before|after)/)||[])[1]||'';return{pe,kl:(k.replace(/:not\([^)]*\)/g,'').match(/[.#][\w-]+|\[[^\]]+\]|^[a-z]\w*/g)||[])}};
   const yaz=o=>{let t='';if(o.translate&&o.translate!=='none')t+=`translate(${bol(o.translate).slice(0,2).join(',')}) `;if(o.rotate&&o.rotate!=='none'){const a=bol(o.rotate);t+=a.length===2?`rotate${a[0].toUpperCase()}(${a[1]}) `:`rotate(${a[0]}) `}if(o.scale&&o.scale!=='none')t+=`scale(${bol(o.scale).slice(0,2).join(',')}) `;if(o.transform&&o.transform!=='none')t+=o.transform;return t.trim()||'none'};
@@ -64,12 +64,15 @@ function eskit(root,{AR,GAP,say}){const IDX=[],FL=new Map();
     if(d.prop==='aspect-ratio'&&!/keyframes/.test(d.parent.parent?.name||'')){const m=d.value.match(/^([\d.]+)(?:\s*\/\s*([\d.]+))?$/),has=k=>d.parent.nodes.some(n=>n.prop===k&&n.value!=='auto'),md=d.parent.parent.name==='media'?d.parent.parent.params:'';const sl=d.parent.selectors.filter(s=>!/:(hover|active|focus)|::/.test(s)).join(',');if(sl&&!(has('width')&&has('height')))AR.push([sl,m?+(m[1]/(m[2]||1)).toFixed(4):0,has('height')&&!has('width')?'w':'h',md]);}});
   /* flex boşluğu */
   root.walkDecls(/^(gap|column-gap|row-gap)$/,d=>{const r=d.parent;if(r.type!=='rule')return;const[a,b]=bol(d.value),ry=d.prop==='column-gap'?null:a,rx=d.prop==='row-gap'?null:b||a;const sar=[];for(const s of r.selectors){if(/::/.test(s))continue;const x=FL.get(son(s))||FL.get(son(s).replace(/:not\([^)]*\)|:[\w-]+$/g,''))||{};const kd=r.nodes.find(n=>n.prop==='display');if(kd&&!/flex/.test(kd.value))continue;if(x.d&&!x.f)continue;if(!x.d&&x.k===undefined&&!x.w)continue;const tek=/^\.[\w-]+$/.test(s);
-      let y='';if(x.w)y=`${s}>*{${rx&&!/^0/.test(rx)?`margin-right:${rx};`:''}${ry&&!/^0/.test(ry)?`margin-bottom:${ry}`:''}}`;else if(kd0(r,x)){if(ry)y=`${s}>*+*{margin-top:${ry}${tek?'':';margin-left:0'}}`}else if(rx)y=`${s}>*+*{margin-left:${rx}}`;if(y)sar.push(y)}
+      let y='';if(x.w)y=`${s}>*{${rx&&!/^0/.test(rx)?`margin-right:${rx};`:''}${ry&&!/^0/.test(ry)?`margin-bottom:${ry}`:''}}${ry&&!/^0/.test(ry)&&!r.nodes.some(n=>n.prop==='background')?(altPay(r,s,ry),''):''}`;else if(kd0(r,x)){if(ry)y=`${s}>*+*{margin-top:${ry}${tek?'':';margin-left:0'}}`}else if(rx)y=`${s}>*+*{margin-left:${rx}}`;if(y)sar.push(y)}
     if(!sar.length)return;say.gap++;let t=sar.join('');for(let p=r.parent;p&&p.type==='atrule';p=p.parent)t=`@${p.name} ${p.params}{${t}}`;GAP.push(t)})}
+
+/* saran kutuda son satırın altındaki fazlalık: kutunun kendi alt payından düşülür */
+function altPay(r,s,ry){let a='0px';r.each(n=>{if(n.type!=='decl')return;if(n.prop==='margin'){const p=bol(n.value);a=p[2]||p[0]}else if(n.prop==='margin-bottom')a=n.value;else if(n.prop==='margin-block')a=bol(n.value)[1]||n.value});if(a!=='auto')r.after(P.rule({selectors:[s],nodes:[P.decl({prop:'margin-bottom',value:`calc(${a==='0'?'0px':a} - ${ry})`})]}))}
 
 /* Chrome <83: <button> ızgara olamıyor → ortalayan ızgaralar esnek kutuya */
 function dugmele(root){root.walkRules(r=>{let g=null,pi=null,k=0;r.each(d=>{if(d.type!=='decl')return;if(d.prop==='display'&&/^(inline-)?grid$/.test(d.value))g=d;if(d.prop==='place-items'||d.prop==='justify-items')pi=d;if(/^grid-|^place-content|^align-content|^justify-content/.test(d.prop)&&!/^grid-area|^grid-(row|column)$/.test(d.prop))k=1});
-  if(!g||!pi||k||!/center/.test(pi.value))return;g.value=g.value==='grid'?'flex':'inline-flex';pi.replaceWith({prop:'flex-direction',value:'column'},{prop:'align-items',value:'center'},{prop:'justify-content',value:'center'})})}
+  if(!g||!pi||k||!/center/.test(pi.value))return;g.value=g.value==='grid'?'flex':'inline-flex';pi.replaceWith({prop:'flex-direction',value:'column'},{prop:'align-items',value:'center'},{prop:'justify-content',value:'center'});const b=r.nodes.find(n=>n.prop==='gap');if(b&&!/^0/.test(b.value))r.after(P.rule({selectors:r.selectors.map(s=>s+'>*+*'),nodes:[P.decl({prop:'margin-top',value:bol(b.value)[0]})]}))})}
 
 /* Chrome <79 min()/max(), <69 env() bilmez → 360×640 telefonda kazanan değer önce yazılır, bilen tarayıcı asıl satırı kullanır */
 function sec(root){/* Chrome <72: sütun hâlinde kayan listede öğeler ezilir */

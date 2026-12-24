@@ -157,7 +157,7 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
   /* hafif kip: dalga yerine anında koyulaşma (tarayıcı kendi yapar, kaydırırken tetiklenmez) */
   html .sb-r:active{background:var(--sf2)}
   /* ekranda olmayan satırın içi hesaplanmaz/çizilmez (satır boyu sabit → kaydırma zıplamaz) */
-  .sb-l>.sb-r{content-visibility:auto;contain-intrinsic-size:auto 66px}
+  .sb-l>.sb-r{content-visibility:auto;contain-intrinsic-size:auto 48px} /* iç boy: 48 + dolgu 18 = 66 */
 }
 
 /* hareket: sekme vurgusu, düğmeler */

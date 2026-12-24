@@ -55,10 +55,22 @@ if(!W.ResizeObserver){var RO=[];W.ResizeObserver=function(f){this.f=f;this.m=new
 if(!W.IntersectionObserver){W.IntersectionObserver=function(f){this.f=f};IntersectionObserver.prototype={observe:function(e){var s=this;setTimeout(function(){s.f([{target:e,isIntersecting:true,intersectionRatio:1,boundingClientRect:e.getBoundingClientRect()}],s)},0)},unobserve:function(){},disconnect:function(){},takeRecords:function(){return[]}}}
 if(!W.PointerEvent)H.setAttribute('data-noptr','');
 if(W.CSS&&!CSS.escape)CSS.escape=function(s){return String(s).replace(/[^\w-]/g,function(c){return'\\'+c}).replace(/^(\d)/,'\\3$1 ')};
+/* ── görüşme (WebRTC): Chrome <80 / iOS <14.5 ── */
+(function(){var R=W.RTCPeerConnection;if(!R)return;var P=R.prototype;
+  if(/Chrome\/(69|70|71)\./.test(navigator.userAgent)){var N=function(c,o){c=Object.assign({sdpSemantics:'unified-plan'},c);return new R(c,o)};N.prototype=P;Object.setPrototypeOf(N,R);W.RTCPeerConnection=N}
+  /* Chrome ≤68: çoklu akış (unified plan) yok → görüşme kurulamaz; sessizce takılmasın, söylesin */
+  if(!P.getTransceivers)addEventListener('load',function(){var f=function(){W.toast&&W.toast('Tarayıcın görüşme için çok eski. Mesajlaşma çalışır; görüşme için tarayıcıyı güncelle.')};W.goOda=f;W.enter=function(){f();return Promise.resolve()}});
+  if(!('connectionState' in P)){Object.defineProperty(P,'connectionState',{configurable:true,get:function(){var s=this.iceConnectionState;return s==='completed'?'connected':s==='checking'?'connecting':s}});Object.defineProperty(P,'onconnectionstatechange',{configurable:true,set:function(f){this.addEventListener('iceconnectionstatechange',f)}})}
+  if(P.setLocalDescription.length>0){var sl=P.setLocalDescription;P.setLocalDescription=function(d){var p=this;if(d&&d.type)return sl.apply(p,arguments);if(/remote-offer|local-pranswer/.test(p.signalingState))return p.createAnswer().then(function(x){return sl.call(p,x)});
+    /* bu tarayıcılar verdiği tekliften geri dönemez: nazik taraf (p._kib) önce kısa bekler; o arada karşının teklifi gelirse kendi teklifini hiç vermez */
+    var n=p._tk|0;return new Promise(function(r){setTimeout(r,p._kib?(p._ilk?350:2200):0)}).then(function(){p._ilk=1;if((p._tk|0)!==n||p.signalingState!=='stable')return;return p.createOffer(p._yb?{iceRestart:true}:{}).then(function(x){if((p._tk|0)!==n||p.signalingState!=='stable')return;p._yb=0;return sl.call(p,x)})})};
+    var sr=P.setRemoteDescription;P.setRemoteDescription=function(d){if(d&&d.type==='offer')this._tk=(this._tk|0)+1;return sr.apply(this,arguments)}}
+  if(!P.restartIce)P.restartIce=function(){this._yb=1;var p=this;setTimeout(function(){p.dispatchEvent(new Event('negotiationneeded'))},0)};
+})();
+if(W.HTMLMediaElement&&!('srcObject' in HTMLMediaElement.prototype))Object.defineProperty(HTMLMediaElement.prototype,'srcObject',{set:function(s){this.src=s?URL.createObjectURL(s):''}});
 /* ── stil düzeyi ── */
 var S=function(a,b){try{return!!(W.CSS&&CSS.supports&&CSS.supports(a,b))}catch(e){return false}},BIR=S('translate','0px'),ORAN=S('aspect-ratio','1'),ESKI=!BIR,BOS=(function(){try{var d=D.createElement('div'),k=D.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';d.appendChild(D.createElement('div'));d.appendChild(D.createElement('div'));H.appendChild(d);var r=d.scrollHeight===1;H.removeChild(d);return r}catch(e){return true}})();
 H.setAttribute('data-eski',!ESKI?'1':BOS?'2':'3');
-D.write('<link rel="stylesheet" href="eski/'+(!ESKI?'orta':BOS?'eski':'enski')+'.css?v='+Y.v+'">');
 if(ESKI){/* bireysel dönüşüm yok: betikten verilen translate/rotate/scale tek transform olur; animasyonlar kapalı (sıçramasın, zayıf telefon yorulmasın) */
   var ST=(W.CSSStyleDeclaration||{}).prototype;if(ST)['translate','rotate','scale'].forEach(function(k){Object.defineProperty(ST,k,{configurable:true,get:function(){return(this._bd||{})[k]||''},set:function(v){var o=this._bd=this._bd||{};o[k]=v==null?'':String(v);var t='',b=function(x){return x.trim().split(/\s+(?![^(]*\))/)};if(o.translate&&o.translate!=='none')t+='translate('+b(o.translate).slice(0,2).join(',')+') ';if(o.rotate&&o.rotate!=='none')t+='rotate('+o.rotate+') ';if(o.scale&&o.scale!=='none')t+='scale('+b(String(o.scale)).slice(0,2).join(',')+')';this.transform=t.trim()}})});
   var kap=function(){if(H.getAttribute('data-motion')!=='off')H.setAttribute('data-motion','off')};kap();new MutationObserver(kap).observe(H,{attributes:true,attributeFilter:['data-motion']})}
@@ -89,7 +101,7 @@ function oranla(){var T=[],R=[];(Y.ar||[]).forEach(function(a){var l;if(a[3]&&!m
 /* esnek satırda düz yazı + simge: boşluk (gap) yoksa simgeye kenar payı */
 function metin(k){if(BOS||!k||k.nodeType!==1&&k.nodeType!==9)return;var w=D.createTreeWalker(k.nodeType===9?k.body:k,4,null,false),t,P=[];while(t=w.nextNode()){var p=t.parentNode;if(!/\S/.test(t.data)||!p.childElementCount||P.indexOf(p)>=0)continue;P.push(p);var s=getComputedStyle(p);if(!/flex/.test(s.display)||/column/.test(s.flexDirection))continue;var g=parseFloat(s.columnGap);if(!g)continue;
   for(var c=p.firstElementChild;c;c=c.nextElementSibling){var n=c.nextSibling,o=c.previousSibling;if(n&&n.nodeType===3&&/\S/.test(n.data)&&!c.style.marginRight)c.style.marginRight=g+'px';if(o&&o.nodeType===3&&/\S/.test(o.data)&&!c.style.marginLeft)c.style.marginLeft=g+'px'}}}
-function oran(e,r,y){if(!e.isConnected)return;if(y==='w'){var h=e.offsetHeight;if(h&&e._or!==h){e._or=h;e.style.width=h*r+'px'}}else{var w=e.offsetWidth;if(w&&e._or!==w+'/'+r){e._or=w+'/'+r;e.style.height=w/r+'px'}}}
+function oran(e,r,y){if(!e.isConnected)return;if(y==='w'){var h=e.offsetHeight;if(h&&(e._or!==h||!e.style.width)){e._or=h;e.style.setProperty('width',h*r+'px','important')}}else{var w=e.offsetWidth;if(w&&(e._or!==w+'/'+r||!e.style.height)){e._or=w+'/'+r;e.style.setProperty('height',w/r+'px','important')}}}
 /* ── betiklerin yazdığı satır içi stil: karışım → hazır renk, cqw → vw, translate/rotate → transform, oran → yükseklik ── */
 var OKU=/color-mix\(|\dcqw|(^|;)\s*(translate|rotate|scale):/;
 function cev(t){if(!KS)KS=getComputedStyle(H);t=t.replace(/([\d.]+)cqw/g,'$1vw');var i;while((i=t.indexOf('color-mix('))>=0){var d=0,j=i;for(;j<t.length;j++){if(t[j]==='(')d++;if(t[j]===')'&&!--d)break}var c=coz(t.slice(i,j+1).replace('in oklab','in srgb'),0);t=t.slice(0,i)+(c?'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+c[3].toFixed(3)+')':'rgba(128,132,145,.3)')+t.slice(j+1)}
@@ -102,5 +114,5 @@ var bk=0,rn=1,EKL=[];function is(){bk=0;if(rn){rn=0;renkler();yenile()}satir();h
 function iste(){if(!bk)bk=setTimeout(function(){requestAnimationFrame(is)},ESKI?50:24)}
 D.addEventListener('DOMContentLoaded',function(){rn=1;is();metin(D);new MutationObserver(function(l){if(!BOS)l.forEach(function(m){if(m.type==='childList')A.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)EKL.push(n)})});iste()}).observe(H,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
   new MutationObserver(function(){rn=1;iste()}).observe(H,{attributes:true});new MutationObserver(function(l){for(var i=0;i<l.length;i++){var n=l[i].addedNodes[0]||l[i].target;if(n!==RS&&n.parentNode!==RS&&(l[i].addedNodes.length||l[i].type==='characterData')){rn=1;iste();return}}}).observe(D.head,{childList:true,subtree:true,characterData:true});D.addEventListener('change',iste);addEventListener('resize',iste);addEventListener('load',function(){rn=1;iste()})});
-W.EskiYama={renkler:renkler,hasla:hasla,duzey:ESKI?2:1};
+W.EskiYama={stil:function(){D.write('<link rel="stylesheet" href="eski/'+(!ESKI?'orta':BOS?'eski':'enski')+'.css?v='+Y.v+'">')},renkler:renkler,hasla:hasla,gb:BOS?0:10,duzey:ESKI?2:1};
 })();

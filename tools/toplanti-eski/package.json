@@ -1,1 +1,1 @@
-{"name":"toplanti-eski","private":true,"description":"Toplantı'nın eski telefonlar için sürümünü üretir","scripts":{"derle":"node derle.js"},"dependencies":{"esbuild":"0.28.2","postcss":"^8.5.0","postcss-selector-parser":"^7.1.0","postcss-value-parser":"^4.2.0"}}
+{"name":"toplanti-eski","private":true,"description":"Toplantı'nın eski telefonlar için sürümünü üretir","scripts":{"derle":"node derle.js"},"dependencies":{"esbuild":"0.28.2","fflate":"0.8.4","postcss":"^8.5.0","postcss-selector-parser":"^7.1.0","postcss-value-parser":"^4.2.0"}}

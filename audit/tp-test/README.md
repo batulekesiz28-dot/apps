@@ -31,3 +31,10 @@
 Ortak kurulum `h.js` (tek kişi, sahte sinyal) ve `two.js` (iki kişi). Firebase'e erişim gerekmez. Yeni Firestore özelliği kullanırsan (`where`, `arrayUnion`…) `fakefs.js`'e de ekle. Çıktıda ✗ olan satır = hata.
 - `node silme.js [tel]` — silerken sohbet beklemiyor mu: yanarken yazılan/gelen mesaj, yeniden çizim, başarısız silme, kutuda silinen harfler.
 - `node kaydir.js` — çok hızlı kaydırırken kar balondan ayrılmıyor mu.
+
+## Eski telefonlar (ek 133)
+Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_x64/<sıra>/chrome-linux.zip` — 560005=v68, 599034=v71, 652428=v75, 722276=v80, 920005=v95, 1036745=v106. Sürücü (Playwright bunları açamaz): v75 altı `puppeteer-core@1.8.0`, üstü `@2.1.1`; geçici klasöre kur, `--pp=` ile yolunu ver. Önce `node tools/toplanti-eski/derle.js`.
+- `node eski.js <chrome> --pp=… [--png=önek] [--acik] [--en=360x640] [--duzen]` — liste, sohbet, yazma, emoji, ayarlar, arka plan, düzenleyici; betik hatası, taşma.
+- `node eski-gorusme.js <chrome> --pp=…` — eski ↔ yeni tarayıcı gerçek görüşme: bağlantı, ses + görüntü iki yönde, mikrofon durumu, çıkış (Chrome 71+).
+- `node eski-fark.js <eski chrome> <yeni chrome> --pp=… [--pp2=…] [--pay=5] [--n=6]` — 18 ekranda her öğenin yeri yenisiyle aynı mı. Bilgi verir; geri kalan farklar satır yüksekliği yuvarlaması ve sistem izinleridir.
+- `node ilk.js [--intro] [--ag] [--ilk] [--png=önek]` — ilk görüntü ve listenin geliş süresi. Tek başına çalıştır.

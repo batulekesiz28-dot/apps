@@ -14606,5 +14606,46 @@
     "text": "Paylaşılan tasarımda fotoğraflar gitmez, açan kişi yerine kendi fotoğrafını koyar."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T22:40:00+03:00",
+  "change": "Toplantı artık çok eski telefonlarda da açılıyor, görüşme dahil. Telefonda açılış anında: boş ekran beklemeden uygulama görünüyor. Sohbete girmek ve listeyi kaydırmak daha akıcı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Birkaç yıl güncellenmemiş telefonlarda ekran bozuk geliyor ya da hiç açılmıyordu.",
+    "fix": "O telefonlar için aynı uygulamanın uyumlu hâli kendiliğinden açılıyor. Altı eski Chrome sürümünde denendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Eski tarayıcıda görüşme kurulamıyordu.",
+    "fix": "2018 sonundan bu yana çıkan Chrome sürümlerinde ses ve görüntü iki yönde çalışıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yavaş internette ilk açılışta 6 saniye boş ekran görünüyordu.",
+    "fix": "Uygulamanın iskeleti 0,3 saniyede geliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Telefonda uzun sohbet listesinde kaydırırken satırlar hafif zıplıyordu.",
+    "fix": "Ekran dışındaki satırlar gerçek boylarında yer tutuyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek bir iPhone’da ve gerçek eski bir telefonda denenmedi."
+   }
+  ]
  }
 ]

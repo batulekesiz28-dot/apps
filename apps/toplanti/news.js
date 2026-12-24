@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.11',d:'24 Aralık 2026',t:'📱 Eski telefonlarda da açılıyor',items:[
+      ['👴','Eski telefonlar','Tarayıcısı yıllardır güncellenmeyen telefonlarda da mesajlaşma, ayarlar ve görüşme çalışıyor. Bir şey seçmene gerek yok, telefonuna göre kendi ayarlanır.'],
+      ['⚡','Beklemeden açılış','Dokunduğun anda ekran geliyor, boş ekran yok. Yavaş internette fark çok büyük.'],
+      ['🪶','Daha hafif','Telefonda az kullanılan parçalar sonradan yükleniyor. Sohbete girmek ve listeyi kaydırmak daha akıcı.']]},
     {v:'2026.12.24.10',d:'24 Aralık 2026',t:'🧩 Arayüzünü baştan kendin kur',items:[
       ['🖼️','Ekranına istediğini koy','“Arayüzünü yap”ta yeni “Ekle” sekmesi: fotoğraf, GIF, yazı, emoji, şekil, düğme, saat ve arkadaşın. Hepsini istediğin yere sürükle, köşesinden büyüt, döndür, öne ya da arkaya al.'],
       ['🪟','Sohbet pencere olabiliyor','Bilgisayarda “Sohbet › Pencere” de: istediğin boyda, ekranın istediğin yerinde dursun. Etrafı sana kalır.'],

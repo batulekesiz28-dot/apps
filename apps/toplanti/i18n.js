@@ -4,6 +4,7 @@
    Yeni arayüz yazısı eklersen İngilizcesini D'ye ekle. Türkçeye dönünce sayfa yenilenir (orijinaller zaten Türkçe). */
 const I18N=(()=>{
   const D={
+    'Tarayıcın görüşme için çok eski. Mesajlaşma çalışır; görüşme için tarayıcıyı güncelle.':'Your browser is too old for calls. Messaging works; update your browser to join calls.',
     'Toplantı':'Meetings','Toplantılar':'Meetings','Sohbetler':'Chats','Gruplar':'Groups','Arkadaşlar':'Friends','Ana sayfa':'Home','Ayarlar':'Settings','Kişiselleştir':'Personalize',
     'Yeni toplantı':'New meeting','Katıl':'Join','Şimdi katıl':'Join now','Yeniden katıl':'Rejoin','Ayrıl':'Leave','Kapat':'Close','Kaydet':'Save','Gönder':'Send','Kopyala':'Copy','Paylaş':'Share','Dene':'Try','Dinle':'Listen','Tamam':'OK','Geri al':'Undo','Tekrar dene':'Try again','İleri':'Next','Geri':'Back','Atla':'Skip','Başla':'Start','Sıfırla':'Reset','Ekle':'Add','Kaldır':'Remove','Düzenle':'Edit','Sil':'Delete','Çıkar':'Remove','Emin misin?':'Sure?','Durdur':'Stop','Kabul et':'Accept','Reddet':'Decline','Aç':'Open','Diğer':'More',
     'Yeni grup':'New group','Gruba katıl':'Join a group','Kod ya da bağlantı ile':'With a code or link','Henüz grup yok':'No groups yet','Arkadaş ekle':'Add friend','Arkadaşlarınla konuş':'Talk to your friends','Google ile giriş yap':'Sign in with Google','Çıkış yap':'Sign out','Profili düzenle':'Edit profile','Profili oluştur':'Create profile',

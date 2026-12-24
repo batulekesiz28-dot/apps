@@ -40,18 +40,16 @@ function Dugme($ad) { # ekrandaki bildirimin düğmesi/kutusu (UI Automation)
   for ($i = 0; $i -lt 12; $i++) { foreach ($w in $k.FindAll('Children', [System.Windows.Automation.Condition]::TrueCondition)) { if ($w.Current.ClassName -ne 'Windows.UI.Core.CoreWindow') { continue }; $e = $w.FindFirst('Descendants', $c); if ($e) { return $e } }; Start-Sleep -Milliseconds 400 } }
 
 $srv = Start-Process node -ArgumentList "`"$PSScriptRoot/sayfa.js`"", 'sunucu', "`"$root`"" -PassThru -WindowStyle Hidden
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9333 --use-fake-device-for-media-stream --use-fake-ui-for-media-stream --host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"'
 $dl = "$env:TEMP\indirilenler"; New-Item -ItemType Directory -Force $dl | Out-Null; Copy-Item "$root/download/Toplanti.exe" "$dl\Toplanti.exe"
 Start-Process "$dl\Toplanti.exe" -ArgumentList '--dev', '--site=http://127.0.0.1:8811/', 'http://127.0.0.1:8811/apps/toplanti/'
 for ($i = 0; $i -lt 40; $i++) { Start-Sleep 1; if ((Win) -ne [IntPtr]::Zero -and (JS 'return typeof Masa')) { break } }
-[void](JS "for(const[k,v]of Object.entries({'toplanti:onb':'2','toplanti:tour':'1','toplanti:trailer':'1','toplanti:news':'\`"2099\`"','toplanti:clk':'\`"x\`"','toplanti:name':'\`"Ben\`"','toplanti:permAsk':String(Date.now())}))localStorage.setItem(k,v.replace(/\\\\/g,''));setTimeout(()=>location.reload(),50)")
-Start-Sleep 7; $h = Win
+Start-Sleep 5; $h = Win
 "surum: $(JS 'return window.__tpNativeVer') · ekran: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
 Shot 'pencere'
 # ── tek parça ──
 Ok 'sayfa tek parca modunda' (JS "return document.documentElement.classList.contains('wcf')")
 $r = [U]::Rc($h); $o = [U]::Ust($h); Ok 'icerik pencerenin en ustunden basliyor' ($o.Y -eq $r.T) "ust=$($r.T) icerik=$($o.Y)"
-[void](JS "window._ev=[];const o=window.__tpNativeEv;window.__tpNativeEv=m=>{_ev.push(m);o(m)};leaveX=0;return 1")
+[void](JS "const o=window.__tpNativeEv;window.__tpNativeEv=m=>{_ev.push(m);o(m)};return 1")
 TikS '.wcb [data-w=max]'; Start-Sleep 1; $o = [U]::Ust($h); Ok 'buyut' ([U]::IsZoomed($h) -and $o.Y -eq 0 -and (JS "return document.documentElement.classList.contains('wcm')")) "ust=$($o.Y)"; Shot 'buyuk'
 $t = Nerede '.wcb [data-w=close]'; Ok 'buyukken kapat dugmesi ekranin icinde' ($t.y -ge 10 -and $t.y -le 24) "y=$($t.y)"
 TikS '.wcb [data-w=max]'; Start-Sleep 1; Ok 'eski boyut' (-not [U]::IsZoomed($h))

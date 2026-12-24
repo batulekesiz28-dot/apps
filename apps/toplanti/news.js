@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.10',d:'24 Aralık 2026',t:'🧩 Arayüzünü baştan kendin kur',items:[
+      ['🖼️','Ekranına istediğini koy','“Arayüzünü yap”ta yeni “Ekle” sekmesi: fotoğraf, GIF, yazı, emoji, şekil, düğme, saat ve arkadaşın. Hepsini istediğin yere sürükle, köşesinden büyüt, döndür, öne ya da arkaya al.'],
+      ['🪟','Sohbet pencere olabiliyor','Bilgisayarda “Sohbet › Pencere” de: istediğin boyda, ekranın istediğin yerinde dursun. Etrafı sana kalır.'],
+      ['✋','Telefonda da','Parmağınla taşı, iki parmakla büyüt ve döndür.'],
+      ['🧹','Daha sade ayarlar','Az kullanılanlar her bölümün altındaki “İnce ayar”da.'],
+      ['✨','Yeni hazır tasarımlar','Odam, Afiş, Balonlar, Cep telefonu, Yıldızlı, Kalp. Sıfırdan başlamak istersen Boş tuval.']]},
     {v:'2026.12.24.09',d:'24 Aralık 2026',t:'🎬 Fragman baştan çekildi',items:[
       ['🎬','Yeni film','Bir cuma akşamı, dört arkadaş ve yanlış gruba yazılan bir mesaj. Mesajlar, arka planlar ve görüşme uygulamanın kendi ekranı. Ana ekrandaki “Fragman” düğmesinden aç; telefonda + menüsünde.'],
       ['🎵','Yeni müzik','Broke For Free’nin “Night Owl” parçası. Gerçek bir müzisyenin kaydı.'],

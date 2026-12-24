@@ -14579,5 +14579,32 @@
     "text": "Yeni fragman gerçek bir iPhone’da ve Safari’de denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T21:05:00+03:00",
+  "change": "Toplantı: “Arayüzünü yap” artık çok daha serbest. Ekrana fotoğraf, yazı, emoji, şekil, düğme, saat ve arkadaşını koyup istediğin gibi taşıyor, büyütüyor, döndürüyorsun. Sohbet de bir pencere olabiliyor. Az kullanılan ayarlar “İnce ayar”da toplandı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Sadece var olan parçaların ayarı değişiyordu, kendinden bir şey eklenemiyordu.",
+    "fix": "“Ekle” sekmesi: yedi tür parça, serbest yer, boy ve açı. Telefonda iki parmakla."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Panelde çok ayar üst üste duruyordu.",
+    "fix": "Az kullanılanlar her bölümde “İnce ayar” altında."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Paylaşılan tasarımda fotoğraflar gitmez, açan kişi yerine kendi fotoğrafını koyar."
+   }
+  ]
  }
 ]

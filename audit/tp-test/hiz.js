@@ -1,5 +1,5 @@
 // 📱 Zayıf telefon (Samsung A serisi) akıcılık ölçümü: gerçekçi veri (40 sohbet, fotoğraflı 300 mesaj), gerçek dokunuşlar, CPU yavaşlatılmış.
-// node audit/tp-test/hiz.js [adım,adım] [--cpu=6] [--zengin] [--prof=adım] [--json=dosya] [--png=önek]   (8811 sunucusu açık olsun; TP=adres)
+// node audit/tp-test/hiz.js [adım,adım] [--cpu=6] [--zengin] [--arka=kar] [--ui=retro] [--prof=adım] [--json=dosya] [--png=önek]   (8811 sunucusu açık olsun; TP=adres)
 // Çıktı: kaçan = 60 kare/sn'ye göre atlanan kare, enk = en uzun donma (ms), tepki = dokunuştan ekrana (ms), uzun = 50 ms'yi aşan iş toplamı
 const {chromium,devices}=require('playwright');const FF=require('./fakefs.js');const fs=require('fs'),zlib=require('zlib');
 const arg=process.argv.slice(2),opt=k=>(arg.find(a=>a.startsWith('--'+k+'='))||'').split('=')[1],SEC=(arg.find(a=>!a.startsWith('--'))||'').split(',').filter(Boolean),CPU=+(opt('cpu')||6),PROF=opt('prof'),OUT={};
@@ -16,7 +16,7 @@ exports.kur=(N=40,M=300)=>{const S=FF.store(),t0=Date.now(),im=[...Array(6)].map
   const n=i?8:M;for(let j=0;j<n;j++){const m={u:j%5<2?A.uid:u,n:'x',t:TX[(i+j)%TX.length],at:{__ts:t0-i*36e5-(n-j)*9e4},re:j%9?{}:{[u]:'❤️'}};
    if(j%12===5){m.t='';m.f={nm:'foto.jpg',sz:240000,ty:'image/jpeg',w:1200,h:900,th:im[j%6],id:'foto'+String(i).padStart(4,'0')+String(j).padStart(6,'0'),np:1}}if(j%14===3)m.rp={i:'m'+String(j-1).padStart(4,'0'),n:'Ayşe',t:'Selam naber'};
    S.set(`toplanti_dm/${[A.uid,u].sort().join('_')}/msgs/m${String(j).padStart(4,'0')}`,m)}}return S};
-exports.A=A;exports.ID=ID;exports.LS=(z)=>({'toplanti:onb':'2','toplanti:tour':'1','toplanti:trailer':'1','toplanti:news':JSON.stringify((fs.readFileSync(__dirname+'/../../apps/toplanti/news.js','utf8').match(/v:'(20[\d.a-z]+)'/)||[])[1]),'toplanti:clk':'"x"','toplanti:name':'"Ali"','toplanti:permAsk':String(Date.now()),'toplanti:appx2':String(Date.now()),'toplanti:theme':JSON.stringify({v:4,p:'gece',mode:'dark',ui:'md3',anim:'',...(z?{ph:'z'}:{})})});
+exports.A=A;exports.ID=ID;exports.LS=(z)=>({'toplanti:onb':'2','toplanti:tour':'1','toplanti:trailer':'1','toplanti:news':JSON.stringify((fs.readFileSync(__dirname+'/../../apps/toplanti/news.js','utf8').match(/v:'(20[\d.a-z]+)'/)||[])[1]),'toplanti:clk':'"x"','toplanti:name':'"Ali"','toplanti:permAsk':String(Date.now()),'toplanti:appx2':String(Date.now()),'toplanti:theme':JSON.stringify({v:4,p:'gece',mode:'dark',ui:'md3',anim:opt('arka')||'',...(z?{ph:'z'}:{}),...(opt('ui')?{ui:opt('ui')}:{})})});
 if(require.main===module)(async()=>{const S=exports.kur(),b=await chromium.launch(),ctx=await b.newContext({...devices['Galaxy A55']||devices['Pixel 7'],serviceWorkers:'block'});
  await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|klipy|pollinations|example\.com|r\.jina|noembed|microlink/,r=>r.abort());
  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -45,6 +45,7 @@ if(require.main===module)(async()=>{const S=exports.kur(),b=await chromium.launc
   console.log(ad.padEnd(18),Object.entries(OUT[ad]).map(([k,v])=>k+' '+String(v).padStart(4)).join(' · '))};
  const tap=s=>p.locator(s).first().tap({timeout:4000,force:true}),kay=async(sel,dy,n=1)=>{const r=await p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},sel);for(let i=0;i<n;i++)await cdp.send('Input.synthesizeScrollGesture',{x:r[0],y:r[1],yDistance:dy,speed:2600,gestureSourceType:'touch',preventFling:false})};
  const L='.sb-l';
+ await adim('boşta',()=>p.waitForTimeout(2500),0);
  await adim('liste kaydır',()=>kay(L,-900,2));await adim('liste geri',()=>kay(L,900,2));
  await adim('sohbet aç',()=>p.locator('.sb-r').nth(0).tap({position:{x:200,y:30}}),1500);
  await adim('sohbet kaydır',()=>kay('.ch-list',1100,4));await adim('sohbet aşağı',()=>kay('.ch-list',-1100,3));
@@ -56,7 +57,7 @@ if(require.main===module)(async()=>{const S=exports.kur(),b=await chromium.launc
  await adim('mesaj menüsü',async()=>{const r=await p.evaluate(()=>{const e=[...document.querySelectorAll('.ch-m .ch-b')].at(-2).getBoundingClientRect();return[e.x+20,e.y+e.height/2]});await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r[0],y:r[1]}]});await p.waitForTimeout(650);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})},600);await p.keyboard.press('Escape');await p.waitForTimeout(400);
  await adim('geri (liste)',()=>tap('.ch-bk'),900);await adim('ikinci sohbet',()=>p.locator('.sb-r').nth(3).tap(),900);await adim('geri 2',()=>tap('.ch-bk'),700);
  await adim('arkadaşlar',()=>tap('.sb-bn [data-t=friends]'),700);await adim('ark kaydır',()=>kay(L,-900,2));await adim('sohbetler',()=>tap('.sb-bn [data-t=chats]'),700);
- await adim('ayarlar',()=>tap('.sb-bn [data-p=set]'),1200);await adim('kişiselleştir',()=>p.evaluate(()=>{location.hash='ayarlar/kis'}),1200);await adim('kiş. kaydır',()=>kay('.st-c',-900,2));
+ await adim('ayarlar',()=>tap('.sb-bn [data-p=set]'),1200);await adim('kişiselleştir',()=>p.evaluate(()=>{location.hash='ayarlar/kis'}),1200);await adim('kiş. renk',()=>p.evaluate(()=>{location.hash='ayarlar/kis/rk'}),900);await adim('kiş. arka plan',()=>p.evaluate(()=>{location.hash='ayarlar/kis/ap'}),900);await adim('kiş. kaydır',()=>kay('.st-p.tel',-900,2));
  if(opt('png'))await p.screenshot({path:opt('png')+'.png'});
  const T=Object.entries(OUT).filter(([k])=>k!=='acilis').reduce((a,[,v])=>({kaçan:a.kaçan+v.kaçan,uzun:a.uzun+v.uzun,enk:Math.max(a.enk,v.enk),tepki:Math.max(a.tepki,v.tepki)}),{kaçan:0,uzun:0,enk:0,tepki:0});console.log('TOPLAM'.padEnd(18),JSON.stringify(T));
  console.log('makine hızı son:',(await kal()).toFixed(0)+' ms');if(errs.length)console.log('HATALAR',errs.slice(0,4));if(opt('json'))fs.writeFileSync(opt('json'),JSON.stringify(OUT,null,1));await b.close()})();

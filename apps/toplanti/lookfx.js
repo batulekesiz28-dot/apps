@@ -241,11 +241,6 @@ const LookFX=(()=>{
     /* KAR + YAĞMUR (2026-12-22, kullanıcı: “kar aşırı yapmacık duruyor, aynısını yağmur için de söyleyebilirim, çok daha iyi hâle getir”) — ikisi de gerçek çekim mantığıyla:
        derinlik katmanları (uzak ince ve sık, orta net, yakın odak dışı ve iri), pozlama izi (hız × süre kadar uzar), ışığa yakın olan parlar, esinti hepsini birlikte sürükler.
        Zemin (`wxLand`: gök, sis içinde ağaç sırası, yer) tek kez kendi tuvaline çizilir (S.bgc), karede sadece basılır. Kar CSS noktalarından buraya taşındı. */
-    /* telefondaki basit kar (2026-12-23, kullanıcı: “sadece basit kar”): manzara, sis, dokunma yok; az sayıda yumuşak tane düz tema zemininde iner */
-    karsade:{op:1,init(S){const n=S.thumb?16:Math.round(clamp(S.w*S.h/7000,24,60)*S.dn);S.f=Array.from({length:n},()=>({x:R(),y:R(),z:.35+R()*.65,p:R()*TAU,o:.3+R()*.5}))},
-      frame(S,dt,t){const c=S.c,{w,h}=S,T=t*S.sp,q=S.thumb?.6:1;c.clearRect(0,0,w,h);c.fillStyle=P.light?css(mixc(P.ink,P.acc,.55),1):'#fff';
-        for(const f of S.f){f.y+=(14+f.z*26)*q*dt*S.sp/h;if(f.y>1.03){f.y=-.03;f.x=R()}c.globalAlpha=(P.light?.22:.3)+f.z*(P.light?.25:.45);c.beginPath();c.arc(f.x*w+Math.sin(T*f.o+f.p)*12*q*f.z,f.y*h,(.8+f.z*2)*q,0,TAU);c.fill()}
-        c.globalAlpha=1}},
     kar:{op:1,click(S,x,y,k){S.pf.push({x,y,t:0,k:1+k});if(S.pf.length>5)S.pf.shift()},
       init(S){const q=S.q=S.thumb?.75:1,L=P.light;S.pf=[];S.t0=R()*500;S.wd=S.wd||0;
         S.C=L?{t:[158,178,206],m:[184,201,224],b:[214,225,239],tr:[112,134,164],g:[232,239,248],hz:[232,240,250]}:{t:mixc([9,13,24],P.bg,.3),m:mixc([22,31,52],P.acc,.05),b:mixc([50,64,94],P.acc,.08),tr:[13,19,33],g:[74,90,122],hz:[96,116,156]};

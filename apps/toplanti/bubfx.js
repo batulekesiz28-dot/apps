@@ -39,7 +39,7 @@ const BubFX=(()=>{
   addEventListener('pointermove',e=>{MX=e.clientX;MY=e.clientY;MT=performance.now()},{passive:true});
   document.addEventListener('pointerover',e=>{HOV=e.pointerType==='touch'?null:e.target.closest?.('.ch-bw')||null},{passive:true});
   const sceneName=()=>{const l=document.getElementById('lkbg');if(!l||!l.getClientRects().length)return''; /* arka plan gizliyse (telefonda sade sohbet) balonlar da durur */const m=/\ba-([a-z0-9]+)/.exec(l.className);if(!m)return'';if(m[1]==='fx')return window.LookFX?.info()?.n||'';return m[1]==='yok'?'':m[1]};
-  const enabled=()=>!RM()&&!document.hidden&&window.Look?.cfg?.bfx!==false&&document.documentElement.classList.contains('lk-anim');
+  const enabled=()=>!RM()&&!window.tpHafif?.()/* telefonda kare başına hesap yok */&&!document.hidden&&window.Look?.cfg?.bfx!==false&&document.documentElement.classList.contains('lk-anim');
   const st=id=>{let s=ST.get(id);if(!s){s={hq:0,x:0,y:0,vx:0,vy:0,r:0,vr:0,s:1,vs:0,tx:0,ty:0,k:0,vk:0,wet:0,ux:0,uy:1,ph:Math.random()*6.28};ST.set(id,s)}return s};
   function write(bw,s){const B=bw.firstElementChild?.classList?.contains('ch-b')?bw.firstElementChild:bw.querySelector(':scope>.ch-b');
     if(Math.abs(s.x)<.05&&Math.abs(s.y)<.05&&Math.abs(s.r)<.01&&Math.abs(s.s-1)<.0005&&Math.abs(s.tx)<.05&&Math.abs(s.ty)<.05&&Math.abs(s.k)<.002){if(bw.style.translate){bw.style.translate=bw.style.rotate=bw.style.scale='';if(bw._wc){bw._wc=0;bw.style.willChange=''}B?.classList.remove('bfx');if(B)tide(B,s)}return}

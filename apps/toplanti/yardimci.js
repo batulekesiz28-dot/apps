@@ -107,7 +107,7 @@ const Yardim=(()=>{
     if(is(/(uygulama|exe|program)\S* (indir|yukle|kur|guncelle)/)&&typeof instSheet==='function')return{run:()=>{close();setTimeout(instSheet,200)}};
     if(is(/ayar|\bac\b|goster/)&&is(/ayar/)){const p=PG.find(x=>x[1].test(f));if(p)return{run:()=>{close();People.go('ayarlar/'+p[0])}}}
     return null}
-  function tab(k){try{sessionStorage.setItem('toplanti:lkt',k)}catch{}People.go('ayarlar/kis');setTimeout(()=>document.querySelector(`.lk-nav [data-v=${k}]`)?.click(),350)}
+  function tab(k){try{sessionStorage.setItem('toplanti:lkt',k)}catch{}if(matchMedia('(max-width:760px)').matches){People.go('ayarlar/kis/'+k);return}People.go('ayarlar/kis');setTimeout(()=>document.querySelector(`.lk-nav [data-v=${k}]`)?.click(),350)}
   /* soru-cevapla kişiselleştirme: 4 kısa soru, her cevap hemen uygulanır */
   function wizard(){snap();const u=UNDO,Q=[['Karanlık mı aydınlık mı seversin?',[['🌙 Karanlık',{mode:'dark'}],['☀️ Aydınlık',{mode:'light'}],['🌍 Havaya göre',{mode:'sun'}]]],['Hangi renk senin rengin?',Look.PRE.map(x=>[x[1],{p:x[0],acc:''}])],
       ['Nasıl bir hava olsun?',[['Sade',{ff:'',rd:'',bs:'',bb:''}],['Yumuşak',{ff:'nunito',rd:'round',bs:'soft',bb:'acc'}],['Keskin',{ff:'grotesk',rd:'sharp',bs:'line',bb:'line'}],['Renkli',{ff:'outfit',rd:'round',bs:'grad',bb:'grad'}]]],

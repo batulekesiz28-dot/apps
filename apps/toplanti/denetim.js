@@ -170,12 +170,18 @@
       el.dispatchEvent(new D.win.MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));const m=await until(()=>D.vis(D.q('.mk-m'))&&D.q('.mk-m'),1500);
       if(D.expect(m,'Mini karakter menüsü açılmadı','Sağ tıkla açılmalıydı.',el)){scan(D,true);const del=D.q('.mk-m [data-mkm=del]');await D.click(del,{wait:150});await D.click(D.q('.mk-m [data-mkm=del]'),{wait:400});
         D.expect(!D.win.Pets.list().length,'Mini karakter kaldırılamıyor','“Kaldır” iki kez basıldı.')}await D.closeAll()}},
-    {ad:'Ayarlar (bütün sekmeler)',run:async D=>{await D.go('ayarlar/ses');const nav=await until(()=>D.qa('.st-n [data-sht]').filter(D.vis).length&&D.qa('.st-n [data-sht]'),3000);
+    {ad:'Ayarlar (bütün sekmeler)',run:async D=>{
+      /* telefonda: liste → her satır kendi sayfası → geri oku listeye döner (2026-12-24) */
+      if(D.m){await D.go('ayarlar');const L=await until(()=>D.qa('.st-li>.st-r').filter(D.vis).length>5&&D.qa('.st-li>a.st-r').filter(D.vis),3000);if(!D.expect(L,'Ayarlar listesi açılmıyor','#ayarlar'))return;scan(D,true);
+        const U=[...new Set(['#ayarlar/hes',...L.map(x=>x.getAttribute('href')),...D.qa('.st-li>a.st-r').map(x=>x.getAttribute('href'))])];
+        for(const u of U){await D.go(u.slice(1));await sleep(500);D.step='Ayarlar › '+u.slice(9);const b=D.q('#shb')||D.q('.st-li');D.expect(b&&b.children.length,`“${u.slice(9)}” ayar sayfası boş`,'');scan(D,true)}
+        await D.go('ayarlar');await D.go('ayarlar/ses');await D.click(D.q('.hm-top [data-p=stgeri]'),{wait:600});D.expect(D.win.location.hash==='#ayarlar','Ayarlarda geri oku listeye dönmüyor','');return}
+      await D.go('ayarlar/ses');const nav=await until(()=>D.qa('.st-n [data-sht]').filter(D.vis).length&&D.qa('.st-n [data-sht]'),3000);
       if(!D.expect(nav,'Ayarlar sayfası açılmıyor','#ayarlar adresi bir şey göstermedi.'))return;
       const mo=D.q('.st-n [data-shm]');if(mo&&!D.q('.st-n.mo'))await D.click(mo,{wait:300}); /* seyrek sekmeler “Daha fazla”nın arkasında */
       for(const b of D.qa('.st-n [data-sht]')){const k=b.dataset.sht;await D.click(b,{wait:650});const h=D.q('#stH');D.step='Ayarlar › '+label(b);
         D.expect(b.getAttribute('aria-pressed')==='true','Ayar sekmesine basınca açılmıyor','',b);D.expect(D.q('#shb')&&D.q('#shb').children.length,`“${label(b)}” ayar sekmesi boş`,'',b);
-        scan(D,true);if(D.m){/* telefonda sekme şeridi ve içerik */}}}},
+        scan(D,true);}}},
     {ad:'Arka planı izle + Yardımcı',run:async D=>{await D.closeAll();await D.go('');const w=D.w||D.q('#app').ownerDocument.defaultView;
       if(!w.Zen){D.add('calismadi','o','Arka planı izle yüklenmedi','zen.js yok.');return}w.Zen.on();await new Promise(r=>setTimeout(r,700));D.expect(w.Zen.active,'Arka planı izle açılmıyor','Zen.on sonrası kapalı.');w.Zen.off();await new Promise(r=>setTimeout(r,600));D.expect(!w.Zen.active&&D.vis(D.q('#app')),'Arka plan izlemeden geri dönülmüyor','Arayüz geri gelmedi.');
       const y=D.v('[data-yardim]');if(y){await D.click(y,{wait:500});D.expect(D.q('.ya'),'Yardımcı açılmıyor','Düğme bir şey yapmadı.');scan(D,true);await D.closeAll()}}},

@@ -14252,6 +14252,49 @@
   ]
  },
  {
+  "at": "2026-12-24T18:19:10+03:00",
+  "change": "Toplantı telefonda: ayarlar baştan sadeleşti, kar ve yağmur gibi arka planlar telefonu yormadan çalışıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda arka plan seçince bütün hafifletme kapanıyor, uygulama kasıyordu.",
+    "fix": "Arka planı artık ekran kartı oynatıyor. Kar açıkken yavaş sanal telefonda aynı turda kaçan kare 343’ten 247’ye indi; boştayken hiç kaçmıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda ayarlar yana kayan sekmeler ve uzun sayfalarla karışıktı.",
+    "fix": "WhatsApp gibi liste: dokun, kendi sayfası açılır; ayar arama kutusu var."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bağlantı ayarındaki Gecikme düğmeleri çalışmıyordu.",
+    "fix": "Düğmeler bağlandı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "İlk sohbet açılışı ve emoji penceresi çok yavaş telefonda hâlâ kısa bir an bekletebilir; gerçek Samsung A’da denenmedi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-24T18:36:00+03:00",
   "change": "Toplantı: kendi arayüzünü yap, hareketli profil fotoğrafı, yeni müzikli tanıtım filmi, Zippo aç/kapat; savaş modları kaldırıldı.",
   "scores": {
@@ -14287,6 +14330,12 @@
     "sev": "warn",
     "status": "open",
     "text": "Gerçek telefonda, Safari’de ve iki gerçek kişiyle henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Telefonda Mesajlar ayarında birkaç soluk yazı ve sohbette bağlantı kutusunu boyutlandırma tutamacı küçük; bu işle ilgisi yok, sırada."
    }
   ]
  }

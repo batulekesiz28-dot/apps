@@ -24,7 +24,7 @@ const And=(()=>{const A=window.tpAnd;if(!A||!window.tpAndroid)return null;
   document.addEventListener('click',e=>{const a=e.target.closest?.('a[download]');if(dl(a)&&!e.defaultPrevented){e.preventDefault();save(a.href,a.download||'dosya')}});
   if(!navigator.share)navigator.share=async d=>post({t:'paylas',text:d?.text||d?.title||'',url:d?.url||''});
   /* geri tuşu: açık pencere → kapanır, sohbet/ayar → liste, görüşme ya da ana ekran → uygulama arkaya geçer (görüşme sürer) */
-  window.__tpGeri=()=>{if(history.state?.tpOv){history.back();return true}if(C.in&&document.querySelector('.call'))return false;if(location.hash.length>1){People.go('');return true}return false};
+  window.__tpGeri=()=>{if(history.state?.tpOv){history.back();return true}if(C.in&&document.querySelector('.call'))return false;if(/^#ayarlar\/./.test(location.hash)&&!C.in){stGeri();return true}/* ayarların içindeyken bir üst sayfa */if(location.hash.length>1){People.go('');return true}return false};
   /* üst/alt çubuk rengi temayla aynı */
   let tm='';const tema=()=>{const bg=document.querySelector('meta[name=theme-color]')?.content||'',l=document.documentElement.classList.contains('lk-light'),k=bg+l;if(/^#[0-9a-f]{6}$/i.test(bg)&&k!==tm){tm=k;post({t:'tema',bg,acik:l})}};
   new MutationObserver(tema).observe(document.head,{subtree:true,childList:true,attributes:true,attributeFilter:['content']});

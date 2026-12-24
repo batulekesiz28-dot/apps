@@ -1,4 +1,4 @@
-/* Akıcılık parçaları doğru çalışıyor mu (telefon): sahne işçide mi, tema değişince/gizlenince/geri gelince sürüyor mu, işçi yokken yedek çizim,
+/* Akıcılık parçaları doğru çalışıyor mu (telefon): sahne hafif motorda mı (telbg.js), tema değişince/gizlenince/geri gelince sürüyor mu,
    gönderince liste baştan kurulmuyor mu, balon yerine oturuyor mu, tepki/düzenle/sil doğru satıra yansıyor mu.  node audit/tp-test/akici.js */
 const {chromium,devices}=require('playwright');const FF=require('./fakefs.js');const URL0=process.env.TP||'http://localhost:8811/apps/toplanti/';let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log((v?'✓ ':'✗ ')+n+(x===''?'':' '+x))};
 const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'};
@@ -12,7 +12,7 @@ const ac=async(q,an)=>{const ctx=await b.newContext({...devices['Pixel 7']});awa
 /* sahne gerçekten oynuyor mu: ekran görüntüsü iki anda farklı olmalı */
 const oynar=async p=>{const a=await p.screenshot(),_=await p.waitForTimeout(500),z=await p.screenshot();return Buffer.compare(a,z)!==0};
 const p=await ac('','kar');
-ok('sahne arka plan işçisinde',await p.evaluate(()=>!!LookFX._w?.()));ok('kar oynuyor',await oynar(p));
+ok('sahne hafif motorda (telbg.js), işçi ve canlı tuval yok',await p.evaluate(()=>!LookFX._w?.()&&!!document.querySelector('#lkbg.a-tb')&&!document.querySelector('#lkbg canvas')));ok('kar oynuyor',await oynar(p));
 await p.evaluate(u=>People.go('dm='+u),B.uid);await p.waitForSelector('.ch-m[data-id=m0059]');await p.waitForTimeout(1500);
 await p.evaluate(()=>{const L=document.querySelector('.ch-list');for(const e of L.querySelectorAll('.ch-m'))e._eski=1;window.__k=()=>[...L.querySelectorAll('.ch-m')].filter(e=>e._eski).length});const k0=await p.evaluate(()=>__k());
 await p.locator('.ch-f textarea').first().click();await p.keyboard.type('yeni mesaj');await p.evaluate(()=>document.querySelector('.ch-s').click());await p.waitForTimeout(2500);
@@ -26,13 +26,12 @@ ok('gelen mesaj en altta, tek kopya',await p.evaluate(()=>{const n=[...document.
 S.set(D+'m0057',{u:B.uid,n:'x',t:'DÜZELTİLDİ',ed:1,at:{__ts:Date.now()-63*6e4},re:{}});await p.waitForTimeout(1200);
 ok('düzenlenen satır yenilendi',await p.evaluate(()=>document.querySelector('.ch-m[data-id=m0057]')?.textContent.includes('DÜZELTİLDİ')));
 const sira=await p.evaluate(()=>{const n=[...document.querySelectorAll('.ch-m[data-id^=m0]')].map(e=>e.dataset.id);return n.every((x,i)=>!i||x>n[i-1])&&new Set(n).size===n.length});ok('sıra bozulmadı, kopya yok',sira);
-/* tema: başka sahneye geç → işçi yeni sahneyi çizer */
-for(const an of ['yagmur','galaksi']){await p.evaluate(an=>Look.set({anim:an}),an);await p.waitForTimeout(1800);
-  const s=await p.evaluate(()=>LookFX.info?.());ok('sahne değişti: '+an,s?.n===an,s?.n);ok(an+' oynuyor',await oynar(p))}
+/* tema: başka sahneye geç */
+for(const an of ['yagmur','yildiz','aurora','kabarcik']){await p.evaluate(an=>Look.set({anim:an}),an);await p.waitForTimeout(1200);
+  ok('sahne değişti: '+an,await p.evaluate(an=>document.querySelector('#lkbg.a-tb')?.dataset.a?.includes(an),an));ok(an+' oynuyor',await oynar(p))}
 /* boş yere basılı tut → olay işçiye gider, bırakınca biter */
 await p.evaluate(()=>{document.querySelector('.ch-list').scrollTop=0});
 await p.evaluate(()=>{Object.defineProperty(document,'hidden',{get:()=>window.__h||false,configurable:true});window.__h=true;document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(400);
 await p.evaluate(()=>{window.__h=false;document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(900);ok('gizlenip geri gelince sürüyor',await oynar(p));
 ok('sayfa hatası yok',!p.err.length,p.err.join(' | ').slice(0,300));
-const q=await ac('?nowk','kar');ok('işçi yokken yedek çizim',await q.evaluate(()=>!LookFX._w?.())&&await oynar(q));ok('yedekte hata yok',!q.err.length,q.err.join('|').slice(0,200));
 await b.close();console.log(bad?'✗ '+bad+' hata':'HEPSİ GEÇTİ');process.exit(bad?1:0)})();

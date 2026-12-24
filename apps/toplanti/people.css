@@ -155,7 +155,7 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
   .sb{width:100%;border:0}.shell.open .sb{position:absolute;inset:0;visibility:hidden;content-visibility:hidden;pointer-events:none}.shell:not(.open) .pane{display:none}
   .sb-ok,.sb-tx{height:40px}.sb-ib{width:44px;height:44px}
   /* hafif kip: dalga yerine anında koyulaşma (tarayıcı kendi yapar, kaydırırken tetiklenmez) */
-  html:not(.ph-z) .sb-r:active{background:var(--sf2)}
+  html .sb-r:active{background:var(--sf2)}
   /* ekranda olmayan satırın içi hesaplanmaz/çizilmez (satır boyu sabit → kaydırma zıplamaz) */
   .sb-l>.sb-r{content-visibility:auto;contain-intrinsic-size:auto 66px}
 }
@@ -196,9 +196,20 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 .pz-c button:hover{scale:1.08}.pz-c button[aria-checked=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .pz-e{margin-top:18px;padding:18px;border-radius:16px;background:var(--sf)}.pz-e>b{font-size:15px}.pz-e p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}.pz-e p b{color:var(--ink)}
 .pz-a{display:flex;gap:8px;margin-top:14px}.pz-a .btn{text-decoration:none}
-@media (max-width:760px){.st-p{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 16px;gap:0}
-  .st-n{flex-direction:row;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}.st-n button{flex:none;height:40px}
-  .st-c h1{display:none}}
+@media (max-width:760px){.st-p.tel{display:block;overflow:auto;padding:0;overscroll-behavior:contain}
+  .st-p.tel .st-c{overflow:visible;max-width:none;padding:0 16px calc(24px + env(safe-area-inset-bottom))}}
+/* 📱 telefonda ayarlar listesi (index.html stEv/stKis): simge + ad + tek satır açıklama; kart, sekme şeridi yok */
+.st-ev{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+html[class] .st-ev .st-q.in{display:block;width:calc(100% - 32px);height:44px;margin:4px 16px 8px;padding:0 16px;font-size:15px;border-radius:22px;background:var(--sf);border-color:transparent}
+.st-li{display:flex;flex-direction:column}.st-li [hidden]{display:none!important}
+.st-li hr{flex:none;width:auto;height:1px;margin:8px 0 8px 60px;border:0;background:var(--line)}
+.st-r{display:flex;align-items:center;gap:20px;width:100%;min-height:64px;padding:8px 20px;color:var(--ink);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.st-r>svg.i{flex:none;width:22px;height:22px;color:var(--ink2)}.st-r>span{display:grid;gap:1px;min-width:0}
+.st-r b{font-size:16px;font-weight:500}.st-r small{font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.st-r:active{background:var(--sf2)}.st-r:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
+.st-ben{gap:16px;min-height:84px;padding:8px 16px}.st-ben .ava{width:60px;height:60px;flex:none;font-size:22px}.st-ben b{font-size:18px;font-weight:600}
+.st-li .st-q0{margin:24px 20px;text-align:center;font-size:14px}
+.st-dene{margin-top:10px}.st-cv .st-dene{position:absolute;inset:0;margin:auto;width:fit-content}
 /* oyun durumu */
 .hm-g .hm-rt small.gm{color:#7CE3A2;font-weight:600}
 .gms-f{display:flex;gap:8px;margin:12px 0}.gms-f input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;background:var(--sf2);border:1px solid var(--line2);color:var(--ink);font-size:15px}
@@ -457,19 +468,20 @@ html.ray .sb:not(.ryw) .sb-h>.sb-ib+.sb-ib{margin-left:0}
   .sb-fab:active{scale:.94}
   .sb-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .sb-l{padding-bottom:88px}
+  .sb-ek{display:contents}.sb-ek[hidden]{display:none}
+  .sb-l.sb-l0{position:absolute;left:0;right:0;top:172px;bottom:69px;content-visibility:hidden;visibility:hidden;pointer-events:none}
   .sb-join:not([hidden]){padding-top:4px}
 }
 html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none}
 
 /* 📱 Sade görünüm — telefonda VARSAYILAN (2026-12-13c, kullanıcı: “daha sade, isteyen şimdiki gibi isteyen sade seçsin, WhatsApp gibi”).
    Zengin = html.ph-z (look.js cfg.ph='z'; + menüsü “Zengin görünüm” ya da Kişiselleştir › Stil › Telefon görünümü). Bilgisayarı etkilemez.
-   Sadede gizli: hareketli arka plan (düz tema rengi), mini karakterler (pets.js çizmeyi de bırakır), Google/YouTube çubuğu, widget şeridi,
+   (2026-12-24: arka plan artık İKİSİNDE de çalışır — telbg.js.) Sadede gizli: mini karakterler (pets.js çizmeyi de bırakır), Google/YouTube çubuğu, widget şeridi,
    “Yaklaşan” kartları (yönetici onay kartı kalır), “Yeni liste” çipi, başlık altındaki küçük yazı. */
 .pm .pm-ph{display:none}
 @media (max-width:760px){
   .pm .pm-ph{display:flex}
-  html:not(.ph-z) :is(#lkbg,#lkfxl,.mk,.mbar-sb,.wd-l,.sb-up:not(.sb-ap),.sb [data-p=cfnew],.sb-ti small){display:none!important}
-  html:not(.ph-z) body{background:var(--bg)}
+  html:not(.ph-z) :is(.mk,.mbar-sb,.wd-l,.sb-up:not(.sb-ap),.sb [data-p=cfnew],.sb-ti small){display:none!important}
   html:not(.ph-z) .sb-ti b{font-size:22px;letter-spacing:-.01em}
   html:not(.ph-z) .fr[data-fs=ok] :is([data-p=ftag],[data-p=dm].sb-ib){display:none}
   .cf-bar{padding-top:5px}.fr-tf button{position:relative}.fr-tf button::after{content:'';position:absolute;inset:-5px 0}/* parmakla rahat dokunma */
@@ -493,21 +505,21 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
 .st-advd[open]>summary::after{rotate:225deg;translate:0 2px}
 .st-advd>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (hover:hover){.st-advd>summary:hover{color:var(--acc)}}
-@media (max-width:760px){.st-n .st-q{flex:0 0 132px;margin:0}.st-c .st-d{margin:2px 0 8px;font-size:13px}.st-advd>summary small{display:none}}
+@media (max-width:760px){.st-c .st-d{margin:2px 0 8px;font-size:13px}.st-advd>summary small{display:none}}
 @media (prefers-reduced-motion:reduce){.st-advd>summary::after{transition:none}}
 /* profil kartında gruptan at (2026-12-13) — kendi satırında */
 .pcard [data-pc=kick],.pcard [data-pc=unkick]{display:block;margin:16px auto 0;min-height:40px}
 .pcard{background:linear-gradient(var(--sf),var(--sf)),var(--bg)}
 /* telefon (2026-12-15): sayfa başlığındaki Geri oku sağ köşede duruyordu → telefonun alışılmış yeri olan sola, başlığın önüne */
-@media (max-width:760px){.hm-top>.hm-ib[data-p=home]{order:-1;margin-left:-6px}.hm-top>.hm-tt{flex:1}}
-/* Telefonda hareketli arka plan görünsün (2026-12-21, kullanıcı: “telefonda arka plan açılmıyor, göze hoş gelsin”): liste bütün ekranı kapladığı için
-   üstündeki cam (%34, dokununca Ray kuralıyla %56) + düz alt menü sahneyi örtüyordu. Telefonda cam ince, alt menü yarı saydam; yazı okunsun diye hafif gölge.
-   backdrop-filter YOK (hareketli zeminde takılma yapar — ek 67). */
+@media (max-width:760px){.hm-top>.hm-ib:is([data-p=home],[data-p=stgeri]){order:-1;margin-left:-6px}.hm-top>.hm-tt{flex:1}}
+/* Telefonda arka plan görünsün (2026-12-21, kullanıcı: “telefonda arka plan açılmıyor”) + hafif (2026-12-24): liste sahnenin üstünde ince, düz bir örtü;
+   buzlu cam ve satır satır yazı gölgesi yok (her kaydırmada yeniden boyanıyordu). Fotoğrafta örtü kalın → yazı okunur. */
 @media (max-width:760px){
-  html.ph-z.lk-anim .sb::before,html.ph-z.lk-anim.ray .sb.ryo::before{background:color-mix(in srgb,var(--bg) 12%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none/* bulanık cam kar/yağmur tanelerini yutuyordu */}
-  html.ph-z.lk-anim .sb-bn{background:color-mix(in srgb,var(--bg) 62%,transparent);border-top-color:color-mix(in srgb,var(--ink) 8%,transparent)}
-  html.ph-z.lk-anim .sb-in{background:color-mix(in srgb,var(--bg) 18%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
-  html.ph-z.lk-anim:not(.lk-light) .sb :is(.sb-ti,.sb-r,.sb-in,.sb-bn) :is(b,span,small,p,h3,div:not(:has(*))){text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  html.lk-anim .sb::before,html.lk-anim.ray .sb.ryo::before{background:color-mix(in srgb,var(--bg) 26%,transparent)}
+  #lkbg.a-foto~#app .sb::before,#lkbg.a-foto~#app .sb.ryo::before{background:color-mix(in srgb,var(--bg) 62%,transparent)}
+  html.lk-anim .sb-bn{background:color-mix(in srgb,var(--bg) 84%,transparent);border-top-color:color-mix(in srgb,var(--ink) 8%,transparent)}
+  html.lk-anim .st-ev{background:color-mix(in srgb,var(--bg) 38%,transparent)}
+  html.lk-anim .sb-in{background:color-mix(in srgb,var(--bg) 30%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
 }
 
 /* ══ 2026-12-22 ══ profil kartı (WhatsApp gibi), yeni grup şifresi, toplu mesaj, yardımcı, sadece arka plan */

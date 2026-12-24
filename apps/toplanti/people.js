@@ -576,8 +576,8 @@ const People=(()=>{
     if(!RM())[...$('#pane .hm-b').children].forEach((e,i)=>e.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:440,delay:40+i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
     paint()}
   /* sağ bölmede sayfa (ayarlar): telefonda da görünür (open) */
-  function page(title,html){const sh=shell();Chat.unmount();ST.open='';sh.classList.add('open');
-    $('#pane').innerHTML=`<div class="hm">${paneTop(title,`<button class="hm-ib" data-p="home" aria-label="Geri" data-tip="Geri">${ic('back')}</button>`)}${html}</div>`;paint();return $('#pane .hm')}
+  function page(title,html,geri='home'){const sh=shell();Chat.unmount();ST.open='';sh.classList.add('open');
+    $('#pane').innerHTML=`<div class="hm">${paneTop(title,`<button class="hm-ib" data-p="${geri}" aria-label="Geri" data-tip="Geri">${ic('back')}</button>`)}${html}</div>`;paint();return $('#pane .hm')}
   function sbToggle(){const sh=$('#app>.shell');if(!sh)return;const x=!sh.classList.contains('sbx');sh.classList.toggle('sbx',x);lss('toplanti:sbx',x?'1':'');
     $$('.sbt').forEach(b=>b.setAttribute('aria-expanded',String(!x)))}
   function invPaint(){const el=$('#wil');if(!el)return;const u=link(ST.inv);el.hidden=false;
@@ -722,13 +722,21 @@ const People=(()=>{
   const appBar=()=>{const A=typeof And!=='undefined'&&And;if(A?!A.yeni:!isDroid()||Date.now()-lsg('toplanti:appx2',0)<14*864e5)return'';
     return `<div class="sb-app"><span class="in-ic">${ic('dl')}</span><span><b>${A?'Yeni sürüm hazır':'Android uygulaması'}</b><small>${A?'Dokun, kur, devam et.':'Kapalıyken de mesaj gelir, arama çalar.'}</small></span><button class="btn sm pri" ${A?'data-and="gun">Güncelle':'data-bl="inst">İndir'}</button>${A?'':`<button class="sb-ib" data-appx aria-label="Gizle">${ic('x')}</button>`}</div>`};
   document.addEventListener('click',e=>{if(!e.target.closest?.('[data-appx]'))return;try{localStorage.setItem('toplanti:appx2',Date.now())}catch{}paint();toast('İstersen Ayarlar’da “Uygulamayı indir” hep duruyor')});
+  /* 📱 sekme geçişi (2026-12-24): telefonda her sekmenin listesi kendi kabında durur, geçince sadece kap değişir — eskiden başlık + arama + bütün satırlar
+     her dokunuşta baştan kuruluyordu (zayıf telefonda ~200 ms donma). Bekleyen kap content-visibility:hidden (.sb-l0): yerleşimi saklı, işi yok. */
+  function listeSec(sb,tab){for(const b of sb.querySelectorAll('[data-p=tab]')){const on=b.closest('.sb-bn')?(b.dataset.t==='friends')===(tab==='friends'):b.dataset.t===tab;b.setAttribute('aria-pressed',String(on));if(b.role==='tab')b.setAttribute('aria-selected',String(on))}
+    const ek=$('.sb-ek',sb);if(ek)ek.hidden=tab!=='friends';const a=$('#sbl',sb);a._sk??=tab;if(a._sk===tab){listeHazir(sb,a);return a}
+    const b=kapOf(sb,a,tab);a.removeAttribute('id');a.classList.add('sb-l0');b.classList.remove('sb-l0');b.id='sbl';return b}
+  const kapOf=(sb,a,tab)=>{let b=[...sb.querySelectorAll('.sb-l0')].find(x=>x._sk===tab);if(!b){b=document.createElement('div');b.className='sb-l sb-l0';b._sk=tab;a.after(b)}return b};
+  /* Arkadaşlar listesi boş zamanda önceden kurulur → ilk dokunuş da anında */
+  let LHZ=0;function listeHazir(sb,a){if(LHZ||a._sk!=='chats'||!ST.friends.size)return;LHZ=1;setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>{if(!a.isConnected||a.id!=='sbl'||altta()){LHZ=0;return}const b=kapOf(sb,a,'friends');if(b._h)return;const h=listFriends();b._h=h;b._t='friends';rowsPut(b,h)}),1800)}
   /* telefonda sohbet/ayar açıkken liste görünmez → çizilmez; geri dönünce bir kez, sadece değişen satırlar */
   const altta=()=>FNAR.matches&&!!$('#app>.shell.open');
   function paint(){const sb=$('#sb');if(!sb)return;if(sb.firstChild&&altta()){fit();return}hmSideSync();fit();queueMicrotask(()=>window.Duzen?.strip());
     /* arkadaş ekleme kartı (#ekle= bağlantısı) açıkken kenar çubuğu açık kalır — Ray'de dar şeritte ya da kapalı kenar çubuğunda görünmüyordu */
     const pin=!!(ST.pa||ST.pendAdd),shx=$('#app>.shell');sb.classList.toggle('pin',pin);queueMicrotask(()=>raySync(1));if(pin&&shx?.classList.contains('sbx')){shx.classList.remove('sbx');ST.unsbx=1}else if(!pin&&ST.unsbx){ST.unsbx=0;if(lsg('toplanti:sbx','')==='1')shx?.classList.add('sbx')}
 const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',nreq=[...ST.friends.values()].filter(v=>v.s==='in').length;
-    const myG=ST.user?gameOf(uid):'',key=[!!ST.user,tab,m?.n,m?.h,(m?.ph||'').length,ST.ready,m?.st,myG].join('|');
+    const myG=ST.user?gameOf(uid):'',key=[!!ST.user,FNAR.matches?'tel':tab,m?.n,m?.h,(m?.ph||'').length,ST.ready,m?.st,myG].join('|');
     if(ST.skel!==key){ST.skel=key;
       sb.innerHTML=`<header class="sb-h"><button type="button" class="sb-ib sb-ray" data-p="ray" aria-pressed="${document.documentElement.classList.contains('ray')}" aria-label="Ray modu (dar kenar şeridi) — aç/kapat" data-tip="${document.documentElement.classList.contains('ray')?'Ray modunu kapat':'Ray modunu aç'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9 4.5v15"/><path d="M5.8 9h1M5.8 12h1M5.8 15h1"/></svg></button><button class="sb-me" data-p="me" aria-label="${ST.user?'Profilin ve durumun':'Giriş yap'}" data-tip="${ST.user?'Durumun: '+(ST_OPT.find(x=>x[0]===curSt())?.[1]||'Müsait'):'Giriş yap'}">${ST.user?avatar(m?.n||ST.user.displayName||'?',uid,uid)+(m?`<i class="sb-on ${curSt()||'on'}"></i>`:''):pi('group')}</button>
           <button type="button" class="sb-ti" data-p="prof" data-tip="${ST.user?'Profil ayarları':'Giriş yap'}"><b>${ST.user?esc(m?.n||'Toplantı'):'Toplantı'}</b><small${myG?' class="sb-gm"':''}>${myG?'🎮 '+esc(myG)+' oynuyor':ST.user?(m?.h?'@'+esc(m.hd||m.h):'Profilini tamamla'):ST.ready?'Hesapsız kullanıyorsun':'Bağlanıyor…'}</small></button>
@@ -737,15 +745,15 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
         <div class="sb-acts"><button class="btn pri" data-a="new">${ic('video')}Yeni toplantı</button><button class="btn sec" data-p="join" aria-expanded="false">${pi('key')}Katıl</button></div>
         <form class="sb-join" hidden><div class="join"><input class="in" id="jc" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Kod ya da bağlantı" aria-label="Toplantı kodu ya da bağlantısı"><button type="button" class="btn sec" data-a="join">Katıl</button></div><p class="msg" id="jm" role="status" aria-live="polite"></p></form>
         <div class="seg sb-tabs" role="tablist"><button role="tab" data-p="tab" data-t="chats" aria-pressed="${tab==='chats'}" aria-selected="${tab==='chats'}">Sohbetler</button><button role="tab" data-p="tab" data-t="groups" aria-pressed="${tab==='groups'}" aria-selected="${tab==='groups'}">Gruplar</button><button role="tab" data-p="tab" data-t="friends" aria-pressed="${tab==='friends'}" aria-selected="${tab==='friends'}">Arkadaşlar<i class="sb-bd" hidden></i></button></div>
-        ${tab==='friends'&&ST.user&&m?`<form class="sb-add"><input class="in" id="faq" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Kullanıcı adı ile ekle (@ali)" aria-label="Arkadaşının kullanıcı adı"><button class="btn pri" aria-label="Arkadaş ekle">${pi('add')}</button></form>
-          <p class="msg" id="fam" role="status" aria-live="polite"></p><button class="lnk sb-share" data-p="share">${ic('copy')}Profil bağlantımı kopyala</button>`:''}
+        ${(FNAR.matches||tab==='friends')&&ST.user&&m?`${FNAR.matches?'<div class="sb-ek">':''}<form class="sb-add"><input class="in" id="faq" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Kullanıcı adı ile ekle (@ali)" aria-label="Arkadaşının kullanıcı adı"><button class="btn pri" aria-label="Arkadaş ekle">${pi('add')}</button></form>
+          <p class="msg" id="fam" role="status" aria-live="polite"></p><button class="lnk sb-share" data-p="share">${ic('copy')}Profil bağlantımı kopyala</button>${FNAR.matches?'</div>':''}`:''}
         <div class="sb-l" id="sbl"></div>
         <button class="sb-fab" data-a="new" aria-label="Yeni toplantı" data-tip="Yeni toplantı">${ic('video')}</button>
         <nav class="sb-bn" aria-label="Bölümler"><button data-p="tab" data-t="chats" aria-pressed="${tab!=='friends'}">${pi('chat')}<span>Sohbetler</span></button><button data-p="tab" data-t="friends" aria-pressed="${tab==='friends'}">${pi('group')}<span>Arkadaşlar</span><i class="sb-bd" hidden></i></button><button data-p="set">${ic('gear')}<span>Ayarlar</span></button></nav>
         <footer class="sb-ft"><button class="sb-ib sb-bri" data-p="bri" aria-label="Parlaklık" data-tip="Parlaklık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><span class="sb-ftg"></span><button class="sb-ib" data-p="set" data-t="kis" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button></footer>`}
     if(typeof Wid!=='undefined')Wid.side(sb,tab);
     for(const bd of sb.querySelectorAll('.sb-bd')){bd.hidden=!nreq;bd.textContent=nreq}
-    const l=$('#sbl',sb);if(l){const h=ST.q?.trim()?listSearch(ST.q.trim()):tab==='friends'?listFriends():tab==='groups'?listGroups():(FNAR.matches?appBar():'')+(matchMedia('(max-width:640px)').matches?(isAdm()&&AP.reqs.length?`<div class="sb-up sb-ap">${apHTML().replace(' id="aph"','')}</div>`:'')+((u=>u?`<div class="sb-up">${u}</div>`:'')(upHTML())):'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;rowsPut(l,h);if(first&&!RM()&&!window.tpHafif())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}}
+    const l=FNAR.matches?listeSec(sb,tab):$('#sbl',sb);if(l){const h=ST.q?.trim()?listSearch(ST.q.trim()):tab==='friends'?listFriends():tab==='groups'?listGroups():(FNAR.matches?appBar():'')+(matchMedia('(max-width:640px)').matches?(isAdm()&&AP.reqs.length?`<div class="sb-up sb-ap">${apHTML().replace(' id="aph"','')}</div>`:'')+((u=>u?`<div class="sb-up">${u}</div>`:'')(upHTML())):'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;rowsPut(l,h);if(first&&!RM()&&!window.tpHafif())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}}
 
   /* olaylar */
   document.addEventListener('input',e=>{if(e.target.id==='sbq'){ST.q=e.target.value;const x=$('.sb-qx');if(x)x.hidden=!ST.q;paint();return}if(e.target.id!=='apq')return;AP.q=e.target.value;const p=e.target.selectionStart;apHome();const i=$('#apq');if(i){i.focus();try{i.setSelectionRange(p,p)}catch{}}});
@@ -786,7 +794,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     if(a==='ftag'){ftMenu(u,ftA(u,b));return}
     if(a==='ftgl'){const on=b.getAttribute('aria-checked')!=='true';ftSet(u,b.dataset.t,on);ftMenu(u,ftA(u,b));return}
     if(a==='ftf'){ST.ftf=b.dataset.t||'';lss('toplanti:ftf',ST.ftf);paint();return}
-    if(a==='tab'){ST.q='';ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();/* sekme değişince satırlar sırayla belirir (kullanıcı: “her şey animasyonlu olsun”) */if(!RM()&&!window.tpHafif())[...document.querySelectorAll('#sbl>*')].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,delay:i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));else if(!RM())$('#sbl')?.animate([{opacity:.2},{opacity:1}],{duration:130,easing:'ease-out'});if(MOBILE===false&&!document.documentElement.classList.contains('ray'))$('#faq')?.focus()}
+    if(a==='tab'){ST.q='';{const q=$('#sbq');if(q?.value){q.value='';const x=$('.sb-qx');if(x)x.hidden=true}}ST.tab=b.dataset.t;lss('toplanti:tab',ST.tab);paint();/* sekme değişince satırlar sırayla belirir (kullanıcı: “her şey animasyonlu olsun”) */if(!RM()&&!window.tpHafif())[...document.querySelectorAll('#sbl>*')].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,delay:i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));else if(!RM())$('#sbl')?.animate([{opacity:.2},{opacity:1}],{duration:130,easing:'ease-out'});if(MOBILE===false&&!document.documentElement.classList.contains('ray'))$('#faq')?.focus()}
     else if(a==='open'){const k=b.dataset.k;go(k.startsWith('dm:')?'dm='+otherOf(k):'sohbet='+k)}
     else if(a==='dm')openDM(u);
     else if(a==='ray'&&window.Duzen?.ray()){}
@@ -795,7 +803,7 @@ const m=ST.me,uid=me(),tab=['friends','groups'].includes(ST.tab)?ST.tab:'chats',
     else if(a==='bri'){const L=window.Look;if(!L)return;const v=L.cfg.br||1;const p=Chat.pop(`<div class="pm bri-p"><b class="pm-h">Parlaklık</b><div class="bri-r"><span aria-hidden="true">☾</span><input type="range" min="0.7" max="1.3" step="0.02" value="${v}" aria-label="Parlaklık"><span aria-hidden="true">☀</span></div><div class="bri-f"><button type="button" class="lnk" data-bri="0">Sıfırla</button><button type="button" class="lnk" data-p="set" data-t="kis">Daha fazla ayar</button></div></div>`,b,'pmp bri-pop',true);
       const r=p.querySelector('input');r.addEventListener('input',()=>{L.cfg.br=+r.value;L.set({br:+r.value})});p.querySelector('[data-bri]').addEventListener('click',()=>{r.value=1;L.set({br:1})});setTimeout(()=>r.focus(),30)}
     else if(a==='set')go('ayarlar'+(b.dataset.t?'/'+b.dataset.t:''));
-    else if(a==='home')go('');
+    else if(a==='home')go('');else if(a==='stgeri')stGeri();
     else if(a==='rjoin')goOda(b.dataset.k);
     else if(a==='voice')call(dmKey(u),{voice:1});
     else if(a==='vcall')call(dmKey(u));

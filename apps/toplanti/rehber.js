@@ -61,7 +61,7 @@ const R=[
   ['Basılı tutma efekti (bilgisayarda)','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
   ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
  ['🧩','Kendi arayüzün',[
-  ['Parçaların yerini değiştirme','Ayarlar › Kişiselleştir › Stiller › “Kendi arayüzün”. Küçük ekrandaki parçayı tutup istediğin yere sürükle: liste sağda, arkadaşlar altta, menü dok gibi… Hazır tasarımlardan da başlayabilirsin. Bilgisayar ve telefon ayrı ayrı ayarlanır.'],
+  ['Parçaların yerini değiştirme','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Kendi arayüzün”. Küçük ekrandaki parçayı tutup istediğin yere sürükle: liste sağda, arkadaşlar altta, menü dok gibi… Hazır tasarımlardan da başlayabilirsin. Bilgisayar ve telefon ayrı ayrı ayarlanır.'],
   ['Kaydetme ve paylaşma','Tasarımına ad verip sakla, “Paylaş” ile bağlantısını gönder. Bağlantıyı açan önce sorulur, isterse kendi ekranında kullanır. Eski hâle dönmek için “Klasik”i seç.']]],
  ['📌','Sohbet listesi',[
   ['Sabitle, favori, liste','Bir sohbete sağ tıkla (telefonda basılı tut ya da satırdaki ⌄): 📌 Sabitle (en çok 5, hep en üstte), ⭐ Favorilere ekle, 🗂 bir listeye ekle (İş, Okul… kendin kurarsın). Sadece bu cihazda tutulur.'],

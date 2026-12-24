@@ -332,12 +332,12 @@ html[data-motion=off] .lk-pvy i{animation:none}
 .lk-brt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)}
 .lk-brv{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .lk-brw .lk-brl{min-height:24px}
-@media (max-width:560px){.lk-brw{flex-direction:column;align-items:stretch;gap:10px}.lk-brw .lk-cal{justify-content:center}}
+@media (max-width:560px){.lk-brw{flex-direction:column;align-items:stretch;gap:10px}.lk-brw>.lk-brc{flex:none}.lk-brw .lk-cal{justify-content:center}}
 /* Kişiselleştir yerleşimi pencereye değil, ayar sütununun genişliğine bakar (kenar çubuğu + ayar menüsü yer kaplıyor) */
 .st-c:has(.lk-body){container-type:inline-size}
 @container (max-width:780px){.lk-body{grid-template-columns:minmax(0,1fr);gap:16px}.lk-side{position:static}.lk-side .lk-pv{max-width:420px;margin:0 auto;width:100%}}
 .lk-brw{flex-wrap:wrap}.lk-brc{flex:1 1 220px}
-@container (max-width:420px){.lk-brw{flex-direction:column;align-items:stretch}.lk-brw .lk-cal{justify-content:center}}
+@container (max-width:420px){.lk-brw{flex-direction:column;align-items:stretch}.lk-brw>.lk-brc{flex:none}.lk-brw .lk-cal{justify-content:center}}
 
 /* açık tema: sohbet balonları açık zemin + koyu yazı (chat.css koyu sabitleri; uikit stilleri kendi jetonlarını kullanır) */
 html.lk-light:not(.uk) .ch-b{background:color-mix(in srgb,var(--bg2) 35%,#fff);color:var(--ink);box-shadow:0 1px 2px rgba(20,22,40,.08)}
@@ -366,8 +366,8 @@ html.lk-au #lkbg.a-foto>i.lk-ph,html.lk-au #lkbg:not(.a-fx)>b.lk-hz{filter:brigh
 @media (prefers-reduced-motion:reduce){.lkbg.a-foto>i.lk-ph,.lk-aud{animation:none}html.lk-au #lkbg{transform:none}}
 html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
 /* ── ilk açılış kurulumu: cihaz/bildirim/ana ekran adımları (2026-12-12) ── */
-.onb .lk-tg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
-.onb .lk-tg:last-child{border-bottom:0}.onb .lk-tg small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3);line-height:1.35}
+:is(.onb,.lk-set) .lk-tg:not(.lk-ctl .lk-tg){display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.lk-tg:last-child{border-bottom:0}:is(.onb,.lk-set) .lk-tg small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3);line-height:1.35}
 .onb-sp{height:14px}
 .onb-dl{display:grid;gap:6px;margin-bottom:12px;font-size:13px;color:var(--ink2)}.onb-dl select{width:100%}
 .onb-lv{height:10px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:2px 0 14px}
@@ -437,3 +437,19 @@ html[data-lk-av=damla] :is(.ava,.ava img,.lk-pva):not([data-av]),.lk-avp[data-av
 .onb-b>.lk-sub{display:block;margin:18px 0 8px}.onb-stage.st{position:sticky;top:-6px;z-index:4}.onb-stage.st .lk-pvc{display:flex}.onb-stage.st .lk-pv{min-height:0;gap:8px}.onb-stage.st :is(.lk-pvf,.lk-pvy,.lk-pvd,.lk-pvb:nth-of-type(3)){display:none}.lk-sg-ms{display:grid;grid-template-columns:repeat(3,1fr)}
 .onb .zp-o{max-width:100%}@media (min-width:561px){.onb[data-k=zp] .onb-c{width:min(760px,100%)}}
 @media (max-width:560px){.onb-stage.st .lk-pv{gap:6px;padding:10px}.onb .zp-pv canvas{width:204px;height:220px}.onb .zp-pv{width:204px}}
+
+html.lk-light .ch-m.big .ch-meta{background:color-mix(in srgb,var(--bg2) 88%,transparent)}html.lk-light .ch-m.ot .ch-rp{background:color-mix(in srgb,var(--ink) 7%,transparent)}/* açık temada koyu hap/gri kutu okunmuyordu */
+
+/* ══ 📱 telefon arka planları (telbg.js, 2026-12-24) ══ katmanlar hazır tuval; sadece transform/opacity oynar */
+.lkbg.a-tb>u{position:absolute;inset:0;display:block;text-decoration:none}.lkbg.a-tb>u>b{position:absolute;top:0;left:0;display:block;background:0 0/100% 100% no-repeat}
+.lkbg.a-tb>.tb-kay{inset:auto;left:78vw;top:9vh;width:34vw;height:2px;border-radius:2px;opacity:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.lk-a>.lkbg.mini.a-tb{background:var(--bg)}.lkbg.mini.a-tb canvas,.lk-pvbg canvas[data-tb]{width:100%;height:100%}
+html.lk-tel .lkbg.a-foto>i.lk-ph{animation:none}/* yavaş yakınlaşma bulanıklıkla birlikte her kareyi yeniden boyatıyordu */
+/* buzlu cam telefonda HİÇ yok: orta seviye telefonun ekran kartında en pahalı iş buydu (tek panel bile her karede altını yeniden bulanıklaştırır) */
+@media (max-width:760px){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .onb{background:color-mix(in srgb,var(--bg) 94%,transparent)}.apg{background:var(--bg)}.pcard-bg,.rg-bg,.wa-bg,.memo-bg{background:rgba(5,6,9,.78)}
+  html.lk-anim .st-p.tel>:last-child{margin:0;border-radius:0;padding:0 16px calc(24px + env(safe-area-inset-bottom));min-height:100%;box-sizing:border-box}
+  html.lk-anim .st-p.tel>:last-child:has([data-t=ap]){background:color-mix(in srgb,var(--bg) 36%,transparent)}/* arka planı seçerken arkada görünsün */
+  .lk-set.tel .lk-pcs{margin-top:8px;border-top:1px solid var(--line)}}
+.lk-pcs>summary{display:flex;align-items:center;gap:8px;min-height:52px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer;list-style:none}.lk-pcs>summary::-webkit-details-marker{display:none}
+.lk-pcs>summary small{font-size:12.5px;font-weight:450;color:var(--ink3)}.lk-pcs>summary::after{content:'';margin:0 6px 0 auto;width:8px;height:8px;border:solid var(--ink3);border-width:0 1.6px 1.6px 0;rotate:45deg}.lk-pcs[open]>summary::after{rotate:225deg}

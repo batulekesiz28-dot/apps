@@ -6,10 +6,11 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-24 akşam (Toplantı: kendi arayüzün + yeni film)
-**Son commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 124, test `ek124.js`.
+**Son commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
 - **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi. Dal `claude/peaceful-clarke-34bh6a`; canlıya geçmesi için main'e alınması gerekir.
-**Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, Toplantı önbelleği (kök `sw.js`), sade artı menüsü ve arkadaş satırı. Harita ek 123, ölçüm `hiz.js`/`mikro.js`, test `onbellek.js`.
-- **Açık:** Yavaşlatılmış sanal telefonda ölçüldü, gerçek Samsung A'da denenmedi. `akici.js`'teki yağmur/galaksi hataları eski (telefonda o sahneler 2026-12-23'te kaldırıldı, test güncellenmedi).
+**Önceki commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.
+- **Açık:** Gerçek Samsung A'da denenmedi. `hiz.js`'te “mesaj gelir/sohbet aç” kaçan karelerinin bir kısmı sahte Firestore'un bütün listeyi yeniden göndermesinden (uygulama değil).
+**Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, önbellek (kök `sw.js`), sade artı menüsü (ek 123).
 **Önceki commit:** Toplantı — silerken sohbet beklemez (`HOLD`), animasyonlar kısaldı, kar/su tuvali kaydırmaya bağlı (harita ek 122). Exe siteyi açtığı için yeniden derlenmedi. Test `silme.js`, `kaydir.js`.
 - **Açık:** Gerçek exe'de ve iki gerçek kişiyle denenmedi. `akici.js`'teki 4 hata bu işten önce de vardı (telefonda sade arka plan kararından beri test eski).
 **Önceki commit:** Toplantı — gerçek Android uygulaması (`tools/toplanti-apk` → `download/Toplanti.apk`, site tarafı `android.js`; harita ek 121). Kapalıyken bildirim, tam ekran arama, bildirimden yanıt, tarayıcıda Google girişi, kendini güncelleme.

@@ -1,9 +1,9 @@
-/* ek 128: tek parça pencere, yüzen ada, bildirim düğmeleri, tuşlar (sahte Toplanti.exe köprüsü) + ileri tarihli/sessiz mesaj.
-   Önce repo kökünde python3 -m http.server 8811. Kullanım: node ek128.js <pencere|stil|tam|ada|tus|bildirim|sonra|eski> [tel] [acik] — görüntüler SHOT klasörüne.
+/* ek 129: tek parça pencere, yüzen ada, bildirim düğmeleri, tuşlar (sahte Toplanti.exe köprüsü) + ileri tarihli/sessiz mesaj.
+   Önce repo kökünde python3 -m http.server 8811. Kullanım: node ek129.js <pencere|stil|duzen|tam|ada|tus|bildirim|sonra|eski> [tel] [acik] — görüntüler SHOT klasörüne.
    Pencerenin gerçek davranışı (sürükleme, kenar, büyütme) Windows'ta denenir: tools/toplanti-exe/test. */
 const {chromium}=require('playwright');const FF=require('./fakefs.js');const os=require('os'),path=require('path'),fs=require('fs');
 const U=[{uid:'useraaaaaaaaaaaa1aaaa',name:'Ali Test'},{uid:'userbbbbbbbbbbbb2bbbb',name:'Ayşe Test'},{uid:'usercccccccccccc3cccc',name:'Cem Test'}];
-const O=(process.env.SHOT||fs.mkdtempSync(path.join(os.tmpdir(),'ek128-')))+'/',tel=process.argv.includes('tel'),acik=process.argv.includes('acik'),T=(tel?'t':'p')+(acik?'a':'');
+const O=(process.env.SHOT||fs.mkdtempSync(path.join(os.tmpdir(),'ek129-')))+'/',tel=process.argv.includes('tel'),acik=process.argv.includes('acik'),T=(tel?'t':'p')+(acik?'a':'');
 let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)};
 async function setup(n,{exe=!tel,ls={},ver='2026.12.24a',S=FF.store()}={}){for(const u of U){const h=u.name.split(' ')[0].toLowerCase().replace(/ş/g,'s');S.set('toplanti_ok/'+u.uid,{at:{__fv:'ts'}});S.set('toplanti_handles/'+h,{u:u.uid});S.set('toplanti_users/'+u.uid,{n:u.name,h,ph:'',nt:'tp'+u.uid.toLowerCase().slice(0,20),on:{__fv:'ts'},at:{__fv:'ts'}});
   for(const v of U)if(v!==u)S.set(`toplanti_users/${u.uid}/friends/${v.uid}`,{s:'ok'})}await S.flush?.();
@@ -43,6 +43,9 @@ B.pencere=async()=>{const{b,P:[A]}=await setup(1);const bak=async ad=>{await A.w
 const bakar=A=>async ad=>{await A.waitForTimeout(600);const u=await under(A);ok(!u.length,ad+': köşe boş '+u.join(' · '));await shot(A,'w-'+ad.replace(/[^a-zçğıöşü0-9]+/gi,'-'))};
 /* bütün arayüz stilleri (açık temada da) */
 B.stil=async()=>{const{b,P:[A]}=await setup(1),bak=bakar(A);const l=await A.evaluate(()=>Look.L?.UIS?Look.L.UIS.map(x=>x[0]):['md3','retro','piksel','terminal']);for(const ui of l){await A.evaluate(([ui,m])=>localStorage.setItem('toplanti:theme',JSON.stringify({ui,mode:m,v:4})),[ui,acik?'light':'dark']);await A.reload();await A.waitForTimeout(1500);await A.evaluate(u=>People.openDM(u),U[1].uid);await bak('stil-'+ui)}await b.close()};
+/* kendi arayüzün: bütün hazır tasarımlar + köşeye konan çubuk, şerit, serbest başlık ve liste */
+B.duzen=async()=>{const{b,P:[A]}=await setup(1),bak=bakar(A);const n=await A.evaluate(()=>Duzen._PRE.pc.length),ek=[{kb:'t',ks:'YHJUA'},{kb:'r'},{kb:'f',kx:100,kj:0},{fr:'f',fx:100,fy:0},{hd:'f',hw:600,hx:100},{sb:'f',lx:100,ly:0},{hd:'b'},{gap:16,sb:'r'}];
+ for(let i=0;i<n+ek.length;i++){const ad=await A.evaluate(([i,n,x])=>{const c=i<n?Duzen._PRE.pc[i][1]:x;if(c)localStorage.setItem('toplanti:duzen',JSON.stringify({pc:Duzen._fix(c)}));else localStorage.removeItem('toplanti:duzen');Duzen.apply();return i<n?Duzen._PRE.pc[i][0]:JSON.stringify(x)},[i,n,ek[i-n]]);await A.evaluate(u=>People.openDM(u),U[1].uid);await bak('dz '+ad);await A.evaluate(()=>People.go(''));await bak('dz ana '+ad)}await b.close()};
 /* üstüne açılan pencereler + dar pencere */
 B.tam=async()=>{const{b,P:[A]}=await setup(1),bak=bakar(A);await A.evaluate(u=>People.openDM(u),U[1].uid);await A.waitForTimeout(700);
  for(const w of[1366,820,560]){await A.setViewportSize({width:w,height:680});await A.waitForTimeout(300);const t=' '+w;

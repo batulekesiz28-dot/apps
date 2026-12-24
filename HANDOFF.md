@@ -6,17 +6,17 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-24 gece (Toplantı.exe: tek parça pencere, ada, bildirim, tuşlar, ileri tarihli mesaj)
-**Son commit:** Toplantı — Windows uygulaması 2026.12.24a (tek parça pencere, yüzen ada, fotoğraflı bildirim, her yerden mikrofon tuşu/bas-konuş) + ileri tarihli ve sessiz mesaj. Harita ek 128, test `ek128.js`, `zamanli.js`, `pencere.ps1`.
+**Son commit:** Toplantı — Windows uygulaması 2026.12.24a (tek parça pencere, yüzen ada, fotoğraflı bildirim, her yerden mikrofon tuşu/bas-konuş) + ileri tarihli ve sessiz mesaj. Harita ek 129, test `ek129.js`, `zamanli.js`, `pencere.ps1`.
 - **Açık:** `claude/epic-lamport-wuxvlo` dalında; main'e alınınca siteyle birlikte exe de herkeste kendini günceller. Kullanıcının kendi bilgisayarında denenmedi. Her şey kapalıyken giden mesaj için `tools/push-relay` yayınlanmalı (`npx wrangler deploy`, `/steamx` ile birlikte).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
-**Önceki commit:** Toplantı — kendi arayüzün baştan yazıldı (`duzen.js`/`duzen.css`: gerçek ekranda canlı düzenleme, ~60 ayar, 22 tasarım, kısayol çubuğu, serbest yer). Harita ek 127, test `ek124.js duzen|stil`.
+**Önceki commit:** Toplantı — kendi arayüzün 3 (düğmeler çubuktan çubuğa, 3 çubuk, iç içe parçalar, serbest liste/başlık, tasarım karıştırma) + ayarlarda tıklama animasyonları gecikmesiz (~650 ms → ~250 ms). Harita ek 128, test `ek124.js yerles`, `tik.js`.
 - **Açık:** Gerçek telefonda ve Safari'de denenmedi.
+**Önceki commit:** Toplantı — kendi arayüzün baştan yazıldı (`duzen.js`/`duzen.css`: gerçek ekranda canlı düzenleme, ~60 ayar, 22 tasarım, kısayol çubuğu, serbest yer). Harita ek 127, test `ek124.js duzen|stil`.
 **Önceki commit:** Toplantı — “Fragman” düğmesi (`data-trailer`) ana ekranın hızlı işlemlerinde, + ve sağ tık menüsünde; + menüsü kısa ekranda kayar. Harita ek 126, test `fragman-tusu.js`.
 **Önceki commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
 - **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.
 - **Açık:** Gerçek Samsung A'da denenmedi. `hiz.js`'te “mesaj gelir/sohbet aç” kaçan karelerinin bir kısmı sahte Firestore'un bütün listeyi yeniden göndermesinden (uygulama değil).
-**Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, önbellek (kök `sw.js`), sade artı menüsü (ek 123).
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

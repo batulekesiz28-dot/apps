@@ -63,7 +63,9 @@ const R=[
  ['🧩','Kendi arayüzün',[
   ['Nasıl açılır, nasıl çalışır','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Arayüzünü yap”. Ekranın küçülür; hazır tasarım seç ya da bir parçaya dokun, yandaki ayarları değiştir. Parçayı sürükleyince yeri değişir, seçili parçanın kenarındaki tutamaç boyunu değiştirir. Ctrl+Z geri alır. Bilgisayar ve telefon ayrı ayarlanır.'],
   ['Neleri değiştirebilirim?','Zemin, yüzey (cam, dolu, çizgi, saydam), köşe, aralık, gölge, renkler; liste (satır, kart, ızgara), arkadaş şeridi, başlık, balonlar, yazı boyutu, yazma çubuğu ve düğmeleri. 🎲 sana rastgele bir tasarım kurar.'],
-  ['Kısayol çubuğu ve serbest parçalar','Kısayollar bölümünden kendi düğme çubuğunu ekle (görüşme, kayıtlı mesajlar, gece/gündüz, saat…). Bilgisayarda kısayolları ve arkadaşları ekranın ortasına bırakırsan orada kalır; ekranın dışına bırakırsan kalkar.'],
+  ['Düğmeleri taşıma','Çubuklar, Başlık ya da Yazma bölümünü aç, düğmeyi tut ve sürükle: başka bir çubuğa bırak, boş yere bırakırsan yeni çubuk olur, dışarı atarsan kalkar. En çok 3 çubuğun olur.'],
+  ['Parçaları birleştirme ve serbest yer','Arkadaşları bir çubuğun ya da listenin içine bırak; iki çubuğu üst üste bırakırsan birleşir. Bilgisayarda liste, başlık, çubuklar ve arkadaşlar ekranın ortasına bırakılınca orada kalır. “Dışa al / İçe al” hangisinin boydan boya uzanacağını seçer.'],
+  ['İki tasarımı karıştırma','Hazır bölümünün üstünde “Yerleşim”, “Renk” ya da “Mesajlar”ı seç, sonra tasarıma dokun: sadece o yönü alınır, gerisi sende kalır.'],
   ['Kaydetme ve paylaşma','Tasarımına ad verip sakla, “Paylaş” ile bağlantısını gönder. Bağlantıyı açan önce ön izlemesini görür, isterse “Kullan”a basar. Eski hâle dönmek için “Klasik”i seç.']]],
  ['📌','Sohbet listesi',[
   ['Sabitle, favori, liste','Bir sohbete sağ tıkla (telefonda basılı tut ya da satırdaki ⌄): 📌 Sabitle (en çok 5, hep en üstte), ⭐ Favorilere ekle, 🗂 bir listeye ekle (İş, Okul… kendin kurarsın). Sadece bu cihazda tutulur.'],

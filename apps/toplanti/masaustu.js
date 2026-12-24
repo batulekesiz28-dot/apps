@@ -33,6 +33,8 @@ const Masa=(()=>{
   /* köşeye denk gelen başlıklara sağdan dolgu; yeni öğe eklenince boyanmadan önce bakılır. Tam ekran pencereler masaustu.css'te aşağı iner */
   function fit(){if(!H.classList.contains('wcf'))return;const W=innerWidth,L=W-138;
     for(const h of document.querySelectorAll(HD)){const r=h.getBoundingClientRect(),on=r.width>0&&r.top<30&&r.right>L+4;dar=on&&r.width<240;if(h.classList.contains('wc-p')!==(on&&!dar))h.classList.toggle('wc-p',on&&!dar);if(h.classList.contains('wc-t')!==dar)h.classList.toggle('wc-t',dar)}
+    /* kendi arayüzünde köşeye bırakılmış serbest çubuk/şerit: düğmelerin altına iner */
+    for(const h of document.querySelectorAll('.kst,.fst')){const r=h.getBoundingClientRect(),m=h.classList.contains('wc-m'),on=r.width>0&&r.top-(m?36:0)<32&&r.right>L+4&&r.left>40;if(on!==m)h.classList.toggle('wc-m',on)}
     /* düğmelerin rengi: altında koyu tam ekran varsa beyaz */
     const x=document.elementsFromPoint(L+6,17).find(n=>!bar.contains(n)&&n!==edge),f=x?.closest?.(DARK);bar.classList.toggle('lt',!!f||H.dataset.lkUi==='retro'&&!!x?.closest?.(HD))}
   const DARK='.ch-vw,.sn,.trl,.ok-big,.itr,[data-koyu]';

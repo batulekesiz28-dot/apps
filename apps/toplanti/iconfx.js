@@ -42,18 +42,19 @@ const IconFX=(()=>{
     horn:all([{rotate:'0deg',scale:'1'},{rotate:'-12deg',scale:'1.12'},{rotate:'8deg',scale:'1.04'},{rotate:'0deg',scale:'1'}],620,'10% 70%'),ghost:all([{translate:'0 0',opacity:1},{translate:'0 -4px',opacity:.35},{translate:'0 1px',opacity:.8},{translate:'0 0',opacity:1}],900),heart:all(S(1,1.25,.94,1.14,1),680),
     planet:all(R(0,-18,10,0),900),brush:all([{translate:'0 0',rotate:'0deg'},{translate:'-3px 2px',rotate:'-14deg'},{translate:'3px 1px',rotate:'10deg'},{translate:'0 0',rotate:'0deg'}],700,'10% 90%'),shield:{0:{k:S(1,1.08,1),d:520},1:{iz:520}},bot:{0:{k:Y(0,-2,0),d:520},1:{k:S('1 1','1 .1','1 1'),d:420,t:160},2:{k:R(0,-14,14,0),d:560,o:'50% 100%'}},first:{0:{iz:420},1:{k:Y(0,-4,0),d:560,e:BO}},info:all([{rotate:'0deg'},{rotate:'-14deg'},{rotate:'10deg'},{rotate:'0deg'}],560)
   };
-  const an=(el,s)=>{try{const o=s.o||'50% 50%';if(el.tagName!=='svg'){el.style.transformBox='fill-box'}el.style.transformOrigin=o;el.animate(s.k,{duration:s.d||560,delay:s.t||0,easing:s.e||LN,fill:'backwards'})}catch{}};
+  const an=(el,s,h=1)=>{try{const o=s.o||'50% 50%';if(el.tagName!=='svg'){el.style.transformBox='fill-box'}el.style.transformOrigin=o;el.animate(s.k,{duration:(s.d||560)*h,delay:(s.t||0)*h,easing:s.e||LN,fill:'backwards'})}catch{}};
   const ink=(el,d)=>{if(!el.getTotalLength)return;try{const L=el.getTotalLength();if(!(L>0))return;el.animate([{strokeDasharray:`${L} ${L}`,strokeDashoffset:L},{strokeDasharray:`${L} ${L}`,strokeDashoffset:0}],{duration:d,easing:SM})}catch{}};
-  function play(svg,delay=0){if(!svg||RM()||D.hidden)return;const now=performance.now();if(svg._ifx&&now-svg._ifx<700)return;svg._ifx=now;
-    const go=()=>{if(!svg.isConnected)return;const m=M[svg.dataset.i]||{iz:620},ch=svg.children;if(m.iz){[...ch].forEach(c=>ink(c,m.iz));return}
-      for(const k in m){if(k==='w'){an(svg,m.w);continue}const el=ch[k];if(!el)continue;if(m[k].iz)ink(el,m[k].iz);else an(el,m[k])}};
+  function play(svg,delay=0,h=1){if(!svg||RM()||D.hidden)return;const now=performance.now();if(svg._ifx&&now-svg._ifx<700)return;svg._ifx=now;
+    const go=()=>{if(!svg.isConnected)return;const m=M[svg.dataset.i]||{iz:620},ch=svg.children;if(m.iz){[...ch].forEach(c=>ink(c,m.iz*h));return}
+      for(const k in m){if(k==='w'){an(svg,m.w,h);continue}const el=ch[k];if(!el)continue;if(m[k].iz)ink(el,m[k].iz*h);else an(el,m[k],h)}};
     delay?setTimeout(go,delay):go()}
   const HOST='button,a,label,[role=button],[role=menuitem],[role=tab],.gi-r,.sb-r,.set-r',svgs=h=>h.querySelectorAll('svg[data-i]');
-  let last=null;
-  D.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const h=e.target.closest?.(HOST);if(h===last)return;last=h;if(!h)return;const l=svgs(h);if(l.length&&l.length<4)l.forEach(s=>play(s))},{passive:true});
-  D.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const h=e.target.closest?.(HOST);if(!h)return;const l=svgs(h);if(l.length&&l.length<4)l.forEach(s=>play(s))},{passive:true});
+  let last=null,tk=0;/* tıklamadan hemen sonra imlecin altına yeni çizilen düğme simge oynatmaz: geç kalmış hareket gibi görünüyordu */
+  D.addEventListener('pointerdown',()=>{tk=performance.now()},{passive:true,capture:true});
+  D.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const h=e.target.closest?.(HOST);if(h===last)return;last=h;if(!h||performance.now()-tk<500)return;const l=svgs(h);if(l.length&&l.length<4)l.forEach(s=>play(s))},{passive:true});
+  D.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const h=e.target.closest?.(HOST);if(!h)return;const l=svgs(h);if(l.length&&l.length<4)l.forEach(s=>play(s,0,.45))},{passive:true});
   D.addEventListener('focusin',e=>{if(!e.target.matches?.(':focus-visible')||!e.target.closest(HOST))return;const l=svgs(e.target);if(l.length&&l.length<4)l.forEach(s=>play(s))});
-  /* menü / pencere açılınca simgeler sırayla canlanır (telefonda üstüne gelme yok) */
-  new MutationObserver(ms=>{if(RM())return;for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.matches?.('.ch-pop,.pcard-bg,.sh-bg'))requestAnimationFrame(()=>[...svgs(n)].slice(0,22).forEach((s,i)=>play(s,90+i*34)))}).observe(D.body,{childList:true});
+  /* menü / pencere açılınca simgeler hemen canlanır (telefonda üstüne gelme yok) */
+  new MutationObserver(ms=>{if(RM())return;for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.matches?.('.ch-pop,.pcard-bg,.sh-bg'))requestAnimationFrame(()=>[...svgs(n)].slice(0,22).forEach((s,i)=>play(s,i*6,.45)))}).observe(D.body,{childList:true});
   return{play,M}})();
 window.IconFX=IconFX;

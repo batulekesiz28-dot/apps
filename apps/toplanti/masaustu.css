@@ -29,6 +29,7 @@ html.wcf :is(.ch-vwb,.sn-top,.mh-h,.trl-top){padding-right:calc(var(--wcw) + 10p
 html.wcf .ok-bx{right:calc(var(--wcw) + 10px)}
 html.wcf .dz-bg:not(.tel) .dz-pn{padding-top:30px}
 /* dar kenar şeridi sağdayken (düzen): başlığı düğmelerin altına in */
+html.wcf .wc-m{margin-top:36px!important}
 html.wcf .wc-t{padding-top:38px!important}
 /* dar pencerede ortadaki kutular üst kenara dayanınca kapatma düğmeleri çakışmasın */
 @media (max-width:1180px){html.wcf :is(.sh-bg,.memo-bg,.pcard-bg,.wa-bg,.rc-bg,.lk-cbg,.ms-bg,.onb,.gm-sh){padding-top:42px}}

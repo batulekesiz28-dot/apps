@@ -61,8 +61,10 @@ const R=[
   ['Basılı tutma efekti (bilgisayarda)','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
   ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
  ['🧩','Kendi arayüzün',[
-  ['Parçaların yerini değiştirme','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Kendi arayüzün”. Küçük ekrandaki parçayı tutup istediğin yere sürükle: liste sağda, arkadaşlar altta, menü dok gibi… Hazır tasarımlardan da başlayabilirsin. Bilgisayar ve telefon ayrı ayrı ayarlanır.'],
-  ['Kaydetme ve paylaşma','Tasarımına ad verip sakla, “Paylaş” ile bağlantısını gönder. Bağlantıyı açan önce sorulur, isterse kendi ekranında kullanır. Eski hâle dönmek için “Klasik”i seç.']]],
+  ['Nasıl açılır, nasıl çalışır','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Arayüzünü yap”. Ekranın küçülür; hazır tasarım seç ya da bir parçaya dokun, yandaki ayarları değiştir. Parçayı sürükleyince yeri değişir, seçili parçanın kenarındaki tutamaç boyunu değiştirir. Ctrl+Z geri alır. Bilgisayar ve telefon ayrı ayarlanır.'],
+  ['Neleri değiştirebilirim?','Zemin, yüzey (cam, dolu, çizgi, saydam), köşe, aralık, gölge, renkler; liste (satır, kart, ızgara), arkadaş şeridi, başlık, balonlar, yazı boyutu, yazma çubuğu ve düğmeleri. 🎲 sana rastgele bir tasarım kurar.'],
+  ['Kısayol çubuğu ve serbest parçalar','Kısayollar bölümünden kendi düğme çubuğunu ekle (görüşme, kayıtlı mesajlar, gece/gündüz, saat…). Bilgisayarda kısayolları ve arkadaşları ekranın ortasına bırakırsan orada kalır; ekranın dışına bırakırsan kalkar.'],
+  ['Kaydetme ve paylaşma','Tasarımına ad verip sakla, “Paylaş” ile bağlantısını gönder. Bağlantıyı açan önce ön izlemesini görür, isterse “Kullan”a basar. Eski hâle dönmek için “Klasik”i seç.']]],
  ['📌','Sohbet listesi',[
   ['Sabitle, favori, liste','Bir sohbete sağ tıkla (telefonda basılı tut ya da satırdaki ⌄): 📌 Sabitle (en çok 5, hep en üstte), ⭐ Favorilere ekle, 🗂 bir listeye ekle (İş, Okul… kendin kurarsın). Sadece bu cihazda tutulur.'],
   ['Süzgeçler','Sohbetler sekmesinin üstündeki çipler: Tümü, Okunmamış, Favoriler, Gruplar ve kurduğun listeler. ＋ ile yeni liste.'],

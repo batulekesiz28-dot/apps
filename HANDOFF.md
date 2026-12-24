@@ -5,21 +5,17 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-24 akşam (Toplantı: kendi arayüzün + yeni film)
-**Bekleyen fikirler:** Toplanti.exe için 11 öneri `audit/ideas.json`’da (`ex*` + `tpLater`), kod YAZILMADI; kullanıcı hangisini isterse o yapılacak. Not: “web = exe” kararı var, bunlar tarayıcının yapamadığı Windows işleri.
-**Son commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
+**Son güncelleme:** 2026-12-24 gece (Toplantı: kendi arayüzün 2)
+**Son commit:** Toplantı — kendi arayüzün baştan yazıldı (`duzen.js`/`duzen.css`: gerçek ekranda canlı düzenleme, ~60 ayar, 22 tasarım, kısayol çubuğu, serbest yer). Harita ek 127, test `ek124.js duzen|stil`.
+- **Açık:** Gerçek telefonda ve Safari'de denenmedi.
+**Önceki commit:** Toplantı — “Fragman” düğmesi (`data-trailer`) ana ekranın hızlı işlemlerinde, + ve sağ tık menüsünde; + menüsü kısa ekranda kayar. Harita ek 126, test `fragman-tusu.js`.
+**Önceki commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
 - **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.
 - **Açık:** Gerçek Samsung A'da denenmedi. `hiz.js`'te “mesaj gelir/sohbet aç” kaçan karelerinin bir kısmı sahte Firestore'un bütün listeyi yeniden göndermesinden (uygulama değil).
 **Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, önbellek (kök `sw.js`), sade artı menüsü (ek 123).
 **Önceki commit:** Toplantı — silerken sohbet beklemez (`HOLD`), animasyonlar kısaldı, kar/su tuvali kaydırmaya bağlı (harita ek 122). Exe siteyi açtığı için yeniden derlenmedi. Test `silme.js`, `kaydir.js`.
 - **Açık:** Gerçek exe'de ve iki gerçek kişiyle denenmedi. `akici.js`'teki 4 hata bu işten önce de vardı (telefonda sade arka plan kararından beri test eski).
-**Önceki commit:** Toplantı — gerçek Android uygulaması (`tools/toplanti-apk` → `download/Toplanti.apk`, site tarafı `android.js`; harita ek 121). Kapalıyken bildirim, tam ekran arama, bildirimden yanıt, tarayıcıda Google girişi, kendini güncelleme.
-- Sonra: kullanıcı “indir tuşu yok” dedi → düğme her yerde yazılı (ana ekran, + menüsü, Ayarlar), bilgisayarda karekod, paylaşım adresi `apps/toplanti/#indir`.
-- **Açık:** Sanal telefonda denendi (GitHub), gerçek telefonda ve gerçek hesapla denenmedi. İmza anahtarı depoda YOK: kullanıcıya dosya olarak verildi (`toplanti-anahtar.jks` + `sifre.txt`); yeni APK yayını için ondan iste. APK sadece `tools/toplanti-apk` değişince yeniden yapılır.
-**Önceki commit:** Toplantı — profil açıklaması + bağlantılar (`bio.js`), 17 adımlı ilk kurulum ve ayrıntılı Kişiselleştir, gerçekçi Zippo + 23 oymalı (`zippo-oyma.js`, kullanıcının 4 fotoğrafının tarzı) + 13 fantastik model (`zippo-model.js`), Yardımcı 2, kendini kuran gerçek Toplanti.exe. Sonra: kullanıcı “exe'yi indiremiyorum” dedi → dosya sağlam iniyor, tarayıcı tutuyor olmalı; `instSheet` artık “İnmediyse” adımlarını gösterir (asıl neden: kullanıcı ESKİ uygulamanın içindeydi, düğme orada gizliydi → `exeOld()` ile “Yeni sürüm”). Harita ek 120, test `ek120.js`.
-- **Açık:** Exe gerçek Windows'ta (GitHub makinesi) kuruldu/açıldı/kaldırıldı; kendini güncelleme ve simgedeki sayı orada denenmedi. İmzasız olduğu için SmartScreen sorar. İki gerçek kişiyle denenmedi.
-**Önceki commit:** Toplantı — telefonda sağa çekip yanıtlama (ek 119) ve sadeleşme (ek 118). Gerçek telefonda denenmedi.
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

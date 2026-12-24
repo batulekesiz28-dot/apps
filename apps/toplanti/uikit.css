@@ -200,7 +200,7 @@ html .hm-x+.hm-x{margin-top:16px}
 .hm-x.hm-s:empty{display:none}
 @media(max-width:640px){html .hm-x:not(:empty){padding:20px 16px 18px;border-radius:24px}}
 /* hızlı işlemler: dört net kutucuk (eski dağınık bağlantı satırının yerine) */
-.hm-q{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
+.hm-q{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:20px}.hm-q>.hm-qa{flex:1 0 76px;max-width:110px}
 .hm-qa{display:flex;flex-direction:column;align-items:center;gap:9px;padding:15px 6px 13px;border-radius:20px;color:var(--ink);font-size:13.5px;font-weight:550;
   background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);
   transition:background .18s,translate .3s var(--spring,cubic-bezier(.2,1.2,.3,1)),box-shadow .18s}
@@ -211,7 +211,6 @@ html .hm-x+.hm-x{margin-top:16px}
   background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
 .hm-qa>i svg{width:21px;height:21px}
 .hm-qa>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-@media(max-width:620px){.hm-q{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hm-more{justify-content:center;margin:16px 0 0;gap:2px 20px}
 .hm-more .lnk{color:var(--ink3);font-size:13px;font-weight:500}
 .hm-more .lnk:hover{color:var(--ink)}
@@ -223,7 +222,7 @@ html.lk-anim{--hm-a:var(--lk-rp,.5)}
 @media (max-width:640px){.uk-pv .ukm{font-size:11px;padding:4px 7px}}
 @media (max-width:760px){html .sb-h .sb-ray{display:none!important}}
 /* Sade ana ekran (2026-12-10, kullanıcı: “yapay zekâ gibi duran arayüzler, basitleştir”): panel içinde kutu yok — hızlı işlemler düz simge+yazı, süreler düz sayı */
-html .hm-qa,html.uk .hm-qa{background:none;box-shadow:none;padding:10px 6px;border-radius:14px}
+html .hm-qa,html.uk .hm-qa{background:none;box-shadow:none;padding:10px 2px;border-radius:14px}
 html .hm-qa:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);translate:none}
 html .hm-qa>i{background:none;width:28px;height:28px;color:var(--ink2)}
 html .hm-qa>i svg{width:22px;height:22px}

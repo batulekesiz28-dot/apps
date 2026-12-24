@@ -6,7 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-24 gece (Toplantı: kendi arayüzün 4)
-**Son commit:** Toplantı — kendi arayüzün 4: “Ekle” (fotoğraf, yazı, emoji, şekil, düğme, saat, kişi; serbest yer/boy/açı), sohbet penceresi, sade panel, 8 yeni hazır tasarım (`parca.js`). Harita ek 132, test `ek124.js parca`.
+**Son commit:** Toplantı — kendi arayüzün 4: “Ekle” (fotoğraf, yazı, emoji, şekil, düğme, saat, kişi; serbest yer/boy/açı), sohbet penceresi, sade panel, 7 yeni hazır tasarım (`parca.js`). Harita ek 132, test `ek124.js parca`.
 - **Açık:** Gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — tanıtım filmi baştan: hikâyeli gerçek video (`fragman.mp4`, telefonda `fragman-dik.mp4`), gerçek müzik (Broke For Free), slogan yok; `trailer.js` artık sadece oynatıcı. Üretim `tools/toplanti-fragman/README.md`. Harita ek 131, test `film.js`.
 - **Açık:** Gerçek telefonda ve Safari'de denenmedi.

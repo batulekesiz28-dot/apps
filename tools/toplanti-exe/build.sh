@@ -9,7 +9,13 @@ set -e
 cd "$(dirname "$0")"
 OUT=../../download/Toplanti.exe
 python3 -c "from PIL import Image;Image.open('../../apps/toplanti/icon-512.png').convert('RGBA').save('toplanti.ico',sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
-python3 -c "from PIL import Image;Image.open('../../apps/toplanti/icon-512.png').convert('RGBA').resize((128,128),Image.LANCZOS).save('simge.png',optimize=True)" # bildirimdeki uygulama simgesi (toast.go)
+# bildirimdeki simge (toast.go): açık renkli simgeyi Windows açık temada ters çevirip karartıyor → yeşil zemin, beyaz kamera, yuvarlak köşe
+python3 - <<'P'
+from PIL import Image,ImageDraw,ImageOps
+a=Image.open('../../apps/toplanti/icon-512.png').convert('L');lo,hi=a.getextrema();m=a.point(lambda v:255-int((v-lo)*255/(hi-lo)))
+o=Image.new('RGBA',(512,512),(15,118,107,255));o.paste((255,255,255,255),(0,0),m);b=o.crop((96,96,416,416)).resize((512,512),Image.LANCZOS)
+k=Image.new('L',(512,512),0);ImageDraw.Draw(k).rounded_rectangle((0,0,511,511),112,fill=255);b.putalpha(k);b.resize((128,128),Image.LANCZOS).save('simge.png',optimize=True)
+P
 python3 - <<'P'
 import json,re
 v=re.search(r'const appVer = "(\d+)\.(\d+)\.(\d+)([a-z]?)"',open('bridge.go',encoding='utf8').read())

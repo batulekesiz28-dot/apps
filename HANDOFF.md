@@ -6,6 +6,7 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-24 akşam (Toplantı: kendi arayüzün + yeni film)
+**Bekleyen fikirler:** Toplanti.exe için 11 öneri `audit/ideas.json`’da (`ex*` + `tpLater`), kod YAZILMADI; kullanıcı hangisini isterse o yapılacak. Not: “web = exe” kararı var, bunlar tarayıcının yapamadığı Windows işleri.
 **Son commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
 - **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.

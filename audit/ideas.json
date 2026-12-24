@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-24",
  "method": "İki tür öneri var. “Eksik” olanlar: her uygulamamızın özelliklerini tek tek çıkarıp o alanda en iyi yapan uygulamalarla (Notion, Obsidian, Bear, Pomofocus, Session, Toggl, Bluebook, World Time Buddy, Todoist) karşılaştırdım; neyi atladığımızı, kimin en iyi yaptığını ve bizde nasıl olacağını yazdım. Diğerleri: Reddit / forum tartışmalarından çıkan genel fikirler. Hepsi kaynaklı ve kendi cümlelerimle.",
  "ideas": [
   {
@@ -1428,7 +1428,8 @@
      "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
      "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpAnnotate",
@@ -1582,7 +1583,8 @@
      "t": "Teams — önizlemedeki özellikler",
      "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpPoll",
@@ -1618,7 +1620,8 @@
      "t": "ClickUp — Google Meet ile Zoom",
      "u": "https://clickup.com/blog/google-meet-vs-zoom/"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpBreakout",
@@ -1775,7 +1778,8 @@
      "t": "Jitsi Meet — özellikler",
      "u": "https://jitsi.org/jitsi-meet/"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpCompanion",
@@ -1954,7 +1958,8 @@
      "t": "Gather — sanal ofis",
      "u": "https://www.gather.town/"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpVoiceCall",
@@ -2084,7 +2089,288 @@
      "t": "Vikipedi — Discord",
      "u": "https://en.wikipedia.org/wiki/Discord"
     }
-   ]
+   ],
+   "status": "done"
+  },
+  {
+   "id": "exFrame",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Tek parça pencere",
+   "gap": "Uygulamanın üstünde hâlâ Windows’un kendi başlık şeridi var; seçtiğin temadan kopuk duruyor.",
+   "best": [
+    {
+     "n": "Microsoft’un tasarım rehberi",
+     "how": "Başlık çubuğunun pencerenin geri kalanıyla kaynaşmasını, boş yerinden sürüklenebilmesini istiyor."
+    }
+   ],
+   "why": "Uygulamayı açınca ilk görülen yer burası. “Gerçek uygulama” hissini en çok bu değişiklik verir.",
+   "what": "Önce şeridin rengi seçtiğin temaya uyar (Windows 11). Sonra şerit tamamen kalkar; küçült, büyüt ve kapat düğmeleri Toplantı’nın kendi üst çubuğuna yerleşir. Kenara yaslama menüsü korunur.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Microsoft — başlık çubuğu tasarımı",
+     "u": "https://learn.microsoft.com/windows/apps/design/basics/titlebar-design"
+    },
+    {
+     "t": "Microsoft — Mica",
+     "u": "https://learn.microsoft.com/windows/apps/design/style/mica"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exIsland",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Masaüstünde yüzen görüşme adası",
+   "gap": "Görüşme adası sadece Toplantı penceresinin içinde, küçük video penceresi de tek kişiyi gösteriyor. Oyuna ya da başka programa geçince kimin konuştuğu görünmüyor.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Oyunun üstünde kanaldakileri gösteriyor, konuşanın adı parlıyor; istersen sadece konuşan görünüyor. Parçalar ayrı ayrı yerleştiriliyor."
+    }
+   ],
+   "why": "Oyun oynarken ya da ekran paylaşırken sürekli pencere değiştirmek gerekmiyor.",
+   "what": "Görüşmedeyken başka programa geçince ekranın üstünde küçük siyah bir kapsül belirir: fotoğraflar, konuşanın halkası, süre. Üstüne gelince mikrofon ve bitir düğmeleri açılır. Sürüklenir, kapatılabilir. Oyuna kod sokmaz; bu yüzden oyunun “çerçevesiz pencere” kipinde çalışır, özel tam ekranda görünmeyebilir.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Discord — yeni oyun içi bindirme",
+     "u": "https://discord.com/blog/redesigning-the-discord-overlay"
+    },
+    {
+     "t": "Discord — Game Overlay 101",
+     "u": "https://support.discord.com/hc/en-us/articles/217659737-Game-Overlay-101"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exToast",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Fotoğraflı bildirim: içinden yanıtla, aramayı aç",
+   "gap": "Windows uygulamasının bildirimi düz yazı. Yanıtlamak ya da aramayı açmak için pencereye dönmek gerekiyor; Android uygulamasında ise bildirimden yanıt var.",
+   "best": [
+    {
+     "n": "Windows 11",
+     "how": "Bildirimin içinde yazı kutusu ve düğme destekliyor. Arama bildirimi açık gelir ve sen kapatana kadar ekranda kalır."
+    }
+   ],
+   "why": "Yaptığın işi bölmeden cevap verirsin. Telefondaki rahatlığın bilgisayardaki karşılığı.",
+   "what": "Mesajda kişinin fotoğrafı, yazı kutusu ve “Okundu”; aramada büyük fotoğraf, yeşil Cevapla ve kırmızı Reddet.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Microsoft — bildirim içeriği",
+     "u": "https://learn.microsoft.com/en-us/windows/apps/develop/notifications/app-notifications/app-notifications-content"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exKeys",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Her yerden mikrofon kısayolu ve bas-konuş",
+   "gap": "Mikrofon kısayolu ve boşlukla konuşma sadece Toplantı öndeyken çalışıyor. Her yerden çalışan tek kısayol Ekrana çiz.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Sustur, sağırlaştır ve bas-konuş için istediğin tuşu atıyorsun."
+    }
+   ],
+   "why": "Oyundayken mikrofonu kapatmak için oyundan çıkmak gerekmesin.",
+   "what": "Ayarlar’da üç satır: mikrofon, sesleri kapat, bas-konuş. Tuşa basınca ekranda bir an küçük mikrofon simgesi belirir.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Discord — tuş atama",
+     "u": "https://support.discord.com/hc/en-us/articles/217083547-How-do-I-add-different-Keybinds"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exTask",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Görev çubuğunda görüşme düğmeleri",
+   "gap": "Görev çubuğu simgesinde sadece okunmamış sayısı var.",
+   "best": [
+    {
+     "n": "Windows",
+     "how": "Simgenin üstüne gelince çıkan küçük önizlemeye düğme, simgenin kendisine ilerleme çizgisi, sağ tık menüsüne kısayol konabiliyor."
+    }
+   ],
+   "why": "Pencereyi hiç açmadan iş görülür, uygulama Windows’un parçası gibi durur.",
+   "what": "Önizlemede mikrofon, kamera ve bitir; büyük dosya giderken simgede dolan yeşil çizgi; sağ tıkta son konuştuğun kişiler ve Yeni toplantı.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — görev çubuğu",
+     "u": "https://learn.microsoft.com/en-us/windows/win32/uxguide/winenv-taskbar"
+    },
+    {
+     "t": "Microsoft — ITaskbarList3",
+     "u": "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-itaskbarlist3"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exClip",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Klip: az önceki anı kaydet",
+   "gap": "Kayıt var ama önceden başlatmak gerekiyor; komik an geçtikten sonra yakalanamıyor.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Kısayola basınca az önce olanı klip olarak kaydediyor."
+    }
+   ],
+   "why": "Oyun ve sohbet anları planlanmıyor; geriye dönük kayıt bu yüzden seviliyor.",
+   "what": "Görüşmede “Klip”e bas, son 30 saniye kaydedilsin; başını sonunu kırp, sohbete gönder. Bilgisayarında kalır. Klip açıkken görüşmedeki herkes bunu görür. Sen açmadıkça kapalıdır.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Discord — Clips ve Auto Clips",
+     "u": "https://support.discord.com/hc/en-us/articles/16861982215703-Clips-and-Auto-Clips-FAQ"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exPop",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Sohbeti ya da kişiyi ayrı pencereye al",
+   "gap": "Görüşmenin küçük penceresi var, ama bir sohbeti ya da tek bir kişinin görüntüsünü ayrı pencereye alamıyorsun.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "2026’da kişi ve yayın kutucuklarına ayrı pencere getirdi."
+    }
+   ],
+   "why": "İkinci ekranı olan için büyük rahatlık: oyun bir yanda, sohbet öbür yanda.",
+   "what": "Sohbete çift tıkla, sade bir pencerede açılsın: sadece mesajlar ve yazma kutusu. Hep üstte tutma iğnesi var, yeri hatırlanır.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Discord güncellemeleri, Nisan 2026 (kullanıcı özeti)",
+     "u": "https://note.com/yuuuyugbp/n/n15a97be324e6?hl=en"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exQuick",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Her yerden hızlı mesaj",
+   "gap": "Bir cümle yazmak için pencereyi açıp kişiyi bulmak gerekiyor. Yardımcı (Ctrl+J) sadece uygulama içinde.",
+   "best": [
+    {
+     "n": "Raycast",
+     "how": "Her programın üstünde tek kısayolla küçük bir kutu açılıyor; istediğin komuta kendi tuşunu veriyorsun."
+    }
+   ],
+   "why": "Tek kutu, sıfır menü: istediğin sadeliğe en uygun olanı.",
+   "what": "Kısayola bas, ortada kutu açılsın: “ayşe geliyorum” yaz, Enter. Gider ve kutu kaybolur. Aynı kutu Yardımcı’nın komutlarını da anlar.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Raycast — Windows kısayolları",
+     "u": "https://manual.raycast.com/command-aliases-and-hotkeys"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exWall",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Canlı arka planın masaüstünde",
+   "gap": "Galaksi, kara delik, kar gibi sahneler sadece Toplantı’nın içinde görünüyor.",
+   "best": [
+    {
+     "n": "Wallpaper Engine",
+     "how": "Canlı sahneyi masaüstü simgelerinin arkasında oynatıyor."
+    }
+   ],
+   "why": "Rakip sohbet uygulamalarında görmediğim, en gösterişli fikir. Sahneler hazır, eksik olan masaüstüne taşımak.",
+   "what": "Kişiselleştir › Arka plan’da “Masaüstümde de göster”. Tam ekran oyun açılınca ve pilde durur. Windows güncellemeleri bu yöntemi bozabildiği için önce küçük bir deneme gerekir.",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "The Register — Windows 11 24H2 ve duvar kâğıdı uygulamaları",
+     "u": "https://www.theregister.com/2025/04/14/windows_11_24h2_hold/"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exMica",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Duvar kâğıdından renk alan cam zemin",
+   "gap": "Sade arka planda pencere düz renk.",
+   "best": [
+    {
+     "n": "Windows 11 uygulamaları",
+     "how": "Mica denen zemin, temanı ve duvar kâğıdını alıp pencereye hafifçe yansıtıyor."
+    }
+   ],
+   "why": "Bulanıklığı Windows çizdiği için sayfayı yavaşlatması beklenmez.",
+   "what": "Kişiselleştir’de tek seçenek: “Windows camı”. Sadece kenar çubuğu ve üst çubukta, sadece Windows 11’de. Uygulamamızın sayfa motorunda zor çıkabilir, önce denenmeli.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — Mica",
+     "u": "https://learn.microsoft.com/windows/apps/design/style/mica"
+    },
+    {
+     "t": "WebView2 — saydam zemin",
+     "u": "https://github.com/MicrosoftEdge/WebView2Feedback/blob/main/specs/BackgroundColor.md"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "tpLater",
+   "app": "Toplantı",
+   "area": "Sohbet",
+   "title": "İleri tarihli mesaj",
+   "gap": "Mesaj sadece hemen gönderilebiliyor.",
+   "best": [
+    {
+     "n": "Telegram",
+     "how": "Gönder’e basılı tutunca saat seçtiriyor; 2026’da bunu sessiz gönderme de geldi."
+    }
+   ],
+   "why": "Gece aklına geleni sabah gönderirsin, tam 00.00 kutlaması kaçmaz.",
+   "what": "Gönder düğmesine sağ tıkla ya da basılı tut: “Bu akşam”, “Yarın sabah”, “Saat seç” ve “Sessiz gönder”. Bekleyen mesaj sohbette soluk durur. Bilgisayarın kapalıyken de gitmesi için sunucuda küçük bir iş ister.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Telegram — sessiz zamanlanmış mesaj",
+     "u": "https://telegram.org/blog/ai-bot-revolution-11-new-features"
+    }
+   ],
+   "kind": "gap"
   }
  ]
 }

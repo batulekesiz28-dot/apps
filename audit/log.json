@@ -14338,5 +14338,28 @@
     "text": "Telefonda Mesajlar ayarında birkaç soluk yazı ve sohbette bağlantı kutusunu boyutlandırma tutamacı küçük; bu işle ilgisi yok, sırada."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T18:57:00+03:00",
+  "change": "Öneriler: Toplantı’nın Windows uygulaması için 11 yeni fikir eklendi, yapılmış 6 öneri işaretlendi.",
+  "scores": {
+   "Öneriler telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Öneriler bilgisayar": {
+    "before": 99,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "Öneriler",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Beyaz tahta, anket ve sesli oda gibi çoktan yapılmış altı şey hâlâ öneri olarak duruyordu.",
+    "fix": "Yapıldı olarak işaretlendi."
+   }
+  ]
  }
 ]

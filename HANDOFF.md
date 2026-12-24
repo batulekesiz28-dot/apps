@@ -7,7 +7,7 @@
 
 **Son güncelleme:** 2026-12-24 gece (Toplantı.exe: tek parça pencere, ada, bildirim, tuşlar, ileri tarihli mesaj)
 **Son commit:** Toplantı — Windows uygulaması 2026.12.24a (tek parça pencere, yüzen ada, fotoğraflı bildirim, her yerden mikrofon tuşu/bas-konuş) + ileri tarihli ve sessiz mesaj. Harita ek 129, test `ek129.js`, `zamanli.js`, `pencere.ps1`.
-- **Açık:** `claude/epic-lamport-wuxvlo` dalında; main'e alınınca siteyle birlikte exe de herkeste kendini günceller. Kullanıcının kendi bilgisayarında denenmedi. Her şey kapalıyken giden mesaj için `tools/push-relay` yayınlanmalı (`npx wrangler deploy`, `/steamx` ile birlikte).
+- **Açık:** Canlıda (main); exe herkeste kendini günceller. Kullanıcının kendi bilgisayarında denenmedi. Her şey kapalıyken giden mesaj için `tools/push-relay` yayınlanmalı (`npx wrangler deploy`, `/steamx` ile birlikte).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 **Önceki commit:** Toplantı — kendi arayüzün 3 (düğmeler çubuktan çubuğa, 3 çubuk, iç içe parçalar, serbest liste/başlık, tasarım karıştırma) + ayarlarda tıklama animasyonları gecikmesiz (~650 ms → ~250 ms). Harita ek 128, test `ek124.js yerles`, `tik.js`.
 - **Açık:** Gerçek telefonda ve Safari'de denenmedi.

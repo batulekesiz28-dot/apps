@@ -425,6 +425,8 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 <link rel="stylesheet" href="material.css?v=20261220d">
 <link rel="stylesheet" href="uikit.css?v=20261223j">
 <link rel="stylesheet" href="duzen.css?v=20261224e">
+<link rel="stylesheet" href="masaustu.css?v=20261224f">
+<link rel="stylesheet" href="sonra.css?v=20261224f">
 <link rel="stylesheet" href="anim.css?v=20261222a">
 <link rel="stylesheet" href="snap.css?v=20261221a">
 <link rel="stylesheet" href="atis.css?v=20261221a">
@@ -441,7 +443,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
 <script src="android.js?v=20261224d"></script>
-<script src="notify.js?v=20261223b"></script>
+<script src="notify.js?v=20261224f"></script>
 <script src="qr.js?v=20261223b"></script>
 <script src="i18n.js?v=20261224e"></script>
 <script src="lookfx.js?v=20261224d"></script>
@@ -461,7 +463,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="sosyal.js?v=20261223b"></script>
 <script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261224e"></script>
+<script src="chat.js?v=20261224f"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -470,7 +472,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="wa.js?v=20261212a"></script>
 <script src="canlipp.js?v=20261224e"></script>
 <script src="bio.js?v=20261223e"></script>
-<script src="people.js?v=20261224e"></script>
+<script src="people.js?v=20261224f"></script>
 <script src="yardimci.js?v=20261224e"></script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
@@ -479,6 +481,8 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="atis.js?v=20261221a"></script>
 <script src="snap.js?v=20261221a"></script>
 <script src="ink.js?v=20261223h"></script>
+<script src="masaustu.js?v=20261224f"></script>
+<script src="sonra.js?v=20261224f"></script>
 <script src="cc.js?v=20261224e"></script>
 <script src="recap.js?v=20261214c"></script>
 <script src="watch.js?v=20261211a"></script>
@@ -1298,10 +1302,10 @@ function chatDC(code,m){if(!C.in||(code!==C.code&&code!==callDM()))return;P.forE
 function chatIn(p,m){if(C.in)Chat.fromDC(m.k==='live'&&callDM()||C.code,m,p)}
 /* gönderince: minik ses; karşı taraf çevrimdışıysa telefonuna bildirim. 2026-12-22 (kullanıcı: “gerçek WhatsApp bildirimleri gibi”): başlık = kişi / grup adı,
    gövde = mesaj; gruplarda da gider (grubu susturan / çıkan kişide kök sw.js göstermez). Şifreli grubun içeriği bildirime ASLA yazılmaz. */
-Chat.onSend=(k,m)=>{if(m.k==='call')return;Bil.play('sent');try{if(!People.signed||C.in&&(k===callDM()||k===C.code))return;const dm=String(k).startsWith('dm:'),me=People.me?.n||C.name||'Arkadaşın',home=location.origin+location.pathname;
+Chat.onSend=(k,m)=>{if(m.k==='call')return;Bil.play('sent');try{if(m.sil||!People.signed||C.in&&(k===callDM()||k===C.code))return;const dm=String(k).startsWith('dm:'),me=People.me?.n||C.name||'Arkadaşın',home=location.origin+location.pathname;
   if(!dm&&(!Chat.titleOf||k===Chat.CL||k===Chat.SIK||m.k==='live'))return;const body=m.lk?'🔒 Yeni mesaj':m.k==='game'?'🎮 Seni oyuna çağırıyor':String(Chat.preview?.(m)||m.t).replace(/\s+/g,' ').slice(0,200);
   for(const u of dm?[k.slice(3).split('_').find(x=>x!==People.uid)]:Chat.mems(k).slice(0,30)){const t=People.ntOf(u);if(t&&!People.online(u)&&!People.isBlk(u))Bil.ping(t,{key:k,gap:6e3,title:dm?me:Chat.titleOf(k)||'Grup',body:dm?body:me+': '+body,prio:4,tags:['speech_balloon'],icon:People.me?.ph,url:home+(dm?'#dm='+People.uid:'#sohbet='+k)})}}catch{}};
-Chat.onIncoming=(code,m)=>{if(C.in&&(code===C.code||code===callDM())&&m.k!=='call'){if(C.side!=='chat'&&m.k!=='call'){C.unread++;paintDock();toast(`${People.nameOf(m.u)||m.n||'Biri'}: ${String(Chat.preview?.(m)||m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}return}People.incoming(code,m)};
+Chat.onIncoming=(code,m)=>{if(C.in&&(code===C.code||code===callDM())&&m.k!=='call'){if(C.side!=='chat'&&m.k!=='call'){C.unread++;paintDock();if(!m.sil)toast(`${People.nameOf(m.u)||m.n||'Biri'}: ${String(Chat.preview?.(m)||m.t).slice(0,80)}`,'Aç',()=>sideOpen('chat'))}return}People.incoming(code,m)};
 function chatView(code){if(!C.in){stopMedia();C.code=code}People.openChat(code);miniBar()}
 
 /* ── ayarlar ── */
@@ -1320,7 +1324,7 @@ const SHT_MAIN=['kis','ses','gor','bil','hes'];
 /* 2026-12-13 sadeleştirme (kullanıcı: “ayarlar sade, kolay erişilebilir, herkes ne olduğunu anlasın”): her sayfanın başında tek cümle ne işe yaradığı (SHD),
    üstte “Ayar ara” (SHK anahtar kelimeleri → sekme), Ses'te uzman ayarlar kapalı “Gelişmiş ayarlar” altında (SH.adv). */
 const SHD={kis:'Renkler, arka plan, yazı tipi ve açılış animasyonu.',ses:'Mikrofonun, hoparlörün ve karşı tarafın seni nasıl duyduğu.',bil:'Mesaj ve arama gelince nasıl haber verileceği.',gor:'Kameran ve görüntü kalitesi.',ekr:'Ekranını paylaşırken akıcılık ve netlik.',alt:'Konuşulanları yazıya çevirme ve dil.',kay:'Görüşmeyi kendi bilgisayarına kaydetme.',cz:'Paylaşılan ekranın üstüne çizim.',bag:'İnternet bağlantısı ve sunucu ayarları.',hes:'Adın, fotoğrafın, durumun ve giriş/çıkış.',eng:'Engellediğin kişiler.',yed:'Sohbetlerini ve ayarlarını yedekleme.',stm:'Steam hesabını bağlama.',reh:'Uygulamayı adım adım tanı.'};
-const SHK={kis:'mesaj balonu rengi aralık profil fotoğrafı şekli zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'açıklama bağlantı biyografi instagram hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
+const SHK={kis:'mesaj balonu rengi aralık profil fotoğrafı şekli zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'kısayol tuş bas konuş ada kapsül oyun mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'açıklama bağlantı biyografi instagram hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
 const stFold=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function stFind(q){const n=$('.st-n');if(!n)return[];const f=stFold(q).trim(),hits=[];$$('[data-sht]',n).forEach(b=>{const k=b.dataset.sht,t=SHT.find(x=>x[0]===k),ok=!f||stFold(t[1]+' '+(SHK[k]||'')+' '+(SHD[k]||'')).includes(f);b.hidden=!ok;if(ok)hits.push(b)});
   n.classList.toggle('srch',!!f);let e=$('.st-q0',n);if(f&&!hits.length){if(!e){e=document.createElement('p');e.className='st-q0';n.append(e)}e.textContent='Sonuç yok'}else if(e)e.outerHTML='';return hits}
@@ -1376,6 +1380,7 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
       <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
       <p class="hint">Herkesin sesini kısar ya da açar. %100'ün üstünü kulaklıkla kullan.</p>
       <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, karşı tarafın duyacağı sesi dinle.</small></div><button class="btn sm" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
+      ${Masa.ayar()}
       <details class="st-advd"${SH.adv?' open':''}><summary>Gelişmiş ayarlar<small>Çoğu kişinin değiştirmesi gerekmez</small></summary>
       <div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Sesin radyodaki gibi temiz ve yakın gelir. En iyisi kulaklıkla.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
       <div class="opt"><div><b>Önce / sonra dinle</b><small>Ham sesinle temizlenmiş sesini art arda dinle.</small></div><button class="btn sm" data-a="abt" id="abB">Karşılaştır</button></div>

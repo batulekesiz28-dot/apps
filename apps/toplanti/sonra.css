@@ -1,0 +1,9 @@
+/* İleri tarihli mesaj: bekleyen balon soluk, kesik kenarlı */
+.ch-m.lt .ch-b{opacity:.62;outline:1.5px dashed color-mix(in srgb,var(--ink) 34%,transparent);outline-offset:-1.5px;cursor:pointer;transition:opacity .15s}
+.ch-m.lt .ch-b:hover,.ch-m.lt .ch-b:focus-visible{opacity:.85}
+.ch-m.lt .ch-lt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.ch-m.lt .ch-lt svg{width:13px;height:13px}.ch-m.lt.late .ch-lt{color:var(--err)}
+.sn-m small{padding:4px 12px 8px;max-width:250px;font-size:12.5px;line-height:1.4;color:var(--ink3)}.sn-m button kbd{margin-left:auto;padding-left:18px;font:500 12.5px var(--fontT,var(--font));color:var(--ink3)}
+.sn-m hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.ch-s.sn-b{transform:scale(.9)}
+.ch-s{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}

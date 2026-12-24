@@ -1,0 +1,27 @@
+/* Windows uygulaması: tek parça pencere (masaustu.js). Tarayıcıda ve telefonda hiçbir kural çalışmaz (html.wcf yok). */
+.wcb,.wct{display:none}
+html.wcf{--wcw:138px}
+html.wcf .wcb{display:flex;position:fixed;top:0;right:0;z-index:2147483600;height:34px;color:var(--ink2)}
+.wcb button{width:46px;height:34px;display:grid;place-items:center;transition:background .12s,color .12s}
+.wcb svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1}
+.wcb button:hover{background:color-mix(in srgb,var(--ink) 11%,transparent);color:var(--ink)}
+.wcb button:active{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.wcb button[data-w=close]:hover{background:#C42B1C;color:#fff}.wcb button[data-w=close]:active{background:#B3271A;color:#fff}
+.wcb .r2{display:none}html.wcm .wcb .r1{display:none}html.wcm .wcb .r2{display:block}
+/* pencere arkadayken düğmeler soluk (Windows'taki gibi) */
+html.wcf.wcoff .wcb:not(:hover){opacity:.5}
+/* koyu zeminli tam ekranlar (fotoğraf, film, kamera) ve renkli başlıklı eski arayüz: beyaz */
+html.wcf .wcb.lt{color:rgba(255,255,255,.82)}html.wcf .wcb.lt button:hover{background:rgba(255,255,255,.16);color:#fff}
+/* üst kenardan büyütme şeridi */
+html.wcf:not(.wcm) .wct{display:block;position:fixed;z-index:2147483601;top:0;left:0;right:0;height:4px;cursor:ns-resize}
+html.wcf .wct i{position:absolute;top:0;width:10px;height:4px;left:0;cursor:nwse-resize}html.wcf .wct i+i{left:auto;right:0;cursor:nesw-resize}
+/* köşeye denk gelen başlıklar düğmelere yer açar (masaustu.js `fit` işaretler) */
+html.wcf .wc-p{padding-right:calc(var(--wcw) + 8px)!important}
+html.wcf .wc-t{margin-top:34px!important}
+
+/* Ayarlar › Ses › Başka programdayken */
+.ms-k{display:flex;align-items:center;gap:6px;flex:none}
+.ms-k [data-ms-k]{min-width:104px;font-variant-numeric:tabular-nums}
+.ms-k [data-ms-k].rec{background:var(--acc);color:var(--acc-ink)}
+.ms-k [data-ms-x]{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}.ms-k [data-ms-x]:hover{background:var(--sf2);color:var(--ink)}
+.ms-k [data-ms-x] svg{width:16px;height:16px}

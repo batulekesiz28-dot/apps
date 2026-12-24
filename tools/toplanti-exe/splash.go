@@ -192,6 +192,7 @@ var setupTried bool
 // webviewRetry: WebView2 açılamadı → yoksa kur, varsa nedenini söyle ve yeniden dene.
 func webviewRetry(h uintptr, err error) bool {
 	log.Print("WebView2 açılamadı: ", err)
+	frameSet(h, false) // düğmesiz kalmasın
 	why := fmt.Sprint(err)
 	if webviewMissing(err) || setupTried {
 		var ie error
@@ -253,6 +254,10 @@ func navDone(ok bool, status int) {
 		if strings.HasPrefix(src, "http") {
 			log.Print("sayfa açıldı: ", strings.SplitN(strings.SplitN(src, "#", 2)[0], "?", 2)[0])
 			loadedOnce, offline = true, false
+			if frameOn { // yeni sayfa “düğmelerim hazır” demezse şerit geri gelir
+				frameWait(mainHwnd)
+				mainW.Eval("window.__tpWin&&window.__tpWin()")
+			}
 		}
 		return
 	}
@@ -264,6 +269,8 @@ func navDone(ok bool, status int) {
 		wantURL = src
 	}
 	offline = true
+	pKillTimer.Call(mainHwnd, frameTimer)
+	frameSet(mainHwnd, false)
 	mainW.SetHtml(strings.ReplaceAll(offlineHTML, "{URL}", strings.NewReplacer("&", "&amp;", `"`, "&quot;", "<", "&lt;").Replace(wantURL)))
 	go func() {
 		for {

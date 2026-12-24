@@ -14,6 +14,8 @@
    Gizli: VAPID_PRIV (JWK, wrangler secret). KV: SUBS. */
 import{Store}from'./store.js';
 export{Store};
+/* zamanlı mesajın bildirimi (store.js alarm) */
+Store.notify=(env,topic,d)=>sendTopic(env,JSON.parse(env.VAPID_PRIV),topic,d);
 const ORIGINS=[/^https:\/\/batulekesiz28-dot\.github\.io$/,/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
 const TOPIC=/^tp[a-z0-9]{18,40}$/;
 const enc=new TextEncoder();

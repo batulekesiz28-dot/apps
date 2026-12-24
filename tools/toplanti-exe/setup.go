@@ -231,6 +231,7 @@ func uninstall(quiet bool) {
 	os.Remove(shortcutPath())
 	os.Remove(startPath())
 	_ = registry.DeleteKey(registry.CURRENT_USER, uninstKey)
+	_ = registry.DeleteKey(registry.CURRENT_USER, toastKey)
 	log.SetOutput(io.Discard)
 	os.Stderr.Close()
 	time.Sleep(600 * time.Millisecond)                         // WebView2 süreçleri dosyaları bıraksın

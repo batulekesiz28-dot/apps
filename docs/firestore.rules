@@ -178,6 +178,15 @@ service cloud.firestore {
           && ((resource.data.s == 'out' && d().s == 'ok') || (resource.data.s == 'in' && d().s == 'in'));
         allow delete: if signed() && (request.auth.uid == u || request.auth.uid == f);
       }
+      // ileri tarihli mesaj (sadece sahibi; zamanı gelince store.js alarm gönderir ve mesaj kurallarını yeniden denetler)
+      match /later/{id} {
+        allow read, delete: if signed() && request.auth.uid == u;
+        allow create, update: if signed() && request.auth.uid == u && okd() && id.matches('^[a-z0-9]{12,32}$')
+          && d().keys().hasOnly(['k', 'at', 'd', 'p']) && d().keys().hasAll(['k', 'at', 'd', 'p']) && d().at is timestamp
+          && d().at > request.time - duration.value(1, 'm') && d().at < request.time + duration.value(62, 'd')
+          && (d().k.matches('^[A-Z0-9]{6}$') || (d().k.matches('^dm:[A-Za-z0-9]{20,40}_[A-Za-z0-9]{20,40}$') && request.auth.uid in d().k[3:].split('_')))
+          && d().d is map && d().d.u == request.auth.uid && !('at' in d().d) && d().p is list && d().p.size() <= 30;
+      }
       // grup listesi cihazlar arası (sadece sahibi)
       match /rooms/{code} {
         allow read, delete: if signed() && request.auth.uid == u;

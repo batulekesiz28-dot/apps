@@ -10,7 +10,7 @@ import (
 	"unsafe"
 )
 
-const appVer = "2026.12.23a"
+const appVer = "2026.12.24a"
 
 var emitFn func(m map[string]any)
 
@@ -46,6 +46,13 @@ type inMsg struct {
 	Body  string          `json:"body"`
 	URL   string          `json:"url"`
 	Call  bool            `json:"call"`
+	Img   string          `json:"img"`
+	Big   string          `json:"big"`
+	Rc    []islRect       `json:"rc"`
+	List  []hotKey        `json:"list"`
+	Ms    int             `json:"ms"`
+	Tag   string          `json:"tag"`
+	Reply bool            `json:"reply"`
 	Raw   json.RawMessage `json:"-"`
 }
 
@@ -102,7 +109,17 @@ func handle(src, s string) []map[string]any {
 			rc.do(m.E, m.X, m.Y, m.B, m.Dy, m.K, m.Text)
 		}
 	case "notify":
-		trayBalloon(m.Title, m.Body, m.URL, m.Call)
+		pageNotify(m)
+	case "untoast":
+		toastHide(m.Tag)
+	case "win": // tek parça pencere (frame.go)
+		out = append(out, winCmd(m)...)
+	case "isl": // yüzen görüşme adası (layer.go)
+		islMsg(m)
+	case "hud":
+		hudMsg(m)
+	case "keys": // her yerden tuşlar (keys.go)
+		keysSet(m.On != nil && *m.On, m.List)
 	case "badge": // okunmamış sayısı → görev çubuğu simgesi
 		if n, ok := m.Q.(float64); ok {
 			badgeSet(int(n))

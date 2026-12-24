@@ -42,9 +42,9 @@ const Bil=(()=>{
     else{nz(.04,2600,1.4,.55,t);ping(1850,.12,.07,t);ping(2700,.08,.05,t)}
     setTimeout(()=>{try{out.disconnect()}catch{}},900)}
   /* çalan arama: 3 sn'de bir tur, durdurma fonksiyonu döner. o.title verilirse ve sayfa görünmüyorsa sistem bildirimi de her turda yeniden çalar */
-  function ring(o){let on=true,i=0;const go=()=>{if(!on)return;play('ring',true);if(o?.title&&(o.when?o.when():document.visibilityState!=='visible')&&i++<15)show(o.title,o.body,{tag:'tp-call',sticky:true,silent:audible(),vibrate:[700,300,700,300,700],url:o.url,icon:o.icon});setTimeout(go,2800)};go();
+  function ring(o){let on=true,i=0;const go=()=>{if(!on)return;play('ring',true);if(o?.title&&(o.when?o.when():document.visibilityState!=='visible')&&i++<15)show(o.title,o.body,{tag:'tp-call',sticky:true,silent:audible(),vibrate:[700,300,700,300,700],url:o.url,icon:o.icon,face:o.face,alive:()=>on});setTimeout(go,2800)};go();
     return()=>{on=false;closeTag('tp-call')}}
-  async function closeTag(tag){if(AND){AND.post({t:'kapat',tag});return}try{const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag})||[]).forEach(n=>n.close())}catch{}}
+  async function closeTag(tag){if(AND){AND.post({t:'kapat',tag});return}if(typeof window.tpNative==='function'){try{window.tpNative(JSON.stringify({t:'untoast',tag}))}catch{}return}try{const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag})||[]).forEach(n=>n.close())}catch{}}
 
   /* ── tarayıcı bildirimi ── */
   const can=()=>!!AND||'Notification' in window,perm=()=>AND?AND.st.bil||'default':can()?Notification.permission:'unsupported';
@@ -57,7 +57,8 @@ const Bil=(()=>{
   function stackClear(tag){if(tag)STK.delete(tag);else STK.clear();if(tag)closeTag(tag)}
   async function show(title,body,o={}){
     /* Windows uygulamasında (Toplanti.exe): bildirimi uygulama gösterir (tepsi → Windows bildirimi); tıklayınca pencere açılır */
-    if(typeof window.tpNative==='function'){if(o.stack)body=stack(o.tag||'toplanti',body);try{await window.tpNative(JSON.stringify({t:'notify',title:String(title||'Toplantı').slice(0,60),body:String(body||'').slice(-250),url:o.url||location.href,call:o.tag==='tp-call'}));return true}catch{return false}}
+    if(typeof window.tpNative==='function'){if(o.stack)body=stack(o.tag||'toplanti',body);const img=o.face&&typeof Masa!=='undefined'?await Masa.face(o.face[0],o.face[1]):''; /* yüz hazırlanırken okunduysa gösterme */if(o.stack&&!STK.has(o.tag||'toplanti')||o.alive&&!o.alive())return false;
+      try{await window.tpNative(JSON.stringify({t:'notify',title:String(title||'Toplantı').slice(0,60),body:String(body||'').slice(-250),url:o.url||location.href,call:o.tag==='tp-call',tag:o.tag||'',reply:!!o.act,img}));return true}catch{return false}}
     if(AND){if(perm()!=='granted')return false;AND.post({t:'bildir',title:String(title||'Toplantı').slice(0,80),body:String(body||'').slice(0,400),url:o.url||location.href,call:o.tag==='tp-call',icon:/^https:/.test(o.icon||'')?o.icon:''});return true} /* satırları uygulama biriktirir */
     if(perm()!=='granted')return false;if(o.stack)body=stack(o.tag||'toplanti',body);const url=o.url||location.href,opt={body:String(body||'').slice(-400),tag:o.tag||'toplanti',renotify:true,icon:o.icon||'icon-192.png',badge:'badge-96.png',data:{url},timestamp:Date.now(),requireInteraction:!!o.sticky,silent:o.silent??(cfg().on&&audible()),vibrate:o.vibrate||[180,90,180]};
     try{const r=navigator.serviceWorker&&await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(r,800))]);if(r?.showNotification){await r.showNotification(title,o.act?{...opt,actions:ACTS}:opt);return true}}catch{}
@@ -156,4 +157,4 @@ const Bil=(()=>{
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{acts,play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{acts,actDo,play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

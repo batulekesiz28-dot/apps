@@ -105,6 +105,12 @@ export function allow(op,path,c){const P=path.split('/'),A=c.auth,signed=!!A,uid
       return false}
     if(P.length===4&&P[2]==='rooms'){const code=P[3];if(op==='get'||op==='list'||op==='delete')return signed&&uid===u;
       return W&&signed&&uid===u&&okd()&&rx(code,'[A-Z0-9]{6}')&&only(d,['at'])&&now(d.at)}
+    /* ileri tarihli mesaj (2026-12-24): sadece sahibi görür ve yazar; zamanı gelince Store.alarm gönderir (gönderirken mesaj kuralları yeniden denetlenir) */
+    if(P.length===4&&P[2]==='later'){const id=P[3];if(op==='get'||op==='list'||op==='delete')return signed&&uid===u;
+      return W&&signed&&uid===u&&okd()&&rx(id,'[a-z0-9]{12,32}')&&only(d,['k','at','d','p'])&&all(d,['k','at','d','p'])&&isTs(d.at)&&d.at[TS]>c.now-60e3&&d.at[TS]<c.now+62*864e5
+        &&(rx(d.k,'[A-Z0-9]{6}')||(rx(d.k,'dm:[A-Za-z0-9]{20,40}_[A-Za-z0-9]{20,40}')&&d.k.slice(3).split('_').includes(uid)))
+        &&isMap(d.d)&&d.d.u===uid&&!has(d.d,'at')&&JSON.stringify(d.d).length<=30000
+        &&Array.isArray(d.p)&&d.p.length<=30&&d.p.every(p=>only(p,['o','t','m','c'])&&rx(p.o,'tp[a-z0-9]{18,40}')&&isStr(p.t)&&sz(p.t)<=80&&isStr(p.m)&&sz(p.m)<=300&&isStr(p.c)&&sz(p.c)<=300)}
     return false}
   if(P[0]==='toplanti_handles'&&P.length===2){const h=P[1];if(op==='get')return signed;
     if(op==='create')return okd()&&rx(h,'[a-z0-9_.]{3,20}')&&only(d,['u'])&&d.u===uid;if(op==='delete')return signed&&res?.u===uid;return false}
@@ -133,6 +139,7 @@ const parentOf=p=>p.split('/').slice(0,-1).join('/');
 const PATH=/^[A-Za-z0-9_.\-~]{1,120}(\/[A-Za-z0-9_.\-~]{1,120})*$/;
 const okPath=(p,doc)=>isStr(p)&&p.length<=400&&PATH.test(p)&&(p.split('/').length%2===(doc?0:1));
 const isFile=p=>{const s=p.split('/');return s.length===4&&s[2]==='files'&&(s[0]==='toplanti'||s[0]==='toplanti_dm')};
+const LATER=/^toplanti_users\/([^/]+)\/later\/([^/]+)$/;
 const OB=/^[A-Za-z0-9_]{1,40}$/;
 /* sıralama değeri: zaman ise ms */
 const ov=v=>isTs(v)?v[TS]:v;
@@ -144,6 +151,7 @@ export class Store{
     this.QC=new Map();/* sorgu önbelleği: anahtar → {q,rows:[{id,d}]|null, n} */this.clock=0;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS docs(path TEXT PRIMARY KEY, parent TEXT NOT NULL, data TEXT NOT NULL) WITHOUT ROWID`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS docs_at ON docs(parent, COALESCE(json_extract(data,'$.at.__ts'),json_extract(data,'$.at')))`);
+    this.sql.exec('CREATE TABLE IF NOT EXISTS later(path TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID'); /* zamanlı mesajlar: alarm için küçük dizin */
     /* uykudan uyandık: bağlı istemciler dinlemelerini yeniden kursun */
     for(const ws of ctx.getWebSockets()){const a=ws.deserializeAttachment();this.S.set(ws,{auth:a?.auth||null});try{ws.send('{"op":"resub"}')}catch{}}}
   now(){const t=Date.now();this.clock=t>this.clock?t:this.clock+1;return this.clock}
@@ -196,8 +204,21 @@ export class Store{
       else this.sql.exec('DELETE FROM docs WHERE path=?',p);
       this.qtouch(p,x.after,dj);paths.push(p)}
     if(paths.length)this.push(paths);
+    let la=0;for(const x of plan)if(LATER.test(x.w.path)){la=1;if(x.after)this.sql.exec('INSERT OR REPLACE INTO later(path,at) VALUES(?,?)',x.w.path,x.after.at[TS]);else this.sql.exec('DELETE FROM later WHERE path=?',x.w.path)}
+    if(la)await this.arm();
     for(const x of files){const r=await this.fstub(x.w.path).fetch('https://f/put',{method:'POST',body:JSON.stringify({path:x.w.path,d:x.after})});if(r.status!==200)return{err:r.status===409?'permission-denied':'unavailable'}}
     return{ok:1}}
+  /* ── ileri tarihli mesajlar: tek alarm, en yakın zamana kurulur (dakikada bir uyandırma YOK: her uyanış herkesi yeniden dinletirdi) ── */
+  async arm(){const at=this.sql.exec('SELECT MIN(at) AS at FROM later').toArray()[0]?.at;if(at)await this.ctx.storage.setAlarm(Math.max(Date.now()+200,at));else await this.ctx.storage.deleteAlarm()}
+  async alarm(){const push=[];
+    for(const {path} of this.sql.exec('SELECT path FROM later WHERE at<=? ORDER BY at LIMIT 50',Date.now()+500).toArray()){
+      this.sql.exec('DELETE FROM later WHERE path=?',path); /* bir kez denenir; olmazsa belge kalır, sahibinin uygulaması nedenini gösterir */
+      const x=this.row(path),m=LATER.exec(path);if(!x||!m)continue;
+      const to=(x.k.startsWith('dm:')?'toplanti_dm/'+x.k.slice(3):'toplanti/'+x.k)+'/msgs/'+m[2],auth={uid:m[1],email:'',ev:false};
+      try{const had=this.row(to),r=had?{ok:1}:await this.write(auth,[{t:'set',path:to,data:{...x.d,at:{[FV]:'ts'}}}]);if(r.err){console.log('zamanlı mesaj',r.err);continue}
+        await this.write(auth,[{t:'delete',path}]);if(!had)push.push(...x.p)}catch(e){console.log('zamanlı mesaj',String(e))}}
+    await this.arm();
+    if(Store.notify)for(const p of push)try{await Store.notify(this.env,p.o,{title:p.t,message:p.m,priority:4,click:p.c})}catch{}}
   /* değişen yolları dinleyenlere gönder — sadece DEĞİŞEN belgeler (büyük küçük resimli mesajlar her seferinde yeniden gitmesin):
      {op:'snap',lid,ids:[sıralı kimlikler],ch:{id:belge}} · belge dinlemesinde {op:'snap',lid,d} */
   push(paths){const pars=new Set(paths.map(parentOf)),ps=new Set(paths);

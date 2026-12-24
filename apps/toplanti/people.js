@@ -376,15 +376,16 @@ const People=(()=>{
       toast(`${n} “${Chat.titleOf(k)}” grubunda ${v?'sesli ':''}toplantı başlattı`,'Katıl',()=>goOda(m.c,{v:v?1:0}));return}
     const mt=!!Chat.mentionsMe?.(m);if(dnd&&!mt)return; /* @bahsetme rahatsız etmede de gelir (Discord gibi) */
     if(!mt&&Chat.muted?.(k))return; /* sessize alınmış sohbet (Grup bilgisi › Bildirimleri sessize al) — WhatsApp gibi @bahsetme yine gelir */
+    if(m.sil)return; /* sessiz gönderildi: sadece okunmamış sayısı */
     const B=typeof Bil!=='undefined'?Bil:null;if(Chat.code===k&&!away()){B?.play('soft');B?.stackClear?.(ntag(dm,k));return}
     const who=(nameOf(m.u)||m.n||'Biri')+(mt?' senden bahsetti':''),txt=m.k==='inv'?'Seni bir gruba ekledi':m.k==='call'?m.t:Chat.preview(m);
     if(!(away()&&hubSeen())&&!viaPush(dm))B?.play('msg');
-    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(dm?who:(Chat.titleOf(k)||'Grup'),(dm?'':who+': ')+String(txt).replace(/\s+/g,' '),{act:1,tag:ntag(dm,k),stack:true,icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
+    if(away()&&!hubSeen()&&!viaPush(dm))B?.show(dm?who:(Chat.titleOf(k)||'Grup'),(dm?'':who+': ')+String(txt).replace(/\s+/g,' '),{act:1,tag:ntag(dm,k),stack:true,face:[m.u,nameOf(m.u)||m.n],icon:ph(m.u)&&/^https:/.test(ph(m.u))?ph(m.u):undefined,url:site()+'#'+(dm?'dm='+otherOf(k):'sohbet='+k)});
     if(away()&&hubSeen())try{parent.HUB.alert({ic:'💬',img:ph(m.u)||undefined,t:who,sub:String(txt).slice(0,90),acts:[['Aç',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go(dm?'dm='+m.u:'sohbet='+k)},1]],ms:6000,key:'tp-'+k})}catch{}
     else if(C.in){const t=toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`);if(t)t.dataset.ck=k}/* görüşmedeyken "Aç" yok: açmak görüşmeden çıkarırdı */
     else{const t=toast(`${who}: ${String(txt).replace(/\s+/g,' ').slice(0,70)}`,'Aç',()=>go(dm?'dm='+otherOf(k):'sohbet='+k));if(t)t.dataset.ck=k}} /* sohbete başka yoldan girilince bu kart kalkar (Chat.mount) */
   function reqNote(u){const go=()=>{ST.tab='friends';lss('toplanti:tab','friends');People.go('')};
-    setTimeout(()=>{const n=nameOf(u)||'Biri';if(C.in){toast(`${n} sana arkadaşlık isteği gönderdi`);return}if(away()&&!hubSeen())try{Bil?.show(n,'Sana arkadaşlık isteği gönderdi',{tag:'tp-req',url:site()})}catch{}if(away()&&hubSeen())try{parent.HUB.alert({ic:'👋',t:n,sub:'Arkadaşlık isteği gönderdi',acts:[['Göster',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go()},1]],ms:8000,key:'tp-req'})}catch{}else toast(`${n} sana arkadaşlık isteği gönderdi`,'Göster',go)},500)}
+    setTimeout(()=>{const n=nameOf(u)||'Biri';if(C.in){toast(`${n} sana arkadaşlık isteği gönderdi`);return}if(away()&&!hubSeen())try{Bil?.show(n,'Sana arkadaşlık isteği gönderdi',{tag:'tp-req',face:[u,n],url:site()})}catch{}if(away()&&hubSeen())try{parent.HUB.alert({ic:'👋',t:n,sub:'Arkadaşlık isteği gönderdi',acts:[['Göster',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}go()},1]],ms:8000,key:'tp-req'})}catch{}else toast(`${n} sana arkadaşlık isteği gönderdi`,'Göster',go)},500)}
   /* çalan arama: tam ekran kart + zil (45 sn) */
   let RG=null;
   function ring(k,m){stopRing();window.Zen?.off();const u=m.u,n=nameOf(u)||m.n||'Biri',v=/^Sesli/.test(m.t);
@@ -392,7 +393,7 @@ const People=(()=>{
     bg.innerHTML=`<div class="rg"><div class="rg-av">${avatar(n,u,u)}</div><b>${esc(n)}</b><p>${v?'Sesli':'Görüntülü'} arıyor…</p>
       <div class="rg-b"><span><button class="rb off" data-rg="no" aria-label="Reddet">${ic('leave')}</button><small>Reddet</small></span><span><button class="rb ok" data-rg="yes" aria-label="Katıl">${ic(v?'mic':'video')}</button><small>Katıl</small></span></div></div>`;
     document.body.append(bg);if(!RM())$('.rg',bg).animate([{opacity:0,scale:.9,translate:'0 16px'},{opacity:1,scale:1,translate:'0 0'}],{duration:380,easing:'cubic-bezier(.2,1.2,.3,1)'});
-    RG={bg,k,m,t:setTimeout(()=>{stopRing();toast(`Cevapsız ${v?'sesli ':''}arama: ${n}`,'Geri ara',()=>call(k,{voice:v}))},45e3),snd:typeof Bil!=='undefined'?Bil.ring({title:n+' arıyor',body:(v?'Sesli':'Görüntülü')+' arama · açmak için dokun',icon:ph(u)&&/^https:/.test(ph(u))?ph(u):undefined,url:site()+'#oda='+m.c,when:()=>away()&&!hubSeen()&&!viaPush(true)}):tone()};
+    RG={bg,k,m,t:setTimeout(()=>{stopRing();toast(`Cevapsız ${v?'sesli ':''}arama: ${n}`,'Geri ara',()=>call(k,{voice:v}))},45e3),snd:typeof Bil!=='undefined'?Bil.ring({title:n+' arıyor',body:(v?'Sesli':'Görüntülü')+' arama'+(typeof Masa!=='undefined'&&Masa.ok?'':' · açmak için dokun'),face:[u,n],icon:ph(u)&&/^https:/.test(ph(u))?ph(u):undefined,url:site()+'#oda='+m.c,when:()=>away()&&!hubSeen()&&!viaPush(true)}):tone()};
     bg.addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;const yes=b.dataset.rg==='yes';stopRing();if(yes)goOda(m.c,{v:v?1:0,dm:k})});
     setTimeout(()=>$('[data-rg=yes]',bg)?.focus(),60);
     if(away()&&hubOK())try{parent.HUB.alert({ic:v?'📞':'📹',img:ph(u)||undefined,t:n+' arıyor',sub:(v?'Sesli':'Görüntülü')+' arama · Toplantı',acts:[['Katıl',()=>{try{parent.HUB.open?.('p:toplanti')}catch{}stopRing();goOda(m.c,{v:v?1:0,dm:k})},1],['Reddet',()=>stopRing()]],ms:40000,sound:true,key:'tp-call'})}catch{}}

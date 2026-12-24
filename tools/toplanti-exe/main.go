@@ -47,7 +47,11 @@ var (
 
 func newProc(f func(h, msg, wp, lp uintptr) uintptr) uintptr { return windows.NewCallback(f) }
 
-var pGetClientRect = user32.NewProc("GetClientRect")
+var (
+	pGetClientRect     = user32.NewProc("GetClientRect")
+	pAttachThreadInput = user32.NewProc("AttachThreadInput")
+	pBringWindowToTop  = user32.NewProc("BringWindowToTop")
+)
 
 func pGetClientRectU(h uintptr, r *rect) { pGetClientRect.Call(h, uintptr(unsafe.Pointer(r))) }
 
@@ -143,6 +147,7 @@ func main() {
 		Hook:          hook,
 		Placed: func(h uintptr) bool {
 			themeTitleBar(h)
+			frameSet(h, frameSaved())
 			splashSay(h, "Açılıyor…", true)
 			return restorePlace(h, !hidden) || hidden
 		},
@@ -156,6 +161,9 @@ func main() {
 	mainW = w
 	mainHwnd = uintptr(w.Window())
 	splashDone(mainHwnd)
+	if frameOn {
+		frameWait(mainHwnd)
+	}
 	setIcon()
 
 	c := w.Browser()
@@ -240,6 +248,9 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 		}
 		return 0, false
 	}
+	if r, done := frameHook(h, msg, wp, lp); done {
+		return r, true
+	}
 	switch msg {
 	case wmPaint:
 		splashPaint(h)
@@ -253,6 +264,9 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 		}
 	case 0x0232: // WM_EXITSIZEMOVE
 		savePlace(h)
+		if mainW != nil {
+			mainW.Dispatch(func() {}) // taşırken Windows kendi döngüsünde: bekleyen işler şimdi yürüsün
+		}
 	case wmSettingChange: // Windows teması değişti
 		if lp != 0 && windows.UTF16PtrToString(*(**uint16)(unsafe.Pointer(&lp))) == "ImmersiveColorSet" {
 			themeTitleBar(h)
@@ -278,6 +292,9 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 			pageVis(false)
 		case 0, 2:
 			pageVis(true)
+		}
+		if mainW != nil && wp != 1 {
+			emit(map[string]any{"t": "win", "on": frameOn, "max": wp == 2})
 		}
 		return 0, false
 	case wmFresh:
@@ -335,11 +352,30 @@ func showMain() {
 	if ic, _, _ := pIsIconic.Call(mainHwnd); ic != 0 {
 		pShowWindow.Call(mainHwnd, swRestore)
 	}
-	pSetForegroundWindow.Call(mainHwnd)
+	toFront(mainHwnd)
 	if badgeN > 0 {
 		badgeApply()
 	}
 	pageVis(true)
+}
+
+// toFront: Windows başka program öndeyken öne geçmeyi bazen reddeder (bildirimden, adadan) → öndeki programın girişine bağlanıp yeniden dene
+func toFront(h uintptr) {
+	pSetForegroundWindow.Call(h)
+	fg, _, _ := pGetForegroundWindow.Call()
+	if fg == h || fg == 0 {
+		return
+	}
+	ft, _, _ := pGetWindowThreadProcessId.Call(fg, 0)
+	me := uintptr(windows.GetCurrentThreadId())
+	if ft == 0 || ft == me {
+		return
+	}
+	if r, _, _ := pAttachThreadInput.Call(me, ft, 1); r != 0 {
+		pBringWindowToTop.Call(h)
+		pSetForegroundWindow.Call(h)
+		pAttachThreadInput.Call(me, ft, 0)
+	}
 }
 
 // pageVis: pencere tepsiye gizlenince / simge durumuna küçülünce WebView2'ye de söyler.
@@ -457,29 +493,29 @@ func balloon(t, body string, loud bool) {
 	pShellNotifyIconW.Call(1, uintptr(unsafe.Pointer(&n))) // NIM_MODIFY
 }
 
-// trayBalloon: sayfanın bildirimi (mesaj/arama). Pencere öndeyse sayfa zaten kendi sesini çalar → bildirim gösterilmez.
-func trayBalloon(t, body, url string, call bool) {
-	if fg, _, _ := pGetForegroundWindow.Call(); fg == mainHwnd {
-		if v, _, _ := pIsWindowVisible.Call(mainHwnd); v != 0 {
-			return
-		}
-	}
-	if url != "" && originOK(url) {
-		lastURL = url
-	} else {
-		lastURL = ""
+// pageNotify: sayfanın bildirimi (mesaj/arama). Pencere öndeyse sayfa zaten kendi sesini çalar → bildirim gösterilmez.
+// Önce fotoğraflı Windows bildirimi (toast.go); olmazsa tepsi balonu.
+func pageNotify(m inMsg) {
+	if front, _ := mainFront(); front {
+		return
 	}
 	// arama sürerken sayfa bildirimi birkaç saniyede bir yineler → aynı arama için tek Windows bildirimi, pencere yanıp söner
-	key := t + "\n" + body
-	if call && key == lastCall && time.Since(lastCallAt) < 40*time.Second {
+	key := m.Title + "\n" + m.Body
+	if m.Call && key == lastCall && time.Since(lastCallAt) < 40*time.Second {
 		lastCallAt = time.Now()
 	} else {
-		if call {
+		if m.Call {
 			lastCall, lastCallAt = key, time.Now()
 		}
-		balloon(t, body, call)
+		if !toastShow(m) {
+			lastURL = ""
+			if originOK(m.URL) {
+				lastURL = m.URL
+			}
+			balloon(m.Title, m.Body, m.Call)
+		}
 	}
-	if call {
+	if m.Call {
 		fi := flashInfo{Size: uint32(unsafe.Sizeof(flashInfo{})), Wnd: mainHwnd, Flags: 0x3 | 0xC, Count: 0} // ALL|TIMERNOFG
 		pFlashWindowEx.Call(uintptr(unsafe.Pointer(&fi)))
 	}

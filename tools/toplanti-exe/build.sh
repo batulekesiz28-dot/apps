@@ -9,6 +9,7 @@ set -e
 cd "$(dirname "$0")"
 OUT=../../download/Toplanti.exe
 python3 -c "from PIL import Image;Image.open('../../apps/toplanti/icon-512.png').convert('RGBA').save('toplanti.ico',sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+python3 -c "from PIL import Image;Image.open('../../apps/toplanti/icon-512.png').convert('RGBA').resize((128,128),Image.LANCZOS).save('simge.png',optimize=True)" # bildirimdeki uygulama simgesi (toast.go)
 python3 - <<'P'
 import json,re
 v=re.search(r'const appVer = "(\d+)\.(\d+)\.(\d+)([a-z]?)"',open('bridge.go',encoding='utf8').read())

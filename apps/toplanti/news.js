@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.05',d:'24 Aralık 2026',t:'🧩 Kendi arayüzün baştan yapıldı',items:[
+      ['🧩','Gerçek ekranın üstünde düzenle','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Arayüzünü yap”. Parçaya dokun, sürükle, kenarından çekip boyutlandır; sonuç anında görünür.'],
+      ['🎨','22 yeni tasarım, renkler ve zeminler','Kuzey ışığı, Gün batımı, Dok, Sunucu, Neon… Her parçanın rengi, köşesi, gölgesi ve yüzeyi değişir. 🎲 rastgele dener.'],
+      ['⚡','Kısayol çubuğu ve serbest yer','Görüşme, gece/gündüz, saat gibi düğmeler ekranda dursun. Kısayolları ve arkadaşlarını bilgisayarda ekranın ortasına bile koyabilirsin.'],
+      ['💬','Sohbetin her ayrıntısı','Balon biçimi ve rengi, yazı boyutu, sohbet genişliği, başlıkta ve yazma çubuğunda hangi düğmelerin duracağı.']]},
     {v:'2026.12.24.04',d:'24 Aralık 2026',t:'🎬 Fragman tuşu',items:[
       ['🎬','Fragman ana ekranda','İki dakikalık tanıtım filmini ana ekrandaki “Fragman” düğmesinden aç. Telefonda + menüsünde.']]},
     {v:'2026.12.24.03',d:'24 Aralık 2026',t:'🧩 Kendi arayüzünü yap',items:[

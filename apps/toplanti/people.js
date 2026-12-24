@@ -578,7 +578,7 @@ const People=(()=>{
   /* sağ bölmede sayfa (ayarlar): telefonda da görünür (open) */
   function page(title,html,geri='home'){const sh=shell();Chat.unmount();ST.open='';sh.classList.add('open');
     $('#pane').innerHTML=`<div class="hm">${paneTop(title,`<button class="hm-ib" data-p="${geri}" aria-label="Geri" data-tip="Geri">${ic('back')}</button>`)}${html}</div>`;paint();return $('#pane .hm')}
-  function sbToggle(){const sh=$('#app>.shell');if(!sh)return;const x=!sh.classList.contains('sbx');sh.classList.toggle('sbx',x);lss('toplanti:sbx',x?'1':'');
+  function sbToggle(){const sh=$('#app>.shell');if(!sh)return;if(window.Duzen?.sbt?.())return;const x=!sh.classList.contains('sbx');sh.classList.toggle('sbx',x);lss('toplanti:sbx',x?'1':'');
     $$('.sbt').forEach(b=>b.setAttribute('aria-expanded',String(!x)))}
   function invPaint(){const el=$('#wil');if(!el)return;const u=link(ST.inv);el.hidden=false;
     el.innerHTML=`<div class="wi-u"><span class="mono" title="${esc(u)}">${esc(u.replace(/^https?:\/\//,''))}</span><button class="btn sm" data-p="wcopy">${ic('copy')}Kopyala</button>${navigator.share?`<button class="btn sm" data-p="wshare">Paylaş</button>`:''}</div>

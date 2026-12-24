@@ -14339,5 +14339,83 @@
    }
   ]
  },
-{"at": "2026-12-24T19:02:00+03:00", "change": "Toplantı: ana ekrana “Fragman” düğmesi eklendi; telefonda + menüsünde.", "scores": {"Toplantı telefon": {"before": 97, "after": 97}, "Toplantı bilgisayar": {"before": 97, "after": 97}}, "items": [{"app": "Toplantı", "sev": "warn", "status": "fixed", "text": "Tanıtım filmini açan düğme ana ekranda yoktu, yalnız Ayarlar › Rehber'deydi.", "fix": "Ana ekrandaki hızlı işlemlere, + menüsüne ve sağ tık menüsüne “Fragman” eklendi."}, {"app": "Toplantı", "sev": "warn", "status": "fixed", "text": "Kısa ekranlı telefonlarda + menüsünün son satırı ekranın altında kalıyordu.", "fix": "Menü ekrana sığıyor ve kaydırılıyor."}, {"app": "Toplantı", "sev": "warn", "status": "open", "text": "Bilgisayarda kenar çubuğunun iki düğmesi (Ray modu, Parlaklık) açılışta ara sıra ekrandan taşıyor ölçülüyor; eski sürümde de var, ikinci ölçümde yoktu."}]}
+ {
+  "at": "2026-12-24T19:02:00+03:00",
+  "change": "Toplantı: ana ekrana “Fragman” düğmesi eklendi; telefonda + menüsünde.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı bilgisayar": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Tanıtım filmini açan düğme ana ekranda yoktu, yalnız Ayarlar › Rehber'deydi.",
+    "fix": "Ana ekrandaki hızlı işlemlere, + menüsüne ve sağ tık menüsüne “Fragman” eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kısa ekranlı telefonlarda + menüsünün son satırı ekranın altında kalıyordu.",
+    "fix": "Menü ekrana sığıyor ve kaydırılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Bilgisayarda kenar çubuğunun iki düğmesi (Ray modu, Parlaklık) açılışta ara sıra ekrandan taşıyor ölçülüyor; eski sürümde de var, ikinci ölçümde yoktu."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-24T19:20:00+03:00",
+  "change": "Kendi arayüzün baştan yapıldı: artık küçük maket yerine gerçek ekranının üstünde, anında düzenliyorsun. Renk, zemin, köşe, gölge, liste, balon, düğmeler… yaklaşık 60 ayar; 22 hazır tasarım, kısayol çubuğu, ekranın istediğin yerine konabilen arkadaşlar, 🎲 rastgele.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı bilgisayar": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kendi arayüzün çok az şeyi değiştirebiliyordu; hazır tasarımlar birbirinin aynısı gibiydi.",
+    "fix": "Düzenleyici ve tasarımlar baştan yazıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ön izleme gri bir maketti, sonucun nasıl olacağı anlaşılmıyordu.",
+    "fix": "Düzenleme gerçek ekranın üstünde yapılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Klasik masaüstü stilinde yüzen başlıkta kişinin adı görünmüyordu.",
+    "fix": "Yazı rengi zemine göre seçiliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek telefonda ve Safari’de henüz denenmedi."
+   }
+  ]
+ }
 ]

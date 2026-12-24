@@ -24,7 +24,7 @@ const Sonra=(()=>{
   async function cloud(x){if(SRV===false)return false;try{const lk=B().lkOf(B().room(x.k)),d={u:x.u,n:B().name(),t:B().spw(x.t+(x.sil?B().SIL:''),x.sp),re:{}};if(x.rp)d.rp=x.rp;if(lk)await B().seal(x.k,lk,d);
       await(await ref(x)).set({k:x.k,at:firebase.firestore.Timestamp.fromMillis(x.at),d,p:pushes(x,lk)});SRV=true;if(get1(x.id))upd(x.id,{srv:1});else(await ref(x)).delete().catch(()=>{});return true}
     catch(e){if(noPerm(e))SRV=false;else console.warn('zamanlı mesaj',e);return false}}
-  function add(d,at,sil){const id=Date.now().toString(36)+cid(8),m=d.rp?{i:d.rp.id,n:(d.rp.xn||People.nameOf(d.rp.u)||d.rp.n||'').slice(0,40),t:Chat.preview(d.rp).slice(0,300)}:null;
+  function add(d,at,sil){const id=Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>(b%36).toString(36)).join(''),m=d.rp?{i:d.rp.id,n:(d.rp.xn||People.nameOf(d.rp.u)||d.rp.n||'').slice(0,40),t:Chat.preview(d.rp).slice(0,300)}:null;
     if(mine().length>=50){toast('En çok 50 mesaj zamanlayabilirsin');return}
     const x={id,u:me(),k:d.k,t:d.t.replace(/\s+$/,'').slice(0,3980),sp:d.x?.sp|0,sil:sil?1:0,rp:m,at,srv:0};put([...all(),x]);B().clear();draw(x.k);setTimeout(()=>{const L=document.querySelector('.ch-list');if(L)L.scrollTop=1e7},60);
     cloud(x).then(ok=>toast(when(at)+' gidecek'+(ok?'':' · Toplantı o saatte bu cihazda açık olsun'),'Geri al',()=>{cancel(id);B().fill(x.t)}))}
@@ -57,7 +57,7 @@ const Sonra=(()=>{
   const note=()=>SRV?'Her şey kapalı olsa da zamanında gider.':'O saatte Toplantı bu cihazda açık olmalı'+(typeof window.tpNative==='function'?' (tepside durması yeter).':'.');
   const BR=()=>Chat.ti('clock');
   function sendMenu(b){const d=B().draft();if(!d)return false;if(!People.signed){toast('Zamanlamak için giriş yap');return true}const P0=presets();
-    const p=B().pop(`<div class="pm sn-m" role="menu">${P0.map(([n,at],i)=>`<button role="menuitem" data-sn="p${i}">${BR()}${n}<kbd>${hm(new Date(at))}</kbd></button>`).join('')}<button role="menuitem" data-sn="t">${Chat.ti('cal')}Saat seç…</button><hr><button role="menuitem" data-sn="s">${ic('bellOff')}Sessiz gönder</button><small>${note()}</small></div>`,b,'pmp');
+    const p=B().pop(`<div class="pm sn-m" role="menu">${P0.map(([n,at],i)=>`<button role="menuitem" data-sn="p${i}">${BR()}${n}<kbd>${hm(new Date(at))}</kbd></button>`).join('')}<button role="menuitem" data-sn="t">${Chat.ti('cal')}Saat seç…</button><hr><button role="menuitem" data-sn="s">${Chat.ti('bello')}Sessiz gönder</button><small>${note()}</small></div>`,b,'pmp');
     p.addEventListener('click',e=>{const k=e.target.closest('[data-sn]')?.dataset.sn;if(!k)return;const c=B().draft()||d;Chat.closePop();
       if(k==='s'){Chat.send(c.k,c.t,c.rp,{...(c.x||{}),sil:1});B().clear();toast('Sessiz gönderildi, bildirim gitmez');return}
       if(k==='t'){setTimeout(()=>pick(b,0,at=>add(c,at)),10);return}add(c,P0[+k[1]][1])});setTimeout(()=>p.querySelector('button')?.focus(),40);return true}

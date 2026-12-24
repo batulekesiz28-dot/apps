@@ -32,12 +32,12 @@ const Masa=(()=>{
   addEventListener('contextmenu',e=>{if(H.classList.contains('wcf')&&!e.target.closest?.(ACT)&&(e.target.closest?.('.hm-top,.sb-h,.top')||e.clientY<34)){e.preventDefault();e.stopPropagation();post({t:'win',e:'menu'})}},true);
   /* köşeye denk gelen başlıklara sağdan dolgu; yeni öğe eklenince boyanmadan önce bakılır. Tam ekran pencereler masaustu.css'te aşağı iner */
   function fit(){if(!H.classList.contains('wcf'))return;const W=innerWidth,L=W-138;
-    for(const h of document.querySelectorAll(HD)){const r=h.getBoundingClientRect(),on=r.width>0&&r.top<30&&r.right>L+4;if(h.classList.contains('wc-p')!==on)h.classList.toggle('wc-p',on)}
+    for(const h of document.querySelectorAll(HD)){const r=h.getBoundingClientRect(),on=r.width>0&&r.top<30&&r.right>L+4;dar=on&&r.width<240;if(h.classList.contains('wc-p')!==(on&&!dar))h.classList.toggle('wc-p',on&&!dar);if(h.classList.contains('wc-t')!==dar)h.classList.toggle('wc-t',dar)}
     /* düğmelerin rengi: altında koyu tam ekran varsa beyaz */
     const x=document.elementsFromPoint(L+6,17).find(n=>!bar.contains(n)&&n!==edge),f=x?.closest?.(DARK);bar.classList.toggle('lt',!!f||H.dataset.lkUi==='retro'&&!!x?.closest?.(HD))}
   const DARK='.ch-vw,.sn,.trl,.ok-big,.itr,[data-koyu]';
-  let fT=0;const fitS=()=>{clearTimeout(fT);fT=setTimeout(fit,60)};
-  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches(HD)||n.firstElementChild&&n.querySelector(HD))){fit();return}
+  let fT=0,fU=0;const fitS=()=>{clearTimeout(fT);clearTimeout(fU);fT=setTimeout(fit,60);fU=setTimeout(fit,450)}; /* ikinci bakış: sayfa geçişi bitince (geçiş sırasında altta ne olduğu okunamıyor) */
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches(HD)||n.firstElementChild&&n.querySelector(HD))){fit();fitS();return}
     if(ms.some(m=>m.target===document.body))fitS()}).observe(document.body,{childList:true,subtree:true});
   new MutationObserver(fitS).observe(H,{attributes:true,attributeFilter:['class','data-dzn','data-dz-sb','data-dz-fr','data-dz-hd','data-lk-ui','data-theme']});
   addEventListener('resize',fitS);
@@ -81,7 +81,7 @@ const Masa=(()=>{
     let x=xb;if(C.in){btn(x,mic?'rgba(255,255,255,.16)':'#FFFFFF',mic?icn[1]:icn[2],'mic');x+=42}btn(x,'#D13C41',icn[3],'hang');
     return{img:b64(c1),big:b64(c2),rc}}
   function paint(){if(!A.vis||!wantA())return;let d=null;try{d=draw()}catch(e){console.warn('ada',e)}if(d)post({t:'isl',...d})}
-  setInterval(()=>{const w=wantA();if(w!==A.on){A.on=w;A.k='';if(!w)A.vis=false;post({t:'isl',on:w})}if(A.vis)paint();keys()},300);
+  setInterval(()=>{if(!window.__tpHazir&&!(window.__tpHazir=typeof C!=='undefined'))return;const w=wantA();if(w!==A.on){A.on=w;A.k='';if(!w)A.vis=false;post({t:'isl',on:w})}if(A.vis)paint();keys()},300);
   function islEv(m){if('vis' in m){A.vis=!!m.vis;A.k='';if(m.s)A.s=Math.min(4,Math.max(.75,m.s));if(A.vis)paint();return}
     if(m.e==='mic')micT();else if(m.e==='hang'){if(C.in||C.isl)leave()}else if(m.e==='open'&&C.in)goCall()}
 
@@ -110,7 +110,7 @@ const Masa=(()=>{
   const ayar=()=>{const c=cfg();return`<span class="lb">Başka programdayken</span><p class="hint" style="margin:0 0 6px">Oyundayken ya da başka penceredeyken görüşmeni yönet. Tuşlar sadece görüşmede çalışır.</p>${ROW.map(([k,n,d])=>`<div class="opt"><div><b>${n}</b>${d?`<small>${d}</small>`:''}</div><span class="ms-k"><button type="button" class="btn sm sec${REC?.k===k?' rec':''}" data-ms-k="${k}" aria-label="${n}: ${esc(c[k]?.n||'tuş yok')}. Değiştir">${REC?.k===k?'Tuşa bas…':esc(c[k]?.n||'Tuş seç')}</button>${c[k]&&REC?.k!==k?`<button type="button" data-ms-x="${k}" aria-label="${n} tuşunu kaldır" data-tip="Kaldır">${ic('x')}</button>`:''}</span></div>`).join('')}
       <div class="opt"><div><b>Yüzen görüşme adası</b><small>Başka programa geçince görüşmen ekranın üstünde küçük bir kapsül olur.</small></div><button class="sw" role="switch" data-ms-a aria-checked="${c.ada!==false}" aria-label="Yüzen görüşme adası"></button></div>`};
   const KN={8:'Geri',9:'Tab',13:'Enter',16:'Shift',17:'Ctrl',18:'Alt',19:'Pause',20:'Caps Lock',32:'Boşluk',33:'Page Up',34:'Page Down',35:'End',36:'Home',37:'←',38:'↑',39:'→',40:'↓',45:'Insert',46:'Delete',106:'Num *',107:'Num +',109:'Num −',110:'Num ,',111:'Num /',144:'Num Lock',145:'Scroll Lock',4:'Orta tuş',5:'Fare yan 1',6:'Fare yan 2'};
-  const kn=(vk,e)=>KN[vk]||(vk>=112&&vk<=135?'F'+(vk-111):vk>=96&&vk<=105?'Num '+(vk-96):e?.key?.length===1?e.key.toLocaleUpperCase('tr'):'Tuş '+vk);
+  const kn=(vk,e)=>KN[vk]||(vk>=65&&vk<=90||vk>=48&&vk<=57?String.fromCharCode(vk):vk>=112&&vk<=135?'F'+(vk-111):vk>=96&&vk<=105?'Num '+(vk-96):e?.key?.length===1?e.key.toLocaleUpperCase('tr'):'Tuş '+vk);
   function recEnd(o){const k=REC?.k;REC=null;if(o&&k){const c=cfg(),same=['mic','deaf','ptt'].find(x=>x!==k&&c[x]&&c[x].vk===o.vk&&!!c[x].c===!!o.c&&!!c[x].a===!!o.a&&!!c[x].s===!!o.s);if(same)toast('Bu tuşu “'+ROW.find(r=>r[0]===same)[1]+'” için seçmişsin');else setC({[k]:o})}shPaint();keys(1);setTimeout(()=>document.querySelector(`[data-ms-k=${k}]`)?.focus(),30)}
   const mk=(vk,e)=>({vk,c:e.ctrlKey&&vk!==17?1:0,a:e.altKey&&vk!==18?1:0,s:e.shiftKey&&vk!==16?1:0,n:[e.ctrlKey&&vk!==17&&'Ctrl',e.altKey&&vk!==18&&'Alt',e.shiftKey&&vk!==16&&'Shift',kn(vk,e)].filter(Boolean).join(' + ')});
   addEventListener('keydown',e=>{if(!REC)return;e.preventDefault();e.stopImmediatePropagation();const v=e.keyCode;if(e.repeat)return;if(v===27){recEnd();return}if(v===91||v===92||!v||v===229)return;
@@ -125,7 +125,7 @@ const Masa=(()=>{
     else{setC({ada:cfg().ada===false});shPaint()}});
 
   /* ── uygulamadan gelenler ── */
-  function ev(m){if(!m)return;if(m.t==='win')winEv(m);else if(m.t==='isl')islEv(m);else if(m.t==='toast')toastEv(m);else if(m.t==='key')keyEv(m).catch(e=>console.warn('tuş',e))}
+  function ev(m){if(!m)return;if(m.t==='win')winEv(m);else if(!window.__tpHazir)return;else if(m.t==='isl')islEv(m);else if(m.t==='toast')toastEv(m);else if(m.t==='key')keyEv(m).catch(e=>console.warn('tuş',e))}
   const EV=new Set(['win','isl','toast','key']),old=window.__tpNativeEv;window.__tpNativeEv=m=>{if(EV.has(m?.t))ev(m);else old?.(m)};
   addEventListener('pagehide',()=>{post({t:'isl',on:false});post({t:'keys',on:false});post({t:'hud',ms:0})});
   foc();window.__tpWin();

@@ -15,12 +15,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        durum: [normal, webview2-yok]
+        durum: [normal, webview2-yok, pencere]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             download
             tools/toplanti-exe/test
-      - run: tools/toplanti-exe/test/dene.ps1 -Durum ${{ matrix.durum }}
+            tools/push-relay
+            apps/toplanti
+            shared
+      - if: matrix.durum != 'pencere'
+        run: tools/toplanti-exe/test/dene.ps1 -Durum ${{ matrix.durum }}
+        shell: pwsh
+      # tek parça pencere, yüzen ada, tuşlar, fotoğraflı bildirim: gerçek site dosyalarıyla, gerçek fareyle
+      - if: matrix.durum == 'pencere'
+        uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - if: matrix.durum == 'pencere'
+        run: tools/toplanti-exe/test/pencere.ps1
         shell: pwsh

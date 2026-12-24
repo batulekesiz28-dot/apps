@@ -17,7 +17,6 @@ html.wcf:not(.wcm) .wct{display:block;position:fixed;z-index:2147483601;top:0;le
 html.wcf .wct i{position:absolute;top:0;width:10px;height:4px;left:0;cursor:nwse-resize}html.wcf .wct i+i{left:auto;right:0;cursor:nesw-resize}
 /* köşeye denk gelen başlıklar düğmelere yer açar (masaustu.js `fit` işaretler) */
 html.wcf .wc-p{padding-right:calc(var(--wcw) + 8px)!important}
-html.wcf .wc-t{margin-top:34px!important}
 
 /* Ayarlar › Ses › Başka programdayken */
 .ms-k{display:flex;align-items:center;gap:6px;flex:none}
@@ -25,3 +24,12 @@ html.wcf .wc-t{margin-top:34px!important}
 .ms-k [data-ms-k].rec{background:var(--acc);color:var(--acc-ink)}
 .ms-k [data-ms-x]{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink3)}.ms-k [data-ms-x]:hover{background:var(--sf2);color:var(--ink)}
 .ms-k [data-ms-x] svg{width:16px;height:16px}
+/* sağ üstünde kendi düğmesi olan tam ekranlar ve sağ paneller */
+html.wcf :is(.ch-vwb,.sn-top,.mh-h,.trl-top){padding-right:calc(var(--wcw) + 10px)}
+html.wcf .ok-bx{right:calc(var(--wcw) + 10px)}
+html.wcf .dz-bg:not(.tel) .dz-pn{padding-top:30px}
+/* dar kenar şeridi sağdayken (düzen): başlığı düğmelerin altına in */
+html.wcf .wc-t{padding-top:38px!important}
+/* dar pencerede ortadaki kutular üst kenara dayanınca kapatma düğmeleri çakışmasın */
+@media (max-width:1180px){html.wcf :is(.sh-bg,.memo-bg,.pcard-bg,.wa-bg,.rc-bg,.lk-cbg,.ms-bg,.onb,.gm-sh){padding-top:42px}}
+html.wcf .dz-bg.tel .dz-hd{padding-right:calc(var(--wcw) + 8px)}

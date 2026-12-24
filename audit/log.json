@@ -14338,5 +14338,6 @@
     "text": "Telefonda Mesajlar ayarında birkaç soluk yazı ve sohbette bağlantı kutusunu boyutlandırma tutamacı küçük; bu işle ilgisi yok, sırada."
    }
   ]
- }
+ },
+{"at": "2026-12-24T19:02:00+03:00", "change": "Toplantı: ana ekrana “Fragman” düğmesi eklendi; telefonda + menüsünde.", "scores": {"Toplantı telefon": {"before": 97, "after": 97}, "Toplantı bilgisayar": {"before": 97, "after": 97}}, "items": [{"app": "Toplantı", "sev": "warn", "status": "fixed", "text": "Tanıtım filmini açan düğme ana ekranda yoktu, yalnız Ayarlar › Rehber'deydi.", "fix": "Ana ekrandaki hızlı işlemlere, + menüsüne ve sağ tık menüsüne “Fragman” eklendi."}, {"app": "Toplantı", "sev": "warn", "status": "fixed", "text": "Kısa ekranlı telefonlarda + menüsünün son satırı ekranın altında kalıyordu.", "fix": "Menü ekrana sığıyor ve kaydırılıyor."}, {"app": "Toplantı", "sev": "warn", "status": "open", "text": "Bilgisayarda kenar çubuğunun iki düğmesi (Ray modu, Parlaklık) açılışta ara sıra ekrandan taşıyor ölçülüyor; eski sürümde de var, ikinci ölçümde yoktu."}]}
 ]

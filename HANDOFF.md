@@ -7,7 +7,7 @@
 
 **Son güncelleme:** 2026-12-24 akşam (Toplantı: kendi arayüzün + yeni film)
 **Son commit:** Toplantı — kendi arayüzün (`duzen.js`), hareketli profil fotoğrafı (`canlipp.js`), baştan tanıtım filmi (gerçek müzik, `tools/toplanti-fragman`), Zippo aç/kapa, savaş modları silindi. Harita ek 125, test `ek124.js`.
-- **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi. Dal `claude/peaceful-clarke-34bh6a`; canlıya geçmesi için main'e alınması gerekir.
+- **Açık:** İki gerçek kişiyle, gerçek telefonda ve Safari'de denenmedi.
 **Önceki commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.
 - **Açık:** Gerçek Samsung A'da denenmedi. `hiz.js`'te “mesaj gelir/sohbet aç” kaçan karelerinin bir kısmı sahte Firestore'un bütün listeyi yeniden göndermesinden (uygulama değil).
 **Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, önbellek (kök `sw.js`), sade artı menüsü (ek 123).

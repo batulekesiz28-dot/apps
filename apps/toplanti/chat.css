@@ -102,7 +102,7 @@
 .ch-ept button{flex:1;height:40px;border-radius:10px;font-size:20px;opacity:.55;transition:opacity .15s,background .15s}
 .ch-ept button:hover,.ch-ept button[aria-pressed=true]{opacity:1;background:var(--sf)}
 .ch-epg{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 8px 10px}
-.ch-eps.ev{content-visibility:auto;contain-intrinsic-size:auto var(--eh,400px)}
+.ch-eps.ev,.ch-emg{content-visibility:auto;contain-intrinsic-size:auto var(--eh,400px)}
 .ch-eps b{display:block;padding:10px 4px 6px;font-size:12.5px;font-weight:600;color:var(--ink3)}
 .ch-eps div{display:grid;grid-template-columns:repeat(8,1fr)}
 .ch-eps button{aspect-ratio:1;border-radius:10px;font-size:25px;line-height:1;display:grid;place-items:center;transition:background .1s,transform .15s var(--spring)}

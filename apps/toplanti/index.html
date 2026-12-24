@@ -2,7 +2,7 @@
 <html lang="tr" data-keep-dark data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script>(()=>{const H=document.documentElement;let u='md3';try{const t=JSON.parse(localStorage.getItem('toplanti:theme')||'{}')||{};u=t.ui||'md3';if(t.ph==='z')H.classList.add('ph-z')}catch{}if(!['md3','retro','piksel','terminal'].includes(u))u='md3';try{if(localStorage.getItem('toplanti:ray')!=='0')H.classList.add('ray')}catch{}H.dataset.lkUi=u;H.classList.add(u==='md3'?'md3':'uk');/* telefonda Sade = hafif kip: satır satır belirme, dalga, simge oynatma yok (zayıf telefon kare kaçırmasın) */const N=matchMedia('(max-width:760px)');window.tpHafif=()=>N.matches&&!H.classList.contains('ph-z')})()</script>
+<script>(()=>{const H=document.documentElement;let u='md3';try{const t=JSON.parse(localStorage.getItem('toplanti:theme')||'{}')||{};u=t.ui||'md3';if(t.ph==='z')H.classList.add('ph-z')}catch{}if(!['md3','retro','piksel','terminal'].includes(u))u='md3';try{if(localStorage.getItem('toplanti:ray')!=='0')H.classList.add('ray')}catch{}H.dataset.lkUi=u;H.classList.add(u==='md3'?'md3':'uk');/* telefon = hafif kip (Sade de Zengin de — 2026-12-24: arka plan seçen Zengin'e geçip bütün hafifletmeyi kaybediyordu): satır satır belirme, dalga, simge oynatma yok */const N=matchMedia('(max-width:760px)');window.tpHafif=()=>N.matches})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="application-name" content="Toplantı">
 <title>Toplantı</title>
@@ -408,20 +408,20 @@ html[data-motion=off] *{transition:none!important;animation:none!important}
 .eng-x{flex:1;min-width:0;display:flex;flex-direction:column}.eng-x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eng-x small{font-size:12.5px;color:var(--ink3)}
 .eng-e{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center;color:var(--ink3)}.eng-e svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.6;margin-bottom:6px}.eng-e b{color:var(--ink);font-size:15px}.eng-e small{font-size:13px}
 </style>
-<link rel="stylesheet" href="chat.css?v=20261224b">
+<link rel="stylesheet" href="chat.css?v=20261224d">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261207z">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
 <link rel="stylesheet" href="war.css?v=20261209c">
-<link rel="stylesheet" href="people.css?v=20261224a">
+<link rel="stylesheet" href="people.css?v=20261224d">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="board.css?v=20261215a">
 <link rel="stylesheet" href="arena.css?v=20261206z">
-<link rel="stylesheet" href="look.css?v=20261223e">
+<link rel="stylesheet" href="look.css?v=20261224d">
 <link rel="stylesheet" href="trailer.css?v=20261215t1">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261220d">
@@ -441,17 +441,18 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="intro.js?v=20261216c"></script>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
-<script src="android.js?v=20261223a"></script>
+<script src="android.js?v=20261224d"></script>
 <script src="notify.js?v=20261223b"></script>
 <script src="qr.js?v=20261223b"></script>
 <script src="i18n.js?v=20261223e"></script>
-<script src="lookfx.js?v=20261223c"></script>
-<script src="look.js?v=20261223f"></script>
-<script src="bubfx.js?v=20261223s"></script>
+<script src="lookfx.js?v=20261224d"></script>
+<script src="telbg.js?v=20261224d"></script>
+<script src="look.js?v=20261224d"></script>
+<script src="bubfx.js?v=20261224d"></script>
 <script src="zippo-model.js?v=20261223f"></script>
 <script src="zippo-oyma.js?v=20261223f"></script>
 <script src="zippo.js?v=20261224b"></script>
-<script src="news.js?v=20261224b"></script>
+<script src="news.js?v=20261224d"></script>
 <script src="trailer.js?v=20261223a"></script>
 <script src="vendor/vp/player.js?v=20261207a"></script>
 <script src="gemini.js?v=20261220a"></script>
@@ -460,7 +461,7 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="sosyal.js?v=20261223b"></script>
 <script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261224b"></script>
+<script src="chat.js?v=20261224d"></script>
 <script src="games.js?v=20261207z"></script>
 <script src="mayin.js?v=20261207z"></script>
 <script src="widgets.js?v=20261220d"></script>
@@ -469,8 +470,8 @@ const ce=console.error;console.error=(...a)=>{P('konsol',a.map(x=>x&&x.message||
 <script src="wa.js?v=20261212a"></script>
 <script src="war.js?v=20261209c"></script>
 <script src="bio.js?v=20261223e"></script>
-<script src="people.js?v=20261224a"></script>
-<script src="yardimci.js?v=20261223h"></script>
+<script src="people.js?v=20261224d"></script>
+<script src="yardimci.js?v=20261224d"></script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
@@ -545,7 +546,7 @@ const fmtCode=c=>c.slice(0,3)+' '+c.slice(3);
 const link=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#oda='+c;
 
 /* ── simgeler ── */
-const IC={tel:'<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.2h2.4"/>',atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
+const IC={fire:'<path d="M12 3c.6 3.4 4.9 5.2 4.9 10.1A4.9 4.9 0 0 1 12 18a4.9 4.9 0 0 1-4.9-4.9c0-1.9.9-3.2 1.9-4.2.2 1.4.8 2.2 1.6 2.6C10.4 8.4 10.8 5.4 12 3z"/><path d="M8 21h8"/>',tel:'<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.2h2.4"/>',atis:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M8 2.8l1.4 2.4M16 2.8l-1.4 2.4M12 2v2.6"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',game:'<path d="M7.5 6h9A4.5 4.5 0 0 1 21 10.5v4a3.5 3.5 0 0 1-6.3 2.1L13.5 15h-3l-1.2 1.6A3.5 3.5 0 0 1 3 14.5v-4A4.5 4.5 0 0 1 7.5 6z"/><path d="M7 10v3M5.5 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/>',book:'<path d="M12 6.5C10.3 5 7.8 4.4 4.5 4.6v13.6c3.3-.2 5.8.4 7.5 1.9 1.7-1.5 4.2-2.1 7.5-1.9V4.6C16.2 4.4 13.7 5 12 6.5z"/><path d="M12 6.5v13.6"/>',lay:'<rect x="3" y="4" width="12" height="16" rx="2"/><rect x="17.5" y="4" width="3.5" height="7" rx="1.2"/><rect x="17.5" y="13" width="3.5" height="7" rx="1.2"/>',more:'<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/>',headOff:'<path d="M4 15v-3a8 8 0 0 1 12.6-6.5M19.6 9.7c.3.7.4 1.5.4 2.3v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/><path d="M3.5 3.5l17 17"/>',spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',sword:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/>',home:'<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.5 9.5V19.5h4v-5h3v5h4V9.5"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',pip:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="12" width="7" height="5" rx="1.2"/>',up:'<path d="M6.5 14.5 12 9l5.5 5.5"/>',pen:'<path d="M14.6 5.4l4 4L9 19H5v-4z"/><path d="M12.6 7.4l4 4"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',wt:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M10.5 8.3v5l4-2.5z"/><path d="M8 20.5h8"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/>',dl:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/>',
   micOff:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M4 4l16 16"/>',
   cam:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
@@ -1328,14 +1329,34 @@ const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildiri
 document.addEventListener('click',e=>{const b=e.target.closest('[data-shm]');if(!b)return;const n=b.closest('.st-n'),on=!n.classList.contains('mo');SH.more=on;n.classList.toggle('mo',on);b.setAttribute('aria-expanded',String(on));b.querySelector('span').textContent=on?'Daha az':'Daha fazla';b.querySelector('b').textContent=on?'−':'+'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ub]');if(!b)return;e.preventDefault();People.unblock?.(b.dataset.ub)});
 document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng')});
-function setPage(tab){SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
+/* 📱 telefonda ayarlar (2026-12-24, kullanıcı: “ayarlar kısmı çok kötü”): yana kayan sekme şeridi yok. WhatsApp gibi kısa liste → dokununca kendi sayfası → geri oku listeye döner.
+   Adresler: #ayarlar (liste) · #ayarlar/<bölüm> · #ayarlar/kis (Kişiselleştir listesi) · #ayarlar/kis/<bölüm>. Sadece açık sayfa çizilir; mikrofon/kamera ancak düğmesine basınca açılır (SH.prev). */
+const STEL=[['kis','Arka plan, renk, yazı, mesajlar'],['bil','Mesaj ve arama sesleri'],['ses','Mikrofon, hoparlör, gürültü engelleme'],['gor','Kamera ve görüntü kalitesi'],0,['ekr','Akıcılık ve netlik'],['alt','Dil ve yazıya dökme'],['kay','Görüşmeyi kaydetme'],['cz','Ekranın üstüne çizim'],['bag','Gecikme ve sunucu'],0,['yed','Sohbetlerini sakla, geri yükle'],['eng','Engellediğin kişiler'],['stm','Hesabını bağla'],['reh','Uygulamayı adım adım tanı']];
+const stIk=k=>IC[k]?ic(k):Chat.ti?.(k)||'',stSat=(u,i,n,d,x='')=>`<a class="st-r" href="#ayarlar/${u}"${x}>${stIk(i)}<span><b>${n}</b><small>${d}</small></span></a>`;
+function stEv(){const u=People.user,m=People.me,pay=!!navigator.mediaDevices?.getDisplayMedia,and=typeof And!=='undefined'&&And,L=STEL.filter(x=>!x||pay||!/^(ekr|cz)$/.test(x[0])),ad=k=>SHT.find(x=>x[0]===k);
+  return`<div class="st-ev"><a class="st-r st-ben" href="#ayarlar/hes">${avatar(m?.n||C.name||'?','me',People.uid)}<span><b>${esc(u?m?.n||u.displayName||'Hesap':'Giriş yap')}</b><small>${u?(m?.h?'@'+esc(m.h):'Profil, durum, çıkış'):'Arkadaş ekle, özel mesaj yaz'}</small></span></a>
+    <input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">
+    <nav class="st-li" aria-label="Ayarlar">${L.map(x=>x?stSat(x[0],ad(x[0])[2],ad(x[0])[1],x[1],` data-ara="${esc(stFold(ad(x[0])[1]+' '+x[1]+' '+(SHK[x[0]]||'')))}"`):'<hr>').join('')}
+    ${(Look.TNAV||[]).map(([k,n,d,i])=>stSat('kis/'+k,i,n,d,` data-ara="${esc(stFold(n+' '+d))}" data-ic hidden`)).join('')}
+    <button class="st-r" data-bl="inst" data-ara="uygulama indir guncelle surum yukle">${ic('dl')}<span><b>${and?'Uygulama sürümü':'Uygulamayı indir'}</b><small>${and?esc(And.v):'Telefonuna kur'}</small></span></button><p class="st-q0" hidden>Sonuç yok</p></nav></div>`}
+const stKis=()=>`<div class="st-ev"><nav class="st-li" aria-label="Kişiselleştir">${Look.TNAV.map(([k,n,d,i])=>stSat('kis/'+k,i,n,d)).join('')}<hr><button class="st-r" data-look="rnd">${ic('spark')}<span><b>Şansıma bırak</b><small>Rastgele renk ve arka plan</small></span></button></nav></div>`;
+function stAra(q){const f=stFold(q).trim();let n=0;$$('.st-li>*').forEach(e=>{if(e.matches('.st-q0'))return;const ok=e.matches('hr')?!f:f?e.dataset.ara.includes(f):!('ic' in e.dataset);e.hidden=!ok;if(ok)n++});$('.st-li .st-q0').hidden=!!n;return $$('.st-li>.st-r:not([hidden])')}
+function setTel(tab,sub){const x=SHT.find(x=>x[0]===tab),onc=SH.simdi||'',kay=$('.st-ev')?.closest('.hm')?.querySelector('.st-ev')?.scrollTop;if(onc==='#ayarlar'&&kay!=null)SH.kay=kay;
+  SH.page=true;SH.lastA='';SH.prev=0;document.title='Toplantı';SH.sub=tab==='kis'&&Look.TNAV.some(t=>t[0]===sub)?sub:'';SH.simdi='#ayarlar'+(x?'/'+tab:'')+(SH.sub?'/'+SH.sub:'');SH.onc=onc;
+  if(!x){SH.tab='';People.page('Ayarlar',stEv());if(onc)$('.st-ev').scrollTop=SH.kay||0;miniBar();return}
+  SH.tab=tab;if(tab==='kis'&&!SH.sub){People.page('Kişiselleştir',stKis(),'stgeri');miniBar();return}
+  People.page(SH.sub?Look.TNAV.find(t=>t[0]===SH.sub)[1]:x[1],`<div class="st-p tel"><div class="st-c"><div class="sh-b" id="shb"></div></div></div>`,'stgeri');shPaint();miniBar()}
+/* geri oku: bir üst sayfa. Oradan geldiysek tarayıcı geçmişiyle (geri tuşuyla aynı yol), doğrudan açıldıysa adresi değiştirerek */
+function stGeri(){const ust=SH.sub?'#ayarlar/kis':'#ayarlar';if(SH.onc===ust)history.back();else{history.replaceState(null,'',ust);route()}}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-look=rnd]'))return;const L=['kar','yagmur','yildiz','aurora','kabarcik'].filter(k=>k!==Look.cfg.anim),r=a=>a[Math.floor(Math.random()*a.length)];Look.set({anim:r(L),p:r(Look.PRE)[0],acc:''});toast('Yeni görünüm hazır')});
+function setPage(tab,sub){if(DAR.matches){setTel(tab,sub);return}SH.sub='';SH.simdi='';SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
   /* 2026-12-12 sadeleştirme (kullanıcı: “karışık olanları gider, herkes anlasın”): sık kullanılan 5 sekme görünür, gerisi “Daha fazla”nın altında */
   const bt=([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`,more=SH.more||!SHT_MAIN.includes(SH.tab);
   People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}<button data-bl="inst">${ic('dl')}<span>${typeof And!=='undefined'&&And?'Uygulama sürümü':'Uygulamayı indir'}</span></button>
     <button class="st-mo" data-shm aria-expanded="${more}"><span>${more?'Daha az':'Daha fazla'}</span><b aria-hidden="true">${more?'−':'+'}</b></button>${SHT.filter(x=>!SHT_MAIN.includes(x[0])).map(bt).join('')}</nav>
     <div class="st-c"><h1 id="stH"></h1><p class="st-d" id="stD"></p><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
-document.addEventListener('input',e=>{if(e.target.id==='stq')stFind(e.target.value)});
-document.addEventListener('keydown',e=>{if(e.target.id!=='stq')return;if(e.key==='Enter'){const h=stFind(e.target.value);if(h[0]){e.target.value='';stFind('');h[0].click()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';stFind('')}});
+document.addEventListener('input',e=>{if(e.target.id==='stq')($('.st-li')?stAra:stFind)(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id!=='stq')return;if($('.st-li')){if(e.key==='Enter'){e.preventDefault();stAra(e.target.value)[0]?.click()}return}if(e.key==='Enter'){const h=stFind(e.target.value);if(h[0]){e.target.value='';stFind('');h[0].click()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';stFind('')}});
 document.addEventListener('toggle',e=>{if(e.target.classList?.contains('st-advd'))SH.adv=e.target.open},true);
 /* görüşme dışında ayarlar sayfasında mikrofon/kamera önizlemesi (sayfadan çıkınca kapanır) */
 async function stPrev(){if(C.in||!SH.page)return;
@@ -1343,11 +1364,11 @@ async function stPrev(){if(C.in||!SH.page)return;
   if(SH.tab==='gor'){if(!L.cam)await buildCam().catch(e=>{L.camErr=errTxt(e,'Kamera')});const v=$('#stv'),er=$('#stve');if(v){v.srcObject=L.cam?new MediaStream([L.cam]):null;er.hidden=!!L.cam;er.textContent=L.camErr||'Kamera açılamadı.'}devPaint()}
   else if(L.cam){L.cam.stop();L.cam=null}}
 /* ayarlar sekmesi değişince içerik kademeli kayarak gelir (aynı sekme yeniden çizilince değil) */
-function shAnim(){const b=$('#shb');if(!b||SH.lastA===SH.tab+'|'+!!$('.st-p'))return;SH.lastA=SH.tab+'|'+!!$('.st-p');if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')return;
+function shAnim(){const b=$('#shb');if(!b||DAR.matches||SH.lastA===SH.tab+'|'+!!$('.st-p'))return;SH.lastA=SH.tab+'|'+!!$('.st-p');if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')return;
   [...b.children].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:360,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
   const h=$('#stH');if(h)h.animate([{opacity:0,translate:'-8px 0'},{opacity:1,translate:'0 0'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[data-sht]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sht===SH.tab));clearTimeout(SH.t);
-  const pg=!!$('.st-p');if(pg){$('#stH').textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';$('#stD').textContent=SHD[SH.tab]||'';if(location.hash!=='#ayarlar/'+SH.tab)history.replaceState(null,'','#ayarlar/'+SH.tab);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
+  const pg=!!$('.st-p');if(pg){const H=$('#stH'),u='#ayarlar/'+SH.tab+(SH.sub?'/'+SH.sub:'');if(H){H.textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';$('#stD').textContent=SHD[SH.tab]||''}if(location.hash!==u)history.replaceState(null,'',u);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
   if(SH.tab==='ses'){const music=S.aq==='music';
     b.innerHTML=`<label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
       <div class="meter" style="margin-top:10px" aria-hidden="true"><i id="shMeter"></i></div>
@@ -1405,12 +1426,12 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
   else if(SH.tab==='yed'){if(typeof Yedek!=='undefined')Yedek.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
   else if(SH.tab==='stm'){if(typeof Steam!=='undefined')Steam.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
   else if(SH.tab==='reh'){if(typeof Rehber!=='undefined')Rehber.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
-  else if(SH.tab==='kis'){if(typeof Look!=='undefined')Look.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
+  else if(SH.tab==='kis'){if(typeof Look!=='undefined')Look.settings(b,pg&&SH.sub);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
   else if(SH.tab==='cz'){b.innerHTML='<p class="hint">Yükleniyor…</p>';if(typeof Pen!=='undefined')Pen.settings(b);else b.innerHTML='<p class="hint">Çizim aracı yüklenemedi.</p>'}
   else if(SH.tab==='hes'){const u=People.user,m=People.me,st=People.curSt;
     b.innerHTML=u?`<div class="st-me">${avatar(m?.n||'Sen','me',People.uid)}<div><b>${esc(m?.n||u.displayName||'')}</b><small>${m?.h?'@'+esc(m.h)+' · ':''}${esc(u.email||'')}</small></div><button class="btn sm sec" data-p="prof">Profili düzenle</button></div>${m&&window.Bio?`<div class="st-bio"><button class="btn sm sec" data-p="bio" data-f="b">${Bio.mine().b?'Açıklamanı değiştir':'＋ Açıklama ekle'}</button><button class="btn sm sec" data-p="bio" data-f="l">＋ Bağlantı ekle</button></div>`:''}
       <span class="lb">Durumun</span><div class="st-l" role="radiogroup" aria-label="Durumun">${People.stOpts.map(([k,n,d])=>`<button role="radio" aria-checked="${st===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
-      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Hangi oyunda olduğun arkadaşlarına “🎮 … oynuyor” diye kendiliğinden görünür (Discord gibi), oyun kapanınca kalkar. Tarayıcıda bağlı Steam hesabından okunur (Ayarlar › Steam) — bir şey indirmen gerekmez.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
+      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Arkadaşların “🎮 … oynuyor” diye görür. Tarayıcıda bağlı Steam hesabından okunur (Ayarlar › Steam).</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
       <div class="opt" style="margin-top:6px"><div><b>Bilgisayarda giriş yap</b><small>Bilgisayarda Toplantı'yı aç, “Telefonla giriş”e bas, çıkan karekodu bu telefonla okut ya da kodu yaz.</small></div><button class="btn sm sec" data-qrp>Kodu gir</button></div>
       <button class="lnk st-tour" data-tour>🧭 Başlangıç rehberini yeniden göster</button>
       <button class="btn sec st-out" data-p="out2">Çıkış yap</button>`
@@ -1427,7 +1448,9 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
       <div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="tuN" placeholder="Kullanıcı adı" aria-label="TURN kullanıcı adı" value="${esc(tc.u||'')}" autocomplete="off"><input class="in" id="tuP" type="password" placeholder="Şifre" aria-label="TURN şifresi" value="${esc(tc.p||'')}" autocomplete="off"></div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" data-a="tusave">Kaydet ve dene</button>${tc.urls?'<button class="btn sm sec" data-a="tudel">Kaldır</button>':''}</div><p class="hint" id="tuM" role="status"></p>`);
     const t=async()=>{const e=$('#stt');if(!e)return;e.innerHTML=P.size?(await Promise.all([...P.values()].map(statRow))).join(''):'<p class="sd-e">Görüşmede başka kimse yok.</p>';SH.t=setTimeout(t,1000)};t()}
-  devPaint();if(pg)stPrev()}
+  devPaint();if(pg){if(DAR.matches&&!C.in&&!SH.prev)stSor(b);else stPrev()}}
+/* telefonda mikrofon/kamera kendiliğinden açılmaz (izin penceresi + ağır ses zinciri sayfayı takıyordu) → düğmesine basınca */
+function stSor(b){const d=(t,i)=>`<button class="btn sec st-dene" data-a="stprev">${ic(i)}${t}</button>`;if(SH.tab==='ses'&&!L.raw)$('.meter',b)?.replaceWith(document.createRange().createContextualFragment(d('Mikrofonu dene','mic')));if(SH.tab==='gor'&&!L.cam){const e=$('.st-cv',b);if(e)e.innerHTML=d('Kamerayı dene','cam')}}
 /* ayarlar sayfasında durum/altyazı değişince sekme yeniden çizilir */
 document.addEventListener('click',e=>{if(e.target.closest('#shb [data-p=st],#shb [data-cc=self],#shb [data-cclang]'))setTimeout(shPaint,80);if(e.target.closest('#shb [data-p=out2]')){People.signOut();setTimeout(shPaint,600)}});
 async function statRow(p){let rtt='',out=0,inn=0,typ='',vin='',loss='';
@@ -1440,7 +1463,7 @@ async function statRow(p){let rtt='',out=0,inn=0,typ='',vin='',loss='';
   return`<div class="r"><b>${esc(p.name)}</b>${T}${rtt?` · gecikme ${rtt}`:''}${loss?` · kayıp ${loss}`:''}<br>Giden ${out.toFixed(1)} Mbit/sn · gelen ${inn.toFixed(1)} Mbit/sn${vin?`<br>Gelen görüntü: ${vin}`:''}</div>`}
 
 /* ── olaylar ── */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[data-ns],[data-ec],[data-aq],[data-camq],[data-sm],[data-sr],[data-sht]');if(!b||b.disabled)return;const a=b.dataset.a;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[data-ns],[data-ec],[data-aq],[data-camq],[data-sm],[data-sr],[data-sht],[data-lat]');if(!b||b.disabled)return;const a=b.dataset.a;
   if(b.dataset.ec){S.ec=b.dataset.ec;save();ecPaint();if(L.raw)buildMic().then(ecPaint).catch(er=>toast(errTxt(er,'Mikrofon')));return}
   if(b.dataset.ns){S.ns=b.dataset.ns;save();nsPaint();if(L.raw)buildMic().catch(er=>toast(errTxt(er,'Mikrofon')));return}
   if(b.dataset.aq){S.aq=b.dataset.aq;save();P.forEach(tuneSenders);if(L.raw)buildMic().catch(er=>toast(errTxt(er,'Mikrofon')));shPaint();return}
@@ -1449,6 +1472,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   if(b.dataset.lat){S.lat=b.dataset.lat;save();P.forEach(p=>p.pc.getReceivers().forEach(r=>{try{r.jitterBufferTarget=r.track.kind==='audio'?(lowLat()?0:80):(lowLat()?0:null)}catch{}}));shPaint();toast(C.in?'Uygulandı (ses paket boyu bir sonraki bağlantıda)':'Uygulandı');return}
   if(b.dataset.sr){S.scrRes=+b.dataset.sr;save();shareApply();shPaint();return}
   if(b.dataset.sht){SH.tab=b.dataset.sht;if(L.monWant)monSet(false);else monitor(false);shPaint();return}
+  if(a==='stprev'){SH.prev=1;shPaint();return}
   if(a==='new'){location.hash='oda='+newCode()}
   else if(a==='tudel'){localStorage.removeItem('toplanti:turn');toast('Aktarıcı kaldırıldı');shPaint();return}
   else if(a==='tusave'){const u=$('#tuU').value.trim(),m=$('#tuM');if(!/^turns?:/i.test(u)){m.textContent='Adres turn: ya da turns: ile başlamalı.';return}
@@ -1623,10 +1647,10 @@ function goCall(){if(!C.code)return;try{Chat.closePop()}catch{}$('#cisl')?.class
 function route(){Chat.closePop();const h=location.hash;
   /* son açık sohbet (görüşmeden çıkınca oraya dönülür — kullanıcı 2026-12-12) */
   {const m=h.match(/^#(sohbet=[A-Z0-9]{6}|dm=[A-Za-z0-9]{10,40})/i);if(m)try{sessionStorage.setItem('toplanti:lastchat',m[1])}catch{}}
-  if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
+  if(SH.page&&!h.startsWith('#ayarlar')){SH.page=false;SH.simdi='';SH.prev=0;clearTimeout(SH.t);if(L.monWant)monSet(false);else monitor(false)}
   /* #indir = paylaşılabilir indirme bağlantısı (karekod bunu açar) */
   if(h==='#indir'){history.replaceState(null,'',location.pathname+location.search);home();setTimeout(instSheet,50);return}
-  const sa=h.match(/^#ayarlar(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1]);return}
+  const sa=h.match(/^#ayarlar(?:\/(\w+))?(?:\/(\w+))?/);if(sa){if(!C.in)stopMedia();setPage(sa[1],sa[2]);return}
   const sc=h.match(/sohbet=([A-Z0-9]{6})/i);if(sc){chatView(sc[1].toUpperCase());return}
   const dm=h.match(/dm=([A-Za-z0-9]{10,40})/);if(dm){if(!C.in)stopMedia();People.openDM(dm[1]);miniBar();return}
   const ek=h.match(/ekle=([a-z0-9_.]{3,20})/i);if(ek){if(!C.in)stopMedia();People.addLink(ek[1]);miniBar();return}

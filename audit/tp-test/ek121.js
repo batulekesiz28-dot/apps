@@ -25,7 +25,7 @@ let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t)};
  // bildirim gösterme/kapama
  await p.evaluate(()=>Bil.show('Ayşe','selam',{tag:'tp-dm=x',url:location.href.split('#')[0]+'#dm=x',stack:true}));ok((await has(p,'bildir'))[0]?.body==='selam','bildirim uygulamaya gitti');
  // geri tuşu
- ok(await p.evaluate(()=>__tpGeri())===true,'geri: ayarlardan çıkar');await p.waitForTimeout(500);ok(await p.evaluate(()=>location.hash.length<2),'ana ekran');ok(await p.evaluate(()=>__tpGeri())===false,'ana ekranda geri → arkaya');
+ ok(await p.evaluate(()=>__tpGeri())===true,'geri: ayar sayfasından listeye');await p.waitForTimeout(500);ok(await p.evaluate(()=>location.hash==='#ayarlar'),'ayarlar listesi');ok(await p.evaluate(()=>__tpGeri())===true,'geri: ayarlardan çıkar');await p.waitForTimeout(500);ok(await p.evaluate(()=>location.hash.length<2),'ana ekran');ok(await p.evaluate(()=>__tpGeri())===false,'ana ekranda geri → arkaya');
  // Google yeni adresi ölü sayarsa (410) kendiliğinden yenisini alır
  {let gon=0;const C={status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}};await p.route('https://r.test/**',r=>{const u=r.request().url();r.fulfill({...C,body:JSON.stringify(u.endsWith('/send')?{ok:gon>=4,res:[gon++>=4?201:410]}:{ok:true,n:1})})});
   await p.evaluate(()=>{localStorage.setItem('toplanti:relay',JSON.stringify({at:Date.now(),url:'https://r.test',key:'K'.repeat(80),r:{url:'https://r.test',key:'K'.repeat(80)}}))});await p.route(/relay\.json/,r=>r.fulfill({...C,body:JSON.stringify({url:'https://r.test',key:'K'.repeat(80)})}));

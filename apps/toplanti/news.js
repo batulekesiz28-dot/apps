@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.02',d:'24 Aralık 2026',t:'❄️ Telefonda kar ve yağmur, yeni ayarlar',items:[
+      ['❄️','Arka planlar telefonda çalışır','Kar, yağmur, yıldızlar, kutup ışığı ve kabarcık telefonu yormadan oynar. Ayarlar › Kişiselleştir › Arka plan.'],
+      ['⚙️','Sade ayarlar','Telefonda ayarlar WhatsApp gibi kısa bir liste. Dokun, kendi sayfası açılır; üstteki kutudan ayar ara.'],
+      ['⚡','Daha az takılma','Arka plan seçince uygulama artık ağırlaşmaz. Sohbetler ile Arkadaşlar arası geçiş ve emojiler hızlandı.'],
+      ['🛠️','Düzelenler','Ayarlar › Bağlantı’daki Gecikme düğmeleri çalışıyor. Açık temada emoji mesajının saati okunuyor.']]},
     {v:'2026.12.24.01',d:'24 Aralık 2026',t:'⚡ Telefon çok daha akıcı',items:[
       ['⚡','Takılmadan kayar','Sohbet listesi, mesajlar ve menüler telefonda baştan hafifletildi. Uygun fiyatlı telefonlar düşünülerek yapıldı.'],
       ['🚀','Beklemeden açılır','Toplantı telefonunda saklanır: ikinci açılıştan sonra yavaş internette bile hemen gelir, yenilikler yine kendiliğinden iner.'],

@@ -5,9 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-24 gece (Toplantı telefon akıcılığı)
-**Son commit:** Toplantı — telefon hafif modu, satır satır güncelleme, Toplantı önbelleği (kök `sw.js`), sade artı menüsü ve arkadaş satırı. Harita ek 123, ölçüm `hiz.js`/`mikro.js`, test `onbellek.js`.
-- **Açık:** Yavaşlatılmış sanal telefonda ölçüldü, gerçek Samsung A'da denenmedi. `akici.js`'teki yağmur/galaksi hataları eski (telefonda o sahneler 2026-12-23'te kaldırıldı, test güncellenmedi).
+**Son güncelleme:** 2026-12-24 akşam (Toplantı telefon ayarları + hafif arka planlar)
+**Son commit:** Toplantı — telefonda ayarlar WhatsApp gibi liste (`setTel`), kar/yağmur/yıldız/kutup ışığı/kabarcık hafif motorda (`telbg.js`), sekmeler anında, telefonda buzlu cam yok. Harita ek 124.
+- **Açık:** Gerçek Samsung A'da denenmedi. `hiz.js`'te “mesaj gelir/sohbet aç” kaçan karelerinin bir kısmı sahte Firestore'un bütün listeyi yeniden göndermesinden (uygulama değil).
+**Önceki commit:** Toplantı — telefon hafif modu, satır satır güncelleme, önbellek (kök `sw.js`), sade artı menüsü (ek 123).
 **Önceki commit:** Toplantı — silerken sohbet beklemez (`HOLD`), animasyonlar kısaldı, kar/su tuvali kaydırmaya bağlı (harita ek 122). Exe siteyi açtığı için yeniden derlenmedi. Test `silme.js`, `kaydir.js`.
 - **Açık:** Gerçek exe'de ve iki gerçek kişiyle denenmedi. `akici.js`'teki 4 hata bu işten önce de vardı (telefonda sade arka plan kararından beri test eski).
 **Önceki commit:** Toplantı — gerçek Android uygulaması (`tools/toplanti-apk` → `download/Toplanti.apk`, site tarafı `android.js`; harita ek 121). Kapalıyken bildirim, tam ekran arama, bildirimden yanıt, tarayıcıda Google girişi, kendini güncelleme.
@@ -16,10 +17,7 @@
 **Önceki commit:** Toplantı — profil açıklaması + bağlantılar (`bio.js`), 17 adımlı ilk kurulum ve ayrıntılı Kişiselleştir, gerçekçi Zippo + 23 oymalı (`zippo-oyma.js`, kullanıcının 4 fotoğrafının tarzı) + 13 fantastik model (`zippo-model.js`), Yardımcı 2, kendini kuran gerçek Toplanti.exe. Sonra: kullanıcı “exe'yi indiremiyorum” dedi → dosya sağlam iniyor, tarayıcı tutuyor olmalı; `instSheet` artık “İnmediyse” adımlarını gösterir (asıl neden: kullanıcı ESKİ uygulamanın içindeydi, düğme orada gizliydi → `exeOld()` ile “Yeni sürüm”). Harita ek 120, test `ek120.js`.
 - **Açık:** Exe gerçek Windows'ta (GitHub makinesi) kuruldu/açıldı/kaldırıldı; kendini güncelleme ve simgedeki sayı orada denenmedi. İmzasız olduğu için SmartScreen sorar. İki gerçek kişiyle denenmedi.
 **Önceki commit:** Toplantı — telefonda sağa çekip yanıtlama (ek 119) ve sadeleşme (ek 118). Gerçek telefonda denenmedi.
-**Önceki commit:** Claude Göz — kamerayla göz takibi, kalibrasyon, bütün ekranda nokta (`download/ClaudeGoz.exe`). Harita `apps/claude-goz/CLAUDE.md`.
-- **Açık:** Gerçek yüz, gözlük ve gerçek Windows'ta denenmedi (sanal yüz + Wine ile ölçüldü). Kullanıcının söylediği cm değerine göre ayarlanacak.
-**Önceki commit:** Claude Klavye — boş masa klavye oluyor: eller konunca kurulur, vuruş harfe döner, kelime düzeltir. Harita `apps/claude-klavye/CLAUDE.md`. Uygulama sayısı artınca telefonda taşan Harita ve Rüzgâr arayüzleri de düzeltildi.
-- **Açık:** Gerçek masa ve gerçek kamerayla denenmedi; eşikler sanal elle ayarlandı, kullanıcının geri bildirimiyle `Taps` ayarlanacak. Tam tepeden kamera zayıf.
+
 
 - **Bekleyen (kullanıcıda):** Steam için aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (yeni `/steamx` yolu; ücretsiz CORS aracıları çöktü).
 - **Yapıldı:** Cesur/Kâğıt/Neon/Metro silindi; düzen stilleri Akış/Ray/Yüzen/Odak eklendi (uikit.css “DÜZEN STİLLERİ”).

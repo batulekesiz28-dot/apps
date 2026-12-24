@@ -431,7 +431,7 @@ const People=(()=>{
   const blkList=()=>Object.entries(blk()).map(([u,v])=>({u,n:v.n,at:v.at})).sort((a,b)=>b.at-a.at);
   function addLink(h){ST.tab='friends';lss('toplanti:tab','friends');ST.pendAdd=String(h||'').toLowerCase();ST.pa=null;history.replaceState(null,'','#');home();if(ST.user)resolveAdd()}
   async function resolveAdd(){const h=ST.pendAdd;if(!h||!ST.user)return;try{const u=await resolve(h);ST.pa={u,h}}catch(e){ST.pa={err:e.message,h}}paint()}
-  const profLink=()=>location.origin+location.pathname.replace(/index\.html$/,'')+'#ekle='+(ST.me?.h||'');
+  const profLink=()=>location.origin+location.pathname.replace(/(index|eski)\.html$/,'')+'#ekle='+(ST.me?.h||'');
 
   /* ── profil penceresi ── */
   const asc=s=>s.replace(/[çğıöşüÇĞİÖŞÜ]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',Ç:'C',Ğ:'G',İ:'I',Ö:'O',Ş:'S',Ü:'U'}[c])).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -500,7 +500,7 @@ const People=(()=>{
   function okFriends(){return[...ST.friends].filter(([,v])=>v.s==='ok').map(([u])=>u).sort((a,b)=>(nameOf(a)||'').localeCompare(nameOf(b)||'','tr'))}
   /* grubu kur (Yeni grup penceresi + yardımcı aynı yolu kullanır) */
   async function makeGroup({n='',sel=[],pass='',pic=''}){const c=newCode();Chat.track(c);Chat.claimOwn?.(c);if(n)Chat.setName(c,n.slice(0,60));if(pic)Chat.setPic(c,pic);if(pass)try{await Chat.lockSet(c,pass)}catch(e){console.warn('kilit',e);toast('Şifre konamadı — grup bilgisinden tekrar dene')}
-    sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+(n||'Yeni grup'),null,{k:'inv',c}));go('sohbet='+c);const lk=location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
+    sel.forEach(u=>Chat.send(dmKey(u),'Gruba davet: '+(n||'Yeni grup'),null,{k:'inv',c}));go('sohbet='+c);const lk=location.origin+location.pathname.replace(/(index|eski)\.html$/,'')+'#sohbet='+c;
     if(pass){toast(`Şifreli grup kuruldu${sel.length?` · ${sel.length} kişiye davet gitti`:''} — şifreyi onlara sen söyle`,'Şifreyi kopyala',()=>navigator.clipboard?.writeText(pass).then(()=>toast('Şifre kopyalandı'),()=>{}));return c}
     navigator.clipboard?.writeText(lk).then(()=>toast(sel.length?`Grup kuruldu · ${sel.length} kişiye davet gitti · bağlantı kopyalandı`:'Grup kuruldu · bağlantı kopyalandı — gönder, katılsınlar'),()=>toast('Grup kuruldu'));return c}
   function groupSheet(code){const add=!!code,fl=okFriends();$('.sh-bg')?.remove();const bg=document.createElement('div');bg.className='sh-bg';

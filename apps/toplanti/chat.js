@@ -454,7 +454,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const RSV=[['✅','Katılıyorum'],['🤔','Belki'],['❌','Gelemem']];
   function planOf(t){if(typeof t!=='string'||t[0]!=='\u2065')return null;const l=t.slice(1).split('\n'),z=/^⏱(\d{12,14})(?:\|([A-Z0-9]{6}))?$/.exec(l[l.length-1]||'');if(!z)return null;
     const ti=(l[0]||'').replace(/^📅\s*/,'').trim(),no=(l.find(x=>x.startsWith('📝 '))||'').slice(3).trim(),en=/^🏁(\d{12,14})$/m.exec(t),rm=/^🔔(\d{1,4})$/m.exec(t);return ti?{ti,at:+z[1],c:z[2]||'',no,end:en&&+en[1]>+z[1]?+en[1]:0,rm:rm?+rm[1]:10}:null}
-  const site=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+  const site=()=>location.origin+location.pathname.replace(/(index|eski)\.html$/,'');
   const plWhen=at=>new Date(at).toLocaleDateString('tr',{weekday:'long',day:'numeric',month:'long'})+' · '+hm(at);
   function plRel(at){const d=at-Date.now(),a=Math.abs(d),m=Math.round(a/60e3),h=Math.round(a/3600e3),g=Math.round(a/864e5);
     if(d>0)return m<60?m+' dk sonra':h<24?h+' saat sonra':g===1?'yarın':g+' gün sonra';if(a<2*3600e3)return'şimdi';return'geçti'}
@@ -2092,7 +2092,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* sohbet listesi satırı için özet (People kenar çubuğu çizer) */
   function peek(k){const s=room(k),hd=vnOf(s).length?hidOf(k):null,l=hd?list(s).filter(m=>!hd.has(m.id)):list(s),m=l[l.length-1];
     return{key:k,title:titleOf(s),last:m||null,at:m?.at||roomOf(k)?.at||0,unread:unread(k),pre:lkShut(s)?'🔒 Şifreli grup · dokun, şifreyi gir':m?`${mine(m.u)?'Sen: ':!isDM(k)&&names(s).length>1?nameOf(m)+': ':''}${preview(m)}`:'',people:people(s),loaded:s.loaded,lock:!!lkOf(s),shut:lkShut(s),typing:(()=>{/* yazanların adları (grupta listede “Ali yazıyor…” görünsün); kimse yoksa false */const t=[...s.ty].filter(([,t])=>Date.now()-t<6000).map(([u])=>tyName(s,u).split(' ')[0]);return t.length?t:false})()}}
-  const chatLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#sohbet='+c;
+  const chatLink=c=>location.origin+location.pathname.replace(/(index|eski)\.html$/,'')+'#sohbet='+c;
 
   const ptAt=(x,y)=>({getBoundingClientRect:()=>new DOMRect(x,y,0,0)});
   /* profil kartından atma (2026-12-13, kullanıcı: “yeni geleni atamıyorum, at seçeneği yok, profili yok”) */

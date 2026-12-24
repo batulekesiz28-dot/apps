@@ -68,5 +68,5 @@ async function tpSayfa(e,key){const c=await caches.open(TPC),h=await c.match(key
   if(!h)return ag;e.waitUntil(ag.catch(()=>{}));
   return Promise.race([ag.then(r=>r.ok||r.type==='opaqueredirect'?r:h.clone(),()=>h.clone()),tpWait(700).then(()=>h.clone())])}
 self.addEventListener('fetch',e=>{if(!TPON||e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;
-  if(e.request.mode==='navigate'){if(/\/apps\/toplanti\/(index\.html)?$/.test(u.pathname))e.respondWith(tpSayfa(e,tpApp()));return}
+  if(e.request.mode==='navigate'){if(/\/apps\/toplanti\/(index\.html)?$/.test(u.pathname))e.respondWith(tpSayfa(e,tpApp()));else if(/\/apps\/toplanti\/eski\.html$/.test(u.pathname))e.respondWith(tpSayfa(e,tpApp()+'eski.html'));/* eski telefon sürümü */return}
   if(/\.(js|css|woff2)$/.test(u.pathname)&&/[?&]v=/.test(u.search)&&/\/apps\/toplanti\//.test(e.request.referrer||'')&&!e.request.headers.has('range')&&!/^(reload|no-store)$/.test(e.request.cache))e.respondWith(tpDosya(e))});

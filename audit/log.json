@@ -14647,5 +14647,25 @@
     "text": "Gerçek bir iPhone’da ve gerçek eski bir telefonda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T01:00:00+03:00",
+  "change": "Toplantı’da bilgisayarda da fareyle bir mesajı sağa ya da sola çekince yanıtlıyorsun. Sohbetin en altında boş yere basılı tutup yukarı kaydırınca geçici sohbet açılıyor, aynı hareketle kapanıyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Çekerek yanıtlama ve geçici sohbeti çekerek açma sadece telefonda vardı.",
+    "fix": "Aynı hareketler fareyle de çalışıyor. Yazı seçmek için kısa süre basılı tutup sürükle ya da çift tıkla."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Kurulu Windows uygulamasında ayrıca denenmedi; tarayıcıda gerçek fare hareketleriyle denendi."
+   }
+  ]
  }
 ]

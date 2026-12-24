@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.01',d:'25 Aralık 2026',t:'🖱️ Fareyle de çek',items:[
+      ['↩️','Çekerek yanıtla','Bilgisayarda bir mesajı fareyle sağa ya da sola çek; ok renklenince bırak. Kendi mesajlarında da olur.'],
+      ['👻','Yukarı çek, geçici sohbet','Sohbetin en altındayken boş bir yere basılı tut, yukarı kaydır, halka dolunca bırak. Aynı hareket kapatır.'],
+      ['✍️','Yazı seçmek','Yazının üstünde kısa süre basılı tutup sürükle ya da çift tıkla.']]},
     {v:'2026.12.24.11',d:'24 Aralık 2026',t:'📱 Eski telefonlarda da açılıyor',items:[
       ['👴','Eski telefonlar','Tarayıcısı yıllardır güncellenmeyen telefonlarda da mesajlaşma, ayarlar ve görüşme çalışıyor. Bir şey seçmene gerek yok, telefonuna göre kendi ayarlanır.'],
       ['⚡','Beklemeden açılış','Dokunduğun anda ekran geliyor, boş ekran yok. Yavaş internette fark çok büyük.'],

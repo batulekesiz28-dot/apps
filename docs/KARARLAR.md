@@ -33,7 +33,7 @@
 
 **Toplantı önbelleği (2026-12-24):** “Önbellek yok” kuralı hub ve öbür uygulamalarda sürer; Toplantı'nın sürümlü dosyaları telefonda saklanır, sayfa yine önce ağdan gelir.
 
-**Toplantı sağa çekip yanıtlama (2026-12-23d):** Telefonda her mesaj (kendi mesajın da) sağa çekilince yanıtlanır, WhatsApp gibi. Basılı tutma menüsündeki “Yanıtla” da durur.
+**Toplantı sağa çekip yanıtlama (2026-12-23d):** Telefonda her mesaj (kendi mesajın da) sağa çekilince yanıtlanır, WhatsApp gibi. Basılı tutma menüsündeki “Yanıtla” da durur. **Bilgisayarda (2026-12-25, kullanıcı: “mouse’umla sağ ya da sol tarafa çekebileyim, ghost için yukarı basılı tutup kaydırabileyim”):** fareyle iki yöne de çekilir; yazının üstünde hızlı çekmek = yanıt, ~0,3 sn bekleyip sürüklemek, çift tık ya da Shift = yazı seçmek. Geçici sohbet en alttayken yazı olmayan bir yerden yukarı çekilerek açılır/kapanır (yazının üstünden başlamaz: kapatmak mesajları siler).
 
 **Toplantı telefonda sade arka plan (2026-12-23c, kullanıcı: “hareketli arka planları kaldır, sadece basit kar ve sade kutup ışığı kalsın; kaldırılanları kırmızı yap, altına telefonda kullanılamaz yaz; basılı tutup çekmeyi kaldır; isimler tam sığsın”):** (2026-12-24b: liste genişledi — üstteki “ayarlar ve arka planlar” kararı.) Kendi fotoğrafın telefonda durur, oynamaz; çalışmayanlar kırmızı, seçilemez. Bilgisayardaki seçim bozulmaz. Telefonda arka plana dokunma/basılı tutma etkisi yok. Adlar üç noktayla kesilmez: önce küçülür, sonra iki satır.
 
@@ -138,7 +138,7 @@
 
 **Toplantı uzay çekimi sadece basılı tutunca (2026-12-21, kullanıcı: “basmadan içe çekilme olmasın, sadece biri bastığında; ucu daha fazla uzasın”):** Evren sahnelerinde boşta balonlar hiç çekilmez. Boş bir yere basılı tutunca çekim ~2 saniyede zirveye çıkar: balon kara deliğe/çekirdeğe kayar, yakın ucu belirgin şekilde uzar (yaklaşık 95 px'e kadar), galakside spiral yönünde kıvrılır. Bırakınca hepsi yumuşakça yerine döner. (Önceki kararın boşta hafif çekim kısmının yerine geçer.)
 
-**Toplantı geçici sohbet = Instagram (2026-12-22, kullanıcı: “geçici sohbet Instagram'daki gibi olacak, kapatınca yazıların hepsi yok olacak”; ek 110'daki “görülen mesajlar çıkınca silinir” kuralının yerine):** Açıkken ayrı, boş, karanlık bir ekran gelir; eski mesajlar görünmez. Kapatınca (kim kapatırsa) o sırada yazılanların HEPSİ, görülmüş olsun olmasın, iki tarafta da yok olur ve eski sohbet geri gelir. Açık bırakıp çıkınca kendi yazdıkların ve okudukların sende kaybolur; karşı taraf görmediklerini görene kadar okuyabilir. Telefonda en alttan yukarı çekerek açılır/kapanır.
+**Toplantı geçici sohbet = Instagram (2026-12-22, kullanıcı: “geçici sohbet Instagram'daki gibi olacak, kapatınca yazıların hepsi yok olacak”; ek 110'daki “görülen mesajlar çıkınca silinir” kuralının yerine):** Açıkken ayrı, boş, karanlık bir ekran gelir; eski mesajlar görünmez. Kapatınca (kim kapatırsa) o sırada yazılanların HEPSİ, görülmüş olsun olmasın, iki tarafta da yok olur ve eski sohbet geri gelir. Açık bırakıp çıkınca kendi yazdıkların ve okudukların sende kaybolur; karşı taraf görmediklerini görene kadar okuyabilir. Telefonda en alttan yukarı çekerek, bilgisayarda aynı hareketi fareyle yaparak açılır/kapanır.
 
 **Toplantı Zippo boyu (2026-12-22, kullanıcı: “zipponun boyutunu küçült, daha ortadan yaksın”):** Çakmak küçük (~40 px), her zaman balonun ortasından yaklaşır; ateş balonun ortasında delik açıp dışarı yayılır.
 

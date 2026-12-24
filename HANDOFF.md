@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-24 gece (Toplantı: telefon — eski tarayıcılar, anında açılış)
-**Son commit:** Toplantı — eski telefon sürümü (kaynaktan üretilir), anında ilk görüntü, az kullanılan parçalar telefonda sonra yüklenir. Harita ek 133, test `eski.js`, `eski-gorusme.js`, `eski-fark.js`, `ilk.js`.
+**Son güncelleme:** 2026-12-25 gece (Toplantı: fareyle çekip yanıtla, yukarı çekip geçici sohbet)
+**Son commit:** Toplantı — bilgisayarda fareyle çekme (`fareCek`). Harita ek 134, test `fare.js`.
+- **Açık:** Kullanıcının kendi exe’sinde denenmedi (exe canlı siteyi açar, güncelleme gerekmez).
+**Önceki commit:** Toplantı — eski telefon sürümü (kaynaktan üretilir), anında ilk görüntü, az kullanılan parçalar telefonda sonra yüklenir. Harita ek 133, test `eski.js`, `eski-gorusme.js`, `eski-fark.js`, `ilk.js`.
 - **⚠️ Kural:** `apps/toplanti/` içinde bir şey değişince `node tools/toplanti-eski/derle.js` çalıştır, çıktıyı da commit'le.
 - **Açık:** iPhone/Safari'de ve gerçek eski telefonda denenmedi (Chrome 68, 71, 75, 80, 95, 106 gerçek tarayıcıyla denendi).
 **Önceki commit:** Toplantı — kendi arayüzün 4: “Ekle” (serbest parçalar), sohbet penceresi, 7 hazır tasarım (`parca.js`). Harita ek 132, test `ek124.js parca`.

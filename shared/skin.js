@@ -54,7 +54,7 @@
   try{new MutationObserver(function(){look()}).observe(root,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
   // ipucu: yalnızca simgesi olan düğmenin aria-label'ı fareyle üstüne gelince title olur (tek dinleyici, bütün uygulamalar)
   document.documentElement.setAttribute('data-autotip','');
-  document.addEventListener('pointerover',function(e){var b=e.target&&e.target.closest&&e.target.closest('button[aria-label],a[aria-label],[role=button][aria-label]');
+  document.addEventListener('pointerover',function(e){if(e.pointerType==='touch')return;/* parmakta “üstüne gelme” yok; innerText her dokunuşta yerleşimi baştan hesaplatıyordu */var b=e.target&&e.target.closest&&e.target.closest('button[aria-label],a[aria-label],[role=button][aria-label]');
     if(b&&!b.title&&!b.closest('[title]')&&!(b.innerText||'').replace(/[^\p{L}\p{N}]/gu,''))b.title=b.getAttribute('aria-label')},{passive:true});
   addEventListener('storage',function(e){if(e.key==='appshell:theme'||e.key==='appshell:motion'||e.key==='notlar:theme'||e.key==='appshell:look'||e.key==='appshell:a11y')apply()});
 })();

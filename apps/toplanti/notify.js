@@ -7,11 +7,15 @@ const Bil=(()=>{
   const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
   const AND=typeof And!=='undefined'?And:null; /* Android uygulaması (android.js) */
   const cfg=()=>({on:true,vol:.7,...get('toplanti:snd',{})});
-  let AC=null;const ac=()=>{if(!AC)try{AC=new AudioContext({latencyHint:'interactive'})}catch{return null}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC};
+  let AC=null,uyku=0,uyT=0;const DROID=/Android/i.test(navigator.userAgent);
+  const ac=()=>{if(!AC)try{AC=new AudioContext({latencyHint:DROID?'balanced':'interactive'})}catch{return null}if(AC.state==='suspended')AC.resume().catch(()=>{});
+    /* Android'de ses motoru 7 sn sessizlikte uyur (sürekli çalışması telefonu yoruyor ve ısıtıyordu); yeni ses gelince kendiliğinden uyanır */
+    if(DROID){uyku=0;clearTimeout(uyT);uyT=setTimeout(()=>{if(AC.state==='running'){uyku=1;AC.suspend().catch(()=>{})}},7e3)}return AC};
   /* tarayıcı sesi ancak bir dokunuştan sonra açar: ilk dokunuş/tuşta ses motoru hazırlanır ve açık kalır → sekme arkadayken de ses gelir */
-  const unlock=()=>{const c=ac();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();g.gain.value=0;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.02)}catch{}};
+  /* (2026-12-24) eskiden HER dokunuşta yeni ses düğümü kuruluyordu → açıksa dokunma; Android'de ilk dokunuşun hareketi bitince bir kez açılır */
+  const unlock=e=>{if(AC&&(AC.state==='running'||uyku))return;if(DROID&&e){clearTimeout(unlock.t);unlock.t=setTimeout(unlock,380);return}const c=ac();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();g.gain.value=0;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.02)}catch{}};
   for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,unlock,{capture:true,passive:true});
-  const audible=()=>AC?.state==='running';
+  const audible=()=>AC?.state==='running'||!!uyku;
   /* tek nota: ana ton + yumuşak üst ses (marimba: 4x, çan: 2.76x), kısa vuruş, uzun sönüm, alçak geçiren süzgeç */
   function note(c,out,f,t,d,g,kind){const o=c.createOscillator(),o2=c.createOscillator(),a=c.createGain(),a2=c.createGain();
     o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*(kind==='bell'?2.76:4);
@@ -33,7 +37,7 @@ const Bil=(()=>{
     const out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;out.gain.value=.55*c0.vol;out.connect(lp).connect(c.destination);
     const t0=c.currentTime+.02;l.forEach(([f,t,d,g,kind])=>note(c,out,f,t0+t,d,g,kind));setTimeout(()=>{try{out.disconnect();lp.disconnect()}catch{}},2500)}
   /* Zippo (2026-12-21, silmede yakma): kapak açılış “çınn”, çakmak taşı + alev “fuf”, kapanış “tak”. Dosya yok, gürültü + metal tınısı sentezi. */
-  function zippo(k){const c0=cfg();if(!c0.on)return;const c=ac();if(!c||c.state!=='running')return;const t=c.currentTime+.01,out=c.createGain();out.gain.value=.5*c0.vol;out.connect(c.destination);
+  function zippo(k){const c0=cfg();if(!c0.on)return;const uy=uyku,c=ac();if(!c||c.state!=='running'&&!uy)return;const t=c.currentTime+.01,out=c.createGain();out.gain.value=.5*c0.vol;out.connect(c.destination);
     const nz=(d,f,q,g,t0,a=.002,type='bandpass')=>{const n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
       const s=c.createBufferSource(),bf=c.createBiquadFilter(),gn=c.createGain();s.buffer=b;bf.type=type;bf.frequency.value=f;bf.Q.value=q;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(g,t0+a);gn.gain.exponentialRampToValueAtTime(.0005,t0+d);s.connect(bf).connect(gn).connect(out);s.start(t0);s.stop(t0+d+.02)};
     const ping=(f,d,g,t0)=>{const o=c.createOscillator(),gn=c.createGain();o.frequency.value=f;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(g,t0+.003);gn.gain.exponentialRampToValueAtTime(.0004,t0+d);o.connect(gn).connect(out);o.start(t0);o.stop(t0+d+.02)};

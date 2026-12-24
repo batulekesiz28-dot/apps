@@ -1,5 +1,5 @@
 // Mesaj silinince üstündekilerin inişi: dümdüz mü (yan/ters hareket yok), hava balonu var mı, sonunda iz kalıyor mu
-// + yağmur/kar açıkken balonun üstündeki su/kar inerken ve indikten sonra balonla birlikte mi (havada asılı kalmasın)
+// + yağmur/kar açıkken balonun üstündeki su/kar inerken ve indikten sonra balonla birlikte mi (havada asılı kalmasın; sadece bilgisayar — telefona balon fiziği inmez)
 // node audit/tp-test/inis.js [tel] [--png=dosya] [--sahne=yagmur|kar]   (varsayılan ikisi de)
 const {chromium}=require('playwright');const FF=require('./fakefs.js');const tel=process.argv[2]==='tel',png=(process.argv.find(x=>x.startsWith('--png='))||'').slice(6);
 const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'};let bad=0;const ok=(n,v,x='')=>{console.log((v?'✓ ':'✗ ')+n,x);if(!v)bad++};
@@ -13,7 +13,8 @@ const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',nam
   while(!bitti&&performance.now()-t0<3000){await new Promise(requestAnimationFrame);const c=e.getBoundingClientRect();q.push([c.left,c.top]);air=Math.max(air,document.querySelectorAll('.ch-air').length)}
   let ters=0,yan=0;for(let i=1;i<q.length;i++){if(q[i][1]<q[i-1][1]-.6)ters++;if(Math.abs(q[i][0]-q[0][0])>.6)yan++}return{ms:Math.round(bitti),yol:Math.round(q[q.length-1][1]-q[0][1]),ters,yan,air,kalan:document.querySelectorAll('.ch-air').length,kare:q.length}});
  ok('aşağı indi',r.yol>20,JSON.stringify(r));ok('sekme / yana sallanma yok',!r.ters&&!r.yan);ok('hava balonu var',r.air>0,r.air);ok('iz kalmadı',!r.kalan);ok('kısa sürdü (<0,8 sn)',r.ms&&r.ms<800,r.ms+' ms');
- for(const an of sahne?[sahne]:['yagmur','kar']){await p.evaluate(an=>Look.set({anim:an}),an);await p.waitForTimeout(2200);
+ if(tel)ok('telefonda balon fiziği inmiyor',await p.evaluate(()=>typeof BubFX==='undefined'));
+ for(const an of tel?[]:sahne?[sahne]:['yagmur','kar']){await p.evaluate(an=>Look.set({anim:an}),an);await p.waitForTimeout(2200);
   for(const [sil,at,png2] of an==='yagmur'?[['m020',0,png&&png.replace('.png','-su.png')],['m023',400,'']]:[['m021',0,png&&png.replace('.png','-kar.png')]]){
   const f=await p.evaluate(async([sil,at])=>{const L=document.querySelector('.ch-list'),row=L.querySelector(`[data-id=${sil}]`).closest('.ch-m');for(const m of L.querySelectorAll('.ch-m')){const s=BubFX._s(m.dataset.id);if(s)s.wet=1}await new Promise(r=>setTimeout(r,at));let en=0,n=0,son=0,yol=0,bitti=0;const t0=performance.now(),kont=()=>{let mx=0;for(const m of L.querySelectorAll('.ch-m[data-id]')){const s=BubFX._s(m.dataset.id),b=m.querySelector('.ch-bw>.ch-b');if(!s?.lb||!b||s.lb.b!==b||!b.offsetWidth)continue;const r=b.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)continue;mx=Math.max(mx,Math.abs(s.lb.t+s.y-r.top))}return mx};
    DraftFX.fall(L,[row],()=>bitti=performance.now());window.__f=1;while(performance.now()-t0<1500){await new Promise(requestAnimationFrame);await 0;const k=kont();n++;if(!bitti)en=Math.max(en,k);else son=Math.max(son,k)}return{en:+en.toFixed(1),son:+son.toFixed(1),n}},[sil,at]);

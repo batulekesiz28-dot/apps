@@ -14695,5 +14695,89 @@
     "fix": "Fare hareketleri geri alındı."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T01:31:00+03:00",
+  "change": "Toplantı telefonda baştan düzenlendi: altta dört sekme var (Sohbetler, Aramalar, Arkadaşlar, Ayarlar), bilgisayardaki her özelliğin telefonda da yeri var, sohbet yandan kayarak açılıyor. Galaksi, yağmur ve kar dahil bütün arka planlar telefonda da çalışıyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Yenilikler, Yardımcı, Kaydedilenler, Favori videolar, Fragman, Yıl özeti ve Arka planı izle telefonda hiçbir yerde yoktu.",
+    "fix": "Hepsi Ayarlar listesinde birer satır oldu, arama kutusundan da bulunuyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda görüşme işleri (kodla katıl, planla, bağlantı al, son aramalar) dağınıktı ya da yoktu.",
+    "fix": "Yeni Aramalar sekmesinde toplandı: üstte dört kısayol, altında planlar ve son aramalar."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Arka planların çoğu telefonda kapalıydı.",
+    "fix": "Hepsi telefon için baştan yazıldı ve ekran kartında ayrı çiziliyor. Telefon yorulursa kendini kısıyor, sohbeti yavaşlatmıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Sohbet açılırken ve sekme değişirken ekran pat diye değişiyordu.",
+    "fix": "Sohbet yandan kayarak açılıp kapanıyor, sekmeler hazır bekliyor, yeni mesaj yumuşakça yerine oturuyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yavaş telefonda liste geç geliyor, dokununca takılıyordu.",
+    "fix": "Altı kat yavaşlatılmış denemede liste 2,1 saniye yerine 1,6 saniyede geldi, takılma süresi yarıya yakın azaldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İlk mesaj silmede çakmak gelirken telefon çeyrek saniye donuyordu, Zippo ayar sayfası da takılıyordu.",
+    "fix": "Çakmak sohbet açılınca arkada hazırlanıyor; ikisinde de donma kalmadı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yenilikler penceresi yavaş telefonda yarım saniye geç açılıyordu.",
+    "fix": "Önce son sürümler geliyor, eskiler kaydırdıkça yükleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Uzun adlar ekran döndürülünce kesik kalıyordu.",
+    "fix": "Ad yeniden ölçülüyor, önce küçülüyor, sonra iki satıra iniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek bir telefonda ve iPhone’da denenmedi; denemeler yavaşlatılmış tarayıcıda yapıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Aşırı yavaş telefonda ilk açılan sohbet, animasyon yüzünden eskisinden saniyenin onda biri kadar geç görünüyor."
+   }
+  ]
  }
 ]

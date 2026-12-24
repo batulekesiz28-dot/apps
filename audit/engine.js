@@ -154,7 +154,9 @@ function run(doc,opt={}){
   const ghost=allCtrls.filter(e=>{const r=R(e);if(r.width<4||r.height<4||!inViewish(e,win))return false;const cs=win.getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||cs.pointerEvents==='none')return false;
     let p=e;while(p&&p.nodeType===1){const s=win.getComputedStyle(p);if(s.pointerEvents==='none'||s.display==='none'||p.hidden)return false;p=p.parentElement}// saydam yerel seçici/dosya kutusu görünür bir hapın üstüne serilmişse (bilinen desen) sorun değil
     if(e.matches('select,input')&&e.parentElement&&opacityChain(e.parentElement,win)>.5)return false;
-    return opacityChain(e,win)<.08});
+    if(opacityChain(e,win)>=.08)return false;
+    // dokunma gerçekten ona mı gidiyor: üstünde başka katman olan (sırasını bekleyen sekme gibi) saydam öğeye basılamaz
+    const h=doc.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h?h===e||e.contains(h):!e.closest('[aria-hidden=true]')});
   // bilgisayarda “üstüne gelince görünen ikincil iş” kabul edilir (not), telefonda parmak üstüne gelemez → uyarı
   // bilgisayarda satır üstüne gelince çıkan ikincil işler (Notion deseni) not; ÖNEMLİ iş gizliyse uyarı (kullanıcı “Güncelle”yi bulamamıştı)
   const vital=e=>/pri|solid|primary|cta|is-ca/.test(e.className||'')||/güncelle|kaydet|gönder|onayla|giriş|kur\b|indir|yükle|başlat/i.test(nameOf(e)||e.textContent||'');

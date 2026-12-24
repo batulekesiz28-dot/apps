@@ -12,7 +12,7 @@
 .sb-ti b{font-size:17px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-ti small{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-ib{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--ink2);transition:background .15s,color .15s}
-.sb-ib:hover{background:var(--sf);color:var(--ink)}.sb-ib svg.i{width:20px;height:20px}
+.sb-ib:hover{background:var(--sf);color:var(--ink)}.sb-ib svg{width:20px;height:20px}
 .sb-acts{flex:none;display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:2px 14px 10px}
 .sb-acts .btn{height:44px;padding:0 12px;font-size:14.5px;border-radius:13px}.sb-acts svg.i{width:19px;height:19px}
 .sb-join{flex:none;padding:0 14px 6px}.sb-join .in{height:44px}.sb-join .btn{height:44px;padding:0 16px}.sb-join .msg{margin-top:6px;min-height:0}
@@ -100,9 +100,10 @@ svg.i.gg{stroke:none;width:20px;height:20px}
 .shell{overflow:hidden}.sb{transition:margin-left .36s var(--spring)}.shell.sbx .sb{margin-left:-369px}
 @media (min-width:761px){.sb-set,.sb-acts{display:none}} /* masaüstünde Yeni toplantı / Katıl ana ekranda — kenarda tekrarı kalabalık yapıyordu */
 @media (prefers-reduced-motion:reduce){.sb{transition:none}}html[data-motion=off] .sb{transition:none}
-.wi-l{margin-top:14px;display:grid;gap:10px}.wi-l .btn.pri{height:44px}
+.wi-l{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.wi-l .btn.pri{height:44px}
 .wi-u{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:12px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line)}
 .wi-u span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.alt .wj{display:grid;gap:12px;margin-top:12px}.alt .wj .in{height:52px;border-radius:14px;font-size:17px}.alt .wj .msg{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}.alt .btn.pri{width:100%;height:50px;font-size:16px}
 .wi-l .hint{margin:0}.wi-l .hint b{color:var(--ink);letter-spacing:.1em}
 
 /* profil penceresi */
@@ -151,13 +152,17 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 /* masaüstünde geri düğmesi gereksiz (liste solda duruyor) */
 @media (min-width:761px){.shell .ch-bk{display:none}}
 @media (max-width:760px){
-  /* sohbet açılınca liste silinmez, altında donuk bekler (content-visibility) → geri dönünce yeniden dizilmez, kaydığı yer kalır */
-  .sb{width:100%;border:0}.shell.open .sb{position:absolute;inset:0;visibility:hidden;content-visibility:hidden;pointer-events:none}.shell:not(.open) .pane{display:none}
+  /* sohbet açılınca liste silinmez, altında bekler → geri dönünce yeniden dizilmez, kaydığı yer kalır */
+  .sb{width:100%;border:0}.shell:not(.open) .pane{display:none}
+  /* sohbet / sayfa açıkken liste altta HAZIR bekler: opacity 0 = ekran kartı onu hiç çizmez, ama yerleşimi durur → geri dönüş anında.
+     (visibility / content-visibility / pointer-events ile gizlemek dönüşte 40 satırın stilini baştan hesaplatıyordu: zayıf telefonda ~80 ms.) Dokunuşu üstteki ekran alır. */
+  .shell.open>.sb{position:absolute;inset:0;opacity:0;z-index:0}.shell.open>.pane{position:relative;z-index:2}
+  html:not(.lk-anim) .shell.gc>.pane{background:var(--bg);box-shadow:-10px 0 26px rgba(0,0,0,.28)}
   .sb-ok,.sb-tx{height:40px}.sb-ib{width:44px;height:44px}
   /* hafif kip: dalga yerine anında koyulaşma (tarayıcı kendi yapar, kaydırırken tetiklenmez) */
   html .sb-r:active{background:var(--sf2)}
   /* ekranda olmayan satırın içi hesaplanmaz/çizilmez (satır boyu sabit → kaydırma zıplamaz) */
-  .sb-l>.sb-r{content-visibility:auto;contain-intrinsic-size:auto 48px} /* iç boy: 48 + dolgu 18 = 66 */
+  .sb-l>.sb-r{content-visibility:auto;contain-intrinsic-size:auto 52px} /* iç boy: 52 + dolgu 20 = 72 */
 }
 
 /* hareket: sekme vurgusu, düğmeler */
@@ -197,15 +202,17 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 .pz-e{margin-top:18px;padding:18px;border-radius:16px;background:var(--sf)}.pz-e>b{font-size:15px}.pz-e p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}.pz-e p b{color:var(--ink)}
 .pz-a{display:flex;gap:8px;margin-top:14px}.pz-a .btn{text-decoration:none}
 @media (max-width:760px){.st-p.tel{display:block;overflow:auto;padding:0;overscroll-behavior:contain}
-  .st-p.tel .st-c{overflow:visible;max-width:none;padding:0 16px calc(24px + env(safe-area-inset-bottom))}}
+  .st-p.tel .st-c{overflow:visible;max-width:none;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+  /* ayar sayfaları telefonda: bölüm çizgisi yok (boşluk ayırır), yazılar okunur boyda */
+  .st-p.tel .sh-b :is(.bl-v,.opt,.bl-nt,.st-advd){border-color:transparent}.st-p.tel .sh-b :is(.hint,.opt small,.bl-r){font-size:14px;line-height:1.45}.st-p.tel .sh-b :is(.lb,.opt b){font-size:15px}}
 /* 📱 telefonda ayarlar listesi (index.html stEv/stKis): simge + ad + tek satır açıklama; kart, sekme şeridi yok */
 .st-ev{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
-html[class] .st-ev .st-q.in{display:block;width:calc(100% - 32px);height:44px;margin:4px 16px 8px;padding:0 16px;font-size:15px;border-radius:22px;background:var(--sf);border-color:transparent}
+:is(.st-ev,.sb-l) .st-q.st-q.in{display:block;width:calc(100% - 32px);height:44px;margin:4px 16px 8px;padding:0 16px;font-size:15px;border-radius:22px;background:var(--sf);border-color:transparent}
 .st-li{display:flex;flex-direction:column}.st-li [hidden]{display:none!important}
 .st-li hr{flex:none;width:auto;height:1px;margin:8px 0 8px 60px;border:0;background:var(--line)}
 .st-r{display:flex;align-items:center;gap:20px;width:100%;min-height:64px;padding:8px 20px;color:var(--ink);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .st-r>svg.i{flex:none;width:22px;height:22px;color:var(--ink2)}.st-r>span{display:grid;gap:1px;min-width:0}
-.st-r b{font-size:16px;font-weight:500}.st-r small{font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.st-r b{font-size:16.5px;font-weight:500}.st-r small{font-size:14px;line-height:1.35;color:var(--ink2)}
 .st-r:active{background:var(--sf2)}.st-r:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
 .st-ben{gap:16px;min-height:84px;padding:8px 16px}.st-ben .ava{width:60px;height:60px;flex:none;font-size:22px}.st-ben b{font-size:18px;font-weight:600}
 .st-li .st-q0{margin:24px 20px;text-align:center;font-size:14px}
@@ -282,8 +289,6 @@ html[data-motion=off] .tt-h{transition:none}
 .hm-cal small{width:100%;text-align:center;background:#E5484D;color:#fff;font:700 9px/14px system-ui;text-transform:uppercase}.hm-cal b{font-size:18px;line-height:30px}
 .pm-h{display:block;padding:8px 12px 6px;font-size:12.5px;font-weight:600;color:var(--ink3)}
 .hm-up+.hm-h,.hm-up+#hmr{margin-top:28px}
-.sb-up{padding:4px 4px 10px;margin-bottom:6px;border-bottom:1px solid var(--line,rgba(255,255,255,.08))}.sb-up .hm-h{margin:6px 8px 4px;font-size:12.5px}.sb-up .hm-gap{display:none}
-.sb-up .hm-r{padding:8px}
 .tt .tt-n{font-size:12px}
 /* kenar çubuğu alt şeridi (Discord gibi): ben + ayarlar (2026-12-10) */
 .sb-ft{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2,var(--bg))}
@@ -446,43 +451,75 @@ html.ray .sb:not(.ryw) .sb-h>.sb-ib+.sb-ib{margin-left:0}
 @media (prefers-reduced-motion:reduce){.st-n.mo .st-mo~button{animation:none}}
 .st-adv{margin:26px 0 4px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
 
-/* 📱 Telefon: WhatsApp/Telegram düzeni (2026-12-13, kullanıcı: “telefon arayüzü WhatsApp'a, Telegram'a benzesin, daha sade”).
-   Üstte sadece profil · başlık · +, altında arama ve süzgeç çipleri, en altta 3 sekmeli çubuk (Sohbetler · Arkadaşlar · Ayarlar), sağ altta yüzen “Yeni toplantı”.
-   Kalkanlar (telefonda): büyük Yeni toplantı/Katıl satırı (→ yüzen düğme + “+ › Kodla katıl”), üst sekmeler (Gruplar zaten çip), başlıktaki ev/ayar simgeleri (→ alt çubuk). */
+/* 📱 Telefon: WhatsApp / Telegram düzeni (2026-12-13; 2026-12-25 dört sekme + büyük, kolay okunan yazı).
+   Üstte bölümün adı · Yenilikler · profil; Sohbetler'de arama + süzgeç çipleri; altta dört sekme (Sohbetler · Aramalar · Arkadaşlar · Ayarlar).
+   Yüzen düğme sadece Sohbetler'de: yeni grup / arkadaş / toplu mesaj / kod. Liste aşağı kayarken çekilir, yukarı kayarken döner (people.js kapOf).
+   .sb[data-sek] = açık sekme (chats | calls | friends | set). Hareketlerin hepsi transform + opacity → ekran kartında, takılmaz. */
 .sb-fab,.sb-bn{display:none}
 @media (max-width:760px){
   .sb{position:relative}
-  .sb-acts,.sb-tabs,.sb-h [data-p=home],.sb-h .sb-set{display:none}
-  .sb-bn{display:flex;flex:none;gap:2px;border-top:1px solid var(--line);background:var(--bg2,var(--bg));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  .sb-bn button{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;padding:0;background:none;border:0;border-radius:16px;color:var(--ink2);font:inherit;font-size:12px;font-weight:500;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
-  .sb-bn svg.i{width:24px;height:24px;padding:3px 18px;box-sizing:content-box;border-radius:99px;transition:background-color .2s,color .2s}
-  .sb-bn button[aria-pressed=true]{color:var(--ink);font-weight:650}
-  .sb-bn button[aria-pressed=true] svg.i{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
-  .sb-bn button:active svg.i{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  /* başlık */
+  .sb-h{gap:0;min-height:56px;padding:calc(6px + env(safe-area-inset-top)) 8px 2px 18px}
+  .sb-h .sb-ti{margin:0;padding:0;background:none;align-items:flex-start}.sb-h .sb-ti b{max-width:100%;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .sb-h .sb-me{width:44px;height:44px;background:none}.sb-h .sb-me .ava{width:34px;font-size:14px}.sb-h .sb-me .sb-on{right:3px;bottom:3px}
+  .sb-yn{border-radius:50%}.sb-yn svg.i{width:23px;height:23px}
+  .sb:not([data-sek=chats]) :is(.sb-q,.mbar-sb,.sb-yn){display:none}
+  .sb .sb-q{height:46px;margin:4px 16px 8px;padding:0 8px 0 16px;border-radius:23px}.sb-q input{font-size:16px}
+  /* satırlar: 52'lik fotoğraf, 16,5 ad, 14,5 önizleme */
+  .sb-l{padding:0 0 calc(20px + env(safe-area-inset-bottom))}.sb[data-sek=chats] .sb-l{padding-bottom:96px}
+  .sb-l>.sb-r{gap:14px;padding:10px 16px;border-radius:0}.sb-l .sb-rb{gap:14px}
+  .sb-l .sb-av .ava{width:52px;font-size:19px}.sb-rt{gap:1px}
+  .sb-rt b{font-size:16.5px;line-height:1.3}.sb-l .sb-rt>span{font-size:14.5px;line-height:1.35;color:var(--ink2)}.sb-l .sb-rt>span:is(.ty,.on){color:var(--ok)}
+  .sb-rm{gap:6px}.sb-rm small{font-size:12.5px;color:var(--ink2)}.sb-rm i{min-width:22px;height:22px;font-size:12.5px}
+  .sb-sh{margin:18px 18px 6px;font-size:14px;color:var(--ink2)}
+  .sb-l>:is(.sb-e,.sb-in,.sb-hint,.sb-pa){margin-inline:16px}.sb-e{font-size:15px}.sb-e b{font-size:17px}
+  html.lk-light .sb.sb :is(.sb-q,.st-q.in,.sb-add>.in){background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .cf-bar,.fr-tf{gap:8px;padding:4px 16px 10px}.fr-tf button{position:relative;font-size:14px}.sb .fr-tf.fr-tf button{min-height:34px;padding:0 14px;border-radius:17px;background:var(--sf2);box-shadow:none;color:var(--ink2)}
+  .sb .fr-tf.fr-tf button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 24%,transparent);color:var(--ink);font-weight:600}.sb .fr-tf.fr-tf button[aria-pressed=true]::before{content:none}
+  .fr-tf button::after{content:'';position:absolute;inset:-4px 0}/* parmakla rahat dokunma */
+  /* Arkadaşlar: kullanıcı adıyla ekle, bağlantı, doğum günleri */
+  .sb-l .sb-add{padding:6px 16px 0}.sb-add .btn{width:46px;height:46px;border-radius:50%}
+  .sb-l.sb-l>.st-q.in,.sb-l.sb-l .sb-add>.in{height:46px;padding:0 18px;border-radius:23px;background:var(--md-sch,var(--sf));box-shadow:none;font-size:16px}.sb-l.sb-l :is(.st-q,.sb-add>.in):focus{box-shadow:inset 0 0 0 2px var(--acc)}
+  .sb-l>.sb-share{margin:4px 8px 0;min-height:40px;font-size:14.5px}.sb-l>.msg{margin-inline:18px}
+  .sb-l>.hm-h,.ar-y .hm-h{margin:16px 18px 4px;font-size:14px}.sb-l>.hm-r,.ar-y .hm-r{margin:0;padding:8px 16px;gap:14px;border-radius:0}
+  .sb-l .hm-rt b{font-size:16.5px}.sb-l .hm-rt small{font-size:14px}.sb-l>.hm-r .sb-av .ava{width:52px}.ar-y .hm-gap{display:none}
+  .sb-ra{gap:0}.sb-r:is(.ar,[data-fs=ok]) .sb-ra .sb-ib{color:var(--acc)}.sb-ra .sb-ib svg.i{width:23px;height:23px}.sb-ra .sb-ok{margin-right:4px}
+  /* Aramalar: dört yuvarlak kısayol (WhatsApp'ın “aramalar merkezi” gibi) + son aramalar */
+  .ar-k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px 6px}
+  .ar-k button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:8px 2px;border-radius:16px;color:var(--ink);font-size:13px;font-weight:500;line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent}
+  .ar-k i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:color-mix(in srgb,var(--acc) 17%,var(--sf));color:var(--acc);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+  .ar-k svg.i{width:24px;height:24px}.ar-k button:active i{transform:scale(.92)}.ar-k button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+  .ar .sb-rt>span svg.i{width:15px;height:15px;margin-right:5px;vertical-align:-2.5px;color:var(--ok)}.ar-c{font-style:normal;font-weight:600;color:var(--ok)}
+  .ar .btn.sm{min-height:40px;padding:0 18px}
+  /* alt çubuk: seçili hap ekran kartında açılır */
+  .sb-bn{display:flex;flex:none;border-top:1px solid var(--line);background:var(--bg2,var(--bg));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .sb-bn button{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:58px;padding:0;background:none;border:0;border-radius:16px;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:500;line-height:1.2;-webkit-tap-highlight-color:transparent}
+  .sb-bn button::before{content:'';position:absolute;top:4px;left:50%;width:60px;height:32px;margin-left:-30px;border-radius:16px;background:color-mix(in srgb,var(--acc) 22%,transparent);transform:scaleX(.4);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .14s}
+  .sb-bn svg.i{position:relative;width:24px;height:24px}.sb-bn span{position:relative}
+  .sb-bn button[aria-pressed=true]{color:var(--ink);font-weight:650}.sb-bn button[aria-pressed=true]::before{transform:none;opacity:1}
+  .sb-bn button[aria-pressed=true] svg.i{color:var(--acc)}
   .sb-bn button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-  .sb-bn .sb-bd{position:absolute;top:2px;left:calc(50% + 6px);margin:0}
-  .sb-fab{display:grid;place-items:center;position:absolute;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;width:56px;height:56px;padding:0;border:0;border-radius:18px;background:var(--acc);color:var(--acc-ink);box-shadow:0 8px 22px rgba(0,0,0,.3);transition:scale .25s var(--spring,ease)}
-  .sb-fab svg.i{width:24px;height:24px}
-  .sb-fab:active{scale:.94}
+  .sb-bn .sb-bd{position:absolute;top:2px;left:calc(50% + 5px);margin:0}
+  /* yüzen düğme */
+  .sb-fab{display:grid;place-items:center;position:absolute;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;width:58px;height:58px;padding:0;border:0;border-radius:18px;background:var(--acc);color:var(--acc-ink);box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .16s,visibility 0s}
+  .sb-fab svg.i{width:26px;height:26px}
+  .sb-fab:active{transform:scale(.93)}
+  .sb:not([data-sek=chats]) .sb-fab{transform:scale(.4);opacity:0;visibility:hidden;transition-delay:0s,0s,.2s}
+  .sb-fab.az{transform:translateY(100px);opacity:0;visibility:hidden;transition-delay:0s,0s,.2s}
   .sb-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .sb-l{padding-bottom:88px}
-  .sb-ek{display:contents}.sb-ek[hidden]{display:none}
-  .sb-l.sb-l0{position:absolute;left:0;right:0;top:172px;bottom:69px;content-visibility:hidden;visibility:hidden;pointer-events:none}
-  .sb-join:not([hidden]){padding-top:4px}
+  /* bekleyen sekmeler hazır durur: opacity 0 = ekran kartı hiç çizmez. visibility / pointer-events / content-visibility KULLANMA — miras kalan bu özellikler değişince
+     40 satırın stili baştan hesaplanıyordu (ilk dokunuşta ~70 ms). Dokunuşu üstteki açık sekme alır, ekran okuyucu aria-hidden ile atlar. */
+  .sb-l.sb-l0{position:absolute;left:0;right:0;top:112px;bottom:67px;opacity:0;z-index:-1}
 }
-html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none}
+html[data-motion=off] :is(.sb-fab,.sb-bn button::before,.ar-k i){transition:none}
+@media (prefers-reduced-motion:reduce){.sb-fab,.sb-bn button::before,.ar-k i{transition:none}}
 
 /* 📱 Sade görünüm — telefonda VARSAYILAN (2026-12-13c, kullanıcı: “daha sade, isteyen şimdiki gibi isteyen sade seçsin, WhatsApp gibi”).
-   Zengin = html.ph-z (look.js cfg.ph='z'; + menüsü “Zengin görünüm” ya da Kişiselleştir › Stil › Telefon görünümü). Bilgisayarı etkilemez.
-   (2026-12-24: arka plan artık İKİSİNDE de çalışır — telbg.js.) Sadede gizli: mini karakterler (pets.js çizmeyi de bırakır), Google/YouTube çubuğu, widget şeridi,
-   “Yaklaşan” kartları (yönetici onay kartı kalır), “Yeni liste” çipi, başlık altındaki küçük yazı. */
-.pm .pm-ph{display:none}
+   Zengin = html.ph-z (look.js cfg.ph='z'; Ayarlar › Kişiselleştir › Görünüm › Telefon görünümü). Bilgisayarı etkilemez.
+   (2026-12-24: arka plan artık İKİSİNDE de çalışır — telbg.js.) Sadede gizli: mini karakterler (pets.js çizmeyi de bırakır), Google/YouTube çubuğu, widget şeridi, “Yeni liste” çipi. */
 @media (max-width:760px){
-  .pm .pm-ph{display:flex}
-  html:not(.ph-z) :is(.mk,.mbar-sb,.wd-l,.sb-up:not(.sb-ap),.sb [data-p=cfnew],.sb-ti small){display:none!important}
-  html:not(.ph-z) .sb-ti b{font-size:22px;letter-spacing:-.01em}
+  html:not(.ph-z) :is(.mk,.mbar-sb,.wd-l,.sb [data-p=cfnew]){display:none!important}
   html:not(.ph-z) .fr[data-fs=ok] :is([data-p=ftag],[data-p=dm].sb-ib){display:none}
-  .cf-bar{padding-top:5px}.fr-tf button{position:relative}.fr-tf button::after{content:'';position:absolute;inset:-5px 0}/* parmakla rahat dokunma */
 }
 @media (max-width:760px){html:not(.ph-z) .ch-hb.pri{background:none;color:var(--ink);box-shadow:none}html:not(.ph-z) .ch-hb.ch-mo{order:10}}
 .hm-s.hm-x:is(:empty,:has(>#aph:empty:only-child)){display:none} /* çevrimiçi arkadaş vb. yokken boş kutu görünmesin (#aph = yönetici onay yer tutucusu) */
@@ -509,7 +546,7 @@ html[data-motion=off] .sb-fab,html[data-motion=off] .sb-bn svg.i{transition:none
 .pcard [data-pc=kick],.pcard [data-pc=unkick]{display:block;margin:16px auto 0;min-height:40px}
 .pcard{background:linear-gradient(var(--sf),var(--sf)),var(--bg)}
 /* telefon (2026-12-15): sayfa başlığındaki Geri oku sağ köşede duruyordu → telefonun alışılmış yeri olan sola, başlığın önüne */
-@media (max-width:760px){.hm-top>.hm-ib:is([data-p=home],[data-p=stgeri]){order:-1;margin-left:-6px}.hm-top>.hm-tt{flex:1}}
+@media (max-width:760px){.hm-top{height:auto;min-height:56px;padding:calc(6px + env(safe-area-inset-top)) 10px 2px}.hm-top>.hm-ib:is([data-p=home],[data-p=stgeri]){order:-1;width:44px;height:44px;border-radius:50%}.hm-top>.hm-ib svg{width:23px;height:23px}.hm-top>.hm-tt{flex:1;font-size:20px;font-weight:650;letter-spacing:-.01em}}
 /* Telefonda arka plan görünsün (2026-12-21, kullanıcı: “telefonda arka plan açılmıyor”) + hafif (2026-12-24): liste sahnenin üstünde ince, düz bir örtü;
    buzlu cam ve satır satır yazı gölgesi yok (her kaydırmada yeniden boyanıyordu). Fotoğrafta örtü kalın → yazı okunur. */
 @media (max-width:760px){
@@ -544,12 +581,13 @@ html.zen :is(#lkbg,#lkfxl){display:block!important}html.zen-i,html.zen-i *{curso
 .zen-p{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));z-index:9999;translate:-50% 12px;opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:22px;background:rgba(12,14,20,.72);color:#fff;font-size:14px;transition:opacity .35s,translate .35s cubic-bezier(.2,.9,.3,1)!important}
 .zen-p{white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.zen-p b{font-weight:600}.zen-p span{color:rgba(255,255,255,.72)}.zen-p.v{opacity:1;translate:-50% 0;pointer-events:auto}
 .sb-lk{display:inline-block;vertical-align:-2px;margin-right:4px;color:var(--ink3)}.sb-lk svg.i{width:14px;height:14px;display:block}.hm-j{align-items:center}
-/* 📱 telefonda adlar tam (2026-12-23): biraz küçük yazı + düğmeler arası dar; sığmayan people.js fitDo ile küçülür ya da iki satır (.nm2) olur */
+/* 📱 telefonda adlar tam (2026-12-23): düğmeler arası dar; sığmayan ad people.js fitDo ile küçülür ya da iki satır (.nm2) olur */
 @media (max-width:760px){
-  .sb-rt b{font-size:14.5px}.sb-r{gap:10px}.sb-rb{gap:10px}.ch-ht b{font-size:15px}
   .ch-hd{gap:2px}.ch-hd .ch-ht{margin-left:8px}.ch-hd .ch-bk{margin-right:-2px}
   :is(.sb-rt,.ch-ht,.sb-ti)>b.nm2{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;overflow-wrap:break-word}
 }
+/* 📱 320 px telefon: satırlar biraz sıkışır, uzun adlar iki satıra tam sığar */
+@media (max-width:350px){.sb-l.sb-l>.sb-r{gap:12px;padding-inline:12px}.sb-l.sb-l .sb-rb{gap:12px}.sb-l.sb-l .sb-av .ava{width:48px;font-size:17px}.sb-l .sb-rt>b.nm2{-webkit-line-clamp:3}}
 @media (max-width:340px){.ch-hd .ch-hb{width:33px}.ch-ht>b.nm2{-webkit-line-clamp:3}.ch-ht:has(>b.nm2)>small:not(.ty){display:none}}
 
 /* ── Profil açıklaması + bağlantılar (bio.js, 2026-12-23) ── */

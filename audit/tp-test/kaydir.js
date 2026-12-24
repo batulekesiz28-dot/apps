@@ -1,4 +1,5 @@
-// Kar/su çok hızlı kaydırırken balonun üstünden ayrılmasın: iki çizim ARASINDA bile (telefonda efekt 15-30 kare/sn) tuval balonla birlikte kaymalı
+// Kar/su çok hızlı kaydırırken balonun üstünden ayrılmasın: iki çizim ARASINDA bile tuval balonla birlikte kaymalı
+// tel: balon fiziği telefona hiç inmez → sadece hızlı kaydırmanın hatasız olduğuna bakar
 // node audit/tp-test/kaydir.js [tel] [--png=dosya]   (python3 -m http.server 8811, depo kökünden)
 const {chromium}=require('playwright');const FF=require('./fakefs.js');const tel=process.argv.includes('tel'),png=(process.argv.find(x=>x.startsWith('--png='))||'').slice(6);
 const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Ayşe Test'};let bad=0;const ok=(n,v,x='')=>{console.log((v?'✓ ':'✗ ')+n,x);if(!v)bad++};
@@ -14,6 +15,7 @@ const A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',nam
   const h0=L.querySelectorAll('.ch-m').length;let en=0,n=0,gordu=0,kir=0;new MutationObserver(()=>kir=1).observe(L,{childList:true});for(let i=0;i<60;i++){const d=(i%20<14?-1:1)*(120+i*4);
     await new Promise(r=>requestAnimationFrame(()=>{kir=0;const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)}));/* kare çizildikten sonra */if(!kir){en=Math.max(en,K());n++}/* kir: bu karede liste değişti, yenisi henüz ekrana çizilmedi */L.scrollTop+=d;gordu=Math.max(gordu,Math.abs(d))}
   await new Promise(r=>setTimeout(r,400));return{en:+en.toFixed(1),son:+K().toFixed(1),n,adim:gordu,onceki:h0,simdi:L.querySelectorAll('.ch-m').length,bagli:cv().getAnimations().some(a=>a.timeline instanceof ScrollTimeline)}});
- ok('kar tuvali var ve kaydırmaya bağlı',!r.yok&&r.bagli,JSON.stringify(r));ok('hızlı kaydırırken kar balondan ayrılmıyor (≤2 px)',r.en<=2,r.en+' px');ok('durunca da üstünde',r.son<=2,r.son+' px');
+ if(tel){ok('telefonda balon fiziği inmiyor',r.yok&&await p.evaluate(()=>typeof BubFX==='undefined'));const n=await p.evaluate(async()=>{const L=document.querySelector('.ch-list');for(let i=0;i<60;i++){L.scrollTop+=(i%20<14?-1:1)*(120+i*4);await new Promise(requestAnimationFrame)}await new Promise(r=>setTimeout(r,400));return L.querySelectorAll('.ch-m').length});ok('hızlı kaydırınca liste dolu',n>10,n)}
+ else{ok('kar tuvali var ve kaydırmaya bağlı',!r.yok&&r.bagli,JSON.stringify(r));ok('hızlı kaydırırken kar balondan ayrılmıyor (≤2 px)',r.en<=2,r.en+' px');ok('durunca da üstünde',r.son<=2,r.son+' px')}
  if(png){await p.evaluate(()=>{const L=document.querySelector('.ch-list');L.scrollTop-=500});await p.waitForTimeout(900);await p.screenshot({path:png})}
  ok('sayfa hatası yok',!er.length,er.join(' | '));console.log(bad?'✗ '+bad+' hata':'HEPSİ GEÇTİ');await b.close();process.exit(bad?1:0)})();

@@ -189,10 +189,11 @@ window.ZipModel=(()=>{
 
   /* ── saklanan parçalar ── */
   const SP=new Map(),BOX={b:[-86,-112,172,124],l:[-76,-122,182,146]};
-  function spr(k,Z,res,ink){const fx=FX[Z.d],id=k+res+'|'+Z.d+Z.m+(fx?'':(Z.s||'')+Z.i+Z.t);let v=SP.get(id);if(v){SP.delete(id);SP.set(id,v);return v}
-    const[x,y,w,h]=BOX[k],cv=document.createElement('canvas');cv.width=Math.ceil(w*res);cv.height=Math.ceil(h*res);const c=cv.getContext('2d');c.scale(res,res);c.translate(-x,-y);c.lineJoin=c.lineCap='round';
+  const kim=(k,Z,res)=>k+res+'|'+Z.d+Z.m+(FX[Z.d]?'':(Z.s||'')+Z.i+Z.t),cozu=o=>max(1,min(4,Math.ceil(o*1.15*4)/4)),koy=(k,Z,res,v)=>{SP.set(kim(k,Z,res),v);if(SP.size>110)SP.delete(SP.keys().next().value)};
+  function spr(k,Z,res,ink){const id=kim(k,Z,res);let v=SP.get(id);if(v){SP.delete(id);SP.set(id,v);return v}v=yap(k,Z,res,ink);koy(k,Z,res,v);return v}
+  /* parçayı çizer, saklamaz (zippo-isci.js de bunu çağırır) */function yap(k,Z,res,ink){const fx=FX[Z.d],[x,y,w,h]=BOX[k],cv=document.createElement('canvas');cv.width=Math.ceil(w*res);cv.height=Math.ceil(h*res);const c=cv.getContext('2d');c.scale(res,res);c.translate(-x,-y);c.lineJoin=c.lineCap='round';
     try{(fx||CLS)[k==='b'?'body':'lid'](c,Z,ink)}catch(e){console.warn('zippo modeli',Z.d,e)}
-    SP.set(id,cv);if(SP.size>110)SP.delete(SP.keys().next().value);return cv}
+    return cv}
   /* ── alev: katman katman saydam; dipte mavi, uçta kıvrılıp sönen dil ── */
   function fire(c,x,y,k,F,t,lean,glow){if(k<.02)return;const w1=sin(t*.011)*.5+sin(t*.023+1)*.3,H=64*k*(1+sin(t*.017+2)*.05+sin(t*.031)*.03);
     if(glow){c.fillStyle=rg(c,x,y-H*.45,80*k,[[0,`rgba(${F[3]},.4)`],[.45,`rgba(${F[3]},.14)`],[1,`rgba(${F[3]},0)`]]);c.fill(circ(x,y-H*.45,80*k))}
@@ -208,11 +209,11 @@ window.ZipModel=(()=>{
     for(const[r,xs]of[[0,[9,22,35]],[1,[15.5,28.5]],[2,[9,22,35]]])for(const x of xs){const X=bx+x,Y=top-CH+8+r*11;c.fillStyle='rgba(255,255,255,.7)';c.fill(circ(X+.5,Y+.7,3.8));c.fillStyle='#15120f';c.fill(circ(X,Y,3.6));if(fl>.03){c.globalAlpha=min(1,fl*(r===0?.95:r===1?.7:.4)*(.85+.15*sin(o.t*.02+x)));c.fillStyle=rg(c,X,Y,3.6,[[0,F[2]],[.6,F[1]],[1,A(F[0],.4)]]);c.fill(circ(X,Y,3.4));c.globalAlpha=1}}
     /* fitil */c.fillStyle='#e8e2d2';c.fill(rr(-2,top-CH-3.4,8,5,1.5));c.fillStyle='rgba(20,14,10,.75)';c.fill(rr(-2,top-CH-3.6,8,2,1))}
   function draw(c,x,y,s,Z,o={}){const lid=o.lid||0,F=o.F||['#f4511e','#ff8f1f','#ffe066','255,140,40'],fx=FX[Z.d],top=-BH,ink=o.ink||'#1b1d21';o={...o,t:o.t||0,F};
-    const M=c.getTransform(),res=max(1,min(4,Math.ceil(Math.hypot(M.a,M.b)*s*1.15*4)/4));c.save();c.imageSmoothingQuality='high';c.translate(x,y);if(o.rot)c.rotate(o.rot);const q=o.sq||0;c.scale(s*(1+q*.1),s*(1-q*.1));c.lineJoin=c.lineCap='round';
+    const M=c.getTransform(),res=cozu(Math.hypot(M.a,M.b)*s);c.save();c.imageSmoothingQuality='high';c.translate(x,y);if(o.rot)c.rotate(o.rot);const q=o.sq||0;c.scale(s*(1+q*.1),s*(1-q*.1));c.lineJoin=c.lineCap='round';
     fx?.back?.(c,Z,o,F);if(lid>.03)insert(c,o,F);
     fx?.under?.(c,Z,o,F);c.drawImage(spr('b',Z,res,ink),BOX.b[0],BOX.b[1],BOX.b[2],BOX.b[3]);fx?.live?.(c,Z,o,F);X.OY?.[Z.d]?.live?.(c,o);
     if((o.fl||0)>.05){/* alevin gövdeye vuran ışığı */c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,top,0,top+34,[[0,`rgba(${F[3]},${.34*o.fl})`],[1,`rgba(${F[3]},0)`]]);c.fillRect(-49,top,98,34);c.restore()}
     if(lid>.03){fx?.front?.(c,Z,o,F);fire(c,2,top-CH-1,o.fl||0,F,o.t,o.lean||0,o.glow!==false)}
     /* menteşe + kapak (sağ üstten) */c.save();c.translate(W/2+.5,top);for(let i=0;i<3;i++)vol(c,rr(-2,-8+i*5.4,4.4,4.8,1.6),'#a5a9b0',-2,2.6,{bw:1,ew:.6});c.rotate(lid*1.76);c.translate(-W/2-.5,0);fx?.underl?.(c,Z,o,F);if(lid>.2){c.fillStyle='rgba(12,12,14,.85)';c.fillRect(-48,-1,96,2.4)}c.drawImage(spr('l',Z,res,ink),BOX.l[0],BOX.l[1],BOX.l[2],BOX.l[3]);fx?.livel?.(c,Z,o,F);
     c.restore();c.restore()}
-  const X={draw,ART,FX,FIN,art,LH,REACH:BH+CH,BH};return X})();
+  /* var: parçalar hazır mı · koy: işçiden gelen parçayı yerine koy */const X={draw,ART,FX,FIN,art,LH,REACH:BH+CH,BH,yap,cozu,koy,var:(Z,res)=>SP.has(kim('b',Z,res))&&SP.has(kim('l',Z,res))};return X})();

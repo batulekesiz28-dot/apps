@@ -148,10 +148,19 @@
       await D.key('Escape');await sleep(450);D.expect(!D.vis(D.q('.dz-bg')),'“Kendi arayüzün” penceresi Esc ile kapanmıyor','',D.q('.dz-bg'));
       D.win.localStorage.setItem(K,JSON.stringify({pc:{fr:'b',kb:'t',gap:12,nr:0,bg:'kuzey',sf:'cam'},tel:{fr:'b',kb:'t',nb:'ada',bg:'kuzey'}}));D.win.Duzen.apply();await sleep(400);scan(D,false);D.expect(D.win.document.documentElement.scrollWidth<=w+2,'Kendi tasarımıyla sayfa yana taşıyor')}
       finally{D.q('.dz-bg')?.remove();old==null?D.win.localStorage.removeItem(K):D.win.localStorage.setItem(K,old);D.win.Duzen.apply();await sleep(200)}}},
-    {ad:'Ana ekran ve katılma formu',run:async D=>{await D.go('');const nw=D.v('[data-a=new]');D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor');
-      let c=D.v('#wjc');if(!c&&D.m){let j=D.v('.sb-acts [data-p=join]');if(!j){const pl=D.v('.sb-h [data-p=new]');if(pl){await D.click(pl,{wait:400});j=D.v('.pm [data-p=join]')}}if(j){await D.click(j);c=D.v('#jc')}}
-      if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda + › “Kodla katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});
-        D.expect(ch,'Yanlış kod yazıp Katıl’a basınca hiçbir uyarı çıkmıyor','“xx” gibi geçersiz bir kodda kullanıcıya ne olduğu söylenmeli.',c);await D.type(c,'')}}},
+    /* telefon düzeni (2026-12-25): altta dört sekme + yazma düğmesi; her sekme açılmalı, geri tuşu Sohbetler'e dönmeli */
+    {ad:'Telefon: dört sekme ve Yeni menüsü',only:'tel',run:async D=>{await D.go('');await D.closeAll();
+      for(const [t,ad] of [['calls','Aramalar'],['friends','Arkadaşlar'],['set','Ayarlar'],['chats','Sohbetler']]){const b=D.q(`.sb-bn [data-s=${t}]`);if(!D.expect(b&&D.vis(b),`Alt çubukta “${ad}” sekmesi yok`))continue;await D.click(b,{wait:600});
+        D.expect(b.getAttribute('aria-pressed')==='true'&&D.q('.sb-ti>b')?.textContent.trim()===ad,`“${ad}” sekmesi açılmıyor`,`Başlık: ${D.q('.sb-ti>b')?.textContent}`,b);scan(D,true)}
+      await D.click(D.q('.sb-bn [data-s=friends]'),{wait:500});D.win.history.back();await sleep(700);D.expect(D.q('.sb-ti>b')?.textContent.trim()==='Sohbetler','Geri tuşu başka sekmeden Sohbetler’e dönmüyor',D.win.location.hash);
+      const f=D.v('.sb-fab');if(D.expect(f,'Yazma (yeni sohbet) düğmesi görünmüyor')){await D.click(f,{wait:500});const m=D.v('.pm');if(D.expect(m,'Yazma düğmesi menüyü açmıyor','',f)){for(const [q,ad] of [['[data-p=group]','Yeni grup'],['[data-p=addf]','Arkadaş ekle']])D.expect(m.querySelector(q),`“Yeni” menüsünde “${ad}” yok`);scan(D,true)}await D.closeAll()}
+      await D.go('ayarlar');const a=D.v('.st-q');if(D.expect(a,'Ayarlar listesinde arama kutusu yok')){await D.type(a,'mikrofon');await sleep(300);D.expect(D.qa('.st-r').filter(D.vis).length>=1,'Ayarlarda “mikrofon” aranınca sonuç çıkmıyor','',a);await D.type(a,'')}
+      for(const [q,ad] of [['[data-news]','Yenilikler'],['[data-yardim]','Yardımcı'],['[data-p=saved]','Kaydedilenler'],['[data-p=favs]','Favori videolar'],['[data-trailer]','Fragman'],['[data-zen]','Arka planı izle']])D.expect(D.qa('.st-r'+q).find(D.vis),`Telefonda Ayarlar’da “${ad}” satırı yok`,'Bilgisayardaki ana ekran özellikleri telefonda buradan açılır.');
+      await D.go('')}},
+    {ad:'Ana ekran ve katılma formu',run:async D=>{await D.go(D.m?'aramalar':'');const nw=D.v('[data-a=new]');D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor',D.m?'Telefonda Aramalar sekmesinin üstünde olmalı.':'');
+      let c=D.v('#wjc');if(!c&&D.m){const j=D.v('.ar-k [data-p=join]');if(j){await D.click(j,{wait:500});c=D.v('.alt #wjc');if(c)scan(D,true)}}
+      if(D.expect(c,'Toplantı kodu kutusu görünmüyor',D.m?'Telefonda Aramalar › “Kodla katıl”a basınca da kod kutusu çıkmadı.':'')){await D.type(c,'xx');const f=c.closest('form');const ch=await D.changed(async()=>{if(f)f.requestSubmit?.();await sleep(500)});
+        D.expect(ch,'Yanlış kod yazıp Katıl’a basınca hiçbir uyarı çıkmıyor','“xx” gibi geçersiz bir kodda kullanıcıya ne olduğu söylenmeli.',c);await D.type(c,'')}await D.closeAll();if(D.m)await D.go('')}},
     {ad:'Kenar çubuğu sekmeleri',run:async D=>{const ray=D.q('html.ray');if(ray)ray.classList.remove('ray');await new Promise(r=>setTimeout(r,300));const TQ=k=>D.qa(`[role=tab][data-t=${k}],.sb-bn [data-t=${k}]`).find(D.vis);const tabs=D.qa('[role=tab][data-t],.sb-bn [data-t]').filter(D.vis);D.expect(tabs.length>=2,'Kenar çubuğunda sekmeler görünmüyor',D.m?'Telefonda alttaki çubukta da yok.':'');
       for(const k of tabs.map(t=>t.dataset.t)){const t=TQ(k);if(!t)continue;await D.click(t);const t2=TQ(k);
         D.expect(t2&&(t2.getAttribute('aria-selected')==='true'||t2.getAttribute('aria-pressed')==='true'),`“${label(t)}” sekmesine basınca seçilmiyor`,'',t);scan(D,false)}
@@ -220,7 +229,7 @@
       const md=D.v('[data-tbh=media],[data-ch=media]');if(md){await D.click(md,{wait:700});if(D.expect(D.modal(),'Medya geçmişi açılmıyor','',md)){scan(D,true);await D.closeAll()}}
       /* telefonda geri */
       if(D.m){const bk=D.q('[data-ch=back]')||D.q('.ch-hd [data-p=home]');if(bk&&D.vis(bk)){await D.click(bk,{wait:700});D.expect(!D.vis(D.q('.ch-f textarea')),'Telefonda sohbetten geri dönülmüyor','',bk)}}}},
-    {ad:'Görüşme (sahte kamera/mikrofon)',opt:'call',run:async D=>{await D.go('');await D.closeAll();const nw=D.v('[data-a=new]');if(!D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor'))return;
+    {ad:'Görüşme (sahte kamera/mikrofon)',opt:'call',run:async D=>{await D.go(D.m?'aramalar':'');await D.closeAll();const nw=D.v('[data-a=new]');if(!D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor'))return;
       await D.click(nw,{wait:1200});let st=await until(()=>D.q('.call')||D.q('.lobby'),7000);if(!D.expect(st,'“Yeni toplantı”ya basınca ne bekleme odası ne görüşme açılıyor','',nw))return;
       scan(D,true);if(D.q('.lobby')&&!D.q('.call')){const en=D.q('[data-a=enter]')||D.find(/katıl|gir/i,D.q('.lobby'));if(en)await D.click(en,{wait:1500});st=await until(()=>D.q('.call'),7000);D.expect(st,'Bekleme odasından görüşmeye girilemiyor','',en)}
       if(!D.q('.call'))return;await sleep(1200);scan(D,true);
@@ -236,7 +245,7 @@
       if(D.code)screens.push(['Sohbet','sohbet='+D.code,'.ch-f textarea']);
       for(const [ad,h,wt] of screens){D.step='Her düğmeye bas › '+ad;await D.go(h);await D.closeAll();if(wt)await until(()=>D.vis(D.q(wt)),4000);
         const sig=e=>e.tagName+'|'+label(e)+'|'+[...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join(',');
-        const list=[];const seenS=new Set();for(const e of D.qa(INTER).filter(D.vis)){const s=sig(e),lb=label(e);if(seenS.has(s)||!lb||RISKY.test(lb)||e.matches('input,textarea,select,a[target=_blank],a[download],[data-a=new],[data-a=join]'))continue;seenS.add(s);list.push(s)}
+        const list=[];const seenS=new Set();for(const e of D.qa(INTER).filter(D.vis)){const s=sig(e),lb=label(e);if(seenS.has(s)||!lb||RISKY.test(lb)||e.matches('input,textarea,select,a[target=_blank],a[download],[data-a=new],[data-a=join],.sb-bn [aria-pressed=true]'))continue;seenS.add(s);list.push(s)}
         for(const s of list.slice(0,28)){const el=D.qa(INTER).find(e=>D.vis(e)&&sig(e)===s);if(!el)continue;
           const ch=await D.changed(()=>D.click(el,{wait:450}));if(!ch)D.add('tepkisiz','w','Basınca hiçbir şey olmuyor','Ne ekran değişti ne bir şey açıldı.',el);
           scan(D,false);const m=D.modal();if(m){await D.closeAll();if(D.modal()===m){D.add('esc','w','Açılan pencere/menü Esc ile ve kapat düğmesiyle kapanmıyor',`Açan düğme: ${sel(el)}`,m);m.remove()}}

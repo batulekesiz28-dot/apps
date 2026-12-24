@@ -187,6 +187,8 @@ html:not(.lk-anim) .shell::before{content:"";position:absolute;inset:0;z-index:-
     radial-gradient(55% 50% at 62% 44%,color-mix(in srgb,color-mix(in oklab,var(--acc) 60%,#ff6fb5) 13%,transparent),transparent 74%),
     radial-gradient(65% 60% at 104% 108%,color-mix(in srgb,color-mix(in oklab,var(--acc) 55%,#3ce0c0) 30%,transparent),transparent 72%)}
 html.lk-light:not(.lk-anim) .shell::before{opacity:.75}
+/* 📱 telefonda düz zemin (2026-12-25, kullanıcı: “okuması çok kolay olmalı”): renk lekesi yazının arkasında kalıyor, ekranı bir kez daha boyatıyordu. Kendi deseni olan arayüzler (Klasik, Piksel) kalır */
+@media (max-width:760px){html:not(.lk-anim):not([data-lk-ui=retro],[data-lk-ui=piksel]) .shell::before{display:none}}
 .sb{position:relative;isolation:isolate}
 .sb,html.ray .sb{background:transparent}
 .sb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 34%,transparent);
@@ -219,7 +221,7 @@ html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:co
   backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
 html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,#fff 74%,transparent)}
 html.lk-anim{--hm-a:var(--lk-rp,.5)}
-@media (max-width:640px){.uk-pv .ukm{font-size:11px;padding:4px 7px}}
+@media (max-width:640px){.uk-pv .ukm{padding:4px 7px}}
 @media (max-width:760px){html .sb-h .sb-ray{display:none!important}}
 /* Sade ana ekran (2026-12-10, kullanıcı: “yapay zekâ gibi duran arayüzler, basitleştir”): panel içinde kutu yok — hızlı işlemler düz simge+yazı, süreler düz sayı */
 html .hm-qa,html.uk .hm-qa{background:none;box-shadow:none;padding:10px 2px;border-radius:14px}
@@ -381,4 +383,9 @@ html.uk:is([data-lk-ui=cam],[data-lk-ui=neu],[data-lk-ui=piksel],[data-lk-ui=pas
    (okunmuyordu) ve telefonda bulanıklık pahalı (kural: hareketli/büyük alanda backdrop-filter yok) */
 @media (max-width:760px){
   html:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none}
-  html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:#fff}}
+  html.lk-light:not(.uk) :is(.ch-pop:not(.ch-qr),.ch-qm,.ch-pop.ch-qr>.ch-qa){background:#fff}
+  /* 📱 menüler: zeminden bir ton açık, yumuşak gölge, 48'lik satır, 16 yazı */
+  html:not(.uk):not(.lk-light) :is(.pmp,.ch-qm,.ch-pop.ch-qr>.ch-qa){background:color-mix(in srgb,var(--ink) 11%,var(--bg));box-shadow:0 12px 36px rgba(0,0,0,.5)}
+  html:not(.uk) :is(.pmp,.ch-qm,.ch-pop.ch-qr>.ch-qa){border-radius:18px}
+  .pm:not(.stm) button,.ch-qm button,.ch-pop.ch-qr>.ch-qa>button{height:auto;min-height:48px;padding:0 16px;gap:16px;font-size:16px}
+  :is(.pm,.ch-qm,.ch-pop.ch-qr>.ch-qa) svg.i{width:22px;height:22px}}

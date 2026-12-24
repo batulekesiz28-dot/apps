@@ -55,8 +55,9 @@ const R=[];let bad=0;const ok=(c,t)=>{R.push((c?'✓ ':'✗ ')+t);if(!c)bad++;co
  const un=await pa.evaluate(()=>[...document.querySelectorAll('.sb-l i')].map(e=>e.textContent.trim()).filter(Boolean));
  ok(un.some(x=>/^[1-9]/.test(x)),'listede okunmamış rozeti '+JSON.stringify(un));
  await pa.evaluate(u=>People.go('dm='+u),B.uid);await pa.waitForTimeout(1200);
+ const tel=process.argv[2]==='tel';if(tel){await pa.evaluate(()=>People.go(''));await pa.waitForTimeout(700)}/* telefonda liste sohbetin altında bekler, dönünce tazelenir */
  const un2=await pa.evaluate(()=>[...document.querySelectorAll('.sb-l i')].map(e=>e.textContent.trim()).filter(x=>/^[1-9]/.test(x)));
- ok(!un2.length,'açınca rozet gitti '+JSON.stringify(un2));
+ ok(!un2.length,'açınca rozet gitti '+JSON.stringify(un2));if(tel){await pa.evaluate(u=>People.go('dm='+u),B.uid);await pa.waitForTimeout(900)}
  // yazıyor
  await pb.locator('.ch-f textarea').fill('yazıyor…');await pb.locator('.ch-f textarea').press('a');await pa.waitForTimeout(1500);
  ok(await pa.evaluate(()=>!!document.querySelector('.ch-ty,[class*=typing]')||/yazıyor/.test(document.querySelector('.ch-hd,.ch-head')?.innerText||'')),'A “yazıyor” görüyor');

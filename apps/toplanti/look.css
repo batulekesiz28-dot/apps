@@ -117,6 +117,7 @@ html:not(.lk-light) .lkbg.a-fx{--o-fx:1}html.lk-light .lkbg.a-fx{--o-fx:.85}
 .nws-all{margin-top:10px}
 .nws-f{padding:14px 28px 22px;display:flex;justify-content:flex-end}
 @media (max-width:560px){.nws-c{border-radius:24px 24px 0 0;max-height:90dvh}.nws-hd{padding:24px 20px 6px}.nws-b{padding:6px 20px 10px}.nws-f{padding:12px 20px calc(16px + env(safe-area-inset-bottom))}.nws-f .btn{flex:1}}
+@media (max-width:760px){.nws-s li{animation:none}}/* telefonda metin beklemeden gelir */
 @media (prefers-reduced-motion:reduce){.nws-c,.nws-s li{animation:none}}
 
 /* Atla da parmakla rahat basılsın (telefon ≥40px) */
@@ -309,6 +310,7 @@ html.lk-light #lkfxl>.lk-rip{background:radial-gradient(circle,color-mix(in srgb
 .lk-pvl .lk-pvb{position:relative;max-width:82%;padding:7px 11px 7px;line-height:1.35;overflow-wrap:anywhere}
 .lk-pvb time{float:right;margin:6px 0 -3px 10px;font-size:10.5px;opacity:.6;line-height:1}
 .lk-pvt{color:#53BDEB;letter-spacing:-.18em}
+@media (max-width:760px){.lk-pvb time,.lk-pvl .lk-pvr,.lk-pvl .lk-pvd{font-size:12px}}
 .lk-pve{font-family:Twemoji,var(--font);font-size:1.15em;line-height:1}
 .lk-pvb mark{background:color-mix(in srgb,var(--warn,#E5A33B) 38%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .lk-pvl .lk-pvb:has(.lk-pvr){margin-bottom:12px}
@@ -406,7 +408,7 @@ html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
 .zp-o{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .zp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
 .zp-m{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;border-radius:12px;background:none;color:var(--ink2);font:inherit;font-size:12px;line-height:1.2;cursor:pointer;min-width:0}
-.zp-m canvas{width:78px;height:86px}.zp-m:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zp-m canvas{width:78px;height:86px;opacity:0;transition:opacity .18s}.zp-m canvas[data-sg]{opacity:1}.zp-m:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .zp-m[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);font-weight:600}
 .zp-o h5{margin:4px 0 -8px;font-size:13px;font-weight:600;color:var(--ink2)}.zp-kl:not(.zp-r){display:flex;flex-direction:column;gap:14px}.zp[data-fan="1"] .zp-kl{display:none}
 .zp-r{display:flex;align-items:center;gap:12px;min-height:36px}.zp-r>span{flex:none;width:58px;font-size:13.5px;color:var(--ink2)}.zp-r>div{display:flex;flex-wrap:wrap;gap:8px}.zp-r>.in{flex:1;max-width:240px}
@@ -416,8 +418,6 @@ html[data-motion=off] .lkbg.a-foto>i.lk-ph{animation:none}
 @media (max-width:760px){.zp{flex-direction:column;align-items:center;gap:8px}.zp-pv{position:static}.zp-o{width:100%}.zp-d{width:40px;height:40px}.zp-g{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
 
 /* 📱 telefonda kullanılamayan arka planlar (2026-12-23): kırmızı ad + altında “Telefonda kullanılamaz” */
-.lk-a.no,.lk-a.no:hover{color:var(--err);background:none}.lk-a.no:active{scale:1}.lk-a.no>.lkbg.mini{opacity:.45;box-shadow:inset 0 0 0 1.5px var(--err)}
-.lk-a.no>.lkbg.mini::before,.lk-a.no>.lkbg.mini::after,.lk-a.no>.lkbg.mini>i{animation:none!important}
 .lk-a>span>small{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:1.3}
 html.lk-tel .lkbg.a-foto>i.lk-ph{animation:none}
 
@@ -440,16 +440,11 @@ html[data-lk-av=damla] :is(.ava,.ava img,.lk-pva):not([data-av]),.lk-avp[data-av
 
 html.lk-light .ch-m.big .ch-meta{background:color-mix(in srgb,var(--bg2) 88%,transparent)}html.lk-light .ch-m.ot .ch-rp{background:color-mix(in srgb,var(--ink) 7%,transparent)}/* açık temada koyu hap/gri kutu okunmuyordu */
 
-/* ══ 📱 telefon arka planları (telbg.js, 2026-12-24) ══ katmanlar hazır tuval; sadece transform/opacity oynar */
-.lkbg.a-tb>u{position:absolute;inset:0;display:block;text-decoration:none}.lkbg.a-tb>u>b{position:absolute;top:0;left:0;display:block;background:0 0/100% 100% no-repeat}
-.lkbg.a-tb>.tb-kay{inset:auto;left:78vw;top:9vh;width:34vw;height:2px;border-radius:2px;opacity:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
-.lk-a>.lkbg.mini.a-tb{background:var(--bg)}.lkbg.mini.a-tb canvas,.lk-pvbg canvas[data-tb]{width:100%;height:100%}
+/* ══ 📱 telefon arka planları (telbg.js + telgl.js, 2026-12-25) ══ tek dolu tuval; okunurluk perdesi motorun içinde (ayrı katman yok) */
+#lkbg.a-tb>canvas{position:absolute;left:0;top:0;display:block;transition:opacity .18s}
+.lk-a>.lkbg.mini.a-tb{background:var(--bg);height:auto;aspect-ratio:3/4}html.lk-tel .lk-a>.lkbg.mini:not(.a-tb){height:auto;aspect-ratio:3/4}/* telefonda küçük resim ekran gibi dik */.lkbg.mini.a-tb canvas,.lk-pvbg canvas[data-tb]{width:100%;height:100%}
 html.lk-tel .lkbg.a-foto>i.lk-ph{animation:none}/* yavaş yakınlaşma bulanıklıkla birlikte her kareyi yeniden boyatıyordu */
 /* buzlu cam telefonda HİÇ yok: orta seviye telefonun ekran kartında en pahalı iş buydu (tek panel bile her karede altını yeniden bulanıklaştırır) */
 @media (max-width:760px){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .onb{background:color-mix(in srgb,var(--bg) 94%,transparent)}.apg{background:var(--bg)}.pcard-bg,.rg-bg,.wa-bg,.memo-bg{background:rgba(5,6,9,.78)}
-  html.lk-anim .st-p.tel>:last-child{margin:0;border-radius:0;padding:0 16px calc(24px + env(safe-area-inset-bottom));min-height:100%;box-sizing:border-box}
-  html.lk-anim .st-p.tel>:last-child:has([data-t=ap]){background:color-mix(in srgb,var(--bg) 36%,transparent)}/* arka planı seçerken arkada görünsün */
-  .lk-set.tel .lk-pcs{margin-top:8px;border-top:1px solid var(--line)}}
-.lk-pcs>summary{display:flex;align-items:center;gap:8px;min-height:52px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer;list-style:none}.lk-pcs>summary::-webkit-details-marker{display:none}
-.lk-pcs>summary small{font-size:12.5px;font-weight:450;color:var(--ink3)}.lk-pcs>summary::after{content:'';margin:0 6px 0 auto;width:8px;height:8px;border:solid var(--ink3);border-width:0 1.6px 1.6px 0;rotate:45deg}.lk-pcs[open]>summary::after{rotate:225deg}
+  html.lk-anim .st-p.tel>:last-child{margin:0;border-radius:0;padding:0 16px calc(24px + env(safe-area-inset-bottom));min-height:100%;box-sizing:border-box}}

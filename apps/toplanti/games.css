@@ -57,7 +57,7 @@ html[data-motion=off] .gm-xox button,html[data-motion=off] .gm-c4 i,html[data-mo
 .gm-nim i{position:relative;display:block;width:5px;height:42px;border-radius:2px;background:linear-gradient(#e9c98f,#c99a55)}
 .gm-nim i::before{content:"";position:absolute;left:50%;top:-5px;translate:-50% 0;width:9px;height:12px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 40% 35%,#ff7a6b,#c8281c)}
 .gm-nim button:not(:disabled){cursor:pointer}.gm-nim button:not(:disabled):hover{background:rgba(255,255,255,.06)}
-.gm-nim .gm-nr button:not(:disabled):hover i,.gm-nim .gm-nr button:not(:disabled):hover~button i{opacity:.28;translate:0 -4px;transition:opacity .12s,translate .15s}
+@media (hover:hover){.gm-nim .gm-nr button:not(:disabled):hover i,.gm-nim .gm-nr button:not(:disabled):hover~button i{opacity:.28;translate:0 -4px;transition:opacity .12s,translate .15s}}
 .gm-nim span.gone i{opacity:.08}.gm-nim span.gone.nw i{animation:gmTake .45s ease-out both}
 @keyframes gmTake{from{opacity:1;translate:0 0}to{opacity:.08;translate:0 -14px;rotate:18deg}}
 .gm-nl{margin:4px 0 0;text-align:center;font-size:12.5px;color:var(--ink2)}

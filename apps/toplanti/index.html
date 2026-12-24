@@ -112,7 +112,7 @@ body.has-cback:not(.has-cisl) #app{height:calc(100% - 58px);margin-top:58px;tran
 .ppv{display:flex;align-items:center;gap:8px;margin:-4px 0 6px 48px;color:var(--ink3)}.ppv svg{width:16px;height:16px;flex:none}.ppv input{flex:1;min-width:0;accent-color:var(--acc);height:32px}.ppv output{width:42px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .ppk{flex:none;height:28px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--err);background:color-mix(in srgb,var(--err) 12%,transparent);transition:background .15s}.ppk:hover{background:color-mix(in srgb,var(--err) 22%,transparent)}.ppk.arm{background:var(--red);color:#fff}
 .bl-v.ov output{min-width:46px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2)}
-.bl-nt{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.bl-nt summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink2)}.bl-nt summary:hover{color:var(--ink)}
+.bl-nt{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.bl-nt summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink2)}.bl-nt summary:hover{color:var(--ink)}.bl-nt summary::after{content:'';flex:none;margin:0 8px 0 auto;width:8px;height:8px;border:solid var(--ink3);border-width:0 1.6px 1.6px 0;rotate:45deg;translate:0 -2px}.bl-nt[open] summary::after{rotate:225deg;translate:0 2px}
 .cb[data-a=deaf].off{color:#FF8A8A}
 /* telefon: dock'ta 6 düğme (mikrofon, kamera, sohbet, kişiler, ⋯, ayrıl); paylaş/kayıt/altyazı/efekt/kulaklık/ayarlar ⋯ menüsünde */
 .dock .cb.fit-h{display:none}.dock .cb.fit-h.tb-tmp{display:flex!important}
@@ -335,7 +335,7 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .sh-b{flex:1;min-height:0;overflow:auto;padding:4px 22px 24px}
 .sh-b .lb:first-child{margin-top:14px}
 .bl-v{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.bl-v .lb{margin:0;flex:none}.bl-v input{flex:1;height:32px;accent-color:var(--acc)}@media (pointer:coarse),(max-width:600px){.bl-v input{height:40px}}
-.bl-r{display:flex;align-items:center;gap:10px;margin-top:10px}.bl-ok{color:#3DD68C;font-weight:600;font-size:14px}
+.bl-r{display:flex;align-items:center;gap:10px;margin-top:10px}.bl-r:has(>.hint:only-child:empty){display:none}.bl-ok{color:#3DD68C;font-weight:600;font-size:14px}
 .bl-st{margin:10px 0 0;padding-left:20px;display:grid;gap:12px;font-size:14px;line-height:1.5;color:var(--ink2)}.bl-st a{color:var(--acc)}.bl-st b{color:var(--ink)}
 .bl-tp{display:flex;align-items:center;gap:8px;margin-top:6px}.bl-tp code{flex:1;min-width:0;overflow:auto;padding:8px 10px;border-radius:10px;background:var(--sf2);font:500 13.5px ui-monospace,monospace;color:var(--ink);user-select:all}
 .opt{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.opt:last-child{border:0}
@@ -398,7 +398,9 @@ body.has-cisl .toast{top:calc(env(safe-area-inset-top,0px) + 62px)}body.has-cbac
   .alone{bottom:12px;flex-direction:column;align-items:stretch;white-space:normal;text-align:center;padding:12px;width:calc(100% - 24px)}
   .sh-bg{place-items:end stretch;padding:0}.sh{max-width:none;border-radius:22px 22px 0 0;max-height:88vh}
   .sw{width:62px;height:40px}.sw::after{width:34px;height:34px}.sw[aria-checked=true]::after{translate:25px 0}
-  .schip{top:58px}.schip span{max-width:44vw}.toast{top:calc(env(safe-area-inset-top,0px) + 10px)}
+  .schip{top:58px}.schip span{max-width:44vw}
+  /* bildirim telefonda altta: başlığı, geri okunu örtmesin (alt çubuğun / yazma satırının hemen üstü) */
+  .toast:not(.ust){top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}.toast{font-size:15px;line-height:1.4}.toast button{height:40px}
   .lobby{padding:20px 16px}.lr h1{font-size:26px}.lnk{height:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -426,7 +428,7 @@ var rk=/^(#[0-9a-f]{3,8}|rgba?\([\d., ]+\))$/i,bg=rk.test(o.b||'')?o.b:'#0B0C10'
 /* açılış animasyonu oynayacaksa önce onun siyahı, taslak animasyonun altında hazır bekler (ILKAC, intro.js'ten sonra) → titreme yok */
 var an=document.visibilityState==='visible'&&H.getAttribute('data-motion')!=='off'&&(!navigator.webdriver||/[?&]intro=/.test(location.search));I.style.background=H.style.background=an?'#050507':bg;
 function k(l,t,w,y,r,p){h+='<i style="left:'+l+';top:'+t+'px;width:'+w+';height:'+y+'px'+(r?';border-radius:'+r+'px':'')+(p?';opacity:'+p:'')+'"></i>'}
-if(o.l&&!/^#(oda|ayarlar|sohbet)/.test(location.hash)){k('16px',14,'44px',44);k('70px',26,'110px',18);k('16px',70,'calc(100% - 32px)',48,24);for(var n=0;n<4;n++)k(22+n*88+'px',135,'78px',32,9,'.05');for(n=0;n<14;n++){var y=184+n*66;k('18px',y,'48px',48);k('76px',y+7,88+n*37%60+'px',13);k('76px',y+30,110+n*53%110+'px',11,0,'.045')}}
+if(o.l&&!/^#(oda|ayarlar|sohbet|dm|aramalar|arkadaslar)/.test(location.hash)){k('18px',19,'128px',22);k('calc(100% - 50px)',11,'38px',38);k('16px',60,'calc(100% - 32px)',48,24);for(var n=0,x=16;n<4;n++){var w=[66,123,86,78][n];k(x+'px',120,w+'px',34,17,'.05');x+=w+8}for(n=0;n<9;n++){var y=174+n*72;k('16px',y,'52px',52);k('82px',y+8,96+n*37%60+'px',14);k('82px',y+32,130+n*53%110+'px',12,0,'.045')}for(n=0;n<4;n++)h+='<i style="left:calc('+(n*25+12.5)+'% - 12px);bottom:calc(31px + env(safe-area-inset-bottom,0px));width:24px;height:24px"></i>'}
 window.ILKAC=function(){I.style.background=H.style.background=bg;I.innerHTML=h};if(!an)ILKAC();
 /* uygulama ekrana gelince çekilir; liste biraz daha sürerse onu bekler (en çok 1,2 sn) */
 var son=0;function git(){if(son)return;son=1;H.style.background='';I.className='git';setTimeout(function(){I.parentNode&&I.parentNode.removeChild(I)},200)}
@@ -434,23 +436,23 @@ window.addEventListener('DOMContentLoaded',function(){var A=document.getElementB
 window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.getPropertyValue('--bg').trim(),i=s.getPropertyValue('--ink').trim();if(!rk.test(b))return;localStorage.setItem('toplanti:ilk',JSON.stringify({b:b,i:i,l:document.querySelector('.sb-r')&&!H.dataset.dzn?1:0}))}catch(e){}})})()</script>
 <script src="intro.js?v=20261216c"></script>
 <script>ILKAC()</script>
-<link rel="stylesheet" href="chat.css?v=20261225c">
+<link rel="stylesheet" href="chat.css?v=20261225d">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
-<link rel="stylesheet" href="games.css?v=20261207z">
+<link rel="stylesheet" href="games.css?v=20261225d">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
-<link rel="stylesheet" href="people.css?v=20261224n">
+<link rel="stylesheet" href="people.css?v=20261225d">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
 <link rel="stylesheet" href="watch.css?v=20261210a">
 <link rel="stylesheet" href="board.css?v=20261215a">
-<link rel="stylesheet" href="look.css?v=20261224h">
+<link rel="stylesheet" href="look.css?v=20261225d">
 <link rel="stylesheet" href="trailer.css?v=20261224f">
 <link rel="stylesheet" href="steam.css?v=20261216a">
 <link rel="stylesheet" href="material.css?v=20261224h">
-<link rel="stylesheet" href="uikit.css?v=20261224h">
-<link rel="stylesheet" href="duzen.css?v=20261224m">
+<link rel="stylesheet" href="uikit.css?v=20261225d">
+<link rel="stylesheet" href="duzen.css?v=20261225d">
 <link rel="stylesheet" href="parca.css?v=20261224m">
 <link rel="stylesheet" href="masaustu.css?v=20261224j">
 <link rel="stylesheet" href="sonra.css?v=20261224j">
@@ -459,27 +461,27 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <link rel="stylesheet" href="atis.css?v=20261221a">
 <div id="bas" hidden></div>
 <script>/* Betiklerin <head>'e eklediği stiller yukarıdaki dosyalardan SONRA gelmeli (sıra değişirse temalar ezilir) → onlar için “head” burası */Object.defineProperty(document,'head',{configurable:true,get:function(){return document.getElementById('bas')}})</script>
-<script src="../../shared/skin.js?v=20261206a"></script>
+<script src="../../shared/skin.js?v=20261225a"></script>
 <script src="../../shared/prefsync.js?v=20261213a"></script>
 <main id="app" data-nomotion></main>
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261224l","bubfx.js?v=20261224d","parca.js?v=20261224m","duzen.js?v=20261224n","zippo-model.js?v=20261223f","zippo-oyma.js?v=20261223f","zippo.js?v=20261225c","news.js?v=20261225c","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225c"];
+(function(){var D=["lookfx.js?v=20261224l","bubfx.js?v=20261224d","parca.js?v=20261224m","duzen.js?v=20261224n","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225d","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225d"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
-window.S=function(f){var u=D.filter(function(x){return x.indexOf(f+'?')===0})[0];if(T&&!(dz&&/(parca|duzen)\.js/.test(u))&&!(f==='news.js'&&yeni(u)))L.push(u);else document.write('<script src="'+u+'"><\/script>')};
+window.S=function(f){if(T&&/(^|\/)(lookfx|bubfx)\.js/.test(f))return;/* bilgisayarın arka plan motoru (155 KB) ve balon fiziği telefona hiç inmez: telefonda telbg.js + telgl.js */var u=D.filter(function(x){return x.indexOf(f+'?')===0})[0];if(T&&!(dz&&/(parca|duzen)\.js/.test(u))&&!(f==='news.js'&&yeni(u)))L.push(u);else document.write('<script src="'+u+'"><\/script>')};
 if(!T)D.forEach(function(u){var k=document.createElement('link');k.rel='preload';k.as='script';k.href=u;document.getElementById('bas').appendChild(k)});/* bilgisayarda hepsi baştan, yan yana insin */
 function yukle(){if(!L)return;var l=L;L=null;l.forEach(function(u){var s=document.createElement('script');s.async=false;s.src=u;document.body.appendChild(s)})}
 window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0,z=setInterval(function(){t+=100;if(document.querySelector('.sb-r,.call,.lobby')&&t>=300||t>2500){clearInterval(z);(window.requestIdleCallback||setTimeout)(yukle,{timeout:800})}},100)});})()</script>
-<script src="android.js?v=20261224d"></script>
-<script src="notify.js?v=20261224j"></script>
+<script src="android.js?v=20261225d"></script>
+<script src="notify.js?v=20261225d"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261224n"></script>
+<script src="i18n.js?v=20261225d"></script>
 <script>S("lookfx.js")</script>
-<script src="telbg.js?v=20261224d"></script>
-<script src="look.js?v=20261224k"></script>
+<script src="telbg.js?v=20261225d"></script>
+<script src="look.js?v=20261225d"></script>
 <script>S("bubfx.js")</script>
 <script>S("parca.js")</script>
 <script>S("duzen.js")</script>
@@ -495,7 +497,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="sosyal.js?v=20261223b"></script>
 <script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261225c"></script>
+<script src="chat.js?v=20261225d"></script>
 <script src="games.js?v=20261207z"></script>
 <script>S("mayin.js")</script>
 <script src="widgets.js?v=20261220d"></script>
@@ -504,7 +506,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="wa.js?v=20261212a"></script>
 <script src="canlipp.js?v=20261224e"></script>
 <script src="bio.js?v=20261223e"></script>
-<script src="people.js?v=20261224n"></script>
+<script src="people.js?v=20261225d"></script>
 <script>S("yardimci.js")</script>
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
@@ -525,10 +527,6 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="material.js?v=20261224h"></script>
 <script src="anim.js?v=20261224h"></script>
 <script src="iconfx.js?v=20261224h"></script>
-<script>/* 📱 Telefon görünümü Sade/Zengin (2026-12-13c, kullanıcı: “isteyen şimdiki gibi, isteyen sade halini seçsin, WhatsApp gibi”): + menüsündeki [data-phui] */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-phui]');if(!b)return;const z=!document.documentElement.classList.contains('ph-z');try{Chat.closePop?.()}catch{}
-  try{Look.set({ph:z?'z':''})}catch{}try{toast(z?'Zengin görünüm açık — + menüsünden sadeye dönebilirsin':'Sade görünüm açık')}catch{}});
-</script>
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;
@@ -1365,24 +1363,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-shm]');if(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ub]');if(!b)return;e.preventDefault();People.unblock?.(b.dataset.ub)});
 document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng')});
 /* 📱 telefonda ayarlar (2026-12-24, kullanıcı: “ayarlar kısmı çok kötü”): yana kayan sekme şeridi yok. WhatsApp gibi kısa liste → dokununca kendi sayfası → geri oku listeye döner.
-   Adresler: #ayarlar (liste) · #ayarlar/<bölüm> · #ayarlar/kis (Kişiselleştir listesi) · #ayarlar/kis/<bölüm>. Sadece açık sayfa çizilir; mikrofon/kamera ancak düğmesine basınca açılır (SH.prev). */
-const STEL=[['kis','Arka plan, renk, yazı, mesajlar'],['bil','Mesaj ve arama sesleri'],['ses','Mikrofon, hoparlör, gürültü engelleme'],['gor','Kamera ve görüntü kalitesi'],0,['ekr','Akıcılık ve netlik'],['alt','Dil ve yazıya dökme'],['kay','Görüşmeyi kaydetme'],['cz','Ekranın üstüne çizim'],['bag','Gecikme ve sunucu'],0,['yed','Sohbetlerini sakla, geri yükle'],['eng','Engellediğin kişiler'],['stm','Hesabını bağla'],['reh','Uygulamayı adım adım tanı']];
-const stIk=k=>IC[k]?ic(k):Chat.ti?.(k)||'',stSat=(u,i,n,d,x='')=>`<a class="st-r" href="#ayarlar/${u}"${x}>${stIk(i)}<span><b>${n}</b><small>${d}</small></span></a>`;
-function stEv(){const u=People.user,m=People.me,pay=!!navigator.mediaDevices?.getDisplayMedia,and=typeof And!=='undefined'&&And,L=STEL.filter(x=>!x||pay||!/^(ekr|cz)$/.test(x[0])),ad=k=>SHT.find(x=>x[0]===k);
-  return`<div class="st-ev"><a class="st-r st-ben" href="#ayarlar/hes">${avatar(m?.n||C.name||'?','me',People.uid)}<span><b>${esc(u?m?.n||u.displayName||'Hesap':'Giriş yap')}</b><small>${u?(m?.h?'@'+esc(m.h):'Profil, durum, çıkış'):'Arkadaş ekle, özel mesaj yaz'}</small></span></a>
-    <input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">
-    <nav class="st-li" aria-label="Ayarlar">${L.map(x=>x?stSat(x[0],ad(x[0])[2],ad(x[0])[1],x[1],` data-ara="${esc(stFold(ad(x[0])[1]+' '+x[1]+' '+(SHK[x[0]]||'')))}"`):'<hr>').join('')}
+   Adresler: #ayarlar (alt çubuğun 4. sekmesi; listeyi people.js çizer, içeriği stEv) · #ayarlar/<bölüm> · #ayarlar/kis (Kişiselleştir listesi) · #ayarlar/kis/<bölüm>. Sadece açık sayfa çizilir; mikrofon/kamera ancak düğmesine basınca açılır (SH.prev).
+   2026-12-25: bilgisayardaki ana ekranda olup telefonda bulunamayan her şey (Yenilikler, Yardımcı, Kaydedilenler, Rehber, Fragman, Arka planı izle…) bu listede, hepsi “Ayar ara”da çıkar. */
+const STEL=[['kis','Arka plan, renk, yazı, mesajlar'],['bil','Mesaj ve arama sesleri'],['ses','Mikrofon, hoparlör, gürültü engelleme'],['gor','Kamera ve görüntü kalitesi'],0,
+  ['+','data-news="1"','spark','Yenilikler','','yenilik ne degisti surum guncelleme'],['+','data-yardim','bot','Yardımcı','Ne istediğini yaz, o yapsın','asistan soru yardim'],['+','data-p="saved"','star','Kaydedilenler','Yıldızladığın mesajlar','yildizli kayitli'],['+','data-p="favs"','heart','Favori videolar','Kalplediğin videolar','video kalp'],0,
+  ['ekr','Akıcılık ve netlik'],['alt','Dil ve yazıya dökme'],['kay','Görüşmeyi kaydetme'],['cz','Ekranın üstüne çizim'],['bag','Gecikme ve sunucu'],0,
+  ['yed','Sohbetlerini sakla, geri yükle'],['eng','Engellediğin kişiler'],['stm','Hesabını bağla'],0,
+  ['reh','Uygulamayı adım adım tanı'],['+','data-trailer','film','Fragman','Tanıtım filmi, 1,5 dakika','tanitim film izle'],['+','data-rc="open"','cal','Yıl özeti','Bu yılki mesajların ve görüşmelerin','istatistik ozet kullanim'],['+','data-wadd','cal','Widget ekle','Listenin altında saat, hava, takvim','arac saat hava sayac takvim not mini karakter'],['+','data-zen','planet','Arka planı izle','Her şeyi gizle, sahneyi seyret','zen manzara']];
+const stIk=k=>IC[k]?ic(k):Chat.ti?.(k)||'',stSat=(u,i,n,d,x='')=>`<a class="st-r" href="#ayarlar/${u}"${x}>${stIk(i)}<span><b>${n}</b><small>${d}</small></span></a>`,
+  stDug=(a,i,n,d,k)=>`<button class="st-r" ${a} data-ara="${esc(stFold(n+' '+d+' '+k))}">${stIk(i)}<span><b>${n}</b><small>${d}</small></span></button>`;
+function stEv(){const u=People.user,m=People.me,pay=!!navigator.mediaDevices?.getDisplayMedia,and=typeof And!=='undefined'&&And,L=STEL.filter(x=>!x||(pay||!/^(ekr|cz)$/.test(x[0]))&&(x[1]!=='data-wadd'||document.documentElement.classList.contains('ph-z'))),ad=k=>SHT.find(x=>x[0]===k),yn=String(window.News?.LOG?.[0]?.t||'').replace(/^[^\p{L}\d]+/u,'');
+  return[`<a class="st-r st-ben" href="#ayarlar/hes">${avatar(m?.n||C.name||'?','me',People.uid)}<span><b>${esc(u?m?.n||u.displayName||'Hesap':'Giriş yap')}</b><small>${u?(m?.h?'@'+esc(m.h):'Profil, durum, çıkış'):'Arkadaş ekle, özel mesaj yaz'}</small></span></a>`,`<input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">`,
+    `<nav class="st-li" aria-label="Ayarlar">${L.map(x=>!x?'<hr>':x[0]==='+'?stDug(x[1],x[2],x[3],x[3]==='Yenilikler'?esc(yn||'Son gelen özellikler'):x[4],x[5]):stSat(x[0],ad(x[0])[2],ad(x[0])[1],x[1],` data-ara="${esc(stFold(ad(x[0])[1]+' '+x[1]+' '+(SHK[x[0]]||'')))}"`)).join('')}
     ${(Look.TNAV||[]).map(([k,n,d,i])=>stSat('kis/'+k,i,n,d,` data-ara="${esc(stFold(n+' '+d))}" data-ic hidden`)).join('')}
-    <button class="st-r" data-bl="inst" data-ara="uygulama indir guncelle surum yukle">${ic('dl')}<span><b>${and?'Uygulama sürümü':'Uygulamayı indir'}</b><small>${and?esc(And.v):'Telefonuna kur'}</small></span></button><p class="st-q0" hidden>Sonuç yok</p></nav></div>`}
+    ${stDug('data-bl="inst"','dl',and?'Uygulama sürümü':'Uygulamayı indir',and?esc(And.v):'Telefonuna kur','indir guncelle surum yukle')}<p class="st-q0" hidden>Sonuç yok</p></nav>`]}
 const stKis=()=>`<div class="st-ev"><nav class="st-li" aria-label="Kişiselleştir">${Look.TNAV.map(([k,n,d,i])=>stSat('kis/'+k,i,n,d)).join('')}<hr><button class="st-r" data-look="rnd">${ic('spark')}<span><b>Şansıma bırak</b><small>Rastgele renk ve arka plan</small></span></button></nav></div>`;
-function stAra(q){const f=stFold(q).trim();let n=0;$$('.st-li>*').forEach(e=>{if(e.matches('.st-q0'))return;const ok=e.matches('hr')?!f:f?e.dataset.ara.includes(f):!('ic' in e.dataset);e.hidden=!ok;if(ok)n++});$('.st-li .st-q0').hidden=!!n;return $$('.st-li>.st-r:not([hidden])')}
-function setTel(tab,sub){const x=SHT.find(x=>x[0]===tab),onc=SH.simdi||'',kay=$('.st-ev')?.closest('.hm')?.querySelector('.st-ev')?.scrollTop;if(onc==='#ayarlar'&&kay!=null)SH.kay=kay;
+function stAra(q){const f=stFold(q).trim(),l=$('#stq~.st-li');let n=0;for(const e of l.children){if(e.matches('.st-q0'))continue;const ok=e.matches('hr')?!f:f?e.dataset.ara.includes(f):!('ic' in e.dataset);e.hidden=!ok;if(ok)n++}$('.st-q0',l).hidden=!!n;return $$(':scope>.st-r:not([hidden])',l)}
+function setTel(tab,sub){const x=SHT.find(x=>x[0]===tab),onc=SH.simdi||'';
   SH.page=true;SH.lastA='';SH.prev=0;document.title='Toplantı';SH.sub=tab==='kis'&&Look.TNAV.some(t=>t[0]===sub)?sub:'';SH.simdi='#ayarlar'+(x?'/'+tab:'')+(SH.sub?'/'+SH.sub:'');SH.onc=onc;
-  if(!x){SH.tab='';People.page('Ayarlar',stEv());if(onc)$('.st-ev').scrollTop=SH.kay||0;miniBar();return}
+  if(!x){SH.tab='';People.home();miniBar();return}
   SH.tab=tab;if(tab==='kis'&&!SH.sub){People.page('Kişiselleştir',stKis(),'stgeri');miniBar();return}
-  People.page(SH.sub?Look.TNAV.find(t=>t[0]===SH.sub)[1]:x[1],`<div class="st-p tel"><div class="st-c"><div class="sh-b" id="shb"></div></div></div>`,'stgeri');shPaint();miniBar()}
+  People.page(SH.sub?Look.TNAV.find(t=>t[0]===SH.sub)[1]:x[1],`<div class="st-p tel"><div class="st-c"><div class="sh-b" id="shb"></div></div></div>`,'stgeri');GEC.sonra(()=>{if(SH.page&&SH.tab===tab)shPaint()});miniBar()}
 /* geri oku: bir üst sayfa. Oradan geldiysek tarayıcı geçmişiyle (geri tuşuyla aynı yol), doğrudan açıldıysa adresi değiştirerek */
-function stGeri(){const ust=SH.sub?'#ayarlar/kis':'#ayarlar';if(SH.onc===ust)history.back();else{history.replaceState(null,'',ust);route()}}
+function stGeri(){const ust=SH.sub?'#ayarlar/kis':'#ayarlar';if(SH.onc===ust){if(ust==='#ayarlar')GEC.kapa();history.back()}else{history.replaceState(null,'',ust);GEC.git()}}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-look=rnd]'))return;const L=['kar','yagmur','yildiz','aurora','kabarcik'].filter(k=>k!==Look.cfg.anim),r=a=>a[Math.floor(Math.random()*a.length)];Look.set({anim:r(L),p:r(Look.PRE)[0],acc:''});toast('Yeni görünüm hazır')});
 function setPage(tab,sub){if(DAR.matches){setTel(tab,sub);return}SH.sub='';SH.simdi='';SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
   /* 2026-12-12 sadeleştirme (kullanıcı: “karışık olanları gider, herkes anlasın”): sık kullanılan 5 sekme görünür, gerisi “Daha fazla”nın altında */
@@ -1390,8 +1393,8 @@ function setPage(tab,sub){if(DAR.matches){setTel(tab,sub);return}SH.sub='';SH.si
   People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}<button data-bl="inst">${ic('dl')}<span>${typeof And!=='undefined'&&And?'Uygulama sürümü':'Uygulamayı indir'}</span></button>
     <button class="st-mo" data-shm aria-expanded="${more}"><span>${more?'Daha az':'Daha fazla'}</span><b aria-hidden="true">${more?'−':'+'}</b></button>${SHT.filter(x=>!SHT_MAIN.includes(x[0])).map(bt).join('')}</nav>
     <div class="st-c"><h1 id="stH"></h1><p class="st-d" id="stD"></p><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
-document.addEventListener('input',e=>{if(e.target.id==='stq')($('.st-li')?stAra:stFind)(e.target.value)});
-document.addEventListener('keydown',e=>{if(e.target.id!=='stq')return;if($('.st-li')){if(e.key==='Enter'){e.preventDefault();stAra(e.target.value)[0]?.click()}return}if(e.key==='Enter'){const h=stFind(e.target.value);if(h[0]){e.target.value='';stFind('');h[0].click()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';stFind('')}});
+document.addEventListener('input',e=>{if(e.target.id==='stq')($('#stq~.st-li')?stAra:stFind)(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id!=='stq')return;if($('#stq~.st-li')){if(e.key==='Enter'){e.preventDefault();stAra(e.target.value)[0]?.click()}return}if(e.key==='Enter'){const h=stFind(e.target.value);if(h[0]){e.target.value='';stFind('');h[0].click()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';stFind('')}});
 document.addEventListener('toggle',e=>{if(e.target.classList?.contains('st-advd'))SH.adv=e.target.open},true);
 /* görüşme dışında ayarlar sayfasında mikrofon/kamera önizlemesi (sayfadan çıkınca kapanır) */
 async function stPrev(){if(C.in||!SH.page)return;
@@ -1593,11 +1596,11 @@ addEventListener('pagehide',()=>{if(!C.in)return;if(C.mode!=='end')lss('toplanti
 
 /* ── toast ── */
 let TT=0;
-function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;
-  if(act){const t0=Date.now();$('button',t).onclick=()=>{if(Date.now()-t0<700)return;t.remove();fn?.()}}/* yeni beliren bildirime yanlışlıkla basılınca başka ekrana atmasın (kullanıcı: “biri mesaj attı diye beni mesaja götürme”) */document.body.append(t);if(!RM())t.animate([{opacity:0,translate:'-50% -18px',scale:.92},{opacity:1,translate:'-50% 2px',scale:1.02,offset:.7},{opacity:1,translate:'-50% 0',scale:1}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1)'});
+function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createElement('div');const y0=innerWidth<=640&&!C.in?14:-18;t.className='toast'+(C.in?' ust':'');t.setAttribute('role','status');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button>${esc(act)}</button>`:''}`;
+  if(act){const t0=Date.now();$('button',t).onclick=()=>{if(Date.now()-t0<700)return;t.remove();fn?.()}}/* yeni beliren bildirime yanlışlıkla basılınca başka ekrana atmasın (kullanıcı: “biri mesaj attı diye beni mesaja götürme”) */document.body.append(t);if(!RM())t.animate(y0>0?[{opacity:0,translate:'-50% 14px'},{opacity:1,translate:'-50% 0'}]:[{opacity:0,translate:'-50% -18px',scale:.92},{opacity:1,translate:'-50% 2px',scale:1.02,offset:.7},{opacity:1,translate:'-50% 0',scale:1}],{duration:y0>0?200:340,easing:'cubic-bezier(.2,.9,.3,1)'});
   /* bildirim üstündeyken bir yere basılırsa yolu açmak için hemen silikleşir */
   const near=e=>{if(!t.isConnected){removeEventListener('pointerdown',near,true);return}if(e.target.closest?.('.toast button'))return;const r=t.getBoundingClientRect();if(e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8){t.style.transition='opacity .15s';t.style.opacity='.12';setTimeout(()=>{if(t.isConnected)t.style.opacity=''},1600)}};addEventListener('pointerdown',near,true);
-  clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:'-50% -12px',scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
+  clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:`-50% ${y0*.7}px`,scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
 function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Sfx.stopAll();Atis.stop();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
@@ -1762,7 +1765,37 @@ document.addEventListener('click',e=>{const x=e.target.closest('#cisl .ci-xr but
    eski ekran hafifçe söner, yenisi 8px yukarı kayarak gelir. Görüşmedeyken (video akışı) ve hareket kapalıyken yok. */
 /* telefonda View Transitions YOK: bütün sayfanın fotoğrafını çekip bekletiyordu (zayıf telefonda ~200 ms donma) → sadece gelen ekran kısa kayar (tek katman, ekran kartında) */
 const DAR=matchMedia('(max-width:760px)'),acikMi=()=>!!$('#app>.shell')?.classList.contains('open');
-addEventListener('hashchange',()=>{if(DAR.matches){const o=acikMi();route();const n=acikMi();if(o!==n&&!RM()&&!C.in)$(n?'#pane':'#sb')?.animate([{opacity:n?0:.4,translate:n?'32px 0':'-16px 0'},{opacity:1,translate:'0 0'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});return}
+/* 📱 TELEFON GEÇİŞLERİ (2026-12-24, kullanıcı: “animasyon azlığından kötü görüntüler, aşırı kasma”): Telegram'daki gibi sohbet / ayar sayfası sağdan kayıp
+   listenin üstüne gelir, geri dönünce sağa çekilir ve liste altından gelir. Sadece transform + opacity (ekran kartında yürür: ana iş parçacığı dolu olsa da takılmaz).
+   Kural: ÖNCE HAREKET, SONRA AĞIR İŞ — açılışta mesajlar / ayar içeriği ilk kareden sonra çizilir (sonra), dönüşte eski ekran hareket bitince kaldırılır (bit).
+   Arka plan sahnesi açıkken (html.lk-anim) ekranlar saydam olduğu için üst üste binmez: biri sönerken öbürü belirir. */
+const GEC=window.tpGec=(()=>{const LISTE=/^#?(aramalar|arkadaslar|ayarlar)?$/,H=document.documentElement;let K=null,A=null,bek=0,Q=[],UA=0,T=0,AT=0;
+  const sh=()=>$('#app>.shell'),ok=()=>DAR.matches&&!RM()&&!C.in&&!document.hidden;
+  /* telefonun kendi geri hareketi ekranı zaten kaydırdıysa ikinci kez oynatma */
+  addEventListener('popstate',e=>{UA=e.hasUAVisualTransition?Date.now():0},true);
+  const dur=l=>l?.forEach(a=>a.cancel());
+  const temiz=()=>{clearTimeout(T);clearTimeout(AT);dur(K?.A);dur(A);K=A=null;sh()?.classList.remove('gc','gk')};
+  function oyna(ac){const s=H.classList.contains('lk-anim'),p=s?[{transform:'translateX(30%)',opacity:0},{transform:'none',opacity:1}]:[{transform:'translateX(100%)'},{transform:'none'}],b=[{transform:'none',opacity:1},{transform:'translateX(-22%)',opacity:s?0:.5}],o={duration:ac?230:200,easing:ac?'cubic-bezier(.16,.84,.3,1)':'cubic-bezier(.3,.2,.3,1)',fill:'both'};
+    return[$('#pane').animate(ac?p:p.reverse(),o),$('#sb').animate(ac?b:b.reverse(),o)]}
+  /* ilk kare çizildikten sonra çalıştır (geçiş yoksa hemen) */
+  const sonra=f=>{if(bek)Q.push(f);else f()};
+  const bosalt=()=>{const l=Q;Q=[];for(const f of l)f()};
+  function kapa(){const s=sh();if(K)return true;if(!s||!acikMi()||!ok())return false;bosalt();s.classList.add('gc','gk');
+    if(A){K={A,b:0};A=null;clearTimeout(AT);K.A.forEach(a=>a.reverse())}else K={A:oyna(0),b:0};
+    K.A[0].onfinish=bit;clearTimeout(T);T=setTimeout(bit,420);
+    /* liste, hareket sürerken tazelenir (okunan sayısı, sıra) */
+    requestAnimationFrame(()=>setTimeout(()=>{if(K&&LISTE.test(location.hash))People.tazele()},0));return true}
+  /* geri hareketi bitti: adres listeye döndüyse eski ekranı kaldır; henüz dönmediyse adres değişince kaldırılır */
+  function bit(){if(!K)return;if(!LISTE.test(location.hash)){K.b=1;return}clearTimeout(T);route();temiz()}
+  function git(){const s=sh(),l=LISTE.test(location.hash),o=acikMi();
+    if(K){if(l){if(K.b)bit();return}temiz();s?.classList.remove('open')}else if(o&&l&&s&&Date.now()-UA>150&&kapa())return;
+    const once=acikMi(),y0=SH.simdi||'';temiz();bek=s&&ok()&&!once&&!l?1:0;route();bek=0;const n=acikMi(),yeni=sh();
+    if(n&&!once&&s&&yeni===s&&ok()&&Date.now()-UA>150){yeni.classList.add('gc');A=oyna(1);const son=()=>{if(A)temiz()};A[0].onfinish=son;AT=setTimeout(son,450)}
+    /* ayar sayfasından alt sayfasına (ve geri): içerik gittiğin yönden kısa kayar */
+    else if(n&&once&&ok()&&y0&&SH.page&&SH.simdi&&y0!==SH.simdi){const x=SH.simdi.length>y0.length?28:-28;$('#pane>.hm')?.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    if(Q.length){if(A){let c=0;const f=()=>{if(!c){c=1;bosalt()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,160)}else bosalt()}}
+  return{git,kapa,sonra}})();
+addEventListener('hashchange',()=>{if(DAR.matches){GEC.git();return}
   if(document.startViewTransition&&!RM()&&!C.in&&!document.hidden){try{const a=$('#app');a.style.viewTransitionName='tp-main';document.startViewTransition(()=>route()).finished.finally(()=>{a.style.viewTransitionName=''});return}catch{}}route()});
 People.start();
 {const bk=lsg('toplanti:back',null);if(bk&&typeof bk.c==='string'&&/^[A-Z0-9]{6}$/.test(bk.c)&&+bk.until>Date.now())C.back={c:bk.c,dm:String(bk.dm||''),v:!!bk.v,n:String(bk.n||'').slice(0,60),until:Math.min(+bk.until,Date.now()+BACKMS),at:+bk.at||Date.now()}}

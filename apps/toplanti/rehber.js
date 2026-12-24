@@ -8,7 +8,8 @@ const R=[
   ['İlk açılıştaki kişiselleştirme','Hoş geldin ekranından sonra adını, hazır stilini, rengini, gece/gündüz modunu, arka planı ve parlaklığı seçtirir (adım sayacı üstte, istediğinde Atla). Hepsini sonradan Ayarlar → Kişiselleştir’den değiştirebilirsin.']]],
  ['📞','Görüşmeler',[
   ['Görüşme türleri','İki kişilik aramalar biri kapatınca biter (“Görüşme bitti” ekranı: tekrar ara / sohbete git). Toplantı bağlantıları açık odadır: biri çıksa da devam eder. Görüşmede ⋯ Diğer → “Açık odaya çevir” ya da “Biri çıkınca bitsin” ile değiştirirsin; herkeste değişir.'],
-  ['Görüşme başlatma','Ana ekranda “Yeni toplantı”ya bas; çıkan bağlantıyı gönder. Kod ile katılmak için kodu yazman yeter.'],
+  ['Görüşme başlatma','Ana ekranda “Yeni toplantı”ya bas; çıkan bağlantıyı gönder. Kod ile katılmak için kodu yazman yeter. Telefonda hepsi alttaki Aramalar sekmesinin üstünde: Yeni toplantı, Kodla katıl, Planla, Bağlantı al.'],
+  ['Son aramalar (telefon)','Alttaki Aramalar sekmesi: kim aradı, sen kimi aradın, ne zaman. Sağdaki simge aynı kişiyi yeniden arar. Şu an açık bir görüşme varsa “Katıl” çıkar.'],
   ['Arkadaşını arama','Sohbet başlığındaki 📞 (sesli) ya da 📹 (görüntülü) düğmesi. Karşı taraf açana kadar “dııt… dııt” bekleme sesi çalar (en fazla 45 sn); açınca ya da aramayı kapatınca susar.'],
   ['Görüşmeden çıkmadan gezinme','Sol üstteki ← ile ana menüye dön; görüşme sürer. Üstte/altta çıkan “Görüşmeye dön” çubuğuna basınca geri girersin. Görüşmede başka kimse kalmazsa çubuk kendiliğinden kalkar.'],
   ['Mikrofon, kamera, kulaklık','Ctrl+D mikrofon, Ctrl+E kamera, Ctrl+Shift+D kulaklık (kimseyi duymazsın). Konuştukça avatarın ve düğmeler sesinle nefes alır — mikrofonun çalıştığını buradan görürsün.'],
@@ -26,7 +27,7 @@ const R=[
   ['Profil açıklaması ve bağlantılar','Profil kartında (fotoğrafına dokun) “＋ Açıklama ekle” ve “Bağlantı ekle”. En çok 5 bağlantı. Profiline bakan herkes görür.'],
   ['Zippo’n','Ayarlar › Kişiselleştir › Zippo: 23 oymalı, 13 fantastik model, 11 yüzey, renk, alev ve yazı. Herkesten sildiğin mesajı bu çakmak yakar; karşı taraf da görür. İstemezsen aynı yerden ya da sohbetteki + menüsünden kapat.'],
   ['Yardımcı ve toplu mesaj','Ana ekranda “Yardımcı” (Ctrl+J): grup kur, engelle, mesaj yaz, ara, plan yap, durumunu, temayı, yazıyı, çakmağını değiştir… “… ve …” ile birkaç iş birden, “onu ara”, “geri al”, “bana göre ayarla”, “kim çevrimiçi?” de olur. İnternete bir şey göndermez, komutları bu cihazda anlar. “Toplu mesaj” seçtiklerine ayrı ayrı yollar.'],
-  ['Arka planı izleme','Ana ekranda “İzle” ya da Z tuşu: her şey gizlenir. Herhangi bir tuş, “Geri getir” ya da telefonda geri tuşu ile döner.'],
+  ['Arka planı izleme','Ana ekranda “İzle” ya da Z tuşu (telefonda Ayarlar › Arka planı izle): her şey gizlenir. Herhangi bir tuş, “Geri getir” ya da telefonda geri tuşu ile döner.'],
   ['Spoiler ve +18','Yazı alanındaki göz düğmesi (spoiler): mesaj dokununca açılır. Ayrı “18+” düğmesi: mesaj bulanık gider, açmadan önce uyarı çıkar. İkisi aynı anda seçilemez.'],
   ['Sesli mesajı göndermeden dinle','Kaydı ■ ile durdur: dalga çubuğu açılır, ▶ ile dinle, dalgaya dokunarak ileri sar. Beğenmezsen 🗑, beğenirsen Gönder.'],
   ['Eki büyütmek','Göndermeden önce yazı alanının üstündeki resme/videoya dokun: büyük açılır (resmi büyütüp kaydırabilirsin), Esc ile kapanır.'],
@@ -57,7 +58,7 @@ const R=[
   ['Mini karakterler','Ana ekranda “Widget ekle” › Mini karakter ya da sohbette ⋯ › Mini karakter. Görünüm: Piksel (oyun karakteri) ya da Yumuşak. İnsan, kedi, köpek, tavşan ya da ayı seç; renklerini, saçını (Dikenli dahil), gözlüğünü, şapkasını, atkısını ayarla ya da “Fotoğraftan oluştur” ile bir fotoğraftaki kişiyi/hayvanı karaktere çevir. Kartların ya da yazma çubuğunun üstünde kendi kendine yaşar: dolaşır, oturup izler, acıkınca yer, yorulunca uzanıp uyur, uyanınca gerinir; keyfi yerindeyken dans eder, zıplar, el sallar; imlecine ve yazdığın yere bakar, kafasının üstünde ! ? ♥ balonları çıkar. Dokun: sev (uyurken üç dokunuş uyandırır) · sürükle: başka yere bırak · sağ tık / basılı tut: durumu, düzenle, kaldır.'],
   ['Widget’lar','Ana ekranda “🧩 Widget ekle”: saat, takvim, not, yaklaşan toplantılar, hava durumu, Mayın Tarlası. Bilgisayarda tutup istediğin yere sürükle — yeri hatırlanır; telefonda sohbet listesinin üstünde kayan sıra. Kaldırmak için ✕.'],
   ['Tema, renk, yazı tipi','Ayarlar → Kişiselleştir. Her bölümün üstünde ne işe yaradığı ve küçük bir önizleme var; seçtiğin anda tüm uygulama değişir.'],
-  ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir. Telefonda sadece Sade, Kutup ışığı ve Kar kullanılır.'],
+  ['Canlı arka planlar','Galaksi, yağmur, ışık hızı, bokeh ve daha fazlası. Sahneler arayüzü görür: paneller nerede açıksa galaksi gibi sahneler boş alana kayar. Belirginlik ve bulanıklık ayarlanabilir. Telefonda da hepsi çalışır: Ayarlar › Arka plan. Sohbeti yavaşlatmaz; telefon yorulursa sahne kendini hafifletir.'],
   ['Basılı tutma efekti (bilgisayarda)','Boş bir yere (sohbetin boş alanı dahil) dokun: dalga yayılır. Basılı tutarsan enerji toplanır, bırakınca patlar; arka planda yağmur varsa fırtınaya döner. Yazıların üstünde çalışmaz — böylece yazı seçmek ve linklere tıklamak bozulmaz.'],
   ['Gece/gündüz','Gece, gündüz ya da “dünyayla senkron” (gün doğumu/batımına göre otomatik).']]],
  ['🧩','Kendi arayüzün',[

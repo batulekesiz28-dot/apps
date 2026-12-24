@@ -18,8 +18,8 @@ const paket=s=>{const c=(re,y)=>{if(!re.test(s))throw Error('index.html: '+re+' 
 const cik={},ekle=(f,s)=>{cik[f]=s};
 /* betikler */
 let govde=paket(html);const DOS=[...html.matchAll(/<script src="([^"?]+)(?:\?v=[^"]*)?"><\/script>|<script>S\("([^"?]+)/g)].map(m=>m[1]||m[2]);for(const f of DOS)ekle('eski/'+path.basename(f),js(f,oku(path.join(T,f))));
-for(const f of['emoji-tr.js','hf-worklet.js','vox-worklet.js','lookfx-worker.js','../../shared/cors.js','../../shared/motion.js','../../shared/install.js'])ekle('eski/'+path.basename(f),js(f,oku(path.join(T,f))));
-const tuval=oku(__dirname+'/yama-tuval.js');cik['eski/lookfx-worker.js']=js('yama-tuval.js',tuval)+cik['eski/lookfx-worker.js'];
+for(const f of['emoji-tr.js','hf-worklet.js','vox-worklet.js','lookfx-worker.js','telgl.js','zippo-isci.js','../../shared/cors.js','../../shared/motion.js','../../shared/install.js'])ekle('eski/'+path.basename(f),js(f,oku(path.join(T,f))));
+const tuval=oku(__dirname+'/yama-tuval.js');for(const f of['eski/lookfx-worker.js','eski/zippo-isci.js'])cik[f]=js('yama-tuval.js',tuval)+cik[f];
 for(const f of fs.readdirSync(T+'/vendor/ns').filter(f=>f==='index.js'))ekle('eski/ns/'+f,js(f,oku(T+'/vendor/ns/'+f)));
 ekle('eski/skin.css',es.transformSync(oku(KOK+'/shared/skin.css'),{...HD,loader:'css'}).code);
 /* stil: satır içi + bağlantılar, sayfadaki sırayla */

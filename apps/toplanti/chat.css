@@ -328,7 +328,7 @@
 .ch-vcx{flex:1;min-width:0;display:flex;flex-direction:column}.ch-vcx b{font-size:13px;color:#4BD58A;font-weight:600}.ch-vcx small{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-vch{position:relative;font-size:18px}.ch-vch i{position:absolute;top:5px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;font:700 10px/16px system-ui;font-style:normal;background:#2ECC71;color:#06210F}
 .ch-vch i:empty{display:none}.ch-vch.live{background:rgb(46 204 113/.14)}
-.ch-mo{font-size:22px;font-weight:700;letter-spacing:1px}
+/* üç nokta simgedir, yazı DEĞİL: '⋯' yazı tipinde yok, telefon onu ararken ilk sohbet açılışı 23 ms (yavaş telefon) bekliyordu */
 /* liste açılır pencereleri (yıldızlı, sabitlenen) */
 .ch-lsp{width:min(380px,calc(100vw - 16px));max-height:min(460px,calc(100vh - 120px));overflow:auto;padding:6px}
 .ch-lsh{display:block;padding:8px 10px 6px;font-size:14px;font-weight:700}
@@ -693,7 +693,7 @@ button.gi-av:hover .gi-cam{scale:1.08}
 .ch-re button:active{transform:scale(.9)}
 /* sesli mesaj dökümü */
 .ch-vtx{display:flex;gap:6px;align-items:flex-start;width:100%;margin-top:6px;padding:6px 9px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);text-align:left;font-size:13px;line-height:1.4;color:var(--ink2);font-style:italic;cursor:pointer}
-.ch-vtx span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.ch-vtx.open span{-webkit-line-clamp:unset}
+.ch-vtx span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.ch-vtx[aria-expanded=true] span{-webkit-line-clamp:unset}
 .ch-vtx::before{content:"📝";font-style:normal;flex:none;font-size:12px;line-height:1.55}
 /* not bırak (cevapsız arama) */
 .memo-bg{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:20px;background:rgba(5,6,9,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -734,9 +734,9 @@ html.lk-light .ch-rvw img{filter:saturate(0) brightness(.4)}
 @keyframes memoFade{from{opacity:0}}@keyframes memoCard{from{opacity:0;scale:.9;translate:0 24px}}@keyframes memoUp{from{opacity:0;translate:0 8px}}@keyframes memoBr{50%{filter:brightness(1.15)}}
 .ch-vtx{border-left:2px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:4px 10px 10px 4px;transition:background .2s;animation:memoUp .35s var(--ease) backwards}
 .ch-vtx:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
-.ch-vtx.open span{animation:memoUp .3s var(--ease)}
-@media (prefers-reduced-motion:reduce){.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx.open span{animation:none!important}}
-html[data-motion=off] :is(.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx.open span){animation:none!important}
+.ch-vtx[aria-expanded=true] span{animation:memoUp .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx[aria-expanded=true] span{animation:none!important}}
+html[data-motion=off] :is(.memo-bg,.memo,.memo>*,.memo-mic,.ch-vtx,.ch-vtx[aria-expanded=true] span){animation:none!important}
 /* ilet (mesaj iletme) */
 .ch-pop.ch-fwp{width:min(340px,calc(100vw - 16px));padding:0;overflow:hidden}
 .ch-fw{display:flex;flex-direction:column;max-height:min(70vh,520px)}
@@ -944,7 +944,7 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 
 /* telefonda basılı tutma menüsü: ekrandan taşmasın — altta sabit, menü kendi içinde kayar */
 @media (max-width:640px){
-.ch-pop.ch-qr{left:8px!important;right:8px!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto;max-width:none;align-items:stretch!important}
+.ch-pop.ch-qr:not(.ust){left:8px!important;right:8px!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;width:auto;max-width:none;align-items:stretch!important}
 .ch-pop.ch-qr>.ch-qrr{align-self:center;max-width:100%;overflow-x:auto}
 .ch-pop.ch-qr>.ch-qm{min-width:0;max-height:min(52dvh,460px);overflow-y:auto;overscroll-behavior:contain}
 }
@@ -1080,6 +1080,21 @@ html[data-motion=off] .ch-gsk i{animation:none}
 .ch-gdl{font-size:13px}
 /* 2026-12-13 (kullanıcı: “telefonda rezalet”): telefonda yazarken yazma kutusu yarım ekrana sıkışıyordu (+ ☺ GIF 📎 yan yana).
    Metin varken sadece + ve emoji kalır (Google Mesajlar / Telegram gibi), kutu genişler; silince düğmeler geri gelir. Hepsi + menüsünde de var. */
+/* 📱 yazma satırı WhatsApp gibi (2026-12-25): emoji · yazı · + · kamera tek hapın içinde, yanında yuvarlak ses / gönder. “Kendi arayüzün” seçiliyse (data-dzn) düğmelerin yeri kullanıcının → dokunulmaz.
+   Hap = .ch-f::before (düz renk, bulanıklık yok); GIF, dosya, oyun, anket + menüsünde. */
+@media (max-width:760px){
+  .ch-b{font-size:16px;line-height:1.38}
+  .ch-hd .ch-hb svg.i{width:23px;height:23px}.ch-hd .ch-hb{width:42px;height:44px;border-radius:50%}.ch-ht b{font-size:17px}.ch-ht small{font-size:13px}
+  /* + paneli: yazma satırının üstünde boydan boya kart (WhatsApp'ın ek menüsü gibi) */
+  .ch-pop.ch-pgp{left:8px!important;right:8px;width:auto}.ch-pgp>.pg{width:auto}.pg{padding:18px 12px 8px!important}.pg-g{gap:16px 4px}.pg .pg-t{font-size:13px;gap:8px}.pg-t>i{width:54px;height:54px}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f{gap:0;padding:6px 8px calc(8px + env(safe-area-inset-bottom));isolation:isolate}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f::before{content:'';position:absolute;z-index:-1;inset:6px 64px calc(8px + env(safe-area-inset-bottom)) 8px;border-radius:var(--uk-rt,24px);background:var(--uk-in,var(--md-sch,color-mix(in srgb,var(--ink) 10%,var(--bg))));box-shadow:var(--uk-ish,none)}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f>textarea{order:2;min-height:48px;padding:13px 2px;border-radius:0;background:none;box-shadow:none;font-size:16px}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f>.ch-eb{width:44px;height:48px;border-radius:24px;order:1}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f>.ch-plus{order:3}html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f>[data-tb=cam]{order:4}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f>:is(.ch-vmb,.ch-s){order:5;width:48px;height:48px;margin-left:8px}
+  html:not([data-dzn]) .ch-host:not(.ch-cc) .ch-f>.ch-rec{inset:6px 8px calc(8px + env(safe-area-inset-bottom))}
+}
 /* telefonda WhatsApp/Telegram gibi: yazma çubuğunda sadece + ve emoji (GIF, dosya… + menüsünde) */
 @media (max-width:760px){.ch-f>.ch-eb:not(.ch-plus):not([data-tb=emoji]):not([data-tb=cam]){display:none}}
 /* kamera (snap.js, 2026-12-21): telefonda + ve emojiyle birlikte görünür (WhatsApp gibi), yazmaya başlayınca yer açmak için gizlenir */

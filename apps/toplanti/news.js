@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.03',d:'25 Aralık 2026',t:'📱 Telefon baştan düzenlendi',items:[
+      ['📞','Aramalar sekmesi','Altta dört sekme var: Sohbetler, Aramalar, Arkadaşlar, Ayarlar. Yeni toplantı, kodla katılma, planlama ve son aramaların tek yerde.'],
+      ['🗂️','Aradığın hep orada','Yenilikler, Yardımcı, Kaydedilenler, Favori videolar, Fragman ve Yıl özeti artık telefonda Ayarlar listesinde.'],
+      ['🌌','Bütün arka planlar telefonda','Galaksi, kara delik, gezegenler, gerçekçi yağmur ve kar… Ayarlar › Kişiselleştir › Arka plan’dan seç. Sohbeti yavaşlatmaz.'],
+      ['✨','Daha akıcı','Sohbet yandan kayarak açılır, yeni mesaj yumuşakça yerine oturur, sekmeler beklemeden değişir. Mesaj silerken ilk seferdeki takılma da bitti.']]},
     {v:'2026.12.25.02',d:'25 Aralık 2026',t:'🔥 Silme animasyonu yavaşladı',items:[
       ['🔥','Daha sakin yanıyor','Mesaj silince çakmak, yanma ve üstteki mesajların inişi yavaşladı. Bu sırada yazmaya devam edebilirsin, sohbet beklemez.'],
       ['🖱️','Fareyle çekme kalktı','Bilgisayarda mesajlar fareyle çekilmiyor, yazı seçmek eskisi gibi. Telefondaki çekme hareketleri duruyor.']]},
@@ -563,16 +568,19 @@ const News=(()=>{
     const bg=document.createElement('div');bg.className='nws sh-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label','Yenilikler');
     /* son bakıştan beri çıkan BÜTÜN sürümler (eskiden sadece en yenisi görünürdü: arada bir gün girmeyen kaçırıyordu); en çok 6 */
     const oi=LOG.findIndex(e=>e.v===old||e.v<old),L=all?LOG:LOG.slice(0,Math.max(1,Math.min(6,oi<0?1:oi)));
+    /* bütün sürümler (129 bölüm, 2200 öğe) bir kerede çizilince yavaş telefonda pencere yarım saniye geç geliyordu → ilk 8'i hemen, gerisi kaydırdıkça 8'er 8'er */
+    const bol=(e,j)=>`<section class="nws-s"><header><b>${esc(e.t)}</b><small>${esc(e.d)}</small></header><ul>${e.items.map((x,i)=>{const[ic,t,d]=typeof x==='string'?['•',x]:x;return`<li style="--i:${j?0:i}"><span class="nws-i">${ic}</span><span>${d?`<b>${esc(t)}</b> ${esc(d)}`:esc(t)}</span></li>`}).join('')}</ul></section>`;let n=8;
     bg.innerHTML=`<div class="nws-c"><button class="sd-x nws-x" aria-label="Kapat">✕</button><div class="nws-hd"><span class="nws-tag">Sürüm ${esc(LOG[0].v)}</span><h2>Yenilikler</h2></div>
-      <div class="nws-b">${L.map((e,j)=>`<section class="nws-s"><header><b>${esc(e.t)}</b><small>${esc(e.d)}</small></header><ul>${e.items.map((x,i)=>{const[ic,t,d]=typeof x==='string'?['•',x]:x;return`<li style="--i:${j?0:i}"><span class="nws-i">${ic}</span><span>${d?`<b>${esc(t)}</b> ${esc(d)}`:esc(t)}</span></li>`}).join('')}</ul></section>`).join('')}
+      <div class="nws-b">${L.slice(0,n).map(bol).join('')}
       ${all?'':'<button class="lnk nws-all" data-nws="all">Önceki sürümler</button>'}</div>
       <div class="nws-f"><button class="btn pri" data-nws="ok">Harika</button></div></div>`;
     document.body.append(bg);
+    if(L.length>n){const B=$('.nws-b',bg);B.addEventListener('scroll',()=>{if(n<L.length&&B.scrollHeight-B.scrollTop-B.clientHeight<1400)B.insertAdjacentHTML('beforeend',L.slice(n,n+=8).map(e=>bol(e,1)).join(''))},{passive:true})}
     const close=()=>{removeEventListener('keydown',key);bg.classList.add('out');setTimeout(()=>bg.remove(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:220)},key=e=>{if(e.key==='Escape')close()};addEventListener('keydown',key);
     bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.nws-x,[data-nws=ok]')){close();return}if(e.target.closest('[data-nws=all]')){bg.remove();removeEventListener('keydown',key);open(true)}});
     setTimeout(()=>$('[data-nws=ok]',bg)?.focus(),60)}
   /* kendiliğinden: kurulum gösterilmişse (eski kullanıcı) ve bu sürüm görülmediyse; görüşmede/kurulumda bekler */
-  function auto(){const s=seen();if(s===LOG[0].v)return;let onb=0;try{onb=JSON.parse(localStorage.getItem('toplanti:onb'))}catch{}
+  function auto(){const s=seen();if(s>=LOG[0].v)return;/* daha yeni sürümü başka cihazda görmüş (eşitlenir) → eski sayfa açıkken yeniden gösterme */let onb=0;try{onb=JSON.parse(localStorage.getItem('toplanti:onb'))}catch{}
     if(!onb&&!s){const t=setInterval(()=>{try{if(JSON.parse(localStorage.getItem('toplanti:onb'))){mark();clearInterval(t)}}catch{}},2000);return}/* yepyeni kullanıcı: kurulum bitince görüldü say */
     PEND=true;const tryOpen=()=>{if(window.Intro&&Intro.on||/oda=/.test(location.hash)||typeof C!=='undefined'&&C.in||$('.onb,.sh-bg,.idl,.tt')){setTimeout(tryOpen,1000);return}PEND=false;open(false)};setTimeout(tryOpen,1200)}
   /* açık kalan uygulama (tepside / arka sekmede günlerce): yeni sürüm yayınlanınca, 10 dk'dan uzun arkadaysa ve görüşme / yazılmış metin / kayıt yoksa

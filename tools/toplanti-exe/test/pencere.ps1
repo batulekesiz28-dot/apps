@@ -39,6 +39,9 @@ function Dugme($ad) { # ekrandaki bildirimin düğmesi/kutusu (UI Automation)
   $k = [System.Windows.Automation.AutomationElement]::RootElement; $c = New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), $ad
   for ($i = 0; $i -lt 12; $i++) { foreach ($w in $k.FindAll('Children', [System.Windows.Automation.Condition]::TrueCondition)) { if ($w.Current.ClassName -ne 'Windows.UI.Core.CoreWindow') { continue }; $e = $w.FindFirst('Descendants', $c); if ($e) { return $e } }; Start-Sleep -Milliseconds 400 } }
 
+# bu makinede “rahatsız etme” açık: mesaj bildirimi ekrana çıkmaz, bildirim merkezine düşer → Win+N
+function Merkez { [U]::Bas(91, 78); [U]::Birak(91, 78); Start-Sleep 2 }
+
 $srv = Start-Process node -ArgumentList "`"$PSScriptRoot/sayfa.js`"", 'sunucu', "`"$root`"" -PassThru -WindowStyle Hidden
 $dl = "$env:TEMP\indirilenler"; New-Item -ItemType Directory -Force $dl | Out-Null; Copy-Item "$root/download/Toplanti.exe" "$dl\Toplanti.exe"
 Start-Process "$dl\Toplanti.exe" -ArgumentList '--dev', '--site=http://127.0.0.1:8811/', 'http://127.0.0.1:8811/apps/toplanti/'
@@ -67,10 +70,10 @@ Start-Process "$dl\Toplanti.exe" -ArgumentList '--dev', '--site=http://127.0.0.1
 [void](JS "window.subscribe=async()=>({close(){}});window.sig=async()=>{};location.hash='oda=ABCDEF'"); Start-Sleep 3
 [void](JS "[...document.querySelectorAll('button')].find(b=>/Şimdi katıl/.test(b.textContent))?.click()"); Start-Sleep 4
 Ok 'gorusme acildi' (JS 'return C.in'); Shot 'gorusme'
-$ada = [U]::FindWindowW('ToplantiAda', $null); Ok 'pencere ondeyken ada yok' ($ada -eq [IntPtr]::Zero -or -not [U]::IsWindowVisible($ada))
+$ada = [U]::FindWindowW('ToplantiAda', [NullString]::Value); Ok 'pencere ondeyken ada yok' ($ada -eq [IntPtr]::Zero -or -not [U]::IsWindowVisible($ada))
 $np = Start-Process notepad -PassThru; Start-Sleep 3; $nw = $np.MainWindowHandle; if ($nw -ne [IntPtr]::Zero) { [void][U]::SetWindowPos($nw, 0, 40, 40, 900, 600, 0x10); [void][U]::SetForegroundWindow($nw) }; Start-Sleep 2
 "ondeki pencere degisti mi: $([U]::GetForegroundWindow() -ne $h)"
-$ada = [U]::FindWindowW('ToplantiAda', $null); Ok 'baska programda ada gorunur' ($ada -ne [IntPtr]::Zero -and [U]::IsWindowVisible($ada)); $a = [U]::Rc($ada); "ada: $($a.L),$($a.T) $($a.Rt-$a.L)x$($a.B-$a.T)"; Shot 'ada'
+$ada = [U]::FindWindowW('ToplantiAda', [NullString]::Value); Ok 'baska programda ada gorunur' ($ada -ne [IntPtr]::Zero -and [U]::IsWindowVisible($ada)); $a = [U]::Rc($ada); "ada: $($a.L),$($a.T) $($a.Rt-$a.L)x$($a.B-$a.T)"; Shot 'ada'
 $fg = [U]::GetForegroundWindow(); [void][U]::SetCursorPos(($a.L + $a.Rt) / 2, $a.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); Ok 'uzerine gelince genisler' (($g.Rt - $g.L) -gt ($a.Rt - $a.L + 60)) "$($a.Rt-$a.L) -> $($g.Rt-$g.L)"; Shot 'ada-genis'
 $m0 = JS 'return !!(L.micOn&&L.raw)'; $rc = JS "return 1"; [U]::Tik($g.Rt - 12 - 6 - 34 - 8 - 17, $g.T + 30); Start-Sleep 2; $m1 = JS 'return !!(L.micOn&&L.raw)'; Ok 'adadaki mikrofon' ($m0 -ne $m1) "$m0 -> $m1"
 Ok 'ada odagi calmaz' ([U]::GetForegroundWindow() -eq $fg)
@@ -82,13 +85,14 @@ if ($nw -ne [IntPtr]::Zero) { [void][U]::SetForegroundWindow($nw) }; $m0 = JS 'r
 # adadan kapat
 $b = [U]::Rc($ada); [void][U]::SetCursorPos(($b.L + $b.Rt) / 2, $b.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); [U]::Tik($g.Rt - 12 - 6 - 17, $g.T + 30); Start-Sleep 2; Ok 'adadan kapat' (-not (JS 'return C.in')); Ok 'ada kayboldu' (-not [U]::IsWindowVisible($ada))
 # ── bildirim ──
-[void](JS "_ev.length=0;await Bil.show('Ayşe','Akşam geliyor musun?',{act:1,tag:'tp-dm=deneme',stack:true,face:['','Ayşe'],url:location.origin+location.pathname+'#dm=deneme'});return 1"); Start-Sleep 3; Shot 'bildirim'
+[void](JS "_ev.length=0;await Bil.show('Ayşe','Akşam geliyor musun?',{act:1,tag:'tp-dm=deneme',stack:true,face:['','Ayşe'],url:location.origin+location.pathname+'#dm=deneme'});return 1"); Start-Sleep 3; Shot 'bildirim'; Merkez
 $hist = powershell -NoProfile -Command "[void][Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime];@([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('Toplanti.App')).Count"; Ok 'Windows bildirimi gosterildi' ("$hist".Trim() -eq '1') "adet=$hist"
 $k = Dugme 'Okundu'; if ($k) { $k.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2; $e = JS "return _ev.filter(m=>m.t==='toast')"; Ok 'Okundu dugmesi' (@($e | Where-Object e -eq 'read').Count -eq 1) ($e | ConvertTo-Json -Compress) } else { 'ATLANDI bildirim ekranda yok (bu makinede bildirim penceresi cikmiyor olabilir)' }
-[void](JS "_ev.length=0;await Bil.show('Ayşe','Yanıt dene',{act:1,tag:'tp-dm=deneme2',stack:true,face:['','Ayşe'],url:location.origin+location.pathname+'#dm=deneme2'});return 1"); Start-Sleep 2
+[void](JS "_ev.length=0;await Bil.show('Ayşe','Yanıt dene',{act:1,tag:'tp-dm=deneme2',stack:true,face:['','Ayşe'],url:location.origin+location.pathname+'#dm=deneme2'});return 1"); Start-Sleep 2; Merkez; Shot 'merkez'
 $k = Dugme 'Gönder'; if ($k) { $w = [System.Windows.Automation.TreeWalker]::ControlViewWalker; $ed = $w.GetParent($k).FindFirst('Descendants', (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Edit)))
   if ($ed) { $ed.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('Geliyorum ğüşı'); Start-Sleep -Milliseconds 500; Shot 'yanit'; $k.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2; $e = JS "return _ev.filter(m=>m.t==='toast')"; Ok 'bildirimden yanit' (@($e | Where-Object text -eq 'Geliyorum ğüşı').Count -eq 1) ($e | ConvertTo-Json -Compress) } else { 'ATLANDI yazi kutusu bulunamadi' } }
-[void](JS "await Bil.closeTag('tp-dm=deneme2');return 1"); [void](JS "await tpNative(JSON.stringify({t:'notify',title:'Ayşe arıyor',body:'Sesli arama',url:location.href,call:true,tag:'tp-call',img:await Masa.face('','Ayşe')}));return 1"); Start-Sleep 3; Shot 'arama'; [void](JS "await Bil.closeTag('tp-call');return 1"); Start-Sleep 1
+[void](JS "await Bil.closeTag('tp-dm=deneme2');return 1"); [void](JS "await tpNative(JSON.stringify({t:'notify',title:'Ayşe arıyor',body:'Sesli arama',url:location.href,call:true,tag:'tp-call',img:await Masa.face('','Ayşe')}));return 1"); Start-Sleep 3; Shot 'arama'; [void](JS '_ev.length=0;return 1'); $k = Dugme 'Cevapla'; if ($k) { $k.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2; $e = JS "return _ev.filter(m=>m.t==='toast')"; Ok 'Cevapla dugmesi' (@($e | Where-Object e -eq 'yes').Count -eq 1) ($e | ConvertTo-Json -Compress) } else { Ok 'Cevapla dugmesi bulundu' $false }
+[void](JS "await Bil.closeTag('tp-call');return 1"); Start-Sleep 1
 $hist = powershell -NoProfile -Command "[void][Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime];@([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('Toplanti.App')|Where-Object{`$_.Tag -match 'call|deneme2'}).Count"; Ok 'bildirim kalkti' ("$hist".Trim() -eq '0') "adet=$hist"
 # ── güvenlik ağı: sayfa haber vermezse Windows şeridi geri gelir ──
 [void](JS "setTimeout(()=>location.href='/apps/toplanti/bos',50)"); Start-Sleep 12; $r = [U]::Rc($h); $o = [U]::Ust($h); Ok 'sayfa yanit vermezse serit geri gelir' (($o.Y - $r.T) -ge 20) "fark=$($o.Y-$r.T)"; Shot 'serit'

@@ -98,7 +98,7 @@ const Look=(()=>{
   const cbgMap=()=>{const m=get('toplanti:chatbg',{});return m&&typeof m==='object'?m:{}};
   function eff(fn){const a=curA();if(!OVR&&a===(cfg.anim||''))return fn();const keep=cfg;cfg={...cfg,...OVR,anim:a};try{return fn()}finally{cfg=keep}}
   function apply(){eff(apply0)}
-  function apply0(){const P=pre(),acc=cfg.acc||P[3],f=dayF(),root=document.documentElement,st=root.style;root.classList.toggle('ph-z',cfg.ph==='z');
+  function apply0(){const P=pre(),acc=cfg.acc||P[3],f=dayF(),root=document.documentElement,st=root.style;root.classList.toggle('lk-ov',!!(OVR&&cfg.anim));root.classList.toggle('ph-z',cfg.ph==='z');
     /* parlaklık: yazıya filtre KOYMADAN; parlatma beyaza en çok %9 karışır (eskiden %27 → %130'da sayfa bembeyaz/gri oluyordu, 2026-12-10) — (html'e filter yazıları bulanıklaştırıyordu) — zemin renkleri + hareketli katman */
     const B=Math.max(.7,Math.min(1.3,cfg.br||1)),bri=h=>Math.abs(B-1)<.01?h:mix(h,B<1?'#000000':'#FFFFFF',B<1?(1-B)*1.4:(B-1)*.3);
     const bgD=P[2],bgL=mix('#F4F5F9',acc,.07),bg=bri(mix(bgD,bgL,f)),bg2=bri(mix(mix(bgD,'#ffffff',.04),'#FFFFFF',f)),ink=B<.99?mix(mix('#F3F4F8','#14161B',f),'#000000',(1-B)*.5):mix('#F3F4F8','#14161B',f);
@@ -201,7 +201,7 @@ const Look=(()=>{
   setInterval(layoutFX,window.LookFX?.low?900:450);addEventListener('resize',()=>setTimeout(layoutFX,60));document.addEventListener('scroll',()=>{clearTimeout(PT.st);PT.st=setTimeout(layoutFX,60)},{passive:true,capture:true});
   /* Görünüm › Hareket değişince çizimli arka plan yeniden başlasın/dursun */
   new MutationObserver(()=>{if(curA()&&document.body)eff(bgLayer)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
-  function set(p){Object.assign(cfg,p);save();apply();if($('.lk-set'))paintSet($('.lk-set'));if($('.onb'))onbPaint()}
+  function set(p,oto){Object.assign(cfg,p);save();if(!oto)window.Duzen?.tema?.(p);apply();if($('.lk-set'))paintSet($('.lk-set'));if($('.onb'))onbPaint()}
   /* dünyayla eş: dakikada bir yeniden hesapla */
   setInterval(()=>{if(cfg.mode==='sun'||cfg.mode==='sys')apply()},60e3);matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>cfg.mode==='sys'&&apply());
   function locate(){if(!navigator.geolocation){toast2('Konum alınamadı — saat diliminden tahmin ediliyor');return}
@@ -332,7 +332,7 @@ const Look=(()=>{
   let FSH0=0;
   function fshTick(start){if(!cfg.fsh)return;const nm=new Map(catList().flatMap(c=>c[1])),fv=favs().filter(k=>nm.has(k)&&k!==cfg.anim&&!telNo(k));if(!fv.length||favs().length<2)return;
     const now=Date.now(),last=+get('toplanti:fshat',0)||0;if(cfg.fsh==='open'?!(start&&!FSH0):now-last<3600e3)return;FSH0=1;
-    const k=fv[Math.floor(Math.random()*fv.length)];put('toplanti:fshat',now);set({anim:k,...favRestore(k)})}
+    const k=fv[Math.floor(Math.random()*fv.length)];put('toplanti:fshat',now);set({anim:k,...favRestore(k)},true)}
   setTimeout(()=>fshTick(true),1200);setInterval(()=>fshTick(false),60e3);
   /* sohbet arka planı: Chat mount/unmount haber verir (unmount + mount art arda gelir → bir sonraki tikte tek kez uygulanır) */
   function chatBg(code){CBC=code||'';clearTimeout(CBT);CBT=setTimeout(()=>{const e=CBC&&cbgMap()[CBC],n=e?{anim:e.a||'',...favRestore(e.a||'')}:null;
@@ -436,7 +436,7 @@ const Look=(()=>{
   /* renk seçici açıkken ekran yeniden çizilirse seçici kapanır → sadece işaretler güncellenir */
   function bcMark(t){const w=t.closest('.lk-set,.onb');w?.querySelectorAll('[data-lk=bb]').forEach(b=>{const on=b.dataset.v==='own';b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});w?.querySelectorAll('[data-lk=bc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===cfg.bc)));t.parentElement.setAttribute('aria-pressed',String(!BCS.some(x=>x[0]===cfg.bc)))}
   function onInput(e){const t=e.target.closest('[data-lk]');if(!t)return;const k=t.dataset.lk;
-    if(k==='acc'){set({acc:t.value});return}if(k==='bcp'){cfg.bc=t.value;cfg.bb='own';save();apply();bcMark(t);return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
+    if(k==='acc'){set({acc:t.value});return}if(k==='bcp'){cfg.bc=t.value;cfg.bb='own';save();window.Duzen?.tema?.({bc:1});apply();bcMark(t);return}if(k==='br'){cfg.br=+t.value;save();apply();const w=t.closest('.lk-brw');if(w){w.querySelector('.lk-brv').textContent=brPct(cfg.br);w.querySelector('[data-lk=br0]').hidden=cfg.br===1}return}
     if(k==='ao'||k==='as'||k==='ad'||k==='ab'||k==='rp'){cfg[k]=+t.value;save();apply();favSnap();return}
     if(k==='bgimg'){bgPick(t.files?.[0]);t.value=''}
     if(k==='aufile'){auFiles(t.files);t.value=''}}

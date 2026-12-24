@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.08',d:'24 Aralık 2026',t:'🎨 Kendi arayüzünde arka plan düzeldi',items:[
+      ['🌌','Son seçtiğin arka plan görünür','“Arayüzünü yap”ta Duman gibi bir zemin seçtikten sonra Kuasar’a dokununca artık Kuasar gelir. Tema rengi ve balon rengi de öyle.'],
+      ['🪟','Dar listede saydamlık kalıyor','Listeyi dar şeride aldığında üstüne gelince siyaha dönmüyor, arka planın görünmeye devam ediyor.']]},
     {v:'2026.12.24.07',d:'24 Aralık 2026',t:'🪟 Windows uygulaması yenilendi',items:[
       ['🪟','Tek parça pencere','Üstteki gri şerit gitti, rengin en tepeye kadar çıkıyor. Boş yerinden sürükle, çift tıklayıp büyüt. Uygulama kendini günceller.'],
       ['🏝️','Yüzen görüşme adası','Görüşmedeyken başka programa geç: konuşanlar ve süre ekranın üstünde küçük bir kapsülde durur. Üstüne gel, mikrofonunu kapat ya da görüşmeden çık.'],

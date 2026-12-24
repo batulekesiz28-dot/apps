@@ -86,6 +86,10 @@ window.Duzen=(()=>{
     acc(c.ac);va('bg',scene(c,L));
     const P=place(c,Y.P);Y.A=P.A;va('cols',P.C);va('rows',P.R);va('colsx',P.Cx);va('rowsx',P.Rx);va('g-sb',P.A.sb||'1/1/-1/-1');
     H.classList.toggle('ray',!tel&&(c.sb==='l'||c.sb==='r')&&!!c.nr);if(!dock())q('#sb')?.classList.remove('dzo');strip();tools()}
+  /* son seçilen geçerli: Ayarlar'dan (look.js set) arka plan, renk ya da balon seçilince tasarımın onu örten alanı bırakılır, gerisi durur.
+     Bütün ayarı geri yükleyen (v taşıyan) çağrı ve kendiliğinden karıştırma sayılmaz. */
+  function tema(p){if(ED||!p||'v'in p)return;const s=get(),c=s[dev()];if(!c)return;const x=[];if('anim'in p||p.fsh)x.push('bg');if('acc'in p||'p'in p)x.push('ac');if('bc'in p||'bb'in p)x.push('mc','oc','mb');
+    const y=x.filter(k=>c[k]);if(!y.length)return;for(const k of y)delete c[k];put(s);apply()}
   /* tema (açık/koyu) değişince renk oranları yeniden hesaplanır */
   let lgt=H.classList.contains('lk-light');new MutationObserver(()=>{const l=H.classList.contains('lk-light');if(l!==lgt){lgt=l;if(WAS)apply()}}).observe(H,{attributes:true,attributeFilter:['class']});
 
@@ -343,5 +347,5 @@ window.Duzen=(()=>{
   function hash(){const m=location.hash.match(/^#arayuz=([pt](?:[0-9]{13}|~[\w.-]{0,1500}))$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);const go=n=>{if(q('#app>.shell'))open(m[1]);else if(n)setTimeout(()=>go(n-1),200)};go(40)}
   addEventListener('hashchange',hash);NAR.addEventListener('change',()=>{close();apply()});
   addEventListener('storage',e=>{if(e.key===KEY)apply()});apply();hash();
-  return{apply,tools,acc:()=>acc(),open,close,strip,dock,ray,sbt,openList,settingsHTML,cur,_enc:enc,_dec:dec,_D:D,_S:S,_PRE:PRE,_fix:fix,_mini:mini,get on(){return!!cur()},get ed(){return ED}}
+  return{apply,tema,tools,acc:()=>acc(),open,close,strip,dock,ray,sbt,openList,settingsHTML,cur,_enc:enc,_dec:dec,_D:D,_S:S,_PRE:PRE,_fix:fix,_mini:mini,get on(){return!!cur()},get ed(){return ED}}
 })();

@@ -14515,5 +14515,26 @@
     "text": "Tam ekranı tek başına kullanan bazı oyunlarda ada görünmeyebilir; yönetici olarak açılan oyunlarda tuşlar çalışmayabilir."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T20:08:00+03:00",
+  "change": "Toplantı: kendi arayüzünde Duman gibi bir zemin varken Ayarlar’dan seçtiğin arka plan artık görünüyor. Dar listede üstüne gelince liste siyaha dönmüyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "“Arayüzünü yap”ta zemin seçiliyken Kuasar’a dokununca hiçbir şey olmuyordu.",
+    "fix": "Son seçilen geçerli. Tema rengi, balon rengi ve sohbete özel arka plan da aynı sebepten görünmüyordu, onlar da düzeldi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Saydam liste, dar şeritten açılınca düz siyah oluyordu.",
+    "fix": "Açılınca da şerit kadar saydam, arkası buzlu cam."
+   }
+  ]
  }
 ]

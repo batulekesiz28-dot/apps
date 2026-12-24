@@ -20,7 +20,7 @@
   html[data-dzn].ray #app>.shell>.sb.ryo{width:360px}
   html[data-dzn][data-dz-sb=r].ray #app>.shell>.sb.ryo{box-shadow:-24px 0 60px -30px rgba(0,0,0,.6)}
   html[data-dzn][data-dz-sb=r].ray .sb-r.on::before{left:auto;right:0;border-radius:4px 0 0 4px}
-  html[data-dzn].ray.ray .sb.ryo::before{background:var(--dzksb,var(--bg2))}
+  html[data-dzn].ray.ray .sb.ryo::before{background:var(--dzksb,color-mix(in srgb,var(--bg) 40%,transparent))} /* açılınca da saydam (2026-12-24, kullanıcı: “ray modunda açılınca siyaha dönüyor”); yazı buzlu camla okunur */
 
   /* şeritler: dikey */
   :is(.fst,.kst)[data-d=d]>.dz-l{flex-direction:column;overflow:hidden auto}
@@ -104,8 +104,9 @@ html[data-dz-khd] .pane .ch-hd,html[data-dz-kcm] .pane .ch-f{--line:color-mix(in
 html[data-dz-ysb=dolu] .sb::before,html[data-dzn] [data-sf=dolu]::before,html[data-dz-sf=dolu][data-dz-gap] #app>.shell>.pane::before{background:var(--pk)!important}
 html[data-dz-ysb=cam] .sb::before,html[data-dzn] [data-sf=cam]::before,html[data-dz-sf=cam][data-dz-gap] #app>.shell>.pane::before{background:color-mix(in srgb,var(--pk) 58%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
 @media (min-width:761px){html[data-dz-ysb=cam] .sb::before,html[data-dzn] [data-sf=cam]::before,html[data-dz-sf=cam][data-dz-gap] #app>.shell>.pane::before{backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5)}}
-html[data-dz-ysb=cam] .sb:is(.ryo,.dzo)::before{background:color-mix(in srgb,var(--pk) 90%,transparent)!important}
+
 html[data-dz-ysb=cizgi] .sb::before,html[data-dzn] [data-sf=cizgi]::before,html[data-dz-sf=cizgi][data-dz-gap] #app>.shell>.pane::before{background:color-mix(in srgb,var(--pk) 30%,transparent)!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 34%,transparent)!important}
+html[data-dz-ysb=cizgi] .sb:is(.ryo,.dzo)::before{background:color-mix(in srgb,var(--pk) 44%,transparent)!important;backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4)}
 html[data-dz-ysb=yok] .sb:not(.ryo,.dzo)::before,html[data-dzn] [data-sf=yok]::before,html[data-dz-sf=yok] #app>.shell>.pane::before{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html:is([data-dz-sf],[data-dz-ysb]) .sb-ft{background:none}
 /* gölge */
@@ -114,7 +115,8 @@ html:is([data-dz-sf],[data-dz-ysb]) .sb-ft{background:none}
   html[data-dz-gl="2"][data-dz-gap] #app>.shell>:is(.sb,.fst,.kst),html[data-dz-gl="2"][data-dz-gap]:not([data-dz-ps="0"]) #app>.shell>.pane{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 46%,transparent),0 0 34px -4px color-mix(in srgb,var(--acc) 52%,transparent)!important}
 }
 /* zemin sahnesi */
-html[data-dz-bg] #app>.shell{background:var(--dzbg)!important}html[data-dz-bg] #app>.shell::before,html[data-dz-bg] #app>.shell::after{display:none!important}
+/* lk-ov: sohbetin kendi arka planı ya da “İzle” açık → o görünür */
+html[data-dz-bg]:not(.lk-ov) #app>.shell{background:var(--dzbg)!important}html[data-dz-bg]:not(.lk-ov) #app>.shell::before,html[data-dz-bg]:not(.lk-ov) #app>.shell::after{display:none!important}
 
 /* ── liste ── */
 html[data-dz-la] .sb-av .ava{width:var(--dza);font-size:calc(var(--dza)*.36)}html[data-dz-la] .sb-r .sb-av{width:var(--dza)}html[data-dz-la] .sb-r .sb-on{width:max(9px,calc(var(--dza)*.27));height:max(9px,calc(var(--dza)*.27))}

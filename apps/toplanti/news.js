@@ -10,6 +10,12 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.24.06',d:'24 Aralık 2026',t:'🪟 Windows uygulaması yenilendi',items:[
+      ['🪟','Tek parça pencere','Üstteki gri şerit gitti, rengin en tepeye kadar çıkıyor. Boş yerinden sürükle, çift tıklayıp büyüt. Uygulama kendini günceller.'],
+      ['🏝️','Yüzen görüşme adası','Görüşmedeyken başka programa geç: konuşanlar ve süre ekranın üstünde küçük bir kapsülde durur. Üstüne gel, mikrofonunu kapat ya da görüşmeden çık.'],
+      ['🔔','Bildirimden yanıtla','Windows bildiriminde kişinin fotoğrafı, yazı kutusu ve “Okundu” var. Aramayı da bildirimden aç ya da reddet.'],
+      ['🎙️','Oyundayken mikrofon tuşu','Ctrl + Alt + M her yerden mikrofonunu açıp kapatır. Bas-konuş ve sesleri kapatma tuşunu Ayarlar › Ses’ten seç.'],
+      ['🕘','İleri tarihli ve sessiz mesaj','Gönder’e sağ tıkla (telefonda basılı tut): “Bu akşam”, “Yarın sabah”, “Saat seç” ya da “Sessiz gönder”. Bütün cihazlarda.']]},
     {v:'2026.12.24.05',d:'24 Aralık 2026',t:'🧩 Kendi arayüzün baştan yapıldı',items:[
       ['🧩','Gerçek ekranın üstünde düzenle','Ayarlar › Kişiselleştir › Stiller (telefonda Görünüm) › “Arayüzünü yap”. Parçaya dokun, sürükle, kenarından çekip boyutlandır; sonuç anında görünür.'],
       ['🎨','22 yeni tasarım, renkler ve zeminler','Kuzey ışığı, Gün batımı, Dok, Sunucu, Neon… Her parçanın rengi, köşesi, gölgesi ve yüzeyi değişir. 🎲 rastgele dener.'],

@@ -14440,5 +14440,37 @@
     "fix": "Yapıldı olarak işaretlendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-24T19:55:00+03:00",
+  "change": "Toplantı’nın Windows uygulaması tek parça oldu; görüşme adası masaüstünde yüzüyor, bildirimden yanıt veriliyor, mikrofon her yerden tuşla açılıp kapanıyor. Mesajlar ileri bir saate bırakılabiliyor ya da sessiz gönderilebiliyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bildirimdeki “Okundu” sohbeti okunmuş yapmıyordu, rozet kalıyordu.",
+    "fix": "Pencere arkadayken de okundu sayılıyor. Android uygulamasında da düzeldi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Her şey kapalıyken de giden ileri tarihli mesaj için aktarıcının yeniden yayınlanması gerekiyor. O zamana kadar Toplantı o saatte açık olmalı (tepside durması yeter)."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Büyüt düğmesinin üstünde bekleyince çıkan Windows yerleşim menüsü tek parça pencerede çıkmıyor; Win+Z ve kenara sürükleme çalışıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tam ekranı tek başına kullanan bazı oyunlarda ada görünmeyebilir; yönetici olarak açılan oyunlarda tuşlar çalışmayabilir."
+   }
+  ]
  }
 ]

@@ -2118,7 +2118,8 @@
      "u": "https://learn.microsoft.com/windows/apps/design/style/mica"
     }
    ],
-   "kind": "gap"
+   "kind": "gap",
+   "status": "done"
   },
   {
    "id": "exIsland",
@@ -2146,7 +2147,8 @@
      "u": "https://support.discord.com/hc/en-us/articles/217659737-Game-Overlay-101"
     }
    ],
-   "kind": "gap"
+   "kind": "gap",
+   "status": "done"
   },
   {
    "id": "exToast",
@@ -2170,7 +2172,8 @@
      "u": "https://learn.microsoft.com/en-us/windows/apps/develop/notifications/app-notifications/app-notifications-content"
     }
    ],
-   "kind": "gap"
+   "kind": "gap",
+   "status": "done"
   },
   {
    "id": "exKeys",
@@ -2194,7 +2197,8 @@
      "u": "https://support.discord.com/hc/en-us/articles/217083547-How-do-I-add-different-Keybinds"
     }
    ],
-   "kind": "gap"
+   "kind": "gap",
+   "status": "done"
   },
   {
    "id": "exTask",
@@ -2370,7 +2374,8 @@
      "u": "https://telegram.org/blog/ai-bot-revolution-11-new-features"
     }
    ],
-   "kind": "gap"
+   "kind": "gap",
+   "status": "done"
   }
  ]
 }

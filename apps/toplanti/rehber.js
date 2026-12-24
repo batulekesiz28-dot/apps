@@ -20,7 +20,7 @@ const R=[
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],
  ['💬','Sohbet',[
   ['Şifreli grup','Yeni grup penceresinde “Şifre koy” ya da Grup bilgisi → Şifre. Şifreyi bilmeyen mesajları göremez ve yazamaz; şifreyi sen söylersin. Grup adı, fotoğrafı, tepkiler ve aramalar şifrelenmez. Şifre unutulursa eski mesajlar geri gelmez.'],
-  ['Geçici sohbet','+ → Geçici (ya da /gecici). Boş bir ekran açılır; kapatınca orada yazılanların hepsi iki tarafta da silinir, eski sohbetin geri gelir. En alttayken yukarı çekerek de açıp kapatırsın (bilgisayarda fareyle boş bir yerden basılı tut, yukarı kaydır). Ekran görüntüsünü engellemez.'],
+  ['Geçici sohbet','+ → Geçici (ya da /gecici). Boş bir ekran açılır; kapatınca orada yazılanların hepsi iki tarafta da silinir, eski sohbetin geri gelir. Telefonda en alttayken yukarı çekerek de açıp kapatırsın. Ekran görüntüsünü engellemez.'],
   ['Çizim','+ → Çiz: sohbetin üstüne çiz, renk ve kalınlık seç, gönder. Gelen çizime dokununca yeniden çizilir.'],
   ['Favori videolar','+ → Favoriler. Bağlantı yapıştır ya da dosya seç; sohbetteki videoya basılı tutup da ekleyebilirsin. Dosyalar yalnız bu cihazda durur.'],
   ['Profil açıklaması ve bağlantılar','Profil kartında (fotoğrafına dokun) “＋ Açıklama ekle” ve “Bağlantı ekle”. En çok 5 bağlantı. Profiline bakan herkes görür.'],
@@ -35,7 +35,7 @@ const R=[
   ['Mesaj iletme','Mesaja sağ tık (telefonda basılı tut) → İlet; ya da Seç ile birkaç mesaj seç → İlet. En çok 5 sohbet seçilir, fotoğraf/dosya her sohbete yeniden yüklenir. Arama ve davet kartları iletilmez.'],
   ['WhatsApp sohbetlerini aktarma','WhatsApp’ta sohbeti aç → ⋮ → Diğer → Sohbeti dışa aktar → “Medya olmadan”. Çıkan .txt’yi Ayarlar → Yedekleme → “WhatsApp sohbetini aktar”la seç. Sohbet bu cihazda arşiv olur: ara, “Sen” ile kendi mesajlarını sağa al. Alttaki “WhatsApp’ta gönder” WhatsApp’ı yazdığınla açar, grubu orada seçersin. Canlı senkron yok: WhatsApp buna izin vermiyor.'],
   ['Mesaj yazma ve gönderme','Enter gönderir, Shift+Enter yeni satır. **kalın**, _eğik_ gibi biçimler çalışır. “/” yazınca komut listesi açılır.'],
-  ['Yanıtlama, tepki, düzenleme','Telefonda mesajı sağa çek: yanıtla. Bilgisayarda fareyle sağa ya da sola çek. Yazıyı seçmek için kısa süre basılı tutup sürükle ya da çift tıkla. Mesaja basılı tut (telefonda) ya da üstüne gel: yanıtla, emoji tepkisi, kopyala, yıldızla, sabitle, düzenle, sil.'],
+  ['Yanıtlama, tepki, düzenleme','Telefonda mesajı sağa çek: yanıtla. Mesaja basılı tut (telefonda) ya da üstüne gel: yanıtla, emoji tepkisi, kopyala, yıldızla, sabitle, düzenle, sil.'],
   ['Fotoğraf, ses kaydı, GIF','Yazma çubuğundaki + menüsü: fotoğraf/dosya, GIF, anket, plan, oyun. Mikrofona basılı tutarak sesli mesaj kaydedersin.'],
   ['Sesli mesaj yazıya dökülür','Sesli mesaj kaydederken konuşman yazıya çevrilir ve mesajın altında görünür; dokununca tamamı açılır. Ayarlar → Altyazı’dan kapatılabilir. (Chrome/Edge’de çalışır.)'],
   ['Mayın Tarlası (tek kişilik)','+ menüsü → Oyun → Tek kişilik. Sol tık aç, sağ tık bayrak (bir daha basınca ?), açık sayıya tıklarsan ya da iki tuşa birden basarsan etrafındaki kareler açılır. İlk tık hep güvenli. Telefonda basılı tut = bayrak ya da 🚩 Bayrak kipi. F2 yeni oyun, oklar + Boşluk/F klavyeyle oynatır. Kolay/Orta/Zor rekorların kaydedilir.'],

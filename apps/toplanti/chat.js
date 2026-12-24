@@ -1073,7 +1073,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   function fxCanvas(r,pad,padB){const dpr=Math.min(2,devicePixelRatio||1),W=r.width+pad*2,H=r.height+pad+(padB??pad),cv=document.createElement('canvas');cv.classList.add('ch-fxc');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.setAttribute('aria-hidden','true');
     Object.assign(cv.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:W+'px',height:H+'px',pointerEvents:'none',zIndex:400});document.body.append(cv);const c=cv.getContext('2d');c.scale(dpr,dpr);return{cv,c,W,H}}
   /* yanma (2026-12-21, Zippo ile): ateş alevin değdiği noktadan (o.ix, alt kenar) elips hâlinde yayılır — yanlara daha hızlı, yukarı doğru; kenarda kor çizgisi */
-  function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(700,360+r.height*1.6+r.width*.2),T0=performance.now(),P=[],C1=o.F?.[2][1]||'#ff7a2f',C2=o.F?.[2][2]||'#ffd23f';let hid=0; /* o.F: çakmağın alev rengi */
+  function burn(el,done,o={}){const r=el.getBoundingClientRect(),pad=90,{cv,c,W,H}=fxCanvas(r,pad),D=Math.min(1500,900+r.height*2.4+r.width*.35),T0=performance.now(),P=[],C1=o.F?.[2][1]||'#ff7a2f',C2=o.F?.[2][2]||'#ffd23f';let hid=0; /* o.F: çakmağın alev rengi */
     const rad=Math.min(18,r.height/2),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ix=(o.ix??.5)*r.width,cy=Math.max(r.height*.6,r.height-24),RY=(Math.max(cy,r.height-cy)+8)*1.45,RX=Math.max((Math.max(ix,r.width-ix)+10)*1.42,RY*1.3); /* 2026-12-22b: ateş balonun ORTASINDA delik açar, dört yana büyür */
     const edge=(x,t)=>Math.sin(x*.09+t*.006)*3.2+Math.sin(x*.31-t*.011)*1.8+Math.sin(x*.023+1.7)*4;
     const f=now=>{fxStick(cv,el,r);const t=now-T0,p=Math.min(1,t/D),e=ease(p),ry=Math.max(.01,e*RY),rx=Math.max(.01,e*RX),fade=Math.min(1,(1-p)/.18),k=Math.max(0,(ry-2)/(ry+7))*100;
@@ -1091,7 +1091,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
       if(p>=1&&!hid){hid=1;el.style.visibility='hidden';done()}
       if(p<1||live)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
   function delFx(el,done,u){if(!el||RM()){done();return}let ok=0;const d=()=>{if(!ok){ok=1;done()}},fire=(ix,F)=>{try{burn(el,d,{ix,F})}catch(e){console.warn('silme animasyonu',e);d()}};
-    const id=el.closest('.ch-m')?.dataset.id;u=u||room(V.code).msgs.get(id)?.u||uid;setTimeout(d,2600);
+    const id=el.closest('.ch-m')?.dataset.id;u=u||room(V.code).msgs.get(id)?.u||uid;setTimeout(d,3800);
     /* Zippo kapalı (2026-12-24, kullanıcı: “zippo modunu aç kapa yapma ekle”): çakmak da ateş de yok, balon kısaca solar */
     if(window.Zippo&&!Zippo.on){el.animate([{opacity:1},{opacity:0,scale:.97}],{duration:150,easing:'ease-out',fill:'forwards'}).finished.then(()=>{el.style.visibility='hidden';d()},d);return}
     if(!window.Zippo){fire(.5);return}Zippo.of(u).then(Z=>{const r=el.getBoundingClientRect();if(!r.width||el._dqx){d();return}Zippo.fly(r,!!el.closest('.ch-m.me'),Z,fire,cv=>fxStick(cv,el,r))}).catch(()=>fire(.5))}
@@ -1348,49 +1348,27 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     const add=hide.filter(x=>!hd.has(x));if(add.length){put('toplanti:hid:'+code,[...hd,...add].slice(-2000));changed()}if(!shut)del.forEach(id=>delMsg(code,id,1))}
   setInterval(()=>rooms().forEach(r=>{try{vnSweep(r.c)}catch{}}),60e3);setTimeout(()=>rooms().forEach(r=>{try{vnSweep(r.c)}catch{}}),9000);
   addEventListener('pagehide',()=>{try{V.code&&vnSweep(V.code,1)}catch{}});
+  /* telefonda Instagram gibi: sohbetin en altındayken yukarı çek → halka dolunca bırak = aç/kapat */
   /* 📱 sağa çek → yanıtla (2026-12-23, kullanıcı: “WhatsApp'taki gibi sağa çekip yanıtlama”): parmak yatay gittiği an satır kilitlenir, balon parmağı izler (SWN'den sonra ağırlaşır),
      solunda yanıt oku belirir; eşikte titreşir, bırakınca yanıt kutusu açılır. Dikey kaydırmayı tarayıcı yapar (.ch-list touch-action: pan-y). Ekranın sol kenarı (telefonun geri
      hareketi), yana kayan kutular, kaydırıcılar ve boyut tutamağı hariç. */
-  /* 🖱️ bilgisayarda fare de parmak gibi (2026-12-25, kullanıcı: “mouse'umla sağa ya da sola çekip yanıtlayayım, yukarı basılı tutup kaydırınca ghost açılsın”): swReply ve vnPull aynı üç adımı
-     (bas → git → bitir) hem dokunmadan hem buradan alır. bas(x,y,hedef,1) ilgilenmiyorsa boş döner; git() hareket kilitlenince true. Yazının üstünde önce ~0,3 sn basılı tutunca, çift tıkta ya da
-     Shift ile hareket devreye girmez → yazı eskisi gibi seçilir. */
-  const HARF='.ch-t,a,img,pre,code';
-  function fareCek(L,bas,git,bitir){let f=null;
-    const son=go=>{const q=f;if(!q)return;f=null;removeEventListener('mousemove',mv,true);removeEventListener('mouseup',up,true);removeEventListener('blur',iptal);L.classList.remove('ch-cek');bitir(go&&q.on);
-        if(q.on){/* bırakınca resim/bağlantı açılmasın */const k=e=>{e.preventDefault();e.stopPropagation()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),0)}},
-      up=()=>son(1),iptal=()=>son(0),
-      mv=e=>{if(!(e.buttons&1)){son(0);return}if(!f.mv){if(Math.hypot(e.clientX-f.x,e.clientY-f.y)<4)return;f.mv=1;if(f.yz&&performance.now()-f.t>280){son(0);return}}
-        if(!git(e.clientX,e.clientY))return;if(!f.on){f.on=1;L.classList.add('ch-cek')}e.preventDefault();getSelection()?.removeAllRanges()};
-    L.addEventListener('mousedown',e=>{son(0);if(e.button||e.detail>1||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;const r=L.getBoundingClientRect();if(e.clientX>=r.left+L.clientLeft+L.clientWidth)return;/* kaydırma çubuğu */
-      if(!bas(e.clientX,e.clientY,e.target,1))return;f={x:e.clientX,y:e.clientY,t:performance.now(),yz:!!e.target.closest?.(HARF)};addEventListener('mousemove',mv,true);addEventListener('mouseup',up,true);addEventListener('blur',iptal)});
-    /* resim/bağlantı: hızlı çekince yanıt, basılı bekleyince tarayıcının kendi sürüklemesi */
-    L.addEventListener('dragstart',e=>{if(!f)return;if(!f.on&&performance.now()-f.t>280){son(0);return}e.preventDefault()})}
   function swReply(L){const SWN=56;let g=null;const skip=t=>{if(t.closest('input,textarea,video,iframe,[role=slider],.ch-lkr,.ch-tyb,.ch-act'))return true;for(let e=t;e&&e!==L;e=e.parentElement)if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
     const end=go=>{const q=g;g=null;if(!q?.on)return;const hit=go&&q.hit,m=hit&&room(V.code).msgs.get(q.id),t=q.w.style.translate;q.w.style.translate='';q.i.remove();q.r.classList.remove('swrow');
       if(!RM()&&t)q.w.animate([{translate:t},{translate:'0 0'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'});if(m&&!m.x)setReply(m)};
-    /* fare: iki yöne de (y = -1 sola); telefonda sadece sağa */
-    const bas=(x,y,t,fare)=>{end(0);if(V.sel||V.edit||POP)return;const r=t.closest?.('.ch-m[data-id]');if(!r||!fare&&x<24||skip(t))return;
-      const m=room(V.code).msgs.get(r.dataset.id),w=r.querySelector('.ch-bw');if(!m||m.x||!w||V.el.f?.hidden)return;g={r,w,id:m.id,x,y,fare,yon:1,on:0,hit:0};return true};
-    const git=(cx,cy)=>{if(!g)return;const dx=cx-g.x,dy=cy-g.y,ax=g.fare?Math.abs(dx):dx;if(POP){end(0);return}
-      if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>=ax||!g.fare&&(Math.abs(dy)>10||dx<-8)){g=null;return}if(ax<12||ax<Math.abs(dy)*1.5)return;g.on=1;g.yon=dx<0?-1:1;g.x+=12*g.yon;clearTimeout(lp);const i=g.i=document.createElement('i');i.className='ch-swi'+(g.yon<0?' sol':'');i.setAttribute('aria-hidden','true');i.innerHTML=ti('reply');g.r.append(i);g.r.classList.add('swrow')}
-      const d=Math.max(0,(cx-g.x)*g.yon),x=d<=SWN+8?d:SWN+8+(d-SWN-8)*.2,k=Math.min(1,d/SWN),h=d>=SWN;g.w.style.translate=(x*g.yon).toFixed(1)+'px 0';g.i.style.opacity=k.toFixed(2);g.i.style.scale=(.5+k*.5).toFixed(3);
-      if(h!==!!g.hit){g.hit=h;g.i.classList.toggle('ok',h);if(h)try{navigator.vibrate?.(12)}catch{}}return true};
-    fareCek(L,bas,git,end);
-    L.addEventListener('touchstart',e=>{if(e.touches.length!==1){end(0);return}bas(e.touches[0].clientX,e.touches[0].clientY,e.target)},{passive:true});
-    L.addEventListener('touchmove',e=>{if(!g)return;if(e.touches.length>1){end(0);return}git(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+    L.addEventListener('touchstart',e=>{end(0);if(e.touches.length!==1||V.sel||V.edit||POP)return;const t=e.touches[0],r=e.target.closest?.('.ch-m[data-id]');if(!r||t.clientX<24||skip(e.target))return;
+      const m=room(V.code).msgs.get(r.dataset.id),w=r.querySelector('.ch-bw');if(!m||m.x||!w||V.el.f?.hidden)return;g={r,w,id:m.id,x:t.clientX,y:t.clientY,on:0,hit:0}},{passive:true});
+    L.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(e.touches.length>1||POP){end(0);return}
+      if(!g.on){if(Math.abs(dy)>10||dx<-8){g=null;return}if(dx<12||dx<Math.abs(dy)*1.5)return;g.on=1;g.x+=12;clearTimeout(lp);const i=g.i=document.createElement('i');i.className='ch-swi';i.setAttribute('aria-hidden','true');i.innerHTML=ti('reply');g.r.append(i);g.r.classList.add('swrow')}
+      const d=Math.max(0,t.clientX-g.x),x=d<=SWN+8?d:SWN+8+(d-SWN-8)*.2,k=Math.min(1,d/SWN),h=d>=SWN;g.w.style.translate=x.toFixed(1)+'px 0';g.i.style.opacity=k.toFixed(2);g.i.style.scale=(.5+k*.5).toFixed(3);
+      if(h!==!!g.hit){g.hit=h;g.i.classList.toggle('ok',h);if(h)try{navigator.vibrate?.(12)}catch{}}},{passive:true});
     L.addEventListener('touchend',()=>end(1));L.addEventListener('touchcancel',()=>end(0),{passive:true})}
-  /* Instagram gibi: sohbetin en altındayken yukarı çek → halka dolunca bırak = geçici sohbeti aç/kapat (telefonda parmakla, bilgisayarda fareyle) */
   function vnPull(L){const NEED=120;let y0=null,x0=0,d=0,b=null,ok=0;const can=()=>uid!==GUEST&&V.code&&V.code!==CL&&V.code!==SIK&&!V.sel&&!lkShut(room(V.code))&&L.scrollHeight-L.scrollTop-L.clientHeight<3;
     const end=go=>{if(y0==null)return;y0=null;const hit=go&&ok,q=b;b=null;ok=0;d=0;if(L.style.translate){const t=L.style.translate;L.style.translate='';if(!RM())L.animate([{translate:t},{translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}q?.remove();if(hit)vnSet(V.code,!vnOn(room(V.code)))};
-    /* fareyle yazının üstünden yukarı çekmek satır seçmektir → orada başlamaz (kapatmak mesajları siler, kazayla olmasın) */
-    const bas=(x,y,t,fare)=>{end(0);y0=null;if(!can()||fare&&(POP||t.closest?.(HARF+',input,textarea,button,video,iframe,canvas,[role=slider],.ch-lkr,.ch-tyb')))return;y0=y;x0=x;return true};
-    const git=(cx,cy)=>{if(y0==null)return;d=y0-cy;if(!b&&(d<-4||Math.abs(cx-x0)>24||!can()||$('.swrow',L))){y0=null;return}if(d<18)d=Math.max(0,d);
+    L.addEventListener('touchstart',e=>{y0=null;if(e.touches.length===1&&can()){y0=e.touches[0].clientY;x0=e.touches[0].clientX}},{passive:true});
+    L.addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0];d=y0-t.clientY;if(!b&&(d<-4||Math.abs(t.clientX-x0)>24||e.touches.length>1||!can())){y0=null;return}if(d<18)d=Math.max(0,d);
       if(!b&&d>=18){b=document.createElement('div');b.className='vn-pl';b.innerHTML=`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" pathLength="100"/></svg>${ti('ghost')}<span></span>`;L.parentElement.append(b)}
       if(!b)return;const p=Math.min(1,Math.max(0,d-18)/NEED),was=ok;ok=p>=1;L.style.translate=`0 ${-Math.min(76,d*.42).toFixed(1)}px`;b.style.setProperty('--p',(p*100).toFixed(1));b.style.opacity=Math.min(1,p*2.5);
-      if(ok!==was||!b._t){b._t=1;const on=vnOn(room(V.code));b.classList.toggle('ok',!!ok);b.lastElementChild.textContent=ok?(on?'Bırak — hepsi silinsin':'Bırak — geçici sohbet'):on?'Kapatmak için yukarı çek':'Geçici sohbet için yukarı çek';if(ok)try{navigator.vibrate?.(12)}catch{}}return true};
-    fareCek(L,bas,git,go=>{const h=go&&ok;end(go);if(h)V.el?.ta?.focus()});
-    L.addEventListener('touchstart',e=>{if(e.touches.length===1)bas(e.touches[0].clientX,e.touches[0].clientY,e.target);else if(!b)y0=null},{passive:true});
-    L.addEventListener('touchmove',e=>{if(e.touches.length>1&&!b){y0=null;return}git(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+      if(ok!==was||!b._t){b._t=1;const on=vnOn(room(V.code));b.classList.toggle('ok',!!ok);b.lastElementChild.textContent=ok?(on?'Bırak — hepsi silinsin':'Bırak — geçici sohbet'):on?'Kapatmak için yukarı çek':'Geçici sohbet için yukarı çek';if(ok)try{navigator.vibrate?.(12)}catch{}}},{passive:true});
     L.addEventListener('touchend',()=>end(1),{passive:true});L.addEventListener('touchcancel',()=>end(0),{passive:true})}
   function skBan(s,c){const [u,on,n]=String(c.t||'').split('|');if(!/^[A-Za-z0-9]{10,40}$/.test(u||''))return;const B=banOf(s),o=B.get(u);if(o&&o.at>=c.at)return;
     const was=skBanned(s,uid);B.set(u,{on:on==='1',at:c.at,n:String(n||'').slice(0,40)});put('toplanti:ban:'+s.code,[...B].slice(-200));sched(s.code,true);if(V.code===s.code&&V.el)try{paintHead();GI?.()}catch{}

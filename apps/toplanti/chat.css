@@ -1203,7 +1203,5 @@ html.lk-light .pg-t>i{color:color-mix(in srgb,var(--c) 62%,#10131c)}
 @media (pointer:coarse){.ch-list{touch-action:pan-y pinch-zoom}}
 .ch-m.swrow .ch-bw{will-change:translate;user-select:none;-webkit-user-select:none}
 .ch-swi{position:absolute;left:8px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--ink);opacity:0;pointer-events:none;transition:background-color .15s,color .15s}
-.ch-swi.sol{left:auto;right:8px}.ch-swi.sol svg.i{scale:-1 1}
-/* fareyle çekerken (chat.js fareCek) */.ch-cek,.ch-cek *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.ch-cek .ch-act{opacity:0!important}
 .ch-swi svg.i{width:19px;height:19px}.ch-swi.ok{background:var(--acc);color:var(--acc-ink)}
 .ch-isit{position:fixed;inset:0;visibility:hidden;pointer-events:none;contain:strict;display:flex;flex-direction:column;z-index:-1}

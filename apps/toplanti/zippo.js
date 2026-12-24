@@ -55,7 +55,7 @@ window.Zippo=(()=>{
   /* alevin ucuna göre yer: gövde altından alev köküne yükseklik */
   const REACH=ZipModel.REACH-1,BH=ZipModel.BH;
   /* ── silme: çakmak gelir, yakar, gider. r = balonun ekran dikdörtgeni; go(ix, renkler) = ateş balonda başlasın ── */
-  const HIZ=2.2;function fly(r,me,Z,go,stick){const vw=innerWidth,vh=innerHeight,s=vw<=760?.36:.4,dpr=Math.min(2,devicePixelRatio||1),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+  /* 2026-12-25 (kullanıcı: “silme animasyonunu yavaşlat”): 2.2 → 1.1 */const HIZ=1.1;function fly(r,me,Z,go,stick){const vw=innerWidth,vh=innerHeight,s=vw<=760?.36:.4,dpr=Math.min(2,devicePixelRatio||1),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
     /* 2026-12-22b (kullanıcı: “zipponun boyutunu küçült, daha ortadan yaksın”): küçük, hep balonun tam ortasının altından; alt kenarda yer azsa ekrandan taşmaz */
     const tx=Math.max(56*s,Math.min(vw-62*s,r.left+r.width/2)),ty=Math.min(vh-6,r.bottom-6+REACH*s),ix=Math.max(.04,Math.min(.96,(tx-r.left)/r.width));
     const side=me?-1:1,PW=350*s,PH=340*s,L=Math.round(tx-PW/2-20*s),T=Math.round(ty-PH+60*s),cv=document.createElement('canvas'),wd=PW+60*s,ht=PH+90*s;cv.className='ch-fxc';cv.setAttribute('aria-hidden','true');cv.width=Math.round(wd*dpr);cv.height=Math.round(ht*dpr);

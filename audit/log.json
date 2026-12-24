@@ -14667,5 +14667,33 @@
     "text": "Kurulu Windows uygulamasında ayrıca denenmedi; tarayıcıda gerçek fare hareketleriyle denendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T01:07:00+03:00",
+  "change": "Toplantı’da mesaj silme animasyonu yavaşladı: çakmak daha sakin geliyor, mesaj daha yavaş yanıyor, üstteki mesajlar yumuşakça iniyor. Bu sırada sohbet beklemez.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Silme animasyonu göz açıp kapayana kadar bitiyordu.",
+    "fix": "Yaklaşık 1 saniyeden 2 saniyenin biraz üstüne çıktı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T01:08:00+03:00",
+  "change": "Toplantı’da bilgisayarda fareyle çekerek yanıtlama ve ghost açma kaldırıldı. Yazı seçmek eskisi gibi; telefondaki çekme hareketleri duruyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fareyle çekme, mesajdaki yazıyı seçmeyi zorlaştırıyordu.",
+    "fix": "Fare hareketleri geri alındı."
+   }
+  ]
  }
 ]

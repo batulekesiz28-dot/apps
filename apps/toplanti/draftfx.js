@@ -75,7 +75,7 @@ const DraftFX=(()=>{
     for(const e of kids){const r=e.getBoundingClientRect();if(r.bottom>lr.top-260&&r.top<lr.bottom+40)B.set(e,r.top)}
     rows.forEach(r=>r.style.display='none');const dh=sh0-L.scrollHeight;L.scrollTop=Math.max(0,st0-dh);
     const M=[];for(const[e,t0]of B){const d=e.getBoundingClientRect().top-t0;if(Math.abs(d)>1)M.push([e,d])}
-    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(150+Math.sqrt(d)*9,180,300):200;T=Math.max(T,ms);const o=ov?{outlineOffset:'0px'}:{},a=e.animate([{translate:`0 ${-d}px`,...o},{translate:'0 0',...o}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});FL.set(e,{a,d});
+    let T=0;const air=[];for(const[e,d]of M){const ms=d>0?cl(240+Math.sqrt(d)*14,300,460):300;T=Math.max(T,ms);const o=ov?{outlineOffset:'0px'}:{},a=e.animate([{translate:`0 ${-d}px`,...o},{translate:'0 0',...o}],{duration:ms,easing:d>0?'cubic-bezier(.45,.05,.25,1)':'cubic-bezier(.32,0,.18,1)'});FL.set(e,{a,d});
       const w=d>0&&e.matches('.ch-m:not(.big):not(.drw)')&&e.querySelector('.ch-bw>.ch-b');if(w){const i=D.createElement('i');i.className='ch-air';i.setAttribute('aria-hidden','true');i.style.cssText=`left:${w.offsetLeft-5}px;top:${w.offsetTop-5}px;width:${w.offsetWidth+10}px;height:${w.offsetHeight+10}px`;(w.offsetParent||w.parentElement).append(i);air.push(i);
         i.animate([{opacity:0,scale:.94},{opacity:1,scale:1,offset:.35},{opacity:.9,scale:1.01,offset:.8},{opacity:0,scale:1.04}],{duration:ms,easing:'ease-out',fill:'both'})}}
     window.BubFX?.follow?.(T+200);window.Look?.lay?.();

@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.02',d:'26 Aralık 2026',t:'🧹 Efektler sadeleşti',items:[
+      ['🎵','Yalnız ses efektleri','Efektler penceresinde sadece ses düğmeleri kaldı; ses değiştirici kaldırıldı.'],
+      ['⌨️','Kendiliğinden tuş yok','Hazır gelen 1–0 tuşları silindi. Tuşu artık sadece sen “Tuş ata” ile verirsin.']]},
     {v:'2026.12.26.01',d:'26 Aralık 2026',t:'🍿 Reklam gelince beklenir',items:[
       ['⏳','Kimse geride kalmıyor','Birlikte izlerken birine YouTube reklamı çıkarsa video diğerlerinde de durur, reklam bitince hep birlikte sürer. İstersen “Beklemeden devam et”.'],
       ['⭐','Premium hesabını görebiliyor','YouTube artık normal oynatıcısıyla açılıyor. Tarayıcında Premium hesabın açıksa reklamsız izleyebilirsin.']]},

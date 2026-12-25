@@ -15241,5 +15241,41 @@
     "text": "Gerçek YouTube reklamıyla ve Premium hesapla denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T00:12:00+03:00",
+  "change": "Toplantı · Efektler penceresinde yalnız ses efektleri kaldı; kendiliğinden atanan tuşlar silindi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Efektler penceresi ses değiştirici yüzünden kalabalıktı.",
+    "fix": "Ses değiştirici tamamen kaldırıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "1–0 tuşları kendiliğinden efektlere atanıyordu.",
+    "fix": "Hazır tuşlar silindi; tuşu yalnız sen verirsin."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tanıtım filminde kaldırılan ses değiştiricinin sahnesi duruyor."
+   }
+  ]
  }
 ]

@@ -52,7 +52,6 @@ select.in option{background:#1A1B22;color:var(--ink)}
 .fx-e{height:32px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sf2);color:var(--ink)}.fx-e.on{background:var(--acc);color:#0B0C10}
 .fx-n{font-size:13px;color:var(--ink2);margin:-4px 0 10px}
 .fx-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.vx{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}.vx-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.vx-h b{font-size:15px;font-weight:600}.vx-h span{flex:1;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vx-m{height:32px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:500;background:var(--sf);color:var(--ink2);transition:background .15s,color .15s,scale .25s var(--spring)}.vx-m:hover{background:var(--sf2);color:var(--ink)}.vx-m.on{background:color-mix(in srgb,var(--ok) 22%,var(--sf));color:var(--ink)}.vx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.vx-b{min-width:0;height:66px;padding:4px 2px;border-radius:14px;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink);transition:background .15s,scale .25s var(--spring),box-shadow .2s}.vx-b:hover{background:var(--sf2);scale:1.04}.vx-b:active{scale:.95}.vx-b i{font-style:normal;font-size:24px;line-height:1.1;transition:scale .3s var(--spring)}.vx-b:hover i{scale:1.15}.vx-b span{font-size:12px;font-weight:500;max-width:100%;text-align:center;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vx-b.on{background:var(--sf3);box-shadow:inset 0 0 0 2px var(--ok)}.vx-gh{margin:14px 0 7px;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.01em}.vx-gh:first-of-type{margin-top:2px}@media(max-width:480px){.vx-m{height:40px}}
 .fx-b{position:relative;height:84px;border-radius:16px;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;color:var(--ink);cursor:pointer;transition:background .15s,scale .25s var(--spring),box-shadow .2s}
 .fx-b:hover{background:var(--sf2);scale:1.03}.fx-b:active{scale:.95}.fx-b i{font-style:normal;font-size:26px;line-height:1.1;transition:scale .3s var(--spring)}.fx-b:hover i{scale:1.15}
 .fx-b span{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -468,7 +467,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261225m","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261226a","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
+(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261225m","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261226b","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
@@ -479,7 +478,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="android.js?v=20261225m"></script>
 <script src="notify.js?v=20261225m"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261226a"></script>
+<script src="i18n.js?v=20261226b"></script>
 <script>S("lookfx.js")</script>
 <script src="telbg.js?v=20261225e"></script>
 <script src="look.js?v=20261225e"></script>
@@ -513,7 +512,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="zen.js?v=20261222a"></script>
 <script src="tour.js?v=20261217c"></script>
 <script src="record.js?v=20261206q"></script>
-<script src="sfx.js?v=20261225p"></script>
+<script src="sfx.js?v=20261226b"></script>
 <script src="atis.js?v=20261225p"></script>
 <script src="snap.js?v=20261221a"></script>
 <script src="ink.js?v=20261223h"></script>
@@ -523,7 +522,6 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="recap.js?v=20261214c"></script>
 <script src="watch.js?v=20261225p"></script>
 <script src="board.js?v=20261215a"></script>
-<script src="vox.js?v=20261206u"></script>
 <script>S("rehber.js")</script>
 <script src="steam.js?v=20261216b"></script>
 <script src="material.js?v=20261224h"></script>
@@ -532,7 +530,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script>/* ⇄ Ayar eşitleme (2026-12-13, kullanıcı: “telefonda bir ayar bilgisayarı da etkilesin”): sadece ayarlar, sahibinin bulut belgesinde (shared/prefsync.js).
    Cihaza özel olanlar eşitlenmez: mikrofon/kamera/hoparlör kimliği, pencere yeri, ölçümler, önbellekler, gizli anahtarlar. */
 (()=>{if(!window.PrefSync||/[?&](denetim|local)\b/.test(location.search))return;
-  const K='theme ui look zippo zipoff sfx snd vox rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv czoff tpm vtx lkt mhs ray duzen hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
+  const K='theme ui look zippo zipoff sfx snd rec cclang ccself ccx bgfav bgfavo chatbg tb mute emo emostyle emofav pets intro trlsnd hlc muvol lay gemon gemen2 cpin cfav dmhide blk gifsv czoff tpm vtx lkt mhs ray duzen hm ftag clists star away favs cfg'.split(' ').map(k=>'toplanti:'+k);
   let later=false;const re=()=>{if(document.hidden&&!(typeof C!=='undefined'&&(C.in||C.isl)))location.reload()};
   document.addEventListener('visibilitychange',()=>{if(later)re()});
   PrefSync.start({name:'toplanti',keys:K,strip:{'toplanti:cfg':['mic','cam','spk']},
@@ -732,8 +730,6 @@ function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});con
   /* En güçlü: yalnız insan sesi aralığı (uğultu, ayak sesi, ıslık gibi tiz sesler kesilir) */
   if(ns==='max'&&!music){for(const [ty,f] of [['highpass',95],['lowpass',7600],['lowpass',7600]]){const b=ctx.createBiquadFilter();b.type=ty;b.frequency.value=f;b.Q.value=.7;chain.push(b)}}
   if(ns==='max'&&used==='max'){const g=await gateNode(ctx).catch(()=>null);if(g)chain.push(g)}
-  /* ses değiştirici yuvası (vox.js): fi → karakter sesi → fo; seçim değişince sadece içi yeniden bağlanır */
-  {const fi=ctx.createGain(),fo=ctx.createGain();fi._out=fo;chain.push(fi);L.fxIn=fi;L.fxOut=fo;L.graph2=[...(L.graph2||[]),fo];if(typeof Vox!=='undefined')await Vox.wire(ctx,fi,fo).catch(e=>{console.warn('vox',e);try{fi.disconnect()}catch{}fi.connect(fo)});else fi.connect(fo)}
   /* Yüksek kalite = “yakın ses”: tarayıcının otomatik yükseltmesi yerine yayın zinciri — sıcaklık (150 Hz), netlik (4,2 kHz), hava (10,5 kHz) + yumuşak sıkıştırma (ses hep aynı yakınlıkta) */
   /* Stüdyo ses (Adobe Podcast, NVIDIA Broadcast, Krisp, Apple Ses Yalıtımı, Descript Studio Sound örnek alındı): yapay zekâ temizliği (yukarıda) +
      yayın mikrofonu eğrisi (yakınlık sıcaklığı 140 Hz, çamur 380 Hz kısılır, anlaşılırlık 3,4 kHz, hava 11 kHz) + “s/ş” yumuşatıcı + iki kademe seviye → yanındaymış gibi */

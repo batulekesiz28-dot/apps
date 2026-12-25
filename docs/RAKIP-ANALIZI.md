@@ -15,7 +15,7 @@ Kaynaklar: ürünlerin 2026 sürüm notları, Discord'un yıl sonu özeti ve G2/
 - **Kayıt:** yerel kayıt, bulut yok; gizlilik açısından daha iyi.
 - **Birlikte izleme:** Discord Activities ve Teams Together mode'a benzer.
 - **Oyunlar:** mini oyunlar ve arena (Discord Activities'e benzer).
-- **Ses değiştirici ve efektler:** ses değiştirici, ses efektleri (Discord Soundboard'a benzer).
+- **Ses efektleri:** hazır ve kendi eklediğin sesler (Discord Soundboard'a benzer).
 - **Ekrana çizim:** ekrana çizim yapılabilir (Teams'in 2026'da eklediği "paylaşılan pencerede birlikte not alma" özelliğine benzer).
 - **Uzaktan kontrol:** Zoom ve Teams'te var, Discord ve Meet'te yok.
 - **Oyun algılama:** oynanan oyun otomatik algılanır (Discord Rich Presence'a benzer).

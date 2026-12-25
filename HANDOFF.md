@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-25 gece (Toplantı: birlikte izlede reklam beklemesi)
-**Son commit:** Toplantı — birlikte izlede birine YouTube reklamı çıkınca herkes bekler; oynatıcı Premium hesabını görebilen normal YouTube. Harita ek 146, KARARLAR “Birlikte izlede reklam”, test `izle.js`.
+**Son güncelleme:** 2026-12-26 gece (Toplantı: ses değiştirici ve hazır tuşlar kaldırıldı)
+**Son commit:** Toplantı — Efektler penceresinden ses değiştirici ve kendiliğinden gelen tuşlar kaldırıldı. Harita ek 147, KARARLAR “Toplantı efektleri”, test `efekt.js`.
+- **Açık:** tanıtım filminde “Ses değiştirici” sahnesi (46,7–51,8 sn) duruyor.
+**Önceki commit:** Toplantı — birlikte izlede birine YouTube reklamı çıkınca herkes bekler; oynatıcı Premium hesabını görebilen normal YouTube. Harita ek 146, KARARLAR “Birlikte izlede reklam”, test `izle.js`.
 - **Açık:** gerçek YouTube reklamıyla ve Premium hesapla denenmedi (bu ortamda YouTube kapalı).
 **Önceki commit:** Toplantı — Ekrana at: kliplere ve favori video dosyalarına tuş atama. Harita ek 145, KARARLAR “Ekrana at tuşları”, test `atis.js`.
 - **Açık:** tuşlar pencere arkadayken (oyundayken) çalışmaz; istenirse Toplanti.exe `keys` köprüsüyle (masaustu.js) F tuşları için yapılabilir. Bağlantı favorileri (YouTube…) atılamaz.
@@ -15,8 +17,6 @@
 **Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
 - **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
 **Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
-**Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
-- **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 

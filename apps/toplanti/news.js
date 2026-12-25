@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.07',d:'25 Aralık 2026',t:'🎬 Yeni fragman: daha çok özellik',items:[
+      ['❄️','Yalnız burada olanlar önde','Mesajların üstünde biriken ve fareyle süpürülen kar, balonlardan akan yağmur, mesajları çeken kara delik.'],
+      ['🖥️','Ekran paylaşımı','Paylaşılan ekranın üstüne arkadaşların çiziyor, istediğin resmi herkesin ekranına atıyorsun.'],
+      ['🔇','Gürültü engellemeyi duy','Korna sesi önce açık, sonra kapalı. Duyduğun ses uygulamanın kendi gürültü engellemesinden geçti; robot, sincap ve canavar sesleri de öyle.'],
+    ]},
     {v:'2026.12.25.06',d:'25 Aralık 2026',t:'🧩 Kendi arayüzün yenilendi',items:[
       ['🌤️','Canlı widget’lar','Hava, takvim, mesajlar, yapılacaklar, zamanlayıcı, çevrimiçi, not, geri sayım, yaklaşan ve saat. Ekle sekmesinden dokun; sohbet daralır, yanına yerleşir. Telefonda sohbet listesinin üstüne gelir.'],
       ['📐','Kesin boyut ve yer','Küçük, Orta, Büyük seç ya da genişliği, yüksekliği ve yerini sayıyla yaz. Dört köşeden çekebilir, dokuz noktadan birine hizalayabilirsin.'],

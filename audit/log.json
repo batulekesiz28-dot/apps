@@ -14859,5 +14859,38 @@
     "text": "Gerçek bir telefonda denenmedi. Hava widget’ı örnek veriyle denendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T18:48:00+03:00",
+  "change": "Toplantı: yeni fragman. Mesajların üstünde biriken kar, ekran paylaşımı, gürültü engelleme ve ses değiştirici gibi yalnız burada olan özellikler önde.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fragman her uygulamada olan şeylere (telefon ve bilgisayarda aynı sohbet) çok yer ayırıyordu, asıl farklı özellikler görünmüyordu.",
+    "fix": "O bölümler çıktı. Yerine kar, yağmur, kara delik, ekran paylaşımı, ekrana çizme, gürültü engelleme, ses değiştirici ve geçici sohbet geldi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Gürültü engelleme fragmanda anlatılmıyordu.",
+    "fix": "Korna sesi önce duyuluyor, düğmeye basınca susuyor. Ses uygulamanın kendi gürültü engellemesinden geçti."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fragman gerçek telefonda ve Safari’de denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "“Masam” ve “Çalışma” hazır tasarımlarında widget’lar dar bilgisayar penceresinde sohbetin üstüne biniyor."
+   }
+  ]
  }
 ]

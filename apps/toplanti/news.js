@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.04',d:'25 Aralık 2026',t:'🎬 Yeni tanıtım filmi',items:[
+      ['🎬','Baştan yapıldı','77 saniyede uygulamanın kendisi: mesajlar, oyun, görüntülü arama, birlikte film, beyaz tahta, yanan mesaj, arka planlar ve kendi arayüzün. Hepsi gerçek ekran kaydı.'],
+      ['🎵','Yeni müzik','Görüntüler müziğin vuruşuyla değişiyor. Ana ekrandaki “Fragman”dan, telefonda Ayarlar listesinden açılır.']]},
     {v:'2026.12.25.03',d:'25 Aralık 2026',t:'📱 Telefon baştan düzenlendi',items:[
       ['📞','Aramalar sekmesi','Altta dört sekme var: Sohbetler, Aramalar, Arkadaşlar, Ayarlar. Yeni toplantı, kodla katılma, planlama ve son aramaların tek yerde.'],
       ['🗂️','Aradığın hep orada','Yenilikler, Yardımcı, Kaydedilenler, Favori videolar, Fragman ve Yıl özeti artık telefonda Ayarlar listesinde.'],

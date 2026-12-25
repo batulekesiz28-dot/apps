@@ -14779,5 +14779,41 @@
     "text": "Aşırı yavaş telefonda ilk açılan sohbet, animasyon yüzünden eskisinden saniyenin onda biri kadar geç görünüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T17:49:45+03:00",
+  "change": "Toplantı’nın tanıtım filmi baştan yapıldı: 77 saniye boyunca uygulamanın gerçek ekranı, her bölümde bir özellik, müziğin vuruşuyla değişen görüntüler ve yeni müzik. Bilgisayar ve telefon için ayrı sürümü var.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Eski film hikâye anlatıyordu, uygulamanın ne yaptığı az görünüyordu.",
+    "fix": "Mesajlaşma, oyun, görüntülü arama, birlikte film, beyaz tahta, yanan mesaj, arka planlar ve kendi arayüzün gerçek ekran kaydıyla gösteriliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Filmin sonunda müzik ve eser sahipleri yazısı oynatma çubuğunun altında kalıyordu.",
+    "fix": "Yazı yukarı alındı ve düğmelerden önce geliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yeni film gerçek telefonda ve iPhone’da izlenmedi; denemeler tarayıcıda telefon boyunda yapıldı."
+   }
+  ]
  }
 ]

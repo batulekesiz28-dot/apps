@@ -76,15 +76,19 @@ $np = Start-Process notepad -PassThru; Start-Sleep 3; $nw = $np.MainWindowHandle
 "ondeki pencere degisti mi: $([U]::GetForegroundWindow() -ne $h)"
 $ada = [U]::FindWindowW('ToplantiAda', [NullString]::Value); Ok 'baska programda ada gorunur' ($ada -ne [IntPtr]::Zero -and [U]::IsWindowVisible($ada)); $a = [U]::Rc($ada); "ada: $($a.L),$($a.T) $($a.Rt-$a.L)x$($a.B-$a.T)"; Shot 'ada'
 $fg = [U]::GetForegroundWindow(); [void][U]::SetCursorPos(($a.L + $a.Rt) / 2, $a.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); Ok 'uzerine gelince genisler' (($g.Rt - $g.L) -gt ($a.Rt - $a.L + 60)) "$($a.Rt-$a.L) -> $($g.Rt-$g.L)"; Shot 'ada-genis'
-$m0 = JS 'return !!(L.micOn&&L.raw)'; $rc = JS "return 1"; [U]::Tik($g.Rt - 12 - 6 - 34 - 8 - 17, $g.T + 30); Start-Sleep 2; $m1 = JS 'return !!(L.micOn&&L.raw)'; Ok 'adadaki mikrofon' ($m0 -ne $m1) "$m0 -> $m1"
+$m0 = JS 'return !!(L.micOn&&L.raw)'; $rc = JS "return 1"; [U]::Tik($g.Rt - 12 - 36 - 34 - 8 - 17, $g.T + 30); Start-Sleep 2; $m1 = JS 'return !!(L.micOn&&L.raw)'; Ok 'adadaki mikrofon' ($m0 -ne $m1) "$m0 -> $m1"
 Ok 'ada odagi calmaz' ([U]::GetForegroundWindow() -eq $fg)
 [void][U]::SetCursorPos(500, 500); Start-Sleep 2; $a = [U]::Rc($ada); [U]::Cek($a.L + 26, $a.T + 30, $a.L - 174, $a.T + 130); [void][U]::SetCursorPos(500, 600); Start-Sleep 2; $b = [U]::Rc($ada); Ok 'ada suruklenir' (($a.L - $b.L) -gt 120 -and ($b.T - $a.T) -gt 60) "$($a.L),$($a.T) -> $($b.L),$($b.T)"
 # ── tuşlar ──
 if ($nw -ne [IntPtr]::Zero) { [void][U]::SetForegroundWindow($nw) }; $m0 = JS 'return !!(L.micOn&&L.raw)'; [U]::Bas(17, 18, 77); [U]::Birak(17, 18, 77); Start-Sleep -Milliseconds 300; Shot 'isaret'; Start-Sleep 1; $m1 = JS 'return !!(L.micOn&&L.raw)'; Ok 'Ctrl+Alt+M baska programda' ($m0 -ne $m1) "$m0 -> $m1"
 [void](JS "lss('toplanti:tus',{ptt:{vk:119,c:0,a:0,s:0,n:'F8'}});if(L.micOn&&L.raw)await micSet(false);return 1"); Start-Sleep 1
 [U]::Bas(119); Start-Sleep 1; $m1 = JS 'return !!(L.micOn&&L.proc&&L.proc.enabled)'; [U]::Birak(119); Start-Sleep 1; $m2 = JS 'return !!(L.micOn&&L.proc&&L.proc.enabled)'; Ok 'bas-konus F8' ($m1 -and -not $m2) "$m1 / $m2"
+# Ekrana at: oyundayken (başka pencere önde, Shift basılı) F9 klibi atar; Alt ile birlikte atmaz
+$n = JS "const b=await new Promise(r=>{const c=document.createElement('canvas');c.width=c.height=80;c.toBlob(r)});await new Promise((o,n)=>{const q=indexedDB.open('toplanti-atis');q.onsuccess=()=>{const t=q.result.transaction('f','readwrite');t.objectStore('f').put({id:'t1',n:'Deneme',ty:'image/png',sz:b.size,at:1,b});t.oncomplete=o;t.onerror=n}});Atis._t.own.push({id:'t1',n:'Deneme',ty:'image/png',sz:b.size,at:1});lss('toplanti:atis',{keys:{t1:'f9'}});return Atis.oyun().length"; Start-Sleep 1
+$at = 'return (Atis._t.cur?1:0)+Atis._t.q.length'
+[U]::Bas(18, 120); [U]::Birak(18, 120); Start-Sleep 1; $k0 = JS $at; [U]::Bas(16, 120); [U]::Birak(16, 120); Start-Sleep -Milliseconds 500; Shot 'klip'; Start-Sleep 1; $k1 = JS $at; Ok 'oyundayken F9 klip atar' ("$n/$k0/$k1" -eq '1/0/1') "tus=$n alt=$k0 shift=$k1"; Start-Sleep 6
 # adadan kapat
-$b = [U]::Rc($ada); [void][U]::SetCursorPos(($b.L + $b.Rt) / 2, $b.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); [U]::Tik($g.Rt - 12 - 6 - 17, $g.T + 30); Start-Sleep 2; Ok 'adadan kapat' (-not (JS 'return C.in')); Ok 'ada kayboldu' (-not [U]::IsWindowVisible($ada))
+$b = [U]::Rc($ada); [void][U]::SetCursorPos(($b.L + $b.Rt) / 2, $b.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); [U]::Tik($g.Rt - 12 - 36 - 17, $g.T + 30); Start-Sleep 2; Ok 'adadan kapat' (-not (JS 'return C.in')); Ok 'ada kayboldu' (-not [U]::IsWindowVisible($ada))
 # ── bildirim ──
 [void](JS "_ev.length=0;await Bil.show('Ayşe','Akşam geliyor musun?',{act:1,tag:'tp-dm=deneme',stack:true,face:['','Ayşe'],url:location.origin+location.pathname+'#dm=deneme'});return 1"); Start-Sleep 3; Shot 'bildirim'; Merkez; Shot 'merkez1'
 $hist = powershell -NoProfile -Command "[void][Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime];@([Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('Toplanti.App')).Count"; Ok 'Windows bildirimi gosterildi' ("$hist".Trim() -eq '1') "adet=$hist"

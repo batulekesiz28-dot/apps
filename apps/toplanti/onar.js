@@ -1,4 +1,4 @@
-/* 🎙️ “Sesimi düzelt” (2026-12-26, ek 144; kullanıcı: “ne kadar cızırtılı, kötü, leş bir mikrofon olursa olsun o ayarı açınca düzelsin… NVIDIA'nın GitHub'da yayınladığı”).
+/* 🎙️ “Sesimi düzelt” (2026-12-26, ek 151; kullanıcı: “ne kadar cızırtılı, kötü, leş bir mikrofon olursa olsun o ayarı açınca düzelsin… NVIDIA'nın GitHub'da yayınladığı”).
    Eski “Stüdyo ses”in yerine geçti. Model NVIDIA Real-time RE-USE (gürültü, yankı, patlama, dar bant, kötü mikrofon tınısı birlikte onarılır), motor bizim: tools/toplanti-ses.
    Yalnız bilgisayarda. Açılınca kısa bir ölçüm yapar: 24 kHz → yetişmezse 16 kHz → o da olmazsa index.html eski yapay zekâ temizliğine (GTCRN) döner.
    Onar.can() bu cihazda denenebilir mi · hazir() · start() · dugum(ctx,dur) ses düğümü · dur(b) mikrofon kapalıyken dinlen · birak() işçileri kapat · st/onst durum. */

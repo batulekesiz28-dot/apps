@@ -1,4 +1,4 @@
-/* “Sesimi düzelt” işçisi (ek 144). Motor vendor/ses/ses*.wasm (kaynak tools/toplanti-ses/ses.c). İşçiler zincir kurar; birimler
+/* “Sesimi düzelt” işçisi (ek 151). Motor vendor/ses/ses*.wasm (kaynak tools/toplanti-ses/ses.c). İşçiler zincir kurar; birimler
    sırayla paylaşılır: 0 kodlayıcı · 1..L katman · 100 genlik · 101 faz. İlk işçi ses düğümünden 20 ms'lik 48 kHz parça alır,
    son işçi temizini geri yollar. Hiçbir şey internete gitmez. */
 let e,U=[],SR,K,HOP,nx=null,gir=null,cik=null,ep=-1,bek=null;

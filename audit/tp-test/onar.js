@@ -1,4 +1,4 @@
-// “Sesimi düzelt” (ek 144): node onar.js [--ses=kötü.wav] [--kayit=çıktı.wav] [--png=klasör] [--hafif: iki katman atlanır, hızlı bilgisayarın gecikmesi ölçülür] [--sinir=ms: yavaş makinede motoru yine de çalıştır, 4 işçiyle]
+// “Sesimi düzelt” (ek 151): node onar.js [--ses=kötü.wav] [--kayit=çıktı.wav] [--png=klasör] [--hafif: iki katman atlanır, hızlı bilgisayarın gecikmesi ölçülür] [--sinir=ms: yavaş makinede motoru yine de çalıştır, 4 işçiyle]
 // Tek başına çalıştır: hız ölçümü içeriyor. --ses 48 kHz mono 16 bit wav olmalı (sahte mikrofon).
 const {chromium}=require('playwright'),fs=require('fs');const A=k=>(process.argv.find(x=>x.startsWith('--'+k+'='))||'').slice(k.length+3);
 const ses=A('ses'),kayit=A('kayit'),png=A('png'),hafif=process.argv.includes('--hafif'),sinir=hafif?'19':A('sinir');let kotu=0;const say=(ok,m)=>{console.log((ok?'✓ ':'✗ ')+m);if(!ok)kotu++};

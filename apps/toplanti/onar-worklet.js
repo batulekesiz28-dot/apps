@@ -1,4 +1,4 @@
-/* “Sesimi düzelt” ses düğümü 'toplanti-onar' (ek 144): mikrofonu 20 ms'lik parçalarla işçilere yollar, gelen temiz sesi kesintisiz çalar.
+/* “Sesimi düzelt” ses düğümü 'toplanti-onar' (ek 151): mikrofonu 20 ms'lik parçalarla işçilere yollar, gelen temiz sesi kesintisiz çalar.
    dur: mikrofon kapalıyken işçilere iş gitmez, ham ses geçer (giden iz zaten kapalı; “mikrofonun kapalı” uyarısı seviyeyi buradan görür). */
 class Onar extends AudioWorkletProcessor{
   constructor(o){super();this.b=new Float32Array(960);this.n=0;this.q=new Float32Array(48000);this.r=0;this.w=0;this.c=0;this.g=0;this.cal=false;this.bek=-1;this.pay=720;this.son=0;this.kes=0;this.t=0;this.az=1e9;this.bol=0;this.dur=!!o.processorOptions?.dur;this.canli=true;

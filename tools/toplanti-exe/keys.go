@@ -5,12 +5,13 @@ package main
 // tuşun basılıp basılmadığına bakılır. Yönetici olarak çalışan oyun öndeyken Windows bunu engeller (Discord'da da öyle).
 
 import (
+	"strings"
 	"sync/atomic"
 	"time"
 )
 
 type hotKey struct {
-	ID string `json:"id"` // mic | deaf | ptt
+	ID string `json:"id"` // mic | deaf | ptt | at:<klip> (Ekrana at, 2026-12-26)
 	VK int    `json:"vk"` // Windows tuş kodu; 5/6 = farenin yan tuşları
 	C  bool   `json:"c"`
 	A  bool   `json:"a"`
@@ -23,7 +24,7 @@ var keyRun atomic.Bool
 func keysSet(on bool, l []hotKey) {
 	ok := []hotKey{}
 	for _, k := range l {
-		if k.VK > 0 && k.VK < 255 && (k.ID == "mic" || k.ID == "deaf" || k.ID == "ptt") {
+		if k.VK > 0 && k.VK < 255 && (k.ID == "mic" || k.ID == "deaf" || k.ID == "ptt" || strings.HasPrefix(k.ID, "at:")) && len(ok) < 64 {
 			ok = append(ok, k)
 		}
 	}
@@ -49,6 +50,9 @@ func keyHit(k hotKey, was bool) bool {
 	c, a, s := keyDown(0x11), keyDown(0x12), keyDown(0x10)
 	if k.ID == "ptt" { // oyunda koşarken (Shift) de çalışsın
 		return (!k.C || c) && (!k.A || a) && (!k.S || s)
+	}
+	if strings.HasPrefix(k.ID, "at:") { // koşarken (Shift) de atılsın; Alt+F4 gibi birleşik tuşlar atmasın
+		return k.C == c && k.A == a
 	}
 	return k.C == c && k.A == a && k.S == s
 }

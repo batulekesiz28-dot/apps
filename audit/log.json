@@ -15176,5 +15176,227 @@
     "text": "iPhone'da video sesi kısılamıyor (Apple izin vermiyor); orada sadece tamamen kapatmak işe yarar."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T23:58:33+03:00",
+  "change": "Toplantı · Ekrana at'ta kliplerine ve favori videolarına tuş atayabiliyorsun",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana at için her seferinde paneli açıp klibe dokunmak gerekiyordu.",
+    "fix": "Klibe tuş verince görüşmede o tuşa basman yetiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ekrana at panelinde her dokunuşta klipler bir an kaybolup geri geliyordu.",
+    "fix": "Klipler artık yerinde duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tuşlar sadece Toplantı penceresi öndeyken çalışır; oyun içindeyken çalışmaz."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T23:57:00+03:00",
+  "change": "Toplantı · birlikte izlerken birine YouTube reklamı çıkınca herkes bekliyor; Premium hesabı görülebiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Birlikte izlerken reklam çıkan kişi geride kalıyordu.",
+    "fix": "Video herkeste duruyor, reklam bitince birlikte sürüyor; istenirse beklemeden devam ediliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek YouTube reklamıyla ve Premium hesapla denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:02:00+03:00",
+  "change": "Toplantı · Görüşmede kendi görüntün artık ortada kalmıyor, altı yerden birine oturuyor; Windows’taki yüzen adaya küçük bir gizleme düğmesi geldi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İki kişilik görüşmede kendi görüntün ekranın ortasında, karşıdakinin üstünde kalabiliyordu.",
+    "fix": "Bırakınca üstte ya da altta; solda, ortada ya da sağda duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yüzen adayı görüşme sırasında gizlemek için ayarlara girmek gerekiyordu.",
+    "fix": "Adanın sağına küçük bir göz düğmesi kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gizleme düğmesi gerçek Windows uygulamasında denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:12:00+03:00",
+  "change": "Toplantı · Efektler penceresinde yalnız ses efektleri kaldı; kendiliğinden atanan tuşlar silindi; Ekrana at’ta “GIF seslerini kapat” düğmesi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Efektler penceresi ses değiştirici yüzünden kalabalıktı.",
+    "fix": "Ses değiştirici tamamen kaldırıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "1–0 tuşları kendiliğinden efektlere atanıyordu.",
+    "fix": "Hazır tuşlar silindi; tuşu yalnız sen verirsin."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana atılan GIF ve videoların sesi tek dokunuşla kapatılamıyordu.",
+    "fix": "“Kendi duyduğum” ayarının yerine “GIF seslerini kapat” düğmesi geldi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tanıtım filminde kaldırılan ses değiştiricinin sahnesi duruyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:05:26+03:00",
+  "change": "Toplantı · Ekrana at'taki F tuşları oyundayken de çalışıyor (Windows uygulaması)",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kliplere verilen tuşlar sadece Toplantı öndeyken çalışıyordu.",
+    "fix": "Windows uygulamasında F tuşları oyundayken de klibi atıyor, ekranda küçük bir yazı çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yönetici olarak açılan oyunlarda Windows tuşları engelliyor; orada çalışmaz."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:24:00+03:00",
+  "change": "Toplantı · Ekrana at videoları 30 saniyeye kadar oynuyor, dosya 50 MB olabiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana atılan videolar 15 saniyede kesiliyordu.",
+    "fix": "Süre 30 saniyeye, dosya sınırı 25 MB’tan 50 MB’a çıktı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:28:56+03:00",
+  "change": "Toplantı · Stüdyo ses kalktı, yerine kötü mikrofonu onaran “Sesimi düzelt” geldi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Stüdyo ses kötü mikrofonu düzeltmiyor, sadece sesi parlatıyordu.",
+    "fix": "Yerine NVIDIA'nın yapay zekâsıyla çalışan “Sesimi düzelt” geldi: cızırtı, yankı ve patlamayı giderip sesi yeniden kurar."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yavaş bilgisayarda ve telefonda çalışmaz; orada hafif gürültü temizliği devreye girer."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek kötü bir mikrofonla ve Windows uygulamasında henüz denenmedi."
+   }
+  ]
  }
 ]

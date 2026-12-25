@@ -7,7 +7,8 @@
 
 **Son güncelleme:** 2026-12-25 akşam (Toplantı: tanıtım filmi 4)
 **Son commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 140, KARARLAR “Tanıtım filmi”, test `film.js`.
-- **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
+- **Açık:** gerçek telefonda ve Safari'de denenmedi.
+- **Üstüne düzeltme:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
 **Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
 - **Açık:** gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.

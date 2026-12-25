@@ -81,7 +81,7 @@ window.Duzen=(()=>{
   let WAS=false,Y={P:{},A:{},kr:{}};/* şeritlerin son hesaplanan yeri ve rengi */
   /* yazma çubuğu, düğmeleri ve bir iki kelimeyi sığdıracak kadar geniş kalır */
   const ywEn=c=>Math.ceil((c.yb*3+130)/10)*10;
-  function apply(){const c=ED?ED.c:cur(),tel=NAR.matches;if(!c){if(WAS){WAS=false;wipe();acc('');H.classList.toggle('ray',rayPref())}strip();tools();return}
+  function apply(){const c=ED?ED.c:cur(),tel=NAR.matches;if(!c){if(WAS){WAS=false;wipe();yer();acc('');H.classList.toggle('ray',rayPref())}strip();tools();return}
     WAS=true;const L=H.classList.contains('lk-light'),set=(k,v)=>{const n='dz'+k[0].toUpperCase()+k.slice(1);if(v===''||v==null||v===false)delete H.dataset[n];else if(H.dataset[n]!==String(v))H.dataset[n]=v},va=(n,v)=>{if(v===''||v==null)H.style.removeProperty('--dz'+n);else H.style.setProperty('--dz'+n,v)};
     H.dataset.dzn=tel?'tel':'pc';for(const k of AT)set(k,c[k]);
     const T={b:tok('--bg2'),i:tok('--ink2')};Y={P:eff(c),A:{},kr:{fr:c.fc?tint(c.fc,c.tg,T):''}};for(const b of BARS){const h=c[bf(b,'kc')];Y.kr[b]=h?tint(h,c.tg,T):''}for(const[k,n]of[['lc','sb'],['hc','hd'],['cc','cm']]){va('k'+n,c[k]?tint(c[k],c.tg,T):'');set('k'+n,c[k]?1:'')}
@@ -96,7 +96,18 @@ window.Duzen=(()=>{
     set('pw',!tel&&c.pw?1:'');for(const k of['ww','wh'])va(k,c[k]+'px');va('wx',c.wx/100);va('wy',c.wy/100);
     acc(c.ac);va('bg',scene(c,L));
     const P=place(c,Y.P);Y.A=P.A;va('cols',P.C);va('rows',P.R);va('colsx',P.Cx);va('rowsx',P.Rx);va('g-sb',P.A.sb||'1/1/-1/-1');
-    H.classList.toggle('ray',!tel&&(c.sb==='l'||c.sb==='r')&&!!c.nr);if(!dock())q('#sb')?.classList.remove('dzo');strip();tools()}
+    H.classList.toggle('ray',!tel&&(c.sb==='l'||c.sb==='r')&&!!c.nr);if(!dock())q('#sb')?.classList.remove('dzo');strip();tools();yer()}
+  /* Sohbet penceresi yanındaki widget'ların altına girmez: widget ekranın oranıyla, pencere pikselle ölçülür; pencere daralınca üst üste binerlerdi.
+     Yandaki widget'a kadar olan yer `--dzwm` (parca.css width min()). Yarıdan fazla (%60) daralacaksa widget bilerek sohbetin üstüne konmuştur, dokunulmaz.
+     Ölçü `.dz-yr` (sohbetin ızgaradaki yeri); boyu değişince (pencere, liste) yeniden hesaplanır. */
+  let YR=null,YRo=null;
+  function yer(){const c=ED?ED.c:cur(),sh=q('#app>.shell'),W=c&&sh&&c.pw&&!NAR.matches?Parca.dec(c.px).filter(p=>p.t==='w'):[];let y=sh&&q(':scope>.dz-yr',sh);
+    if(!W.length){YRo?.disconnect();YR=null;H.style.removeProperty('--dzwm');delete H.dataset.dzDar;if(!ED)y?.remove();return}
+    if(!y){y=document.createElement('i');y.className='dz-yr';sh.append(y)}if(YR!==y){YRo?.disconnect();(YRo||=new ResizeObserver(()=>yer())).observe(y);YR=y}
+    const I0=y.offsetWidth-28,V0=y.offsetHeight-28,X0=y.offsetLeft+14,G=sh.offsetWidth,K=sh.offsetHeight,w0=Math.min(c.ww,I0),h=Math.min(c.wh,V0),t=y.offsetTop+14+(V0-h)*c.wy/100,f=c.wx/100,a=Math.max(8,c.gap);if(I0<=0)return;let m=w0;
+    for(const p of W){const g=p.w/1000*G,b=g*p.h/100,x=p.x/1000*G-X0,o=p.y/1000*K;if(o+b/2<=t||o-b/2>=t+h)continue;const v=x>f*(I0-w0)+w0/2?(x-g/2-a-f*I0)/(1-f):I0-(x+g/2+a)/f;if(Number.isFinite(v)&&v>=w0*.4)m=Math.min(m,v)}
+    if(m<w0)H.style.setProperty('--dzwm',Math.floor(m)+'px');else H.style.removeProperty('--dzwm');m<w0&&m<430?H.dataset.dzDar=1:delete H.dataset.dzDar}
+  const enW=(c,W)=>Math.min(c.ww,W,parseFloat(H.style.getPropertyValue('--dzwm'))||1e4);/* pencerenin ekrandaki gerçek eni */
   /* son seçilen geçerli: Ayarlar'dan (look.js set) arka plan, renk ya da balon seçilince tasarımın onu örten alanı bırakılır, gerisi durur.
      Bütün ayarı geri yükleyen (v taşıyan) çağrı ve kendiliğinden karıştırma sayılmaz. */
   function tema(p){if(ED||!p||'v'in p)return;const s=get(),c=s[dev()];if(!c)return;const x=[];if('anim'in p||p.fsh)x.push('bg');if('acc'in p||'p'in p)x.push('ac');if('bc'in p||'bb'in p)x.push('mc','oc','mb');
@@ -347,7 +358,7 @@ window.Duzen=(()=>{
   function sirala(c,k,z,x,y,R){const p=b=>({l:b.left+b.width/2,r:-b.left-b.width/2,t:b.top+b.height/2,b:-b.top-b.height/2})[z],me={l:x,r:-x,t:y,b:-y}[z],L=sira(c).filter(h=>h!==HF[k]),A=rings({...c,[k]:k==='sb'?'n':''}).filter(a=>a[1]===z&&R[a[0]]).map(a=>a[0]);if(!A.length)return c.sr;const n=A.find(a=>p(R[a])>me);L.splice(n?L.indexOf(HF[n]):L.indexOf(HF[A[A.length-1]])+1,0,HF[k]);return L.join('')}
   function where(k,x,y,g){const c=g.c,F0=q('.dz-fm',ED.el).getBoundingClientRect(),pa=q('.dz-demo')?.getBoundingClientRect(),ic=k==='hd'||k==='cm',R=ic&&pa?.width?pa:F0,u=(x-R.left)/R.width,v=(y-R.top)/R.height,s=ED.s,t=ED.tel;g.gd=null;
     const serbest=(w,h)=>{const o=orta(R,x,y,w,h);g.gd=[o[0]===50?R.left+R.width/2:0,o[1]===50?R.top+R.height/2:0];return o};
-    if(k==='ch'&&c.pw){const Y0=q('.dz-yr').getBoundingClientRect(),m=14*s,K={left:Y0.left+m,top:Y0.top+m,width:Y0.width-2*m,height:Y0.height-2*m},w=Math.min(c.ww*s,K.width),h=Math.min(c.wh*s,K.height),o=orta(K,x-g.x+g.r.left+g.r.width/2,y-g.y+g.r.top+g.r.height/2,w,h);g.gd=[o[0]===50?K.left+K.width/2:0,o[1]===50?K.top+K.height/2:0];return{wx:o[0],wy:o[1]}}
+    if(k==='ch'&&c.pw){const Y0=q('.dz-yr').getBoundingClientRect(),m=14*s,K={left:Y0.left+m,top:Y0.top+m,width:Y0.width-2*m,height:Y0.height-2*m},w=enW(c,K.width/s)*s,h=Math.min(c.wh*s,K.height),o=orta(K,x-g.x+g.r.left+g.r.width/2,y-g.y+g.r.top+g.r.height/2,w,h);g.gd=[o[0]===50?K.left+K.width/2:0,o[1]===50?K.top+K.height/2:0];return{wx:o[0],wy:o[1]}}
     if(k==='ch'){if(!c.cw)return null;const w=(c.cw+28)*s,o=serbest(w,1);g.gd[1]=0;return{cp:o[0]}}
     if(k==='cm'){const b=v>=.5,w=(c.yw||0)*s,d=((b?R.bottom-y:y-R.top)-(c.hd===(b?'b':'t')?c.hh*s:0))/s-34,yl=d<16?0:clamp(Math.round(d/4)*4,0,240),o={cm:b?'b':'t',yl};if(c.yw&&!t){o.yx=serbest(w,1)[0];g.gd[1]=0}return t?{cm:o.cm}:o}
     if(k==='hd'){if(t)return{hd:v<.5?'t':'b'};const w=(c.hw||480)*s,h=c.hh*s,o=serbest(w,h),e=y<R.top+h*.8?'t':y>R.bottom-h*.8?'b':'f';if(e!=='f')g.gd=null;return e==='f'?{hd:e,hx:o[0],hy:o[1]}:{hd:e,hx:o[0]}}
@@ -365,7 +376,7 @@ window.Duzen=(()=>{
     ED.on=sec||from;set(o);panel(ED.on!==from);tick(400)}
   /* boyutlandırma: ortada duran parça iki yana, kenara yaslı olan tek yana büyür. Köşe (gr iki harf): içindekiler elinle birlikte büyür/küçülür. */
   function boyut(g,dx,dy){const c=g.c,s=ED.s*(ED.z||1),k=g.k,st=(k,v)=>{const r=S[k][1];return clamp(Math.round(v/r.s)*r.s,r.a,r.b)},yon=z=>(z==='r'?dx:z==='l'?-dx:z==='b'?dy:-dy)/s,pay=(z,p)=>yon(z)/Math.max(.35,z==='r'||z==='b'?1-p/100:p/100),W=q('.dz-demo')?.getBoundingClientRect().width/s||1200,gen=(f,p,w0,b,z)=>{const v=st(f,(c[f]||w0)+pay(z,p));return{[f]:v>=Math.min(S[f][1].b,W-b)?0:v}},G=g.gr;
-    const pen=()=>{const Y0=q('.dz-yr').getBoundingClientRect(),o={};for(const z of G)Object.assign(o,z==='l'||z==='r'?{ww:st('ww',Math.min(c.ww,Y0.width/s-28)+pay(z,c.wx))}:{wh:st('wh',Math.min(c.wh,Y0.height/s-28)+pay(z,c.wy))});return o},
+    const pen=()=>{const Y0=q('.dz-yr').getBoundingClientRect(),o={};for(const z of G)Object.assign(o,z==='l'||z==='r'?{ww:st('ww',(g.w0??=enW(c,Y0.width/s-28))+pay(z,c.wx))}:{wh:st('wh',Math.min(c.wh,Y0.height/s-28)+pay(z,c.wy))});return o},
       lis=()=>{const o={};for(const z of G)Object.assign(o,z==='l'||z==='r'?{lw:st('lw',c.lw+pay(z,c.lx))}:{lz:st('lz',Math.min(c.lz,innerHeight)+pay(z,c.ly))});return o};
     if(k==='ch'&&c.pw&&!ED.tel)return pen();if(k==='sb'&&c.sb==='f'&&!ED.tel)return lis();
     if(G.length===2){const f=Math.max(.3,1+(yon(G[0])+yon(G[1]))*s/(ED.tel?170:320));if(k==='sb')return !ED.tel&&c.nr?{la:st('la',c.la*f)}:{lb:st('lb',c.lb*f)};if(k==='ch')return{mf:st('mf',(c.mf||g.mf)*f)};if(k==='hd')return{hb:st('hb',c.hb*f),hh:st('hh',c.hh*f)};if(k==='cm')return{yb:st('yb',c.yb*f),yh:st('yh',(c.yh||g.yh)*f)};return k==='fr'?{fs:st('fs',c.fs*f)}:{[bf(k,'ky')]:st(bf(k,'ky'),c[bf(k,'ky')]*f)}}
@@ -424,7 +435,7 @@ window.Duzen=(()=>{
       <aside class="dz-pn"><nav class="dz-nv" aria-label="Bölümler">${NAV.map(([k,n,i])=>`<button type="button" data-dz="nv" data-v="${k}">${I(i)}<span>${n}</span></button>`).join('')}</nav><div class="dz-i"></div><div class="dz-ft">${FT}</div></aside>${tel?SCS():'<p class="dz-ip">Bir parçaya tıkla. Kenarından ya da köşesinden çek, boyu değişsin; ortasından sürükle, yeri değişsin.</p>'}`;
     document.body.append(el);q('#app').inert=true;wire(el);ED.son=Parca.wire(el);addEventListener('resize',fit);apply();panel(1);fit();if(!RM()){const a=q('#app');a.animate([{transform:'none'},{transform:a.style.transform}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1)'});el.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});tick(900)}el.tabIndex=-1;el.focus({preventScroll:true});if(c)say('Arkadaşının tasarımı — beğenirsen “Kullan”')}
   /* parca.js'e verilen araçlar */
-  const lite=px=>{ED.c={...ED.c,px};Parca.paint(ED.c,q('#app>.shell'));Parca.hands();btns()};
+  let LT=0;const lite=px=>{ED.c={...ED.c,px};Parca.paint(ED.c,q('#app>.shell'));Parca.hands();btns();clearTimeout(LT);LT=setTimeout(()=>{if(ED){yer();tick()}},160)};/* widget bırakılınca sohbet ona yer açar */
   Parca.baglan({get ED(){return ED},simdi:()=>ED?ED.c:cur(),I,IT,kic,dug,friends:()=>friends(0),inkOn,SW,say,push,set,live,lite,etiket,OK,sel,panel,ince,undo:()=>undo(),geriAt(){ED.h.pop();btns()},kilavuz(a){for(const[i,p]of[[0,'left'],[1,'top']]){const n=ED&&q(i?'.dz-gh':'.dz-gv',ED.el);if(!n)continue;n.hidden=!a?.[i];if(a?.[i])n.style[p]=a[i]+'px'}}});
   setTimeout(()=>{if(ED)return;const s=get();Parca.supur([s.pc?.px,s.tel?.px,...(s.l||[]).map(x=>x?.c?.px)].filter(Boolean)).catch(()=>{})},20000);
   /* ayarlardaki küçük bölüm */

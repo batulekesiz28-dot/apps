@@ -15022,8 +15022,22 @@
    {
     "app": "Toplantı",
     "sev": "warn",
-    "status": "open",
+    "status": "fixed",
     "text": "“Masam” ve “Çalışma” hazır tasarımlarında widget’lar dar bilgisayar penceresinde sohbetin üstüne biniyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T19:04:00+03:00",
+  "change": "Toplantı: “Masam” ve “Çalışma” tasarımlarında kutular dar pencerede sohbetin ve gönder düğmesinin üstüne binmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Pencere daralınca yandaki kutular sohbeti ve gönder düğmesini kapatıyordu.",
+    "fix": "Sohbet yandaki kutunun önünde duruyor; pencere büyüyünce eski enine dönüyor."
    }
   ]
  }

@@ -10,9 +10,13 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.02',d:'26 Aralık 2026',t:'🧹 Efektler sadeleşti',items:[
+    {v:'2026.12.26.03',d:'26 Aralık 2026',t:'🧹 Efektler sadeleşti',items:[
       ['🎵','Yalnız ses efektleri','Efektler penceresinde sadece ses düğmeleri kaldı; ses değiştirici kaldırıldı.'],
-      ['⌨️','Kendiliğinden tuş yok','Hazır gelen 1–0 tuşları silindi. Tuşu artık sadece sen “Tuş ata” ile verirsin.']]},
+      ['⌨️','Kendiliğinden tuş yok','Hazır gelen 1–0 tuşları silindi. Tuşu artık sadece sen “Tuş ata” ile verirsin.'],
+      ['🔇','GIF seslerini kapat','Ekrana at panelinde tek dokunuşla atılan GIF ve videoların sesi sende kapanır; görüşme sesi etkilenmez.']]},
+    {v:'2026.12.26.02',d:'26 Aralık 2026',t:'📐 Kendi görüntün köşesinde durur',items:[
+      ['🎥','Altı yer','İki kişilik görüşmede kendi görüntün artık ortada kalmıyor. Sürükleyip bırakınca en yakın yere oturuyor: üstte ya da altta; solda, ortada ya da sağda. Çerçeve nereye oturacağını gösteriyor.'],
+      ['🏝️','Adayı gizle','Windows uygulamasında yüzen adanın üstüne gel, sağdaki küçük göz simgesine bas. O görüşme boyunca görünmez, sonraki görüşmede geri gelir.']]},
     {v:'2026.12.26.01',d:'26 Aralık 2026',t:'🍿 Reklam gelince beklenir',items:[
       ['⏳','Kimse geride kalmıyor','Birlikte izlerken birine YouTube reklamı çıkarsa video diğerlerinde de durur, reklam bitince hep birlikte sürer. İstersen “Beklemeden devam et”.'],
       ['⭐','Premium hesabını görebiliyor','YouTube artık normal oynatıcısıyla açılıyor. Tarayıcında Premium hesabın açıksa reklamsız izleyebilirsin.']]},

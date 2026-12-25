@@ -15243,8 +15243,35 @@
   ]
  },
  {
+  "at": "2026-12-26T00:02:00+03:00",
+  "change": "Toplantı · Görüşmede kendi görüntün artık ortada kalmıyor, altı yerden birine oturuyor; Windows’taki yüzen adaya küçük bir gizleme düğmesi geldi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İki kişilik görüşmede kendi görüntün ekranın ortasında, karşıdakinin üstünde kalabiliyordu.",
+    "fix": "Bırakınca üstte ya da altta; solda, ortada ya da sağda duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yüzen adayı görüşme sırasında gizlemek için ayarlara girmek gerekiyordu.",
+    "fix": "Adanın sağına küçük bir göz düğmesi kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gizleme düğmesi gerçek Windows uygulamasında denenmedi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-26T00:12:00+03:00",
-  "change": "Toplantı · Efektler penceresinde yalnız ses efektleri kaldı; kendiliğinden atanan tuşlar silindi",
+  "change": "Toplantı · Efektler penceresinde yalnız ses efektleri kaldı; kendiliğinden atanan tuşlar silindi; Ekrana at’ta “GIF seslerini kapat” düğmesi",
   "scores": {
    "Toplantı telefon": {
     "before": 100,
@@ -15269,6 +15296,13 @@
     "status": "fixed",
     "text": "1–0 tuşları kendiliğinden efektlere atanıyordu.",
     "fix": "Hazır tuşlar silindi; tuşu yalnız sen verirsin."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana atılan GIF ve videoların sesi tek dokunuşla kapatılamıyordu.",
+    "fix": "“Kendi duyduğum” ayarının yerine “GIF seslerini kapat” düğmesi geldi."
    },
    {
     "app": "Toplantı",

@@ -6,8 +6,10 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-26 gece (Toplantı: ses değiştirici ve hazır tuşlar kaldırıldı)
-**Son commit:** Toplantı — Efektler penceresinden ses değiştirici ve kendiliğinden gelen tuşlar kaldırıldı. Harita ek 147, KARARLAR “Toplantı efektleri”, test `efekt.js`.
+**Son commit:** Toplantı — Efektler penceresinden ses değiştirici ve kendiliğinden gelen tuşlar kaldırıldı; Ekrana at’ta “Kendi duyduğum” yerine “GIF seslerini kapat” düğmesi. Harita ek 148, KARARLAR “Toplantı efektleri”, test `efekt.js`.
 - **Açık:** tanıtım filminde “Ses değiştirici” sahnesi (46,7–51,8 sn) duruyor.
+**Önceki commit:** Toplantı — iki kişilik görüşmede kendi görüntün altı yerden birine oturur; yüzen adada minik gizle düğmesi. Harita ek 147, test `kendim.js [tel]`, `ek129.js ada`.
+- **Açık:** gizle düğmesi gerçek Windows uygulamasında denenmedi (sahte köprüyle denendi).
 **Önceki commit:** Toplantı — birlikte izlede birine YouTube reklamı çıkınca herkes bekler; oynatıcı Premium hesabını görebilen normal YouTube. Harita ek 146, KARARLAR “Birlikte izlede reklam”, test `izle.js`.
 - **Açık:** gerçek YouTube reklamıyla ve Premium hesapla denenmedi (bu ortamda YouTube kapalı).
 **Önceki commit:** Toplantı — Ekrana at: kliplere ve favori video dosyalarına tuş atama. Harita ek 145, KARARLAR “Ekrana at tuşları”, test `atis.js`.
@@ -16,8 +18,8 @@
 - **Açık:** iPhone video sesini kısmaya izin vermez (yalnız 0 = kapalı); gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
 - **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
-**Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
+- **Açık (film çekiminde görüldü):** “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

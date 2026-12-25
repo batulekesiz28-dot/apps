@@ -9,6 +9,7 @@
 **Son commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
 - **Açık:** gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
+- **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
 - **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
 **Önceki commit:** Toplantı — tanıtım filmi 3: uygulamanın gerçek ekranıyla ürün tanıtımı (77 sn, 60 kare/sn; yatay + telefon), yeni müzik (Tours “Enthusiast”), eski hikâyeli film ve Blender dosyaları silindi. Üretim `tools/toplanti-fragman/README.md`, harita ek 137, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi.

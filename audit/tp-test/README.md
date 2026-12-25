@@ -43,7 +43,7 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node klavye.js [--png=klasör]` — klavye açılıp kapanırken anket/etkinlik, sohbetin en alta inmesi, basılı tutma menüsü, Metin seç, iPhone klavyesi.
 - `node kar.js [--png=klasör]` — yazma kutusunda biriken kar: yeri, birikme, süpürme, başka arka planda olmaması (telefon + bilgisayar).
 
-## Bilgisayar akıcılığı (ek 140)
+## Bilgisayar akıcılığı (ek 141)
 - `node cubuk.js` — yanıt çubuğu ✕/Esc/gönder ile yumuşak kapanıyor mu, mesajlar sıçramadan kayıyor mu, arka arkaya basınca iz kalıyor mu.
 - `node pcfps.js [sahne,…|hepsi] [--light] [--nowk] [--ms=2500] [--png=klasör]` — sohbet açıkken her arka plan boşta ve basılıyken sayfaya ne kadar iş çıkarıyor. Ölçüm için tek başına çalıştır.
 - `node sahne-hiz.js [sahne,…|hepsi] [--pay=0/3]` — bir sahnenin tek kare bedeli, boşta → basılı.

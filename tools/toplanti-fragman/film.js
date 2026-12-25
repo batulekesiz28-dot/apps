@@ -2,7 +2,7 @@
    node film.js [--dik] [--bas ölçü] [--son ölçü] [--her n] <çıktı klasörü>   (CEK=çekim klasörü, YAZI=Geist woff2 klasörü) */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const a=process.argv.slice(2),al=(n,v)=>{const i=a.indexOf(n);if(i<0)return v;const x=a[i+1];a.splice(i,2);return x},dik=a.includes('--dik');if(dik)a.splice(a.indexOf('--dik'),1);
-const B=2.2505,SON=33*B+3.2,bas=+al('--bas',0),son=+al('--son',99),her=+al('--her',1),isci=+al('--isci',4),out=path.resolve(a[0]||'kareler'),CEK=process.env.CEK,YAZI=process.env.YAZI;
+const B=2.2505,SON=39*B+3.2,bas=+al('--bas',0),son=+al('--son',99),her=+al('--her',1),isci=+al('--isci',4),out=path.resolve(a[0]||'kareler'),CEK=process.env.CEK,YAZI=process.env.YAZI;
 (async()=>{fs.mkdirSync(out,{recursive:true});const sv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=u.startsWith('/_c/')?path.join(CEK,u.slice(4)):u.startsWith('/_f/')?path.join(YAZI,u.slice(4)):path.join(__dirname,'kurgu.html');fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('html')?'text/html':'application/octet-stream'});r.end(d)})}).listen(0);
   const url=`http://localhost:${sv.address().port}/${dik?'?dik':''}`,l=[];for(let i=Math.round(bas*B*60);i<Math.min(SON,son*B)*60;i+=her)l.push(i);let n=0,ara=0;const t0=Date.now(),parca=Math.max(1,Math.min(30,Math.ceil(l.length/isci/3)));
   await Promise.all(Array.from({length:isci},async()=>{const b=await chromium.launch({args:['--font-render-hinting=none','--force-color-profile=srgb']}),p=await b.newPage({viewport:{width:200,height:200}});p.on('pageerror',e=>console.log('HATA',e.message));await p.goto(url);

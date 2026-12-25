@@ -7,8 +7,8 @@
    API: Trailer.open({auto}), close(), seek(sn) (o ana sarar, durdurur), pending, on, T, CH, ses. Klavye: Boşluk/K, ← →, J L, M, F, Esc, 0–9. */
 const Trailer=(()=>{
   const OFF=()=>document.documentElement.dataset.motion==='off',CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261225b';
-  const T=77.47,END=75.4,CH=[[0,'Mesajlaşma'],[13.5,'Fotoğraf, anket, plan'],[18,'Oyun'],[22.51,'Görüntülü arama'],[29.26,'Birlikte izle'],[36.01,'Beyaz tahta'],[40.51,'Yanan mesaj'],[46.14,'Arka planlar'],[60.76,'Kendi arayüzün'],[69.77,'Toplantı']];
+  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261225c';
+  const T=90.97,END=88.9,CH=[[0,'Kar, yağmur, kara delik'],[14.74,'Görüntülü arama'],[18.57,'Ekran paylaşımı'],[30.38,'Birlikte izle'],[36.01,'Oyun'],[40.51,'Gürültü engelleme'],[46.7,'Ses değiştirici'],[51.76,'Birlikte çizim'],[56.26,'Anket ve plan'],[60.76,'Yanan mesaj'],[65.83,'Arka planlar'],[74.27,'Kendi arayüzün'],[83.27,'Toplantı']];
   const $=(r,s)=>r.querySelector(s),$$=(r,s)=>[...r.querySelectorAll(s)];
   let EL=null,V=null,auto=false,PEND=false,raf=0,idleT=0,lastFocus=null,fsOurs=false,ended=false,kilit=false,drag=false;
 

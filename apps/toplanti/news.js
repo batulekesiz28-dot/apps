@@ -10,9 +10,16 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'📐 Kendi görüntün köşesinde durur',items:[
+    {v:'2026.12.26.01',d:'26 Aralık 2026',t:'📐 Kendi görüntün köşesinde durur',items:[
       ['🎥','Altı yer','İki kişilik görüşmede kendi görüntün artık ortada kalmıyor. Sürükleyip bırakınca en yakın yere oturuyor: üstte ya da altta; solda, ortada ya da sağda. Çerçeve nereye oturacağını gösteriyor.'],
       ['🏝️','Adayı gizle','Windows uygulamasında yüzen adanın üstüne gel, sağdaki küçük göz simgesine bas. O görüşme boyunca görünmez, sonraki görüşmede geri gelir.']]},
+    {v:'2026.12.25.13',d:'25 Aralık 2026',t:'⌨️ Ekrana at: tuş atama',items:[
+      ['⌨️','Kliplerine tuş ver','Ekrana at panelinde “Tuş ata”ya bas, klibi seç, tuşuna bas. Görüşmede o tuşa basınca klip herkesin ekranına gider; panel açık olmasa da olur.'],
+      ['❤️','Favori videoların burada','Favori videolar’a eklediğin video dosyaları da panelde çıkıyor, onlara da tuş verebilirsin.']]},
+    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'🔊 Ekrana at: ses ayarları',items:[
+      ['📢','Atış sesi','Attığın klibi herkesin ne kadar yüksek duyacağını sen ayarlarsın.'],
+      ['🎧','Kendi duyduğum','Kendi attığını kısabilir ya da tamamen kapatabilirsin, karşı taraf yine duyar. Klip oynarken de değişir.'],
+      ['🎚️','Gelenler','Başkalarının attıklarının sende ne kadar yüksek çıkacağı ayrı.']]},
     {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
       ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
       ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},

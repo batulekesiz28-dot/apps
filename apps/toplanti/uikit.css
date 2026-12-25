@@ -353,7 +353,7 @@ html{--lk-i0:var(--ink);--lk-a0:var(--acc);--lk-ai0:var(--acc-ink)}
 html.uk .ch-m.me .ch-b{--bi:var(--uk-me-ink)}
 html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-b{--bi:var(--lk-ai0)!important;color:var(--lk-ai0)!important}
 html:is([data-lk-bb=line],[data-lk-bb=glass]) .ch-m.me .ch-b{--bi:var(--lk-i0)!important;color:var(--lk-i0)!important}
-:is(html.uk,html[data-lk-bb]) .ch-m.me .ch-b{--ink:var(--bi);--ink2:color-mix(in srgb,var(--bi) 90%,transparent);--ink3:color-mix(in srgb,var(--bi) 82%,transparent);
+:is(html.uk,html[data-lk-bb]) .ch-m.me:not(.big) .ch-b{--ink:var(--bi);--ink2:color-mix(in srgb,var(--bi) 90%,transparent);--ink3:color-mix(in srgb,var(--bi) 82%,transparent);
   --sf:color-mix(in srgb,var(--bi) 7%,transparent);--sf2:color-mix(in srgb,var(--bi) 11%,transparent);--sf3:color-mix(in srgb,var(--bi) 16%,transparent);
   --line:color-mix(in srgb,var(--bi) 18%,transparent);--line2:color-mix(in srgb,var(--bi) 28%,transparent)}
 /* dolu vurgu renginde balon: vurgu rengindeki parçalar (bağlantı, bahsetme, EN etiketi) balonun yazı rengine döner — balonun KENDİSİNE değil (zemini var(--acc)) çocuklarına */

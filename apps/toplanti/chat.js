@@ -873,7 +873,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   /* 2026-12-25 (kullanıcı: “telefonda klavyeden dolayı anket, etkinlik oluşturamıyorum”): telefonda yazı yazılan her açılır pencere (`YZA`) düğmeye değil ekranın altına oturur → klavye açılınca üstünde kalır */
   const YZA='input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=hidden]),textarea';
   function place(p,anchor,above=true){p._a=anchor;p._up=above;const alt=FNW.matches&&!p.matches('.ch-gp,.ch-ep,.ch-qr,.laym')&&!!p.querySelector(YZA);p.classList.toggle('ch-alt',alt);if(alt){p.style.left=p.style.top='';return}
-    /* + menüsünden açılan pencerenin düğmesi gizli olabilir → yazma satırına göre yerleş (yoksa sol üst köşeye gidiyordu) */if(anchor.getClientRects&&!anchor.getClientRects().length&&V.el?.f?.isConnected)anchor=V.el.f;const vv=window.visualViewport,vw=innerWidth,vh=vv?Math.min(innerHeight,vv.height+vv.offsetTop):innerHeight;
+    /* + menüsünden açılan pencerenin düğmesi gizli olabilir → yazma satırına göre yerleş (yoksa sol üst köşeye gidiyordu). getBoundingClientRect ile bak: duzen.js çubuktaki düğmenin yerini gizli düğmeye böyle verir */if(!anchor.getBoundingClientRect().width&&V.el?.f?.isConnected)anchor=V.el.f;const vv=window.visualViewport,vw=innerWidth,vh=vv?Math.min(innerHeight,vv.height+vv.offsetTop):innerHeight;
     /* GIF/emoji paneli: ekranda kalan yere sığsın (klavye açıkken) — iç ızgara esner */
     if(p.matches('.ch-gp,.ch-ep')){p.style.height='';const r0=anchor.getBoundingClientRect(),room=Math.max(r0.top,vh-r0.bottom)-16;if(p.offsetHeight>room)p.style.height=Math.max(190,room)+'px'}
     const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;

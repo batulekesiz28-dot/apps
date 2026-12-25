@@ -696,8 +696,7 @@ button.gi-av:hover .gi-cam{scale:1.08}
 .ch-down i{transition:scale .25s var(--spring)}
 .ch-s{transition:background .15s,transform .2s var(--spring),scale .28s var(--spring),opacity .18s,rotate .28s var(--spring)}
 @starting-style{.ch-f.has .ch-s{scale:.4;opacity:0;rotate:-30deg}}
-.ch-rpb,.ch-edb,.ch-spb,.ch-tray{transition:opacity .2s ease,translate .26s var(--spring),display .26s allow-discrete}
-@starting-style{.ch-rpb:not([hidden]),.ch-edb:not([hidden]),.ch-spb:not([hidden]),.ch-tray:not([hidden]){opacity:0;translate:0 10px}}
+.ch-lw>.ch-gh{position:absolute;margin:0;box-sizing:border-box;pointer-events:none;z-index:1}/* kapanan yanıt/düzenleme/spoiler/tepsi çubuğunun inen resmi (chat.js cubuk) */
 .ch-pinb,.ch-sr{transition:opacity .2s ease,translate .24s var(--spring),display .24s allow-discrete}
 @starting-style{.ch-pinb:not([hidden]),.ch-sr:not([hidden]){opacity:0;translate:0 -8px}}
 /* balona basınca hafif çökme — dokunduğunu hissettirir */
@@ -1112,8 +1111,7 @@ html[data-motion=off] .ch-gsk i{animation:none}
 @media (max-width:760px){.ch-f>.ch-eb:not(.ch-plus):not([data-tb=emoji]):not([data-tb=cam]){display:none}}
 /* kamera (snap.js, 2026-12-21): telefonda + ve emojiyle birlikte görünür (WhatsApp gibi), yazmaya başlayınca yer açmak için gizlenir */
 @media (max-width:760px){.ch-f.has>[data-tb=cam]{display:none}}
-/* etkileşimli balonlar (bubfx.js, 2026-12-21): yazı balonun içinde sahneye doğru hafifçe kayar; boncuk/kar tuvali listenin üstünde, tıklamayı geçirir */
-.ch-b.bfx>*{translate:var(--btx,0px) var(--bty,0px)}
+/* etkileşimli balonlar (bubfx.js, 2026-12-21): balon sahneye doğru hafifçe kayar (yazı balonla birlikte gider, 2026-12-25); boncuk/kar tuvali listenin üstünde, tıklamayı geçirir */
 .bfx-cl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 .bfx-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
 

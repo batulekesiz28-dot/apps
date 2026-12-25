@@ -15,11 +15,11 @@
    - `oyun/0001–0540.jpg` (paylaşılan ekrandaki oyun, hub'ın Asfalt'ı): sunucu 8811 açıkken `node asfalt.js W/kam/oyun_t 0 660`, 100. kareden sonrası alınır.
 2. **Uygulama çekimleri** — `cekim.js` gerçek uygulamayı sahte Firestore ile açar ve saati kare kare ilerletir (60 kare/sn, hiç takılma yok). Sahneler `sahneler.js`.
    `python3 -m http.server 8811` (depo kökü) · `KAM=W/kam node cekim.js hepsi W/cek`. Parçalamak için `ZEMIN=koi,retro` / `TASARIM=Neon`. Hızlı bakış: `KABA=30`.
-   `kar` ve `delik` yakın planda olduğu için `IMLECSIZ=1` ile çekilir. Çekimde bir panel bir-iki kare boş boyanırsa: `python onar.py W/cek/vox x0 y0 x1 y1`.
+   `kar` ve `delik` yakın planda olduğu için `IMLECSIZ=1` ile çekilir. Çekimde bir panel bir-iki kare boş boyanırsa: `python onar.py W/cek/<çekim> x0 y0 x1 y1`.
 3. **Oda** — `python varlik.py W/ph` (eşyalar) · `W/yazi/Geist-*.woff2` (npm `geist`) · `W/node_modules/three` (0.170).
    Kurgu `cekimler.js` (her satır bir plan: süre, kamera, sahne), çizici `sahne.js`.
    Önizleme: `W=W node film.js /tmp/x --olcek .5 --ornek 6 --kare 12,34.5`. Tamamı (dört işlem yan yana, ~30 dk): `for i in 0 1 2 3; do W=W node film.js W/y --ornek 10 --bas 0 --son 96 --kol $i/4 & done; wait` · telefon için `--dik`.
-4. **Ses** — `python konusma.py W/konus` (sokak gürültüsü + konuşma) → `node sesisle.js W/konus` (uygulamanın kendi gürültü engellemesi ve ses değiştiricisi) → `python ses.py W/muzik.wav W/ses W/konus W/ses.wav` (`-d` katman dökümü). Saniyeler `cekimler.js` ile aynı.
+4. **Ses** — `python konusma.py W/konus` (sokak gürültüsü + konuşma) → `node sesisle.js W/konus` (uygulamanın kendi gürültü engellemesi) → `python ses.py W/muzik.wav W/ses W/konus W/ses.wav` (`-d` katman dökümü). Saniyeler `cekimler.js` ile aynı.
 5. **Birleştir** — `ffmpeg -framerate 24 -i W/y/%05d.jpg -i W/ses.wav -vf "pad=1920:1080:0:138,scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset medium -crf 23 -maxrate 4200k -bufsize 9M -x264-params aq-mode=3 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart fragman.mp4` (dikte `pad` yok); sonra `trailer.js` `SUR` ve `?v=` artır. Süreler değişirse `trailer.js` `CH/T/END` de değişir.
 
 ## Kaynaklar ve lisanslar

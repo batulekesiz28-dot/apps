@@ -46,7 +46,7 @@ const imlec=async(A,yol,o={})=>{if(process.env.IMLECSIZ)await A.ev(()=>{const s=
   return i=>{const t=i/60;let a=yol[0],b=yol[0];for(const q of yol){if(q[0]<=t)a=b=q;else{b=q;break}}const k=a===b?0:yumus((t-a[0])/(b[0]-a[0])),bas=(o.bas||[]).some(z=>t>=z&&t<z+(o.sure||.14));return A.ev(([x,y,b,s])=>__imk(x,y,b,s),[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,bas,!!o.sessiz])}};
 const orta=(A,q)=>A.ev(q=>{const r=(typeof q==='string'?document.querySelector(q):null)?.getBoundingClientRect();return r?[r.left+r.width/2,r.top+r.height/2,r.width,r.height]:null},q);
 /* ses.py ile aynı: “En güçlü”ye basıldığı an ve üç karaktere basış anları (sahne içi sn) */
-const GURULTU_TIK=2.75,VOX_TIK=[.45,2.0,3.55];
+const GURULTU_TIK=2.75;
 const YAKIN={w:900,h:600,dsf:3}; /* balonlara yakın planlar */
 /* görüşmede Ece'nin ekranı: kutucuğun üstüne oyun kareleri (asfalt.js) */
 const ekranKur=A=>A.ev(()=>{const p=P.get(window.__eid),c=document.createElement('canvas');c.width=1600;c.height=900;const s=c.captureStream(0);p.st.scr=true;p.st.scrId=s.id;p.streams.set(s.id,s);paintStage();
@@ -125,10 +125,6 @@ const S_={
     await A.ev(()=>{const M=navigator.mediaDevices;M.enumerateDevices=async()=>[{kind:'audioinput',deviceId:'a',label:'Dahili mikrofon'},{kind:'audiooutput',deviceId:'b',label:'Hoparlör'}];window.buildMic=async()=>{};SH.tab='ses';document.querySelector('#dock [data-a=set],[data-a=set]')?.click()});await A.sar(1800);await temizle(A);
     const d=await orta(A,'[data-ns=max]'),T=GURULTU_TIK;const im=await imlec(A,[[0,d[0]-150,d[1]+190],[T-1.25,d[0]-150,d[1]+190],[T-.12,d[0]+4,d[1]+5],[T+.7,d[0]+4,d[1]+5],[T+2,d[0]+90,d[1]+150]],{bas:[T]});
     await A.cek(dz,2.9*B,[[T+.05,A=>A.bas('[data-ns=max]')]],{her:async i=>{await A.ev(i=>__kam(i),i);await im(i)}});await A.kapat()},
-  /* ses değiştirici: üç karakter, tıklayınca o ses konuşur */
-  async vox(ac,dz){const A=await gorusme(ac,{});await A.ev(()=>['ece','mert','can'].forEach(u=>__kisi(u)));await A.sar(900);await A.ev(()=>__kam(0));await A.bas('#dock [data-a=sfx]');await A.sar(1200);await temizle(A);
-    const q=[];for(const x of ['robot','sincap','canavar'])q.push(await orta(A,`[data-vox=${x}]`));const T=VOX_TIK,yol=[[0,q[0][0]+190,q[0][1]+150]];q.forEach((d,i)=>yol.push([T[i]-.12,d[0]+3,d[1]+6],[T[i]+.35,d[0]+3,d[1]+6]));const im=await imlec(A,yol,{bas:T});
-    await A.cek(dz,2.4*B,T.map((t,i)=>[t+.05,A=>A.bas(`[data-vox=${['robot','sincap','canavar'][i]}]`)]),{her:async i=>{await A.ev(i=>__kam(i+400),i);await im(i)}});await A.kapat()},
 };
 const ZEMIN=[['koi','okyanus'],['retro','mor'],['kuzey','orman'],['ates','lav'],['okyanus','okyanus'],['sakura','gul'],['sehir','gece'],['nebula','mor'],['galaksi','gece']];
 const TASARIM=['Afiş','Odam','Masam','Balonlar','Şeker','Kumanda','Kuzey ışığı','Neon','Orman','Çizgi','Uçan paneller','Gün batımı'];

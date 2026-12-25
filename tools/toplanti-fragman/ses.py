@@ -70,7 +70,6 @@ soz(kv(4865),9.85,-16,-14)                        # "Herkes bekliyor."
 soz(kv(5969),53.75,-17,-14)                       # "Tamam, işte başlıyoruz."
 soz(kv(1581),73.1,-14,-14)                        # "Seni görmek ne güzel."
 ters(56,-7,.9)
-for ad,s in(('sincap',37.15),('canavar',64.1)):koy(E,sz((lambda y:np.stack([y,y],1)/np.sqrt((y[:SR]**2).mean()))(f32(f'vox_{ad}.f32')[:int(1.0*SR)]),'high',120),s,-19,0,.005,.12,yan=-18) # ses değiştirici
 # 56–84
 bum(56,-3,.92,-4);koy(E,k(yel,.1,3),56,-13,0,.01,.6)
 for j in range(6):vin(57+j*.5,-20 if j else -17,(-.3,.3)[j%2],wb)

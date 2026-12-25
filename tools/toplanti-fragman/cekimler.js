@@ -1,6 +1,6 @@
 // Plan listesi (fragmanın kurgusu): b–s film saniyesi (müzik 120 vuruş: her vuruş 0,5 sn). kam = kamera, kur = sahne.
 const p4=i=>String(Math.max(0,i)).padStart(4,'0'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-export const N={arama:432,kar:581,delik:270,yagmur:216,gurultu:392,vox:324,at:297,izle:432,tahta:297,paylas:513,secici:446,yak:365,oyun:297,zengin:297,gece:600,lumen:123};
+export const N={arama:432,kar:581,delik:270,yagmur:216,gurultu:392,at:297,izle:432,tahta:297,paylas:513,secici:446,yak:365,oyun:297,zengin:297,gece:600,lumen:123};
 const son=a=>(N[a]??(a.startsWith('zemin')?9999:96))-1;
 const C32=[0,.031,1,.9375],C169=[.05,0,.9,1],G={kar:C32,delik:C32,yagmur:C32,secici:C169};
 /* e(ad, çekim saniyesi, parlaklık) */
@@ -69,8 +69,8 @@ ek(1,vur(ara({p:TF(DIK,-.35,.95,.14),h:TF(DIK,.5,.68),f:28,ac:.0035,r:-6},{p:TF(
  t=>({yer:Y({tel:DIK,ord:0}),kar:1,ekran:{tel:e('oyun',2.05+t*.9,.66,{guc:2})}}));
 ek(1,ara({p:M(.42,.10,.32),h:M(.44,.44),f:34,ac:.003,r:12},{p:M(.46,.20,.26),h:M(.45,.45),f:32,ac:.003,r:6},1,cik),
  t=>({yer:Y(),ekran:{mon:e('tahta',.9+t*2.3,.55*par(t))}}));
-ek(1,ara({p:M(.62,.62,.19),h:M(.44,.36),f:30,ac:.003,r:-8},{p:M(.52,.54,.15),h:M(.43,.35),f:28,ac:.003,r:-4},1,cik),
- t=>({yer:Y(),ekran:{mon:e('vox',1.75+t,1.15*par(t))}}));
+ek(1,ara({p:M(.98,.62,.20),h:M(.76,.36),f:31,ac:.0035,r:-7},{p:M(.88,.54,.15),h:M(.74,.36),f:29,ac:.0035,r:-3},1,cik),
+ t=>({yer:Y(),ekran:{mon:e('zemin/koi',.1+t,1.35*par(t))}}));
 ek(1,vur(ara({p:[-.18,.12,.30],h:M(.5,.42),f:38,ac:.004,r:6},{p:[-.06,.18,.16],h:M(.5,.42),f:38,ac:.004,r:2},1,hiz),.01),
  t=>({yer:Y(),kar:1,ekran:{mon:e('at',.45+t,1.15*par(t))}}),{ornek:22});
 ek(2,vur(ara({p:[-.62,.30,.62],h:[.0,.26,-.18],f:32,ac:.005,r:-2},{p:[-.40,.26,.52],h:[.02,.27,-.18],f:32,ac:.005,r:0},2,x=>x),.005),
@@ -106,8 +106,8 @@ ek(1,vur(ara({p:TF(DIK,.9,.95,.07),h:TF(DIK,.35,.72),f:32,ac:.0026,r:9},{p:TF(DI
  t=>({yer:Y({tel:DIK,ord:0}),ekran:{tel:e('oyun',2.35+t,.66*par(t))}}),{ornek:22});
 ek(1,vur(ara({p:TF(DIK,.62,1.02,.055),h:TF(DIK,.66,.89),f:30,ac:.0022,r:-14},{p:TF(DIK,.72,1.0,.075),h:TF(DIK,.68,.86),f:34,ac:.0022,r:-4},1,cik),.003),
  t=>({yer:Y({tel:DIK,ord:0}),ay:.3,ekran:{tel:e('yak',1.85+t*.55,1.45*par(t),{guc:6})},renk:ILIK}),{ornek:22});
-ek(1,vur(ara({p:M(.24,.66,.18),h:M(.38,.36),f:32,ac:.003,r:12},{p:M(.32,.54,.13),h:M(.36,.35),f:30,ac:.003,r:5},1,hiz)),
- t=>({yer:Y(),ekran:{mon:e('vox',3.3+t,1.15*par(t))}}),{ornek:22});
+ek(1,vur(ara({p:M(.62,.72,.24),h:M(.70,.36),f:34,ac:.003,r:12},{p:M(.70,.60,.21),h:M(.72,.40),f:32,ac:.003,r:5},1,hiz)),
+ t=>({yer:Y(),ekran:{mon:e('zemin/sehir',.2+t,1.5*par(t))}}),{ornek:22});
 ek(1,ara({p:M(.90,.62,.24),h:M(.56,.42),f:34,ac:.003,r:-12},{p:M(.74,.56,.20),h:M(.53,.42),f:32,ac:.003,r:-6},1,cik),
  t=>({yer:Y(),ekran:{mon:e('tahta',1.7+t*2,.55*par(t))}}));
 ek(1,vur(ara({p:M(.40,1.12,.14),h:M(.42,.80),f:34,ac:.0028,r:-9},{p:M(.42,1.02,.10),h:M(.42,.84),f:34,ac:.0028,r:-3},1,cik),.004),

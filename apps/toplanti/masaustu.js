@@ -109,8 +109,8 @@ const Masa=(()=>{
     const c=cfg()[m.id];if(!c||!C.in)return;
     if(m.id==='ptt'){if(m.e==='down'){/* pencere öndeyken Boşluk'u sayfa zaten işler; yazı yazarken harf tuşu mikrofonu açmasın */
         if(held||L.micOn&&L.raw||m.front&&(c.vk===32||typing()&&!c.c&&!c.a&&c.vk>=48&&c.vk<=111||typing()&&c.vk>=186))return;held=true;if(!L.raw)try{await buildMic()}catch(e){held=false;toast(errTxt(e,'Mikrofon'));return}
-        if(!held||!L.proc)return;if(L.deaf)return;L.micOn=true;L.proc.enabled=true;paintDock();bcast();if(!m.front)hud('mic','Konuşuyorsun',6e5,m.s)}
-      else if(held){held=false;if(L.proc){L.micOn=false;L.proc.enabled=false}paintDock();bcast();post({t:'hud',ms:0})}return}
+        if(!held||!L.proc)return;if(L.deaf)return;L.micOn=true;L.proc.enabled=true;onrBak();paintDock();bcast();if(!m.front)hud('mic','Konuşuyorsun',6e5,m.s)}
+      else if(held){held=false;if(L.proc){L.micOn=false;L.proc.enabled=false;onrBak()}paintDock();bcast();post({t:'hud',ms:0})}return}
     if(m.e!=='down')return;if(m.front&&c.c&&!c.a&&(c.vk===68||c.vk===69))return; /* Ctrl+D / Ctrl+E sayfanın kendi kısayolu */
     if(m.id==='mic')await micT();else deafSet(!L.deaf);
     if(!m.front){const on=!!(L.micOn&&L.raw);if(m.id==='mic')hud(on?'mic':'micOff',on?'Mikrofon açık':'Mikrofon kapalı',1100,m.s);else hud(L.deaf?'micOff':'mic',L.deaf?'Sesler kapalı':'Sesler açık',1100,m.s)}}

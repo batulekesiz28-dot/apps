@@ -1,4 +1,4 @@
-/* Tanıtım filmi (2026-12-25, ek 151 — kullanıcı: “daha çok film fragmanı tarzı, farklı kamera açıları, izleyeceğini hissettiren dolu bir şey; gerçekçi ama ray tracing'li
+/* Tanıtım filmi (2026-12-25, ek 152 — kullanıcı: “daha çok film fragmanı tarzı, farklı kamera açıları, izleyeceğini hissettiren dolu bir şey; gerçekçi ama ray tracing'li
    aşırı gerçek değil; saçma yazılar yok”). Gerçek bir video dosyası: fragman.mp4 (yatay 16:9), fragman-dik.mp4 (telefon 4:5), 24 kare/sn, 96 sn.
    Üretimi tools/toplanti-fragman (karanlık odada 3B masa + ekranlarda uygulamanın kendi kaydı + Peter Fancher “Your Redemption Is Nigh”).
    Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/cekimler.js ile aynı.

@@ -15366,6 +15366,41 @@
   ]
  },
  {
+  "at": "2026-12-26T00:28:56+03:00",
+  "change": "Toplantı · Stüdyo ses kalktı, yerine kötü mikrofonu onaran “Sesimi düzelt” geldi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Stüdyo ses kötü mikrofonu düzeltmiyor, sadece sesi parlatıyordu.",
+    "fix": "Yerine NVIDIA'nın yapay zekâsıyla çalışan “Sesimi düzelt” geldi: cızırtı, yankı ve patlamayı giderip sesi yeniden kurar."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yavaş bilgisayarda ve telefonda çalışmaz; orada hafif gürültü temizliği devreye girer."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek kötü bir mikrofonla ve Windows uygulamasında henüz denenmedi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-25T19:04:00+03:00",
   "change": "Toplantı: “Masam” ve “Çalışma” tasarımlarında kutular dar pencerede sohbetin ve gönder düğmesinin üstüne binmiyor.",
   "scores": {},

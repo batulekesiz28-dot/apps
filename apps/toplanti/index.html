@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="application-name" content="Toplantı">
 <title>Toplantı</title>
-<meta name="description" content="Arkadaşlarınla sohbet, görüntülü toplantı ve kayıt: yapay zekâ gürültü engelleme, stüdyo kalitesinde ses, 60 kare/sn ekran paylaşımı.">
+<meta name="description" content="Arkadaşlarınla sohbet, görüntülü toplantı ve kayıt: yapay zekâyla gürültü engelleme ve ses onarımı, 60 kare/sn ekran paylaşımı.">
 <style>
 /* Toplantı — varsayılan koyu, sakin. Renkler look.js (Ayarlar › Kişiselleştir) ile değişir; hub temasından bağımsız (data-keep-dark). */
 :root{--bg:#0B0C10;--bg2:#121319;--sf:rgba(255,255,255,.06);--sf2:rgba(255,255,255,.1);--sf3:rgba(255,255,255,.15);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
@@ -115,7 +115,7 @@ body.has-cback:not(.has-cisl) #app{height:calc(100% - 58px);margin-top:58px;tran
 .cb[data-a=deaf].off{color:#FF8A8A}
 /* telefon: dock'ta 6 düğme (mikrofon, kamera, sohbet, kişiler, ⋯, ayrıl); paylaş/kayıt/altyazı/efekt/kulaklık/ayarlar ⋯ menüsünde */
 .dock .cb.fit-h{display:none}.dock .cb.fit-h.tb-tmp{display:flex!important}
-@media (max-width:640px){.dock .cb.tb-tmp{display:flex!important}.dock .cb:is([data-a=share],[data-a=rec],[data-a=cc],[data-a=sfx],[data-a=deaf],[data-a=studio],[data-a=set]){display:none}
+@media (max-width:640px){.dock .cb.tb-tmp{display:flex!important}.dock .cb:is([data-a=share],[data-a=rec],[data-a=cc],[data-a=sfx],[data-a=deaf],[data-a=onar],[data-a=set]){display:none}
   .dock .cb.dmo.dot-on::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 2px var(--bg)}}
 .cb-go b{display:block;font-size:13.5px;line-height:1.1}.cb-go small{display:block;font-size:11.5px;opacity:.85}.cb-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.cb-x:hover{background:var(--sf2);color:var(--ink)}
 @keyframes ciIn{from{opacity:0;translate:var(--cx) -18px;scale:.9}}@keyframes ciOut{to{opacity:0;translate:var(--cx) -12px;scale:.94}}
@@ -286,7 +286,7 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .cb .lb{display:block;margin:0;font-size:12px;font-weight:500;color:inherit;white-space:nowrap}
 .cb[aria-pressed=true]{color:var(--ink);background:var(--sf2)}
 .cb.off{color:var(--err)}.cb.off:hover{background:rgba(229,72,77,.12)}
-.cb[data-a=studio].on{color:#FFD66B}.cb.on-share{background:rgba(61,220,132,.14);color:var(--ok)}
+#onrH{margin-top:4px;color:var(--acc)}#onrH:empty{display:none}.cb[data-a=onar].on{color:#FFD66B}.cb[data-a=onar].bek .i{opacity:.55}.cb.on-share{background:rgba(61,220,132,.14);color:var(--ok)}
 .cb.leave{background:var(--red);color:#fff;min-width:84px;margin-left:6px}.cb.leave:hover{background:#DC474C}
 .cb .dot{position:absolute;top:4px;right:14px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;display:grid;place-items:center}
 .cb .lv{position:absolute;top:8px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;box-shadow:0 0 0 2px var(--ok);opacity:0;scale:.8;pointer-events:none}
@@ -471,7 +471,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261226a","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261226g","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
+(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261226a","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261226h","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
@@ -482,7 +482,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="android.js?v=20261225m"></script>
 <script src="notify.js?v=20261225m"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261226g"></script>
+<script src="i18n.js?v=20261226h"></script>
 <script>S("lookfx.js")</script>
 <script src="telbg.js?v=20261225e"></script>
 <script src="look.js?v=20261225e"></script>
@@ -494,7 +494,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script>S("zippo-oyma.js")</script>
 <script>S("zippo.js")</script>
 <script>S("news.js")</script>
-<script src="trailer.js?v=20261226g"></script>
+<script src="trailer.js?v=20261226h"></script>
 <script src="vendor/vp/player.js?v=20261225j"></script>
 <script src="gemini.js?v=20261220a"></script>
 <script src="draftfx.js?v=20261225c"></script>
@@ -520,12 +520,13 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="atis.js?v=20261226f"></script>
 <script src="snap.js?v=20261221a"></script>
 <script src="ink.js?v=20261223h"></script>
-<script src="masaustu.js?v=20261226e"></script>
+<script src="masaustu.js?v=20261226g"></script>
 <script src="sonra.js?v=20261224j"></script>
 <script src="cc.js?v=20261224e"></script>
 <script src="recap.js?v=20261214c"></script>
 <script src="watch.js?v=20261225p"></script>
 <script src="board.js?v=20261215a"></script>
+<script src="onar.js?v=20261226g"></script>
 <script>S("rehber.js")</script>
 <script src="steam.js?v=20261216b"></script>
 <script src="material.js?v=20261224h"></script>
@@ -620,6 +621,7 @@ const talker=(n,key)=>{let h=0;for(const c of String(key||n))h=(h*31+c.charCodeA
     <ellipse class="tk-ck" cx="34" cy="76" rx="8" ry="5"/><ellipse class="tk-ck" cx="86" cy="76" rx="8" ry="5"/><g class="tk-br"><path d="M35 44 q9 -6 18 0"/><path d="M67 44 q9 -6 18 0"/></g>
     <g class="tk-ey">${eyes}</g><path class="tk-sm" d="M50 83 q10 8 20 0"/><g class="tk-mo"><ellipse cx="60" cy="85" rx="12" ry="8" fill="#2A0E18"/><ellipse cx="60" cy="90" rx="6.5" ry="3.2" fill="#FF7A8C"/></g></g></svg>`};
 const S=Object.assign({ns:'ai',ec:'auto',aq:'hq',camQ:720,scrMode:'motion',scrRes:1080,mic:'',cam:'',spk:''},lsg('toplanti:cfg',{}));
+delete S.studio;/* Stüdyo ses kalktı (2026-12-26) → “Sesimi düzelt” S.fix */
 document.documentElement.classList.toggle('tk-off',S.tk!==true);
 const save=()=>lss('toplanti:cfg',S);
 window.tpCfg={S,save}; /* look.js ilk açılış kurulumu ses/kamera seçimini buraya yazar */
@@ -716,7 +718,13 @@ const permHow=()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)|
 const errTxt=(e,d)=>e?.name==='NotAllowedError'||e?.name==='SecurityError'?`${d} izni kapalı. ${permHow()}`:e?.name==='NotFoundError'||e?.name==='OverconstrainedError'?`${d} bulunamadı.`:e?.name==='NotReadableError'?`${d} başka bir uygulama tarafından kullanılıyor.`:`${d} açılamadı: ${e?.message||e}`;
 /* mikrofon zinciri; her çağrıda yeniden kurulur ama gönderilen iz (L.proc) hep aynı → bağlantılara dokunmak gerekmez */
 let micBusy=null;
-function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});const ctx=ensureCtx(),music=S.aq==='music',studio=!!S.studio&&!music,hq=S.aq==='hq'||studio,ns=music?'off':studio&&(S.ns==='off'||S.ns==='std')?'ai':S.ns;
+/* mikrofon kapalıyken onarım boşuna çalışmasın; ses testi ve kendini dinleme sürerken çalışır */
+const onrDur=()=>!L.micOn&&!L.monWant&&!MT&&!AB;const onrBak=()=>window.Onar?.dur(onrDur());
+function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});const ctx=ensureCtx(),music=S.aq==='music',hq=S.aq==='hq',fix=!!S.fix&&!music;
+  /* Sesimi düzelt (onar.js): motor hazırsa bütün temizliği o yapar; hazırlanırken ya da bu cihaz yetişemiyorsa eski yapay zekâ temizliği */
+  if(fix&&window.Onar&&!Onar.hazir()&&Onar.st!=='olmadi'&&Onar.can())Onar.start().then(ok=>{if(ok&&S.fix&&L.raw)buildMic().catch(()=>{})});
+  const onr=fix&&window.Onar?.hazir()?await Onar.dugum(ctx,onrDur()).catch(e=>{console.warn('onar',e);return null}):null;
+  const ns=music?'off':onr?'onar':fix&&S.ns!=='max'?'ai':S.ns;
   const ec=L.monWant?false:await ecWant();L.ecNow=ec;
   const want={echoCancellation:ec,autoGainControl:S.aq==='voice',noiseSuppression:ns==='max',channelCount:{ideal:music?2:1},sampleRate:{ideal:48000}};
   if(S.mic)want.deviceId={exact:S.mic};
@@ -724,7 +732,7 @@ function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});con
   const t=s.getAudioTracks()[0];
   L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];try{L.raw?.stop()}catch{}
   L.raw=t;L.micErr='';t.addEventListener('ended',()=>{if(L.raw===t){L.micErr='Mikrofon bağlantısı kesildi.';toast(L.micErr,'Yeniden bağla',()=>buildMic().catch(()=>{}))}});
-  const src=ctx.createMediaStreamSource(new MediaStream([t])),chain=[src];let used=ns;
+  const src=ctx.createMediaStreamSource(new MediaStream([t])),chain=[src];let used=ns;if(onr)chain.push(onr);
   if(ns==='std'||ns==='ai'||ns==='max'){const slow=ns!=='std'&&(await nsBench())>.3,n=await (ns==='std'?Promise.reject(0):slow?Promise.reject('yavaş'):nsNode(ctx,'gtcrn')).catch(e=>{if(e)console.warn('GTCRN',e);return nsNode(ctx,'rnnoise')}).catch(e=>{console.warn('RNNoise',e);return null});
     if(n){const isG=n instanceof (await lib()).GtcrnWorkletNode,po=await postNode(ctx,src,isG,isG?1530:992).catch(e=>{console.warn('post',e);return null});chain.push(n);if(po){n.connect(po.w,0,0);chain.push(po.w);L.graph2=po.g;L.post=po.w;n._hf=1}
       /* En güçlü: ikinci temizlik (RNNoise) — ilk modelden kalan gürültü kırıntılarını da siler */
@@ -735,25 +743,7 @@ function buildMic(){return micBusy=(async()=>{await micBusy?.catch?.(()=>{});con
   if(ns==='max'&&!music){for(const [ty,f] of [['highpass',95],['lowpass',7600],['lowpass',7600]]){const b=ctx.createBiquadFilter();b.type=ty;b.frequency.value=f;b.Q.value=.7;chain.push(b)}}
   if(ns==='max'&&used==='max'){const g=await gateNode(ctx).catch(()=>null);if(g)chain.push(g)}
   /* Yüksek kalite = “yakın ses”: tarayıcının otomatik yükseltmesi yerine yayın zinciri — sıcaklık (150 Hz), netlik (4,2 kHz), hava (10,5 kHz) + yumuşak sıkıştırma (ses hep aynı yakınlıkta) */
-  /* Stüdyo ses (Adobe Podcast, NVIDIA Broadcast, Krisp, Apple Ses Yalıtımı, Descript Studio Sound örnek alındı): yapay zekâ temizliği (yukarıda) +
-     yayın mikrofonu eğrisi (yakınlık sıcaklığı 140 Hz, çamur 380 Hz kısılır, anlaşılırlık 3,4 kHz, hava 11 kHz) + “s/ş” yumuşatıcı + iki kademe seviye → yanındaymış gibi */
-  /* 2026-12-10 (kullanıcı: “neredeyse hiçbir şey değiştirmiyor”): asıl fark oda yankısını kelime aralarında kısmak (studio-worklet: aşağı genişletici +
-     harmonik parlatıcı) + daha belirgin eğri (yakınlık 120 Hz +4, çamur 350 −3, burun 1 kHz −1,5, varlık 4,5 kHz +3,5, hava 10 kHz +4) + yayın seviyesi (~+4 dB). */
-  if(studio){const B=(ty,f,g,q)=>{const b=ctx.createBiquadFilter();b.type=ty;b.frequency.value=f;if(g!=null)b.gain.value=g;if(q)b.Q.value=q;return b};
-    chain.push(B('highpass',80,null,.7));
-    try{await wmod(ctx,'studio-worklet.js?v=20261207y');chain.push(mono(new AudioWorkletNode(ctx,'toplanti-studio',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]})))}catch(e){console.warn('studio',e)}
-    /* 2026-12-07 (kullanıcı: “aşırı kötü ve yapay”): yayın zincirleri (Descript/Adobe tarzı) incelendi — doğallığı bozan; büyük EQ artışları (+4 dB), parlatıcının
-       tanh bozulması, −20 dB'ye inen aşağı genişletici (kelime sonları kesik) ve iki sert kompresör + +4 dB (pompalama, kalıntı gürültüyü büyütüyor).
-       Yeni: küçük ve geniş eğri (yakınlık 140 Hz +1,5, çamur 300 −2, varlık 3,2 kHz +1,5, hava 12 kHz +1,5), doğru “s/ş” yumuşatıcı (6,5 kHz üstü, yalnız tıslamada),
-       tek yumuşak kompresör + tepe yakalayıcı, +2 dB. Genişletici en çok −8 dB ve yavaş — sesin nefesi, kuyruğu kalır. */
-    chain.push(B('lowshelf',140,1.5),B('peaking',300,-2,.9),B('peaking',3200,1.5,.9),B('highshelf',12000,1.5));
-    {const i=ctx.createGain(),o=ctx.createGain(),l1=B('lowpass',6500,null,.707),l2=B('lowpass',6500,null,.707),h1=B('highpass',6500,null,.707),h2=B('highpass',6500,null,.707),c=ctx.createDynamicsCompressor();
-      c.threshold.value=-30;c.knee.value=8;c.ratio.value=4;c.attack.value=.002;c.release.value=.08;
-      i.connect(l1);l1.connect(l2);l2.connect(o);i.connect(h1);h1.connect(h2);h2.connect(c);c.connect(o);i._out=o;chain.push(i);L.graph2=[...(L.graph2||[]),o,l1,l2,h1,h2,c]}
-    const c1=ctx.createDynamicsCompressor();c1.threshold.value=-26;c1.knee.value=12;c1.ratio.value=2.5;c1.attack.value=.012;c1.release.value=.25;
-    const c2=ctx.createDynamicsCompressor();c2.threshold.value=-10;c2.knee.value=4;c2.ratio.value=6;c2.attack.value=.003;c2.release.value=.09;
-    const mk=ctx.createGain();mk.gain.value=1.26;chain.push(c1,c2,mk)}
-  else if(hq){for(const [ty,f,g,q] of [['lowshelf',150,2.5],['peaking',4200,2.5,.9],['highshelf',10500,2]]){const b=ctx.createBiquadFilter();b.type=ty;b.frequency.value=f;b.gain.value=g;if(q)b.Q.value=q;chain.push(b)}
+  if(hq){for(const [ty,f,g,q] of [['lowshelf',150,2.5],['peaking',4200,2.5,.9],['highshelf',10500,2]]){const b=ctx.createBiquadFilter();b.type=ty;b.frequency.value=f;b.gain.value=g;if(q)b.Q.value=q;chain.push(b)}
     const c=ctx.createDynamicsCompressor();c.threshold.value=-24;c.knee.value=12;c.ratio.value=2.5;c.attack.value=.006;c.release.value=.2;chain.push(c)}
   /* son kat: sınırlayıcı — tarayıcının otomatik ses yükseltmesi (yankı önleme açıkken çalışır) sesi 1.0'ın üstüne çıkarıp cızırtı yapıyordu (ölçüldü: tepe 1.12) */
   if(!music){const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;chain.push(lim)}
@@ -775,14 +765,14 @@ async function camSet(on){L.camOn=on;lss('toplanti:camOn',on);
   if(!on){const t=L.cam;L.cam=null;P.forEach(camTo);t?.stop()}else if(!L.cam){try{await buildCam()}catch(e){L.camOn=false;L.camErr=errTxt(e,'Kamera');toast(L.camErr)}}
   paintAll();bcast()}
 async function micSet(on){L.micOn=on;lss('toplanti:micOn',on);if(on&&!L.raw){try{await buildMic()}catch(e){L.micOn=false;L.micErr=errTxt(e,'Mikrofon');toast(L.micErr)}}
-  if(L.proc)L.proc.enabled=L.micOn;paintAll();bcast()}
+  if(L.proc)L.proc.enabled=L.micOn;onrBak();paintAll();bcast()}
 /* kendini dinle: işlenmiş sesi hoparlöre (kulaklıkla). Tarayıcının yankı engelleyicisi sayfanın çaldığı HER sesi yankı sayar → dinlerken açık kalırsa kendi sesini silip bozar; bu yüzden dinlerken kapalı (monSet) */
-async function monSet(on){L.monWant=on;if(!on)monitor(false);const ec=on?false:await ecWant();if(L.raw&&ec!==L.ecNow){await buildMic().catch(()=>{})}monitor(on);ecPaint()}
+async function monSet(on){L.monWant=on;onrBak();if(!on)monitor(false);const ec=on?false:await ecWant();if(L.raw&&ec!==L.ecNow){await buildMic().catch(()=>{})}monitor(on);ecPaint()}
 function monitor(on){try{L.mon?.disconnect()}catch{}L.mon=null;if(!on||!L.graph.length)return;const last=L.last;if(!last)return;const g=L.ctx.createGain();g.gain.value=1;last.connect(g);g.connect(L.ctx.destination);L.mon=g}
 /* ses testi (Teams/Zoom gibi): giden sesi 5 sn kaydet, sonra çal — canlı dinlemedeki yankı engelleme kesintisi olmaz */
 let MT=null;
 /* ses testi sürerken görüşmedekiler seni duymasın: giden ses kapanır, test bitince eski hâline döner */
-function testMute(on){if(!L.proc)return;if(on){if(C.in&&L.micOn){L._tm=1;L.proc.enabled=false;toast('Test sürerken görüşmede mikrofonun kapalı')}}else if(L._tm){L._tm=0;L.proc.enabled=!!L.micOn}}
+function testMute(on){if(on)window.Onar?.dur(false);else setTimeout(onrBak);if(!L.proc)return;if(on){if(C.in&&L.micOn){L._tm=1;L.proc.enabled=false;toast('Test sürerken görüşmede mikrofonun kapalı')}}else if(L._tm){L._tm=0;L.proc.enabled=!!L.micOn}}
 /* son toplantılar: görüşmeler sohbet listesine EKLENMEZ (kullanıcı: sohbeti sadece ben açarım) — ayrı küçük liste */
 function meetAdd(c){try{const l=lsg('toplanti:meets',[]).filter(x=>x&&x.c!==c);l.unshift({c,at:Date.now()});lss('toplanti:meets',l.slice(0,12))}catch{}}
 async function micTest(){const b=$('#mtB');if(MT){MT.stop();return}if(!L.raw){try{await buildMic()}catch(e){toast(errTxt(e,'Mikrofon'));return}}if(!L.last)return;
@@ -873,7 +863,7 @@ function tune(sdp,p){const tr=p.sS&&p.pc.getTransceivers().find(t=>t.sender===p.
     if(lowLat()&&/^m=audio /.test(out[0])&&!out.some(l=>/^a=ptime:/.test(l)))out.push('a=ptime:10');
     return out.join('\r\n')}).join('\r\n')}
 function setP(s,f,deg){if(!s)return;try{const pr=s.getParameters();if(!pr.encodings?.length)return;pr.encodings.forEach(f);if(deg)pr.degradationPreference=deg;s.setParameters(pr).catch(()=>{})}catch{}}
-function tuneSenders(p){if(!p||p.pc.signalingState==='closed')return;const A=S.studio&&S.aq!=='music'?256e3:{voice:48e3,hq:192e3,music:320e3}[S.aq]||192e3,q=scrQ();
+function tuneSenders(p){if(!p||p.pc.signalingState==='closed')return;const A={voice:48e3,hq:192e3,music:320e3}[S.aq]||192e3,q=scrQ();
   setP(p.aS,e=>{e.maxBitrate=A;e.priority='high';e.networkPriority='high'});
   setP(p.vS,e=>{e.maxBitrate=(CAMQ[S.camQ]||CAMQ[720])[2];e.maxFramerate=30;e.scaleResolutionDownBy=1},'balanced');
   setP(p.sS,e=>{e.maxBitrate=q.br;e.maxFramerate=q.fps;e.scaleResolutionDownBy=1;e.priority='high';e.networkPriority='high'},q.hint==='motion'?'maintain-framerate':'maintain-resolution');
@@ -1173,8 +1163,8 @@ function pvPaint(){const pv=$('#pv');if(!pv)return;const v=$('#pvv');if((v.srcOb
   const mb=$('[data-a=mic]',pv),cb=$('[data-a=cam]',pv);mb.innerHTML=ic(L.micOn?'mic':'micOff');mb.classList.toggle('off',!L.micOn);mb.dataset.tip=L.micOn?'Mikrofonu kapat':'Mikrofonu aç';mb.setAttribute('aria-pressed',L.micOn);
   cb.innerHTML=ic(L.cam?'cam':'camOff');cb.classList.toggle('off',!L.cam);cb.dataset.tip=L.cam?'Kamerayı kapat':'Kamerayı aç';cb.setAttribute('aria-pressed',!!L.cam);
   $('#pvm').hidden=!L.raw}
-function nsPaint(){$$('[data-ns]').forEach(b=>{b.setAttribute('aria-pressed',S.ns===b.dataset.ns);b.disabled=S.aq==='music'});
-  $$('#nsH,#nsH2').forEach(h=>h.textContent=S.aq==='music'?'Müzik / stüdyo modunda ses hiç işlenmez (gürültü engelleme kapalı).':(NSM.find(x=>x[0]===S.ns)||[])[2]||'')}
+function nsPaint(){const fx=!!S.fix&&!!window.Onar?.hazir();$$('[data-ns]').forEach(b=>{b.setAttribute('aria-pressed',S.ns===b.dataset.ns);b.disabled=S.aq==='music'||fx});
+  $$('#nsH,#nsH2').forEach(h=>h.textContent=S.aq==='music'?'Müzik / stüdyo modunda ses hiç işlenmez (gürültü engelleme kapalı).':fx?'Sesimi düzelt açıkken gürültüyü de o temizliyor.':(NSM.find(x=>x[0]===S.ns)||[])[2]||'')}
 async function ecPaint(){$$('[data-ec]').forEach(b=>{b.setAttribute('aria-pressed',S.ec===b.dataset.ec);b.disabled=S.aq==='music'});const h=$('#ecH');if(!h)return;  if(S.aq==='music'){h.textContent='Müzik / stüdyo modunda yankı önleme kapalı — kulaklık tak.';return}  const t=(ECM.find(x=>x[0]===S.ec)||[])[2]||'';h.textContent=t;if(S.ec!=='auto')return;const hs=await hsNow();if($('#ecH')===h)h.textContent=t+(hs?' Şu an: kulaklık bulundu → kapalı.':' Şu an: kulaklık bulunamadı → açık. Kulaklık takılıysa “Kapalı”yı seç.')}
 
 async function enter(){try{if(Chat.locked(C.code)){toast('🔒 Bu grup şifreli — önce sohbetinde şifreyi gir');People.go('sohbet='+C.code);return}}catch{}const b=$('[data-a=enter]');if(b)b.disabled=true;const lm=$('#lm');if(lm)lm.textContent='Bağlanıyor…';
@@ -1207,7 +1197,7 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
     <aside class="side" id="side" hidden></aside></div>
   <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="q pen" data-a="pen" aria-pressed="false" data-tip="Ekrana çiz — paylaştığın ekranın üstüne, herkes görür">Çiz</button><button class="x" data-a="share">Durdur</button></div>
   <nav class="dock" id="dock" aria-label="Görüşme kontrolleri">
-    <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button><button class="cb" data-a="deaf"></button><button class="cb" data-a="studio"></button>
+    <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button><button class="cb" data-a="deaf"></button><button class="cb" data-a="onar"></button>
     <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="atis" aria-pressed="false" data-tip="Ekrana at — video ya da GIF herkesin ekranında sesiyle oynar">${ic('atis')}<span class="lb">Ekrana at</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><i class="sep"></i>
     <button class="cb" data-a="chat" data-tip="Sohbet">${ic('chat')}<span class="lb">Sohbet</span></button>
     <button class="cb" data-a="people" data-tip="Kişiler">${ic('people')}<span class="lb">Kişiler</span></button>
@@ -1217,14 +1207,14 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   clearInterval(C.timer);C.timer=setInterval(()=>{if(!C.in)return;const e=$('#tm'),t=callTime();if(e)e.textContent=t;const mt=$('#ciT');if(mt)mt.textContent=t;Rec.tick()},1000);
   miniBar();paintAll();if(!RM())$('.call').animate([{opacity:0},{opacity:1}],{duration:300})}
 /* görüşme çubuğu özelleştirme: Chat.tb 'd' listesi (gizlenenler “Diğer” menüsünde) */
-const DKT=[['cam','Kamera','📷'],['deaf','Kulaklık kapat','🎧'],['studio','Stüdyo ses','✨'],['share','Ekran paylaş','🖥️'],['rec','Kayıt','⏺️'],['sfx','Efektler','🔊'],['atis','Ekrana at','🎬'],['cc','Altyazı','💬'],['chat','Sohbet','💭'],['people','Kişiler','👥'],['set','Ayarlar','⚙️']];
+const DKT=[['cam','Kamera','📷'],['deaf','Kulaklık kapat','🎧'],['onar','Sesimi düzelt','✨'],['share','Ekran paylaş','🖥️'],['rec','Kayıt','⏺️'],['sfx','Efektler','🔊'],['atis','Ekrana at','🎬'],['cc','Altyazı','💬'],['chat','Sohbet','💭'],['people','Kişiler','👥'],['set','Ayarlar','⚙️']];
 window.tbDock=function(){const d=$('#dock');if(!d)return;const h=Chat.tb.get().d;DKT.forEach(([k])=>$$(`.cb[data-a="${k}"]`,d).forEach(b=>b.classList.toggle('tb-h',h.includes(k))))};
 function dockMore(b){if(document.querySelector('.ch-pop.dmm')){if(Chat.popOpen)Chat.closePop();return}
   const hid=DKT.filter(([k])=>{const o=$(`#dock .cb[data-a="${k}"]`);return o&&getComputedStyle(o).display==='none'}).map(([k,n,e])=>[k,k==='share'&&L.scr?'Paylaşımı durdur':k==='rec'&&Rec.on?'Kaydı durdur':k==='deaf'&&L.deaf?'Kulaklığı aç':k==='cc'&&CC.on?'Altyazı ayarları':n,e]);
   const p=Chat.pop(`<div class="ch-qa ch-qa1 ch-mm">${hid.map(([k,n,e])=>`<button data-dm="${k}">${e} ${n}</button>`).join('')}<button data-dmode="${C.mode==='end'?'open':'end'}" title="${C.mode==='end'?'Şu an: biri çıkınca biter':'Şu an: açık oda'}">${C.mode==='end'?'🚪 Açık odaya çevir — kimse kalmasa da sürsün':'📞 Biri çıkınca bitsin'}</button><hr><div class="tb-ed tb-in"><b class="ch-lsh">Çubukta görünenler</b>${Chat.tb.rows('d',DKT)}</div></div>`,b,'ch-qr dmm',true);
   Chat.tb.wire(p);p.addEventListener('click',e=>{const md=e.target.closest('[data-dmode]');if(md){Chat.closePop();modeSet(md.dataset.dmode);return}const x=e.target.closest('[data-dm]');if(!x)return;Chat.closePop();const o=$(`#dock .cb[data-a="${x.dataset.dm}"]`);if(o){o.classList.add('tb-tmp');o.click();o.classList.remove('tb-tmp')}})}
 /* sığdırma (2026-12-10): çubuk ekrana sığmıyorsa az kullanılanlar sırayla gizlenir (.fit-h) → dockMore onları “Diğer”de listeler (display:none olanları okur) */
-const FITO=['studio','deaf','atis','sfx','rec','cc','set','share','chat','people'];let FITK='';
+const FITO=['onar','deaf','atis','sfx','rec','cc','set','share','chat','people'];let FITK='';
 function dockFit(){const d=$('#dock');if(!d||!d.offsetParent)return;const k=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length;if(k===FITK)return;
   d.querySelectorAll('.fit-h').forEach(x=>x.classList.remove('fit-h'));for(const a of FITO){if(d.scrollWidth<=d.clientWidth+1)break;const o=d.querySelector(`.cb[data-a="${a}"]`);if(o&&getComputedStyle(o).display!=='none')o.classList.add('fit-h')}
   FITK=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length}
@@ -1233,7 +1223,7 @@ function paintDock(){const d=$('#dock');if(!d)return;window.tbDock();requestAnim
   const mb=$('[data-a=mic]',d);mb.innerHTML=`<i class="lv"></i>${ic(mic?'mic':'micOff')}<span class="lb">${mic?'Sesi kapat':'Sesi aç'}</span>`;mb.classList.toggle('off',!mic);mb.setAttribute('aria-pressed',String(mic));mb.dataset.tip=(mic?'Mikrofonu kapat':'Mikrofonu aç')+' (Ctrl+D)';mb.setAttribute('aria-label','Mikrofon');
   const cb=$('[data-a=cam]',d);cb.innerHTML=`${ic(L.cam?'cam':'camOff')}<span class="lb">${L.cam?'Kamerayı kapat':'Kamerayı aç'}</span>`;cb.classList.toggle('off',!L.cam);cb.setAttribute('aria-pressed',String(!!L.cam));cb.dataset.tip=(L.cam?'Kamerayı kapat':'Kamerayı aç')+' (Ctrl+E)';cb.setAttribute('aria-label','Kamera');
   const df=$('[data-a=deaf]',d);if(df){df.innerHTML=`${ic(L.deaf?'headOff':'head')}<span class="lb">${L.deaf?'Duymuyorsun':'Kulaklık'}</span>`;df.classList.toggle('off',!!L.deaf);df.setAttribute('aria-pressed',String(!!L.deaf));df.setAttribute('aria-label',L.deaf?'Kulaklığı aç':'Kulaklığı kapat');df.dataset.tip=(L.deaf?'Kulaklığı aç':'Kulaklığı kapat — kimseyi duymazsın')+' (Ctrl+Shift+D)'}
-  const so=$('[data-a=studio]',d);if(so){so.innerHTML=`${ic('spark')}<span class="lb">${S.studio?'Stüdyo açık':'Stüdyo ses'}</span>`;so.classList.toggle('on',!!S.studio);so.setAttribute('aria-pressed',String(!!S.studio));so.setAttribute('aria-label','Stüdyo ses');so.dataset.tip='Stüdyo ses — sesin yakın, net, temiz'}
+  const so=$('[data-a=onar]',d);if(so){const bk=S.fix&&window.Onar?.st==='hazirlaniyor';so.innerHTML=`${ic('spark')}<span class="lb">Sesimi düzelt</span>`;so.classList.toggle('on',!!S.fix);so.classList.toggle('bek',!!bk);so.setAttribute('aria-pressed',String(!!S.fix));so.setAttribute('aria-label','Sesimi düzelt');so.dataset.tip=S.fix?onrYaz():'Sesimi düzelt: kötü mikrofonu yapay zekâ onarır'}
   const sb=$('[data-a=share]',d);if(sb){sb.innerHTML=`${ic('share')}<span class="lb">${L.scr?'Paylaşımı durdur':'Paylaş'}</span>`;sb.classList.toggle('on-share',!!L.scr);sb.setAttribute('aria-pressed',String(!!L.scr));sb.setAttribute('aria-label','Ekran paylaş');
   sb.dataset.tip=L.scr?'Paylaşımı durdur':canShare?'Ekran paylaş, birlikte izle, beyaz tahta':'Birlikte izle, beyaz tahta'}
   /* açılıp kapanan düğmenin simgesi yaylanır */
@@ -1374,7 +1364,7 @@ const stGr=k=>SHG.find(g=>g[0]&&g[2].includes(k))?.[0]||'';
 /* 2026-12-13 sadeleştirme (kullanıcı: “ayarlar sade, kolay erişilebilir, herkes ne olduğunu anlasın”): her sayfanın başında tek cümle ne işe yaradığı (SHD),
    üstte “Ayar ara” (SHK anahtar kelimeleri → sekme), Ses'te uzman ayarlar kapalı “Gelişmiş ayarlar” altında (SH.adv). */
 const SHD={kis:'Renkler, arka plan, yazı tipi ve açılış animasyonu.',ses:'Mikrofonun, hoparlörün ve karşı tarafın seni nasıl duyduğu.',bil:'Mesaj ve arama gelince nasıl haber verileceği.',gor:'Kameran ve görüntü kalitesi.',ekr:'Ekranını paylaşırken akıcılık ve netlik.',alt:'Konuşulanları yazıya çevirme ve dil.',kay:'Görüşmeyi kendi bilgisayarına kaydetme.',cz:'Paylaşılan ekranın üstüne çizim.',bag:'İnternet bağlantısı ve sunucu ayarları.',hes:'Adın, fotoğrafın, durumun ve giriş/çıkış.',eng:'Engellediğin kişiler.',yed:'Sohbetlerini ve ayarlarını yedekleme.',stm:'Steam hesabını bağlama.',reh:'Uygulamayı adım adım tanı.'};
-const SHK={kis:'mesaj balonu rengi aralık profil fotoğrafı şekli zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'kısayol tuş bas konuş ada kapsül oyun mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'açıklama bağlantı biyografi instagram hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
+const SHK={kis:'mesaj balonu rengi aralık profil fotoğrafı şekli zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'kısayol tuş bas konuş ada kapsül oyun mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo sesimi düzelt cızırtı kötü mikrofon onar test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720',ekr:'ekran paylaş paylaşım oyun kare çözünürlük',alt:'altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'açıklama bağlantı biyografi instagram hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
 const stFold=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function stFind(q){const n=$('.st-n');if(!n)return[];const f=stFold(q).trim(),hits=[];$$('[data-sht]',n).forEach(b=>{const k=b.dataset.sht,t=SHT.find(x=>x[0]===k),ok=!f||stFold(t[1]+' '+(SHK[k]||'')+' '+(SHD[k]||'')).includes(f);b.hidden=!ok;if(ok)hits.push(b)});
   n.classList.toggle('srch',!!f);let e=$('.st-q0',n);if(f&&!hits.length){if(!e){e=document.createElement('p');e.className='st-q0';n.append(e)}e.textContent='Sonuç yok'}else if(e)e.outerHTML='';return hits}
@@ -1431,26 +1421,30 @@ async function stPrev(){if(C.in||!SH.page)return;
 /* ayarlar sekmesi değişince içerik tek parça, beklemeden gelir (satır satır gelmesi tıklamayı gecikmeli gösteriyordu) (aynı sekme yeniden çizilince değil) */
 function shAnim(){const b=$('#shb');if(!b||DAR.matches||SH.lastA===SH.tab+'|'+!!$('.st-p'))return;SH.lastA=SH.tab+'|'+!!$('.st-p');if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')return;
   for(const e of [$('#stH'),$('#stD'),b])e?.animate([{opacity:.3,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:150,easing:'cubic-bezier(.2,.8,.2,1)'})}
+const ABH=`<div class="opt"><div><b>Önce / sonra dinle</b><small>Ham sesinle temizlenmiş sesini art arda dinle.</small></div><button class="btn sm sec" data-a="abt" id="abB">Karşılaştır</button></div>`;
+/* Sesimi düzelt'in durumu: ayar sayfasındaki satır + görüşme düğmesi */
+const onrYaz=()=>{const o=window.Onar||{};return S.aq==='music'?'Müzik modunda ses hiç işlenmez; bu ayar beklemede.':o.st==='olmadi'?(o.neden==='yavas'?'Bilgisayar yetişemiyor; hafif yapay zekâ temizliği kullanılıyor.':'Dosyalar inemedi; hafif temizlik kullanılıyor. Kapatıp yeniden aç.'):!o.can?.()?'Bu cihazda çalışmaz; hafif yapay zekâ temizliği kullanılıyor.':o.st==='hazirlaniyor'?'Hazırlanıyor… O ana kadar hafif temizlik açık.':o.hazir()?'Açık: sesin gitmeden önce onarılıyor.':'Mikrofon açılınca başlar.'};
+if(window.Onar)Onar.onst=s=>{const h=$('#onrH');if(h)h.textContent=S.fix?onrYaz():'';paintDock();nsPaint();if(!S.fix)return;if(s==='acik'&&Onar.haber){Onar.haber=0;toast('Hazır: sesin artık onarılıyor ✨')}else if(s==='olmadi'){Onar.haber=0;toast(onrYaz());if(L.raw&&L.nsNow==='onar')setTimeout(()=>buildMic().catch(()=>{}))}};
 function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[data-sht]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sht===SH.tab));clearTimeout(SH.t);
   const pg=!!$('.st-p');if(pg){const H=$('#stH'),u='#ayarlar/'+SH.tab+(SH.sub?'/'+SH.sub:'');if(H){H.textContent=(SHT.find(x=>x[0]===SH.tab)||[])[1]||'';$('#stD').textContent=SHD[SH.tab]||''}if(location.hash!==u)history.replaceState(null,'',u);b.scrollTop=0;$('.st-n [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
   if(SH.tab==='ses'){const music=S.aq==='music';
     b.innerHTML=`<label class="lb" for="sm">Mikrofon</label><select class="in" id="sm" data-dev="mic"></select>
       <div class="meter" style="margin-top:10px" aria-hidden="true"><i id="shMeter"></i></div>
       <label class="lb" for="ss">Hoparlör</label><select class="in" id="ss" data-dev="spk" ${'setSinkId' in HTMLMediaElement.prototype?'':'disabled'}></select>
+      ${window.Onar?.can()||S.fix?`<div class="opt"><div><b>Sesimi düzelt</b><small>Mikrofonun ne kadar kötü olursa olsun: cızırtı, uğultu, yankı ve patlama gider, sesin net çıkar. Yapay zekâ bu bilgisayarda çalışır.</small><small id="onrH" role="status">${S.fix?esc(onrYaz()):''}</small></div><button class="sw" role="switch" data-a="onar" aria-checked="${!!S.fix}" aria-label="Sesimi düzelt"></button></div>${S.fix?ABH:''}`:''}
       <span class="lb">Gürültü engelleme</span><div class="seg" role="group" aria-label="Gürültü engelleme">${NSM.map(([k,n])=>`<button data-ns="${k}" aria-pressed="${S.ns===k}">${n}</button>`).join('')}</div><p class="hint" id="nsH2"></p>
       <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
       <p class="hint">Herkesin sesini birlikte kısar ya da açar.</p>
       <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, karşı tarafın duyacağı sesi dinle.</small></div><button class="btn sm sec" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
       ${Masa.ayar()}
       <details class="st-advd"${SH.adv?' open':''}><summary>Gelişmiş ayarlar<small>Çoğu kişinin değiştirmesi gerekmez</small></summary>
-      <div class="opt st-studio"><div><b>Stüdyo ses</b><small>Sesin radyodaki gibi temiz ve yakın gelir. En iyisi kulaklıkla.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
-      <div class="opt"><div><b>Önce / sonra dinle</b><small>Ham sesinle temizlenmiş sesini art arda dinle.</small></div><button class="btn sm sec" data-a="abt" id="abB">Karşılaştır</button></div>
+      ${S.fix?'':ABH}
       <div class="opt"><div><b>360° ses</b><small>Soldaki kişi soldan, sağdaki sağdan duyulur. Kulaklıkla.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
       <span class="lb">Yankı önleme</span><div class="seg" role="group" aria-label="Yankı önleme">${ECM.map(([k,n])=>`<button data-ec="${k}" aria-pressed="${S.ec===k}">${n}</button>`).join('')}</div><p class="hint" id="ecH"></p>
       <span class="lb">Ses kalitesi</span><div class="seg" role="group" aria-label="Ses kalitesi">${AQM.map(([k,n])=>`<button data-aq="${k}" aria-pressed="${S.aq===k}">${n}</button>`).join('')}</div>
       <p class="hint ${music?'warn':''}">${esc((AQM.find(x=>x[0]===S.aq)||[])[2])}</p>
       <div class="opt" style="margin-top:8px"><div><b>Kendini canlı dinle</b><small>Sadece kulaklıkla çalışır.</small></div><button class="sw" role="switch" data-a="mon" aria-checked="${!!L.mon}" aria-label="Kendini canlı dinle"></button></div></details>
-      <p class="note">${['std','ai','max'].includes(L.nsNow)?'Gürültü engelleme cihazında çalışır; sesin hiçbir sunucuya gitmez.':''}</p>`;nsPaint();ecPaint()}
+      <p class="note">${L.nsNow==='onar'?'Sesin bu bilgisayarda onarılır, hiçbir sunucuya gitmez. Model: <a href="https://huggingface.co/nvidia/Real-time_RE-USE" target="_blank" rel="noopener">NVIDIA RE-USE</a>.':['std','ai','max'].includes(L.nsNow)?'Gürültü engelleme cihazında çalışır; sesin hiçbir sunucuya gitmez.':''}</p>`;nsPaint();ecPaint()}
   else if(SH.tab==='gor'){b.innerHTML=`${pg&&!C.in?'<div class="st-cv"><video id="stv" playsinline autoplay muted></video><p id="stve" hidden></p></div>':''}<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
       <p class="hint">${S.camQ==1080?'Daha net, ama daha çok internet harcar.':'Net ve az internet harcar. Çoğu kişi için en iyisi.'}</p>
@@ -1590,7 +1584,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='tocall')goCall();
   else if(a==='cisl'){const is=$('#cisl');if(is?.classList.contains('min')){lss('toplanti:cislmin','');miniBar();if(C.in&&!call0())goCall();return}if(call0()){is?.classList.toggle('open')}else goCall()}
   else if(a==='pip'){pipOpen()}
-  else if(a==='studio'){S.studio=!S.studio;save();if(L.raw)buildMic().catch(()=>{});P.forEach(tuneSenders);paintDock();shPaint();Bil.play(S.studio?'on':'off');toast(S.studio?'Stüdyo ses açık ✨ — sesin yakın, net ve temiz gidiyor':'Stüdyo ses kapalı')}
+  else if(a==='onar'){S.fix=!S.fix;save();if(S.fix)window.Onar?.yeniden();if(S.fix&&window.Onar&&!Onar.hazir()&&Onar.can())Onar.haber=1;if(L.raw)buildMic().catch(()=>{});if(!S.fix)window.Onar?.birak(6e4);paintDock();shPaint();Bil.play(S.fix?'on':'off');toast(S.fix?(window.Onar?.hazir()?'Sesimi düzelt açık ✨':onrYaz()):'Sesimi düzelt kapalı')}
   else if(a==='cismin'){const is=$('#cisl');is?.classList.remove('open');lss('toplanti:cislmin','1');miniBar();document.activeElement?.blur?.();toast('Ada küçüldü — büyütmek için üstteki süreye dokun')}
   else if(a==='cisgo'){$('#cisl')?.classList.remove('open');if(call0()){Sfx.close(true);location.hash=''}else goCall()}
   else if(a==='rejoin'||a==='cback'){const b=C.back;C.back=null;backBar();const h='oda='+(b?b.c:C.code);if(b)C.direct={c:b.c,dm:b.dm||'',v:b.v?1:0};/* adres zaten aynıysa (yenileme sonrası) hashchange olmaz */if(location.hash.slice(1)===h)route();else location.hash=h}
@@ -1615,8 +1609,8 @@ addEventListener('keydown',e=>{const typing=e.target.closest?.('input,textarea,s
   if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==='d'||e.key==='D')){e.preventDefault();deafSet(!L.deaf)}
   else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='d'||e.key==='D')){e.preventDefault();if(L.deaf)deafSet(false);else micSet(!(L.micOn&&L.raw))}
   else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='e'||e.key==='E')){e.preventDefault();camSet(!L.cam)}
-  else if(!typing&&e.code==='Space'&&!e.repeat&&!L.micOn&&L.raw){e.preventDefault();ptt=true;L.micOn=true;L.proc.enabled=true;paintDock();bcast()}});
-addEventListener('keyup',e=>{if(ptt&&e.code==='Space'){ptt=false;L.micOn=false;L.proc.enabled=false;paintDock();bcast()}});
+  else if(!typing&&e.code==='Space'&&!e.repeat&&!L.micOn&&L.raw){e.preventDefault();ptt=true;L.micOn=true;L.proc.enabled=true;onrBak();paintDock();bcast()}});
+addEventListener('keyup',e=>{if(ptt&&e.code==='Space'){ptt=false;L.micOn=false;L.proc.enabled=false;onrBak();paintDock();bcast()}});
 document.addEventListener('pointerdown',()=>{if(L.ctx?.state==='suspended')L.ctx.resume().catch(()=>{})},{passive:true});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&C.in&&(!C.lock||C.lock.released))try{C.lock=await navigator.wakeLock?.request('screen')}catch{}});
 addEventListener('pagehide',()=>{if(!C.in)return;if(C.mode!=='end')lss('toplanti:back',{c:C.code,dm:C.dm||'',v:!L.cam,n:[...P.values()].map(p=>p.name).slice(0,2).join(', '),until:Date.now()+BACKMS,at:Date.now()});P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});if(C.bye)try{navigator.sendBeacon(NT+TOP(C.code),C.bye)}catch{}});
@@ -1634,7 +1628,7 @@ function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRi
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}
-function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;if(L.cam){L.cam.stop();L.cam=null}}
+function stopMedia(){L.monWant=false;monitor(false);if(MT)MT.stop();L.last=null;try{L.raw?.stop()}catch{}L.raw=null;L.graph.forEach(n=>{try{n.disconnect()}catch{}try{n.destroy?.()}catch{}});L.graph=[];L.an=null;window.Onar?.birak(6e4);if(L.cam){L.cam.stop();L.cam=null}}
 /* ayrıldıktan sonra 3 dakika üstte “Görüşmeye dön” hapı (yanlışlıkla çıktıysan tek dokunuşla geri) */
 /* C.back localStorage'da da durur (toplanti:back): sayfa yenilense / sekme ya da AppShell'deki uygulama kapansa da 3 dk içinde dönülebilir */
 function backBar(){const bk=!C.in&&C.back&&Date.now()<C.back.until?C.back:null;lss('toplanti:back',bk);const lv=!C.in&&!C.isl&&!bk?liveTop():null;let b=$('#cback');const on=!!(bk||lv)&&!/^#bitti/.test(location.hash);document.body.classList.toggle('has-cback',on);

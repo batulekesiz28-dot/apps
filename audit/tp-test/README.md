@@ -53,3 +53,6 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node cubuk.js` — yanıt çubuğu ✕/Esc/gönder ile yumuşak kapanıyor mu, mesajlar sıçramadan kayıyor mu, arka arkaya basınca iz kalıyor mu.
 - `node pcfps.js [sahne,…|hepsi] [--light] [--nowk] [--ms=2500] [--png=klasör]` — sohbet açıkken her arka plan boşta ve basılıyken sayfaya ne kadar iş çıkarıyor. Ölçüm için tek başına çalıştır.
 - `node sahne-hiz.js [sahne,…|hepsi] [--pay=0/3]` — bir sahnenin tek kare bedeli, boşta → basılı.
+
+## Sesimi düzelt (ek 151)
+- `node onar.js [--hafif] [--ses=kötü.wav] [--kayit=çıktı.wav] [--sinir=ms] [--png=klasör]` — açma/kapama, gecikme, kesinti, mikrofonu kapat/aç, boşlukla konuşma, Karşılaştır, müzik modu, dosya inmezse, telefon. Yavaş makinede `--hafif` ver (iki katman atlanır). Tek başına çalıştır.

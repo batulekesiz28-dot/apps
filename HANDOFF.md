@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-25 gece (Toplantı: Ekrana at sesleri)
-**Son commit:** Toplantı — Ekrana at: atış sesi, kendi duyduğum, gelenler ayrı ayarlanıyor. Harita ek 143, KARARLAR “Ekrana at sesleri”, test `atis.js`.
+**Son güncelleme:** 2026-12-25 akşam (Toplantı, Çatı Katı karakterleri)
+**Son commit:** Toplantı — Mini karakter › Çatı Katı. 16 karakter, 64 hareket, yüksekliğe göre iniş, mesajı izleme, uyku ve grup etkileşimleri. Harita ek 144, test `audit/tp-test/miniler.js`.
+- **Açık:** İki kullanıcı gerçek arayüz ve test veritabanıyla denendi. Canlı sunucuda ve Windows WebView2 içinde denenmedi. Paylaşım yalnızca şifresiz gruplarda ve isteğe bağlı.
+**Önceki commit:** Toplantı — Ekrana at: atış sesi, kendi duyduğum, gelenler ayrı ayarlanıyor. Harita ek 143, KARARLAR “Ekrana at sesleri”, test `atis.js`.
 - **Açık:** iPhone video sesini kısmaya izin vermez (yalnız 0 = kapalı); gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
 - **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.

@@ -440,7 +440,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261225j">
 <link rel="stylesheet" href="games.css?v=20261225d">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
-<link rel="stylesheet" href="pets.css?v=20261222a">
+<link rel="stylesheet" href="pets.css?v=20261225p">
 <link rel="stylesheet" href="people.css?v=20261225e">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
@@ -468,12 +468,12 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261225m","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225n","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
+(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261225m","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225p","mayin.js?v=20261207z","miniler.js?v=20261225p","pets.js?v=20261225p","yardimci.js?v=20261224n","rehber.js?v=20261225p"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
-window.S=function(f){if(T&&/(^|\/)(lookfx|bubfx)\.js/.test(f))return;/* bilgisayarın arka plan motoru (155 KB) ve balon fiziği telefona hiç inmez: telefonda telbg.js + telgl.js */var u=D.filter(function(x){return x.indexOf(f+'?')===0})[0];if(T&&!(dz&&/(kart|parca|duzen)\.js/.test(u))&&!(f==='news.js'&&yeni(u)))L.push(u);else document.write('<script src="'+u+'"><\/script>')};
-if(!T)D.forEach(function(u){var k=document.createElement('link');k.rel='preload';k.as='script';k.href=u;document.getElementById('bas').appendChild(k)});/* bilgisayarda hepsi baştan, yan yana insin */
+window.S=function(f){if(T&&/(^|\/)(lookfx|bubfx)\.js/.test(f))return;/* bilgisayarın arka plan motoru (155 KB) ve balon fiziği telefona hiç inmez: telefonda telbg.js + telgl.js */var u=D.filter(function(x){return x.indexOf(f+'?')===0})[0];if(/(^|\/)miniler\.js$/.test(f)){window.tpMiniUrl=u;return}if(T&&!(dz&&/(kart|parca|duzen)\.js/.test(u))&&!(f==='news.js'&&yeni(u)))L.push(u);else document.write('<script src="'+u+'"><\/script>')};
+if(!T)D.forEach(function(u){if(/miniler\.js\?/.test(u))return;var k=document.createElement('link');k.rel='preload';k.as='script';k.href=u;document.getElementById('bas').appendChild(k)});/* bilgisayarda hepsi baştan, yan yana insin */
 function yukle(){if(!L)return;var l=L;L=null;l.forEach(function(u){var s=document.createElement('script');s.async=false;s.src=u;document.body.appendChild(s)})}
 window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0,z=setInterval(function(){t+=100;if(document.querySelector('.sb-r,.call,.lobby')&&t>=300||t>2500){clearInterval(z);(window.requestIdleCallback||setTimeout)(yukle,{timeout:800})}},100)});})()</script>
 <script src="android.js?v=20261225m"></script>
@@ -503,6 +503,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="games.js?v=20261207z"></script>
 <script>S("mayin.js")</script>
 <script src="widgets.js?v=20261220d"></script>
+<script>S("miniler.js")</script>
 <script>S("pets.js")</script>
 <script src="backup.js?v=20261225e"></script>
 <script src="wa.js?v=20261225e"></script>

@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'Çatı Katı karakterleri',items:[
+      'Mini karakter menüsünde 16 yeni piksel karakter var. Birini seçip bir mesajın üzerine bırak. Sohbeti kaydırdığında karakter de mesajla ilerler.',
+      'Yüksekten bırakırsan düşüp toparlanır. Hareketsiz kalınca esner, uzanır ve uyur. Dokunarak uyandırabilirsin.',
+      'Bir grup sohbetinde iki kişi de paylaşımı açınca karakterleriniz buluşabilir. Birini diğerinin üzerine bırakarak sarılın. Diğer hareketler için sağ tıkla veya basılı tut.'
+    ]},
     {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
       ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
       ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},

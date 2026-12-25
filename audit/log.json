@@ -15176,5 +15176,54 @@
     "text": "iPhone'da video sesi kısılamıyor (Apple izin vermiyor); orada sadece tamamen kapatmak işe yarar."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T23:58:58+03:00",
+  "change": "Toplantı'ya 16 Çatı Katı karakteri geldi. Mesajların üzerine bırak, uyurken nefes alışını izle ve grup sohbetinde karakterleri buluştur.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Karakter çizimleri ilk açılışta gereksiz yere yükleniyordu.",
+    "fix": "Çizimler kayıtlı karakter olduğunda veya düzenleyici açıldığında yükleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Mesaja oturan karakterin bir kısmı telefon ekranının dışında kalabiliyordu.",
+    "fix": "Mesajın üzerinde ve yazma alanının yanında yer ayrılıyor. Liste sondaysa son mesaj görünür kalıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ana ekrandaki karakter telefonun yeni sohbet düğmesini kapatabiliyordu.",
+    "fix": "Düğmenin bulunduğu bölüm karakterin oturabileceği alandan çıkarıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekranda Katıl düğmesinin boyu yanındakilerden biraz farklı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "İki hesaplı paylaşım, masaüstü ve telefon görünümünde test veritabanı ile denendi. Canlı sunucuda ve Windows uygulamasında henüz denenmedi."
+   }
+  ]
  }
 ]

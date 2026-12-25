@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.08',d:'25 Aralık 2026',t:'🚀 Bilgisayarda akıcılık',items:[
+      ['🌌','Ağır arka planlar takılmıyor','Galaksi, kara delik, bulutsu, yağmur ve diğerleri artık sohbetten ayrı çiziliyor. Bilgisayar yetişemezse arka planın çözünürlüğü kendiliğinden biraz iner, yazışma akıcı kalır.'],
+      ['✋','Basılı tutunca kasma yok','Efektler duruyor ama çok daha az iş yapıyor. Balonlar yazısıyla birlikte tek parça kayıyor.'],
+      ['↩️','Yanıt çubuğu yumuşak kapanıyor','✕ düğmesine basınca çubuk yazma kutusunun arkasına kayarak iniyor, mesajlar da onunla birlikte yerine oturuyor. Düzenleme çubuğu da öyle.']]},
     {v:'2026.12.25.07',d:'25 Aralık 2026',t:'🧩 Kendi arayüzün: daha kolay',items:[
       ['↔️','Her şeyin boyu değişiyor','Bir parçaya dokun, kenarından ya da köşesinden çek: liste, başlık, mesaj yazısı, yazma çubuğu, arkadaşlar, çubuklar, telefonda alt menü. Artık telefonda da çekebilirsin.'],
       ['🧲','Hazır tasarımdan beğendiğin yeri al','Tasarıma dokun, üstten “Liste”, “Mesajlar”, “Zemin ve renk” gibi istediğini seç. Sadece o gelir, senin yaptıkların durur.'],

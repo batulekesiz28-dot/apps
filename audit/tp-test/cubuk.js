@@ -1,4 +1,4 @@
-// Yanıt / düzenleme / spoiler çubuğu yumuşak açılıp kapanıyor mu, mesajlar sıçramadan kayıyor mu (ek 139). node audit/tp-test/cubuk.js [--png=klasör]
+// Yanıt / düzenleme / spoiler çubuğu yumuşak açılıp kapanıyor mu, mesajlar sıçramadan kayıyor mu (ek 140). node audit/tp-test/cubuk.js [--png=klasör]
 const {chromium}=require('playwright');const H=require('./hiz.js');const png=(process.argv.find(a=>a.startsWith('--png='))||'').slice(6);
 (async()=>{const S=H.kur(4,40),b=await chromium.launch(),ctx=await b.newContext({viewport:{width:1200,height:760},serviceWorkers:'block'});await ctx.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|klipy|example\.com|pollinations/,r=>r.abort());
  const p=await ctx.newPage();let kotu=0;const ok=(c,t)=>{console.log((c?'✓ ':'✗ ')+t);if(!c)kotu=1};p.on('pageerror',e=>ok(false,'betik hatası: '+e.message));await p.addInitScript(L=>{for(const k in L)localStorage.setItem(k,L[k])},H.LS());

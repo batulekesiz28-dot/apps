@@ -1,4 +1,4 @@
-// 🖥 Bilgisayar akıcılığı (2026-12-25, ek 139): 120 mesajlı sohbet açıkken her arka plan boşta ve BASILI TUTARKEN ne kadar iş çıkarıyor.
+// 🖥 Bilgisayar akıcılığı (2026-12-25, ek 140): 120 mesajlı sohbet açıkken her arka plan boşta ve BASILI TUTARKEN ne kadar iş çıkarıyor.
 // node audit/tp-test/pcfps.js [sahne,sahne|hepsi] [--nowk] [--cpu=4] [--en=1366x768] [--ui=md3] [--light] [--ms=2500] [--json=dosya] [--png=klasör]   (8811 sunucusu açık olsun)
 // ana = sayfanın iş parçacığı dolu (ms/sn) · kaçan = atlanan kare (%) · enk = en uzun kare · say = sahnenin gerçekten çizdiği kare/sn (işçideyse işçininki)
 // Tek başına çalıştır; başsız Chrome'da ekran kartı yok → mutlak değil, önce/sonra karşılaştır.

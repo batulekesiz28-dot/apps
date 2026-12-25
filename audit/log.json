@@ -14993,5 +14993,54 @@
     "text": "Gerçek bir telefonda denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T18:58:00+03:00",
+  "change": "Toplantı · bilgisayarda ağır arka planlar ve basılı tutma efekti artık takılmıyor, yanıt çubuğu yumuşak kapanıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bilgisayarda ağır arka planlar sohbeti yavaşlatıyordu.",
+    "fix": "Arka plan sohbetten ayrı çiziliyor; bilgisayar yetişemezse çözünürlüğü kendiliğinden biraz iniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Basılı tutunca efektler ekranı takıyordu.",
+    "fix": "Efektler aynı duruyor, yaptıkları iş azaltıldı; balon yazısıyla birlikte tek parça kayıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yanıt çubuğunda ✕’e basınca çubuk bir anda, boş kutu bırakarak kapanıyordu.",
+    "fix": "Çubuk yazma kutusunun arkasına kayarak kapanıyor, mesajlar da onunla iniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek ekran kartında ve 200 Hz ekranda denenmedi; ölçümler ekran kartı olmayan bir makinede yapıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
+   }
+  ]
  }
 ]

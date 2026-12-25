@@ -956,7 +956,7 @@ const LookFX=(()=>{
      Uyarlamalı: çizilen kareler hedefin çok gerisinde kalırsa (ısınan telefon, ağır sahne) önce 30 kare/sn'ye, sonra çözünürlüğü adım adım
      (en düşük .55×) indirir — arka plan biraz yumuşar ama sayfa (yazma, kaydırma, dokunma) takılmaz. Bu oturum için; yenileyince baştan. */
   const LOWDEV=(()=>{if(self.__LFX_WK)return !!self.__LFX_LOW;try{return matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4}catch{return false}})();
-  /* KADEME (2026-12-25, ek 139, kullanıcı: “bilgisayarda ağır arka planlar çalışırken bile fps düşmesin; basılı tutunca kasma bitsin”): [piksel yoğunluğu, kare aralığı ms].
+  /* KADEME (2026-12-25, ek 140, kullanıcı: “bilgisayarda ağır arka planlar çalışırken bile fps düşmesin; basılı tutunca kasma bitsin”): [piksel yoğunluğu, kare aralığı ms].
      Zorlanınca bir alt satıra iner: önce tane tane çözünürlük, en son kare sayısı (30 kare gözle görünür). 25 sn rahat giderse bir üst satırı dener; hemen yine zorlanırsa o satırı uzun süre denemez.
      Zorlanma iki yerden gelir: sahnenin kendi kareleri (`adapt`) ve sayfanın kareleri (`zor`, sayfadaki yoklama — ekran kartı ortak, sahne yazıyı ve kaydırmayı yavaşlatmasın).
      Kademe sahne başına bilgisayarda saklanır (`toplanti:bgpc`, 7 gün) → ağır sahne ikinci açılışta baştan kasmaz. 200 Hz ekranda sahne 100, 144 Hz'de 144, 60 Hz'de 60 kare/sn'ye kadar. */

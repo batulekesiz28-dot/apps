@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-25 akşam (Toplantı: kendi arayüzün 6)
-**Son commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
+**Son güncelleme:** 2026-12-25 akşam (Toplantı: bilgisayarda akıcılık)
+**Son commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 140, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`. Dal `claude/upbeat-fermat-far9r1` (main'e alınmadan canlıda ve exe'de görünmez).
+- **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
+**Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
 - **Açık:** gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
 - **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
@@ -18,10 +20,6 @@
 **Önceki commit:** Toplantı — telefon baştan: altta dört sekme (Sohbetler · Aramalar · Arkadaşlar · Ayarlar), bilgisayar ana ekranındaki her iş telefonda da var, kaydırmalı geçişler, 43 arka planın hepsi telefonda (`telbg.js` + yeni `telgl.js`, ekran kartında ayrı işçide), Zippo çizimi de arkada (`zippo-isci.js`, ilk silme takılmaz). Harita ek 135, KARARLAR “Toplantı telefon baştan”, test `telefon.js`, `akici.js`, `hiz.js`, `duman.js tel`.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 - **Açık:** gerçek telefonda ve iPhone/Safari'de denenmedi; ölçümler 6× yavaşlatılmış başsız Chrome'da. Kullanıcı “kasıyor” derse önce hangi arka plan ve telefon olduğunu sor, `hiz.js` ile ölç.
-**Önceki commit:** Toplantı — silme animasyonu ~1 sn → ~2–2,5 sn (`HIZ`, `burn` `D`, `fall`; harita ek 122 “Süreler”), test `silme.js`.
-- Fareyle çekme (yanıt/ghost) denendi, kullanıcı beğenmedi, kaldırıldı (ek 134). Yeniden ekleme.
-- **⚠️ Kural:** `apps/toplanti/` içinde bir şey değişince `node tools/toplanti-eski/derle.js` çalıştır, çıktıyı da commit'le.
-- **Açık:** iPhone/Safari'de ve gerçek eski telefonda denenmedi (Chrome 68, 71, 75, 80, 95, 106 gerçek tarayıcıyla denendi).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

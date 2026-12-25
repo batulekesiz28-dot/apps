@@ -33,7 +33,7 @@ const VP=(()=>{
   function make(o={}){const yt=o.yt||ytId(o.src),src=yt?'':o.src||'',start=Math.max(0,Math.floor(+o.start||0)),auto=o.autoplay!==false;
     const el=document.createElement('div');el.className='vp idle'+(yt?' yt':'');el.tabIndex=0;el.setAttribute('role','group');el.setAttribute('aria-label',(o.title||'Video')+' — oynatıcı');
     const cover=o.cover||(yt?`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`:'');
-    el.innerHTML=`<i class="vp-cv"${cover?` style="background-image:url('${esc(cover)}')"`:''}></i>
+    el.innerHTML=`<i class="vp-cv${cover?'':' bos'}"${cover?` style="background-image:url('${esc(cover)}')"`:''}></i>
       <button type="button" class="vp-big" data-vp="tog" aria-label="Oynat" title="Oynat (Boşluk)">${IC.play}</button>
       <div class="vp-ui">
         <button type="button" data-vp="tog" class="vp-pp" aria-label="Oynat" title="Oynat / duraklat (Boşluk)">${IC.play}</button>

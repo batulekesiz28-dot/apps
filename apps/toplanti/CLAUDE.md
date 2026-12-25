@@ -278,3 +278,12 @@ epo`, fetch + reset origin/main — kullanıcının çalışmasına dokunmaz) ek
   - Arka plan sayısı (“43 canlı arka plan.”) filmde YAZILI: sayı değişirse o yazıyı da güncelle.
   - Açılış feneri `Intro.seek(ms)` ile kare kare çekilir (`Intro.play` tek başına siyah çıkıyordu).
   - Müzik ve karakterler CC BY: adları filmin sonunda KALMALI.
+- **Toplantı ek 141 (2026.12.25.09) — bilgisayarda akıcılık + yanıt çubuğu (kullanıcı: “ağır arka planlar çalışırken bile fps dropları engellensin; basılı tutunca giren efektlerden kasma kaldırılsın”, “reply'da x'e basınca buglu kapanış”; KARARLAR):**
+  - **Sahne PC'de de işçide** (`WKOK`; kapatma `?nowk`). İşçiye cihaz sınıfı `__LFX_LOW` ile verilir (işçinin kendi çekirdek sayısı yanıltıcı). Bilgi postası: basılıyken/olay varken her kare, yoksa 80–200 ms.
+  - **Kalite merdiveni** lookfx.js `LAD`/`Q`/`adapt`: [çözünürlük, kare aralığı]; yetişemezse bir basamak iner, rahatsa çıkar. `MPX` piksel tavanı. Sahne başına son basamak `toplanti:bgpc` (7 gün). Dosya sonundaki yoklama ve bubfx `pcPace` sayfa takılırsa `LookFX.zor()` der. Bakmak için `LookFX._q()`.
+  - **`yum(S,'yk',k,fn)`**: bulanık büyük lekeler k'da bir boyda çizilip büyütülür (bulutsu, kuzey, buğulu cam, koi, kayan). ⚠️ `S.lk` “kilitli” bayrağıdır, anahtar olarak kullanma. **`sa(c,a)`**: çok noktada renk bir kez, saydamlık `globalAlpha` ile. Yeni sahnede ikisini kullan.
+  - **bubfx.js**: oynayan balon `katman()` ile kendi katmanında (durunca bırakılır); ışık yenileme bütçeli; yazının ayrı kayması (`--btx`, `.bfx`) SİLİNDİ. 6,2 ms'den sık kare işlenmez.
+  - **CSS'te `[style…]` seçicisi YAZMA**: sayfadaki her satır içi stil değişimi bütün ağacı yeniden hesaplatıyordu → sınıf (`.nc`, `.yt`, `.rk`, `.bos`).
+  - Yan çubukta hareketli arka plan varken buzlu cam yok (uikit.css; duzen “cam” seçilirse kalır).
+  - **Yanıt/düzenle/spoiler/ek çubuğu** chat.js `cubuk(b,on)`: yazma kutusunun arkasından çıkar, kapanınca kopyası (`.ch-gh`) geri iner, liste birlikte kayar. `display` geçişi kullanma.
+  - Test: `cubuk.js`, `pcfps.js`, `sahne-hiz.js`. Başsız Chrome'da ekran kartı yok → sayılar yalnız önce/sonra için.

@@ -2,12 +2,15 @@
    Görüşmede kendi kliplerinden birine dokun → dosya büyük dosya kanalıyla (index.html pfSend, meta.k='al') herkese gider ve HERKESİN ekranında
    (senin de) Twitch uyarısı gibi ortada, sesiyle oynar: üstte video/GIF, altta “<ad> ekrana attı” + isteğe bağlı mesaj. Sıra var (aynı anda tek uyarı),
    video en çok MAXS sn oynar, resim/GIF IMGS sn durur, ✕ ya da Esc geçer. Klipler SADECE bu cihazda (IndexedDB 'toplanti-atis'), buluta gitmez.
-   Ayar 'toplanti:atis' {vol} — gelenlerin ses düzeyi (0 = sessiz). Sınıf öneki at-, panel .fxp.atp (geri tuşu .fxp'yi zaten kapatır).
+   Ayar 'toplanti:atis' {out: atış sesi (dosyayla gider, meta.v — herkes bu yükseklikte duyar), me: kendi atışını duyma, vol: gelenler}; 0 = sessiz. Sınıf öneki at-, panel .fxp.atp (geri tuşu .fxp'yi zaten kapatır).
    Ana betiğin C, P, pfSend, toast, esc, ic, RM, lsg, lss yardımcılarını çalışırken kullanır. */
 const Atis=(()=>{
   const K='toplanti:atis',MAXB=25e6,MAXS=15,IMGS=6,QMAX=6,MAXN=24;
   const $=(s,r=document)=>r.querySelector(s);
-  const CF=()=>Object.assign({vol:.8},lsg(K,{}));
+  const CF=()=>{const c=lsg(K,{});return{vol:.8,out:1,me:c.vol??.8,...c}};
+  const br=v=>v==null||!isFinite(v)?1:Math.max(0,Math.min(1,+v));
+  /* ekrandaki klibin yüksekliği: kendi atışın → me; gelen → gönderenin atış sesi × senin “Gelenler” ayarın */
+  const volOf=it=>it.me?CF().me:CF().vol*br(it.v);
   const ST={own:[],pop:null,q:[],cur:null,busy:'',msg:''};
   let dbp=null;const db=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('toplanti-atis',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
   const tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('f',m),s=t.objectStore('f'),r=f(s);t.oncomplete=()=>ok(r?.result);t.onerror=()=>no(t.error)})};
@@ -38,7 +41,7 @@ const Atis=(()=>{
   async function fire(id){if(ST.busy)return;if(!C.in){say('Ekrana atmak için görüşmede ol');return}const x=ST.own.find(o=>o.id===id);if(!x)return;
     const r=await tx('readonly',s=>s.get(id)).catch(()=>null);if(!r?.b){say('Klip bulunamadı');return}
     const fid=('t'+Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,16),msg=(ST.msg||'').trim().slice(0,90),
-      meta={k:'al',id:fid,n:C.name||'',t:msg,f:{id:fid,sz:r.b.size,ty:x.ty,nm:x.n}};
+      meta={k:'al',id:fid,n:C.name||'',t:msg,v:CF().out,f:{id:fid,sz:r.b.size,ty:x.ty,nm:x.n}};
     show(r.b,{n:C.name||'Sen',t:msg,ty:x.ty,me:1});
     const peers=typeof pfPeers==='function'?pfPeers(C.code).length:0;if(!peers){say('Sadece sen gördün — görüşmede başka kimse yok');return}
     ST.busy=id;paint();
@@ -48,11 +51,11 @@ const Atis=(()=>{
 
   /* ── gelen (index.html pfRecv → got) ── */
   function got(blob,m,p){if(!blob)return;const ty=String(m?.f?.ty||'');if(!okType(ty)||blob.size>MAXB*1.2)return;
-    show(new Blob([blob],{type:ty}),{n:(p?.name||m.n||'Biri').slice(0,40),t:String(m.t||'').slice(0,90),ty})}
+    show(new Blob([blob],{type:ty}),{n:(p?.name||m.n||'Biri').slice(0,40),t:String(m.t||'').slice(0,90),ty,v:br(m.v)})}
 
   /* ── ekranda göster (sıra) ── */
   function show(blob,o){if(ST.q.length>=QMAX)return;ST.q.push({blob,...o});if(!ST.cur)next()}
-  function next(){const it=ST.q.shift();if(!it){ST.cur=null;return}ST.cur=it;const u=URL.createObjectURL(it.blob),vid=isVid(it.ty),vol=CF().vol;
+  function next(){const it=ST.q.shift();if(!it){ST.cur=null;return}ST.cur=it;const u=URL.createObjectURL(it.blob),vid=isVid(it.ty),vol=volOf(it);
     const el=document.createElement('div');el.className='at-ov';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
     el.innerHTML=`<div class="at-c"><div class="at-md">${vid?`<video playsinline src="${u}"></video>`:`<img src="${u}" alt="">`}<button type="button" class="at-x" aria-label="Geç (Esc)" data-tip="Geç">${ic('x')}</button><button type="button" class="at-snd" hidden>🔊 Sesi aç</button></div>
       <div class="at-tx"><p class="at-t"><b>${esc(it.n)}</b> ekrana attı!</p>${it.t?`<p class="at-s">${esc(it.t)}</p>`:''}<i class="at-bar"></i></div></div>`;
@@ -64,7 +67,7 @@ const Atis=(()=>{
     if(vid){const v=$('video',el);v.volume=Math.max(0,Math.min(1,vol));v.muted=vol<=0;
       v.addEventListener('ended',end);v.addEventListener('error',end);
       v.addEventListener('loadedmetadata',()=>{const d=Math.min(MAXS,isFinite(v.duration)?v.duration:MAXS);go(d*1000);it.tm=setTimeout(end,d*1000+400)},{once:true});
-      v.play().catch(()=>{v.muted=true;v.play().catch(end);const s=$('.at-snd',el);s.hidden=false;s.addEventListener('click',()=>{v.muted=false;v.volume=Math.max(.05,vol||.8);s.hidden=true})})}
+      v.play().catch(()=>{const ses=!v.muted;v.muted=true;v.play().catch(end);if(!ses)return;const s=$('.at-snd',el);s.hidden=false;s.addEventListener('click',()=>{v.muted=false;v.volume=volOf(it);s.hidden=true})})}
     else{go(IMGS*1000);it.tm=setTimeout(end,IMGS*1000);if(vol>0)ding(vol)}}
   function finish(it){if(!it||it.done)return;it.done=1;clearTimeout(it.tm);const el=it.el,v=el&&$('video',el);if(v){try{v.pause()}catch{}}
     const rm=()=>{el?.remove();URL.revokeObjectURL(it.u);if(ST.cur===it){ST.cur=null;setTimeout(next,250)}};
@@ -78,14 +81,22 @@ const Atis=(()=>{
   function tile(x){const on=ST.busy===x.id;return`<div class="at-tw"><button type="button" class="at-b${on?' on':''}" data-at="${esc(x.id)}" aria-label="${esc(x.n)} — herkesin ekranına at"${ST.busy&&!on?' disabled':''}>
       <span class="at-th">${x.th?`<img src="${x.th}" alt="">`:''}<em>${isVid(x.ty)?fmtS(x.d)||'Video':x.ty==='image/gif'?'GIF':'Resim'}</em>${on?'<i class="at-pg"></i>':''}</span><span class="at-n">${esc(x.n)}</span></button>
       <button type="button" class="at-del" data-atdel="${esc(x.id)}" aria-label="${esc(x.n)} sil" data-tip="Sil">${ic('x')}</button></div>`}
-  function html(){const v=Math.round(CF().vol*100);return`<div class="fx-h"><b>Ekrana at</b><label class="fx-v" data-tip="Gelenlerin ses düzeyi">${ic('wave')}<input type="range" min="0" max="100" value="${v}" aria-label="Gelen kliplerin ses düzeyi" class="at-vol"></label></div>
+  const VS=[['out','Atış sesi','Attığını herkes bu yükseklikte duyar'],['me','Kendi duyduğum','Attığını sen bu yükseklikte duyarsın'],['vol','Gelenler','Başkalarının attıkları sende']];
+  function html(){const c=CF();return`<div class="fx-h"><b>Ekrana at</b></div>
     <input class="at-m" maxlength="90" placeholder="Mesaj ekle (isteğe bağlı)" aria-label="Klibin altında görünecek mesaj" value="${esc(ST.msg)}">
     <div class="at-g">${ST.own.map(tile).join('')}<label class="at-add" tabindex="0"><i>＋</i><span>Video ya da GIF ekle</span><input type="file" accept="video/mp4,video/webm,video/quicktime,video/*,image/gif,image/webp,image/png,image/jpeg" multiple hidden></label></div>
+    <div class="at-vs" role="group" aria-label="Ses">${VS.map(([k,n,a])=>{const v=Math.round(c[k]*100);return`<label data-tip="${a}"><span>${n}</span><input type="range" min="0" max="100" value="${v}" data-atv="${k}" aria-label="${n}: ${a}"><output>${v?'%'+v:'Kapalı'}</output></label>`}).join('')}</div>
     <p class="fx-f">${ST.own.length?'Dokun → herkesin ekranında sesiyle oynar (en çok '+MAXS+' sn).':'MP4, WebM, MOV ya da GIF ekle (en çok 25 MB). Dokununca görüşmedeki herkesin ekranında Twitch uyarısı gibi, sesiyle oynar.'} Klipler sadece bu cihazda saklanır.</p>`}
-  function paint(){const p=ST.pop;if(!p)return;const f=document.activeElement?.dataset?.at,m=document.activeElement?.classList?.contains('at-m');p.innerHTML=html();
+  function paint(){const p=ST.pop;if(!p)return;const f=document.activeElement?.dataset?.at,m=document.activeElement?.classList?.contains('at-m');
+    /* açıkken sadece klipler yenilenir: gönderim bitince ses kaydırıcısı elden kaçmasın, yazılan mesaj silinmesin */
+    const y=document.createElement('template');y.innerHTML=html();if($('.at-g',p)){for(const s of['.at-g','.fx-f'])$(s,p).replaceWith($(s,y.content))}else{p.replaceChildren(y.content);wireSes()}
     if(f)$(`[data-at="${CSS.escape(f)}"]`,p)?.focus();else if(m)$('.at-m',p)?.focus();wire()}
-  function wire(){const p=ST.pop;$('.at-vol',p).addEventListener('input',e=>{lss(K,{...CF(),vol:e.target.value/100})});
-    $('.at-m',p).addEventListener('input',e=>{ST.msg=e.target.value});
+  /* sesler: çekerken ekranda oynayan klip de hemen değişir; bırakınca (oynayan yoksa) o yükseklikte kısa bir ses duyulur */
+  function wireSes(){const p=ST.pop;$('.at-m',p).addEventListener('input',e=>{ST.msg=e.target.value});
+    for(const r of p.querySelectorAll('[data-atv]')){r.addEventListener('input',()=>{const v=+r.value;lss(K,{...CF(),[r.dataset.atv]:v/100});r.nextElementSibling.textContent=v?'%'+v:'Kapalı';
+        const it=ST.cur,m=it?.el&&$('video',it.el);if(m&&$('.at-snd',it.el).hidden){const w=volOf(it);m.volume=w;m.muted=w<=0}});
+      r.addEventListener('change',()=>{if(!ST.cur&&+r.value)ding(r.value/100)})}}
+  function wire(){const p=ST.pop;
     const fi=$('.at-add input',p);fi.addEventListener('change',()=>{addOwn([...fi.files]);fi.value=''});
     $('.at-add',p).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}})}
   function open(btn){if(ST.pop){close();return}const p=document.createElement('div');p.className='fxp atp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Ekrana at');ST.pop=p;document.body.append(p);

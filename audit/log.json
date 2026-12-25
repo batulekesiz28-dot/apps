@@ -15147,5 +15147,34 @@
     "text": "Gerçek telefonda, ekran kilitliyken denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T23:53:21+03:00",
+  "change": "Toplantı · Ekrana at'ta atış sesi ve kendi duyduğun ses ayrı ayarlanıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ekrana at'ta tek ses ayarı vardı; attığın klibin karşıda ne kadar yüksek çıkacağı ayarlanamıyordu.",
+    "fix": "Atış sesi, Kendi duyduğum ve Gelenler ayrı kaydırıcılar oldu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "iPhone'da video sesi kısılamıyor (Apple izin vermiyor); orada sadece tamamen kapatmak işe yarar."
+   }
+  ]
  }
 ]

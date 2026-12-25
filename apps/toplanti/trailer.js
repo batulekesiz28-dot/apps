@@ -1,4 +1,4 @@
-/* Tanıtım filmi (2026-12-25, ek 136 — kullanıcı: “premium, Samsung/Apple kalitesinde ama aşırı gerçekçi durmayan, uygulamayı ve özelliklerini tanıtan,
+/* Tanıtım filmi (2026-12-25, ek 137 — kullanıcı: “premium, Samsung/Apple kalitesinde ama aşırı gerçekçi durmayan, uygulamayı ve özelliklerini tanıtan,
    bir sürü gerçek uygulama videosu olan, hareketleri akıcı, müziği şahane”). Hikâyeli 3B film kalktı.
    Gerçek bir video dosyası: fragman.mp4 (yatay 16:9, 60 kare), fragman-dik.mp4 (telefon 4:5). Üretimi tools/toplanti-fragman (uygulamanın kendi ekran kayıtları + sade kurgu + Tours “Enthusiast”).
    Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/kurgu.html ile aynı (ölçü 2.2505 sn).

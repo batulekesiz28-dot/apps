@@ -10,9 +10,14 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.25.04',d:'25 Aralık 2026',t:'🎬 Yeni tanıtım filmi',items:[
+    {v:'2026.12.25.05',d:'25 Aralık 2026',t:'🎬 Yeni tanıtım filmi',items:[
       ['🎬','Baştan yapıldı','77 saniyede uygulamanın kendisi: mesajlar, oyun, görüntülü arama, birlikte film, beyaz tahta, yanan mesaj, arka planlar ve kendi arayüzün. Hepsi gerçek ekran kaydı.'],
       ['🎵','Yeni müzik','Görüntüler müziğin vuruşuyla değişiyor. Ana ekrandaki “Fragman”dan, telefonda Ayarlar listesinden açılır.']]},
+    {v:'2026.12.25.04',d:'25 Aralık 2026',t:'❄️ Yeni kar, sade ayarlar',items:[
+      ['❄️','Yeni kar','Kar artık sade ve yumuşak yağıyor, yazma kutusunun üstünde birikiyor. İki minik kardan adam var. Parmağınla ya da fareyle yana süpür, kar savrulur ve yeniden birikir.'],
+      ['⚙️','Ayarlar kısaldı','Telefonda ana liste sekiz satır: ses, kamera ve altyazı “Görüşmeler”de, engellenenler ve yedek “Gizlilik ve yedek”te. Yazılar kısaldı. Aradığını “Ayar ara”dan da bulursun.'],
+      ['⌨️','Klavye artık işini bozmaz','Telefonda anket ve etkinlik oluştururken pencere kapanmıyor. Yazmaya başlayınca sohbet en alta iniyor.'],
+      ['✋','Metin seç','Telefonda mesaja basılı tut → Metin seç: istediğin kelimelere dokun, kopyala. Tarayıcının kendi seçme menüsü artık çıkmıyor.']]},
     {v:'2026.12.25.03',d:'25 Aralık 2026',t:'📱 Telefon baştan düzenlendi',items:[
       ['📞','Aramalar sekmesi','Altta dört sekme var: Sohbetler, Aramalar, Arkadaşlar, Ayarlar. Yeni toplantı, kodla katılma, planlama ve son aramaların tek yerde.'],
       ['🗂️','Aradığın hep orada','Yenilikler, Yardımcı, Kaydedilenler, Favori videolar, Fragman ve Yıl özeti artık telefonda Ayarlar listesinde.'],

@@ -6,8 +6,10 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-25 akşam (Toplantı: yeni tanıtım filmi)
-**Son commit:** Toplantı — tanıtım filmi 3: uygulamanın gerçek ekranıyla ürün tanıtımı (77 sn, 60 kare/sn; yatay + telefon), yeni müzik (Tours “Enthusiast”), eski hikâyeli film ve Blender dosyaları silindi. Üretim `tools/toplanti-fragman/README.md`, harita ek 136, KARARLAR “Tanıtım filmi”, test `film.js`. Dal: `claude/gifted-cray-spnqew` (main'e alınınca yayına girer).
+**Son commit:** Toplantı — tanıtım filmi 3: uygulamanın gerçek ekranıyla ürün tanıtımı (77 sn, 60 kare/sn; yatay + telefon), yeni müzik (Tours “Enthusiast”), eski hikâyeli film ve Blender dosyaları silindi. Üretim `tools/toplanti-fragman/README.md`, harita ek 137, KARARLAR “Tanıtım filmi”, test `film.js`. Dal: `claude/gifted-cray-spnqew` (main'e alınınca yayına girer).
 - **Açık:** gerçek telefonda ve Safari'de denenmedi.
+**Önceki commit:** Toplantı — telefonda klavye anket/etkinlik penceresini kapatmıyor, sohbet en alta iniyor; “Metin seç” ekranı; ayarlar üç grupta (telefonda 8 satır); yeni kar (`kar.js`, yazma kutusunda birikir). Harita ek 136, KARARLAR “klavye, seçim, sade ayarlar, yeni kar”, test `klavye.js`, `kar.js`. **Dal `claude/epic-lamport-wuxvlo`; main'e birleştirilmeden yayına çıkmaz.**
+- **Açık:** gerçek telefonda ve iPhone'da denenmedi. Claude'un kar sayfası bu ortamdan açılamadı, tariflerden yapıldı.
 **Önceki commit:** Toplantı — telefon baştan: altta dört sekme (Sohbetler · Aramalar · Arkadaşlar · Ayarlar), bilgisayar ana ekranındaki her iş telefonda da var, kaydırmalı geçişler, 43 arka planın hepsi telefonda (`telbg.js` + yeni `telgl.js`, ekran kartında ayrı işçide), Zippo çizimi de arkada (`zippo-isci.js`, ilk silme takılmaz). Harita ek 135, KARARLAR “Toplantı telefon baştan”, test `telefon.js`, `akici.js`, `hiz.js`, `duman.js tel`.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 - **Açık:** gerçek telefonda ve iPhone/Safari'de denenmedi; ölçümler 6× yavaşlatılmış başsız Chrome'da. Kullanıcı “kasıyor” derse önce hangi arka plan ve telefon olduğunu sor, `hiz.js` ile ölç.
@@ -17,7 +19,6 @@
 - **⚠️ Kural:** `apps/toplanti/` içinde bir şey değişince `node tools/toplanti-eski/derle.js` çalıştır, çıktıyı da commit'le.
 - **Açık:** iPhone/Safari'de ve gerçek eski telefonda denenmedi (Chrome 68, 71, 75, 80, 95, 106 gerçek tarayıcıyla denendi).
 **Önceki commit:** Toplantı — kendi arayüzün 4: “Ekle” (serbest parçalar), sohbet penceresi, 7 hazır tasarım (`parca.js`). Harita ek 132, test `ek124.js parca`.
-**Önceki commit:** Toplantı — Ayarlar’dan seçilen arka plan/renk tasarımınkinin önüne geçer (`Duzen.tema`), Ray açılınca liste saydam kalır. Harita ek 130, test `ek124.js zemin`.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

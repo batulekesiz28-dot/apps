@@ -456,7 +456,20 @@
 .ch-gpm button{justify-content:flex-start;padding:0 10px}
 
 /* telefon: mesaja basılı tutunca tarayıcının metin seçimi / “Google'da ara” menüsü açılmaz → bizim menü (tepki, sil, kopyala) */
-@media (hover:none){.ch-list .ch-b{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ch-list .ch-b img,.ch-list .ch-gw{-webkit-touch-callout:none}}
+/* 2026-12-25: yalnız mesajda değil uygulamanın her yerinde (ad, saat, ayar yazısı, bağlantı, resim) — yazı kutuları hariç. Yazının bir kısmı: menüden “Metin seç” (chat.js metinSec) */
+@media (hover:none) and (pointer:coarse){html,html :is(.so-w.ok-w,.ch-list .ch-b,.bl-tp code,.qr-k){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}a,img{-webkit-touch-callout:none}
+  :is(input,textarea,[contenteditable=true]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}}
+.ts-t{position:relative;padding:6px 0 34px;font-size:19px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);touch-action:pan-y}
+.ts-t>span{padding:3px 0}.ts-t>span.on{background:color-mix(in srgb,var(--acc) 34%,transparent)}
+.ts-k{position:absolute;width:44px;height:44px;touch-action:none}
+.ts-k::before{content:'';position:absolute;left:12px;top:6px;width:20px;height:20px;background:var(--acc);border-radius:50%}.ts-k.a::before{left:2px;border-top-right-radius:0}.ts-k.z::before{left:22px;border-top-left-radius:0}
+.ts-f{flex:none;display:flex;gap:10px;padding:10px 20px calc(16px + env(safe-area-inset-bottom))}.ts-f .btn.btn.btn{flex:1 1 0;height:48px}
+/* telefonda yazı yazılan pencere (anket, etkinlik, ilet, grup adı, şifre…): ekranın altında, klavyenin hemen üstünde */
+.ch-pop.ch-alt.ch-alt.ch-alt{left:8px;right:8px;top:auto;bottom:calc(8px + var(--kb,0px) + env(safe-area-inset-bottom));width:auto;max-width:none;min-width:0;max-height:calc(100dvh - var(--kb,0px) - 16px - env(safe-area-inset-top));box-sizing:border-box;overflow:auto;overscroll-behavior:contain;border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+.ch-alt .ch-pf{padding:14px;gap:10px}.ch-alt .ch-pfo{max-height:none;overflow:visible;gap:8px}.ch-alt :is(.ch-pf,.ch-rn,.sb-gj) .in{height:48px;font-size:16px}
+.ch-alt .ch-pf>.btn.pri{position:sticky;bottom:0;height:48px;flex:none;z-index:1}.ch-alt .ch-fw{max-height:calc(min(100dvh - var(--kb,0px),620px) - 32px)}
+/* iPhone: klavye sayfanın üstünü örter, küçültmez → sayfayı biz kısaltırız (chat.js kbI) */
+html.kb-i body{height:calc(100% - var(--kb,0px))}html.kb-i .sh-bg{bottom:var(--kb,0px)}html.kb-i .sh{max-height:calc(100dvh - var(--kb,0px) - 16px)}
 .ch-atm{min-width:230px}
 
 /* ── mesaj menüsü (modern): ayrı tepki hapı + simgeli dikey liste ── */
@@ -1220,3 +1233,5 @@ html.lk-light .pg-t>i{color:color-mix(in srgb,var(--c) 62%,#10131c)}
 .ch-swi{position:absolute;left:8px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--ink);opacity:0;pointer-events:none;transition:background-color .15s,color .15s}
 .ch-swi svg.i{width:19px;height:19px}.ch-swi.ok{background:var(--acc);color:var(--acc-ink)}
 .ch-isit{position:fixed;inset:0;visibility:hidden;pointer-events:none;contain:strict;display:flex;flex-direction:column;z-index:-1}
+/* ❄️ yazma kutusunda biriken kar (kar.js) */
+.ch-f>canvas.kr{position:absolute;z-index:2;pointer-events:none}.ch-f>canvas.kr[hidden]{display:none}

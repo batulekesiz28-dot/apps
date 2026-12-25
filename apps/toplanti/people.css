@@ -181,7 +181,7 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 /* ayarlar sayfası (#ayarlar): solda sekmeler, sağda içerik */
 .st-p{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px;padding:0 24px 0 14px}
 .st-n{display:flex;flex-direction:column;gap:2px;padding:6px 0 24px;overflow:auto}
-.st-n button{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;font-size:14.5px;color:var(--ink2);text-align:left;transition:background .15s,color .15s}
+.st-n button{flex:none;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;font-size:14.5px;color:var(--ink2);text-align:left;transition:background .15s,color .15s}
 .st-n button:hover{background:var(--sf);color:var(--ink)}.st-n button svg.i{width:19px;height:19px;flex:none}
 .st-n button[aria-pressed=true]{background:var(--sf2);color:var(--ink);font-weight:600}.st-n button[aria-pressed=true] svg.i{color:var(--acc)}
 .st-c{min-height:0;overflow:auto;display:flex;flex-direction:column;max-width:660px;padding-right:20px}
@@ -204,7 +204,8 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 @media (max-width:760px){.st-p.tel{display:block;overflow:auto;padding:0;overscroll-behavior:contain}
   .st-p.tel .st-c{overflow:visible;max-width:none;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
   /* ayar sayfaları telefonda: bölüm çizgisi yok (boşluk ayırır), yazılar okunur boyda */
-  .st-p.tel .sh-b :is(.bl-v,.opt,.bl-nt,.st-advd){border-color:transparent}.st-p.tel .sh-b :is(.hint,.opt small,.bl-r){font-size:14px;line-height:1.45}.st-p.tel .sh-b :is(.lb,.opt b){font-size:15px}}
+  .st-p.tel .sh-b :is(.bl-v,.opt,.bl-nt,.st-advd){border-color:transparent}.st-p.tel .sh-b :is(.hint,.opt small,.bl-r){font-size:14px;line-height:1.45}.st-p.tel .sh-b :is(.lb,.opt b){font-size:15px}.st-p.tel .sh-b .lb{color:var(--ink)}
+  .st-p.tel .sh-b .in{border-radius:16px}.st-p.tel .sh-b .bl-v .lb{margin:0}.st-p.tel .sh-b .opt{align-items:center}}
 /* 📱 telefonda ayarlar listesi (index.html stEv/stKis): simge + ad + tek satır açıklama; kart, sekme şeridi yok */
 .st-ev{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
 :is(.st-ev,.sb-l) .st-q.st-q.in{display:block;width:calc(100% - 32px);height:44px;margin:4px 16px 8px;padding:0 16px;font-size:15px;border-radius:22px;background:var(--sf);border-color:transparent}
@@ -442,13 +443,7 @@ html.ray .sb:not(.ryw) .sb-h>.sb-ib+.sb-ib{margin-left:0}
 /* misafir onayı formu (2026-12-12) */
 .apg-g{display:flex;gap:8px;margin:20px auto 0;max-width:340px}.apg-g .in{flex:1;min-width:0;min-height:44px}.apg-g .btn{min-height:44px;flex:none}
 /* Ayarlar: sık 5 sekme + “Daha fazla” (2026-12-12 sadeleştirme) */
-.st-n .st-mo{justify-content:space-between;margin-top:8px;color:var(--ink3);font-size:13px;font-weight:600}
-.st-n .st-mo b{font-size:17px;font-weight:500;width:19px;text-align:center}
-.st-n:not(.mo) .st-mo~button{display:none}
-.st-n.mo .st-mo~button{animation:stMo .14s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes stMo{from{opacity:0;translate:0 -6px}}
-@media (max-width:640px){.st-n .st-mo{margin-top:0}}
-@media (prefers-reduced-motion:reduce){.st-n.mo .st-mo~button{animation:none}}
+.st-n .st-h{margin:16px 12px 4px;font-size:13px;font-weight:600;color:var(--ink3)}.st-n.srch .st-h{display:none}
 .st-adv{margin:26px 0 4px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
 
 /* 📱 Telefon: WhatsApp / Telegram düzeni (2026-12-13; 2026-12-25 dört sekme + büyük, kolay okunan yazı).
@@ -528,8 +523,7 @@ html[data-motion=off] :is(.sb-fab,.sb-bn button::before,.ar-k i){transition:none
 #app>.shell{overflow:clip}
 /* ayarlar sadeleştirme (2026-12-13): arama, sayfa açıklaması, kapalı “Gelişmiş ayarlar” */
 .st-n .st-q{flex:none;height:40px;margin:0 0 8px;padding:0 12px;font-size:14px;border-radius:12px}
-.st-n button[hidden],.st-n.srch .st-mo{display:none!important}
-.st-n.srch .st-mo~button:not([hidden]){display:flex}
+.st-n button[hidden]{display:none!important}
 .st-q0{margin:6px 12px;font-size:13px;color:var(--ink3)}
 .st-c .st-d{margin:4px 0 10px;padding:0 2px;font-size:14px;line-height:1.45;color:var(--ink3)}
 .st-advd{margin:22px 0 0;border-top:1px solid var(--line)}
@@ -541,6 +535,7 @@ html[data-motion=off] :is(.sb-fab,.sb-bn button::before,.ar-k i){transition:none
 .st-advd>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (hover:hover){.st-advd>summary:hover{color:var(--acc)}}
 @media (max-width:760px){.st-c .st-d{margin:2px 0 8px;font-size:13px}.st-advd>summary small{display:none}}
+.st-c .bl-v .lb{margin:0}
 @media (prefers-reduced-motion:reduce){.st-advd>summary::after{transition:none}}
 /* profil kartında gruptan at (2026-12-13) — kendi satırında */
 .pcard [data-pc=kick],.pcard [data-pc=unkick]{display:block;margin:16px auto 0;min-height:40px}

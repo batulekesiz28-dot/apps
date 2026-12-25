@@ -5,7 +5,7 @@
 const es=require('esbuild'),fs=require('fs'),path=require('path'),cr=require('crypto');const{cevir}=require('./css.js');
 const KOK=path.join(__dirname,'../..'),T=path.join(KOK,'apps/toplanti'),E=path.join(T,'eski'),oku=f=>fs.readFileSync(f,'utf8');
 const HD={target:['chrome61','ios12'],supported:{destructuring:true},minify:true,legalComments:'none',charset:'utf8',logLevel:'silent'};
-const html=oku(T+'/index.html'),YOL=[['../../shared/cors.js','eski/cors.js'],["'emoji-tr.js","'eski/emoji-tr.js"],["'hf-worklet.js","'eski/hf-worklet.js"],["'vox-worklet.js","'eski/vox-worklet.js"],["'./vendor/ns/index.js'","'./eski/ns/index.js'"],['../../sw.js','../../sw-eski.js']];
+const html=oku(T+'/index.html'),YOL=[['../../shared/cors.js','eski/cors.js'],["'emoji-tr.js","'eski/emoji-tr.js"],["'kar.js","'eski/kar.js"],["'hf-worklet.js","'eski/hf-worklet.js"],["'vox-worklet.js","'eski/vox-worklet.js"],["'./vendor/ns/index.js'","'./eski/ns/index.js'"],['../../sw.js','../../sw-eski.js']];
 /* \p{Extended_Pictographic} Chrome <71'de yok → aralıklar */
 const EPI='\\u{1F000}-\\u{1FAFF}\\u{2190}-\\u{21FF}\\u{2300}-\\u{23FF}\\u{25A0}-\\u{27BF}\\u{2900}-\\u{297F}\\u{2B00}-\\u{2BFF}\\u{A9}\\u{AE}\\u{203C}\\u{2049}\\u{2122}\\u{2139}\\u{3030}\\u{303D}\\u{3297}\\u{3299}',EKO='#*0-9\\u{200D}\\u{20E3}\\u{FE0F}\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}\\u{E0020}-\\u{E007F}';
 const resim=s=>s.replace(/\\p\{(Extended_Pictographic|Emoji_Component|RGI_Emoji)\}/g,(m,a,i)=>{const o=s.slice(Math.max(0,i-200),i),ic=o.lastIndexOf('[')>o.lastIndexOf(']'),r=a==='Emoji_Component'?EKO:EPI;return ic?r:'['+r+']'});
@@ -18,7 +18,7 @@ const paket=s=>{const c=(re,y)=>{if(!re.test(s))throw Error('index.html: '+re+' 
 const cik={},ekle=(f,s)=>{cik[f]=s};
 /* betikler */
 let govde=paket(html);const DOS=[...html.matchAll(/<script src="([^"?]+)(?:\?v=[^"]*)?"><\/script>|<script>S\("([^"?]+)/g)].map(m=>m[1]||m[2]);for(const f of DOS)ekle('eski/'+path.basename(f),js(f,oku(path.join(T,f))));
-for(const f of['emoji-tr.js','hf-worklet.js','vox-worklet.js','lookfx-worker.js','telgl.js','zippo-isci.js','../../shared/cors.js','../../shared/motion.js','../../shared/install.js'])ekle('eski/'+path.basename(f),js(f,oku(path.join(T,f))));
+for(const f of['emoji-tr.js','hf-worklet.js','vox-worklet.js','lookfx-worker.js','telgl.js','kar.js','zippo-isci.js','../../shared/cors.js','../../shared/motion.js','../../shared/install.js'])ekle('eski/'+path.basename(f),js(f,oku(path.join(T,f))));
 const tuval=oku(__dirname+'/yama-tuval.js');for(const f of['eski/lookfx-worker.js','eski/zippo-isci.js'])cik[f]=js('yama-tuval.js',tuval)+cik[f];
 for(const f of fs.readdirSync(T+'/vendor/ns').filter(f=>f==='index.js'))ekle('eski/ns/'+f,js(f,oku(T+'/vendor/ns/'+f)));
 ekle('eski/skin.css',es.transformSync(oku(KOK+'/shared/skin.css'),{...HD,loader:'css'}).code);

@@ -66,16 +66,9 @@ const KURES=`float d=length(v);if(d>1.)discard;vec3 N=vec3(v,sqrt(1.-d*d));`;
 
 /* ── sahneler ── */
 const SC={
- /* ❄️ */
- kar:{on:CAM,S:`float y=u.y;r=mix(Z(vec3(.040,.052,.090),mix(cB,cA,.05)),Z(vec3(.105,.145,.235),mix(cB,cA,.20)),smoothstep(.0,.88,y));r=mix(r,r*.6+cA*.12,.25*(1.-uL));
-  r=I(r,Z(vec3(.7,.8,1.),vec3(1.)),.10*exp(-length((p-vec2(.76,.11)*uR)/uR.x)*3.6));r=I(r,cK,yl(p,38.,.35)*.5*smoothstep(.6,.1,y)*(1.-uL));
-  float g=uR.y*.885+7.*sin(p.x*.011+1.)+4.*sin(p.x*.027);
-  r=mix(r,Z(vec3(.075,.105,.170),mix(cB,cA,.24)),.75*max(cam(p,g+6.,31.,70.,.3),cam(p,g+4.,43.,96.,5.6)*.8));
-  r=mix(r,Z(vec3(.050,.072,.125),mix(cB,cA,.34)),.85*cam(p,g+10.,58.,128.,9.2)*step(.35,abs(u.x-.5)*2.));
-  float kr=smoothstep(-1.,1.,p.y-g);r=mix(r,mix(Z(vec3(.20,.25,.37),vec3(.97,.98,1.)),Z(vec3(.10,.13,.21),mix(cB,vec3(1.),.4)),smoothstep(0.,90.,p.y-g)),kr);
-  float g2=uR.y*.93+6.*sin(p.x*.016+4.);r=mix(r,Z(vec3(.155,.20,.31),vec3(1.)),.6*smoothstep(-1.,1.,p.y-g2)*smoothstep(70.,0.,p.y-g2));`,
-  P:[{n:230,v:`float z=s.z*s.z,H=uR.y+30.,W=uR.x+40.,rz=uT*5.+24.*sin(uT*.21)+11.*sin(uT*.53+1.7);p.y=mod(s.y*H+uT*mix(17.,66.,z)*(.8+.4*s.w),H)-15.;p.x=mod(s.x*W+rz*mix(.4,1.5,z)+sin(uT*(.5+s.w)+s.x*40.)*mix(4.,13.,z),W)-20.;b=vec2(mix(1.,2.7,z));k=vec4(Z(vec3(.93,.96,1.),vec3(1.)),mix(.38,.92,z));`,f:'float d=length(v);a=smoothstep(1.,.35,d);if(uL>.5){r=mix(mix(cA,vec3(1.),.35),vec3(1.),smoothstep(.95,.45,d));a=smoothstep(1.,.75,d);}'},
-   {n:9,v:`float H=uR.y+60.,W=uR.x+80.,rz=uT*9.+46.*sin(uT*.21);p.y=mod(s.y*H+uT*mix(80.,125.,s.z),H)-30.;p.x=mod(s.x*W+rz*1.6+sin(uT*.8+s.x*40.)*20.,W)-40.;b=vec2(mix(6.,12.,s.z));k=vec4(Z(vec3(.9,.95,1.),vec3(1.)),mix(.10,.22,s.w)*(1.+uL));`,f:'a=smoothstep(1.,.2,length(v));'}]},
+ /* ❄️ sade zemin + yavaş süzülen yumuşak yuvarlak taneler (2026-12-25; manzara ve odak dışı lekeler kalktı). Yazma kutusundaki yığın: kar.js. Bilgisayardaki eşi lookfx.js `kar` */
+ kar:{S:`r=mix(mix(cB,cA,mix(.03,.20,uL)),mix(cB,cA,mix(.13,.10,uL)),u.y);`,
+  P:[{n:190,v:`float z=s.z*s.z,H=uR.y+24.,W=uR.x+40.,rz=uT*4.+16.*sin(uT*.17);p.y=mod(s.y*H+uT*mix(13.,42.,z)*(.85+.3*s.w),H)-12.;p.x=mod(s.x*W+rz*mix(.4,1.2,z)+sin(uT*(.35+s.w*.5)+s.x*40.)*mix(6.,16.,z),W)-20.;b=vec2(mix(1.1,3.7,z)*(1.+.35*uL));k=vec4(Z(vec3(.94,.96,1.),vec3(1.)),mix(.42,.95,z));`,f:'float d=length(v);a=smoothstep(1.,.5,d);if(uL>.5){r=mix(mix(cA,vec3(1.),.45),vec3(1.),smoothstep(.95,.55,d));a=smoothstep(1.,.7,d);}'}]},
  /* 🌧 */
  yagmur:{on:CAM,S:`float y=u.y;r=mix(Z(vec3(.050,.060,.088),mix(cB,cK,.07)),Z(vec3(.085,.110,.160),mix(cB,cA,.16)),smoothstep(0.,.85,y));r=mix(r,r*.7+cA*.05,.4*(1.-uL));
   float n=fb(vec2(p.x/210.,p.y/90.));r=I(r,Z(vec3(.35,.42,.55),cK),.10*smoothstep(.45,.0,y)*smoothstep(.35,.8,n));

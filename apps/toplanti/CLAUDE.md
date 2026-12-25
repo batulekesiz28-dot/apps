@@ -286,3 +286,9 @@ epo`, fetch + reset origin/main — kullanıcının çalışmasına dokunmaz) ek
   - Yan çubukta hareketli arka plan varken buzlu cam yok (uikit.css; duzen “cam” seçilirse kalır).
   - **Yanıt/düzenle/spoiler/ek çubuğu** chat.js `cubuk(b,on)`: yazma kutusunun arkasından çıkar, kapanınca kopyası (`.ch-gh`) geri iner, liste birlikte kayar. `display` geçişi kullanma.
   - Test: `cubuk.js`, `pcfps.js`, `sahne-hiz.js`. Başsız Chrome'da ekran kartı yok → sayılar yalnız önce/sonra için.
+- **Toplantı ek 142 (2026.12.25.10) — arama her cihazda susar + dar yazma kutusu (kullanıcı: “telefonda sürekli çalıyor pcden açsak bile”):**
+  - Sebepler: `#cevap=` push'u öncelik 1 idi (uyuyan telefona geç gider); açık sayfa başka cihazda açıldığını bilmiyordu; sayfa susunca `sw.js` 3,5 sn döngüsü sürüyordu; geç/çift gelen `#oda=` yeniden çaldırıyordu.
+  - index.html `calNote(code,{a|r|x})` odanın `sig` koleksiyonuna `to:'~cvp'` yazar; `calWatch(code,cb,hazir)` izler (aynı kişinin `~vc` nabzı da “açıldı” sayılır). Sunucu kuralı değişmedi.
+  - people.js: `aramaGeldi` (çalmadan önce odaya bakar, en çok 1,2 sn) → `ring`; `sustur(c,{x,red})` haber dışarıdan; `cevap(c,red)` bu cihazda karar (enter() içinde de çağrılır, arama başına bir kez): not + kendi konuna `#cevap=` + `Bil.sus`. `BT` biten aramalar.
+  - sw.js: `tpSus(kod,haber,ek)`, `TPKO` çalan kod, `TPB`/'bitti' önbelleği; sayfa ↔ sw mesajı `{tpSus:KOD}`. `Bil.ping` seçeneği `sus:1` → ntfy.sh yedeğinde sessiz.
+  - chat.js `darBak()`: yazma kutusu 130 px altına düşerse `.ch-f.dar`. Test: `calma.js`, `sw-bildirim.js`.

@@ -9,7 +9,8 @@
 - `node perf.js` — boştayken iş yükü (CDP: betik/stil/yerleşim ms/sn, aktif setInterval listesi, DOM değişimi, rAF): ana ekran, 120 mesajlık sohbet, görüşme.
 - `node misafir.js` — misafir onayı: istek → ret → yeniden istek → onay → perde kalkar (`?gonay`, yönetici kimliğiyle).
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
-- `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız).
+- `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
+- `node calma.js` — aynı kişinin iki cihazı: birinde aç/reddet → öbürü susar, arayan vazgeçer, sonradan açılan sayfa çalmaz; görüşme yanındaki dar sohbette yazma kutusu.
 - `node hava.js <klasör> [kar,yagmur] [--light] [--tel] [--hold]` — kar ve yağmur sahnesi: sohbet görüntüsü, kare süresi, konsol hatası.
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
 - `node perf-tel.js [kar,yagmur|yok] [--sade] [--ui=] [--cpu=4]` — telefonda akıcılık (Pixel 7, işlemci 4× yavaş, 120 mesaj): liste, sohbet açma, boşta, kaydırma, yazma, gönderme → kare/sn, en uzun kare, ana iş yükü. Tek başına çalıştır (paralel koşarsan sayı bozulur); sahne başına ~25 sn.

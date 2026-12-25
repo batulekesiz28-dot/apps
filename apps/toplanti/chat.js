@@ -823,7 +823,7 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
     /* menü sadece KULLANICI kaydırınca kapanır (2026-12-12, kullanıcı: “biri mesaj atınca açık olan kapanmasın”) — yeni mesajla en alta kendiliğinden kayma menüyü kapatmaz */
     vnPull(V.el.list);swReply(V.el.list);
     /* liste kısalınca (klavye, yanıt şeridi, büyüyen yazı kutusu) en alttaysan en altta kalırsın */
-    {const L=V.el.list;V.atE=1;V.ro?.disconnect();if(window.ResizeObserver){V.ro=new ResizeObserver(()=>{if(V.atE&&V.el.list===L&&!(V.kay>Date.now()))L.scrollTop=1e7});V.ro.observe(L)}}
+    {const L=V.el.list;V.atE=1;V.ro?.disconnect();if(window.ResizeObserver){V.ro=new ResizeObserver(()=>{if(V.atE&&V.el.list===L&&!(V.kay>Date.now()))L.scrollTop=1e7});V.ro.observe(L);const F=V.el.f;let fw=0;if(F){V.fro?.disconnect();V.fro=new ResizeObserver(()=>{const w=F.clientWidth;if(w!==fw&&V.el.f===F){fw=w;darBak()}});V.fro.observe(F)}}}
     {const us=()=>{V.us=Date.now();V.kay=0};['wheel','touchmove'].forEach(ev=>V.el.list.addEventListener(ev,us,{passive:true}));V.el.list.addEventListener('pointerdown',e=>{if(e.target===V.el.list)us()},{passive:true});V.el.list.addEventListener('keydown',us)}
     V.att=[];V.sel=null;V.el.selb=$('.ch-selb',host);lookApply();vcWatch(code);
     /* silme animasyonu çakmağı beklemesin: son yazanların Zippo'su önceden gelir (5 dk önbellek) */
@@ -1801,7 +1801,9 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const TBH=[['vc','Sesli oda','vol'],['bg','Sohbet arka planı','pal'],['media','Medya geçmişi','img'],['search','Sohbette ara','search'],['voice','Sesli ara','phone'],['call','Görüntülü ara','video']];
   const tbGet=()=>{const t=get('toplanti:tb',{})||{};return{c:Array.isArray(t.c)?(t.c.includes('sp')&&!t.c.includes('n18')&&!t.n18?[...t.c,'n18']:t.c):['game','poll','plan','sp','n18'],h:Array.isArray(t.h)?t.h:matchMedia('(max-width:760px)').matches?['search','vc','bg','media']:['search'],d:Array.isArray(t.d)?t.d:[]}};
   function tbSet(k,arr){const t=tbGet();t[k]=arr;put('toplanti:tb',t);tbApply();try{window.tbDock?.()}catch{}}
-  function tbApply(){const t=tbGet();if(V.el.f)$$('[data-tb]',V.el.f).forEach(b=>b.classList.toggle('tb-h',t.c.includes(b.dataset.tb)));if(V.el.head)$$('[data-tbh]',V.el.head).forEach(b=>b.classList.toggle('tb-h',t.h.includes(b.dataset.tbh)));window.Duzen?.tools()/* kendi arayüzün: düğmelerin yeri ve sırası */}
+  /* yazma kutusu daracık kalıp “Mesaj” harf harf alt alta düşmesin (2026-12-25): yer yoksa + ve emoji dışındaki düğmeler gizlenir, + menüsünde görünür */
+  function darBak(){const f=V.el.f,ta=V.el.ta;if(!f||!ta)return;f.classList.remove('dar');const w=ta.offsetWidth;if(w&&w<130)f.classList.add('dar')}
+  function tbApply(){const t=tbGet();if(V.el.f)$$('[data-tb]',V.el.f).forEach(b=>b.classList.toggle('tb-h',t.c.includes(b.dataset.tb)));if(V.el.head)$$('[data-tbh]',V.el.head).forEach(b=>b.classList.toggle('tb-h',t.h.includes(b.dataset.tbh)));window.Duzen?.tools()/* kendi arayüzün: düğmelerin yeri ve sırası */;darBak()}
   function tbRows(k,L){const t=tbGet()[k];return L.map(([key,n,e])=>`<label class="tb-r"><span>${ti(e)}</span><b>${n}</b><input type="checkbox" data-tbk="${k}" value="${key}"${t.includes(key)?'':' checked'}><i></i></label>`).join('')}
   function tbWire(root){if(root._tbw)return;root._tbw=1;root.addEventListener('change',e=>{const x=e.target.closest('[data-tbk]');if(!x)return;const k=x.dataset.tbk,hid=$$(`[data-tbk="${k}"]`,root).filter(i=>!i.checked).map(i=>i.value);tbSet(k,hid)})}
   function tbEdit(anchor){const p=pop(`<div class="tb-ed"><b class="ch-lsh">Araç çubuğu</b><small class="ch-lkh">Yazma çubuğunda görünenler</small>${tbRows('c',TBC)}<small class="ch-lkh">Sohbetin üst çubuğu</small>${tbRows('h',TBH)}<small class="tb-n">Kapattıkların + ve ⋯ menüsünde durur. Görüşme çubuğu: Ayarlar → Kişiselleştir.</small></div>`,anchor,'ch-tbp');tbWire(p)}

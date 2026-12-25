@@ -48,6 +48,8 @@ const Bil=(()=>{
   /* çalan arama: 3 sn'de bir tur, durdurma fonksiyonu döner. o.title verilirse ve sayfa görünmüyorsa sistem bildirimi de her turda yeniden çalar */
   function ring(o){let on=true,i=0;const go=()=>{if(!on)return;play('ring',true);if(o?.title&&(o.when?o.when():document.visibilityState!=='visible')&&i++<15)show(o.title,o.body,{tag:'tp-call',sticky:true,silent:audible(),vibrate:[700,300,700,300,700],url:o.url,icon:o.icon,face:o.face,alive:()=>on});setTimeout(go,2800)};go();
     return()=>{on=false;closeTag('tp-call')}}
+  /* servis çalışanındaki zili de sustur (bildirimi kapatmak yetmez: 3,5 sn'de bir yeniden gösteriyor) */
+  async function sus(k){try{const r=await navigator.serviceWorker?.getRegistration(swScope.href);r?.active?.postMessage({tpSus:k})}catch{}}
   async function closeTag(tag){if(AND){AND.post({t:'kapat',tag});return}if(typeof window.tpNative==='function'){try{window.tpNative(JSON.stringify({t:'untoast',tag}))}catch{}return}try{const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag})||[]).forEach(n=>n.close())}catch{}}
 
   /* ── tarayıcı bildirimi ── */
@@ -81,6 +83,7 @@ const Bil=(()=>{
   async function swInfo(){if(!AND&&!window.caches||typeof Chat==='undefined'||typeof People==='undefined'||!People.signed)return;try{const g=Chat.rooms().map(r=>r.c).filter(c=>!c.startsWith('dm:')),j=JSON.stringify({g:g.filter(c=>!Chat.muted(c)),m:Chat.rooms().map(r=>r.c).filter(c=>c.startsWith('dm:')&&Chat.muted(c)).map(c=>'dm='+c.slice(3).split('_').find(x=>x!==People.uid))});if(j===swInfo.l)return;swInfo.l=j;if(AND){AND.post({t:'bilgi',j});return}await(await caches.open('tp-act')).put('info',new Response(j))}catch{}}
   setTimeout(()=>{acts();swInfo()},4500);setInterval(swInfo,20e3);addEventListener('pagehide',swInfo);document.addEventListener('visibilitychange',()=>{swInfo();if(!document.hidden)acts()});navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data?.tpAct)acts()});
   window.__tpNativeGo=u=>{if(typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}};
+  navigator.serviceWorker?.addEventListener?.('message',e=>{const k=e.data?.tpSus;if(typeof k==='string'&&typeof People!=='undefined')People.sustur(k,e.data)});
   navigator.serviceWorker?.addEventListener?.('message',e=>{const u=e.data?.tpGo;if(u&&typeof u==='string'&&u.startsWith(location.origin)){if(u===location.href&&typeof route==='function')route();else location.href=u}});
 
   /* ── telefonda çalsın (ntfy) ── */
@@ -113,7 +116,7 @@ const Bil=(()=>{
     let rs=0;const R=await relay();
     if(R)try{const r=await jpost(R.url+'/send',{topic,...m});const j=await r.json().catch(()=>({}));if(j.sent>0&&(o.prio||3)<5)return true;rs=j.sent>0?true:r.ok?0:r.status}catch{}
     /* ntfy.sh: aktarıcı kimseye ulaşamadıysa; aramada (öncelik 5) ntfy uygulamasındaki gerçek zil için her zaman (sessiz hata) */
-    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,...m,tags:o.tags||[]})});return rs===true||r.ok?true:r.status}catch{return rs===true?true:0}}
+    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,...m,tags:o.tags||[],...(o.sus?{priority:1}:{})})});return rs===true||r.ok?true:r.status}catch{return rs===true?true:0}}
   /* ── ARKA PLAN BİLDİRİMİ (web push, sunucusuz): tarayıcının push aboneliği ntfy.sh'ın herkese açık web push anahtarıyla açılır ve
      ntfy.sh'a "bu konuya mesaj gelince bana push at" diye kaydedilir (POST /v1/webpush). Arkadaşın Bil.ping ile o konuya yazınca
      ntfy.sh bu cihaza push gönderir → kök sw.js (tpPush) bildirimi gösterir: site/sekme kapalıyken de (Android Chrome, bilgisayarda
@@ -161,4 +164,4 @@ const Bil=(()=>{
   setTimeout(()=>pushKeep(),4000);
   /* profildeki konu (başka cihazında açılmış) bu cihaza da gelir → bütün cihazların aynı bildirimi alır */
   function adopt(t){if(!/^tp[a-z0-9]{18,40}$/.test(t||'')||ph().topic===t)return false;setPh({topic:t,on:true});pushKeep(true);return true}
-  return{acts,actDo,play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();
+  return{acts,actDo,sus,play,zippo,ring,can,perm,ask,show,ph,setPh,ping,cfg,setCfg:o=>put('toplanti:snd',{...cfg(),...o}),audible,closeTag,pushOn,pushOff,pushKeep,pushCan,adopt,IOS,relay,later,stackClear,get pushOK(){return pushCfg().on&&perm()==='granted'}}})();

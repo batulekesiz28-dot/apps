@@ -64,7 +64,12 @@ window.Duzen=(()=>{
   function eff(c){const o={};for(const b of BARS){const e=c[b];if(!e)continue;const j=e==='su'||e==='sa'?'sb':'';o[b]=j?{e:e==='su'?'t':'b',j,d:false,ada:0}:{e,j:'',d:yan(e)||e==='f'&&!!c[bf(b,'kv')],ada:e==='f'||c[bf(b,'kk')]?1:0}}
     const f=c.fr;if(f){if(o[f])o.fr={e:o[f].e,j:f,d:o[f].d,ada:0};else if(f==='su'||f==='sa')o.fr={e:f==='su'?'t':'b',j:'sb',d:false,ada:0};else{const e=f.startsWith('kb')?'b':f;o.fr={e,j:'',d:yan(e)||e==='f'&&!!c.fv,ada:e==='f'||c.fb?1:0}}}return o}
   const sira=c=>[...c.sr,...[...S.sr[0]].filter(x=>!c.sr.includes(x))];
-  function rings(c,P=eff(c)){const o=[];for(const h of sira(c)){const k=HP[h],e=k==='sb'?c.sb:P[k]&&!P[k].j?P[k].e:'';if(e&&EDGE.includes(e))o.push([k,e])}return o}
+  function rings(c,P=eff(c)){const o=[];for(const h of sira(c)){const k=HP[h],e=k==='sb'?c.sb:P[k]&&!P[k].j?P[k].e:'';if(e&&EDGE.includes(e))o.push([k,e])}
+    /* soldaki/sağdaki liste hep tam boy: üstteki ya da alttaki çubuk ada ise veya zemini yoksa listenin altında (üstünde) boş köşe bırakır → liste onun dışına alınır, çubuk listenin yanında ortalanır */
+    const i=o.findIndex(x=>x[0]==='sb');if(i>0&&yan(o[i][1])){const j=o.findIndex(([k,e])=>k!=='sb'&&!yan(e)&&bos(c,k,P));if(j>=0&&j<i)o.splice(j,0,...o.splice(i,1))}return o}
+  const bos=(c,k,P)=>{const f=k==='fr',z=c[f?'fsf':bf(k,'kf')]||c.sf;return!!P[k]?.ada||z==='yok'||!z&&!c.gap&&!c[f?'fc':bf(k,'kc')]};
+  /* Dışa al / İçe al: yeni sıra; ekranda bir şey değişmeyecekse null (düğme kapalı) */
+  const kaydir=(c,k,v)=>{const L=rings(c).map(x=>x[0]),i=L.indexOf(k),o=L[i+v];if(i<0||!o)return null;const A=sira(c),x=A.indexOf(HF[k]),y=A.indexOf(HF[o]);[A[x],A[y]]=[A[y],A[x]];const sr=A.join('');return rings({...c,sr}).map(x=>x[0]).join()===L.join()?null:sr};
   function place(c,P){const C=Array(2*NR+2).fill('auto'),R=[...C];C[NR+1]=R[NR+1]='minmax(0,1fr)';const A={};rings(c,P).forEach(([k,s],i)=>{const r=i+1,e=2*NR+3-r,t=s==='l'||s==='t'?r:2*NR+2-r;A[k]=yan(s)?`${r}/${t}/${e}/${t+1}`:`${t}/${r}/${t+1}/${e}`;if(k==='sb'){if(yan(s))C[t]='calc(var(--sbw) + var(--dzg))';else R[t]='calc(var(--sbh) + var(--dzg))'}});const J=(a,x)=>a.slice(1).map(v=>x&&v[0]==='c'?'auto':v).join(' ');return{A,C:J(C),R:J(R),Cx:J(C,1),Rx:J(R,1)}}
 
   /* vurgu rengi: tema --acc'yi satır içi !important yazar (look.js apply) → biz de aynı yere yazarız; look.js her uygulayışta Duzen.acc()'i yeniden çağırır */
@@ -243,7 +248,7 @@ window.Duzen=(()=>{
   const pal=k=>{const ev=k==='hd'||k==='cm'?k:'',M=Object.keys(IT).sort((a,b)=>(IT[b][2]===ev)-(IT[a][2]===ev)),f=KF(k);return row('',`<div class="dz-ml" role="group" aria-label="Düğmeler">${M.map(x=>`<button type="button" data-dz="ml" data-k="${k}" data-v="${x}" aria-pressed="${has(k,x)}">${kic(x)}<span>${IT[x][0]}</span></button>`).join('')}</div><small class="dz-nt">${ED.tel?'Sıralamak için yukarıdaki düğmeyi sürükle; başka çubuğa da bırakabilirsin.':'Düğmeleri ekranda ya da buradan sürükle: başka bir çubuğa bırak, boş yere bırakırsan yeni çubuk olur, dışarı atarsan kalkar.'}</small>${S[f][0]==='-'&&ED.c[f]!=='-'?`<button type="button" class="lnk" data-dz="set" data-k="${f}" data-v="-">Varsayılana dön</button>`:''}`,'st')};
   const YZS=(k,n='Yüzeyi')=>seg(k,[['','Genel'],['cam','Cam'],['dolu','Dolu'],['cizgi','Çizgi'],['yok','Saydam']],n);
   /* aynı ekranı paylaşan parçaların sırası: dıştaki boydan boya uzanır */
-  const kat=k=>{const L=rings(ED.c).map(x=>x[0]),i=L.indexOf(k);return ED.tel||i<0||L.length<2?'':row('Sırası',`<span class="dz-kt"><button type="button" class="btn sec" data-dz="kt" data-k="${k}" data-v="-1"${i?'':' disabled'}>Dışa al</button><button type="button" class="btn sec" data-dz="kt" data-k="${k}" data-v="1"${i<L.length-1?'':' disabled'}>İçe al</button></span>`)};
+  const kat=k=>{const L=rings(ED.c).map(x=>x[0]),i=L.indexOf(k);return ED.tel||i<0||L.length<2?'':row('Sırası',`<span class="dz-kt"><button type="button" class="btn sec" data-dz="kt" data-k="${k}" data-v="-1"${kaydir(ED.c,k,-1)?'':' disabled'}>Dışa al</button><button type="button" class="btn sec" data-dz="kt" data-k="${k}" data-v="1"${kaydir(ED.c,k,1)?'':' disabled'}>İçe al</button></span>`)};
   const IC=k=>[...(ED.tel?[]:[['su','Liste üstü'],['sa','Liste altı']]),...(k==='fr'?BARS.filter(b=>ED.c[b]).map(b=>[b,ADI(b)]):[])],icine=k=>{const l=IC(k);return l.length?seg(k,l,'Başka parçanın içine koy'):''};
   const YER=t=>t?[['t','Üst'],['b','Alt'],['','Yok']]:[['l','Sol'],['r','Sağ'],['t','Üst'],['b','Alt'],['f','Serbest'],['','Yok']],grp=(n,h)=>`<section><h4>${n}</h4>${h}</section>`,ince=(k,h)=>h?`<details class="dz-da" data-da="${k}"${ED.ac.has(k)?' open':''}><summary>İnce ayar</summary><div>${h}</div></details>`:'';/* az kullanılanlar burada: panel kısa kalır */
   function insp(){const c=ED.c,t=ED.tel,k=ED.on,yan_=yan(c.sb);if(k==='ek')return Parca.panel();if(k==='pr')return parcalar();
@@ -357,7 +362,7 @@ window.Duzen=(()=>{
       else if(a==='ml'){if(performance.now()<(ED.sus||0))return;const o={};if(has(k,v))cik(o,k,v);else if(!koy(o,k,v))return;set(o)}
       else if(a==='mx'){ED.mx=v;panel()}
       else if(a==='yc'){const b=BARS.find(b=>!ED.c[b]);if(b){ED.on=b;ED.pi=-1;set({[b]:ED.tel?'b':'f',...(ED.c[bf(b,'ks')]?{}:{[bf(b,'ks')]:'CVS',[bf(b,'kz')]:0})});panel(1)}}
-      else if(a==='kt'){const L=rings(ED.c).map(x=>x[0]),i=L.indexOf(k),o=L[i+ +v];if(o){const A=sira(ED.c),x=A.indexOf(HF[k]),y=A.indexOf(HF[o]);[A[x],A[y]]=[A[y],A[x]];set({sr:A.join('')})}}
+      else if(a==='kt'){const sr=kaydir(ED.c,k,+v);if(sr)set({sr})}
       else if(a==='sc'){ED.sc=v;panel();tick(300)}
       else if(a==='pre'||a==='my'){const c=kar(a==='pre'?PRE[ED.tel?'tel':'pc'][i][1]:my()[i]?.c);push();ED.pi=-1;snap(()=>{ED.c=c;apply()});if(a==='pre'&&Parca.var(c.px,'w')){Parca.diz();ED.pre=[`data-dz="pre" data-i="${i}"`,enc(ED.c)]}panel();tick()}
       else if(a==='rm'){const x=my()[i],s=get();if(!x)return;const L=s.l;s.l=L.filter(y=>y!==L.find(z=>z.n===x.n&&z.t===x.t&&enc(z.c)===enc(x.c)));put(s);panel();say(`“${x.n}” silindi`,'Geri al',()=>{const t=get();t.l=[...(t.l||[]),x];put(t);if(ED)panel()})}

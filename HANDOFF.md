@@ -9,6 +9,7 @@
 **Son commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 139, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
+- **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
 - **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
 **Önceki commit:** Toplantı — telefonda klavye anket/etkinlik penceresini kapatmıyor, sohbet en alta iniyor; “Metin seç” ekranı; ayarlar üç grupta (telefonda 8 satır); yeni kar (`kar.js`, yazma kutusunda birikir). Harita ek 136, KARARLAR “klavye, seçim, sade ayarlar, yeni kar”, test `klavye.js`, `kar.js`.
 - **Açık:** gerçek telefonda ve iPhone'da denenmedi. Claude'un kar sayfası bu ortamdan açılamadı, tariflerden yapıldı.

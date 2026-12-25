@@ -14861,6 +14861,27 @@
   ]
  },
  {
+  "at": "2026-12-25T18:30:00+03:00",
+  "change": "Toplantı · Kendi arayüzünde sohbet listesinin altındaki boşluk kapandı: liste artık hep pencerenin dibine kadar iniyor",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Altta ortada duran kısayol çubuğu varken sohbet listesi erken bitiyor, altında boş bir köşe kalıyordu.",
+    "fix": "Liste tam boy oldu, çubuk listenin yanında ortalanıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Emoji düğmesi başlığa taşınınca panel düğmenin yanında değil, yazma kutusunun üstünde açılıyordu.",
+    "fix": "Panel yine bastığın düğmenin altında açılıyor."
+   }
+  ]
+ },
+ {
   "at": "2026-12-25T18:48:00+03:00",
   "change": "Toplantı: yeni fragman. Mesajların üstünde biriken kar, ekran paylaşımı, gürültü engelleme ve ses değiştirici gibi yalnız burada olan özellikler önde.",
   "scores": {},

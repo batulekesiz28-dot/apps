@@ -260,7 +260,7 @@ html[data-dzed] :is(.fst,.kst,.sb-r,.ch-m){transition:none}html[data-dzn=tel]:no
 .dz-ct{position:absolute;z-index:8;border-radius:3px;background:var(--acc);pointer-events:none;box-shadow:0 0 0 2px var(--bg)}.dz-ct.dolu{border-radius:12px;background:color-mix(in srgb,var(--acc) 26%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
 :is(.dz-gv,.dz-gh){position:absolute;z-index:6;pointer-events:none;background:var(--acc);opacity:.75}.dz-gv{top:0;bottom:0;width:1px}.dz-gh{left:0;right:0;height:1px}:is(.dz-gv,.dz-gh,.dz-ct)[hidden]{display:none}
 /* panel */
-.dz-pn{position:absolute;right:0;top:0;bottom:0;width:340px;display:flex;flex-direction:column;background:var(--bg2);box-shadow:-1px 0 0 var(--line)}
+.dz-pn{position:absolute;z-index:6;right:0;top:0;bottom:0;width:340px;display:flex;flex-direction:column;background:var(--bg2);box-shadow:-1px 0 0 var(--line)}
 .dz-nv{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px 14px 10px}
 .dz-nv button{display:grid;justify-items:center;gap:5px;padding:9px 2px 8px;border-radius:14px;color:var(--ink2);font-size:12px;font-weight:500;transition:background .15s,color .15s}.dz-nv svg.i{width:20px;height:20px}
 .dz-nv button:hover{background:var(--sf);color:var(--ink)}.dz-nv button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--ink);font-weight:600}.dz-nv button[aria-pressed=true] svg.i{color:var(--acc)}

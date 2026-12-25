@@ -114,7 +114,9 @@ const Look=(()=>{
       fontLink('lkuif',U&&U[3]&&!F?'https://fonts.googleapis.com/css2?family='+U[3]+'&display=swap':'')}
     for(const [k,a] of [['rd','lkRd'],['bs','lkBs'],['bb','lkBb'],['ms','lkMs'],['av','lkAv']])if(cfg[k])root.dataset[a]=cfg[k];else delete root.dataset[a];{const bc=/^#[0-9a-f]{6}$/i.test(cfg.bc||'')?cfg.bc:D.bc;st.setProperty('--lk-bc',bc);st.setProperty('--lk-bci',lum(bc)>.18?'#0B0C10':'#FFFFFF')}
     const app=document.getElementById('app');if(app)app.style.zoom=cfg.fz&&cfg.fz!==1?cfg.fz:'';
-    root.classList.toggle('lk-anim',!!cfg.anim);root.classList.toggle('lk-tel',TEL());if(document.body)bgLayer({acc:ac,ink,bg,light:f>.5});root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
+    root.classList.toggle('lk-anim',!!cfg.anim);root.classList.toggle('lk-tel',TEL());if(document.body)bgLayer({acc:ac,ink,bg,light:f>.5});karY(cfg.anim==='kar');root.lang=cfg.lang==='en'?'en':'tr';try{window.I18N?.set(cfg.lang)}catch{}}
+  /* kar sahnesi açıkken yazma kutusunda biriken kar (kar.js): ilk gerektiğinde iner */
+  let KY=0;const karY=on=>{if(window.Kar)Kar.ac(on);else if(on&&!KY){KY=1;const s=document.createElement('script');s.src='kar.js?v=20261225e';s.onload=()=>Kar.ac(curA()==='kar');document.head.append(s)}};
   let FXH=null;/* imleç takibi: genelde kapalı (kullanıcı tercihi); takımyıldız ağında fare sahnenin kendisi (bir yıldız olur, noktaları iter) → orada varsayılan açık, ayrı anahtarla kapanır (şikayet: “takımyıldızında mouse arka planı hareket ettirmiyor”) */
   const MXD={ag:1,koi:1,izgara:1,pusula:1,zen:1,halka:1,kure:1},mxOn=()=>TEL()?false:MXD[cfg.anim]?cfg['amx_'+cfg.anim]!==false:cfg.amx===true;
   const fxo=()=>({sp:cfg.as??1,dn:cfg.ad??1,mx:mxOn(),bl:cfg.ab||0}); /* bl: bulanıkken tuval düşük çözünürlükte çizilir (zaten bulanık görünecek → çok daha az iş) */
@@ -405,15 +407,14 @@ const Look=(()=>{
   function secTb(){const T=typeof Chat!=='undefined'&&Chat.tb;if(!T)return'';const dk=typeof DKT!=='undefined'?DKT:[];
     return`<div class="lk-tb"><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — yazma çubuğu</b>${T.rows('c',T.C)}</div><div class="tb-ed tb-in"><b class="ch-lsh">Sohbet — üst çubuk</b>${T.rows('h',T.H)}</div>${dk.length?`<div class="tb-ed tb-in"><b class="ch-lsh">Görüşme çubuğu</b>${T.rows('d',dk)}</div>`:''}</div><small class="hint">Kapattıkların silinmez: sohbette + ve ⋯ menüsünde, görüşmede “Diğer”de durur.</small>`}
   /* sekmeli, sade düzen (kullanıcı: “her şey çok karmaşık”): bir anda tek sekme, solda/üstte tek canlı önizleme */
-  const NAV=[['st','Stiller','✨'],['rk','Renk','🎨'],['yz','Yazı','🔤'],['gr','Şekil','🧩'],['bl','Mesajlar','💬'],['zp','Zippo','🔥'],['ap','Arka plan','🌌'],['dg2','Diğer','⚙️']];
-  let LT=(()=>{try{const v=sessionStorage.getItem('toplanti:lkt')||'st';return v==='ac'?'st':v}catch{return'st'}})();
+  let LT=(()=>{try{const v=sessionStorage.getItem('toplanti:lkt')||'ap';return v==='ac'?'ap':v}catch{return'ap'}})();
   /* body işlevse sadece gerekince üretilir: telefonda yalnız açık olan bölüm çizilir (PG), bilgisayarda hepsi (sekme değişimi anında olsun) */
   let PG='';const sec=(t,h,body,hw)=>PG&&t!==PG?'':`<section class="lk-s" data-tab="${t}"><h3>${h}</h3>${hw||''}${typeof body==='function'?body():body}</section>`;
   /* 📱 telefonda Kişiselleştir = kısa liste → dokununca kendi sayfası (#ayarlar/kis/<bölüm>); index.html `setTel` çağırır */
-  const TNAV=[['ap','Arka plan','Kar, yağmur, galaksi ya da fotoğrafın','planet'],['rk','Renk ve gece modu','Tema, vurgu rengi, koyu / açık','brush'],['bl','Mesajlar','Balon şekli, rengi ve aralığı','lay'],['yz','Yazı','Yazı tipi ve boyutu','pen'],['st','Görünüm','Kendi arayüzün, sade / zengin, stiller','tel'],['gr','Şekiller','Köşeler, düğmeler, profil fotoğrafları','spark'],['zp','Zippo','Mesaj silerken yakan çakmağın','fire'],['dg2','Diğer','Parlaklık, dil, araç çubukları','gear']];/* zippo.js look.js'ten SONRA yüklenir → süzme okunurken (dışa açılan TNAV) */
+  const TNAV=[['ap','Arka plan','Kar, yağmur, galaksi ya da fotoğrafın','planet'],['rk','Renk','Tema, gece modu, vurgu rengi','brush'],['bl','Mesajlar','Balon şekli, rengi ve aralığı','lay'],['yz','Yazı','Yazı tipi ve boyutu','pen'],['st','Arayüz','Sade ya da zengin görünüm, hazır stiller','tel'],['gr','Şekiller','Köşeler, düğmeler, profil fotoğrafları','spark'],['zp','Zippo','Mesaj silerken yakan çakmağın','fire'],['dg2','Diğer','Parlaklık, dil, araç çubukları','gear']];/* zippo.js look.js'ten SONRA yüklenir → süzme okunurken (dışa açılan TNAV) */
   function settings(el,sub){PG='';if(sub){PG=LT=TNAV.some(x=>x[0]===sub)?sub:'ap';try{sessionStorage.setItem('toplanti:lkt',LT)}catch{}}paintSet(el)}
   function paintSet(el){if(!PG||PG==='yz'||PG==='st')fontPreviews();if(!PG||PG==='st')uiPreviews();const sy=el.closest('.st-p,.sh-b,main')?.scrollTop;el.innerHTML=`<div class="lk-set${PG?' tel':''}" data-t="${LT}">
-      ${PG?'':`<nav class="lk-nav" role="tablist">${NAV.map(([k,n,e])=>`<button type="button" role="tab" data-lk="go" data-v="${k}" aria-selected="${LT===k}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</nav>`}
+      ${PG?'':`<nav class="lk-nav" role="tablist">${TNAV.map(([k,n])=>`<button type="button" role="tab" data-lk="go" data-v="${k}" aria-selected="${LT===k}">${n}</button>`).join('')}</nav>`}
       <div class="lk-body">${PG&&!/rk|yz|gr|bl/.test(PG)?'':`<aside class="lk-side">${secPrev(1)}<button type="button" class="lnk lk-rnd" data-lk="rnd" title="Rastgele tema + arka plan">🎲 Şansıma bırak</button></aside>`}<div class="lk-main">
       ${sec('st','Telefon görünümü',()=>segOf('ph',[['','Sade'],['z','Zengin']]),'<p class="lk-how">Sade: WhatsApp gibi, sadece sohbet listesi. Zengin: mini karakterler, widget’lar ve arama çubuğu da görünür. Seçtiğin arka plan ikisinde de çalışır. Bilgisayarı etkilemez.</p>')}
       ${window.Duzen?sec('st','Kendi arayüzün',()=>Duzen.settingsHTML()):''}

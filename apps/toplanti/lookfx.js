@@ -137,28 +137,23 @@ const LookFX=(()=>{
   const mkc=(w,h)=>{const v=document.createElement('canvas');v.width=Math.max(1,Math.round(w));v.height=Math.max(1,Math.round(h));return v};
   const h0=S=>S.h*.85; /* yağmurda ıslak yerin başladığı çizgi */
   /* gök + sis içinde çam sırası + yer: küçük tuvale çizilip büyütülür → kendiliğinden odak dışı; üstüne ince gren (koyu degradede bant olmasın) */
-  function wxLand(S,o){const{w,h,C,q}=S,L=P.light,W=Math.max(60,w),H=Math.max(40,h),v=mkc(W*Math.min(1,S.dpr),H*Math.min(1,S.dpr)),x=v.getContext('2d');x.scale(v.width/W,v.height/H);
+  function wxLand(S){const{w,h,C,q}=S,L=P.light,W=Math.max(60,w),H=Math.max(40,h),v=mkc(W*Math.min(1,S.dpr),H*Math.min(1,S.dpr)),x=v.getContext('2d');x.scale(v.width/W,v.height/H);
     let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,css(C.t));g.addColorStop(.5,css(C.m));g.addColorStop(.86,css(C.b));g.addColorStop(1,css(C.b));x.fillStyle=g;x.fillRect(0,0,W,H);
     {const r=Math.max(W,H)*.75,l=x.createRadialGradient(S.lx*W,S.ly*H,0,S.lx*W,S.ly*H,r),k=L?[255,255,255]:mixc([150,176,226],P.acc,.2);l.addColorStop(0,css(k,L?.5:.27));l.addColorStop(.35,css(k,L?.22:.11));l.addColorStop(1,css(k,0));x.fillStyle=l;x.fillRect(0,0,W,H)}
-    const base=H*(o.snow?.9:.86);
+    const base=H*.86;
     const row=(ds,yb,hh,col,gap)=>{const t=mkc(W/ds,H/ds),c=t.getContext('2d');c.scale(1/ds,1/ds);c.fillStyle=css(col);
       for(let X=-hh*.3;X<W+hh*.3;X+=gap*(.45+rn()*1.1)){const th=hh*(.5+rn()*.62)*(.8+.35*Math.sin(X/W*7+hh)),y1=yb+8+rn()*6,bw=th*(.17+rn()*.05);c.beginPath();c.moveTo(X,y1-th);let y=y1-th;const n=9;for(let i=1;i<=n;i++){const k=i/n;y=y1-th+th*k;const b=bw*Math.pow(k,.85);c.lineTo(X+b*(.92+rn()*.2),y);c.lineTo(X+b*.55,y-th*.012)}for(let i=n;i>0;i--){const k=i/n;y=y1-th+th*k;const b=bw*Math.pow(k,.85);c.lineTo(X-b*.55,y-th*.012);c.lineTo(X-b*(.92+rn()*.2),y)}c.closePath();c.fill()}
       c.fillRect(-9,yb+2,W+18,H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(t,0,0,W,H)};
     const fog=(y,a)=>{const f=x.createLinearGradient(0,y-H*.24,0,y+H*.06);f.addColorStop(0,css(C.b,0));f.addColorStop(1,css(C.b,a));x.fillStyle=f;x.fillRect(0,y-H*.24,W,H)};
     row(S.thumb?2:11,base-H*.03,H*.13,mixc(C.b,C.tr,.26),H*.02);fog(base,.6);row(S.thumb?1.6:7,base+H*.005,H*.185,mixc(C.b,C.tr,.5),H*.036);fog(base+H*.01,.62);
-    if(o.snow){for(let i=0;i<3;i++){const y=base+H*(.0+i*.036),a=x.createLinearGradient(0,y-H*.02,0,y+H*.09),c1=mixc(C.g,[255,255,255],L?.5:.06+i*.05);a.addColorStop(0,css(c1));a.addColorStop(1,css(mixc(C.g,C.b,.55)));x.fillStyle=a;x.beginPath();x.moveTo(-5,H+5);for(let X=-5;X<=W+20;X+=16)x.lineTo(X,y+Math.sin(X/W*(4.2+i*1.7)+i*2.1)*H*.013+Math.sin(X/W*11+i)*H*.004);x.lineTo(W+20,H+5);x.closePath();x.fill()}}
-    else{const y=h0(S)*H/h,a=x.createLinearGradient(0,y-H*.015,0,H);a.addColorStop(0,css(C.g,0));a.addColorStop(.12,css(C.g,.92));a.addColorStop(1,css(mixc(C.g,C.t,.5)));x.fillStyle=a;x.fillRect(0,y-H*.015,W,H);
+    {const y=h0(S)*H/h,a=x.createLinearGradient(0,y-H*.015,0,H);a.addColorStop(0,css(C.g,0));a.addColorStop(.12,css(C.g,.92));a.addColorStop(1,css(mixc(C.g,C.t,.5)));x.fillStyle=a;x.fillRect(0,y-H*.015,W,H);
       /* ışığın ıslak yerdeki dikey yansıması */x.globalCompositeOperation=L?'source-over':'lighter';for(let i=0;i<26;i++){const u=rn(),X=S.lx*W+(rn()-.5)*W*.5*(.4+u),Y=y+(H-y)*u,r=W*(.03+rn()*.07);x.globalAlpha=(L?.2:.1)*(1-u*.5);x.drawImage(haze(C.hz),X-r,Y-r*.09,r*2,r*.18)}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
     if(!S.thumb){const n=mkc(160,160),c=n.getContext('2d'),d=c.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const z=R()<.5?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=z;d.data[i+3]=R()*5}c.putImageData(d,0,0);x.setTransform(1,0,0,1,0,0);x.fillStyle=x.createPattern(n,'repeat');x.fillRect(0,0,v.width,v.height)}
     return v}
-  /* kar tanesi kümeleri: gerçek lapa kar yuvarlak değil, birbirine tutunmuş kristal öbeğidir — 8 farklı düzensiz öbek (f), 4 odak dışı leke (b), uzak nokta (d) */
+  /* kar tanesi: yumuşak kenarlı, sade yuvarlak. Açık temada beyaz tane görünsün diye kenarında ince mavi gölge */
   const WXF={};
-  function wxFlakes(L){const K=L?'l':'d';if(WXF[K])return WXF[K];const w1=L?[255,255,255]:[238,244,255],blob=(c,x,y,r,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,css(w1,a));g.addColorStop(.45,css(w1,a*.72));g.addColorStop(1,css(w1,0));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
-    const f=Array.from({length:8},()=>{const v=mkc(48,48),c=v.getContext('2d');let x=24,y=24;const n=5+Math.floor(R()*5);if(L){c.globalAlpha=.3;const g=c.createRadialGradient(24,27,2,24,27,21);g.addColorStop(0,'rgba(70,92,130,.7)');g.addColorStop(1,'rgba(70,92,130,0)');c.fillStyle=g;c.fillRect(0,0,48,48);c.globalAlpha=1}
-      for(let i=0;i<n;i++){blob(c,x,y,6+R()*7,.95);const a=R()*TAU,s=4+R()*6;x=clamp(24+(x-24)*.6+Math.cos(a)*s,12,36);y=clamp(24+(y-24)*.6+Math.sin(a)*s,12,36)}
-      c.lineCap='round';c.strokeStyle=css(w1,.55);c.lineWidth=1.6;for(let i=0;i<6;i++){const a=R()*TAU,r=10+R()*8;c.beginPath();c.moveTo(24+Math.cos(a)*5,24+Math.sin(a)*5);c.lineTo(24+Math.cos(a)*r,24+Math.sin(a)*r);c.stroke()}return v});
-    const b=Array.from({length:4},()=>{const v=mkc(64,64),c=v.getContext('2d');for(let i=0;i<5;i++){const a=R()*TAU,s=R()*7,x=32+Math.cos(a)*s,y=32+Math.sin(a)*s,r=17+R()*7,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,css(w1,.34));g.addColorStop(.55,css(w1,.24));g.addColorStop(1,css(w1,0));c.fillStyle=g;c.fillRect(0,0,64,64)}return v});
-    const d=mkc(16,16);blob(d.getContext('2d'),8,8,8,1);return WXF[K]={f,b,d}}
+  function wxTane(L){const K=L?'l':'d';if(WXF[K])return WXF[K];const v=mkc(32,32),c=v.getContext('2d');if(L){const g=c.createRadialGradient(16,16,8,16,16,16);g.addColorStop(0,'rgba(84,112,160,.42)');g.addColorStop(1,'rgba(84,112,160,0)');c.fillStyle=g;c.fillRect(0,0,32,32)}
+    const w=L?[255,255,255]:[240,245,255],R0=L?11:16,g=c.createRadialGradient(16,16,0,16,16,R0);g.addColorStop(0,css(w,1));g.addColorStop(.55,css(w,.95));g.addColorStop(1,css(w,0));c.fillStyle=g;c.fillRect(0,0,32,32);return WXF[K]=v}
   /* yağmur izi: iki ucu sönen, kenarı yumuşak ince şerit (alt ucu daha parlak) */
   function wxStreak(col){const k='st'+col.join();let s=SPR.get(k);if(s)return s;s=mkc(8,96);const x=s.getContext('2d'),d=x.createImageData(8,96);for(let j=0;j<96;j++)for(let i=0;i<8;i++){const v=j/95,e=Math.pow(v,1.5)*clamp((1-v)*9,0,1),u=Math.abs(i-3.5)/4,o=(j*8+i)*4;d.data[o]=col[0];d.data[o+1]=col[1];d.data[o+2]=col[2];d.data[o+3]=255*e*Math.pow(Math.max(0,1-u*u),1.6)}x.putImageData(d,0,0);SPR.set(k,s);return s}
   const SC={
@@ -238,42 +233,32 @@ const LookFX=(()=>{
           g.addColorStop(0,css(col,P.light?.38:.3));g.addColorStop(1,css(col,0));c.fillStyle=g;c.fillRect(0,0,w,h)}
         if(S.he>.005){const e=S.he,r=D*(.08+e*.34),g=c.createRadialGradient(S.hpx,S.hpy,0,S.hpx,S.hpy,r);g.addColorStop(0,css(P.acc,.62*e));g.addColorStop(1,css(P.acc,0));c.fillStyle=g;c.fillRect(0,0,w,h)}
         if(S.tb)S.tb=S.tb.filter(b=>{b.a-=dt*.35;if(b.a<=0)return false;const r=D*.28*(1.6-b.a*.6),g=c.createRadialGradient(b.x,b.y,0,b.x,b.y,r),col=[P.acc,P.c2,P.c3,P.warm][b.k];g.addColorStop(0,css(col,.6*b.a));g.addColorStop(1,css(col,0));c.fillStyle=g;c.fillRect(0,0,w,h);return true});c.globalCompositeOperation='source-over'}},
-    /* KAR + YAĞMUR (2026-12-22, kullanıcı: “kar aşırı yapmacık duruyor, aynısını yağmur için de söyleyebilirim, çok daha iyi hâle getir”) — ikisi de gerçek çekim mantığıyla:
-       derinlik katmanları (uzak ince ve sık, orta net, yakın odak dışı ve iri), pozlama izi (hız × süre kadar uzar), ışığa yakın olan parlar, esinti hepsini birlikte sürükler.
-       Zemin (`wxLand`: gök, sis içinde ağaç sırası, yer) tek kez kendi tuvaline çizilir (S.bgc), karede sadece basılır. Kar CSS noktalarından buraya taşındı. */
+    /* KAR (2026-12-25, kullanıcı: “kar modundaki karları Claude'un karlarına benzet”): manzara, ağaç, odak dışı leke YOK. Temanın sade zemini + yavaş süzülen yumuşak yuvarlak taneler;
+       yazma kutusunun üstünde birikmesi ve kardan adamlar kar.js. Zemin bir kez kendi tuvaline çizilir (S.bgc). Telefondaki eşi: telgl.js `kar`. */
     kar:{op:1,click(S,x,y,k){S.pf.push({x,y,t:0,k:1+k});if(S.pf.length>5)S.pf.shift()},
-      init(S){const q=S.q=S.thumb?.75:1,L=P.light;S.pf=[];S.t0=R()*500;S.wd=S.wd||0;
-        S.C=L?{t:[158,178,206],m:[184,201,224],b:[214,225,239],tr:[112,134,164],g:[232,239,248],hz:[232,240,250]}:{t:mixc([9,13,24],P.bg,.3),m:mixc([22,31,52],P.acc,.05),b:mixc([50,64,94],P.acc,.08),tr:[13,19,33],g:[74,90,122],hz:[96,116,156]};
-        S.lx=.68;S.ly=-.06;S.bgc=wxLand(S,{snow:1});const n=cnt(S,960,S.thumb?130:420),N=Math.round(n*1.6);S.f=Array.from({length:N},(_,i)=>this.mk(S,i<n?0:(i-n)/(N-n)*.8+.1,true))},
-      /* z: uzaklık — uzak .15 … net .4–.95 … odak dışı 1.1–1.9; u: fırtınada beliren yedek taneler */
-      mk(S,u,any){const c=R(),q=S.q,z=c<.56?R()*.27+.13:c<.955?.4+R()*.6:1.1+R()*.8,near=z>1;return{u,x:R()*(S.w+240)-120,y:any?R()*(S.h+40)-20:-12-R()*50,z,near,r:(near?5+R()*R()*13:z<.4?.6+z*1.9:.6+z*2.9*(.65+R()*.75))*q,k:Math.floor(R()*8),
-        a:near?.1+R()*.16:z<.4?.28+z*1.1:.62+R()*.38,p:R()*TAU,o:R()*1.6+.7,ro:R()*TAU,vr:(R()-.5)*1.8,am:(6+R()*16)*q}},
-      frame(S,dt,t){const c=S.c,{w,h,q}=S,e=S.he,L=P.light,T=t*S.sp+S.t0,d0=S.dpr,ob=obs(S),sp=S.sp;c.globalAlpha=1;c.drawImage(S.bgc,0,0,w,h);
-        /* esinti: yavaş değişen rüzgâr + kısa sağanaklar; tutunca tipiye döner (bırakınca diner) */
-        const W=(noise(T*.07,3.3)*62+14+Math.max(0,noise(T*.23,8.1))*46)*q+e*e*430*q;S.wd+=(W-S.wd)*Math.min(1,dt*2);S.gu=S.wd/260;S.lum=[[S.lx*w,h*.02,L?[255,255,255]:[196,214,250],L?.25:.34,h*.8]];
-        for(let i=0;i<2;i++){const r=Math.max(w,h)*(.42+i*.12),x=((i*.31+T*(.004+i*.0016)*(1+e*5))%1.6-.3)*w;c.globalAlpha=(L?.16:.1)+e*.16;c.drawImage(haze(S.C.hz),x-r,h*(.5+i*.13)-r*.4,r*2,r*.8)}
-        S.pf=S.pf.filter(p=>(p.t+=dt)<1.4);const X0=S.lx*w,Y0=S.ly*h,LR=Math.max(w*.62,h*.95),spr=wxFlakes(L);c.globalAlpha=1;
-        for(const f of S.f){if(f.u){f.v=clamp((e-f.u)*3,0,1);if(!f.v&&e<.02)continue}
-          const n1=noise(f.x*.0026/q+f.z*3,f.y*.0026/q-T*.16),n2=noise(f.y*.0031/q+9,f.x*.0019/q+T*.11),ph=T*f.o+f.p;
-          let vx=S.wd*(.3+f.z*.8)+n1*62*q*(.35+f.z)+Math.cos(ph)*f.am*(.4+f.z*.7),vy=(15+f.z*58)*q*(1+n2*.55+e*1.1)+Math.sin(ph*2)*f.am*.22;
+      init(S){const q=S.q=S.thumb?.75:1,L=P.light,{w,h}=S;S.pf=[];S.t0=R()*500;S.wd=S.wd||0;const v=S.bgc=mkc(4,256),x=v.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,css(L?mixc(P.bg,P.acc,.2):mixc(P.bg,P.acc,.03)));g.addColorStop(1,css(mixc(P.bg,P.acc,L?.1:.13)));x.fillStyle=g;x.fillRect(0,0,4,256);
+        const n=cnt(S,430,S.thumb?70:200),N=Math.round(n*1.8);S.f=Array.from({length:N},(_,i)=>this.mk(S,i<n?0:(i-n)/(N-n)*.8+.1,true))},
+      /* z: yakınlık (.2 uzak, küçük, yavaş … 1 yakın); u: tutunca (tipi) beliren yedek taneler */
+      mk(S,u,any){const q=S.q,z=.2+.8*Math.pow(R(),1.7);return{u,x:R()*(S.w+160)-80,y:any?R()*(S.h+20)-10:-10-R()*40,z,r:(.9+z*2.5)*q,a:.4+z*.55,p:R()*TAU,o:R()*.7+.35,am:(8+R()*14)*q}},
+      frame(S,dt,t){const c=S.c,{w,h,q}=S,e=S.he,L=P.light,T=t*S.sp+S.t0,ob=obs(S),sp=S.sp,im=wxTane(L);c.globalAlpha=1;c.drawImage(S.bgc,0,0,w,h);
+        /* hafif esinti; tutunca tipiye döner (bırakınca diner) */
+        const W=(noise(T*.06,3.3)*22+5)*q+e*e*420*q;S.wd+=(W-S.wd)*Math.min(1,dt*2);S.gu=S.wd/260;S.lum=null;S.pf=S.pf.filter(p=>(p.t+=dt)<1.4);
+        for(const f of S.f){let v=1;if(f.u){v=clamp((e-f.u)*3,0,1);if(!v&&e<.02)continue}
+          let vx=S.wd*(.4+f.z*.7)+Math.cos(T*f.o+f.p)*f.am*(.5+f.z*.5),vy=(13+f.z*36)*q*(1+e*1.6);
           for(const p of S.pf){const dx=f.x-p.x,dy=f.y-p.y,d=Math.hypot(dx,dy)+1,g=p.k*330*Math.exp(-d/(95+p.t*150))*Math.exp(-p.t*3.2)*(.4+f.z*.7);vx+=dx/d*g;vy+=dy/d*g}
-          vx*=sp;vy*=sp;const y0=f.y;f.x+=vx*dt;f.y+=vy*dt;f.ro+=f.vr*dt*(1+e*2);
-          /* odak düzlemindeki tane balonun tepesine konar → balonun kar yığını tam orada büyür (bubfx 'snow') */
-          if(!f.near&&f.z>.4&&f.y>0){const o=hitTop(ob,f.x,y0,f.y);if(o&&o.b-o.t<420){emit(S,'snow',f.x,o.t,f.r);Object.assign(f,this.mk(S,f.u,false));continue}}
-          if(f.y>h+20||f.y<-90){Object.assign(f,this.mk(S,f.u,false));continue}if(f.x>w+130)f.x=-120;else if(f.x<-130)f.x=w+120;
-          const l=1/(1+((f.x-X0)**2+(f.y-Y0)**2)/(LR*LR)*1.7),v=Math.hypot(vx,vy),a=f.a*(L?.8+l*.2:.42+l*.75)*(f.u?f.v:1);if(a<.02)continue;c.globalAlpha=Math.min(1,a);
-          /* pozlama izi: hızlanan tane uçuş yönünde uzar, incelir */
-          const st=Math.min(9,v*.013/(f.r*2)),s=f.near?spr.b[f.k&3]:f.r<1.25?spr.d:spr.f[f.k];let rx=f.r*1.35,ry=rx;
-          if(st>.22){rx*=1+st;ry*=1/(1+st*.16);const cs=vx/v,sn=vy/v;c.setTransform(cs*d0,sn*d0,-sn*d0,cs*d0,f.x*d0,f.y*d0)}
-          else if(f.r<1.25){c.drawImage(s,f.x-rx,f.y-ry,rx*2,ry*2);continue}else{const cs=Math.cos(f.ro),sn=Math.sin(f.ro);c.setTransform(cs*d0,sn*d0,-sn*d0,cs*d0,f.x*d0,f.y*d0)}
-          c.drawImage(s,-rx,-ry,rx*2,ry*2);c.setTransform(d0,0,0,d0,0,0)}
-        if(e>.02){c.globalAlpha=e*e*(L?.3:.16);c.fillStyle=css(S.C.hz);c.fillRect(0,0,w,h)}c.globalAlpha=1}},
+          const y0=f.y;f.x+=vx*sp*dt;f.y+=vy*sp*dt;
+          /* balonun tepesine konan tane → balonun kar yığını tam orada büyür (bubfx 'snow') */
+          if(f.z>.4&&f.y>0){const o=hitTop(ob,f.x,y0,f.y);if(o&&o.b-o.t<420){emit(S,'snow',f.x,o.t,f.r);Object.assign(f,this.mk(S,f.u,false));continue}}
+          if(f.y>h+12||f.y<-90){Object.assign(f,this.mk(S,f.u,false));continue}if(f.x>w+90)f.x=-80;else if(f.x<-90)f.x=w+80;
+          c.globalAlpha=f.a*v;const r=f.r*(L?1.45:1);c.drawImage(im,f.x-r,f.y-r,r*2,r*2)}
+        c.globalAlpha=1}},
+    /* YAĞMUR (2026-12-22, kullanıcı: “kar aşırı yapmacık duruyor, aynısını yağmur için de söyleyebilirim”): derinlik katmanları, pozlama izi, ışığa yakın olan parlar; zemin (`wxLand`) tek kez çizilir. */
     /* Yağmur: damla göze nokta değil, pozlama süresi kadar uzayan ince, uçları sönen bir iz olarak görünür; ışığın önünden geçerken parlar. Sağanak perde perde gelir,
        ıslak yerde halkalar açılır, balona çarpan damla küçük bir taç atar (balondaki su: bubfx.js). Tut → fırtına + şimşek. */
     yagmur:{op:1,click(S,x,y){for(let i=0;i<5;i++)this.crown(S,x+(R()-.5)*50,y+(R()-.5)*16,1);S.rp.push({x,y,r:0,R:46,a:.5,q:.42})},
       init(S){const q=S.q=S.thumb?.55:1,L=P.light;S.rp=[];S.cr=[];S.fl=0;S.nf=9+R()*16;S.lt0=0;S.t0=R()*500;S.wd=S.wd??.1;S.lx=.66;S.ly=-.04;S.bx=.6;
         S.C=L?{t:[142,156,178],m:[172,185,204],b:[202,212,225],tr:[104,120,142],g:[150,165,186],hz:[222,231,242],dr:[250,253,255]}:{t:mixc([7,10,17],P.bg,.3),m:mixc([17,24,38],P.acc,.05),b:mixc([40,52,74],P.acc,.08),tr:[8,12,21],g:[15,21,33],hz:[88,106,140],dr:[206,224,250]};
-        S.bgc=wxLand(S,{});S.gy=h0(S);const n=cnt(S,680,S.thumb?110:340),N=Math.round(n*1.5);S.d=Array.from({length:N},(_,i)=>this.mk(S,i<n?0:(i-n)/(N-n)*.8+.1,true))},
+        S.bgc=wxLand(S);S.gy=h0(S);const n=cnt(S,680,S.thumb?110:340),N=Math.round(n*1.5);S.d=Array.from({length:N},(_,i)=>this.mk(S,i<n?0:(i-n)/(N-n)*.8+.1,true))},
       mk(S,u,any){const c=R(),q=S.q,k=c<.66?0:c<.955?1:2,z=k===0?.3+R()*.2:k===1?.62+R()*.38:1.5+R()*.8;return{u,k,z,x:R()*(S.w+360)-180,y:any?R()*S.h*1.1:-R()*S.h*.25-20,v:(k===0?920+R()*300:k===1?1450+R()*450:2300+R()*700)*q,
         l:(k===0?15+R()*12:k===1?30+R()*22:95+R()*80)*q,w:(k===0?1:k===1?1.35+R()*.6:3.2+R()*3)*q,a:k===0?.13+R()*.16:k===1?.24+R()*.34:.05+R()*.06}},
       crown(S,x,y,k){if(S.cr.length>150)return;const n=2+Math.floor(R()*3);for(let i=0;i<n;i++)S.cr.push({x,y,vx:(R()-.5)*150*k,vy:-(50+R()*120)*k,t:0})},

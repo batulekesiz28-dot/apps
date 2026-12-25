@@ -436,12 +436,12 @@ window.addEventListener('DOMContentLoaded',function(){var A=document.getElementB
 window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.getPropertyValue('--bg').trim(),i=s.getPropertyValue('--ink').trim();if(!rk.test(b))return;localStorage.setItem('toplanti:ilk',JSON.stringify({b:b,i:i,l:document.querySelector('.sb-r')&&!H.dataset.dzn?1:0}))}catch(e){}})})()</script>
 <script src="intro.js?v=20261216c"></script>
 <script>ILKAC()</script>
-<link rel="stylesheet" href="chat.css?v=20261225d">
+<link rel="stylesheet" href="chat.css?v=20261225e">
 <link rel="stylesheet" href="vendor/vp/player.css?v=20261207a">
 <link rel="stylesheet" href="games.css?v=20261225d">
 <link rel="stylesheet" href="widgets.css?v=20261213m">
 <link rel="stylesheet" href="pets.css?v=20261222a">
-<link rel="stylesheet" href="people.css?v=20261225d">
+<link rel="stylesheet" href="people.css?v=20261225e">
 <link rel="stylesheet" href="recap.css?v=20261213y">
 <link rel="stylesheet" href="ink.css?v=20261206v">
 <link rel="stylesheet" href="cc.css?v=20261216a">
@@ -467,7 +467,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261224l","bubfx.js?v=20261224d","parca.js?v=20261224m","duzen.js?v=20261224n","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225d","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225d"];
+(function(){var D=["lookfx.js?v=20261225e","bubfx.js?v=20261224d","parca.js?v=20261224m","duzen.js?v=20261224n","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225e","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225e"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
@@ -478,10 +478,10 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="android.js?v=20261225d"></script>
 <script src="notify.js?v=20261225d"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261225d"></script>
+<script src="i18n.js?v=20261225e"></script>
 <script>S("lookfx.js")</script>
-<script src="telbg.js?v=20261225d"></script>
-<script src="look.js?v=20261225d"></script>
+<script src="telbg.js?v=20261225e"></script>
+<script src="look.js?v=20261225e"></script>
 <script>S("bubfx.js")</script>
 <script>S("parca.js")</script>
 <script>S("duzen.js")</script>
@@ -497,13 +497,13 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="sosyal.js?v=20261223b"></script>
 <script src="okur.js?v=20261223b"></script>
 <script src="cizim.js?v=20261223a"></script>
-<script src="chat.js?v=20261225d"></script>
+<script src="chat.js?v=20261225e"></script>
 <script src="games.js?v=20261207z"></script>
 <script>S("mayin.js")</script>
 <script src="widgets.js?v=20261220d"></script>
 <script>S("pets.js")</script>
-<script src="backup.js?v=20261212c"></script>
-<script src="wa.js?v=20261212a"></script>
+<script src="backup.js?v=20261225e"></script>
+<script src="wa.js?v=20261225e"></script>
 <script src="canlipp.js?v=20261224e"></script>
 <script src="bio.js?v=20261223e"></script>
 <script src="people.js?v=20261225d"></script>
@@ -1350,7 +1350,10 @@ function settings(tab){SH.tab=tab||SH.tab;$('.sh-bg')?.remove();const bg=documen
   setTimeout(()=>$(`[data-sht="${SH.tab}"]`,bg)?.focus(),30)}
 function shClose(){if(L.monWant)monSet(false);else monitor(false);clearTimeout(SH.t);const bg=$('.sh-bg');if(!bg)return;outAnim(bg)}
 /* ayarlar sayfası (#ayarlar[/sekme]) — Teams'in Ayarlar'ı gibi sağ bölmede, solda sekmeler; görüşmedeyken aynı ayarlar pencere olarak açılır */
-const SHT_MAIN=['kis','ses','gor','bil','hes'];
+/* 2026-12-25 (kullanıcı: “ayarlardaki karışıklığı daha sade ve anlaşılır hale getir”): bölümler üç grupta toplanır; telefonda grup = kendi listesi (#ayarlar/gorusme · veri · daha),
+   bilgisayarda soldaki başlık. Her bölüm tek yerde durur. */
+const SHG=[['','',['kis','bil','hes']],['gorusme','Görüşmeler',['ses','gor','ekr','alt','kay','cz','bag']],['veri','Gizlilik ve yedek',['eng','yed']],['daha','Diğer',['stm','reh']]];
+const stGr=k=>SHG.find(g=>g[0]&&g[2].includes(k))?.[0]||'';
 /* 2026-12-13 sadeleştirme (kullanıcı: “ayarlar sade, kolay erişilebilir, herkes ne olduğunu anlasın”): her sayfanın başında tek cümle ne işe yaradığı (SHD),
    üstte “Ayar ara” (SHK anahtar kelimeleri → sekme), Ses'te uzman ayarlar kapalı “Gelişmiş ayarlar” altında (SH.adv). */
 const SHD={kis:'Renkler, arka plan, yazı tipi ve açılış animasyonu.',ses:'Mikrofonun, hoparlörün ve karşı tarafın seni nasıl duyduğu.',bil:'Mesaj ve arama gelince nasıl haber verileceği.',gor:'Kameran ve görüntü kalitesi.',ekr:'Ekranını paylaşırken akıcılık ve netlik.',alt:'Konuşulanları yazıya çevirme ve dil.',kay:'Görüşmeyi kendi bilgisayarına kaydetme.',cz:'Paylaşılan ekranın üstüne çizim.',bag:'İnternet bağlantısı ve sunucu ayarları.',hes:'Adın, fotoğrafın, durumun ve giriş/çıkış.',eng:'Engellediğin kişiler.',yed:'Sohbetlerini ve ayarlarını yedekleme.',stm:'Steam hesabını bağlama.',reh:'Uygulamayı adım adım tanı.'};
@@ -1359,39 +1362,46 @@ const stFold=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFD').replace(/
 function stFind(q){const n=$('.st-n');if(!n)return[];const f=stFold(q).trim(),hits=[];$$('[data-sht]',n).forEach(b=>{const k=b.dataset.sht,t=SHT.find(x=>x[0]===k),ok=!f||stFold(t[1]+' '+(SHK[k]||'')+' '+(SHD[k]||'')).includes(f);b.hidden=!ok;if(ok)hits.push(b)});
   n.classList.toggle('srch',!!f);let e=$('.st-q0',n);if(f&&!hits.length){if(!e){e=document.createElement('p');e.className='st-q0';n.append(e)}e.textContent='Sonuç yok'}else if(e)e.outerHTML='';return hits}
 const SHT=[['kis','Kişiselleştir','spark'],['ses','Ses','mic'],['bil','Bildirimler','bell'],['gor','Görüntü','cam'],['ekr','Ekran paylaşımı','share'],['alt','Altyazı','cc'],['kay','Kayıt','rec'],['cz','Ekrana çiz','pen'],['bag','Bağlantı','wave'],['hes','Hesap','user'],['eng','Engellenenler','ban'],['yed','Yedekleme','dl'],['stm','Steam','game'],['reh','Rehber','book']];
-document.addEventListener('click',e=>{const b=e.target.closest('[data-shm]');if(!b)return;const n=b.closest('.st-n'),on=!n.classList.contains('mo');SH.more=on;n.classList.toggle('mo',on);b.setAttribute('aria-expanded',String(on));b.querySelector('span').textContent=on?'Daha az':'Daha fazla';b.querySelector('b').textContent=on?'−':'+'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ub]');if(!b)return;e.preventDefault();People.unblock?.(b.dataset.ub)});
 document.addEventListener('tp-blk',()=>{if(SH.page&&SH.tab==='eng')setPage('eng')});
 /* 📱 telefonda ayarlar (2026-12-24, kullanıcı: “ayarlar kısmı çok kötü”): yana kayan sekme şeridi yok. WhatsApp gibi kısa liste → dokununca kendi sayfası → geri oku listeye döner.
    Adresler: #ayarlar (alt çubuğun 4. sekmesi; listeyi people.js çizer, içeriği stEv) · #ayarlar/<bölüm> · #ayarlar/kis (Kişiselleştir listesi) · #ayarlar/kis/<bölüm>. Sadece açık sayfa çizilir; mikrofon/kamera ancak düğmesine basınca açılır (SH.prev).
    2026-12-25: bilgisayardaki ana ekranda olup telefonda bulunamayan her şey (Yenilikler, Yardımcı, Kaydedilenler, Rehber, Fragman, Arka planı izle…) bu listede, hepsi “Ayar ara”da çıkar. */
-const STEL=[['kis','Arka plan, renk, yazı, mesajlar'],['bil','Mesaj ve arama sesleri'],['ses','Mikrofon, hoparlör, gürültü engelleme'],['gor','Kamera ve görüntü kalitesi'],0,
-  ['+','data-news="1"','spark','Yenilikler','','yenilik ne degisti surum guncelleme'],['+','data-yardim','bot','Yardımcı','Ne istediğini yaz, o yapsın','asistan soru yardim'],['+','data-p="saved"','star','Kaydedilenler','Yıldızladığın mesajlar','yildizli kayitli'],['+','data-p="favs"','heart','Favori videolar','Kalplediğin videolar','video kalp'],0,
-  ['ekr','Akıcılık ve netlik'],['alt','Dil ve yazıya dökme'],['kay','Görüşmeyi kaydetme'],['cz','Ekranın üstüne çizim'],['bag','Gecikme ve sunucu'],0,
-  ['yed','Sohbetlerini sakla, geri yükle'],['eng','Engellediğin kişiler'],['stm','Hesabını bağla'],0,
-  ['reh','Uygulamayı adım adım tanı'],['+','data-trailer','film','Fragman','Tanıtım filmi, 1,5 dakika','tanitim film izle'],['+','data-rc="open"','cal','Yıl özeti','Bu yılki mesajların ve görüşmelerin','istatistik ozet kullanim'],['+','data-wadd','cal','Widget ekle','Listenin altında saat, hava, takvim','arac saat hava sayac takvim not mini karakter'],['+','data-zen','planet','Arka planı izle','Her şeyi gizle, sahneyi seyret','zen manzara']];
+/* satır: [bölüm,açıklama] · ['+',öznitelik,simge,ad,açıklama,arama] · ['@',grup,simge,ad,açıklama,satırlar] · 0 = çizgi. Ana liste 8 satır; “Ayar ara” gruplardakileri de bulur. */
+const STEL=[['kis','Arka plan, renk, yazı, mesajlar'],['bil','Mesaj ve arama sesleri'],
+  ['@','gorusme','phone','Görüşmeler','Ses, kamera, altyazı, kayıt',[['ses','Mikrofon, hoparlör, gürültü engelleme'],['gor','Kamera ve görüntü kalitesi'],['ekr','Akıcılık ve netlik'],['alt','Dil ve yazıya dökme'],['kay','Görüşmeyi kaydetme'],['cz','Ekranın üstüne çizim'],['bag','Takılma ya da bağlanma sorunu varsa']]],
+  ['@','veri','lock','Gizlilik ve yedek','Engellenenler, sohbet yedeği',[['yed','Sohbetlerini sakla, geri yükle'],['eng','Engellediğin kişiler']]],0,
+  ['+','data-news="1"','spark','Yenilikler','','yenilik ne degisti surum guncelleme'],['+','data-p="saved"','star','Kaydedilenler','Yıldızladığın mesajlar','yildizli kayitli'],
+  ['@','daha','more','Daha fazla','Yardım, favori videolar, Steam',[['+','data-yardim','bot','Yardımcı','Ne istediğini yaz, o yapsın','asistan soru yardim'],['reh','Uygulamayı adım adım tanı'],['+','data-trailer','film','Fragman','Tanıtım filmi, 1,5 dakika','tanitim film izle'],0,
+    ['+','data-p="favs"','heart','Favori videolar','Kalplediğin videolar','video kalp'],['+','data-rc="open"','cal','Yıl özeti','Bu yılki mesajların ve görüşmelerin','istatistik ozet kullanim'],['stm','Hesabını bağla'],['+','data-wadd','cal','Widget ekle','Listenin altında saat, hava, takvim','arac saat hava sayac takvim not mini karakter'],['+','data-zen','planet','Arka planı izle','Her şeyi gizle, sahneyi seyret','zen manzara'],0,['+','data-bl="inst"','dl','','','indir guncelle surum yukle']]]];
 const stIk=k=>IC[k]?ic(k):Chat.ti?.(k)||'',stSat=(u,i,n,d,x='')=>`<a class="st-r" href="#ayarlar/${u}"${x}>${stIk(i)}<span><b>${n}</b><small>${d}</small></span></a>`,
   stDug=(a,i,n,d,k)=>`<button class="st-r" ${a} data-ara="${esc(stFold(n+' '+d+' '+k))}">${stIk(i)}<span><b>${n}</b><small>${d}</small></span></button>`;
-function stEv(){const u=People.user,m=People.me,pay=!!navigator.mediaDevices?.getDisplayMedia,and=typeof And!=='undefined'&&And,L=STEL.filter(x=>!x||(pay||!/^(ekr|cz)$/.test(x[0]))&&(x[1]!=='data-wadd'||document.documentElement.classList.contains('ph-z'))),ad=k=>SHT.find(x=>x[0]===k),yn=String(window.News?.LOG?.[0]?.t||'').replace(/^[^\p{L}\d]+/u,'');
+const stVar=x=>!x||(!!navigator.mediaDevices?.getDisplayMedia||!/^(ekr|cz)$/.test(x[0]))&&(x[1]!=='data-wadd'||document.documentElement.classList.contains('ph-z'));
+function stSatir(x,gz){if(!x)return gz?'':'<hr>';const h=gz?' data-ic hidden':'';
+  if(x[0]==='@')return stSat(x[1],x[2],x[3],x[4],` data-ara="${esc(stFold(x[3]+' '+x[4]))}"${h}`);
+  if(x[0]==='+'){let n=x[3],d=x[4];if(n==='Yenilikler')d=esc(String(window.News?.LOG?.[0]?.t||'').replace(/^[^\p{L}\d]+/u,'')||'Son gelen özellikler');if(!n){const a=typeof And!=='undefined'&&And;n=a?'Uygulama sürümü':'Uygulamayı indir';d=a?esc(And.v):'Telefonuna kur'}return stDug(x[1]+h,x[2],n,d,x[5])}
+  const t=SHT.find(t=>t[0]===x[0]);return stSat(x[0],t[2],t[1],x[1],` data-ara="${esc(stFold(t[1]+' '+x[1]+' '+(SHK[x[0]]||'')))}"${h}`)}
+const stGrup=g=>`<div class="st-ev"><nav class="st-li" aria-label="${g[3]}">${g[5].filter(stVar).map(x=>stSatir(x)).join('')}</nav></div>`;
+function stEv(){const u=People.user,m=People.me;
   return[`<a class="st-r st-ben" href="#ayarlar/hes">${avatar(m?.n||C.name||'?','me',People.uid)}<span><b>${esc(u?m?.n||u.displayName||'Hesap':'Giriş yap')}</b><small>${u?(m?.h?'@'+esc(m.h):'Profil, durum, çıkış'):'Arkadaş ekle, özel mesaj yaz'}</small></span></a>`,`<input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">`,
-    `<nav class="st-li" aria-label="Ayarlar">${L.map(x=>!x?'<hr>':x[0]==='+'?stDug(x[1],x[2],x[3],x[3]==='Yenilikler'?esc(yn||'Son gelen özellikler'):x[4],x[5]):stSat(x[0],ad(x[0])[2],ad(x[0])[1],x[1],` data-ara="${esc(stFold(ad(x[0])[1]+' '+x[1]+' '+(SHK[x[0]]||'')))}"`)).join('')}
-    ${(Look.TNAV||[]).map(([k,n,d,i])=>stSat('kis/'+k,i,n,d,` data-ara="${esc(stFold(n+' '+d))}" data-ic hidden`)).join('')}
-    ${stDug('data-bl="inst"','dl',and?'Uygulama sürümü':'Uygulamayı indir',and?esc(And.v):'Telefonuna kur','indir guncelle surum yukle')}<p class="st-q0" hidden>Sonuç yok</p></nav>`]}
+    `<nav class="st-li" aria-label="Ayarlar">${STEL.map(x=>stSatir(x)).join('')}
+    ${STEL.filter(x=>x[0]==='@').flatMap(g=>g[5].filter(stVar)).map(x=>stSatir(x,1)).join('')}
+    ${(Look.TNAV||[]).map(([k,n,d,i])=>stSat('kis/'+k,i,n,d,` data-ara="${esc(stFold(n+' '+d))}" data-ic hidden`)).join('')}<p class="st-q0" hidden>Sonuç yok</p></nav>`]}
 const stKis=()=>`<div class="st-ev"><nav class="st-li" aria-label="Kişiselleştir">${Look.TNAV.map(([k,n,d,i])=>stSat('kis/'+k,i,n,d)).join('')}<hr><button class="st-r" data-look="rnd">${ic('spark')}<span><b>Şansıma bırak</b><small>Rastgele renk ve arka plan</small></span></button></nav></div>`;
 function stAra(q){const f=stFold(q).trim(),l=$('#stq~.st-li');let n=0;for(const e of l.children){if(e.matches('.st-q0'))continue;const ok=e.matches('hr')?!f:f?e.dataset.ara.includes(f):!('ic' in e.dataset);e.hidden=!ok;if(ok)n++}$('.st-q0',l).hidden=!!n;return $$(':scope>.st-r:not([hidden])',l)}
-function setTel(tab,sub){const x=SHT.find(x=>x[0]===tab),onc=SH.simdi||'';
-  SH.page=true;SH.lastA='';SH.prev=0;document.title='Toplantı';SH.sub=tab==='kis'&&Look.TNAV.some(t=>t[0]===sub)?sub:'';SH.simdi='#ayarlar'+(x?'/'+tab:'')+(SH.sub?'/'+SH.sub:'');SH.onc=onc;
+function setTel(tab,sub){const x=SHT.find(x=>x[0]===tab),g=STEL.find(x=>x[0]==='@'&&x[1]===tab),onc=SH.simdi||'',Y=onc?SH.yol||[]:[];
+  SH.page=true;SH.lastA='';SH.prev=0;document.title='Toplantı';SH.sub=tab==='kis'&&Look.TNAV.some(t=>t[0]===sub)?sub:'';SH.simdi='#ayarlar'+(x||g?'/'+tab:'')+(SH.sub?'/'+SH.sub:'');
+  /* SH.yol = açılan ayar sayfalarının yığını (geri oku ve kayma yönü buradan) */if(onc!==SH.simdi){if(Y[Y.length-2]===SH.simdi){Y.pop();SH.yon=-1}else{Y.push(SH.simdi);SH.yon=SH.geri?-1:1}}SH.geri=0;SH.yol=Y;SH.onc=Y[Y.length-2]||'';SH.ust=SH.sub?'#ayarlar/kis':'#ayarlar'+(stGr(tab)?'/'+stGr(tab):'');
+  if(g){SH.tab='';People.page(g[3],stGrup(g),'stgeri');miniBar();return}
   if(!x){SH.tab='';People.home();miniBar();return}
   SH.tab=tab;if(tab==='kis'&&!SH.sub){People.page('Kişiselleştir',stKis(),'stgeri');miniBar();return}
   People.page(SH.sub?Look.TNAV.find(t=>t[0]===SH.sub)[1]:x[1],`<div class="st-p tel"><div class="st-c"><div class="sh-b" id="shb"></div></div></div>`,'stgeri');GEC.sonra(()=>{if(SH.page&&SH.tab===tab)shPaint()});miniBar()}
-/* geri oku: bir üst sayfa. Oradan geldiysek tarayıcı geçmişiyle (geri tuşuyla aynı yol), doğrudan açıldıysa adresi değiştirerek */
-function stGeri(){const ust=SH.sub?'#ayarlar/kis':'#ayarlar';if(SH.onc===ust){if(ust==='#ayarlar')GEC.kapa();history.back()}else{history.replaceState(null,'',ust);GEC.git()}}
+/* geri oku: geldiğin ayar sayfası (listeden ya da “Ayar ara”dan) tarayıcı geçmişiyle; sayfa doğrudan açıldıysa adresi bir üst sayfayla değiştirerek */
+function stGeri(){if(SH.onc===SH.ust||SH.onc==='#ayarlar'){if(SH.onc==='#ayarlar')GEC.kapa();history.back()}else{SH.yol?.pop();SH.geri=1;history.replaceState(null,'',SH.ust);GEC.git()}}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-look=rnd]'))return;const L=['kar','yagmur','yildiz','aurora','kabarcik'].filter(k=>k!==Look.cfg.anim),r=a=>a[Math.floor(Math.random()*a.length)];Look.set({anim:r(L),p:r(Look.PRE)[0],acc:''});toast('Yeni görünüm hazır')});
-function setPage(tab,sub){if(DAR.matches){setTel(tab,sub);return}SH.sub='';SH.simdi='';SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='ses';SH.page=true;document.title='Toplantı';
-  /* 2026-12-12 sadeleştirme (kullanıcı: “karışık olanları gider, herkes anlasın”): sık kullanılan 5 sekme görünür, gerisi “Daha fazla”nın altında */
-  const bt=([k,n,i])=>`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`,more=SH.more||!SHT_MAIN.includes(SH.tab);
-  People.page('Ayarlar',`<div class="st-p"><nav class="st-n${more?' mo':''}" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHT.filter(x=>SHT_MAIN.includes(x[0])).map(bt).join('')}<button data-bl="inst">${ic('dl')}<span>${typeof And!=='undefined'&&And?'Uygulama sürümü':'Uygulamayı indir'}</span></button>
-    <button class="st-mo" data-shm aria-expanded="${more}"><span>${more?'Daha az':'Daha fazla'}</span><b aria-hidden="true">${more?'−':'+'}</b></button>${SHT.filter(x=>!SHT_MAIN.includes(x[0])).map(bt).join('')}</nav>
+function setPage(tab,sub){if(DAR.matches){setTel(tab,sub);return}SH.sub='';SH.simdi='';SH.lastA="";if(SHT.some(x=>x[0]===tab))SH.tab=tab;else{const g=SHG.find(g=>g[0]&&g[0]===tab);if(g)SH.tab=g[2][0];else if(!SHT.some(x=>x[0]===SH.tab))SH.tab='kis'}SH.page=true;document.title='Toplantı';
+  const bt=k=>{const[,n,i]=SHT.find(x=>x[0]===k);return`<button data-sht="${k}" aria-pressed="${SH.tab===k}">${ic(i)}<span>${n}</span></button>`};
+  People.page('Ayarlar',`<div class="st-p"><nav class="st-n" aria-label="Ayar bölümleri"><input class="in st-q" id="stq" type="search" placeholder="Ayar ara" aria-label="Ayar ara" autocomplete="off">${SHG.map(g=>(g[1]?`<b class="st-h">${g[1]}</b>`:'')+g[2].map(bt).join('')).join('')}<button data-bl="inst">${ic('dl')}<span>${typeof And!=='undefined'&&And?'Uygulama sürümü':'Uygulamayı indir'}</span></button></nav>
     <div class="st-c"><h1 id="stH"></h1><p class="st-d" id="stD"></p><div class="sh-b" id="shb"></div></div></div>`);shPaint();miniBar()}
 document.addEventListener('input',e=>{if(e.target.id==='stq')($('#stq~.st-li')?stAra:stFind)(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.target.id!=='stq')return;if($('#stq~.st-li')){if(e.key==='Enter'){e.preventDefault();stAra(e.target.value)[0]?.click()}return}if(e.key==='Enter'){const h=stFind(e.target.value);if(h[0]){e.target.value='';stFind('');h[0].click()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';stFind('')}});
@@ -1412,13 +1422,13 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
       <label class="lb" for="ss">Hoparlör</label><select class="in" id="ss" data-dev="spk" ${'setSinkId' in HTMLMediaElement.prototype?'':'disabled'}></select>
       <span class="lb">Gürültü engelleme</span><div class="seg" role="group" aria-label="Gürültü engelleme">${NSM.map(([k,n])=>`<button data-ns="${k}" aria-pressed="${S.ns===k}">${n}</button>`).join('')}</div><p class="hint" id="nsH2"></p>
       <div class="bl-v ov"><label class="lb" for="outV">Gelen ses</label><input type="range" id="outV" min="0" max="3" step=".05" value="${S.outV??1}"><output id="outVo">${Math.round((S.outV??1)*100)}%</output></div>
-      <p class="hint">Herkesin sesini kısar ya da açar. %100'ün üstünü kulaklıkla kullan.</p>
-      <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, karşı tarafın duyacağı sesi dinle.</small></div><button class="btn sm" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
+      <p class="hint">Herkesin sesini birlikte kısar ya da açar.</p>
+      <div class="opt"><div><b>Ses testi</b><small>5 saniye konuş, karşı tarafın duyacağı sesi dinle.</small></div><button class="btn sm sec" data-a="mtest" id="mtB">Kaydet ve dinle</button></div>
       ${Masa.ayar()}
       <details class="st-advd"${SH.adv?' open':''}><summary>Gelişmiş ayarlar<small>Çoğu kişinin değiştirmesi gerekmez</small></summary>
-      <div class="opt st-studio"><div><b>✨ Stüdyo ses</b><small>Sesin radyodaki gibi temiz ve yakın gelir. En iyisi kulaklıkla.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
-      <div class="opt"><div><b>Önce / sonra dinle</b><small>Ham sesinle temizlenmiş sesini art arda dinle.</small></div><button class="btn sm" data-a="abt" id="abB">Karşılaştır</button></div>
-      <div class="opt"><div><b>🎧 360° ses</b><small>Soldaki kişi soldan, sağdaki sağdan duyulur. Kulaklıkla.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
+      <div class="opt st-studio"><div><b>Stüdyo ses</b><small>Sesin radyodaki gibi temiz ve yakın gelir. En iyisi kulaklıkla.</small></div><button class="sw" role="switch" data-a="studio" aria-checked="${!!S.studio}" aria-label="Stüdyo ses"></button></div>
+      <div class="opt"><div><b>Önce / sonra dinle</b><small>Ham sesinle temizlenmiş sesini art arda dinle.</small></div><button class="btn sm sec" data-a="abt" id="abB">Karşılaştır</button></div>
+      <div class="opt"><div><b>360° ses</b><small>Soldaki kişi soldan, sağdaki sağdan duyulur. Kulaklıkla.</small></div><button class="sw" role="switch" data-a="sp3" aria-checked="${!!S.sp3}" aria-label="360 derece ses"></button></div>
       <span class="lb">Yankı önleme</span><div class="seg" role="group" aria-label="Yankı önleme">${ECM.map(([k,n])=>`<button data-ec="${k}" aria-pressed="${S.ec===k}">${n}</button>`).join('')}</div><p class="hint" id="ecH"></p>
       <span class="lb">Ses kalitesi</span><div class="seg" role="group" aria-label="Ses kalitesi">${AQM.map(([k,n])=>`<button data-aq="${k}" aria-pressed="${S.aq===k}">${n}</button>`).join('')}</div>
       <p class="hint ${music?'warn':''}">${esc((AQM.find(x=>x[0]===S.aq)||[])[2])}</p>
@@ -1427,30 +1437,30 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
   else if(SH.tab==='gor'){b.innerHTML=`${pg&&!C.in?'<div class="st-cv"><video id="stv" playsinline autoplay muted></video><p id="stve" hidden></p></div>':''}<label class="lb" for="sc">Kamera</label><select class="in" id="sc" data-dev="cam"></select>
       <span class="lb">Kamera kalitesi</span><div class="seg" role="group" aria-label="Kamera kalitesi"><button data-camq="720" aria-pressed="${S.camQ==720}">720p</button><button data-camq="1080" aria-pressed="${S.camQ==1080}">1080p</button></div>
       <p class="hint">${S.camQ==1080?'Daha net, ama daha çok internet harcar.':'Net ve az internet harcar. Çoğu kişi için en iyisi.'}</p>
-      <div class="opt" style="margin-top:14px"><div><b>🙂 Konuşan avatar</b><small>Kameran kapalıyken fotoğrafın yerine konuşan bir karakter görünür.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk===true}" aria-label="Konuşan avatar"></button></div>`}
-  else if(SH.tab==='ekr'){const q=scrQ();b.innerHTML=`<span class="lb">Ne paylaşacaksın?</span><div class="seg" role="group" aria-label="Paylaşım türü"><button data-sm="motion" aria-pressed="${S.scrMode==='motion'}">Akıcı · 60 kare/sn</button><button data-sm="fast" aria-pressed="${S.scrMode==='fast'}">Oyun · 120 kare/sn</button><button data-sm="detail" aria-pressed="${S.scrMode==='detail'}">Net yazı · 30 kare/sn</button></div>
+      <div class="opt" style="margin-top:14px"><div><b>Konuşan avatar</b><small>Kameran kapalıyken fotoğrafın yerine konuşan bir karakter görünür.</small></div><button class="sw" role="switch" data-a="tk" aria-checked="${S.tk===true}" aria-label="Konuşan avatar"></button></div>`}
+  else if(SH.tab==='ekr'){const q=scrQ();b.innerHTML=`<span class="lb">Ne paylaşacaksın?</span><div class="seg" role="group" aria-label="Paylaşım türü"><button data-sm="motion" aria-pressed="${S.scrMode==='motion'}">Akıcı</button><button data-sm="fast" aria-pressed="${S.scrMode==='fast'}">Oyun</button><button data-sm="detail" aria-pressed="${S.scrMode==='detail'}">Net yazı</button></div>
       <span class="lb">Çözünürlük</span><div class="seg" role="group" aria-label="Çözünürlük">${SRES.map(([h,n])=>`<button data-sr="${h}" aria-pressed="${S.scrRes===h}">${n}</button>`).join('')}</div>
       <p class="hint" id="srH">${esc(scrHint())}</p>
-      <p class="note">60/120 kare/sn için paylaşırken <b>Tüm ekran</b>'ı seç; ekranın en az o kadar Hz olsun (120 için 120 Hz ve üstü monitör). 120'de karşı tarafın interneti de hızlı olmalı; yetmezse çözünürlüğü düşür. Paylaşım sürerken burada değiştirdiğin her şey anında uygulanır. Ekranın sesi için paylaşım penceresinde “Sistem sesini de paylaş”ı işaretle.${L.scr?'<br><br>Şu an: <span id="srNow">ölçülüyor…</span>':''}</p>`;
+      <p class="note">Bilgisayarın sesi de gitsin istersen paylaşım penceresinde “Sistem sesini de paylaş”ı işaretle. Akıcı ve Oyun için <b>Tüm ekran</b>'ı seç. Karşı tarafta takılırsa çözünürlüğü düşür.${L.scr?'<br><br>Şu an: <span id="srNow">ölçülüyor…</span>':''}</p>`;
     if(L.scr){const t=async()=>{const e=$('#srNow');if(!e)return;e.innerHTML=$('#schip span')?.innerHTML.replace(/^Ekranını paylaşıyorsun · /,'')||'';SH.t=setTimeout(t,1000)};t()}}
   else if(SH.tab==='kay'){b.innerHTML='<p class="hint">Yükleniyor…</p>';Rec.settings(b)}
   else if(SH.tab==='alt'){const self=lsg('toplanti:ccself','1')!=='0',lg=lsg('toplanti:cclang','tr-TR');
     b.innerHTML=`<span class="lb">Konuşma dili</span><div class="seg" role="radiogroup" aria-label="Konuşma dili">${[['tr-TR','Türkçe'],['en-US','English']].map(([k,n])=>`<button data-cclang="${k}" aria-pressed="${lg===k}">${n}</button>`).join('')}</div>
-      <p class="hint">Herkes kendi sesini kendi cihazında yazıya çevirir; burada seçtiğin dil senin konuşman için.</p>
-      <div class="opt" style="margin-top:14px"><div><b>Kendi altyazımı göster</b><small>Kapatınca ekranında sadece başkalarınınki görünür; seninki onlara yine gider.</small></div><button class="sw" role="switch" data-cc="self" aria-checked="${self}" aria-label="Kendi altyazımı göster"></button></div>
-      <div class="opt" style="margin-top:10px"><div><b>📝 Sesli mesajlarımı yazıya dök</b><small>Sesli mesaj kaydederken konuştukların yazıya da dökülür; mesajın altında görünür (WhatsApp gibi). Dili yukarıdaki seçim belirler. Chrome/Edge; telefonda yeni Chrome gerekir.</small></div><button class="sw" role="switch" data-a="vtx" aria-checked="${lsg('toplanti:vtx',1)!==0}" aria-label="Sesli mesajları yazıya dök"></button></div>
-      <p class="note">Altyazıyı görüşmede alttaki <b>Altyazı</b> düğmesiyle açarsın. Chrome ve Edge'de çalışır; döküm sadece bu cihazda tutulur.</p>`}
+      <p class="hint">Senin konuştuğun dil.</p>
+      <div class="opt" style="margin-top:14px"><div><b>Kendi altyazımı göster</b><small>Kapatırsan sadece sen görmezsin.</small></div><button class="sw" role="switch" data-cc="self" aria-checked="${self}" aria-label="Kendi altyazımı göster"></button></div>
+      <div class="opt" style="margin-top:10px"><div><b>Sesli mesajlarımı yazıya dök</b><small>Söylediklerin sesli mesajın altında yazı olarak da görünür.</small></div><button class="sw" role="switch" data-a="vtx" aria-checked="${lsg('toplanti:vtx',1)!==0}" aria-label="Sesli mesajları yazıya dök"></button></div>
+      <p class="note">Altyazıyı görüşmede alttaki <b>Altyazı</b> düğmesiyle açarsın. Chrome ve Edge'de çalışır.</p>`}
   else if(SH.tab==='bil'){const c=Bil.cfg(),p=Bil.ph(),pm=Bil.perm();
-    b.innerHTML=`<div class="opt"><div><b>Sesler</b><small>Mesaj, arama, katılma ve ayrılmada kısa, yumuşak sesler.</small></div><button class="sw" role="switch" data-bl="snd" aria-checked="${c.on}" aria-label="Sesler"></button></div>
+    b.innerHTML=`<div class="opt"><div><b>Sesler</b><small>Mesaj ve aramada kısa sesler.</small></div><button class="sw" role="switch" data-bl="snd" aria-checked="${c.on}" aria-label="Sesler"></button></div>
       <div class="bl-v"><label class="lb" for="blV">Ses seviyesi</label><input type="range" id="blV" min="0" max="1" step=".05" value="${c.vol}"><button class="btn sm sec" data-bl="try">Dinle</button></div>
-      ${typeof And!=='undefined'&&And?And.izinHTML():`<span class="lb">Bu cihazda</span><p class="hint">Toplantı arkadayken (başka sekme ya da pencere) gelen mesaj ve aramalar ekranın köşesine bildirim olarak düşer.</p>
+      ${typeof And!=='undefined'&&And?And.izinHTML():`<span class="lb">Bu cihazda</span><p class="hint">Başka bir pencereye bakarken gelen mesaj ve aramalar ekranda belirir.</p>
       <div class="bl-r">${pm==='granted'?'<span class="bl-ok">Bildirimler açık ✓</span><button class="btn sm sec" data-bl="test">Dene</button>':pm==='denied'?'<p class="hint">Tarayıcı bu siteye bildirimi engellemiş. Adres çubuğundaki ayar simgesinden Bildirimler → İzin ver.</p>':pm==='unsupported'?'<p class="hint">Bu tarayıcı bildirim desteklemiyor.</p>':'<button class="btn sm pri" data-bl="perm">Bildirimlere izin ver</button>'}</div>
-      <span class="lb">Toplantı kapalıyken de</span>
-      <div class="opt bl-push"><div><b>Telefonda ve bilgisayarda yukarıdan düşsün</b><small>WhatsApp gibi: Toplantı kapalıyken bile mesaj gelince sesli bildirim, arayınca telefonun ya da bilgisayarın tekrar tekrar çalar. Her cihazda bir kez aç.${Bil.IOS?' <b>iPhone:</b> önce Safari’de Paylaş → Ana Ekrana Ekle, Toplantı’yı oradan aç.':''}</small></div><button class="sw" role="switch" data-bl="push" aria-checked="${Bil.pushOK}" aria-label="Arka plan bildirimleri"></button></div>
+      <span class="lb">Toplantı kapalıyken</span>
+      <div class="opt bl-push"><div><b>Kapalıyken de bildir</b><small>Mesaj gelince bildirim düşer, arayan olunca çalar. Her cihazında bir kez aç.${Bil.IOS?' <b>iPhone:</b> önce Safari’de Paylaş → Ana Ekrana Ekle, Toplantı’yı oradan aç.':''}</small></div><button class="sw" role="switch" data-bl="push" aria-checked="${Bil.pushOK}" aria-label="Arka plan bildirimleri"></button></div>
       <div class="bl-r">${Bil.pushOK?'<span class="bl-ok">Bu cihazda açık ✓</span><button class="btn sm sec" data-bl="ptest">Mesaj dene</button><button class="btn sm sec" data-bl="pcall">Arama dene</button>':''}<span id="blP" role="status" class="hint"></span></div>`}
       ${Bil.pushOK&&!People.signed?'<p class="note"><b>Arkadaşlarının sana ulaşabilmesi için Hesap sekmesinden giriş yap.</b></p>':''}
-      ${typeof And!=='undefined'&&And?'':`<details class="bl-nt"><summary>Sessizde bile çalan gerçek zil: ntfy uygulaması (isteğe bağlı)</summary>
-      <div class="opt"><div><b>ntfy uygulamasına da gönder</b><small>Ücretsiz ntfy uygulaması aramada gerçek zil sesiyle sürekli çalar. Arama her zaman, mesaj sen uzaktayken gelir.</small></div><button class="sw" role="switch" data-bl="ph" aria-checked="${p.on}" aria-label="Telefonuma bildir"></button></div>
+      ${typeof And!=='undefined'&&And?'':`<details class="bl-nt"><summary>Telefon sessizdeyken de çalsın (isteğe bağlı)</summary>
+      <div class="opt"><div><b>ntfy uygulamasına da gönder</b><small>Ücretsiz bir uygulama; aramada gerçek zil gibi sürekli çalar.</small></div><button class="sw" role="switch" data-bl="ph" aria-checked="${p.on}" aria-label="Telefonuma bildir"></button></div>
       ${p.on?`<ol class="bl-st"><li>Telefonuna <b>ntfy</b> uygulamasını kur: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></li>
         <li>Uygulamada <b>+</b>'ya dokun, konu adına bunu yaz:<div class="bl-tp"><code>${p.topic}</code><button class="btn sm sec" data-bl="copy">Kopyala</button></div></li>
         <li><button class="btn sm pri" data-bl="phtest">Telefonuma deneme gönder</button> <span id="blM" role="status" class="hint"></span></li>
@@ -1458,7 +1468,7 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
         <p class="note">Konu adı şifre gibidir — sadece arkadaşların (profilinden) görür. ${People.signed?'':'<b>Arkadaşlarının seni çaldırabilmesi için Hesap sekmesinden giriş yap.</b>'}</p>`:''}</details>`}`;
     $('#blV')?.addEventListener('input',e=>Bil.setCfg({vol:+e.target.value}));$('#blV')?.addEventListener('change',()=>Bil.play('msg',true))}
   else if(SH.tab==='eng'){const L=typeof People!=='undefined'&&People.blkList?People.blkList():[];
-    b.innerHTML=`<p class="hint" style="margin:14px 0 6px">Engellediğin kişi sana özel mesaj yazamaz, seni arayamaz, arkadaşlık isteği gelmez; ortak gruplarda mesajlarını görmezsin. Engellendiğini ona söylemeyiz. Bir kişiyi engellemek için profil kartında ya da kişi bilgisinde “Engelle”ye bas.</p>
+    b.innerHTML=`<p class="hint" style="margin:14px 0 6px">Engellediğin kişi sana yazamaz, seni arayamaz; bunu ona söylemeyiz. Engellemek için kişinin profilinde “Engelle”ye bas.</p>
       ${L.length?`<div class="eng-l">${L.map(x=>`<div class="eng-r">${avatar(x.n,x.u,x.u)}<span class="eng-x"><b>${esc(x.n)}</b><small>${esc(new Date(x.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}))} tarihinde engellendi</small></span><button class="btn sm sec" data-ub="${esc(x.u)}">Engeli kaldır</button></div>`).join('')}</div>`
         :`<div class="eng-e">${ic('ban')}<b>Kimseyi engellemedin</b><small>Engellediklerin burada listelenir.</small></div>`}`}
   else if(SH.tab==='yed'){if(typeof Yedek!=='undefined')Yedek.settings(b);else b.innerHTML='<p class="hint">Yüklenemedi.</p>'}
@@ -1469,22 +1479,22 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
   else if(SH.tab==='hes'){const u=People.user,m=People.me,st=People.curSt;
     b.innerHTML=u?`<div class="st-me">${avatar(m?.n||'Sen','me',People.uid)}<div><b>${esc(m?.n||u.displayName||'')}</b><small>${m?.h?'@'+esc(m.h)+' · ':''}${esc(u.email||'')}</small></div><button class="btn sm sec" data-p="prof">Profili düzenle</button></div>${m&&window.Bio?`<div class="st-bio"><button class="btn sm sec" data-p="bio" data-f="b">${Bio.mine().b?'Açıklamanı değiştir':'＋ Açıklama ekle'}</button><button class="btn sm sec" data-p="bio" data-f="l">＋ Bağlantı ekle</button></div>`:''}
       <span class="lb">Durumun</span><div class="st-l" role="radiogroup" aria-label="Durumun">${People.stOpts.map(([k,n,d])=>`<button role="radio" aria-checked="${st===k}" data-p="st" data-s="${k}"><i class="sb-on ${k||'on'}"></i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
-      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Arkadaşların “🎮 … oynuyor” diye görür. Tarayıcıda bağlı Steam hesabından okunur (Ayarlar › Steam).</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
-      <div class="opt" style="margin-top:6px"><div><b>Bilgisayarda giriş yap</b><small>Bilgisayarda Toplantı'yı aç, “Telefonla giriş”e bas, çıkan karekodu bu telefonla okut ya da kodu yaz.</small></div><button class="btn sm sec" data-qrp>Kodu gir</button></div>
-      <button class="lnk st-tour" data-tour>🧭 Başlangıç rehberini yeniden göster</button>
+      <div class="opt" style="margin-top:14px"><div><b>Oynadığım oyunu göster</b><small>Arkadaşların ne oynadığını görür. Steam hesabını bağlaman gerekir.</small></div><button class="sw" role="switch" data-bl="game" aria-checked="${lsg('toplanti:game',true)!==false}" aria-label="Oynadığım oyunu göster"></button></div>
+      <div class="opt" style="margin-top:6px"><div><b>Bilgisayarda giriş yap</b><small>Bilgisayarda “Telefonla giriş”e bas, çıkan kodu buraya yaz ya da okut.</small></div><button class="btn sm sec" data-qrp>Kodu gir</button></div>
+      <button class="lnk st-tour" data-tour>Başlangıç rehberini yeniden göster</button>
       <button class="btn sec st-out" data-p="out2">Çıkış yap</button>`
      :`<p class="hint">Giriş yapmadan da toplantılara katılabilirsin. Google ile girersen arkadaş ekler, onları doğrudan arar ve özel mesaj yazarsın.</p><div class="st-in2"><button class="btn pri" data-p="signin">Google ile giriş yap</button><button class="btn sec" data-qrpc>Telefonla giriş (karekod)</button></div>
       <label class="lb" for="stNm">Görüneceğin ad</label><input class="in" id="stNm" maxlength="40" autocomplete="name" value="${esc(C.name||'')}" placeholder="Adın">
-      <button class="lnk st-tour" data-tour>🧭 Başlangıç rehberini yeniden göster</button>`;
+      <button class="lnk st-tour" data-tour>Başlangıç rehberini yeniden göster</button>`;
     $('#stNm')?.addEventListener('input',e=>{C.name=e.target.value.trim();lss('toplanti:name',C.name)})}
-  else{b.innerHTML=`<span class="lb" style="margin-top:0">Gecikme</span><div class="seg" role="group" aria-label="Gecikme"><button data-lat="low" aria-pressed="${lowLat()}">En düşük</button><button data-lat="bal" aria-pressed="${!lowLat()}">Dengeli</button></div>
-      <p class="hint">${lowLat()?'Ses ve görüntü en kısa beklemeyle oynatılır (ses paketleri 10 ms, alıcı tamponu en kısa). İnternetin dalgalıysa ara ara takılma olursa Dengeli’yi seç.':'Biraz daha bekleyip takılmaları önler; kötü internette iyidir.'}</p><div class="stt" id="stt"><p class="sd-e">Ölçülüyor…</p></div>
-      <p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları Firebase üzerinden geçer (görüşme bitince silinir). Grup sohbeti bulutta saklanır; bağlantıyı bilen herkes okuyabilir. Özel mesajları sadece iki arkadaş görebilir. Toplantı kaydı sadece kaydı alanın bilgisayarına kaydedilir. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p>`;
-    const tc=turnCfg()||{};b.insertAdjacentHTML('beforeend',`<span class="lb">Aktarıcı sunucu (TURN) — isteğe bağlı</span>
-      <p class="hint">Çoğu ağda gerek yok. Arkadaşınla “Bağlanıyor…”da kalıyorsanız (ör. mobil veri, okul/şirket ağı) ücretsiz bir aktarıcı hesabı (metered.ca “Open Relay” ya da Cloudflare TURN) açıp bilgilerini buraya yaz — sadece birinizin girmesi çoğu zaman yeter. Bilgiler sadece bu cihazda durur.</p>
+  else{b.innerHTML=`<span class="lb">Gecikme</span><div class="seg" role="group" aria-label="Gecikme"><button data-lat="low" aria-pressed="${lowLat()}">En düşük</button><button data-lat="bal" aria-pressed="${!lowLat()}">Dengeli</button></div>
+      <p class="hint">${lowLat()?'Ses ve görüntü en az gecikmeyle gelir. Takılma olursa Dengeli’yi seç.':'Çok az bekler ama takılmaz. Zayıf internette iyidir.'}</p><div class="stt" id="stt"><p class="sd-e">Ölçülüyor…</p></div>
+      `;
+    const tc=turnCfg()||{};b.insertAdjacentHTML('beforeend',`<details class="st-advd"${SH.adv||tc.urls?' open':''}><summary>Bağlanamıyorsan<small>Çoğu kişinin değiştirmesi gerekmez</small></summary>
+      <p class="hint">Arkadaşınla “Bağlanıyor…”da kalıyorsanız bir aktarıcı (TURN) hesabı aç (ör. metered.ca ya da Cloudflare, ücretsiz) ve bilgilerini buraya yaz. Birinizin girmesi yeter; bilgiler bu cihazda kalır.</p>
       <input class="in" id="tuU" placeholder="turn:adres:3478  (birden çoksa boşlukla)" aria-label="TURN adresi" value="${esc(tc.urls||'')}" spellcheck="false" style="margin-top:8px">
       <div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="tuN" placeholder="Kullanıcı adı" aria-label="TURN kullanıcı adı" value="${esc(tc.u||'')}" autocomplete="off"><input class="in" id="tuP" type="password" placeholder="Şifre" aria-label="TURN şifresi" value="${esc(tc.p||'')}" autocomplete="off"></div>
-      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" data-a="tusave">Kaydet ve dene</button>${tc.urls?'<button class="btn sm sec" data-a="tudel">Kaldır</button>':''}</div><p class="hint" id="tuM" role="status"></p>`);
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" data-a="tusave">Kaydet ve dene</button>${tc.urls?'<button class="btn sm sec" data-a="tudel">Kaldır</button>':''}</div><p class="hint" id="tuM" role="status"></p></details><details class="st-advd"><summary>Verilerim nereye gidiyor?</summary><p class="note">Görüntü ve ses kişiden kişiye <b>doğrudan</b> gider; hiçbir sunucuda kaydedilmez. Bağlantıyı kurmak için kısa eşleşme mesajları Firebase üzerinden geçer (görüşme bitince silinir). Grup sohbeti bulutta saklanır; bağlantıyı bilen herkes okuyabilir. Özel mesajları sadece iki arkadaş görebilir. Toplantı kaydı sadece kaydı alanın bilgisayarına kaydedilir. Çok sıkı şirket/okul ağlarında doğrudan bağlantı kurulamayabilir.</p></details>`);
     const t=async()=>{const e=$('#stt');if(!e)return;e.innerHTML=P.size?(await Promise.all([...P.values()].map(statRow))).join(''):'<p class="sd-e">Görüşmede başka kimse yok.</p>';SH.t=setTimeout(t,1000)};t()}
   devPaint();if(pg){if(DAR.matches&&!C.in&&!SH.prev)stSor(b);else stPrev()}}
 /* telefonda mikrofon/kamera kendiliğinden açılmaz (izin penceresi + ağır ses zinciri sayfayı takıyordu) → düğmesine basınca */
@@ -1792,7 +1802,7 @@ const GEC=window.tpGec=(()=>{const LISTE=/^#?(aramalar|arkadaslar|ayarlar)?$/,H=
     const once=acikMi(),y0=SH.simdi||'';temiz();bek=s&&ok()&&!once&&!l?1:0;route();bek=0;const n=acikMi(),yeni=sh();
     if(n&&!once&&s&&yeni===s&&ok()&&Date.now()-UA>150){yeni.classList.add('gc');A=oyna(1);const son=()=>{if(A)temiz()};A[0].onfinish=son;AT=setTimeout(son,450)}
     /* ayar sayfasından alt sayfasına (ve geri): içerik gittiğin yönden kısa kayar */
-    else if(n&&once&&ok()&&y0&&SH.page&&SH.simdi&&y0!==SH.simdi){const x=SH.simdi.length>y0.length?28:-28;$('#pane>.hm')?.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    else if(n&&once&&ok()&&y0&&SH.page&&SH.simdi&&y0!==SH.simdi){const x=SH.yon>0?28:-28;$('#pane>.hm')?.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'})}
     if(Q.length){if(A){let c=0;const f=()=>{if(!c){c=1;bosalt()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,160)}else bosalt()}}
   return{git,kapa,sonra}})();
 addEventListener('hashchange',()=>{if(DAR.matches){GEC.git();return}

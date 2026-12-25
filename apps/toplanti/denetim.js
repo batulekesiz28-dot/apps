@@ -155,7 +155,7 @@
       await D.click(D.q('.sb-bn [data-s=friends]'),{wait:500});D.win.history.back();await sleep(700);D.expect(D.q('.sb-ti>b')?.textContent.trim()==='Sohbetler','Geri tuşu başka sekmeden Sohbetler’e dönmüyor',D.win.location.hash);
       const f=D.v('.sb-fab');if(D.expect(f,'Yazma (yeni sohbet) düğmesi görünmüyor')){await D.click(f,{wait:500});const m=D.v('.pm');if(D.expect(m,'Yazma düğmesi menüyü açmıyor','',f)){for(const [q,ad] of [['[data-p=group]','Yeni grup'],['[data-p=addf]','Arkadaş ekle']])D.expect(m.querySelector(q),`“Yeni” menüsünde “${ad}” yok`);scan(D,true)}await D.closeAll()}
       await D.go('ayarlar');const a=D.v('.st-q');if(D.expect(a,'Ayarlar listesinde arama kutusu yok')){await D.type(a,'mikrofon');await sleep(300);D.expect(D.qa('.st-r').filter(D.vis).length>=1,'Ayarlarda “mikrofon” aranınca sonuç çıkmıyor','',a);await D.type(a,'')}
-      for(const [q,ad] of [['[data-news]','Yenilikler'],['[data-yardim]','Yardımcı'],['[data-p=saved]','Kaydedilenler'],['[data-p=favs]','Favori videolar'],['[data-trailer]','Fragman'],['[data-zen]','Arka planı izle']])D.expect(D.qa('.st-r'+q).find(D.vis),`Telefonda Ayarlar’da “${ad}” satırı yok`,'Bilgisayardaki ana ekran özellikleri telefonda buradan açılır.');
+      for(const [sy,...S] of [['ayarlar',['[data-news]','Yenilikler'],['[data-p=saved]','Kaydedilenler']],['ayarlar/daha',['[data-yardim]','Yardımcı'],['[data-p=favs]','Favori videolar'],['[data-trailer]','Fragman'],['[data-zen]','Arka planı izle']]]){await D.go(sy);await until(()=>D.qa('.st-r').filter(D.vis).length>2,2000);for(const [q,ad] of S)D.expect(D.qa('.st-r'+q).find(D.vis),`Telefonda Ayarlar’da “${ad}” satırı yok`,'Bilgisayardaki ana ekran özellikleri telefonda buradan açılır.')}
       await D.go('')}},
     {ad:'Ana ekran ve katılma formu',run:async D=>{await D.go(D.m?'aramalar':'');const nw=D.v('[data-a=new]');D.expect(nw,'“Yeni toplantı” düğmesi görünmüyor',D.m?'Telefonda Aramalar sekmesinin üstünde olmalı.':'');
       let c=D.v('#wjc');if(!c&&D.m){const j=D.v('.ar-k [data-p=join]');if(j){await D.click(j,{wait:500});c=D.v('.alt #wjc');if(c)scan(D,true)}}
@@ -185,10 +185,9 @@
       if(D.m){await D.go('ayarlar');const L=await until(()=>D.qa('.st-li>.st-r').filter(D.vis).length>5&&D.qa('.st-li>a.st-r').filter(D.vis),3000);if(!D.expect(L,'Ayarlar listesi açılmıyor','#ayarlar'))return;scan(D,true);
         const U=[...new Set(['#ayarlar/hes',...L.map(x=>x.getAttribute('href')),...D.qa('.st-li>a.st-r').map(x=>x.getAttribute('href'))])];
         for(const u of U){await D.go(u.slice(1));await sleep(500);D.step='Ayarlar › '+u.slice(9);const b=D.q('#shb')||D.q('.st-li');D.expect(b&&b.children.length,`“${u.slice(9)}” ayar sayfası boş`,'');scan(D,true)}
-        await D.go('ayarlar');await D.go('ayarlar/ses');await D.click(D.q('.hm-top [data-p=stgeri]'),{wait:600});D.expect(D.win.location.hash==='#ayarlar','Ayarlarda geri oku listeye dönmüyor','');return}
+        await D.go('ayarlar');await D.go('ayarlar/gorusme');await D.go('ayarlar/ses');await D.click(D.q('.hm-top [data-p=stgeri]'),{wait:600});await D.click(D.q('.hm-top [data-p=stgeri]'),{wait:600});D.expect(D.win.location.hash==='#ayarlar','Ayarlarda geri oku listeye dönmüyor','');return}
       await D.go('ayarlar/ses');const nav=await until(()=>D.qa('.st-n [data-sht]').filter(D.vis).length&&D.qa('.st-n [data-sht]'),3000);
       if(!D.expect(nav,'Ayarlar sayfası açılmıyor','#ayarlar adresi bir şey göstermedi.'))return;
-      const mo=D.q('.st-n [data-shm]');if(mo&&!D.q('.st-n.mo'))await D.click(mo,{wait:300}); /* seyrek sekmeler “Daha fazla”nın arkasında */
       for(const b of D.qa('.st-n [data-sht]')){const k=b.dataset.sht;await D.click(b,{wait:650});const h=D.q('#stH');D.step='Ayarlar › '+label(b);
         D.expect(b.getAttribute('aria-pressed')==='true','Ayar sekmesine basınca açılmıyor','',b);D.expect(D.q('#shb')&&D.q('#shb').children.length,`“${label(b)}” ayar sekmesi boş`,'',b);
         scan(D,true);}}},

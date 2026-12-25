@@ -72,7 +72,7 @@ ek(1,ara({p:M(.42,.10,.32),h:M(.44,.44),f:34,ac:.003,r:12},{p:M(.46,.20,.26),h:M
 ek(1,ara({p:M(.62,.62,.19),h:M(.44,.36),f:30,ac:.003,r:-8},{p:M(.52,.54,.15),h:M(.43,.35),f:28,ac:.003,r:-4},1,cik),
  t=>({yer:Y(),ekran:{mon:e('vox',1.75+t,1.15*par(t))}}));
 ek(1,vur(ara({p:[-.18,.12,.30],h:M(.5,.42),f:38,ac:.004,r:6},{p:[-.06,.18,.16],h:M(.5,.42),f:38,ac:.004,r:2},1,hiz),.01),
- t=>({yer:Y(),kar:1,ekran:{mon:e('at',.45+t,1.15*par(t))}}));
+ t=>({yer:Y(),kar:1,ekran:{mon:e('at',.45+t,1.15*par(t))}}),{ornek:22});
 ek(2,vur(ara({p:[-.62,.30,.62],h:[.0,.26,-.18],f:32,ac:.005,r:-2},{p:[-.40,.26,.52],h:[.02,.27,-.18],f:32,ac:.005,r:0},2,x=>x),.005),
  t=>({yer:Y(),kar:1,ekran:{mon:e('izle',1.9+t,1.1*par(t))},lamba:LAMBA(.2)}));
 ek(2,ara({p:M(.28,.5,.17),h:M(.50,.44),f:32,ac:.0028,r:10},{p:M(.74,.42,.17),h:M(.52,.46),f:32,ac:.0028,r:-6},2),
@@ -103,28 +103,28 @@ const TA=['Neon','Şeker','Orman','Uçan paneller','Gün batımı','Çizgi','Kuz
 ek(2,t=>({p:[.46-t*.2,.32-t*.03,.44-t*.03],h:[.05,.30,-.2],f:32,ac:.0045,r:6-t*5}),
  t=>{const i=Math.min(7,Math.floor(t*4)),q=t*4-i;return{yer:Y(),kar:1,ekran:{mon:e('tasarim/'+TA[i],.3+q*.25,1.05*par(q/4))}}});
 ek(1,vur(ara({p:TF(DIK,.9,.95,.07),h:TF(DIK,.35,.72),f:32,ac:.0026,r:9},{p:TF(DIK,.55,.86,.062),h:TF(DIK,.35,.74),f:32,ac:.0026,r:4},1,hiz),.003),
- t=>({yer:Y({tel:DIK,ord:0}),ekran:{tel:e('oyun',2.35+t,.66*par(t))}}));
+ t=>({yer:Y({tel:DIK,ord:0}),ekran:{tel:e('oyun',2.35+t,.66*par(t))}}),{ornek:22});
 ek(1,vur(ara({p:TF(DIK,.62,1.02,.055),h:TF(DIK,.66,.89),f:30,ac:.0022,r:-14},{p:TF(DIK,.72,1.0,.075),h:TF(DIK,.68,.86),f:34,ac:.0022,r:-4},1,cik),.003),
- t=>({yer:Y({tel:DIK,ord:0}),ay:.3,ekran:{tel:e('yak',1.85+t*.55,1.45*par(t),{guc:6})},renk:ILIK}));
+ t=>({yer:Y({tel:DIK,ord:0}),ay:.3,ekran:{tel:e('yak',1.85+t*.55,1.45*par(t),{guc:6})},renk:ILIK}),{ornek:22});
 ek(1,vur(ara({p:M(.24,.66,.18),h:M(.38,.36),f:32,ac:.003,r:12},{p:M(.32,.54,.13),h:M(.36,.35),f:30,ac:.003,r:5},1,hiz)),
- t=>({yer:Y(),ekran:{mon:e('vox',3.3+t,1.15*par(t))}}));
+ t=>({yer:Y(),ekran:{mon:e('vox',3.3+t,1.15*par(t))}}),{ornek:22});
 ek(1,ara({p:M(.90,.62,.24),h:M(.56,.42),f:34,ac:.003,r:-12},{p:M(.74,.56,.20),h:M(.53,.42),f:32,ac:.003,r:-6},1,cik),
  t=>({yer:Y(),ekran:{mon:e('tahta',1.7+t*2,.55*par(t))}}));
 ek(1,vur(ara({p:M(.40,1.12,.14),h:M(.42,.80),f:34,ac:.0028,r:-9},{p:M(.42,1.02,.10),h:M(.42,.84),f:34,ac:.0028,r:-3},1,cik),.004),
  t=>({yer:Y(),ekran:{mon:e('kar',7.7+t*1.1,1.3*par(t))},renk:SOGUK}));
 ek(1,vur(ara({p:[-.34,.10,.36],h:M(.42,.45),f:38,ac:.004,r:8},{p:[-.18,.14,.22],h:M(.42,.45),f:38,ac:.004,r:2},1,hiz)),
- t=>({yer:Y(),kar:1,ekran:{mon:e('izle',1.4+t*1.1,1.12*par(t))}}));
+ t=>({yer:Y(),kar:1,ekran:{mon:e('izle',1.4+t*1.1,1.12*par(t))}}),{ornek:22});
 ek(1,ara({p:TF(DIK,1.5,.70,.13),h:TF(DIK,.5,.62),f:30,ac:.0035,r:-9},{p:TF(DIK,.95,.66,.10),h:TF(DIK,.5,.60),f:30,ac:.0035,r:-4},1,cik),
  t=>({yer:Y({tel:DIK,ord:0}),kar:1,ekran:{tel:e('zengin',2.3+t*1.3,.66*par(t))}}));
 ek(1,vur(ara({p:M(.98,.80,.18),h:M(.80,.55),f:34,ac:.003,r:18},{p:M(.82,.60,.075),h:M(.79,.53),f:34,ac:.003,r:0},1,hiz)),
- t=>({yer:Y(),ekran:{mon:e('delik',2.0+t*.7,1.25*par(t))},renk:ILIK}));
+ t=>({yer:Y(),ekran:{mon:e('delik',2.0+t*.7,1.25*par(t))},renk:ILIK}),{ornek:22});
 ek(2,vur(ara({p:[-.95,.16,.70],h:[-.1,.2,-.1],f:36,ac:.004,r:6},{p:[.10,.26,1.02],h:[-.04,.22,-.1],f:38,ac:.004,r:0},2,es)),
  t=>({yer:Y({diz:DZ,tel:[.20,.0765,.2,-.3,-.26],kup:0,saa:0,kul:[.47,.058,.05,.5,-.12]}),kar:1,ekran:{mon:e('paylas',3+t,1.1*par(t)),diz:e('yagmur',1+t,1.3),tel:e('oyun',2+t,.7)},lamba:LAMBA(.35)}));
 /* nefes: birlikte izleme */
 ek(4,ara({p:[-.62,.30,.98],h:[.0,.25,-.2],f:31,ac:.007,od:1.32,r:0,sars:.5},{p:[-.38,.28,.90],h:[.01,.26,-.2],f:30,ac:.007,od:1.18,r:0,sars:.5},4,x=>x),
  t=>({yer:Y(),kar:1,ekran:{mon:e('izle',2.55+t*.72,1.0)},lamba:LAMBA(.55),renk:ILIK,ac:t>3.9?0:1}));
 /* ——— 5 · son yükseliş: yarımşar saniye ——— */
-const kisa=(p,h,f,r,ad,sn,h1=1,o={})=>ek(.5,vur(t=>({p:v(p,h,.02+.16*cik(t/.5)),h,f,ac:.0026,r:r*(1-t)}),.004),t=>({yer:o.tel?Y({tel:DIK,ord:0}):Y(),ekran:{[o.tel?'tel':'mon']:e(ad,sn+t*h1,1.2*par(t),o.tel?{guc:4}:{})},renk:o.renk}),{ornek:14});
+const kisa=(p,h,f,r,ad,sn,h1=1,o={})=>ek(.5,vur(t=>({p:v(p,h,.02+.16*cik(t/.5)),h,f,ac:.0026,r:r*(1-t)}),.004),t=>({yer:o.tel?Y({tel:DIK,ord:0}):Y(),ekran:{[o.tel?'tel':'mon']:e(ad,sn+t*h1,1.2*par(t),o.tel?{guc:4}:{})},renk:o.renk}),{ornek:24});
 kisa(M(.20,.40,.12),M(.26,.26),34,-8,'arama',5.6);
 kisa(M(.80,.42,.12),M(.70,.28),34,8,'arama',6.1);
 kisa(M(.22,.74,.12),M(.285,.61),34,-6,'arama',6.4);

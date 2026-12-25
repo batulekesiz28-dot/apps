@@ -20,7 +20,7 @@
    Kurgu `cekimler.js` (her satır bir plan: süre, kamera, sahne), çizici `sahne.js`.
    Önizleme: `W=W node film.js /tmp/x --olcek .5 --ornek 6 --kare 12,34.5`. Tamamı (dört işlem yan yana, ~30 dk): `for i in 0 1 2 3; do W=W node film.js W/y --ornek 10 --bas 0 --son 96 --kol $i/4 & done; wait` · telefon için `--dik`.
 4. **Ses** — `python konusma.py W/konus` (sokak gürültüsü + konuşma) → `node sesisle.js W/konus` (uygulamanın kendi gürültü engellemesi ve ses değiştiricisi) → `python ses.py W/muzik.wav W/ses W/konus W/ses.wav` (`-d` katman dökümü). Saniyeler `cekimler.js` ile aynı.
-5. **Birleştir** — `ffmpeg -framerate 24 -i W/y/%05d.jpg -i W/ses.wav -vf "pad=1920:1080:0:138,scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset slow -crf 21 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart fragman.mp4` (dikte `pad` yok); sonra `trailer.js` `SUR` ve `?v=` artır. Süreler değişirse `trailer.js` `CH/T/END` de değişir.
+5. **Birleştir** — `ffmpeg -framerate 24 -i W/y/%05d.jpg -i W/ses.wav -vf "pad=1920:1080:0:138,scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset medium -crf 23 -maxrate 4200k -bufsize 9M -x264-params aq-mode=3 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart fragman.mp4` (dikte `pad` yok); sonra `trailer.js` `SUR` ve `?v=` artır. Süreler değişirse `trailer.js` `CH/T/END` de değişir.
 
 ## Kaynaklar ve lisanslar
 

@@ -15340,5 +15340,28 @@
     "text": "Yönetici olarak açılan oyunlarda Windows tuşları engelliyor; orada çalışmaz."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T00:24:00+03:00",
+  "change": "Toplantı · Ekrana at videoları 30 saniyeye kadar oynuyor, dosya 50 MB olabiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana atılan videolar 15 saniyede kesiliyordu.",
+    "fix": "Süre 30 saniyeye, dosya sınırı 25 MB’tan 50 MB’a çıktı."
+   }
+  ]
  }
 ]

@@ -6,7 +6,7 @@
    Aynı kayıtta keys {klip kimliği: tuş}: görüşmede tuşa basınca o klip atılır. “Favori videolar”daki video DOSYALARI (sosyal.js Fav) da burada çıkar, kimliği 'f:'+id.
    Ana betiğin C, P, pfSend, toast, esc, ic, RM, lsg, lss yardımcılarını çalışırken kullanır. */
 const Atis=(()=>{
-  const K='toplanti:atis',MAXB=25e6,MAXS=15,IMGS=6,QMAX=6,MAXN=24;
+  const K='toplanti:atis',MAXB=50e6,MAXS=30,IMGS=6,QMAX=6,MAXN=24;
   const $=(s,r=document)=>r.querySelector(s);
   const CF=()=>{const c=lsg(K,{});return{vol:.8,out:1,mut:false,...c,keys:c.keys&&typeof c.keys==='object'?c.keys:{}}};
   const FV=()=>typeof Fav!=='undefined'?Fav:null,favT=f=>String(f.ty||typeOf({name:f.nm||''})).split(';')[0];
@@ -23,7 +23,7 @@ const Atis=(()=>{
   const say=m=>{try{toast(m)}catch{}};
 
   async function load(){try{ST.own=(await tx('readonly',s=>s.getAll())||[]).sort((a,b)=>a.at-b.at).map(({b,...x})=>x)}catch(e){console.warn('atis db',e)}}
-  /* favori video dosyaların: 25 MB'tan büyükler atılamaz → gösterilmez, sayısı altta yazar */
+  /* favori video dosyaların: 50 MB'tan büyükler atılamaz → gösterilmez, sayısı altta yazar */
   async function loadFav(){const l=(await FV()?.files().catch(()=>[])||[]).filter(f=>f.b&&okType(favT(f))).sort((a,b)=>b.at-a.at);ST.big=l.filter(f=>f.b.size>MAXB).length;
     ST.fav=l.filter(f=>f.b.size<=MAXB).map(f=>({id:'f:'+f.id,n:String(f.nm||'Video').replace(/\.[^.]+$/,'').slice(0,28)||'Video',ty:favT(f),th:f.th||TH.get(f.id)||'',fv:1}));
     for(const f of l)if(!f.th&&!TH.has(f.id)&&f.b.size<=MAXB){TH.set(f.id,'');probe(f.b,favT(f)).then(r=>{if(!r?.th)return;TH.set(f.id,r.th);const x=find('f:'+f.id);if(x){x.th=r.th;paint()}})}}
@@ -38,7 +38,7 @@ const Atis=(()=>{
     else{const i=new Image();i.onload=()=>done(shot(i,i.naturalWidth,i.naturalHeight),0);i.onerror=()=>res(null);i.src=u}})}
   async function addOwn(files){for(const f of files){const ty=typeOf(f);
       if(!okType(ty)){say(`${f.name}: video (mp4/webm/mov) ya da GIF/resim olmalı`);continue}
-      if(f.size>MAXB){say(`${f.name}: en çok 25 MB olabilir`);continue}
+      if(f.size>MAXB){say(`${f.name}: en çok 50 MB olabilir`);continue}
       if(ST.own.length>=MAXN){say(`En çok ${MAXN} klip saklanır — önce birini sil`);break}
       const pr=await probe(f,ty);if(!pr){say(`${f.name} açılamadı — bu tarayıcı bu biçimi oynatamıyor olabilir`);continue}
       const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n=f.name.replace(/\.[^.]+$/,'').slice(0,28)||'Klip',x={id,n,ty,sz:f.size,th:pr.th,d:pr.d||0,at:Date.now()};
@@ -107,7 +107,7 @@ const Atis=(()=>{
   function tile(x){const on=ST.busy===x.id,k=CF().keys[x.id],cap=ST.cap===x.id,kb=cap?'<kbd class="w">Tuşa bas…</kbd>':k?`<kbd>${esc(Sfx.kbd(k))}</kbd>`:ST.edit?'<kbd class="n">Tuş yok</kbd>':'';return`<div class="at-tw"><button type="button" class="at-b${on?' on':''}${cap?' cap':''}" data-at="${esc(x.id)}" aria-label="${esc(x.n)} — ${cap?'tuşa bas':ST.edit?'tuş ata':'herkesin ekranına at'}${k?', tuş '+esc(Sfx.kbd(k)):''}"${ST.busy&&!on&&!ST.edit?' disabled':''}>
       <span class="at-th">${x.th?`<img src="${x.th}" alt="">`:''}${kb}<em>${x.fv?'♥ Favori':isVid(x.ty)?fmtS(x.d)||'Video':x.ty==='image/gif'?'GIF':'Resim'}</em>${on?'<i class="at-pg"></i>':''}</span><span class="at-n">${esc(x.n)}</span></button>
       ${x.fv?'':`<button type="button" class="at-del" data-atdel="${esc(x.id)}" aria-label="${esc(x.n)} sil" data-tip="Sil">${ic('x')}</button>`}</div>`}
-  const nt=()=>ST.edit?'Bir klibe dokun, sonra atamak istediğin tuşa bas. Silmek için ⌫.'+(typeof Masa==='undefined'||!Masa.ok?'':Masa.at?' Oyundayken de çalışsın istersen F tuşu seç.':' Uygulama güncellenince F tuşları oyundayken de çalışacak.'):ST.own.length+ST.fav.length?`Dokun ya da tuşuna bas → herkesin ekranında sesiyle oynar (en çok ${MAXS} sn). Klipler sadece bu cihazda saklanır.${ST.big?` ${ST.big} favorin 25 MB'tan büyük olduğu için burada yok.`:''}`:'MP4, WebM, MOV ya da GIF ekle (en çok 25 MB). Dokununca görüşmedeki herkesin ekranında Twitch uyarısı gibi, sesiyle oynar. Klipler sadece bu cihazda saklanır.';
+  const nt=()=>ST.edit?'Bir klibe dokun, sonra atamak istediğin tuşa bas. Silmek için ⌫.'+(typeof Masa==='undefined'||!Masa.ok?'':Masa.at?' Oyundayken de çalışsın istersen F tuşu seç.':' Uygulama güncellenince F tuşları oyundayken de çalışacak.'):ST.own.length+ST.fav.length?`Dokun ya da tuşuna bas → herkesin ekranında sesiyle oynar (en çok ${MAXS} sn). Klipler sadece bu cihazda saklanır.${ST.big?` ${ST.big} favorin 50 MB'tan büyük olduğu için burada yok.`:''}`:'MP4, WebM, MOV ya da GIF ekle (en çok 50 MB). Dokununca görüşmedeki herkesin ekranında Twitch uyarısı gibi, sesiyle oynar. Klipler sadece bu cihazda saklanır.';
   const VS=[['out','Atış sesi','Attığını herkes bu yükseklikte duyar'],['vol','Gelenler','Ekrana atılanlar sende bu yükseklikte']];
   const mutT=m=>m?'🔇 GIF sesleri kapalı — aç':'🔊 GIF seslerini kapat';
   function html(){const c=CF();return`<div class="fx-h"><b>Ekrana at</b><button type="button" class="fx-e at-ke" data-atke aria-pressed="false">Tuş ata</button></div>

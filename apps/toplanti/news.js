@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.05',d:'26 Aralık 2026',t:'🎬 Ekrana at: 30 saniye',items:[
+      ['⏱️','Daha uzun klipler','Ekrana attığın videolar artık 30 saniyeye kadar oynuyor (eskiden 15). Dosya da 50 MB olabiliyor.']]},
     {v:'2026.12.26.04',d:'26 Aralık 2026',t:'🎮 Ekrana at: oyundayken de',items:[
       ['🎮','F tuşları her yerden','Windows uygulamasında bir klibe F tuşu verirsen oyundayken ya da başka penceredeyken de çalışır. Ekranda küçük bir “atıldı” yazısı çıkar.'],
       ['⌨️','Harf ve rakamlar','Oyunda sürekli bastığın için onlar sadece Toplantı öndeyken çalışır.']]},

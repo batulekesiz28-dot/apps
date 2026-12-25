@@ -16,6 +16,10 @@ const News=(()=>{
     {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
       ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
       ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},
+    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'🔊 Ekrana at: ses ayarları',items:[
+      ['📢','Atış sesi','Attığın klibi herkesin ne kadar yüksek duyacağını sen ayarlarsın.'],
+      ['🎧','Kendi duyduğum','Kendi attığını kısabilir ya da tamamen kapatabilirsin, karşı taraf yine duyar. Klip oynarken de değişir.'],
+      ['🎚️','Gelenler','Başkalarının attıklarının sende ne kadar yüksek çıkacağı ayrı.']]},
     {v:'2026.12.25.10',d:'25 Aralık 2026',t:'✓✓ Tikler hep görünür',items:[
       ['👀','Üstüne gelmeden görünüyor','“Kendi arayüzün”de saat kapalıyken tikler de gizleniyordu. Artık balonun içinde hep duruyor. Saat, üstüne gelince balonun yanında çıkıyor; yazının ya da “Görüldü”nün üstüne binmiyor.'],
       ['🎨','Renkli balonda okunuyor','Pembe, sarı gibi balonlarda görüldü tikleri koyu mavi, koyu balonlarda açık mavi.']]},

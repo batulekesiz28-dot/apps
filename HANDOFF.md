@@ -8,6 +8,8 @@
 **Son güncelleme:** 2026-12-25 gece (Toplantı: birlikte izlede reklam beklemesi)
 **Son commit:** Toplantı — birlikte izlede birine YouTube reklamı çıkınca herkes bekler; oynatıcı Premium hesabını görebilen normal YouTube. Harita ek 144, KARARLAR “Birlikte izlede reklam”, test `izle.js`.
 - **Açık:** gerçek YouTube reklamıyla ve Premium hesapla denenmedi (bu ortamda YouTube kapalı).
+**Önceki commit:** Toplantı — Ekrana at: atış sesi, kendi duyduğum, gelenler ayrı ayarlanıyor. Harita ek 143b, KARARLAR “Ekrana at sesleri”, test `atis.js`.
+- **Açık:** iPhone video sesini kısmaya izin vermez (yalnız 0 = kapalı); gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
 - **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
 **Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
@@ -15,8 +17,6 @@
 - **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
 **Önceki commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 140, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
-**Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
-- **Açık:** gerçek telefonda denenmedi.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 

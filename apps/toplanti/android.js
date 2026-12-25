@@ -10,7 +10,7 @@ const And=(()=>{const A=window.tpAnd;if(!A||!window.tpAndroid)return null;
   window.__tpAnd=async m=>{if(m.r){const f=W.get(m.r);W.delete(m.r);if(m.st)st(m.st);f?.(m);return}
     if(m.t==='st')st(m.st);
     else if(m.t==='git'){const h=String(m.h||'').slice(1);await until(()=>typeof People!=='undefined'&&People.go,8e3);People.go(h)}
-    else if(m.t==='red')People.stopRing();
+    else if(m.t==='red'){const c=People.ringCode();if(c)People.cevap(c,1);People.stopRing()}
     else if(m.t==='bitir'){if(C.in)leave()}
     else if(m.t==='isler')Bil.acts();
     /* bildirimden cevaplandı: hazırlık ekranı yok, doğrudan görüşme (giriş açılınca) */

@@ -10,13 +10,19 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'🎬 Yeni fragman: bu kez gerçekten film gibi',items:[
+    {v:'2026.12.26.01',d:'26 Aralık 2026',t:'🎬 Yeni fragman: bu kez gerçekten film gibi',items:[
       ['🌃','Karanlık bir oda, bir telefon','Gece yarısı mesaj geliyor, sonra herkes ekranda. Kamera masanın üstünde dolaşıyor, ekranlara yaklaşıyor, her vuruşta başka bir açıdan bakıyor. Ekranlardaki her şey uygulamanın kendisi.'],
       ['🎼','Müzik ve sesler baştan','Gürültü büyüyor, tek tıkla susuyor, sonra film patlıyor. Ekranda açıklama yazısı yok.'],
       ['▶️','Nereden izlerim','Ana ekrandaki “Fragman” düğmesinden. Telefonda dik sürüm açılıyor.']]},
-    {v:'2026.12.25.10',d:'25 Aralık 2026',t:'🧩 Kutular sohbetin üstüne binmiyor',items:[
+    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'🧩 Kutular sohbetin üstüne binmiyor',items:[
       ['↔️','Pencere daralınca yer açılıyor','“Masam” ve “Çalışma” gibi tasarımlarda sohbet, yandaki hava, takvim ve yapılacaklar kutularının önünde duruyor. Gönder düğmesi hep açıkta.'],
     ]},
+    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
+      ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
+      ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},
+    {v:'2026.12.25.10',d:'25 Aralık 2026',t:'✓✓ Tikler hep görünür',items:[
+      ['👀','Üstüne gelmeden görünüyor','“Kendi arayüzün”de saat kapalıyken tikler de gizleniyordu. Artık balonun içinde hep duruyor. Saat, üstüne gelince balonun yanında çıkıyor; yazının ya da “Görüldü”nün üstüne binmiyor.'],
+      ['🎨','Renkli balonda okunuyor','Pembe, sarı gibi balonlarda görüldü tikleri koyu mavi, koyu balonlarda açık mavi.']]},
     {v:'2026.12.25.09',d:'25 Aralık 2026',t:'🚀 Bilgisayarda akıcılık',items:[
       ['🌌','Ağır arka planlar takılmıyor','Galaksi, kara delik, bulutsu, yağmur ve diğerleri artık sohbetten ayrı çiziliyor. Bilgisayar yetişemezse arka planın çözünürlüğü kendiliğinden biraz iner, yazışma akıcı kalır.'],
       ['✋','Basılı tutunca kasma yok','Efektler duruyor ama çok daha az iş yapıyor. Balonlar yazısıyla birlikte tek parça kayıyor.'],

@@ -15022,22 +15022,8 @@
    {
     "app": "Toplantı",
     "sev": "warn",
-    "status": "fixed",
+    "status": "open",
     "text": "“Masam” ve “Çalışma” hazır tasarımlarında widget’lar dar bilgisayar penceresinde sohbetin üstüne biniyor."
-   }
-  ]
- },
- {
-  "at": "2026-12-25T19:04:00+03:00",
-  "change": "Toplantı: “Masam” ve “Çalışma” tasarımlarında kutular dar pencerede sohbetin ve gönder düğmesinin üstüne binmiyor.",
-  "scores": {},
-  "items": [
-   {
-    "app": "Toplantı",
-    "sev": "error",
-    "status": "fixed",
-    "text": "Pencere daralınca yandaki kutular sohbeti ve gönder düğmesini kapatıyordu.",
-    "fix": "Sohbet yandaki kutunun önünde duruyor; pencere büyüyünce eski enine dönüyor."
    }
   ]
  },
@@ -15087,6 +15073,125 @@
     "sev": "info",
     "status": "open",
     "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T23:41:24+03:00",
+  "change": "Toplantı · tikler artık fareyi götürmeden görünüyor, renkli balonda da okunuyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Saatin gizli olduğu tasarımda tikler de gizleniyordu; üstüne gelince çıkan kutu yazıyı ve “Görüldü”yü kapatıyordu.",
+    "fix": "Tikler balonda hep duruyor; saat üstüne gelince balonun yanında çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Pembe gibi açık renkli balonlarda mavi tik zor seçiliyordu.",
+    "fix": "Tik rengi balona göre koyu ya da açık mavi oluyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T23:55:00+03:00",
+  "change": "Toplantı: aramayı bir cihazda açınca ya da reddedince öbür cihazların da susuyor; dar sohbette yazma kutusu sıkışmıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Aramayı bilgisayarda açsan bile telefon çalmaya devam ediyordu.",
+    "fix": "Susma haberi artık acil gidiyor, açık sayfalar odadan anında öğreniyor, biten arama ikinci kez çalmıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Görüşmenin yanındaki dar sohbette “Mesaj” yazısı harf harf alt alta düşüyordu.",
+    "fix": "Yer yoksa düğmelerin çoğu + menüsüne geçiyor, yazma kutusu geniş kalıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek telefonda, ekran kilitliyken denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T18:48:00+03:00",
+  "change": "Toplantı: yeni fragman. Mesajların üstünde biriken kar, ekran paylaşımı, gürültü engelleme ve ses değiştirici gibi yalnız burada olan özellikler önde.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fragman her uygulamada olan şeylere (telefon ve bilgisayarda aynı sohbet) çok yer ayırıyordu, asıl farklı özellikler görünmüyordu.",
+    "fix": "O bölümler çıktı. Yerine kar, yağmur, kara delik, ekran paylaşımı, ekrana çizme, gürültü engelleme, ses değiştirici ve geçici sohbet geldi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Gürültü engelleme fragmanda anlatılmıyordu.",
+    "fix": "Korna sesi önce duyuluyor, düğmeye basınca susuyor. Ses uygulamanın kendi gürültü engellemesinden geçti."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fragman gerçek telefonda ve Safari’de denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "“Masam” ve “Çalışma” hazır tasarımlarında widget’lar dar bilgisayar penceresinde sohbetin üstüne biniyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T19:04:00+03:00",
+  "change": "Toplantı: “Masam” ve “Çalışma” tasarımlarında kutular dar pencerede sohbetin ve gönder düğmesinin üstüne binmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Pencere daralınca yandaki kutular sohbeti ve gönder düğmesini kapatıyordu.",
+    "fix": "Sohbet yandaki kutunun önünde duruyor; pencere büyüyünce eski enine dönüyor."
    }
   ]
  },

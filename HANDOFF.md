@@ -6,9 +6,12 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-26 gece (Toplantı: yeni fragman + Masam düzeltmesi)
-**Son commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 142, KARARLAR “Tanıtım filmi”, test `film.js`.
+**Son commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 144, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. Müzik CC BY-NC: uygulama para kazanırsa değişmeli.
 - **Bu dalda ayrıca:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
+**Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
+- **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
+**Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
 **Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
 - **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
 **Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
@@ -16,11 +19,7 @@
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
 - **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
 - **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
-**Önceki commit:** Toplantı — telefonda klavye anket/etkinlik penceresini kapatmıyor, sohbet en alta iniyor; “Metin seç” ekranı; ayarlar üç grupta (telefonda 8 satır); yeni kar (`kar.js`, yazma kutusunda birikir). Harita ek 136, KARARLAR “klavye, seçim, sade ayarlar, yeni kar”, test `klavye.js`, `kar.js`.
-- **Açık:** gerçek telefonda ve iPhone'da denenmedi. Claude'un kar sayfası bu ortamdan açılamadı, tariflerden yapıldı.
-**Önceki commit:** Toplantı — telefon baştan: altta dört sekme (Sohbetler · Aramalar · Arkadaşlar · Ayarlar), bilgisayar ana ekranındaki her iş telefonda da var, kaydırmalı geçişler, 43 arka planın hepsi telefonda (`telbg.js` + yeni `telgl.js`, ekran kartında ayrı işçide), Zippo çizimi de arkada (`zippo-isci.js`, ilk silme takılmaz). Harita ek 135, KARARLAR “Toplantı telefon baştan”, test `telefon.js`, `akici.js`, `hiz.js`, `duman.js tel`.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
-- **Açık:** gerçek telefonda ve iPhone/Safari'de denenmedi; ölçümler 6× yavaşlatılmış başsız Chrome'da. Kullanıcı “kasıyor” derse önce hangi arka plan ve telefon olduğunu sor, `hiz.js` ile ölç.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

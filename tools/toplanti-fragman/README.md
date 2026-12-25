@@ -1,23 +1,26 @@
 # Tanıtım filmi
 
-`apps/toplanti/fragman.mp4` (yatay 1920×1080) ve `fragman-dik.mp4` (telefon, 1080×1350) buradan üretilir. Oynatıcı `apps/toplanti/trailer.js`.
+`apps/toplanti/fragman.mp4` (yatay 1920×1080, 60 kare/sn) ve `fragman-dik.mp4` (telefon, 1080×1350) buradan üretilir. Oynatıcı `apps/toplanti/trailer.js`.
 
-**Hikâye (~90 sn):** cuma akşamı → Can pasta mesajını yanlış gruba yazar → mesaj yanarak silinir → “Ece’siz” grubunda plan → hep birlikte film → herkes “uykum geldi” der → gece yarısı doğum günü → “kapıyı aç” → mum üflenir. Ekranda slogan yok; bütün yazılar uygulamanın kendi mesajları.
+**Film (77 sn):** uygulamanın kendi ekranı, baştan sona gerçek kayıt. Yaz, gönder, cevaplar → telefon ve bilgisayar aynı anda → fotoğraf, anket, plan → sohbette oyun → görüntülü arama → birlikte film, canlı altyazı → beyaz tahta → yanan mesaj → arka plan seçici → müzik dönünce arka planlar vuruşta değişir → kendi arayüzün → fener (LUMEN). Ekranda aynı anda tek kısa cümle; o an görünen özelliğin adı, slogan değil.
 
 ## Adımlar
 
-Çalışma klasörü (`W`) depoda değildir; büyük dosyalar orada durur.
+Çalışma klasörü (`W`) depoda değildir.
 
-1. **Uygulama çekimleri** — `cekim.js` gerçek uygulamayı sahte Firestore ile açar ve saati kare kare ilerletir (30 kare/sn, hiç takılma yok). Sahneler ve konuşmalar `sahneler.js`.
-   `python3 -m http.server 8811` (depo kökü) · `FILM_KARE=W/film node cekim.js hepsi W/c` · telefon sürümü: `DIK=1 … node cekim.js gorusme,hava,dogum W/cd`
-2. **3B çekimler** — `3b/oda.py` + `cekim_*.py`, Blender 5 (Cycles): `blender -b -P oda.py -- acilis W/r/acilis 1 247 6 1280 18` · `film … 1 181 10` · `pasta W/r/pasta_oda 1 271 10 1280 18 oda` ve `… pasta_mum … mum` (mum ışığı ayrı, kurguda titrer ve söner). `MASKE=1` pencerenin dışını, `IZ=1` ekran/pencere/alev koordinatlarını verir.
-3. **Kurgu** — `kurgu.py W cikti.mp4 [--dik] [--foto 3,12 klasör]`: ara kareler optik akışla, şehir ışıkları, kar, alev, alan derinliği, gren. Kesmeler müziğin ölçüsünde (`olcu(n)`).
-4. **Ses** — `ses.py W film.wav`: müzik + gerçek ses kayıtları + uygulamanın kendi bildirim notaları.
-5. **Birleştir** — `ffmpeg -i cikti.mp4 -i film.wav -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart fragman.mp4`, sonra `trailer.js` `SUR` ve `?v=` artır. Bölüm saniyeleri değişirse `trailer.js` `CH/T/END` de değişir.
+1. **Kamera ve film kareleri** — `W/kam/` (24 kare/sn, JPEG). `ece` `mert` `can` `deniz` 960×540, `film` 1600×900:
+   - `ece`: Caminandes 2, 28 sn'den 5,8 sn, `crop=1500:844:260:120` · `deniz`: Caminandes 3, 75,85'ten 2 sn, `crop=1200:675:420:60`
+   - `mert`: Big Buck Bunny (720p), 128'den 16 sn, `crop=900:506:200:180` · `can`: Cosmos Laundromat, 585,9'dan 5,3 sn, `crop=960:540:350:60`
+   - `film`: Caminandes 3, 78,95'ten 14 sn · `foto.jpg`: Caminandes 3, 117. sn, `crop=1280:720:500:110`
+2. **Uygulama çekimleri** — `cekim.js` gerçek uygulamayı sahte Firestore ile açar ve saati kare kare ilerletir (60 kare/sn, hiç takılma yok). Sahneler `sahneler.js`.
+   `python3 -m http.server 8811` (depo kökü) · `KAM=W/kam node cekim.js hepsi W/cek`. Parçalamak için `ZEMIN=koi,retro` / `TASARIM=Neon`. Hızlı bakış: `KABA=30`.
+3. **Kurgu** — `CEK=W/cek YAZI=<Geist woff2 klasörü> node film.js [--dik] [--bas ölçü] [--son ölçü] [--her n] W/kare`. Zaman çizelgesi `kurgu.html` (birim ölçü; kesmeler vuruşta; hızlı kamerada gerçek hareket bulanıklığı). Geist: npm `geist` paketi.
+4. **Ses** — `python ses.py W/muzik.wav W/ses W/ses.wav`.
+5. **Birleştir** — `ffmpeg -framerate 60 -i W/kare/%05d.jpg -i W/ses.wav -c:v libx264 -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -c:a aac -b:a 192k -movflags +faststart fragman.mp4`; sonra `trailer.js` `SUR` ve `?v=` artır. Bölüm saniyeleri değişirse `trailer.js` `CH/T/END` de değişir.
 
 ## Kaynaklar ve lisanslar
 
-- **Müzik:** Broke For Free (Tom Cascino), “Night Owl”, *Directionless EP* — CC BY 3.0. Adı filmin sonunda yazar.
-- **Akşam izlenen film:** *Sintel* — © Blender Foundation, durian.blender.org — CC BY 3.0. Adı filmin sonunda yazar.
-- **3B modeller, dokular, ışık haritaları:** Poly Haven — CC0. Kişi resimleri de Poly Haven fotoğraflarından kırpıldı (gerçek kişi yok).
-- **Sesler (freesound.org, CC0; FSD50K üzerinden):** 369839 (telefon titreşimi), 378644 (çakmak), 398448 (kibrit), 406648 (mum üfleme), 402443 (kapı), 394175 (havai fişek), 410427 (yazma).
+- **Müzik:** Tours, “Enthusiast” — CC BY 3.0 (freemusicarchive.org/music/Tours/Enthusiast). Adı filmin sonunda yazar.
+- **Karakterler ve birlikte izlenen film:** *Caminandes 2: Gran Dillama*, *Caminandes 3: Llamigos*, *Big Buck Bunny*, *Cosmos Laundromat* — © Blender Foundation, CC BY 3.0 / 4.0. Adları filmin sonunda yazar. Gerçek kişi yok.
+- **Sesler (freesound.org, CC0; FSD50K üzerinden):** 378644 (çakmak), 398448 (kibrit), 410427 (yazma). Bildirim sesleri uygulamanın kendi notaları.
+- **Yazı tipi:** Geist — SIL OFL 1.1.

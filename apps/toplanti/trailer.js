@@ -1,13 +1,14 @@
-/* Tanıtım filmi (2026-12-24, ek 127 — kullanıcı: “müzik inanılmaz kötü, fragman AI slop gibi; daha gerçekçi animasyon, güzel anlatı, cringe yazı yok, premium”).
-   Gerçek bir video dosyası: fragman.mp4 (yatay 16:9), fragman-dik.mp4 (telefon 4:5). Üretimi tools/toplanti-fragman (uygulamanın kendi ekranları + 3B masa çekimleri + Broke For Free “Night Owl”).
-   Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/kurgu.py ile aynı.
+/* Tanıtım filmi (2026-12-25, ek 137 — kullanıcı: “premium, Samsung/Apple kalitesinde ama aşırı gerçekçi durmayan, uygulamayı ve özelliklerini tanıtan,
+   bir sürü gerçek uygulama videosu olan, hareketleri akıcı, müziği şahane”). Hikâyeli 3B film kalktı.
+   Gerçek bir video dosyası: fragman.mp4 (yatay 16:9, 60 kare), fragman-dik.mp4 (telefon 4:5). Üretimi tools/toplanti-fragman (uygulamanın kendi ekran kayıtları + sade kurgu + Tours “Enthusiast”).
+   Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/kurgu.html ile aynı (ölçü 2.2505 sn).
    Yeni kullanıcıya (News.old değil, denetim değil, davet bağlantısı değil) açılış animasyonundan sonra BİR KEZ kendiliğinden (toplanti:trailer);
    o sırada Kişiselleştir (look.js onboard) ve rehber (tour.js) bekler. Giriş: [data-trailer] (ana ekran, + menüsü, Rehber).
    API: Trailer.open({auto}), close(), seek(sn) (o ana sarar, durdurur), pending, on, T, CH, ses. Klavye: Boşluk/K, ← →, J L, M, F, Esc, 0–9. */
 const Trailer=(()=>{
   const OFF=()=>document.documentElement.dataset.motion==='off',CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261224f';
-  const T=89.2,END=83.6,CH=[[0,'Cuma akşamı'],[8,'Yanlış grup'],[29.77,'Ece’siz'],[39.07,'Film gecesi'],[52.1,'Geç oldu'],[61.4,'Gece yarısı'],[72.56,'Kapıyı aç'],[81.86,'Toplantı']];
+  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261225b';
+  const T=77.47,END=75.4,CH=[[0,'Mesajlaşma'],[13.5,'Fotoğraf, anket, plan'],[18,'Oyun'],[22.51,'Görüntülü arama'],[29.26,'Birlikte izle'],[36.01,'Beyaz tahta'],[40.51,'Yanan mesaj'],[46.14,'Arka planlar'],[60.76,'Kendi arayüzün'],[69.77,'Toplantı']];
   const $=(r,s)=>r.querySelector(s),$$=(r,s)=>[...r.querySelectorAll(s)];
   let EL=null,V=null,auto=false,PEND=false,raf=0,idleT=0,lastFocus=null,fsOurs=false,ended=false,kilit=false,drag=false;
 

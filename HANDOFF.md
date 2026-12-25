@@ -6,8 +6,10 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-25 gece (Toplantı: kendi görüntün altı yerde, adayı gizle)
-**Son commit:** Toplantı — iki kişilik görüşmede kendi görüntün altı yerden birine oturur; yüzen adada minik gizle düğmesi. Harita ek 143, test `kendim.js [tel]`, `ek129.js ada`.
+**Son commit:** Toplantı — iki kişilik görüşmede kendi görüntün altı yerden birine oturur; yüzen adada minik gizle düğmesi. Harita ek 144, test `kendim.js [tel]`, `ek129.js ada`.
 - **Açık:** gizle düğmesi gerçek Windows uygulamasında denenmedi (sahte köprüyle denendi).
+**Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
+- **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
 **Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
 **Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
 - **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
@@ -15,9 +17,7 @@
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
 **Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
 - **Açık:** gerçek telefonda denenmedi.
-**Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
-- **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
-- **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
+- **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

@@ -15114,6 +15114,42 @@
  },
  {
   "at": "2026-12-25T23:55:00+03:00",
+  "change": "Toplantı: aramayı bir cihazda açınca ya da reddedince öbür cihazların da susuyor; dar sohbette yazma kutusu sıkışmıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Aramayı bilgisayarda açsan bile telefon çalmaya devam ediyordu.",
+    "fix": "Susma haberi artık acil gidiyor, açık sayfalar odadan anında öğreniyor, biten arama ikinci kez çalmıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Görüşmenin yanındaki dar sohbette “Mesaj” yazısı harf harf alt alta düşüyordu.",
+    "fix": "Yer yoksa düğmelerin çoğu + menüsüne geçiyor, yazma kutusu geniş kalıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek telefonda, ekran kilitliyken denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T23:55:00+03:00",
   "change": "Toplantı · Görüşmede kendi görüntün artık ortada kalmıyor, altı yerden birine oturuyor; Windows’taki yüzen adaya küçük bir gizleme düğmesi geldi",
   "scores": {},
   "items": [

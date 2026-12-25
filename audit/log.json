@@ -15089,5 +15089,39 @@
     "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T00:20:00+03:00",
+  "change": "Toplantı’nın fragmanı baştan yapıldı: gece vakti karanlık bir masa, bir sürü kamera açısı, yeni müzik. Ekranda açıklama yazısı yok, ekranlarda uygulamanın kendisi var.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fragmanın müziği yorucuydu, ekrandaki yazılar gereksizdi.",
+    "fix": "Müzik değişti, sert tizler yumuşatıldı, yazılar kalktı. Müzik gerçek bir müzisyenin."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fragman düz ekran kaydı gibiydi.",
+    "fix": "Ekranlar gerçek bir odada duruyor; kamera yaklaşıyor, dönüyor, her vuruşta başka açıdan bakıyor. Araya tam bir sessizlik ve büyük bir final girdi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yeni fragmanın ilk denemesinde masadaki ışık yansıması titriyordu.",
+    "fix": "Işık artık her karede aynı yerden geliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fragman gerçek bir telefonda ve Safari’de denenmedi."
+   }
+  ]
  }
 ]

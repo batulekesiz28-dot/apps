@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'🎬 Yeni fragman: bu kez gerçekten film gibi',items:[
+      ['🌃','Karanlık bir oda, bir telefon','Gece yarısı mesaj geliyor, sonra herkes ekranda. Kamera masanın üstünde dolaşıyor, ekranlara yaklaşıyor, her vuruşta başka bir açıdan bakıyor. Ekranlardaki her şey uygulamanın kendisi.'],
+      ['🎼','Müzik ve sesler baştan','Gürültü büyüyor, tek tıkla susuyor, sonra film patlıyor. Ekranda açıklama yazısı yok.'],
+      ['▶️','Nereden izlerim','Ana ekrandaki “Fragman” düğmesinden. Telefonda dik sürüm açılıyor.']]},
     {v:'2026.12.25.10',d:'25 Aralık 2026',t:'🧩 Kutular sohbetin üstüne binmiyor',items:[
       ['↔️','Pencere daralınca yer açılıyor','“Masam” ve “Çalışma” gibi tasarımlarda sohbet, yandaki hava, takvim ve yapılacaklar kutularının önünde duruyor. Gönder düğmesi hep açıkta.'],
     ]},

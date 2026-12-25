@@ -5,12 +5,12 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-25 akşam (Toplantı: bilgisayarda akıcılık)
-**Son commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
+**Son güncelleme:** 2026-12-26 gece (Toplantı: yeni fragman + Masam düzeltmesi)
+**Son commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 142, KARARLAR “Tanıtım filmi”, test `film.js`.
+- **Açık:** gerçek telefonda ve Safari'de denenmedi. Müzik CC BY-NC: uygulama para kazanırsa değişmeli.
+- **Bu dalda ayrıca:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
+**Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
 - **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
-**Önceki commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 140, KARARLAR “Tanıtım filmi”, test `film.js`.
-- **Açık:** gerçek telefonda ve Safari'de denenmedi.
-- **Üstüne düzeltme:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
 **Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
 - **Açık:** gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.

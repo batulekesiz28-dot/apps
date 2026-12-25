@@ -1,14 +1,14 @@
-/* Tanıtım filmi (2026-12-25, ek 137 — kullanıcı: “premium, Samsung/Apple kalitesinde ama aşırı gerçekçi durmayan, uygulamayı ve özelliklerini tanıtan,
-   bir sürü gerçek uygulama videosu olan, hareketleri akıcı, müziği şahane”). Hikâyeli 3B film kalktı.
-   Gerçek bir video dosyası: fragman.mp4 (yatay 16:9, 60 kare), fragman-dik.mp4 (telefon 4:5). Üretimi tools/toplanti-fragman (uygulamanın kendi ekran kayıtları + sade kurgu + Tours “Enthusiast”).
-   Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/kurgu.html ile aynı (ölçü 2.2505 sn).
+/* Tanıtım filmi (2026-12-25, ek 142 — kullanıcı: “daha çok film fragmanı tarzı, farklı kamera açıları, izleyeceğini hissettiren dolu bir şey; gerçekçi ama ray tracing'li
+   aşırı gerçek değil; saçma yazılar yok”). Gerçek bir video dosyası: fragman.mp4 (yatay 16:9), fragman-dik.mp4 (telefon 4:5), 24 kare/sn, 96 sn.
+   Üretimi tools/toplanti-fragman (karanlık odada 3B masa + ekranlarda uygulamanın kendi kaydı + Peter Fancher “Your Redemption Is Nigh”).
+   Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/cekimler.js ile aynı.
    Yeni kullanıcıya (News.old değil, denetim değil, davet bağlantısı değil) açılış animasyonundan sonra BİR KEZ kendiliğinden (toplanti:trailer);
    o sırada Kişiselleştir (look.js onboard) ve rehber (tour.js) bekler. Giriş: [data-trailer] (ana ekran, + menüsü, Rehber).
    API: Trailer.open({auto}), close(), seek(sn) (o ana sarar, durdurur), pending, on, T, CH, ses. Klavye: Boşluk/K, ← →, J L, M, F, Esc, 0–9. */
 const Trailer=(()=>{
   const OFF=()=>document.documentElement.dataset.motion==='off',CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261225c';
-  const T=90.97,END=88.9,CH=[[0,'Kar, yağmur, kara delik'],[14.74,'Görüntülü arama'],[18.57,'Ekran paylaşımı'],[30.38,'Birlikte izle'],[36.01,'Oyun'],[40.51,'Gürültü engelleme'],[46.7,'Ses değiştirici'],[51.76,'Birlikte çizim'],[56.26,'Anket ve plan'],[60.76,'Yanan mesaj'],[65.83,'Arka planlar'],[74.27,'Kendi arayüzün'],[83.27,'Toplantı']];
+  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261225d';
+  const T=96,END=93.8,CH=[[0,'Gece yarısı'],[11,'Görüntülü arama'],[15,'Kar, yağmur, kara delik'],[31,'Ekran paylaşımı'],[35,'Hepsi bir arada'],[43,'Gürültü engelleme'],[56,'Arka planlar'],[62,'Final'],[84,'Toplantı']];
   const $=(r,s)=>r.querySelector(s),$$=(r,s)=>[...r.querySelectorAll(s)];
   let EL=null,V=null,auto=false,PEND=false,raf=0,idleT=0,lastFocus=null,fsOurs=false,ended=false,kilit=false,drag=false;
 

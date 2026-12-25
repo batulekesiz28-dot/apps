@@ -14779,5 +14779,48 @@
     "text": "Aşırı yavaş telefonda ilk açılan sohbet, animasyon yüzünden eskisinden saniyenin onda biri kadar geç görünüyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T17:38:00+03:00",
+  "change": "Toplantı · “Arayüzünü yap” yenilendi: 10 canlı widget, sayıyla boyut ve yer, dört sade sekme, önizleme, 3 yeni hazır tasarım",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Arayüz düzenleyicisinde altı sekme ve uzun ayar yığını vardı, aradığını bulmak zordu.",
+    "fix": "Dört sekme kaldı; ekrandaki her şey Parçalar’da tek listede."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bir parçanın boyu ancak göz kararı ayarlanıyordu.",
+    "fix": "Küçük, Orta, Büyük seçilebiliyor; genişlik, yükseklik ve yer sayıyla yazılabiliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana işe yarar bir şey (hava, takvim, yapılacaklar) eklenemiyordu.",
+    "fix": "10 canlı widget eklendi; sohbetin üstünü kapatmadan yanına yerleşiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek bir telefonda denenmedi. Hava widget’ı örnek veriyle denendi."
+   }
+  ]
  }
 ]

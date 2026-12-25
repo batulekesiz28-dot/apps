@@ -218,7 +218,15 @@ html.lk-light[data-dz-mb=cam]:not([data-dz-oc]) .pane .ch-m.ot:not(.del) .ch-b{b
 html[data-dz-mb=cizgi] .pane .ch-m:is(.me,.ot):not(.del) .ch-b{background:color-mix(in srgb,var(--bg) 55%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oc) 34%,transparent)}html[data-dz-mb=cizgi] .pane .ch-m.me:not(.del) .ch-b{box-shadow:inset 0 0 0 1.5px var(--mc)}
 html[data-dz-mb=yok] .pane .ch-m:is(.me,.ot):not(.del) .ch-b{background:none!important;color:var(--ink)!important;box-shadow:none!important;padding:1px 4px;min-height:0}html[data-dz-mb=yok] .pane .ch-m.me:not(.del) .ch-b{color:color-mix(in srgb,var(--mc) 55%,var(--ink))!important}
 html[data-dz-mb] .pane .ch-m .ch-meta.ch-meta{color:color-mix(in srgb,var(--ink) 74%,transparent)}
-html[data-dz-mt="0"] .pane .ch-m:not(.big) .ch-meta{position:absolute;right:8px;bottom:-9px;margin:0;padding:4px 8px;border-radius:99px;background:var(--bg2);color:var(--ink2);box-shadow:0 0 0 1px var(--line2);opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}html[data-dz-mt="0"] .pane .ch-m:not(.big):hover .ch-meta{opacity:1}html[data-dz-mt="0"] .pane .ch-b{min-width:0}
+/* renkli balonda “görüldü” mavisi balonun yazı renginden türer: açık balonda koyu, koyu balonda açık mavi (sabit açık mavi pembede kayboluyordu) */
+html:is([data-lk-bb=acc],[data-lk-bb=grad],[data-lk-bb=own],[data-dz-mc]:not([data-dz-mb])) .ch-m.me:not(.big) .ch-meta .ch-st.rd.rd{color:color-mix(in srgb,currentColor 75%,#0A84FF)}
+@supports (color:oklch(from currentColor l c h)){html:is([data-lk-bb=acc],[data-lk-bb=grad],[data-lk-bb=own],[data-dz-mc]:not([data-dz-mb])) .ch-m.me:not(.big) .ch-meta .ch-st.rd.rd{color:oklch(from currentColor calc(.16 + .78*l) calc(.13 - .08*l) 250/1)}}
+/* saat kapalı: tikler ve işaretler balonda durur; saat üstüne gelince balonun YANINDA çıkar (yazının ve “Görüldü”nün üstüne binmez) */
+html[data-dz-mt="0"] .pane .ch-m:not(.big) :is(.ch-zm,.ch-meta.yl){display:none}
+html[data-dz-mt="0"] .pane .ch-m:not(.big) .ch-act{position:relative}html[data-dz-mt="0"] .pane .ch-m:not(.big) .ch-act::after{content:attr(data-h);position:absolute;top:50%;left:100%;translate:0 -50%;padding:0 6px;font-size:12px;line-height:20px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+html[data-dz-mt="0"]:not([data-dz-al="1"]) .pane .ch-m.me:not(.big) .ch-act::after{left:auto;right:100%}
+@media (hover:none){html[data-dz-mt="0"] .pane .ch-m:not(.big) .ch-act{display:flex;width:0}html[data-dz-mt="0"] .pane .ch-act button{display:none}}
+html[data-dz-mt="0"] .pane .ch-b{min-width:0}
 
 /* ── 2 · düzenleyici ── gerçek ekran küçülür, üstüne tutamaçlar gelir */
 html[data-dzed]{overflow:hidden}html[data-dzed] #app{transform-origin:0 0;will-change:transform}

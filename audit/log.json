@@ -15075,5 +15075,41 @@
     "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T23:41:24+03:00",
+  "change": "Toplantı · tikler artık fareyi götürmeden görünüyor, renkli balonda da okunuyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Saatin gizli olduğu tasarımda tikler de gizleniyordu; üstüne gelince çıkan kutu yazıyı ve “Görüldü”yü kapatıyordu.",
+    "fix": "Tikler balonda hep duruyor; saat üstüne gelince balonun yanında çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Pembe gibi açık renkli balonlarda mavi tik zor seçiliyordu.",
+    "fix": "Tik rengi balona göre koyu ya da açık mavi oluyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
+   }
+  ]
  }
 ]

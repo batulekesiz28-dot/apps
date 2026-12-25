@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-25 akşam (Toplantı: bilgisayarda akıcılık)
-**Son commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
+**Son güncelleme:** 2026-12-25 gece (Toplantı: tikler hep görünür)
+**Son commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
+**Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
 - **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
 **Önceki commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 140, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
@@ -17,9 +18,7 @@
 - **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
 **Önceki commit:** Toplantı — telefonda klavye anket/etkinlik penceresini kapatmıyor, sohbet en alta iniyor; “Metin seç” ekranı; ayarlar üç grupta (telefonda 8 satır); yeni kar (`kar.js`, yazma kutusunda birikir). Harita ek 136, KARARLAR “klavye, seçim, sade ayarlar, yeni kar”, test `klavye.js`, `kar.js`.
 - **Açık:** gerçek telefonda ve iPhone'da denenmedi. Claude'un kar sayfası bu ortamdan açılamadı, tariflerden yapıldı.
-**Önceki commit:** Toplantı — telefon baştan: altta dört sekme (Sohbetler · Aramalar · Arkadaşlar · Ayarlar), bilgisayar ana ekranındaki her iş telefonda da var, kaydırmalı geçişler, 43 arka planın hepsi telefonda (`telbg.js` + yeni `telgl.js`, ekran kartında ayrı işçide), Zippo çizimi de arkada (`zippo-isci.js`, ilk silme takılmaz). Harita ek 135, KARARLAR “Toplantı telefon baştan”, test `telefon.js`, `akici.js`, `hiz.js`, `duman.js tel`.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
-- **Açık:** gerçek telefonda ve iPhone/Safari'de denenmedi; ölçümler 6× yavaşlatılmış başsız Chrome'da. Kullanıcı “kasıyor” derse önce hangi arka plan ve telefon olduğunu sor, `hiz.js` ile ölç.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

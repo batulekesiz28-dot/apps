@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.10',d:'25 Aralık 2026',t:'✓✓ Tikler hep görünür',items:[
+      ['👀','Üstüne gelmeden görünüyor','“Kendi arayüzün”de saat kapalıyken tikler de gizleniyordu. Artık balonun içinde hep duruyor. Saat, üstüne gelince balonun yanında çıkıyor; yazının ya da “Görüldü”nün üstüne binmiyor.'],
+      ['🎨','Renkli balonda okunuyor','Pembe, sarı gibi balonlarda görüldü tikleri koyu mavi, koyu balonlarda açık mavi.']]},
     {v:'2026.12.25.09',d:'25 Aralık 2026',t:'🚀 Bilgisayarda akıcılık',items:[
       ['🌌','Ağır arka planlar takılmıyor','Galaksi, kara delik, bulutsu, yağmur ve diğerleri artık sohbetten ayrı çiziliyor. Bilgisayar yetişemezse arka planın çözünürlüğü kendiliğinden biraz iner, yazışma akıcı kalır.'],
       ['✋','Basılı tutunca kasma yok','Efektler duruyor ama çok daha az iş yapıyor. Balonlar yazısıyla birlikte tek parça kayıyor.'],

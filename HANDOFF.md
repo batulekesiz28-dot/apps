@@ -6,19 +6,17 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-26 gece (Toplantı: yeni fragman + Masam düzeltmesi)
-**Son commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 144, KARARLAR “Tanıtım filmi”, test `film.js`.
+**Son commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 151, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. Müzik CC BY-NC: uygulama para kazanırsa değişmeli.
 - **Bu dalda ayrıca:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
-**Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
-- **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
-**Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
-**Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
-- **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
-**Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
-- **Açık:** gerçek telefonda denenmedi.
-**Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
-- **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
-- **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
+**Önceki commit:** Toplantı — Ekrana at videoları 30 sn’ye, dosya 50 MB’a çıktı. Harita ek 150, KARARLAR “Ekrana at süresi”, test `atis-uzun.js`.
+**Önceki commit:** Toplantı — Ekrana at F tuşları oyundayken de çalışıyor; Toplanti.exe 2026.12.26a. Harita ek 149, KARARLAR “Ekrana at oyundayken”, test `ek129.js klip` + `pencere.ps1` (GitHub Windows makinesinde geçti).
+- **Açık:** gerçek bir oyunla denenmedi; yönetici olarak açılan oyunda Windows tuşu engeller.
+**Önceki commit:** Toplantı — Efektler penceresinden ses değiştirici ve kendiliğinden gelen tuşlar kaldırıldı; Ekrana at’ta “Kendi duyduğum” yerine “GIF seslerini kapat” düğmesi. Harita ek 148, KARARLAR “Toplantı efektleri”, test `efekt.js`.
+**Önceki commit:** Toplantı — iki kişilik görüşmede kendi görüntün altı yerden birine oturur; yüzen adada minik gizle düğmesi. Harita ek 147, test `kendim.js [tel]`, `ek129.js ada`.
+- **Açık:** gizle düğmesi gerçek Windows uygulamasında denenmedi (sahte köprüyle denendi).
+**Önceki commit:** Toplantı — birlikte izlede birine YouTube reklamı çıkınca herkes bekler; oynatıcı Premium hesabını görebilen normal YouTube. Harita ek 146, KARARLAR “Birlikte izlede reklam”, test `izle.js`.
+- **Açık:** gerçek YouTube reklamıyla ve Premium hesapla denenmedi (bu ortamda YouTube kapalı).
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 

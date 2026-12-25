@@ -1,4 +1,4 @@
-/* Tanıtım filmi (2026-12-25, ek 144 — kullanıcı: “daha çok film fragmanı tarzı, farklı kamera açıları, izleyeceğini hissettiren dolu bir şey; gerçekçi ama ray tracing'li
+/* Tanıtım filmi (2026-12-25, ek 151 — kullanıcı: “daha çok film fragmanı tarzı, farklı kamera açıları, izleyeceğini hissettiren dolu bir şey; gerçekçi ama ray tracing'li
    aşırı gerçek değil; saçma yazılar yok”). Gerçek bir video dosyası: fragman.mp4 (yatay 16:9), fragman-dik.mp4 (telefon 4:5), 24 kare/sn, 96 sn.
    Üretimi tools/toplanti-fragman (karanlık odada 3B masa + ekranlarda uygulamanın kendi kaydı + Peter Fancher “Your Redemption Is Nigh”).
    Video yalnız film açılınca iner. Bu dosya sadece oynatıcı; bölüm saniyeleri (CH, T, END) tools/toplanti-fragman/cekimler.js ile aynı.
@@ -7,7 +7,7 @@
    API: Trailer.open({auto}), close(), seek(sn) (o ana sarar, durdurur), pending, on, T, CH, ses. Klavye: Boşluk/K, ← →, J L, M, F, Esc, 0–9. */
 const Trailer=(()=>{
   const OFF=()=>document.documentElement.dataset.motion==='off',CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261225d';
+  const SEEN='toplanti:trailer',SND='toplanti:trlsnd',SUR='20261226a';
   const T=96,END=93.8,CH=[[0,'Gece yarısı'],[11,'Görüntülü arama'],[15,'Kar, yağmur, kara delik'],[31,'Ekran paylaşımı'],[35,'Hepsi bir arada'],[43,'Gürültü engelleme'],[56,'Arka planlar'],[62,'Final'],[84,'Toplantı']];
   const $=(r,s)=>r.querySelector(s),$$=(r,s)=>[...r.querySelectorAll(s)];
   let EL=null,V=null,auto=false,PEND=false,raf=0,idleT=0,lastFocus=null,fsOurs=false,ended=false,kilit=false,drag=false;

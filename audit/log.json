@@ -15077,36 +15077,72 @@
   ]
  },
  {
-  "at": "2026-12-25T23:55:00+03:00",
-  "change": "Toplantı: aramayı bir cihazda açınca ya da reddedince öbür cihazların da susuyor; dar sohbette yazma kutusu sıkışmıyor",
+  "at": "2026-12-25T23:41:24+03:00",
+  "change": "Toplantı · tikler artık fareyi götürmeden görünüyor, renkli balonda da okunuyor",
   "scores": {
-   "toplanti telefon": {
+   "Toplantı telefon": {
     "before": 100,
     "after": 100
    },
-   "toplanti masaüstü": {
+   "Toplantı bilgisayar": {
     "before": 100,
     "after": 100
    }
   },
   "items": [
    {
-    "app": "toplanti",
-    "sev": "hata",
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Saatin gizli olduğu tasarımda tikler de gizleniyordu; üstüne gelince çıkan kutu yazıyı ve “Görüldü”yü kapatıyordu.",
+    "fix": "Tikler balonda hep duruyor; saat üstüne gelince balonun yanında çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Pembe gibi açık renkli balonlarda mavi tik zor seçiliyordu.",
+    "fix": "Tik rengi balona göre koyu ya da açık mavi oluyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T23:55:00+03:00",
+  "change": "Toplantı: aramayı bir cihazda açınca ya da reddedince öbür cihazların da susuyor; dar sohbette yazma kutusu sıkışmıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
     "status": "fixed",
     "text": "Aramayı bilgisayarda açsan bile telefon çalmaya devam ediyordu.",
     "fix": "Susma haberi artık acil gidiyor, açık sayfalar odadan anında öğreniyor, biten arama ikinci kez çalmıyor."
    },
    {
-    "app": "toplanti",
-    "sev": "hata",
+    "app": "Toplantı",
+    "sev": "error",
     "status": "fixed",
     "text": "Görüşmenin yanındaki dar sohbette “Mesaj” yazısı harf harf alt alta düşüyordu.",
     "fix": "Yer yoksa düğmelerin çoğu + menüsüne geçiyor, yazma kutusu geniş kalıyor."
    },
    {
-    "app": "toplanti",
-    "sev": "uyari",
+    "app": "Toplantı",
+    "sev": "warn",
     "status": "open",
     "text": "Gerçek telefonda, ekran kilitliyken denenmedi."
    }

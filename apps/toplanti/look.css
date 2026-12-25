@@ -177,7 +177,7 @@ html[data-lk-bb=acc] :is(.ch-m.me .ch-b,.lk-pvb.me:not([data-bb])),.lk-pvb.me[da
 html[data-lk-bb=grad] :is(.ch-m.me .ch-b,.lk-pvb.me:not([data-bb])),.lk-pvb.me[data-bb=grad]{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 40%,#ff5fa2))!important;color:#fff!important}
 html[data-lk-bb=line] :is(.ch-m.me .ch-b,.lk-pvb.me:not([data-bb])),.lk-pvb.me[data-bb=line]{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--acc)!important}
 html[data-lk-bb=glass] :is(.ch-m.me .ch-b,.lk-pvb.me:not([data-bb])),.lk-pvb.me[data-bb=glass]{background:color-mix(in srgb,var(--acc) 22%,transparent)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent)!important}
-html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-meta{color:inherit!important;opacity:.75}
+html:is([data-lk-bb=acc],[data-lk-bb=grad]) .ch-m.me .ch-meta{color:color-mix(in srgb,currentColor 78%,transparent)!important}
 /* ayar ekranı: gezinme, önizleme, stiller */
 .lk-nav{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 14px;padding:8px 4px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .lk-nav::-webkit-scrollbar{display:none}.lk-nav button{flex:none;height:32px;padding:0 13px;border-radius:99px;background:var(--sf);color:var(--ink2);font-size:13px;font-weight:600}.lk-nav button:hover{background:var(--sf2);color:var(--ink)}
@@ -423,7 +423,7 @@ html.lk-tel .lkbg.a-foto>i.lk-ph{animation:none}
 
 /* ── Kişiselleştir ayrıntıları (2026-12-23): kendi balon rengin, mesaj aralığı, profil fotoğrafı şekli ── */
 html[data-lk-bb=own] :is(.ch-m.me .ch-b,.lk-pvb.me:not([data-bb])),.lk-pvb.me[data-bb=own]{background:var(--lk-bc)!important;color:var(--lk-bci)!important}
-html[data-lk-bb=own] .ch-m.me .ch-b{--bi:var(--lk-bci)!important}html[data-lk-bb=own] .ch-m.me .ch-b>*{--acc:var(--bi);--acc-ink:var(--lk-bc)}html[data-lk-bb=own] .ch-m.me .ch-meta{color:inherit!important;opacity:.82}
+html[data-lk-bb=own] .ch-m.me .ch-b{--bi:var(--lk-bci)!important}html[data-lk-bb=own] .ch-m.me .ch-b>*{--acc:var(--bi);--acc-ink:var(--lk-bc)}html[data-lk-bb=own] .ch-m.me .ch-meta{color:color-mix(in srgb,currentColor 82%,transparent)!important}
 html[data-lk-ms=sik] .ch-m:not(.at){margin-top:1px!important}html[data-lk-ms=sik] .ch-m.first:not(.at){margin-top:5px!important}
 html[data-lk-ms=ferah] .ch-m:not(.at){margin-top:6px!important}html[data-lk-ms=ferah] .ch-m.first:not(.at){margin-top:20px!important}
 html[data-lk-ms=sik] .ch-m:not(.big,.fm,.gm,.gmm,.drw,.cd,.pn) .ch-b{padding:4px 10px 3px 11px!important;line-height:1.32!important;min-height:0!important}

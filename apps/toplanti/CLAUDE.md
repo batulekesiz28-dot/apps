@@ -286,7 +286,9 @@ epo`, fetch + reset origin/main — kullanıcının çalışmasına dokunmaz) ek
   - Yan çubukta hareketli arka plan varken buzlu cam yok (uikit.css; duzen “cam” seçilirse kalır).
   - **Yanıt/düzenle/spoiler/ek çubuğu** chat.js `cubuk(b,on)`: yazma kutusunun arkasından çıkar, kapanınca kopyası (`.ch-gh`) geri iner, liste birlikte kayar. `display` geçişi kullanma.
   - Test: `cubuk.js`, `pcfps.js`, `sahne-hiz.js`. Başsız Chrome'da ekran kartı yok → sayılar yalnız önce/sonra için.
-- **Toplantı ek 142 (2026.12.25.10) — arama her cihazda susar + dar yazma kutusu (kullanıcı: “telefonda sürekli çalıyor pcden açsak bile”):**
+- **Toplantı ek 142 (2026.12.25.10) — saat kapalıyken tikler (kullanıcı: “mouse'umu götürene kadar tikler çıkmıyor”):** tasarımın `mt:0` ayarı (hazır “Odak”) bütün `.ch-meta`'yı gizliyordu. Şimdi sadece saat `.ch-zm` gizli; tik, 📌, ★, “düzenlendi” balonda kalır. Karşının işaretsiz mesajında `.ch-meta.yl` (boş) hiç yer tutmaz. Saat üstüne gelince/dokununca balonun YANINDA: `.ch-act[data-h]::after`. `.ch-meta`'ya yeni işaret eklersen `yl` koşuluna da ekle (chat.js `msgHTML`).
+  - Renkli balonda (`data-lk-bb` own/acc/grad, `data-dz-mc`) görüldü rengi `currentColor`'dan türer (duzen.css); saatin soluklaştırması `opacity` DEĞİL renk karışımı (opacity tiki de soldurur). Test `ek124.js saat [tel] [acik]`.
+- **Toplantı ek 143 (2026.12.25.11) — arama her cihazda susar + dar yazma kutusu (kullanıcı: “telefonda sürekli çalıyor pcden açsak bile”):**
   - Sebepler: `#cevap=` push'u öncelik 1 idi (uyuyan telefona geç gider); açık sayfa başka cihazda açıldığını bilmiyordu; sayfa susunca `sw.js` 3,5 sn döngüsü sürüyordu; geç/çift gelen `#oda=` yeniden çaldırıyordu.
   - index.html `calNote(code,{a|r|x})` odanın `sig` koleksiyonuna `to:'~cvp'` yazar; `calWatch(code,cb,hazir)` izler (aynı kişinin `~vc` nabzı da “açıldı” sayılır). Sunucu kuralı değişmedi.
   - people.js: `aramaGeldi` (çalmadan önce odaya bakar, en çok 1,2 sn) → `ring`; `sustur(c,{x,red})` haber dışarıdan; `cevap(c,red)` bu cihazda karar (enter() içinde de çağrılır, arama başına bir kez): not + kendi konuna `#cevap=` + `Bil.sus`. `BT` biten aramalar.

@@ -24,12 +24,12 @@ const Yedek=(()=>{
     return{n,m}}
   function settings(b){const s=stats(),last=(()=>{try{return JSON.parse(localStorage.getItem(P+'bkat'))}catch{return 0}})();
     b.innerHTML=`<div class="bk-hero"><div class="bk-ic" aria-hidden="true">🗄️</div><div><b>${s.msgs.toLocaleString('tr-TR')} mesaj · ${s.rooms} sohbet</b><small>Bu cihazda · ${kb(s.size)}${last?` · son yedek ${new Date(last).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}`:' · henüz yedek alınmadı'}</small></div></div>
-      <div class="opt"><div><b>Mesajlarımı yedekle</b><small>Bu cihazdaki tüm sohbetler, sabitlenen ve yıldızlı mesajlar, grup adları ve fotoğrafları tek dosyaya iner. Telefon değiştirirken ya da tarayıcıyı temizlemeden önce al.</small></div><button class="btn sm pri" data-bk="ex">İndir</button></div>
-      <div class="opt"><div><b>Ayarlarla birlikte yedekle</b><small>Mesajlara ek olarak görünüm, araç çubuğu, widget'lar, notlar ve diğer tercihler. Gizli anahtarlar (GIPHY vb.) dosyaya yazılmaz.</small></div><button class="btn sm sec" data-bk="exa">İndir</button></div>
-      <div class="opt bk-drop" data-bk="drop"><div><b>Yedeği geri yükle</b><small>Yedek dosyasını seç ya da buraya sürükle. Mesajlar mevcutlarla birleştirilir — hiçbir şey silinmez, aynı mesaj iki kez olmaz.</small></div><button class="btn sm sec" data-bk="im">Dosya seç</button><input type="file" accept=".json,application/json" hidden id="bkF"></div>
+      <div class="opt"><div><b>Mesajlarımı yedekle</b><small>Bütün sohbetlerin tek dosyaya iner. Telefon değiştirmeden önce al.</small></div><button class="btn sm pri" data-bk="ex">İndir</button></div>
+      <div class="opt"><div><b>Ayarlarla birlikte yedekle</b><small>Görünümün, widget'ların ve notların da dosyaya girer.</small></div><button class="btn sm sec" data-bk="exa">İndir</button></div>
+      <div class="opt bk-drop" data-bk="drop"><div><b>Yedeği geri yükle</b><small>Yedek dosyanı seç. Var olan mesajların silinmez.</small></div><button class="btn sm sec" data-bk="im">Dosya seç</button><input type="file" accept=".json,application/json" hidden id="bkF"></div>
       <div class="wa-sec"></div>
       <p class="msg" id="bkM" role="status" aria-live="polite"></p>
-      <p class="note">Grup sohbetleri zaten bulutta da durur; bu yedek senin cihazındaki kopyadır. Dosyada mesajlarının hepsi açık yazıyla bulunur — kimseyle paylaşma.</p>`;
+      <p class="note">Dosyadaki mesajlar açık yazıyla durur, kimseyle paylaşma.</p>`;
     const msg=(t,ok)=>{const e=b.querySelector('#bkM');e.className='msg'+(ok?' ok':' err');e.textContent=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.animate([{opacity:0,translate:'0 -4px'},{opacity:1,translate:'0 0'}],{duration:240})};
     const wsec=b.querySelector('.wa-sec'),wpaint=()=>{if(typeof WaArsiv==='undefined'){wsec.remove();return}wsec.innerHTML=WaArsiv.section();WaArsiv.wire(wsec,msg,wpaint)};wpaint();
     const inp=b.querySelector('#bkF');

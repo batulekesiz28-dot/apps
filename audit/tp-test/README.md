@@ -38,3 +38,7 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node eski-gorusme.js <chrome> --pp=…` — eski ↔ yeni tarayıcı gerçek görüşme: bağlantı, ses + görüntü iki yönde, mikrofon durumu, çıkış (Chrome 71+).
 - `node eski-fark.js <eski chrome> <yeni chrome> --pp=… [--pp2=…] [--pay=5] [--n=6]` — 18 ekranda her öğenin yeri yenisiyle aynı mı. Bilgi verir; geri kalan farklar satır yüksekliği yuvarlaması ve sistem izinleridir.
 - `node ilk.js [--intro] [--ag] [--ilk] [--png=önek]` — ilk görüntü ve listenin geliş süresi. Tek başına çalıştır.
+
+## Telefon klavyesi ve kar (ek 136)
+- `node klavye.js [--png=klasör]` — klavye açılıp kapanırken anket/etkinlik, sohbetin en alta inmesi, basılı tutma menüsü, Metin seç, iPhone klavyesi.
+- `node kar.js [--png=klasör]` — yazma kutusunda biriken kar: yeri, birikme, süpürme, başka arka planda olmaması (telefon + bilgisayar).

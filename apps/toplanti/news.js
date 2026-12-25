@@ -10,12 +10,17 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.25.04',d:'25 Aralık 2026',t:'🧩 Kendi arayüzün yenilendi',items:[
+    {v:'2026.12.25.05',d:'25 Aralık 2026',t:'🧩 Kendi arayüzün yenilendi',items:[
       ['🌤️','Canlı widget’lar','Hava, takvim, mesajlar, yapılacaklar, zamanlayıcı, çevrimiçi, not, geri sayım, yaklaşan ve saat. Ekle sekmesinden dokun; sohbet daralır, yanına yerleşir. Telefonda sohbet listesinin üstüne gelir.'],
       ['📐','Kesin boyut ve yer','Küçük, Orta, Büyük seç ya da genişliği, yüksekliği ve yerini sayıyla yaz. Dört köşeden çekebilir, dokuz noktadan birine hizalayabilirsin.'],
       ['🗂️','Dört sekme','Hazır, Ekle, Parçalar, Renkler. Ekrandaki her şey Parçalar’da tek listede. Sohbet satırlarının ve yazma çubuğunun boyu da artık değişiyor.'],
       ['👁️','Önizle ve kilitle','Göz düğmesi tasarımını tam ekranda gösterir. Seçili parçanın yanındaki çubuktan kilitle, çoğalt, öne al ya da sil.'],
-      ['✨','Yeni hazır tasarımlar','Bilgisayarda “Masam” ve “Çalışma”, telefonda “Günüm”. Yeri: Ayarlar › Kişiselleştir › Arayüzünü yap.']]},
+      ['✨','Yeni hazır tasarımlar','Bilgisayarda “Masam” ve “Çalışma”, telefonda “Günüm”. Yeri: Ayarlar › Kişiselleştir › Arayüz › Arayüzünü yap.']]},
+    {v:'2026.12.25.04',d:'25 Aralık 2026',t:'❄️ Yeni kar, sade ayarlar',items:[
+      ['❄️','Yeni kar','Kar artık sade ve yumuşak yağıyor, yazma kutusunun üstünde birikiyor. İki minik kardan adam var. Parmağınla ya da fareyle yana süpür, kar savrulur ve yeniden birikir.'],
+      ['⚙️','Ayarlar kısaldı','Telefonda ana liste sekiz satır: ses, kamera ve altyazı “Görüşmeler”de, engellenenler ve yedek “Gizlilik ve yedek”te. Yazılar kısaldı. Aradığını “Ayar ara”dan da bulursun.'],
+      ['⌨️','Klavye artık işini bozmaz','Telefonda anket ve etkinlik oluştururken pencere kapanmıyor. Yazmaya başlayınca sohbet en alta iniyor.'],
+      ['✋','Metin seç','Telefonda mesaja basılı tut → Metin seç: istediğin kelimelere dokun, kopyala. Tarayıcının kendi seçme menüsü artık çıkmıyor.']]},
     {v:'2026.12.25.03',d:'25 Aralık 2026',t:'📱 Telefon baştan düzenlendi',items:[
       ['📞','Aramalar sekmesi','Altta dört sekme var: Sohbetler, Aramalar, Arkadaşlar, Ayarlar. Yeni toplantı, kodla katılma, planlama ve son aramaların tek yerde.'],
       ['🗂️','Aradığın hep orada','Yenilikler, Yardımcı, Kaydedilenler, Favori videolar, Fragman ve Yıl özeti artık telefonda Ayarlar listesinde.'],

@@ -6,8 +6,10 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-25 akşam (Toplantı: tanıtım filmi 4)
-**Son commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 139, KARARLAR “Tanıtım filmi”, test `film.js`.
+**Son commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 140, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
+**Önceki commit:** Toplantı — kendi arayüzün 6: her parça ekranda çekilerek boyutlanır (telefonda da), hazır tasarımdan parça parça alma, sade parça sayfası; tek emojinin saati okunuyor; telefonda düzenleyicide boş liste düzeldi. Harita ek 139, KARARLAR “Kendi arayüzün 6”, test `ek124.js boyut`.
+- **Açık:** gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — kendi arayüzün 5: 10 canlı widget (`kart.js`), sayıyla boyut ve yer, dört sekme, önizleme, kilit, 3 yeni hazır tasarım. Harita ek 138, test `ek124.js widget`.
 - **Üstüne düzeltme:** alttaki ada/zeminsiz çubuk sohbet listesinin altında boş köşe bırakıyordu; liste artık tam boy (duzen.js `rings`/`bos`, test `ek124.js kose`). Dal `claude/peaceful-clarke-34bh6a`.
 - **Açık:** gerçek telefonda denenmedi; hava widget'ı gerçek internetle değil örnek veriyle denendi.
@@ -18,7 +20,6 @@
 - **Açık:** gerçek telefonda ve iPhone/Safari'de denenmedi; ölçümler 6× yavaşlatılmış başsız Chrome'da. Kullanıcı “kasıyor” derse önce hangi arka plan ve telefon olduğunu sor, `hiz.js` ile ölç.
 **Önceki commit:** Toplantı — silme animasyonu ~1 sn → ~2–2,5 sn (`HIZ`, `burn` `D`, `fall`; harita ek 122 “Süreler”), test `silme.js`.
 - Fareyle çekme (yanıt/ghost) denendi, kullanıcı beğenmedi, kaldırıldı (ek 134). Yeniden ekleme.
-**Önceki commit:** Toplantı — eski telefon sürümü (kaynaktan üretilir), anında ilk görüntü, az kullanılan parçalar telefonda sonra yüklenir. Harita ek 133, test `eski.js`, `eski-gorusme.js`, `eski-fark.js`, `ilk.js`.
 - **⚠️ Kural:** `apps/toplanti/` içinde bir şey değişince `node tools/toplanti-eski/derle.js` çalıştır, çıktıyı da commit'le.
 - **Açık:** iPhone/Safari'de ve gerçek eski telefonda denenmedi (Chrome 68, 71, 75, 80, 95, 106 gerçek tarayıcıyla denendi).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).

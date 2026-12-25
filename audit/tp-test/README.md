@@ -15,7 +15,7 @@
 - `node perf-tel.js [kar,yagmur|yok] [--sade] [--ui=] [--cpu=4]` — telefonda akıcılık (Pixel 7, işlemci 4× yavaş, 120 mesaj): liste, sohbet açma, boşta, kaydırma, yazma, gönderme → kare/sn, en uzun kare, ana iş yükü. Tek başına çalıştır (paralel koşarsan sayı bozulur); sahne başına ~25 sn.
 - `node ek129.js [pencere|stil|duzen|tam|ada|tus|bildirim|sonra|eski] [tel] [acik]` — Windows uygulamasının sayfa yarısı (sahte köprü: pencere düğmeleri hiçbir düğmeye binmiyor mu, ada çizimi, tuşlar, bildirim yanıtı) + ileri tarihli/sessiz mesaj (yeni ve eski sunucu).
 - `node zamanli.js` — ileri tarihli mesajın sunucu yarısı, gerçek store.js ile (`wrangler dev`, kurulum cfstore.js başında).
-- `node ek124.js [zippo|duzen|yerles|zemin|parca|widget|kose|stil|pp] [tel] [acik]` — Zippo anahtarı, kendi arayüzün (düzenleyici, sürükleme, widget, boyut, paylaşım), hareketli profil fotoğrafı (GIF + video).
+- `node ek124.js [zippo|duzen|yerles|zemin|parca|widget|boyut|kose|stil|pp] [tel] [acik]` — Zippo anahtarı, kendi arayüzün (düzenleyici, sürükleme, widget, paylaşım; `boyut` = çekerek boyutlandırma, hazır tasarımdan parça parça alma, tek emojinin saati), hareketli profil fotoğrafı (GIF + video).
 - `node film.js` — tanıtım filmi oynatıcısı (yatay/dikey dosya, ses, sarma, klavye, son kart, hata ekranı).
 - `node ek120.js [bio|kur|ayar|zippo|yardim] [tel] [acik]` — profil açıklaması/bağlantıları (taklit denemesi dahil), 17 adımlı kurulum, balon rengi/aralık, Zippo kodları, Yardımcı'nın 60 cümlesi.
 - `node akici.js` — akıcılık parçaları doğru mu: sahne işçide, tema/gizle-geri gel, işçisiz yedek, gönderince liste baştan kurulmuyor, tepki/düzenleme/yeni mesaj doğru satırda.

@@ -10,11 +10,17 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.25.07',d:'25 Aralık 2026',t:'🎬 Yeni fragman: daha çok özellik',items:[
+    {v:'2026.12.25.08',d:'25 Aralık 2026',t:'🎬 Yeni fragman: daha çok özellik',items:[
       ['❄️','Yalnız burada olanlar önde','Mesajların üstünde biriken ve fareyle süpürülen kar, balonlardan akan yağmur, mesajları çeken kara delik.'],
       ['🖥️','Ekran paylaşımı','Paylaşılan ekranın üstüne arkadaşların çiziyor, istediğin resmi herkesin ekranına atıyorsun.'],
       ['🔇','Gürültü engellemeyi duy','Korna sesi önce açık, sonra kapalı. Duyduğun ses uygulamanın kendi gürültü engellemesinden geçti; robot, sincap ve canavar sesleri de öyle.'],
     ]},
+    {v:'2026.12.25.07',d:'25 Aralık 2026',t:'🧩 Kendi arayüzün: daha kolay',items:[
+      ['↔️','Her şeyin boyu değişiyor','Bir parçaya dokun, kenarından ya da köşesinden çek: liste, başlık, mesaj yazısı, yazma çubuğu, arkadaşlar, çubuklar, telefonda alt menü. Artık telefonda da çekebilirsin.'],
+      ['🧲','Hazır tasarımdan beğendiğin yeri al','Tasarıma dokun, üstten “Liste”, “Mesajlar”, “Zemin ve renk” gibi istediğini seç. Sadece o gelir, senin yaptıkların durur.'],
+      ['🖼️','Resimden seç','Düzenle’de her parçanın hazır görünümleri resim olarak duruyor. Ayarlarla uğraşmadan dokun, o parça değişsin.'],
+      ['🧹','Daha az ayar','Sayfada boyut, görünüm, yer ve renk var; gerisi “Daha fazla”da. Yeri: Ayarlar › Kişiselleştir › Arayüz › Arayüzünü yap.'],
+      ['🏴‍☠️','Emoji saati okunuyor','Tek emoji gönderince altındaki saat koyu kutuda kayboluyordu.']]},
     {v:'2026.12.25.06',d:'25 Aralık 2026',t:'🧩 Kendi arayüzün yenilendi',items:[
       ['🌤️','Canlı widget’lar','Hava, takvim, mesajlar, yapılacaklar, zamanlayıcı, çevrimiçi, not, geri sayım, yaklaşan ve saat. Ekle sekmesinden dokun; sohbet daralır, yanına yerleşir. Telefonda sohbet listesinin üstüne gelir.'],
       ['📐','Kesin boyut ve yer','Küçük, Orta, Büyük seç ya da genişliği, yüksekliği ve yerini sayıyla yaz. Dört köşeden çekebilir, dokuz noktadan birine hizalayabilirsin.'],

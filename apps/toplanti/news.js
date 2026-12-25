@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'🍿 Reklam gelince beklenir',items:[
+      ['⏳','Kimse geride kalmıyor','Birlikte izlerken birine YouTube reklamı çıkarsa video diğerlerinde de durur, reklam bitince hep birlikte sürer. İstersen “Beklemeden devam et”.'],
+      ['⭐','Premium hesabını görebiliyor','YouTube artık normal oynatıcısıyla açılıyor. Tarayıcında Premium hesabın açıksa reklamsız izleyebilirsin.']]},
     {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
       ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
       ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},

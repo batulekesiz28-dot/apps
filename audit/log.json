@@ -15178,6 +15178,42 @@
   ]
  },
  {
+  "at": "2026-12-25T23:58:33+03:00",
+  "change": "Toplantı · Ekrana at'ta kliplerine ve favori videolarına tuş atayabiliyorsun",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana at için her seferinde paneli açıp klibe dokunmak gerekiyordu.",
+    "fix": "Klibe tuş verince görüşmede o tuşa basman yetiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ekrana at panelinde her dokunuşta klipler bir an kaybolup geri geliyordu.",
+    "fix": "Klipler artık yerinde duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tuşlar sadece Toplantı penceresi öndeyken çalışır; oyun içindeyken çalışmaz."
+   }
+  ]
+ },
+ {
   "at": "2026-12-25T23:58:58+03:00",
   "change": "Toplantı'ya 16 Çatı Katı karakteri geldi. Mesajların üzerine bırak, uyurken nefes alışını izle ve grup sohbetinde karakterleri buluştur.",
   "scores": {

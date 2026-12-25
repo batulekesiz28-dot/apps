@@ -10,18 +10,21 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'Çatı Katı karakterleri',items:[
+    {v:'2026.12.26.01',d:'26 Aralık 2026',t:'Çatı Katı karakterleri',items:[
       'Mini karakter menüsünde 16 yeni piksel karakter var. Birini seçip bir mesajın üzerine bırak. Sohbeti kaydırdığında karakter de mesajla ilerler.',
       'Yüksekten bırakırsan düşüp toparlanır. Hareketsiz kalınca esner, uzanır ve uyur. Dokunarak uyandırabilirsin.',
       'Bir grup sohbetinde iki kişi de paylaşımı açınca karakterleriniz buluşabilir. Birini diğerinin üzerine bırakarak sarılın. Diğer hareketler için sağ tıkla veya basılı tut.'
     ]},
-    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
-      ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
-      ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},
-    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'🔊 Ekrana at: ses ayarları',items:[
+    {v:'2026.12.25.13',d:'25 Aralık 2026',t:'⌨️ Ekrana at: tuş atama',items:[
+      ['⌨️','Kliplerine tuş ver','Ekrana at panelinde “Tuş ata”ya bas, klibi seç, tuşuna bas. Görüşmede o tuşa basınca klip herkesin ekranına gider; panel açık olmasa da olur.'],
+      ['❤️','Favori videoların burada','Favori videolar’a eklediğin video dosyaları da panelde çıkıyor, onlara da tuş verebilirsin.']]},
+    {v:'2026.12.25.12',d:'25 Aralık 2026',t:'🔊 Ekrana at: ses ayarları',items:[
       ['📢','Atış sesi','Attığın klibi herkesin ne kadar yüksek duyacağını sen ayarlarsın.'],
       ['🎧','Kendi duyduğum','Kendi attığını kısabilir ya da tamamen kapatabilirsin, karşı taraf yine duyar. Klip oynarken de değişir.'],
       ['🎚️','Gelenler','Başkalarının attıklarının sende ne kadar yüksek çıkacağı ayrı.']]},
+    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📞 Bir yerde aç, her yerde sussun',items:[
+      ['📵','Telefon artık susuyor','Aramayı bilgisayarda açınca ya da reddedince telefonun hemen susar; tersi de olur. Arayan vazgeçince de zil durur.'],
+      ['⌨️','Yazma kutusu sıkışmıyor','Görüşmenin yanındaki dar sohbette “Mesaj” yazısı alt alta düşmüyor; sığmayan düğmeler + menüsünde.']]},
     {v:'2026.12.25.10',d:'25 Aralık 2026',t:'✓✓ Tikler hep görünür',items:[
       ['👀','Üstüne gelmeden görünüyor','“Kendi arayüzün”de saat kapalıyken tikler de gizleniyordu. Artık balonun içinde hep duruyor. Saat, üstüne gelince balonun yanında çıkıyor; yazının ya da “Görüldü”nün üstüne binmiyor.'],
       ['🎨','Renkli balonda okunuyor','Pembe, sarı gibi balonlarda görüldü tikleri koyu mavi, koyu balonlarda açık mavi.']]},

@@ -15212,5 +15212,34 @@
     "text": "Tuşlar sadece Toplantı penceresi öndeyken çalışır; oyun içindeyken çalışmaz."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T00:05:26+03:00",
+  "change": "Toplantı · Ekrana at'taki F tuşları oyundayken de çalışıyor (Windows uygulaması)",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kliplere verilen tuşlar sadece Toplantı öndeyken çalışıyordu.",
+    "fix": "Windows uygulamasında F tuşları oyundayken de klibi atıyor, ekranda küçük bir yazı çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yönetici olarak açılan oyunlarda Windows tuşları engelliyor; orada çalışmaz."
+   }
+  ]
  }
 ]

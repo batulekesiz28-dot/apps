@@ -125,7 +125,7 @@ const Sfx=(()=>{
     if(now||RM())p.remove();else{p.style.pointerEvents='none';p.animate([{opacity:1},{opacity:0,translate:'0 8px',scale:'.97'}],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=()=>p.remove();setTimeout(()=>p.remove(),400)}}
 
   /* ── tuşlar ── */
-  addEventListener('keydown',e=>{if(!C.in||e.ctrlKey||e.metaKey||e.altKey||typeof Atis!=='undefined'&&Atis.capturing())return;const k=(e.key||'').toLowerCase();
+  addEventListener('keydown',e=>{if(!C.in||e.ctrlKey||e.metaKey||e.altKey||typeof Atis!=='undefined'&&Atis.capturing()||typeof Masa!=='undefined'&&Masa.rec?.())return;const k=(e.key||'').toLowerCase();
     if(ST.cap){e.preventDefault();e.stopImmediatePropagation();if(k==='escape'){ST.cap='';paintPop();return}
       if(k==='backspace'||k==='delete'){delete CF().keys[ST.cap];save();ST.cap='';paintPop();return}
       if(BAN.has(k)||k.length>3&&!/^f\d{1,2}$/.test(k)){toast('Bu tuş atanamaz — harf, rakam ya da F tuşu seç');return}

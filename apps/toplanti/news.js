@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.01',d:'26 Aralık 2026',t:'🎮 Ekrana at: oyundayken de',items:[
+      ['🎮','F tuşları her yerden','Windows uygulamasında bir klibe F tuşu verirsen oyundayken ya da başka penceredeyken de çalışır. Ekranda küçük bir “atıldı” yazısı çıkar.'],
+      ['⌨️','Harf ve rakamlar','Oyunda sürekli bastığın için onlar sadece Toplantı öndeyken çalışır.']]},
     {v:'2026.12.25.13',d:'25 Aralık 2026',t:'⌨️ Ekrana at: tuş atama',items:[
       ['⌨️','Kliplerine tuş ver','Ekrana at panelinde “Tuş ata”ya bas, klibi seç, tuşuna bas. Görüşmede o tuşa basınca klip herkesin ekranına gider; panel açık olmasa da olur.'],
       ['❤️','Favori videoların burada','Favori videolar’a eklediğin video dosyaları da panelde çıkıyor, onlara da tuş verebilirsin.']]},

@@ -88,11 +88,17 @@ const Atis=(()=>{
 
   /* ── tuşlar ── (kurallar ses efektleriyle aynı: Sfx.okKey; bir tuş ikisinden yalnız birine bakar) */
   function setKey(id,k){const c=CF(),K2={...c.keys};delete K2[id];if(k)for(const i in K2)if(K2[i]===k)delete K2[i];if(k)K2[id]=k;lss(K,{...lsg(K,{}),keys:K2})}
+  /* oyundayken: Windows uygulaması F tuşlarını pencere arkadayken de haber verir (masaustu.js) — harf/rakam verilmez, oyunda sürekli basılır */
+  const vkOf=k=>/^f([1-9]|1\d|2[0-4])$/.test(k)?111+ +k.slice(1):0;
+  const oyun=()=>{const c=CF().keys;return Object.keys(c).filter(id=>vkOf(c[id])&&find(id)).map(id=>({id:'at:'+id,vk:vkOf(c[id]),c:false,a:false,s:false}))};
+  const adOf=vk=>{const c=CF().keys,id=Object.keys(c).find(i=>vkOf(c[i])===vk&&find(i));return id?find(id).n:''};
+  const tusla=id=>{const x=find(id);if(!x)return'';if(ST.busy)return'Önceki klip hâlâ gidiyor';fire(id);return`“${x.n}” atıldı`};
   const freeKey=k=>{for(const i in CF().keys)if(CF().keys[i]===k)setKey(i,'')};
-  addEventListener('keydown',e=>{if(!C.in||e.ctrlKey||e.metaKey||e.altKey)return;const k=(e.key||'').toLowerCase();
+  addEventListener('keydown',e=>{if(!C.in||e.ctrlKey||e.metaKey||e.altKey||typeof Masa!=='undefined'&&Masa.rec?.())return;const k=(e.key||'').toLowerCase();
     if(ST.cap){e.preventDefault();e.stopImmediatePropagation();const id=ST.cap;if(k==='escape'){ST.cap='';paint();return}
       if(k==='backspace'||k==='delete'){setKey(id,'');ST.cap='';paint();return}
       if(!Sfx.okKey(k)){say('Bu tuş atanamaz — harf, rakam ya da F tuşu seç');return}
+      const gt=vkOf(k)&&typeof Masa!=='undefined'&&Masa.ok&&Masa.tusAd(vkOf(k));if(gt){say(`Bu tuşu “${gt}” için seçmişsin`);return}
       const o=Sfx.freeKey(k);setKey(id,k);ST.cap='';paint();say(`“${find(id)?.n||''}” → ${Sfx.kbd(k)}${o?` (“${o}” efektinden alındı)`:''}`);return}
     if(e.repeat||e.target.closest?.('input:not([type=range]),textarea,select,[contenteditable]'))return;
     const c=CF().keys;for(const id in c)if(c[id]===k&&find(id)){e.preventDefault();fire(id);return}},true);
@@ -101,7 +107,7 @@ const Atis=(()=>{
   function tile(x){const on=ST.busy===x.id,k=CF().keys[x.id],cap=ST.cap===x.id,kb=cap?'<kbd class="w">Tuşa bas…</kbd>':k?`<kbd>${esc(Sfx.kbd(k))}</kbd>`:ST.edit?'<kbd class="n">Tuş yok</kbd>':'';return`<div class="at-tw"><button type="button" class="at-b${on?' on':''}${cap?' cap':''}" data-at="${esc(x.id)}" aria-label="${esc(x.n)} — ${cap?'tuşa bas':ST.edit?'tuş ata':'herkesin ekranına at'}${k?', tuş '+esc(Sfx.kbd(k)):''}"${ST.busy&&!on&&!ST.edit?' disabled':''}>
       <span class="at-th">${x.th?`<img src="${x.th}" alt="">`:''}${kb}<em>${x.fv?'♥ Favori':isVid(x.ty)?fmtS(x.d)||'Video':x.ty==='image/gif'?'GIF':'Resim'}</em>${on?'<i class="at-pg"></i>':''}</span><span class="at-n">${esc(x.n)}</span></button>
       ${x.fv?'':`<button type="button" class="at-del" data-atdel="${esc(x.id)}" aria-label="${esc(x.n)} sil" data-tip="Sil">${ic('x')}</button>`}</div>`}
-  const nt=()=>ST.edit?'Bir klibe dokun, sonra atamak istediğin tuşa bas. Silmek için ⌫.':ST.own.length+ST.fav.length?`Dokun ya da tuşuna bas → herkesin ekranında sesiyle oynar (en çok ${MAXS} sn). Klipler sadece bu cihazda saklanır.${ST.big?` ${ST.big} favorin 25 MB'tan büyük olduğu için burada yok.`:''}`:'MP4, WebM, MOV ya da GIF ekle (en çok 25 MB). Dokununca görüşmedeki herkesin ekranında Twitch uyarısı gibi, sesiyle oynar. Klipler sadece bu cihazda saklanır.';
+  const nt=()=>ST.edit?'Bir klibe dokun, sonra atamak istediğin tuşa bas. Silmek için ⌫.'+(typeof Masa==='undefined'||!Masa.ok?'':Masa.at?' Oyundayken de çalışsın istersen F tuşu seç.':' Uygulama güncellenince F tuşları oyundayken de çalışacak.'):ST.own.length+ST.fav.length?`Dokun ya da tuşuna bas → herkesin ekranında sesiyle oynar (en çok ${MAXS} sn). Klipler sadece bu cihazda saklanır.${ST.big?` ${ST.big} favorin 25 MB'tan büyük olduğu için burada yok.`:''}`:'MP4, WebM, MOV ya da GIF ekle (en çok 25 MB). Dokununca görüşmedeki herkesin ekranında Twitch uyarısı gibi, sesiyle oynar. Klipler sadece bu cihazda saklanır.';
   const VS=[['out','Atış sesi','Attığını herkes bu yükseklikte duyar'],['me','Kendi duyduğum','Attığını sen bu yükseklikte duyarsın'],['vol','Gelenler','Başkalarının attıkları sende']];
   function html(){const c=CF();return`<div class="fx-h"><b>Ekrana at</b><button type="button" class="fx-e at-ke" data-atke aria-pressed="false">Tuş ata</button></div>
     <input class="at-m" maxlength="90" placeholder="Mesaj ekle (isteğe bağlı)" aria-label="Klibin altında görünecek mesaj" value="${esc(ST.msg)}">
@@ -142,4 +148,4 @@ const Atis=(()=>{
   load();addEventListener('load',()=>setTimeout(loadFav,3000)); /* paneli hiç açmadan tuşla atabilmek için */
   /* görüşmeden çıkınca: sıradakiler ve ekrandaki gider */
   function stop(){ST.q.length=0;if(ST.cur)finish(ST.cur);close(true)}
-  return{open,close,capturing:()=>!!ST.cap,freeKey,got,stop,show,isOpen:()=>!!ST.pop,_t:ST}})();
+  return{open,close,capturing:()=>!!ST.cap,freeKey,oyun,adOf,tusla,got,stop,show,isOpen:()=>!!ST.pop,_t:ST}})();

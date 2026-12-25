@@ -5,9 +5,11 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-25 (Toplantı: Ekrana at tuşları)
-**Son commit:** Toplantı — Ekrana at: kliplere ve favori video dosyalarına tuş atama. Harita ek 145, KARARLAR “Ekrana at tuşları”, test `atis.js`.
-- **Açık:** tuşlar pencere arkadayken (oyundayken) çalışmaz; istenirse Toplanti.exe `keys` köprüsüyle (masaustu.js) F tuşları için yapılabilir. Bağlantı favorileri (YouTube…) atılamaz.
+**Son güncelleme:** 2026-12-26 gece (Toplantı: Ekrana at oyundayken)
+**Son commit:** Toplantı — Ekrana at F tuşları oyundayken de çalışıyor; Toplanti.exe 2026.12.26a. Harita ek 146, KARARLAR “Ekrana at oyundayken”, test `ek129.js klip` + `pencere.ps1`.
+- **Açık:** gerçek bir oyunla denenmedi; yönetici olarak açılan oyunda Windows tuşu engeller.
+**Önceki commit:** Toplantı — Ekrana at: kliplere ve favori video dosyalarına tuş atama. Harita ek 145, KARARLAR “Ekrana at tuşları”, test `atis.js`.
+- **Açık:** Bağlantı favorileri (YouTube…) atılamaz.
 **Önceki commit:** Toplantı — Ekrana at: atış sesi, kendi duyduğum, gelenler ayrı ayarlanıyor. Harita ek 144, KARARLAR “Ekrana at sesleri”, test `atis.js`.
 - **Açık:** iPhone video sesini kısmaya izin vermez (yalnız 0 = kapalı); gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
@@ -15,8 +17,6 @@
 **Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
 **Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
 - **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
-**Önceki commit:** Toplantı — tanıtım filmi 4: uygulamaya özgü özellikler önde (kar, ekran paylaşımı, gürültü engelleme, ses değiştirici…), 91 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 140, KARARLAR “Tanıtım filmi”, test `film.js`.
-- **Açık:** gerçek telefonda ve Safari'de denenmedi. “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor (çekimde görüldü, düzeltilmedi).
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 

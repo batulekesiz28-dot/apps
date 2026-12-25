@@ -83,6 +83,10 @@ Ok 'ada odagi calmaz' ([U]::GetForegroundWindow() -eq $fg)
 if ($nw -ne [IntPtr]::Zero) { [void][U]::SetForegroundWindow($nw) }; $m0 = JS 'return !!(L.micOn&&L.raw)'; [U]::Bas(17, 18, 77); [U]::Birak(17, 18, 77); Start-Sleep -Milliseconds 300; Shot 'isaret'; Start-Sleep 1; $m1 = JS 'return !!(L.micOn&&L.raw)'; Ok 'Ctrl+Alt+M baska programda' ($m0 -ne $m1) "$m0 -> $m1"
 [void](JS "lss('toplanti:tus',{ptt:{vk:119,c:0,a:0,s:0,n:'F8'}});if(L.micOn&&L.raw)await micSet(false);return 1"); Start-Sleep 1
 [U]::Bas(119); Start-Sleep 1; $m1 = JS 'return !!(L.micOn&&L.proc&&L.proc.enabled)'; [U]::Birak(119); Start-Sleep 1; $m2 = JS 'return !!(L.micOn&&L.proc&&L.proc.enabled)'; Ok 'bas-konus F8' ($m1 -and -not $m2) "$m1 / $m2"
+# Ekrana at: oyundayken (başka pencere önde, Shift basılı) F9 klibi atar; Alt ile birlikte atmaz
+$n = JS "const b=await new Promise(r=>{const c=document.createElement('canvas');c.width=c.height=80;c.toBlob(r)});await new Promise((o,n)=>{const q=indexedDB.open('toplanti-atis');q.onsuccess=()=>{const t=q.result.transaction('f','readwrite');t.objectStore('f').put({id:'t1',n:'Deneme',ty:'image/png',sz:b.size,at:1,b});t.oncomplete=o;t.onerror=n}});Atis._t.own.push({id:'t1',n:'Deneme',ty:'image/png',sz:b.size,at:1});lss('toplanti:atis',{keys:{t1:'f9'}});return Atis.oyun().length"; Start-Sleep 1
+$at = 'return (Atis._t.cur?1:0)+Atis._t.q.length'
+[U]::Bas(18, 120); [U]::Birak(18, 120); Start-Sleep 1; $k0 = JS $at; [U]::Bas(16, 120); [U]::Birak(16, 120); Start-Sleep -Milliseconds 500; Shot 'klip'; Start-Sleep 1; $k1 = JS $at; Ok 'oyundayken F9 klip atar' ("$n/$k0/$k1" -eq '1/0/1') "tus=$n alt=$k0 shift=$k1"; Start-Sleep 6
 # adadan kapat
 $b = [U]::Rc($ada); [void][U]::SetCursorPos(($b.L + $b.Rt) / 2, $b.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); [U]::Tik($g.Rt - 12 - 6 - 17, $g.T + 30); Start-Sleep 2; Ok 'adadan kapat' (-not (JS 'return C.in')); Ok 'ada kayboldu' (-not [U]::IsWindowVisible($ada))
 # ── bildirim ──

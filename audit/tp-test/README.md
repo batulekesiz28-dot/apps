@@ -14,7 +14,7 @@
 - `node hava.js <klasör> [kar,yagmur] [--light] [--tel] [--hold]` — kar ve yağmur sahnesi: sohbet görüntüsü, kare süresi, konsol hatası.
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
 - `node perf-tel.js [kar,yagmur|yok] [--sade] [--ui=] [--cpu=4]` — telefonda akıcılık (Pixel 7, işlemci 4× yavaş, 120 mesaj): liste, sohbet açma, boşta, kaydırma, yazma, gönderme → kare/sn, en uzun kare, ana iş yükü. Tek başına çalıştır (paralel koşarsan sayı bozulur); sahne başına ~25 sn.
-- `node ek129.js [pencere|stil|duzen|tam|ada|tus|bildirim|sonra|eski] [tel] [acik]` — Windows uygulamasının sayfa yarısı (sahte köprü: pencere düğmeleri hiçbir düğmeye binmiyor mu, ada çizimi, tuşlar, bildirim yanıtı) + ileri tarihli/sessiz mesaj (yeni ve eski sunucu).
+- `node ek129.js [pencere|stil|duzen|tam|ada|tus|klip|bildirim|sonra|eski] [tel] [acik]` — Windows uygulamasının sayfa yarısı (sahte köprü: pencere düğmeleri hiçbir düğmeye binmiyor mu, ada çizimi, tuşlar, bildirim yanıtı) + ileri tarihli/sessiz mesaj (yeni ve eski sunucu).
 - `node zamanli.js` — ileri tarihli mesajın sunucu yarısı, gerçek store.js ile (`wrangler dev`, kurulum cfstore.js başında).
 - `node ek124.js [zippo|duzen|yerles|zemin|parca|widget|boyut|kose|saat|stil|pp] [tel] [acik]` — Zippo anahtarı, kendi arayüzün (düzenleyici, sürükleme, widget, paylaşım; `boyut` = çekerek boyutlandırma, hazır tasarımdan parça parça alma, tek emojinin saati), hareketli profil fotoğrafı (GIF + video).
 - `node atis.js [tel]` — Ekrana at: atış sesi, kendi duyduğum, gelenler (iki gerçek WebRTC kişisi, ffmpeg ile deneme klibi).

@@ -10,6 +10,7 @@
 - `node misafir.js` — misafir onayı: istek → ret → yeniden istek → onay → perde kalkar (`?gonay`, yönetici kimliğiyle).
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
+- `node izle.js` — birlikte izle: YouTube reklam beklemesi, beklemeden devam, durdur/sar, müzik (sahte YT oynatıcısı, iki kişi).
 - `node calma.js` — aynı kişinin iki cihazı: birinde aç/reddet → öbürü susar, arayan vazgeçer, sonradan açılan sayfa çalmaz; görüşme yanındaki dar sohbette yazma kutusu.
 - `node hava.js <klasör> [kar,yagmur] [--light] [--tel] [--hold]` — kar ve yağmur sahnesi: sohbet görüntüsü, kare süresi, konsol hatası.
 - `node ada.js [pc|dar|tel]` — görüşmedeyken her ekrandan adaya dokun → görüşme ekranı (55 senaryo).
@@ -17,6 +18,7 @@
 - `node ek129.js [pencere|stil|duzen|tam|ada|tus|klip|bildirim|sonra|eski] [tel] [acik]` — Windows uygulamasının sayfa yarısı (sahte köprü: pencere düğmeleri hiçbir düğmeye binmiyor mu, ada çizimi, tuşlar, bildirim yanıtı) + ileri tarihli/sessiz mesaj (yeni ve eski sunucu).
 - `node zamanli.js` — ileri tarihli mesajın sunucu yarısı, gerçek store.js ile (`wrangler dev`, kurulum cfstore.js başında).
 - `node ek124.js [zippo|duzen|yerles|zemin|parca|widget|boyut|kose|saat|stil|pp] [tel] [acik]` — Zippo anahtarı, kendi arayüzün (düzenleyici, sürükleme, widget, paylaşım; `boyut` = çekerek boyutlandırma, hazır tasarımdan parça parça alma, tek emojinin saati), hareketli profil fotoğrafı (GIF + video).
+- `node kendim.js [tel]` — iki kişilik görüşmede kendi görüntün: altı yuva, savurma, yer çerçevesi, eski serbest yer, pencere boyu.
 - `node atis.js [tel]` — Ekrana at: atış sesi, kendi duyduğum, gelenler (iki gerçek WebRTC kişisi, ffmpeg ile deneme klibi).
 - `node film.js` — tanıtım filmi oynatıcısı (yatay/dikey dosya, ses, sarma, klavye, son kart, hata ekranı).
 - `node ek120.js [bio|kur|ayar|zippo|yardim] [tel] [acik]` — profil açıklaması/bağlantıları (taklit denemesi dahil), 17 adımlı kurulum, balon rengi/aralık, Zippo kodları, Yardımcı'nın 60 cümlesi.

@@ -15214,6 +15214,62 @@
   ]
  },
  {
+  "at": "2026-12-25T23:57:00+03:00",
+  "change": "Toplantı · birlikte izlerken birine YouTube reklamı çıkınca herkes bekliyor; Premium hesabı görülebiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Birlikte izlerken reklam çıkan kişi geride kalıyordu.",
+    "fix": "Video herkeste duruyor, reklam bitince birlikte sürüyor; istenirse beklemeden devam ediliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek YouTube reklamıyla ve Premium hesapla denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:02:00+03:00",
+  "change": "Toplantı · Görüşmede kendi görüntün artık ortada kalmıyor, altı yerden birine oturuyor; Windows’taki yüzen adaya küçük bir gizleme düğmesi geldi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İki kişilik görüşmede kendi görüntün ekranın ortasında, karşıdakinin üstünde kalabiliyordu.",
+    "fix": "Bırakınca üstte ya da altta; solda, ortada ya da sağda duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yüzen adayı görüşme sırasında gizlemek için ayarlara girmek gerekiyordu.",
+    "fix": "Adanın sağına küçük bir göz düğmesi kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gizleme düğmesi gerçek Windows uygulamasında denenmedi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-26T00:05:26+03:00",
   "change": "Toplantı · Ekrana at'taki F tuşları oyundayken de çalışıyor (Windows uygulaması)",
   "scores": {

@@ -6,18 +6,20 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-26 gece (Toplantı: Ekrana at oyundayken)
-**Son commit:** Toplantı — Ekrana at F tuşları oyundayken de çalışıyor; Toplanti.exe 2026.12.26a. Harita ek 146, KARARLAR “Ekrana at oyundayken”, test `ek129.js klip` + `pencere.ps1`.
+**Son commit:** Toplantı — Ekrana at F tuşları oyundayken de çalışıyor; Toplanti.exe 2026.12.26a. Harita ek 148, KARARLAR “Ekrana at oyundayken”, test `ek129.js klip` + `pencere.ps1` (GitHub Windows makinesinde geçti).
 - **Açık:** gerçek bir oyunla denenmedi; yönetici olarak açılan oyunda Windows tuşu engeller.
+**Önceki commit:** Toplantı — iki kişilik görüşmede kendi görüntün altı yerden birine oturur; yüzen adada minik gizle düğmesi. Harita ek 147, test `kendim.js [tel]`, `ek129.js ada`.
+- **Açık:** gizle düğmesi gerçek Windows uygulamasında denenmedi (sahte köprüyle denendi).
+**Önceki commit:** Toplantı — birlikte izlede birine YouTube reklamı çıkınca herkes bekler; oynatıcı Premium hesabını görebilen normal YouTube. Harita ek 146, KARARLAR “Birlikte izlede reklam”, test `izle.js`.
+- **Açık:** gerçek YouTube reklamıyla ve Premium hesapla denenmedi (bu ortamda YouTube kapalı).
 **Önceki commit:** Toplantı — Ekrana at: kliplere ve favori video dosyalarına tuş atama. Harita ek 145, KARARLAR “Ekrana at tuşları”, test `atis.js`.
 - **Açık:** Bağlantı favorileri (YouTube…) atılamaz.
 **Önceki commit:** Toplantı — Ekrana at: atış sesi, kendi duyduğum, gelenler ayrı ayarlanıyor. Harita ek 144, KARARLAR “Ekrana at sesleri”, test `atis.js`.
 - **Açık:** iPhone video sesini kısmaya izin vermez (yalnız 0 = kapalı); gerçek telefonda denenmedi.
 **Önceki commit:** Toplantı — arama bir cihazda açılınca/reddedilince ya da arayan vazgeçince bütün cihazlar susuyor; dar panelde yazma kutusu ezilmiyor. Harita ek 143, KARARLAR “Arama her yerde susar”, test `calma.js`, `sw-bildirim.js`.
 - **Açık:** gerçek telefonda denenmedi (kilitli ekrana gelen sustur haberinin süresi ölçülmedi). Aktarıcı ve APK değişmedi, yeniden yayın gerekmez.
-**Önceki commit:** Toplantı — saat kapalı tasarımda (“Odak”) tikler artık hep görünür, saat üstüne gelince balonun yanında; renkli balonda tik okunur. Harita ek 142, KARARLAR “tikler hep görünür”, test `ek124.js saat`.
-**Önceki commit:** Toplantı — bilgisayarda akıcılık: arka plan PC'de de ayrı işçide, kalite kendini ayarlıyor, basılı tutma efekti ucuzladı, yanıt çubuğu yumuşak kapanıyor. Harita ek 141, KARARLAR “bilgisayarda akıcılık”, test `cubuk.js`, `pcfps.js`, `sahne-hiz.js`.
-- **Açık:** kullanıcının kendi bilgisayarında (200 Hz ekran) ve ekran kartıyla denenmedi. Hâlâ kasarsa hangi arka plan olduğunu sor, konsolda `LookFX._q()` basamağına bak.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
+- **Açık (film çekiminde görüldü):** “Masam”/“Çalışma” hazır tasarımlarında widget'lar 1280–1366 px pencerede sohbetin üstüne biniyor.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

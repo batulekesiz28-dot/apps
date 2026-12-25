@@ -10,6 +10,7 @@
 - `node misafir.js` — misafir onayı: istek → ret → yeniden istek → onay → perde kalkar (`?gonay`, yönetici kimliğiyle).
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
+- `node efekt.js` — Efektler: yalnız ses düğmeleri, kendiliğinden tuş yok, eski hazır tuşlar temizleniyor, elle verilen kalıyor, mikrofon sesi geçiyor.
 - `node izle.js` — birlikte izle: YouTube reklam beklemesi, beklemeden devam, durdur/sar, müzik (sahte YT oynatıcısı, iki kişi).
 - `node calma.js` — aynı kişinin iki cihazı: birinde aç/reddet → öbürü susar, arayan vazgeçer, sonradan açılan sayfa çalmaz; görüşme yanındaki dar sohbette yazma kutusu.
 - `node hava.js <klasör> [kar,yagmur] [--light] [--tel] [--hold]` — kar ve yağmur sahnesi: sohbet görüntüsü, kare süresi, konsol hatası.

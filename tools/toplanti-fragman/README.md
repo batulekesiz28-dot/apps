@@ -2,6 +2,8 @@
 
 `apps/toplanti/fragman.mp4` (yatay 1920×1080, 60 kare/sn) ve `fragman-dik.mp4` (telefon, 1080×1350) buradan üretilir. Oynatıcı `apps/toplanti/trailer.js`.
 
+> Not (2026-12-26): ses değiştirici uygulamadan kaldırıldı. Filmdeki “Ses değiştirici” sahnesi (46,7–51,8 sn; `sahneler.js` vox, `sesisle.js`) artık yeniden çekilemez; film yenilenirse o sahnenin yerine başka özellik konmalı.
+
 **Film (91 sn):** uygulamanın kendi ekranı, baştan sona gerçek kayıt; bu uygulamaya özgü özellikler önde. Mesajların üstünde biriken kar, fareyle süpürme → yağmur → kara delik → görüntülü arama → ekran paylaşımı ve üstüne çizim → ekrana at → birlikte film, canlı altyazı → sohbette oyun → gürültü engelleme (korna duyulur, sonra susar) → ses değiştirici → tahta → sohbetin üstüne çizim → anket, plan → geçici sohbet → yanan mesaj → arka plan seçici → müzik dönünce arka planlar vuruşta değişir → kendi arayüzün → fener (LUMEN). Ekranda aynı anda tek kısa cümle; o an görünen özelliğin adı, slogan değil.
 
 ## Adımlar

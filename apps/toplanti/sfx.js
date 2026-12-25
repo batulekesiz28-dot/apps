@@ -7,10 +7,11 @@ const Sfx=(()=>{
   const SR=48000,K='toplanti:sfx';
   const BUILT=[['tada','Tada','🎉'],['clap','Alkış','👏'],['drum','Ba dum tss','🥁'],['womp','Olmadı','😬'],['ding','Doğru','✅'],['buzz','Yanlış','❌'],['whoosh','Vuuş','💨'],['horn','Korna','📯'],['pop','Pop','🫧'],
     ['hurda','Hurdacı geliyeeh','📢'],['air','Hava kornası','📣'],['boom','Vine boom','💥'],['pipe','Metal boru','🔩'],['bruh','Bruh','🗿'],['cricket','Cırcır (sessizlik)','🦗'],['dun','Dun dun duuun','🎺']].map(([id,n,e])=>({id,n,e}));
-  const DEFKEYS={tada:'1',clap:'2',drum:'3',womp:'4',ding:'5',buzz:'6',whoosh:'7',horn:'8',pop:'9',hurda:'0'};
+  /* hazır tuş YOK (2026-12-26, kullanıcı: “kendi kendine tuşlar atamış”); eskiden kendiliğinden gelen 1–0 bir kez silinir (tk), kullanıcının seçtikleri kalır */
+  const ESKI={tada:'1',clap:'2',drum:'3',womp:'4',ding:'5',buzz:'6',whoosh:'7',horn:'8',pop:'9',hurda:'0'};
   const BAN=new Set([' ','enter','tab','escape','backspace','delete','shift','control','alt','meta','capslock','contextmenu']);
   let cf0=null;/* ana betikteki lsg/lss bu dosyadan SONRA tanımlanır → ilk kullanımda oku */
-  const CF=()=>{if(!cf0){cf0=Object.assign({vol:.7,keys:null},lsg(K,{}));if(!cf0.keys)cf0.keys={...DEFKEYS}}return cf0};
+  const CF=()=>{if(!cf0){cf0=Object.assign({vol:.7,keys:null},lsg(K,{}));if(!cf0.keys||typeof cf0.keys!=='object')cf0.keys={};if(!cf0.tk){for(const id in ESKI)if(cf0.keys[id]===ESKI[id])delete cf0.keys[id];cf0.tk=1;lss(K,cf0)}}return cf0};
   const save=()=>lss(K,CF());
   const ST={own:[],buf:new Map(),play:new Map(),cap:'',edit:false,live:0,pop:null};
 
@@ -101,7 +102,6 @@ const Sfx=(()=>{
     return`<button class="fx-b${on?' on':''}${cap?' cap':''}" data-fx="${esc(x.id)}" aria-label="${esc(x.n)}${k?' — tuş '+esc(kbd(k)):''}"><i>${x.e}</i><span>${esc(x.n)}</span>${cap?'<kbd class="w">Tuşa bas…</kbd>':k?`<kbd>${esc(kbd(k))}</kbd>`:ST.edit?'<kbd class="n">Tuş yok</kbd>':''}${x.own&&ST.edit?`<em data-fxdel="${esc(x.id)}" role="button" aria-label="${esc(x.n)} sil">×</em>`:''}</button>`}
   function popHTML(){return`<div class="fx-h"><b>Ses efektleri</b><label class="fx-v" data-tip="Ses düzeyi">${ic('wave')}<input type="range" min="0" max="100" value="${Math.round(CF().vol*100)}" aria-label="Efekt ses düzeyi" id="fxVol"></label>
       <button class="fx-e${ST.edit?' on':''}" data-fxedit aria-pressed="${ST.edit}">${ST.edit?'Bitti':'Tuş ata'}</button></div>
-    ${!ST.edit&&typeof Vox!=='undefined'?Vox.html():''}
     ${ST.edit?'<p class="fx-n">Bir efekte dokun, sonra atamak istediğin tuşa bas. Silmek için ⌫.</p>':''}
     <div class="fx-g">${BUILT.map(padHTML).join('')}${ST.own.map(padHTML).join('')}<label class="fx-b fx-add"><i>＋</i><span>Ses ekle</span><input type="file" accept="audio/*" multiple hidden id="fxFile"></label></div>
     <p class="fx-f">Herkes duyar. Tuşlar yazı yazmıyorken çalışır. Eklediğin sesler sadece bu cihazda kalır.</p>`}
@@ -110,9 +110,7 @@ const Sfx=(()=>{
   function pulse(id){const b=ST.pop&&$(`[data-fx="${CSS.escape(id)}"]`,ST.pop);if(b&&!RM())b.animate([{scale:'1'},{scale:'.9'},{scale:'1.04'},{scale:'1'}],{duration:380,easing:'cubic-bezier(.3,1.4,.5,1)'})}
   function open(btn){if(ST.pop){close();return}const p=document.createElement('div');p.className='fxp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Ses efektleri');ST.pop=p;document.body.append(p);
     paintPop();place(btn);btn?.setAttribute('aria-pressed','true');
-    p.addEventListener('click',async e=>{const v=e.target.closest('[data-vox]');if(v){await Vox.set(v.dataset.vox);paintPop();return}
-      if(e.target.closest('[data-voxmon]')){if(typeof monSet==='function'){await monSet(!L.monWant);const m=$('[data-a=mon]');if(m)m.setAttribute('aria-checked',!!L.monWant)}paintPop();return}
-      const d=e.target.closest('[data-fxdel]');if(d){e.preventDefault();e.stopPropagation();delOwn(d.dataset.fxdel);return}
+    p.addEventListener('click',e=>{const d=e.target.closest('[data-fxdel]');if(d){e.preventDefault();e.stopPropagation();delOwn(d.dataset.fxdel);return}
       if(e.target.closest('[data-fxedit]')){ST.edit=!ST.edit;ST.cap='';paintPop();return}
       const b=e.target.closest('[data-fx]');if(!b)return;const id=b.dataset.fx;if(ST.edit){ST.cap=ST.cap===id?'':id;paintPop();return}play(id)});
     p.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-fx]');if(!b)return;e.preventDefault();ST.edit=true;ST.cap=b.dataset.fx;paintPop()});

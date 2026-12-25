@@ -1,0 +1,29 @@
+/* birlikte izle: YouTube reklam beklemesi (2026-12-25). Sahte YT oynatıcısı; reklam = durum 1/-1/3 ama konum ilerlemiyor.
+   Önce repo kökünde python3 -m http.server 8811. Kullanım: node izle.js — görüntüler SHOT klasörüne. */
+const {two}=require('./two'),OUT=process.env.SHOT||require('fs').mkdtempSync(require('os').tmpdir()+'/izle-');
+const ok=(c,m)=>{if(!c)process.exitCode=1;console.log(c?'✓':'✗ HATA',m)};
+const YTF=()=>{window.YT={Player:class{constructor(el,o){window.__y=this;this.o=o;this.s=-1;this.p=o.playerVars.start||0;this.ad=window.__pre||0;this.du=600;const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;background:#243';el.replaceWith(d);this.d=d;let t=performance.now();this.iv=setInterval(()=>{const n=performance.now();if(this.s===1&&!this.ad)this.p+=(n-t)/1000;t=n},50);setTimeout(()=>o.events.onReady({}),60)}
+  set(s){if(s===this.s)return;this.s=s;setTimeout(()=>this.o.events.onStateChange({data:s}),30)}getPlayerState(){return this.ad&&this.s===1?this.ad:this.s}getCurrentTime(){return this.p}getDuration(){return this.du}playVideo(){this.set(1)}pauseVideo(){this.set(2)}seekTo(t){this.p=t}setVolume(){}getVideoData(){return{title:'Deneme'}}destroy(){clearInterval(this.iv);this.d.remove()}}}};
+(async()=>{const{b,pages:[a,v],join,until}=await two();for(const p of[a,v])await p.evaluate(YTF);await join(a);await join(v);ok(await until(()=>a.evaluate(()=>[...P.values()].some(p=>p.joined))),'bağlandı');
+ const st=p=>p.evaluate(()=>({p:+__y.p.toFixed(1),s:__y.s,ad:Watch.__t.ad,held:Watch.__t.held,on:Watch.__t.on,t:document.querySelector('.wt-bk')?.textContent||''})),fark=async()=>{const[x,y]=await Promise.all([st(a),st(v)]);return Math.abs(x.p-y.p)},w=ms=>a.waitForTimeout(ms),rek=(p,x)=>p.evaluate(x=>{__y.ad=x},x);
+ const load=(p,u='https://youtu.be/dQw4w9WgXcQ',au)=>p.evaluate(([u,au])=>{const v=Watch.parse(u);if(au)v.au=1;Watch.start(v)},[u,au]);
+ /* 1: başta Veli'ye reklam */
+ await v.evaluate(()=>{window.__pre=-1});await load(a);ok(await until(async()=>(await st(a)).held,9000),'Veli’de reklam → Ali bekliyor');ok(await a.evaluate(()=>__y.o.host)==='https://www.youtube.com','hesabı gören oynatıcı');
+ let x=await st(a),y=await st(v);ok(/Veli bekleniyor/.test(x.t)&&/devam et/.test(x.t)&&/birlikte devam/.test(y.t),'yazılar: '+x.t+' | '+y.t);await w(400);await a.screenshot({path:OUT+'/izle-bekle.png'});await a.setViewportSize({width:390,height:780});await w(400);await a.screenshot({path:OUT+'/izle-bekle-tel.png'});await a.setViewportSize({width:1100,height:720});
+ const p0=x.p;await w(1500);x=await st(a);ok(x.p===p0&&x.on,'beklerken ilerlemiyor '+x.p);
+ await rek(v,0);ok(await until(async()=>{const x=await st(a);return!x.held&&x.s===1&&!x.t},6000),'reklam bitince Ali devam ediyor');await w(2500);let f=await fark();ok(f<1.3&&(await st(v)).s===1,'ikisi aynı yerde '+f.toFixed(1));
+ /* 2: ortada önderde (Ali) reklam */
+ await rek(a,1);ok(await until(async()=>(await st(v)).held,7000),'ortada Ali’ye reklam → Veli bekliyor');await rek(a,0);ok(await until(async()=>{const x=await st(v);return!x.held&&x.s===1},6000),'devam');await w(2000);f=await fark();ok(f<1.3,'aynı yerde '+f.toFixed(1));
+ /* 3: ikisine birden */
+ await rek(a,3);await rek(v,3);await w(4500);x=await st(a);y=await st(v);ok(x.ad&&y.ad&&!x.held&&!y.held,'ikisinde de reklam: kimse öbürünün reklamını durdurmuyor');await rek(a,0);ok(await until(async()=>(await st(a)).held,5000),'önce biten bekliyor');await rek(v,0);ok(await until(async()=>!(await st(a)).held&&(await st(a)).s===1&&!(await st(v)).ad,6000),'sonra ikisi de sürüyor');
+ /* 4: beklemeden devam */
+ await rek(v,1);await until(async()=>(await st(a)).held,7000);await a.locator('.wt-bk button').click();ok(await until(async()=>(await st(a)).s===1&&!(await st(a)).held,3000),'“Beklemeden devam et” çalışıyor');await w(5000);x=await st(a);ok(!x.held&&!x.t,'aynı reklamda bir daha beklemiyor');await rek(v,0);ok(await until(async()=>await fark()<1.6,9000),'reklamı biten arayı kapatıyor '+(await fark()).toFixed(1));
+ /* 5: durdur / sar bozulmadı */
+ await w(1500);await a.evaluate(()=>__y.pauseVideo());ok(await until(async()=>(await st(v)).s===2,3000),'durdurunca herkeste durur');await w(4000);x=await st(v);ok(!x.ad&&!x.held&&!(await st(a)).ad,'durdurmak reklam sanılmıyor');await v.evaluate(()=>__y.playVideo());ok(await until(async()=>(await st(a)).s===1,3000),'oynatınca herkeste oynar');await w(1500);await a.evaluate(()=>{__y.p=200});ok(await until(async()=>(await st(v)).p>198,4000),'sarınca herkeste sarar');
+ /* 6: süre değişince (reklam kendi süresiyle) sarma yayılmaz */
+ await w(1500);await a.evaluate(()=>{__y.du=15;__y.p=0});await w(1200);ok((await st(v)).p>198,'reklamın kendi süresi herkesi başa sarmıyor');await a.evaluate(()=>{__y.du=600;__y.p=205});await w(1200);
+ /* 7: müzik */
+ await a.evaluate(()=>Watch.stop());await w(500);await v.evaluate(()=>{window.__pre=0});await load(a,'https://youtu.be/aaaaaaaaaaa',1);await w(2500);await rek(v,1);ok(await until(()=>a.evaluate(()=>/bekleniyor/.test(document.querySelector('.wt-mu small')?.textContent||'')),7000),'müzikte de bekler, çubukta yazar');await rek(v,0);ok(await until(()=>a.evaluate(()=>/herkese açtı/.test(document.querySelector('.wt-mu small')?.textContent||'')),6000),'yazı eski hâline döner');
+ /* 8: reklamdaki kişi çıkarsa */
+ await rek(v,1);await until(async()=>(await st(a)).held,7000);await a.evaluate(()=>{C.mode='oda'});await v.evaluate(()=>leaveQuiet());ok(await until(async()=>!(await st(a)).held&&(await st(a)).s===1,9000),'reklamdaki çıkınca takılı kalmıyor');
+ for(const p of[a,v])ok(!p.errs.filter(e=>!/Transition was skipped/.test(e)).length,p.nm+' konsol temiz '+p.errs.slice(0,2));await b.close();console.log(OUT,process.exitCode?'HATA VAR':'hepsi tamam')})().catch(e=>{console.error(e);process.exit(1)});

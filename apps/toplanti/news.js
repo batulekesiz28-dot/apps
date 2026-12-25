@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.25.11',d:'25 Aralık 2026',t:'📐 Kendi görüntün köşesinde durur',items:[
+      ['🎥','Altı yer','İki kişilik görüşmede kendi görüntün artık ortada kalmıyor. Sürükleyip bırakınca en yakın yere oturuyor: üstte ya da altta; solda, ortada ya da sağda. Çerçeve nereye oturacağını gösteriyor.'],
+      ['🏝️','Adayı gizle','Windows uygulamasında yüzen adanın üstüne gel, sağdaki küçük göz simgesine bas. O görüşme boyunca görünmez, sonraki görüşmede geri gelir.']]},
     {v:'2026.12.25.10',d:'25 Aralık 2026',t:'✓✓ Tikler hep görünür',items:[
       ['👀','Üstüne gelmeden görünüyor','“Kendi arayüzün”de saat kapalıyken tikler de gizleniyordu. Artık balonun içinde hep duruyor. Saat, üstüne gelince balonun yanında çıkıyor; yazının ya da “Görüldü”nün üstüne binmiyor.'],
       ['🎨','Renkli balonda okunuyor','Pembe, sarı gibi balonlarda görüldü tikleri koyu mavi, koyu balonlarda açık mavi.']]},

@@ -15111,5 +15111,32 @@
     "text": "Ana ekranda “Katıl” düğmesinin boyu yanındakilerden biraz farklı."
    }
   ]
+ },
+ {
+  "at": "2026-12-25T23:55:00+03:00",
+  "change": "Toplantı · Görüşmede kendi görüntün artık ortada kalmıyor, altı yerden birine oturuyor; Windows’taki yüzen adaya küçük bir gizleme düğmesi geldi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İki kişilik görüşmede kendi görüntün ekranın ortasında, karşıdakinin üstünde kalabiliyordu.",
+    "fix": "Bırakınca üstte ya da altta; solda, ortada ya da sağda duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yüzen adayı görüşme sırasında gizlemek için ayarlara girmek gerekiyordu.",
+    "fix": "Adanın sağına küçük bir göz düğmesi kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gizleme düğmesi gerçek Windows uygulamasında denenmedi."
+   }
+  ]
  }
 ]

@@ -244,8 +244,12 @@ html:not(.tk-off) .tile .av .tkr{display:block}html:not(.tk-off) .tile .av .ava{
 .strip .tile .tag{height:26px;font-size:12px;left:8px;bottom:8px}
 .strip .tile .bd,.strip .tile .fs{display:none}.strip .tile .av{place-items:start center;padding-top:12%}.strip .ava{width:min(30%,52px);font-size:16px}
 .stage.duo .main .tile.me{position:absolute;right:16px;bottom:16px;width:min(26%,240px)!important;height:auto!important;aspect-ratio:16/9;z-index:3;box-shadow:0 12px 32px -10px rgba(0,0,0,.6),inset 0 0 0 1px var(--line2)}
-.stage.duo .main .tile.me{touch-action:none;cursor:grab}.stage.duo .main .tile.me.drag{cursor:grabbing;transition:none;scale:1.03;box-shadow:0 22px 50px -14px rgba(0,0,0,.75),inset 0 0 0 1px var(--line2)}
+.stage.duo .main .tile.me{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.stage.duo .main .tile.me.drag{cursor:grabbing;transition:none;scale:1.03;box-shadow:0 22px 50px -14px rgba(0,0,0,.75),inset 0 0 0 1px var(--line2)}
 .stage.duo .main .tile.me.mv{right:auto!important;bottom:auto!important}
+.me-y{position:absolute;left:0;top:0;z-index:2;border-radius:18px;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 0 0 1px rgba(0,0,0,.35);background:rgba(255,255,255,.08);opacity:0;transition:opacity .16s}.me-y.on{opacity:1;transition:opacity .16s,translate .2s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.me-y.on{transition:none}}html[data-motion=off] .me-y{transition:none!important}
+/* kendi görüntün soldaysa karşıdakinin adı (altta) ve bağlantı uyarısı (üstte) sağa geçer, altında kalmaz */
+.stage.duo .main[data-me=al] .tile:not(.me) .tag,.stage.duo .main[data-me=ul] .tile:not(.me) .nw{left:auto;right:10px}
 .stage.duo .main .tile.me .tag{height:24px;font-size:12px;left:8px;bottom:8px}
 .stage.duo .main .tile.me .av{place-items:start center;padding-top:6%}.stage.duo .main .tile.me .ava{width:min(22%,40px);font-size:14px}
 
@@ -468,7 +472,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261225m","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225m","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
+(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261225e","parca.js?v=20261225j","duzen.js?v=20261225m","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261225n","mayin.js?v=20261207z","pets.js?v=20261222g","yardimci.js?v=20261224n","rehber.js?v=20261225h"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
@@ -479,7 +483,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="android.js?v=20261225d"></script>
 <script src="notify.js?v=20261225d"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261225m"></script>
+<script src="i18n.js?v=20261225n"></script>
 <script>S("lookfx.js")</script>
 <script src="telbg.js?v=20261225e"></script>
 <script src="look.js?v=20261225e"></script>
@@ -517,7 +521,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="atis.js?v=20261221a"></script>
 <script src="snap.js?v=20261221a"></script>
 <script src="ink.js?v=20261223h"></script>
-<script src="masaustu.js?v=20261224j"></script>
+<script src="masaustu.js?v=20261225n"></script>
 <script src="sonra.js?v=20261224j"></script>
 <script src="cc.js?v=20261224e"></script>
 <script src="recap.js?v=20261214c"></script>
@@ -1007,7 +1011,7 @@ function paintStage(){const main=$('#main'),strip=$('#strip'),stage=$('#stage');
 function layout(){const main=$('#main'),stage=$('#stage');if(!main)return;const r0=main.getBoundingClientRect(),cs=getComputedStyle(main),r={width:r0.width,height:r0.height-parseFloat(cs.paddingBottom||0)};
   if(stage.classList.contains('focus')){if(stage.classList.contains('multi')){const els=[...main.children].filter(e=>e.classList.contains('tile')),b=fit(els.length,r.width,r.height);els.forEach(e=>{e.style.width=b.w+'px';e.style.height=b.h+'px'})}netPaint();return}
   if(stage.classList.contains('duo')){const o=[...main.children].filter(e=>!e.classList.contains('me'));o.forEach(e=>{const b=fit(1,r.width,r.height);e.style.width=b.w+'px';e.style.height=b.h+'px'});const m=TL.get('me')?.el;if(m){m.style.width='';m.style.height='';mePos(m)}return}
-  const me=TL.get('me')?.el;if(me){me.classList.remove('mv');me.style.left=me.style.top=''}
+  const me=TL.get('me')?.el;delete main.dataset.me;if(me){me.classList.remove('mv');me.style.left=me.style.top=''}
   const els=[...main.children].filter(e=>e.classList.contains('tile')),b=fit(els.length,r.width,r.height);els.forEach(e=>{e.style.width=b.w+'px';e.style.height=b.h+'px'})}
 addEventListener('resize',()=>{layout()});
 /* ── ekran paylaşımında düzen (Meet'teki “Düzeni değiştir” + Zoom'daki sürüklenebilir ayraç) ──
@@ -1065,17 +1069,25 @@ function srAsk(p){if(SR.shown||!$('#stage'))return;SR.shown=p.id;const n=$('#sta
     if(b.dataset.sr==='y'){micSet(false);deafSet(true);toast('Bu cihazda mikrofon ve hoparlör kapalı — öbür cihazdan konuşmaya devam et',  'Geri al',()=>{deafSet(false);micSet(true)})}});
   setTimeout(()=>{if(n.isConnected){n.remove();SR.shown='';SR.hit.set(p.id,0)}},30e3)}
 function srStart(){if(!SR.t)SR.t=setInterval(srTick,50)}
-/* iki kişilik görüşmede kendi görüntün: sürükle, istediğin yere bırak (kenara yaklaşınca yapışır); yer toplanti:mepos {x,y} 0..1 */
-function mePos(m,fx,fy){const p=m.parentElement;if(!p)return;const pos=fx==null?lsg('toplanti:mepos',null):{x:fx,y:fy};if(!pos){m.classList.remove('mv');m.style.left=m.style.top='';return}
-  const pw=p.clientWidth,ph=p.clientHeight,w=m.offsetWidth,h=m.offsetHeight,M=12;m.classList.add('mv');
-  m.style.left=Math.round(M+Math.max(0,pw-w-2*M)*Math.min(1,Math.max(0,pos.x)))+'px';m.style.top=Math.round(M+Math.max(0,ph-h-2*M)*Math.min(1,Math.max(0,pos.y)))+'px'}
+/* iki kişilik görüşmede kendi görüntün: sürükle, bırakınca ALTI yuvadan en yakınına oturur (üst/alt × sol/orta/sağ; hızlı savurunca o yöne gider).
+   Ortada kalamaz (2026-12-25, kullanıcı: “böyle ortada kalsın istemiyorum”). Yer toplanti:mepos {x:0|.5|1,y:0|1}; eski serbest yerler okunurken yuvaya çekilir. */
+const ME_M=12,meYuva=(x,y)=>({x:Math.min(1,Math.max(0,Math.round(x*2)/2))||0,y:y<.5?0:1});
+const meXY=(m,x,y)=>{const p=m.parentElement;return[Math.round(ME_M+Math.max(0,p.clientWidth-m.offsetWidth-2*ME_M)*x),Math.round(ME_M+Math.max(0,p.clientHeight-m.offsetHeight-2*ME_M)*y)]};
+function mePos(m){const p=m.parentElement;if(!p||m.classList.contains('drag'))return;const v=lsg('toplanti:mepos',null),y=v&&meYuva(+v.x||0,+v.y||0);
+  if(!y){m.classList.remove('mv');m.style.left=m.style.top='';delete p.dataset.me;return}
+  const[l,t]=meXY(m,y.x,y.y);m.classList.add('mv');m.style.left=l+'px';m.style.top=t+'px';p.dataset.me='ua'[y.y]+(y.x===0?'l':y.x===1?'r':'o')}
 document.addEventListener('pointerdown',e=>{const m=e.target.closest('.stage.duo .main .tile.me');if(!m||e.button||e.target.closest('button'))return;
-  const p=m.parentElement,pr=p.getBoundingClientRect(),r=m.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,x0=e.clientX,y0=e.clientY,M=12;let on=false,fx=0,fy=0;
-  const mv=ev=>{if(!on){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<5)return;on=true;m.classList.add('drag');try{m.setPointerCapture(e.pointerId)}catch{}}
-    const W=Math.max(1,pr.width-r.width-2*M),H=Math.max(1,pr.height-r.height-2*M);fx=(ev.clientX-pr.left-ox-M)/W;fy=(ev.clientY-pr.top-oy-M)/H;
-    fx=Math.min(1,Math.max(0,fx));fy=Math.min(1,Math.max(0,fy));if(fx<.06)fx=0;if(fx>.94)fx=1;if(fy<.06)fy=0;if(fy>.94)fy=1;mePos(m,fx,fy)};
-  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;
-    m.classList.remove('drag');lss('toplanti:mepos',{x:+fx.toFixed(3),y:+fy.toFixed(3)});const s=e=>e.stopPropagation();addEventListener('click',s,{capture:true,once:true});setTimeout(()=>removeEventListener('click',s,{capture:true}),50)};
+  const p=m.parentElement,st=$('#stage'),pr=p.getBoundingClientRect(),r=m.getBoundingClientRect(),W=Math.max(1,pr.width-r.width-2*ME_M),H=Math.max(1,pr.height-r.height-2*ME_M),L0=r.left-pr.left,T0=r.top-pr.top,x0=e.clientX,y0=e.clientY;let on=false,iz=[],yv=null,g=null;
+  const yer=ev=>[Math.min(W+ME_M,Math.max(ME_M,L0+ev.clientX-x0)),Math.min(H+ME_M,Math.max(ME_M,T0+ev.clientY-y0))];
+  const mv=ev=>{if(ev.pointerId!==e.pointerId)return;if(!on){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<5)return;on=true;m.classList.add('drag','mv');try{m.setPointerCapture(e.pointerId)}catch{}
+      /* nereye oturacağını gösteren soluk çerçeve */g=document.createElement('i');g.className='me-y';g.style.width=r.width+'px';g.style.height=r.height+'px';st.append(g)}
+    const[l,t]=yer(ev),n=ev.timeStamp;iz.push([n,l,t]);iz=iz.filter(a=>n-a[0]<90);m.style.left=l+'px';m.style.top=t+'px';
+    yv=meYuva((l-ME_M)/W,(t-ME_M)/H);const[gl,gt]=meXY(m,yv.x,yv.y);g.style.translate=`${p.offsetLeft+gl}px ${p.offsetTop+gt}px`;requestAnimationFrame(()=>g.classList.add('on'))};
+  const up=ev=>{if(ev.pointerId!==e.pointerId)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;
+    /* hızlı savurduysa gittiği yöndeki yuva; bırakmadan önce durduysa çerçevenin gösterdiği yer */const l=parseFloat(m.style.left),t=parseFloat(m.style.top),a=iz[0],z=iz[iz.length-1],dt=z[0]-a[0],k=dt>15&&ev.timeStamp-z[0]<60?160/dt:0;if(k&&Math.hypot(z[1]-a[1],z[2]-a[2])/dt>.4)yv=meYuva((l+(z[1]-a[1])*k-ME_M)/W,(t+(z[2]-a[2])*k-ME_M)/H);
+    g.classList.remove('on');setTimeout(()=>g.remove(),200);m.classList.remove('drag');lss('toplanti:mepos',yv);
+    if(m.parentElement===p&&st.classList.contains('duo')){mePos(m);if(!RM())m.animate([{translate:`${l-parseFloat(m.style.left)}px ${t-parseFloat(m.style.top)}px`,scale:1.03},{translate:'0 0',scale:1}],{duration:340,easing:'cubic-bezier(.2,.9,.25,1)'})}else layout();
+    const s=e=>e.stopPropagation();addEventListener('click',s,{capture:true,once:true});setTimeout(()=>removeEventListener('click',s,{capture:true}),50)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
 /* gelen ekran paylaşımının gerçek çözünürlüğü / kare hızı → kutucuk rozeti (akıcılık gözle görülsün) */
 setInterval(async()=>{if(!C.in)return;for(const p of P.values()){const t=TL.get(p.id+':s'),ss=scrOf(p);if(!t||!ss)continue;const vt=ss.getVideoTracks()[0];if(!vt)continue;

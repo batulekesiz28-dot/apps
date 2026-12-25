@@ -81,4 +81,4 @@ const Fav=(()=>{
     else{const o=Chat.vidOf(x.l.u);if(!o){window.open(x.l.u,'_blank','noopener');return}
       if(o.k==='so')box.append(Sosyal.frame(o));else if(o.k==='vm'){const f=document.createElement('iframe');f.src=`https://player.vimeo.com/video/${o.id}?autoplay=1&dnt=1`;f.allow='autoplay; fullscreen';f.className='ch-vwv fv-if';box.append(f)}else{p=VP.make(o.k==='yt'?{yt:o.id,autoplay:true}:{src:o.u,autoplay:true});p.el.classList.add('ch-vwv');box.append(p.el)}}
     document.body.append(v);const off=()=>{removeEventListener('keydown',kd,true);try{p?.off()}catch{}v.remove();if(u)URL.revokeObjectURL(u)},kd=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();off()}};addEventListener('keydown',kd,true);v.addEventListener('click',e=>{if(e.target.closest('[data-vw=x]')||e.target===v||e.target===box)off()});$('[data-vw=x]',v).focus()}
-  return{sheet,add,addFile,has,del,poster,close:()=>{BG?.querySelector('[data-fv=x]')?.click()}}})();
+  return{sheet,add,addFile,files,has,del,poster,close:()=>{BG?.querySelector('[data-fv=x]')?.click()}}})();

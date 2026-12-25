@@ -125,11 +125,11 @@ const Sfx=(()=>{
     if(now||RM())p.remove();else{p.style.pointerEvents='none';p.animate([{opacity:1},{opacity:0,translate:'0 8px',scale:'.97'}],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=()=>p.remove();setTimeout(()=>p.remove(),400)}}
 
   /* ── tuşlar ── */
-  addEventListener('keydown',e=>{if(!C.in||e.ctrlKey||e.metaKey||e.altKey)return;const k=(e.key||'').toLowerCase();
-    if(ST.cap){e.preventDefault();e.stopPropagation();if(k==='escape'){ST.cap='';paintPop();return}
+  addEventListener('keydown',e=>{if(!C.in||e.ctrlKey||e.metaKey||e.altKey||typeof Atis!=='undefined'&&Atis.capturing())return;const k=(e.key||'').toLowerCase();
+    if(ST.cap){e.preventDefault();e.stopImmediatePropagation();if(k==='escape'){ST.cap='';paintPop();return}
       if(k==='backspace'||k==='delete'){delete CF().keys[ST.cap];save();ST.cap='';paintPop();return}
       if(BAN.has(k)||k.length>3&&!/^f\d{1,2}$/.test(k)){toast('Bu tuş atanamaz — harf, rakam ya da F tuşu seç');return}
-      for(const id in CF().keys)if(CF().keys[id]===k)delete CF().keys[id];CF().keys[ST.cap]=k;save();const n=byId(ST.cap)?.n;ST.cap='';paintPop();toast(`“${n}” → ${kbd(k)}`);return}
+      for(const id in CF().keys)if(CF().keys[id]===k)delete CF().keys[id];CF().keys[ST.cap]=k;save();if(typeof Atis!=='undefined')Atis.freeKey(k);const n=byId(ST.cap)?.n;ST.cap='';paintPop();toast(`“${n}” → ${kbd(k)}`);return}
     if(e.key==='Escape'&&ST.pop){e.stopPropagation();close();return}
     if(e.repeat||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
     for(const id in CF().keys)if(CF().keys[id]===k&&byId(id)){e.preventDefault();play(id);return}},true);
@@ -141,4 +141,6 @@ const Sfx=(()=>{
   async function troll(a){const q=String(a||'').toLocaleLowerCase('tr').trim();const id=q?(all().find(x=>x.id===q||x.n.toLocaleLowerCase('tr').includes(q))?.id||TROLL.find(k=>k.startsWith(q))):TROLL[Math.random()*TROLL.length|0];
     if(!id){toast('Böyle bir efekt yok — hurda, air, boom, pipe, bruh, cricket, dun');return}
     if(C.in){play(id);return}const ctx=ensureCtx();if(ctx.state==='suspended')await ctx.resume().catch(()=>{});const b=await bufOf(id);if(!b)return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=CF().vol;s.connect(g).connect(ctx.destination);s.start();toast(byId(id).e+' '+byId(id).n+' — görüşmede herkes duyar')}
-  return{open,close,play,incoming,troll,TROLL,isOpen:()=>!!ST.pop,stopAll:()=>{ST.play.forEach(s=>{try{s.stop()}catch{}});close(true)},__t:ST}})();
+  /* bir tuş tek işe bakar: Ekrana at (atis.js) alınca buradan düşer; eski sahibinin adını döndürür */
+  const freeKey=k=>{let n='';for(const id in CF().keys)if(CF().keys[id]===k){n=byId(id)?.n||'';delete CF().keys[id]}if(n)save();return n};
+  return{open,close,play,freeKey,kbd,okKey:k=>!BAN.has(k)&&!(k.length>3&&!/^f\d{1,2}$/.test(k)),incoming,troll,TROLL,isOpen:()=>!!ST.pop,stopAll:()=>{ST.play.forEach(s=>{try{s.stop()}catch{}});close(true)},__t:ST}})();

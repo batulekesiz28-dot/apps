@@ -392,7 +392,7 @@ function joints(p){
  const {m,lean,breath:b,press,s,slide}=p,L=cl(p.lie),sit=cl(p.sit),curl=cl((p.curl||0)/.85)
  const seated=cl(p.seat??0),fall=cl(p.kneel??0),run=m===25,gait=p.gait||0
  const rest=ease(L),support=cl(p.wrist)
- const walk=(m===24||m===25)?stridePose(p):null
+ const walk=p.stride||((m===24||m===25)?stridePose(p):null)
  const x=lerp((p.recoil||0)+p.drift*.5-1.9*seated-.9*sin(seated*PI)-1.7*(sit-seated-fall)+(p.advance||0)+(walk?walk.hip*gait:0),3,L)
  const y=lerp(-14+10.05*seated+.61*sin(seated*PI)+6.1*fall+7.9*(sit-seated-fall)+p.bob*.65,-5,L)
  const H=[x,y]
@@ -973,7 +973,7 @@ function soften(p,v,clock,sample,seconds){
 const now=()=>performance.now()/1000,bound=(v,a,b)=>max(a,min(v,b))
 const responses={44:44,45:45,36:36,14:15,34:34,21:41,43:23,12:20}
 function setMove(a,m,age=0){
- a.m=m;a.start=now()-age;a.fall=null
+ a.m=m;a.start=now()-age;a.fall=null;a.trip=null;a.next=null
  if(m!==4)a.reverse=null
 }
 function easeInto(a,p,t,kind){
@@ -1003,11 +1003,11 @@ function sleeping(a){return a.m===4||a.m===5||a.m===-2}
 function progress(a,t){
  let age=t-a.start
  if(a.reverse!=null&&a.m===4)return age>=a.reverse*2?setMove(a,0):null
- if(a.m===0&&a.delay&&age>=a.delay)setMove(a,-2)
+ if(a.m===0&&a.delay&&age>=a.delay&&!a.trip)setMove(a,-2)
  else if(a.m===-2&&age>=4.5)setMove(a,4)
  else if(a.m===4&&age>=35)setMove(a,6)
  else if(a.m>0&&a.m!==4&&age>=(durations[a.m]||4))setMove(a,0)
- else if(a.fall&&age>a.fall.duration+(a.fall.hard?3.35:.78))setMove(a,0)
+ else if(a.fall&&age>a.fall.duration+(a.fall.hard?3.35:.78))setMove(a,0,a.fall.since!=null?t-a.fall.since:0)
 }
 function frameFor(a,m,s,t,paired=false){
  let duration=durations[m]||4
@@ -1059,12 +1059,14 @@ function picker(node,choose){
  })
 }
 function attach(env){
- const {ensure,save,edit,remove,RM,perches,line,esc,kick}=env
+ const {ensure,save,spot,remember,followLabel,follow,edit,remove,RM,perches,line,esc,kick}=env
  const cast=new Map(),padded=new Set()
  let scene=null,drag=null,mark=null,zone=null,clips=null,floorList=null
  const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>x.toString(16).padStart(2,'0')).join('')
  const session=id(),usable=code=>/^[A-Z0-9]{6}$/.test(code||'')&&!Chat.isLocked(code)&&!Chat.kicked(Chat.uid,code)
- const local=a=>!a.remote,shared=a=>local(a)&&a.pet.s.share&&a.pet.code===room
+ const local=a=>!a.remote
+ const opted=(p,code)=>!!code&&(p.sc==='home'?p.groups?.includes(code):p.s.share&&p.code===code)
+ const shared=a=>local(a)&&opted(a.pet,room)
  const safeMid=m=>typeof m==='string'&&/^[a-z0-9_-]{1,96}$/i.test(m)?m:''
  const available=(a,b)=>b!==a&&(!a.remote&&!b.remote||a.remote&&shared(b)||b.remote&&shared(a))
  let room='',unbind=null,channel=null,heartbeat=0,seq=0,lastDoc=null,serial=Promise.resolve(),notified=false,generation=0
@@ -1076,7 +1078,7 @@ function attach(env){
  function publish(pair){
   if(!channel)return
   const ch=channel,t=now(),list=[]
-  for(const a of cast.values())if(shared(a))list.push({key:a.pet.id,id:a.id,x:a.pet.fx,mid:safeMid(a.pet.mid),m:a.m,age:t-a.start,h:a.fall?.h,delay:a.delay})
+  for(const a of cast.values())if(shared(a))list.push({key:a.pet.id,id:a.id,x:a.loc.fx,mid:safeMid(a.loc.mid),m:a.m,age:t-a.start,h:a.fall?.h,delay:a.delay})
   if(!list.length)return
   const z=JSON.stringify({list,pair,seq:++seq})
   heartbeat=t+35
@@ -1115,7 +1117,7 @@ function attach(env){
    const key=owner+':'+row.key
    if(!cast.has(key)&&[...cast.values()].filter(x=>x.remote).length>=6)continue
    const a=cast.get(key)||make({id:row.key,n:people[row.id].n,s:{mini:row.id},sc:'chat'},owner)
-   a.id=row.id;a.pet.n=people[row.id].n;a.pet.fx=cl(row.x);a.pet.mid=safeMid(row.mid)
+   a.id=row.id;a.pet.n=people[row.id].n;a.loc.fx=cl(row.x);a.loc.mid=safeMid(row.mid)
    a.doc=doc.id;a.expires=now()+82-max(0,lag);a.delay=[0,15,30,60,180].includes(row.delay)?row.delay:60
    const age=bound(row.age+lag,0,600)
    setMove(a,row.m===-1?0:row.m,age)
@@ -1153,7 +1155,7 @@ function attach(env){
  function make(pet,remote=''){
   const cv=canvas(320,192),hit=document.createElement('button')
   const key=(remote||session)+':'+pet.id
-  const a={pet,key,id:pet.s.mini,hit,cv,remote,delay:pet.s.delay??60,lastDraw:0}
+  const a={pet,loc:remote?pet:spot(pet,scene),key,id:pet.s.mini,hit,cv,remote,delay:pet.s.delay??60,lastDraw:0,recent:[],round:0,slot:cast.size}
   setMove(a,0);cast.set(key,a)
   hit.type='button';hit.className='mk mk-mini';hit.dataset.nopress='';hit.dataset.mini=key
   cv.canvas.className='mk-c px';hit.append(cv.canvas);ensure().append(hit)
@@ -1185,7 +1187,10 @@ function attach(env){
  function pair(a,b,m,age=0,fromNet=false){
   stopPair(a);stopPair(b)
   const d={a,b,m,left:a.key<b.key?a:b,start:now()-age,d:durations[m]||4}
-  a.duo=b.duo=d
+  for(const actor of [a,b]){
+   if(actor.fall)setMove(actor,0)
+   actor.trip=null;actor.duo=d
+  }
   if(!fromNet&&shared(a)&&(b.remote||shared(b)))publish({from:a.key,to:b.key,m})
  }
  function together(a,b,t){
@@ -1209,8 +1214,8 @@ function attach(env){
   return p
  }
  function anchor(a){
-  const m=safeMid(a.pet.mid)
-  if(!m||!clips||a.pet.atRoom&&a.pet.atRoom!==scene.code)return null
+  const m=safeMid(a.loc.mid)
+  if(!m||!clips||a.loc.atRoom&&a.loc.atRoom!==scene.code)return null
   if(a.link?.id===m&&clips.contains(a.link.el))return a.link.el
   const el=clips.querySelector('.ch-m[data-id="'+m+'"] .ch-b')
   a.link=el?{el,id:m}:null
@@ -1218,10 +1223,11 @@ function attach(env){
  }
  function base(a){
   const msg=anchor(a),on=!!msg
-  const r=msg?.getBoundingClientRect(),edge=a.pet.sc==='home'&&a.pet.pk?edges.find(e=>e.k===a.pet.pk)||zone:zone
-  let x=on?r.left+r.width/2:edge.x0+(edge.x1-edge.x0)*cl(a.pet.fx??.5)
+  const r=msg?.getBoundingClientRect(),edge=scene.sc==='home'&&a.loc.pk?edges.find(e=>e.k===a.loc.pk)||zone:zone
+  let x=on?r.left+r.width/2:edge.x0+(edge.x1-edge.x0)*cl(a.loc.fx??.5)
+  if(!on&&a.roam!=null)x=a.roam
   if(!on&&a.remote){
-   const taken=[...cast.values()].filter(o=>o!==a&&!o.pet.mid&&(local(o)||o.key<a.key)).map(o=>o.pos?.x??(edge.x0+(edge.x1-edge.x0)*o.pet.fx))
+   const taken=[...cast.values()].filter(o=>o!==a&&!o.loc.mid&&(local(o)||o.key<a.key)).map(o=>o.pos?.x??(edge.x0+(edge.x1-edge.x0)*o.loc.fx))
    if(taken.some(v=>abs(x-v)<69)){
     for(let f of [.21,.79,.5,.35,.65,.1,.9]){
      const v=edge.x0+(edge.x1-edge.x0)*f
@@ -1229,7 +1235,7 @@ function attach(env){
     }
    }
   }
-  return {x:bound(x,edge.x0+50,edge.x1-50),y:on?r.top-1:edge.y,k:2,on,mirror:x>(zone.x0+zone.x1)/2}
+  return {edge,x:bound(x,edge.x0+50,edge.x1-50),y:on?r.top-1:edge.y,k:2,on,mirror:x>(zone.x0+zone.x1)/2}
  }
  function fall(a,h,from,age=0){
   const b=base(a)
@@ -1242,24 +1248,197 @@ function attach(env){
   a.hit.style.transform='translate3d('+(x+a.ox)+'px,'+(y+a.oy)+'px,0)'
   a.pos={x,y}
  }
+ /* Kendiliğinden yapılan hareketler yerel ve geçici. Mesajları kaydırmaz,
+    kayıtlı yeri değiştirmez. Yalnız rota seçilirken balonların kenarlarını oku. */
+ const pick=list=>list[Math.floor(Math.random()*list.length)]
+ function stepsUp(b){
+  if(!clips||clips.clientHeight<265)return []
+  const r=clips.getBoundingClientRect(),top=r.top+104
+  const rows=[],boxes=[]
+  for(const el of clips.querySelectorAll('.ch-m[data-id] .ch-b')){
+   const rect=el.getBoundingClientRect()
+   if(rect.bottom>r.top&&rect.top<r.bottom)boxes.push(rect)
+  }
+  // Üstteki mesajın metninden uzak, ayağın basabileceği köşeyi seç.
+  function cost(x,y){
+   let score=abs(x-b.x)*.12
+   for(const o of boxes)if(o.top<y&&o.bottom>y-91){
+    score+=max(0,min(x+29,o.right)-max(x-29,o.left))
+   }
+   return score
+  }
+  for(const rect of boxes){
+   if(rect.width<36||rect.top<top||rect.top>b.y-58)continue
+   const left=max(zone.x0+42,rect.left+17),right=min(zone.x1-42,rect.right-17)
+   const y=rect.top-1
+   rows.push({x:cost(left,y)<cost(right,y)?left:right,y})
+  }
+  if(!rows.length)return []
+  rows.sort((l,r)=>r.y-l.y)
+  // Aynı taraftaki balonları izle. Büyük boşlukta kenara tutun.
+  const side=rows.reduce((l,r)=>abs(l.x-b.x)<abs(r.x-b.x)?l:r)
+  const path=[]
+  let x=side.x,y=b.y
+  const gap=max(89,(y-top)/6)
+  for(const row of rows){
+   if(abs(row.x-x)>155||y-row.y<gap*.7)continue
+   while(y-row.y>gap*1.65){y-=gap;path.push({x,y,rail:true})}
+   x=row.x;y=row.y;path.push(row)
+  }
+  while(y-top>gap*1.5){y-=gap;path.push({x,y,rail:true})}
+  if(y-top>54){
+   const end=[x,x-70,x+70,x-140,x+140].map(v=>bound(v,zone.x0+42,zone.x1-42)).sort((a,b)=>cost(a,top)-cost(b,top))[0]
+   path.push({x:end,y:top,rail:true})
+  }
+  return path
+ }
+ function plan(a,b,t){
+  const pinned=b.on||a.loc.mid,span=b.edge.x1-b.edge.x0,free=!a.remote&&!pinned&&span>165
+  const climb=free&&clips&&!a.climbed&&![...cast.values()].some(o=>o.trip?.high)
+  const path=climb?stepsUp(b):[]
+  const list=[]
+  let x=b.x,y=b.y,mirror=b.mirror
+  function add(m,d,to=x,h=y,kind='',rail=false){
+   if(abs(to-x)>8)mirror=to<x
+   list.push({m,d,x,y,to,h,mirror,kind,rail})
+   x=to;y=h
+  }
+  const act=m=>add(m,durations[m]||4)
+  function go(to,run){
+   const distance=abs(to-x)
+   if(distance<17)return
+   const count=max(2,2*R(distance/(run?46:32)))
+   add(run?25:24,count*(run?.119:.19),to,y,'walk')
+   list[list.length-1].count=count
+  }
+  if(path.length>=2){
+   a.climbed=true
+   go(path[0].x,true)
+   add(1,.66,x,y,'look')
+   for(const ledge of path){
+    add(30,.72+Math.hypot(x-ledge.x,y-ledge.y)/470,ledge.x,ledge.y,'up',ledge.rail)
+   }
+   add(12,1.12,x,y,'slip')
+  }else{
+   const choices=['mood','special','rest','play',...(free?['walk','run','jump']:[])]
+   const mode=pick(choices.filter(k=>!a.recent.includes(k)))
+   a.recent=[mode,...a.recent].slice(0,2)
+   const dir=x<(b.edge.x0+b.edge.x1)/2?1:-1
+   const to=bound(x+dir*min(span*.45,94+Math.random()*165),b.edge.x0+50,b.edge.x1-50)
+   if(mode==='walk'){go(to,false);act(pick([1,10,11,33,36]))}
+   if(mode==='run'){go(to,true);act(pick([26,28,29,35]))}
+   if(mode==='jump'){add(pick([30,31]),1.65,to,y,'jump');act(pick([7,22,37]))}
+   if(mode==='special'){act(48+a.id);act(pick([15,22,35]))}
+   if(mode==='rest'){act(pick([2,3,10]));act(pick([7,8,11]))}
+   if(mode==='mood'){
+    const [first,then]=pick([[11,20],[8,15],[12,16],[18,10],[23,14],[1,39]])
+    act(first);act(then)
+   }
+   if(mode==='play')act(pick([14,21,34,36,41,46,50,51,54,57]))
+   if(++a.round%4===0)a.climbed=false
+  }
+  const high=path.length>=2
+  a.trip={list,start:t,high,ground:b.y,width:span,scroll:clips?.scrollTop}
+ }
+ function think(a,b,t,rm){
+  if(rm||a.m!==0||a.duo){a.trip=null;return}
+  if(!a.trip){
+   if(a.delay&&a.delay-(t-a.start)<6)return
+   if(a.next==null)a.next=t+2.1+Math.random()*1.5+a.slot*.85
+   if(t<a.next||drag||a.pause>t||document.querySelector('.mk-bg,.mk-m'))return
+   plan(a,b,t)
+  }
+  const q=a.trip
+  const moved=abs(q.ground-b.y)>4||abs(q.width-b.edge.x1+b.edge.x0)>4
+  const scrolled=q.high&&abs(q.scroll-clips?.scrollTop)>3
+  if(!moved&&!scrolled){
+   while(q.list.length&&t-q.start>=q.list[0].d){
+    const step=q.list.shift()
+    q.start+=step.d
+    if(step.kind==='walk'||step.kind==='jump')a.roam=step.to
+   }
+   if(q.list.length)return
+  }
+  a.next=t+1.6+Math.random()*2.4
+  a.trip=null
+  if(q.high&&a.pos&&a.pos.y<b.y-24){
+   const since=a.start
+   a.roam=b.x=bound(a.pos.x,zone.x0+50,zone.x1-50)
+   fall(a,(b.y-a.pos.y)/2,a.pos)
+   a.fall.since=since
+  }else if(a.roam!=null&&!b.on)b.x=bound(a.roam,b.edge.x0+50,b.edge.x1-50)
+ }
+ // 'walk' hızı, basan ayağın yerle teması ve gövde aynı adımdan hesaplanır.
+ function travel(q,b,t){
+  const z=q.list[0],u=cl((t-q.start)/z.d)
+  let v=0,y=z.y
+  if(z.kind==='walk')v=u
+  if(z.kind==='jump')v=ease((u-.19)/(z.m===31?.58:.40))
+  if(z.kind==='up'){
+   const launch=cl((u-.12)/.41),pull=ease((u-.54)/.35)
+   const reach=min(65,(z.y-z.h)*.83)
+   v=ease((u-.1)/.54)
+   y=lerp(z.y,z.h+reach,launch*(2-launch))-reach*pull-12*sin(PI*launch)+3*sin(PI*pull*2)
+  }
+  b.x=lerp(z.x,z.to,v);b.y=y;b.mirror=z.mirror
+  return u
+ }
+ function acting(a,b,t){
+  const q=a.trip,z=q.list[0],u=travel(q,b,t)
+  const p=frameFor(a,z.m,(durations[z.m]||4)*u,t)
+  if(z.kind==='walk'){
+   const step=u*z.count,stride=abs(z.to-z.x)/z.count/2
+   const run=z.m===25,k=sin(PI*step),power=ease(step/.5)*ease((z.count-step)/.5)
+   p.gait=power;p.x=0;p.bob=-abs(k)*(run?1.9:1);p.lean=power*(run?.25:.08);p.look=1
+   const legs=[],rot=[]
+   for(let i=0;i<2;i++){
+    const f=(step+i)%2,lift=f<1?sin(PI*f):0
+    const dx=stride*(f<1?ease(f)*2-f-.5:1.5-f)
+    legs.push([(i?4:-4)+power*dx,-3-lift*(run?6:4)])
+    rot.push(lift*(f-.55)*.8)
+    const swing=cos(PI*(step+i))*power
+    p.hands[i]=[(i?8:-8)+swing*(run?7:4),-12-(run?5:2)*abs(swing)]
+   }
+   p.stride={hip:0,legs,rot}
+  }
+  if(z.kind==='up'){
+   const grip=ease((u-.11)/.25)-ease((u-.64)/.2),pull=ease((u-.53)/.28)
+   const knee=sin(PI*cl((u-.37)/.55))
+   p.x=0;p.y=0;p.sit=.38*(sin(PI*cl(u/.16))+sin(PI*cl((u-.82)/.18)))
+   p.lean=.19*knee;p.nod=-.24*grip+.21*knee;p.close=0;p.look=1
+   p.hands=[[-9-4*grip,-12-grip*(20-16*pull)],[9+4*grip,-12-grip*(23-21*pull)]]
+   p.legs=[[-5,-3*grip],[5+5*knee,-8*knee]]
+   if(z.rail){
+    const beat=sin(TAU*u)
+    p.hands[0][1]+=beat*6*grip;p.hands[1][1]-=beat*6*grip
+    p.legs[0][1]-=max(0,beat)*4*grip
+   }
+   p.air=u>.12&&u<.87
+  }
+  if(z.kind==='jump')p.air=u>.19&&u<(z.m===31?.77:.6)
+  if(z.kind==='look'){p.nod=-.3*sin(PI*u);p.look=1}
+  if(z.kind==='slip'){
+   p.x=sin(44*u)*u;p.y=0;p.lean=.28*sin(PI*u);p.nod=.24-u*.35
+   p.eye='shock';p.lip='o';p.close=0;p.hands=[[-14,-16-16*u],[14,-16-15*u]]
+  }
+  return p
+ }
  function draw(a,t,rm){
+  // Parmağın altındaki karakter, basılı tutma süresinde kaçmasın.
+  if(drag?.a===a&&!drag.moved&&(a.trip||a.fall))return
   const held=drag?.a===a&&drag.moved
   const b=held?{x:drag.x,y:drag.y,mirror:drag.mirror,on:false}:base(a)
   if(a.duo&&t-a.duo.start>a.duo.d+1.36)stopPair(a)
-  if(!held&&!a.duo)progress(a,t)
+  if(!held&&!a.duo){progress(a,t);think(a,b,t,rm)}
   const age=max(0,t-a.start)
   if(a.fall&&!held&&!a.duo)flight(a,b,age)
   let p
   if(held)p=hanging(a,t)
   else if(a.duo)p=together(a,b,t)
   else if(a.fall)p=landing(a,t,age)
+  else if(a.trip)p=acting(a,b,t)
   else{
    let m=a.m===-2?2:a.m,s=m===0?age%8:m===4?(a.reverse!=null?max(0,2*a.reverse-age):min(age,16)):age
-   if(!m&&age>8&&!rm){
-    const ix=Math.floor((age-8)/11)
-    const auto=[1,3,10,48+a.id,11,7,22,16][(ix+a.id)%8],sec=(age-8)%11
-    if(sec<(durations[auto]||4)&&(!a.delay||a.delay-age>1)){m=auto;s=sec}
-   }
    p=frameFor(a,m,s,t)
   }
   if(rm){p=frameFor(a,a.m===4?4:0,a.m===4?10:0,0);p.fx=[]}
@@ -1275,9 +1454,11 @@ function attach(env){
   hit.style.width=w+'px';hit.style.height=h+'px'
   cv.canvas.style.left=x-left-160+'px';cv.canvas.style.top=y-top-152+'px'
   cv.clearRect(0,0,320,192)
-  if(!a.fall&&!held){cv.fillStyle='#15102b4d';cv.beginPath();cv.ellipse(160,152,22+20*p.lie,3,0,0,TAU);cv.fill()}
+  if(!a.fall&&!held&&!p.air){cv.fillStyle='#15102b4d';cv.beginPath();cv.ellipse(160,152,22+20*p.lie,3,0,0,TAU);cv.fill()}
   drawFigure(cv,p,80,76,b.mirror)
-  const label=a.pet.n+(a.remote?' · Arkadaşının karakteri':'')+' · '+(held?'Taşınıyor':a.fall?'Düşüyor':actions[p.m])
+  const step=a.trip?.list[0]
+  const activity=!a.duo&&a.reverse!=null?'Uyan':step?.kind==='up'?'Tırmanıyor':step?.kind==='slip'?'Dengesi bozuldu':actions[p.m]
+  const label=a.pet.n+(a.remote?' · Arkadaşının karakteri':'')+' · '+(held?'Taşınıyor':a.fall?(age<a.fall.duration?'Düşüyor':'Toparlanıyor'):activity)
   if(hit.dataset.tip!==label){hit.dataset.tip=label;hit.setAttribute('aria-label',label)}
   a.lastDraw=t
  }
@@ -1326,7 +1507,7 @@ function attach(env){
   if(!d||d.held||e.pointerId!==d.pointer)return
   if(!d.moved&&Math.hypot(e.clientX-d.ox,e.clientY-d.oy)<5)return
   if(!d.moved){
-   d.moved=true;clearTimeout(d.timer);stopPair(d.a)
+   d.moved=true;clearTimeout(d.timer);stopPair(d.a);d.a.trip=null
    d.a.hit.classList.add('drag');d.a.hit.style.clipPath=''
   }
   d.changed=true;track(d,e)
@@ -1337,15 +1518,16 @@ function attach(env){
   if(d.moved&&e.type==='pointerup')track(d,e)
   endDrag();lastTime=-1
   if(d.held||e.type==='pointercancel')return
-  const a=d.a,p=a.pet
+  const a=d.a,p=a.loc
   if(!d.moved)return tap(a)
+  a.roam=null
   const el=goal(a,e.clientX,e.clientY),other=cast.get(el?.dataset.mini)
   if(other){pair(a,other,44);return}
   const mid=safeMid(el?.closest('.ch-m')?.dataset.id)
   p.mid=mid;p.atRoom=mid?scene.code:''
   const edge=edges.filter(o=>d.x>=o.x0&&d.x<=o.x1&&o.y>=d.y-18).sort((a,b)=>a.y-b.y)[0]||zone
   p.pk=edge.k;p.fx=cl((d.x-edge.x0)/max(1,edge.x1-edge.x0))
-  pad(mid)
+  remember(a.pet,p);pad(mid)
   const b=base(a),h=bound((b.y-d.y)/2,0,150)
   if(RM())setMove(a,0)
   else fall(a,h,{x:d.x,y:min(b.y-6,d.y)})
@@ -1380,6 +1562,7 @@ function attach(env){
   root.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{Chat.closePop();buttons[i][1]()}})
  }
  function menu(a){
+  a.pause=now()+4
   const p=a.pet,other=[...cast.values()].filter(b=>available(a,b))
   const duo=b=>sheet(b.pet.n+' ile', [44,45,36,14,34,21,43,12].map(m=>[actions[m],()=>a.remote?pair(b,a,m):pair(a,b,m)]),a.hit)
   const choose=()=>other.length===1?duo(other[0]):sheet('Bir karakter seç',other.map(b=>[b.pet.n,()=>duo(b)]),a.hit)
@@ -1396,12 +1579,17 @@ function attach(env){
     }else play(a,m)
    }]
   }),a.hit)]),a.hit),'moves'])
-  if(p.mid)buttons.push(['Yazma çubuğuna dön',()=>{p.mid=p.atRoom='';save();play(a,30)},'back'])
+  if(a.loc.mid&&scene.sc==='chat')buttons.push(['Yazma çubuğuna dön',()=>{a.loc.mid=a.loc.atRoom='';save();play(a,30)},'back'])
+  if(p.sc==='home')buttons.push([followLabel(p),()=>follow(p),'follow'])
   if(scene.sc==='chat'){
-   if(usable(scene.code)&&p.code!=='*')buttons.push([p.s.share?'Paylaşımı kapat':'Bu grupta paylaş',()=>{
-    p.s.share=!p.s.share;save();kick();toast(p.s.share?'Grupta paylaşım açık. Diğer kişi de bir Çatı Katı karakteri paylaşmalı.':'Paylaşım kapandı.')
+   const code=scene.code
+   if(usable(code)&&p.code!=='*')buttons.push([opted(p,code)?'Paylaşımı kapat':'Bu grupta paylaş',()=>{
+    const on=!opted(p,code)
+    if(p.sc==='home')p.groups=on?[...(p.groups||[]),code]:p.groups.filter(c=>c!==code)
+    else p.s.share=on
+    save();kick();toast(on?'Grupta paylaşım açık. Diğer kişi de bir Çatı Katı karakteri paylaşmalı.':'Paylaşım kapandı.')
    },'share'])
-   if(!p.s.share)buttons.push([p.code==='*'?'Sadece bu sohbette dursun':'Bütün sohbetlerde dursun',()=>{p.code=p.code==='*'?scene.code:'*';save()},'all'])
+   if(p.sc==='chat'&&!p.s.share)buttons.push([p.code==='*'?'Sadece bu sohbette dursun':'Bütün sohbetlerde dursun',()=>{p.code=p.code==='*'?code:'*';save()},'all'])
   }
   buttons.push(['Düzenle',()=>edit(p),'edit'],['Kaldır',()=>sheet('Karakter kaldırılsın mı?',[
    ['Evet, kaldır',()=>{remove(p);discard(a);kick()},'del'],['Vazgeç',()=>{}]],a.hit),'del'])
@@ -1416,43 +1604,53 @@ function attach(env){
   const interval=drag?.moved ? .03 : rm ? .18 : .029
   if(current.length&&t-lastTime<interval){
    if(!rm)for(const a of cast.values()){
-    if(a.fall&&!a.duo&&a!==drag?.a&&a.pos&&zone&&s?.code===scene?.code&&s?.sc===scene?.sc){
-     const b=base(a);flight(a,b,max(0,t-a.start));place(a,b.x,b.y)
+    if((a.fall||a.trip)&&!a.duo&&a!==drag?.a&&a.pos&&zone&&s?.code===scene?.code&&s?.sc===scene?.sc){
+     const b={}
+     if(a.fall){Object.assign(b,base(a));flight(a,b,max(0,t-a.start))}
+     else travel(a.trip,b,t)
+     place(a,b.x,b.y)
     }
    }
    return true
   }
+  const changed=s?.sc!==scene?.sc||s?.code!==scene?.code
+  if(changed)endDrag()
   lastTime=t;scene=s;clips=s?.sc==='chat'?document.querySelector('.ch-list'):null
   edges=current.length?perches(s.sc).map(pc=>({...line(pc),k:pc.k})).filter(l=>l.ok):[]
   /* Kartın üstünde başa yer yoksa bir alt kenara in. */
   if(s?.sc==='home'&&edges.some(o=>o.y>=110))edges=edges.filter(o=>o.y>=110)
   zone=edges[0]
   for(const a of cast.values())if(local(a)?!current.includes(a.pet):a.expires<t)discard(a)
-  const code=current.some(p=>p.s.share&&p.code===s?.code)&&usable(s?.code)?s.code:''
+  const code=current.some(p=>opted(p,s?.code))&&usable(s?.code)?s.code:''
   if(room!==code)connect(code)
   for(const p of current){
    let a=cast.get(session+':'+p.id)
    if(!a)a=make(p)
+   else if(changed){
+    a.loc=spot(p,s);a.link=null;stopPair(a)
+    a.trip=a.roam=a.next=null;a.climbed=false
+    if(a.fall)setMove(a,0)
+   }
    if(!a.hit.isConnected)ensure().append(a.hit)
    if(a.id!==p.s.mini){a.id=p.s.mini;setMove(a,0)}
    if(a.delay!==p.s.delay&&p.s.delay!=null){a.delay=p.s.delay;setMove(a,0)}
   }
   if(room&&channel){
-   const version=current.filter(p=>p.s.share).map(p=>[p.id,p.s.mini,p.s.delay]).join('|')
+   const version=current.filter(p=>opted(p,room)).map(p=>[p.id,p.s.mini,p.s.delay]).join('|')
    if(t>=heartbeat||version!==versions){versions=version;publish()}
   }
   pad()
   if(!zone){for(const a of cast.values())a.hit.hidden=true;return !!current.length}
   highlight()
   for(const a of cast.values()){
-   if(drag?.moved&&a!==drag.a&&!a.duo&&!a.fall&&a.pos&&!a.pet.mid&&t-a.lastDraw<.06)continue
+   if(drag?.moved&&a!==drag.a&&!a.duo&&!a.fall&&a.pos&&!a.loc.mid&&t-a.lastDraw<.06)continue
    draw(a,t,rm)
   }
   return !!current.length
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()})
  addEventListener('pagehide',leave)
- return {loop,sent(){for(const a of cast.values())if(local(a)&&!a.duo&&!sleeping(a)&&a.m===0)play(a,21)}}
+ return {loop,sent(){for(const a of cast.values())if(local(a)&&!a.duo&&!sleeping(a)&&!a.trip&&a.m===0)play(a,21)}}
 }
 return {valid,isMini,preview,picker,attach}
 })()

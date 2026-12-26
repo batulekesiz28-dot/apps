@@ -15719,6 +15719,54 @@
   ]
  },
  {
+  "at": "2026-12-26T18:00:40+03:00",
+  "change": "Ana ekrandaki mini karakterler sohbetlere de geliyor. Çatı Katı karakterleri kendi kendine geziyor, mesajlara tırmanıyor ve düşünce toparlanıyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 98,
+    "after": 98
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ana ekranda eklenen karakter sohbetlerde görünmüyordu.",
+    "fix": "Ana ekran karakteri sohbetlere eşlik ediyor. Yerleri ayrı kaydediliyor. Özel mesaj, grup, yeniden açma ve paylaşım tercihi denendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Çatı Katı karakteri boşta yerinden ayrılmıyordu.",
+    "fix": "Görünür mesajlara tırmanış, düşüş, yürüyüş ve kısa hareket dizileri eklendi. Kaydırma konumu, otomatik uyku, sürükleme ve ikili hareketler denendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek telefon ve Windows WebView2 içinde denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekrandaki Katıl düğmesinin boy farkı sürüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Test makinesinde her iki görünümde açılış süresi 1,8 saniyeyi geçti."
+   }
+  ]
+ },
+ {
   "at": "2026-12-26T17:55:00+03:00",
   "change": "Toplantı · Her yerden hızlı mesaj: Windows uygulamasında bir tuşa bas, kişiyi yaz, mesajını yaz, Enter",
   "scores": {

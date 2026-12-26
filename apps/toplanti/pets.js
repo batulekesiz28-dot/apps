@@ -533,7 +533,17 @@ const Pets=(()=>{
     }
     return{x0,x1,y,ok:x1-x0>48&&y>40&&y<innerHeight+40}}
   function scope(){const f=$('.ch-list');if(f&&f.offsetParent){const c=(typeof Chat!=='undefined'&&Chat.cur)||'';return{sc:'chat',code:c}}if($('.hm-x')?.offsetParent||$('.sb-acts')?.offsetParent||$('.sb-bn')?.offsetParent)return{sc:'home'};return null}
-  const showing=(p,s)=>s&&p.sc===s.sc&&(p.sc==='home'||p.code==='*'||p.code===s.code);
+  const showing=(p,s)=>s&&(p.sc==='home'?s.sc==='home'||!p.homeOnly:s.sc==='chat'&&(p.code==='*'||p.code===s.code));
+  /* Ana menüdeki yerini koru. Sadece elle taşındığı sohbetleri hatırla. */
+  function spot(p,s){
+    if(p.sc!=='home'||s.sc!=='chat')return p;
+    return p.places?.find(o=>o.code===s.code)||{code:s.code,pk:'cf',fx:p.fx}
+  }
+  function remember(p,o){
+    if(o!==p&&o.code)p.places=[o,...(p.places||[]).filter(v=>v.code!==o.code)].slice(0,40)
+  }
+  function followLabel(p){return p.homeOnly?'Sohbetlerde de göster':'Sadece ana ekranda göster'}
+  function follow(p){p.homeOnly=!p.homeOnly;if(p.homeOnly)delete p.groups;save();kick()}
   /* ── sahne ── */
   const CW=150,CH=124,AX=75,AY=108;/* tuval birimi; karakter yer noktası (AX,AY) */
   const KS=()=>innerWidth<=640?.86:1.05;
@@ -559,9 +569,9 @@ const Pets=(()=>{
   /* ── etkinlikler: adım listeleri ── */
   const H=(pose,d,a,o)=>({k:'h',pose,d,a,...o});
   const WAKE=()=>[H('lie',2700,'wake',{rs:.5}),H('sit',1700,null,{rs:.42}),H('sit',1900,'yawn'),H('stand',1900,'stretch',{rs:.55}),H('stand',1300,'groggy'),H('stand',1600,'look')];
-  function others(p){return L.filter(q=>q!==p&&q.sc===p.sc&&q.pk===p.pk&&(p.sc==='home'||q.code===p.code)).map(q=>q.fx)}
+  function others(p){return [...LIVE.values()].filter(n=>n.el.dataset.mk!==p.id&&!n.el.hidden&&n.loc?.pk===LIVE.get(p.id)?.loc?.pk).map(n=>n.loc.fx)}
   /* yürüme hedefi: çoğunlukla baktığı yöne devam, en az mesafe, başka karakterin dibine değil */
-  function target(p,n,span,m,min,max,from=p.fx??.5){const lo=m/span,hi=1-m/span;if(hi<=lo)return .5;const ot=others(p);let best=null;
+  function target(p,n,span,m,min,max,from=n.loc.fx??.5){const lo=m/span,hi=1-m/span;if(hi<=lo)return .5;const ot=others(p);let best=null;
     for(let i=0;i<7;i++){const dir=i<4?(R()<.72?n.face:-n.face):(i%2?1:-1)*n.face,d=(min+R()*(max-min))/span;let tx=from+dir*d;if(tx<lo||tx>hi)tx=from-dir*d;tx=clamp(tx,lo,hi);
       if(Math.abs(tx-from)*span<min*.6)continue;if(ot.every(o=>Math.abs(o-tx)*span>50)){best=tx;break}if(best==null)best=tx}
     return best??clamp(from,lo,hi)}
@@ -570,7 +580,7 @@ const Pets=(()=>{
       if(R()<.55)st.push(H('stand',900+R()*1500,R()<.6?'look':null));
       if(R()<.4)st.push({k:'walk',fx:null,min:40,max:130,sp:.8});
       st.push(H('stand',700+R()*1300,'look'));return st},
-    explore(p,n,span,m){const lo=m/span+.005,hi=1-m/span-.005;let end=n.face>0?hi:lo;if(Math.abs(end-p.fx)*span<60)end=end===hi?lo:hi;
+    explore(p,n,span,m){const lo=m/span+.005,hi=1-m/span-.005;let end=n.face>0?hi:lo;if(Math.abs(end-n.loc.fx)*span<60)end=end===hi?lo:hi;
       return[{k:'walk',fx:end,sp:1},H('stand',2700,'peer'),H('stand',1700,'look'),{k:'walk',fx:null,min:60,max:160,sp:.8},H('stand',900)]},
     observe:()=>[H('sit',1100),H('sit',6000+R()*9000,'look')],
     loaf:()=>[H('sit',1200),H('loaf',8000+R()*8000,'rest',{rs:.55}),H('sit',1500,null,{rs:.6})],
@@ -586,7 +596,7 @@ const Pets=(()=>{
     play:()=>[H('stand',700,'spot'),H('stand',2600,'watch'),H('stand',1500,'pounce'),H('stand',1200,'happy'),H('stand',1400,'look')],
     sleep(p,n,span,m){const lo=m/span,hi=1-m/span,ot=others(p);let fx=target(p,n,span,m,30,110);
       /* rahat yer: kenara yakın ve başkalarından uzak olanı seç */
-      for(const c of [lo+.02,hi-.02])if(Math.abs(c-p.fx)*span<140&&ot.every(o=>Math.abs(o-c)*span>70)&&R()<.5)fx=c;
+      for(const c of [lo+.02,hi-.02])if(Math.abs(c-n.loc.fx)*span<140&&ot.every(o=>Math.abs(o-c)*span>70)&&R()<.5)fx=c;
       return[H('stand',1900,'yawn'),{k:'walk',fx,sp:.62},{k:'turn'},H('stand',650),H('sit',1900,null,{rs:.42}),...(R()<.5?[H('sit',1500,'yawn')]:[]),H('lie',2600,'settle',{rs:.3}),{k:'sleep',pose:'lie'}]}};
   /* fayda puanı (The Sims gibi): ihtiyaç ne kadar acilse o kadar ağır; son yapılan tekrar etmesin */
   function choose(p,n,span,m,rm){const e=p.e??.8,h=p.h??.3,nt=night(),narrow=span<2*m+80;
@@ -623,15 +633,15 @@ const Pets=(()=>{
     if(s.a)act(W,n,p,s,u,now,rm,span);
     if(done)finish(p,n,s,now)}
   const ACC=110,SPD=34;
-  function walk(p,n,s,span,m,dt,W,now){const r=n.r,x=p.fx*span,tx=clamp(s.fx*span,m,span-m),d=tx-x,ad=Math.abs(d);
+  function walk(p,n,s,span,m,dt,W,now){const r=n.r,x=n.loc.fx*span,tx=clamp(s.fx*span,m,span-m),d=tx-x,ad=Math.abs(d);
     if(r.sit>.28||r.lie>.08){n.vx=0;return false}/* önce kalkar */
     const dir=d>0?1:-1;if(ad>3&&dir!==n.face){if(Math.abs(n.vx)<6)n.face=dir}
     const turned=Math.abs(r.f-n.face)<.45,k=n.k;
     const vmax=SPD*k*(s.sp||1)*(.7+.3*clamp((p.e??.8)*1.3,0,1))*(now<n.grog?.62:1);
     const want=turned&&dir===n.face&&ad>.5?dir*Math.min(vmax,Math.sqrt(2*ACC*k*.8*ad)):0,a=ACC*k*dt;n.vx+=clamp(want-n.vx,-a,a);
-    p.fx=clamp((x+n.vx*dt)/span,m/span,1-m/span);
+    n.loc.fx=clamp((x+n.vx*dt)/span,m/span,1-m/span);
     if(ad<1.5&&Math.abs(n.vx)<12){n.vx=0;return true}
-    if((p.fx<=m/span+1e-4&&n.vx<0)||(p.fx>=1-m/span-1e-4&&n.vx>0)){n.vx=0;return true}
+    if((n.loc.fx<=m/span+1e-4&&n.vx<0)||(n.loc.fx>=1-m/span-1e-4&&n.vx>0)){n.vx=0;return true}
     return false}
   function pose(W,ps){if(ps==='sit')W.sit=1;else if(ps==='lie'){W.sit=1;W.lie=1;W.hy=3.6;W.aN=W.aF=2.45;W.tw=.15}else if(ps==='loaf'){W.sit=1;W.lie=.93;W.hy=2;W.aN=W.aF=2.35;W.eye=.72}}
   function sleepW(W,n){W.eye=0;W.hy=4.6;W.tilt+=.1*n.face;W.ear=.75;W.tw=.05;W.mo=.1;W.blush=.35}
@@ -660,8 +670,8 @@ const Pets=(()=>{
       case 'spot':W.ear=-.6;W.brow=.8;W.eye=1.15;W.mo=.2;break;
       case 'watch':W.crouch=.35;W.tw=.9;W.ear=-.5;W.eye=Math.max(W.eye,1.05);break;
       case 'pounce':{if(u<.42){W.crouch=1;W.sw=Math.sin(t*26)*.22;W.ear=-.7}
-        else if(u<.78){const v=(u-.42)/.36,b=n.bf;if(s.x0==null){s.x0=p.fx;const bx=b?((b.x-n.x)/span):fd*.05;s.x1=clamp(p.fx+clamp(bx,-50/span,50/span),.02,.98)}
-          W.jy=Math.sin(v*Math.PI)*20;W.as=.3;W.aN=W.aF=2.5;W.st=.3;W.ear=-.8;p.fx=lerp(s.x0,s.x1,ease(v));if(v>.4&&b&&!b.gone)b.gone=now}
+        else if(u<.78){const v=(u-.42)/.36,b=n.bf;if(s.x0==null){s.x0=n.loc.fx;const bx=b?((b.x-n.x)/span):fd*.05;s.x1=clamp(n.loc.fx+clamp(bx,-50/span,50/span),.02,.98)}
+          W.jy=Math.sin(v*Math.PI)*20;W.as=.3;W.aN=W.aF=2.5;W.st=.3;W.ear=-.8;n.loc.fx=lerp(s.x0,s.x1,ease(v));if(v>.4&&b&&!b.gone)b.gone=now}
         else{if(!s.landed){s.landed=1;n.r.sq=.8;dust(n,4)}W.crouch=.5*(1-(u-.78)/.22)}break}
       case 'wave':{const b=bell(u,.14,.8);W.aN=lerp(W.aN,2.35+Math.sin(t*15)*.34,b);W.as=.95*b;W.hap=b>.3?1:0;W.mo=.35*b;W.blush=.6;W.tw=1;W.ear=-.3;break}
       case 'dance':{const bt=t*7.2,b=bell(u,.08,.92);if(!rm)W.jy=Math.max(W.jy,Math.abs(Math.sin(bt))*3.4*b);W.tilt+=Math.sin(bt/2)*.13*b;W.aN=lerp(W.aN,1.5+Math.sin(bt)*.95,b);W.aF=lerp(W.aF,1.5-Math.sin(bt)*.95,b);
@@ -738,7 +748,7 @@ const Pets=(()=>{
       await loadingMini;loadingMini=null
     }
     if(!minis&&window.MiniCast){
-      minis=MiniCast.attach({ensure,save,edit:p=>editor({p}),remove:p=>{L=L.filter(x=>x!==p);save()},RM,perches,line,esc,kick});
+      minis=MiniCast.attach({ensure,save,spot,remember,followLabel,follow,edit:p=>editor({p}),remove:p=>{L=L.filter(x=>x!==p);save()},RM,perches,line,esc,kick});
       kick()
     }
   }
@@ -750,11 +760,16 @@ const Pets=(()=>{
     if(minis)any=minis.loop(L.filter(p=>showing(p,s)),s,t,rm);
     for(const p of L){const vis=showing(p,s)&&!hasMini(p);let n=LIVE.get(p.id);
       if(!vis){if(n){n.el.hidden=true;n.away=1}continue}
-      const pcs=LN[p.sc]||(LN[p.sc]=perches(p.sc).map(pc=>({pc,ln:line(pc)})));
-      const o=pcs.find(x=>x.pc.k===p.pk&&x.ln.ok)||pcs.find(x=>x.ln.ok);
+      n=node(p);
+      if(n.sc!==s.sc||n.code!==s.code){
+        if(n.sc)n.fall=null
+        n.sc=s.sc;n.code=s.code;n.loc=spot(p,s)
+      }
+      const pcs=LN[s.sc]||(LN[s.sc]=perches(s.sc).map(pc=>({pc,ln:line(pc)})));
+      const o=pcs.find(x=>x.pc.k===n.loc.pk&&x.ln.ok)||pcs.find(x=>x.ln.ok);
       if(!o){if(n)n.el.hidden=true;continue}
-      if(o.pc.k!==p.pk)p.pk=o.pc.k;
-      n=node(p);any=true;if(n.el.hidden){n.el.hidden=false;if(n.away){age(p);n.away=0}}
+      n.loc.pk=o.pc.k;
+      any=true;if(n.el.hidden){n.el.hidden=false;if(n.away){age(p);n.away=0}}
       size(n,k);live(p,n,o.ln,now,dt,t,rm)}
     for(const [id,n] of LIVE)if(!L.some(p=>p.id===id)){n.el.remove();LIVE.delete(id)}
     if(dirty&&now-lastSave>4000)save();
@@ -771,7 +786,7 @@ const Pets=(()=>{
     if(n.drag){dragW(n,W,t);n.doing='drag'}
     else if(n.fall){n.fall.vy+=2600*dt;n.fall.y+=n.fall.vy*dt;dragW(n,W,t);W.as=.8;W.aN=W.aF=2.2;if(n.fall.y>=ln.y)land(p,n,now)}
     else exec(p,n,span,m,now,dt,W,rm);
-    let x=ln.x0+clamp(p.fx??.5,0,1)*span;x=clamp(x,ln.x0+m,ln.x1-m);if(!n.drag)p.fx=(x-ln.x0)/span;let y=ln.y;
+    let x=ln.x0+clamp(n.loc.fx??.5,0,1)*span;x=clamp(x,ln.x0+m,ln.x1-m);if(!n.drag)n.loc.fx=(x-ln.x0)/span;let y=ln.y;
     if(n.drag){x=n.drag.x;y=n.drag.y}else if(n.fall)y=n.fall.y;
     n.x=x;n.y=y;
     overlays(p,n,now,W,rm,x,y);rig(n,W,dt,rm);gait(n,dt);
@@ -828,9 +843,9 @@ const Pets=(()=>{
   document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
   /* bırakılan yerin altındaki ilk kenara düşer */
   function drop(p,n,cx,gy){const now=performance.now(),was=n.drag?.was;n.drag=null;
-    const pcs=perches(p.sc).map(pc=>({pc,ln:line(pc)})).filter(o=>o.ln.ok&&cx>=o.ln.x0-10&&cx<=o.ln.x1+10);
+    const pcs=perches(n.sc).map(pc=>({pc,ln:line(pc)})).filter(o=>o.ln.ok&&cx>=o.ln.x0-10&&cx<=o.ln.x1+10);
     const below=pcs.filter(o=>o.ln.y>=gy-24).sort((a,b)=>a.ln.y-b.ln.y);const t=below[0]||pcs.sort((a,b)=>Math.abs(a.ln.y-gy)-Math.abs(b.ln.y-gy))[0];
-    if(t){p.pk=t.pc.k;p.fx=clamp((cx-t.ln.x0)/Math.max(1,t.ln.x1-t.ln.x0),0,1)}dirty=1;
+    if(t){n.loc.pk=t.pc.k;n.loc.fx=clamp((cx-t.ln.x0)/Math.max(1,t.ln.x1-t.ln.x0),0,1);remember(p,n.loc)}dirty=1;
     if(RM()||!t){n.fall=null;n.plan=[H('stand',600),H('stand',1500,'look')];n.doing='land';save();return}
     n.fall={y:Math.min(gy,t.ln.y),vy:0,was};save();kick()}
   function land(p,n,now){const vy=n.fall.vy,was=n.fall.was,arr=n.fall.arr;n.fall=null;n.r.sq=clamp(vy/1500,.25,1);dust(n,vy>700?6:3);n.doing='land';
@@ -854,11 +869,13 @@ const Pets=(()=>{
     const pp=Chat.pop(`<div class="ch-qa ch-qa1 ch-mm mk-m" role="menu" aria-label="${esc(p.n)}"><div class="mk-mh"><b>${esc(p.n)}</b><small>${esc(doing(p,LIVE.get(id)))}</small>
       <div class="mk-st"><span>Tokluk</span>${bar(1-(p.h??.3),'Tokluk')}<span>Enerji</span>${bar(p.e??.8,'Enerji')}<span>Keyif</span>${bar(p.m??.7,'Keyif')}</div>
       <p class="mk-hn">Kendi kendine yer, uyur, dolaşır. Dokun: sev · sürükle: taşı</p></div>
+      ${p.sc==='home'?`<button role="menuitem" data-mkm="follow">${followLabel(p)}</button>`:''}
       ${p.sc==='chat'?`<button role="menuitem" data-mkm="all">${p.code==='*'?'Sadece bu sohbette dursun':'Bütün sohbetlerde dursun'}</button>`:''}
       <button role="menuitem" data-mkm="edit">Düzenle</button><button role="menuitem" data-mkm="del">Kaldır</button></div>`,anchor,'ch-qr',true);
     pp.addEventListener('click',e=>{const b=e.target.closest('[data-mkm]');if(!b)return;const k=b.dataset.mkm;
       if(k==='del'&&!b.dataset.arm){b.dataset.arm=1;b.textContent='Emin misin? Kaldır';return}
       Chat.closePop();
+      if(k==='follow')follow(p);
       if(k==='all'){p.code=p.code==='*'?((typeof Chat!=='undefined'&&Chat.cur)||'*'):'*';save()}
       if(k==='edit')editor({p});
       if(k==='del'){L=L.filter(x=>x.id!==id);save();const nn=LIVE.get(id);if(nn){if(RM())nn.el.remove();else nn.el.animate([{opacity:1,scale:1},{opacity:0,scale:.6}],{duration:220,easing:'ease-in'}).onfinish=()=>nn.el.remove();LIVE.delete(id)}}})}
@@ -903,7 +920,7 @@ const Pets=(()=>{
         <div class="mk-sec mk-hs"><p class="mk-lb">Saç</p><div class="mk-chips" data-g="hs">${Object.entries(HS).map(([k,n])=>`<button type="button" data-mkh="${k}">${n}</button>`).join('')}</div></div>
         <div class="mk-cols"></div>
         <div class="mk-sec"><p class="mk-lb">Aksesuar</p><div class="mk-chips"><button type="button" data-mka="gl">Gözlük</button><button type="button" data-mka="ht">Şapka</button><button type="button" data-mka="sf">Atkı</button></div></div>
-        </div></div><div class="mk-go">${isNew?`<p class="mk-wh">${sc==='chat'?'Bu sohbetin yazma çubuğuna oturur. Sonra sürükleyip başka yere koyabilirsin.':'Ana ekranda bir kenara oturur. Sonra sürükleyip başka yere koyabilirsin.'}</p>`:''}<button class="btn pri" data-mke="ok">${isNew?'Ekle':'Kaydet'}</button></div></div>`;
+        </div></div><div class="mk-go">${isNew?`<p class="mk-wh">${sc==='chat'?'Bu sohbetin yazma çubuğuna oturur. Sonra sürükleyip başka yere koyabilirsin.':'Ana ekranda ve sohbetlerde yanında olur. Başkaları yalnızca paylaşımı açtığın grupta görebilir.'}</p>`:''}<button class="btn pri" data-mke="ok">${isNew?'Ekle':'Kaydet'}</button></div></div>`;
     document.body.append(bg);const pv=$('.mk-pv canvas',bg),inp=$('#mkn',bg),st=$('.mk-pst',bg);inp.value=name;
     const stopPv=preview(pv,()=>sp);
     const delay=$('[data-mini-delay]',bg),share=$('[data-mini-share]',bg);
@@ -933,7 +950,7 @@ const Pets=(()=>{
       const c=t.closest('[role=radio][data-mkc]');if(c){sp.c[c.dataset.mkc]=c.dataset.v;paint();return}
       if(t.closest('[data-mke=ok]')){const nm=(inp.value||'').trim().slice(0,16)||NAMES[sp.k][0];
         if(window.MiniCast?.valid(sp.mini)){sp.delay=+delay.value;sp.share=!!share?.checked}
-        if(p){p.s=sp;p.n=nm;if(sp.mini==null){delete p.mid;delete p.atRoom}save()}
+        if(p){p.s=sp;p.n=nm;if(sp.mini==null){delete p.mid;delete p.atRoom;delete p.groups;for(const o of p.places||[])delete o.mid}save()}
         else{if(L.length>=MAXN){st.textContent=`En çok ${MAXN} karakter olabilir; önce birini kaldır.`;return}
           const s=scope(),np={id:Math.random().toString(36).slice(2,9),n:nm,s:sp,sc:sc||(s?.sc)||'home',code:sc==='chat'?(code||s?.code||'*'):undefined,pk:'',fx:.25+R()*.5,h:.25,e:.9,m:.8,t:Date.now(),zz:0};
           if(!RM()&&sp.mini==null)ARR.add(np.id);L.push(np);save()}

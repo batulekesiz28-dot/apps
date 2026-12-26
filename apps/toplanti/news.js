@@ -10,8 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.16',d:'26 Aralık 2026',t:'Her yerden hızlı mesaj',items:[
+    {v:'2026.12.26.17',d:'26 Aralık 2026',t:'Her yerden hızlı mesaj',items:[
       ['⚡','Her yerden hızlı mesaj','Windows uygulamasında bir tuşa bas: hangi programda olursan ol küçük bir kutu açılır. “ayşe geliyorum” yaz, Enter. Tuşunu Ayarlar › Ses’ten seç.']]},
+    {v:'2026.12.26.16',d:'26 Aralık 2026',t:'Mini karakterler sohbetlere geldi',items:[
+      ['💬','Sohbetlerde de yanında','Ana ekrandaki karakterin özel mesajlara ve gruplara gelir. Mesaja bıraktığında yerini o sohbette hatırlar. Grupta paylaşımı sen açarsın.'],
+      ['🧗','Çatı Katı hareketlendi','Karakterler sıkılınca gezinir, mesajlara tırmanır, dengelerini kaybedip düşer ve toparlanır. Birini tutarak istediğin yere taşıyabilirsin.']]},
     {v:'2026.12.26.15',d:'26 Aralık 2026',t:'Sağ tık menüsü farenin yanında',items:[
       ['🖱️','Sağ tık menüsü','Sohbetin neresine sağ tıklarsan menü artık orada açılır, uzun mesajlarda da.']]},
     {v:'2026.12.26.14',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[

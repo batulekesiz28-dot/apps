@@ -178,3 +178,5 @@
 - **Toplantı Okunmayanları özetle (2026-12-26, kullanıcı: “grupta 80 mesaj birikince üç cümlede ne konuşulduğunu görürsün”):** Yalnız gruplarda, 20 ve üstü okunmamışta, sohbetin üstünde tek satır. Kendiliğinden özetlenmez: basmadan hiçbir mesaj yapay zekâya gitmez ve hangi hizmete gideceği yazar.
 
 **Toplantı Çatı Katı (2026-12-25)** Yeni mini karakterlerde piksel kenarları ve gövde bağlantısı korunur. Yüksekten düşüş, nefes alarak uyku ve mesajlara tutunma aynı görünümde çalışır. Eski Piksel ve Yumuşak karakterler yerinde kalır. Grup etkileşimi için oyuncular paylaşımı kendileri açar. Hesap adı, fotoğraf ve mesaj içeriği bu sinyalle gönderilmez.
+
+**Toplantı mini karakterleri (2026-12-26)** Ana ekrandaki karakter sohbetlere de gelir. Yalnız ana ekranda gösterme seçeneği karakter menüsündedir. Sohbette görünmek paylaşımı açmaz. Çatı Katı karakterleri boşta kendi kendine dolaşır, mesajlara tırmanır ve düşer. Kullanıcı bir mesaja bıraktığında orada kalır. Hareket azaltma ve uyku tercihlerine uyar.

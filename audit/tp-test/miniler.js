@@ -12,7 +12,7 @@ async function start(browser,u,phone){
  page.on('pageerror',e=>{errs.push(e.message);console.error(e.stack?.slice(0,250))})
  await page.addInitScript(()=>{for(const [k,v]of Object.entries({onb:2,tour:1,trailer:1,news:'2099.12.31.99',clk:'x',name:'Ben',intro:'off',theme:{v:4,p:'gece',mode:'dark',ph:'z'}}))localStorage.setItem('toplanti:'+k,JSON.stringify(v))})
  await S.attach(page,u)
- await page.goto('http://localhost:8811/apps/toplanti/#sohbet='+code)
+ await page.goto('http://localhost:8811/apps/toplanti/#sohbet='+code,{timeout:30000})
  await page.waitForSelector('.ch-list .ch-b')
  await page.waitForFunction(()=>!!window.Pets)
  await page.waitForTimeout(800)

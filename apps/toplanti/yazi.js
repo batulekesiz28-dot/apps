@@ -1,4 +1,4 @@
-/* Toplantı — ÇOK DOĞRU ALTYAZI (2026-12-26, ek 156; kullanıcı: “altyazıyı mükemmel hale getir, her dediğimi 0 hata anlasın”).
+/* Toplantı — ÇOK DOĞRU ALTYAZI (2026-12-26, ek 158; kullanıcı: “altyazıyı mükemmel hale getir, her dediğimi 0 hata anlasın”).
    Açıkken konuşma Google yerine bu bilgisayarın ekran kartında yazıya dökülür (yazi-isci.js, Whisper large-v3-turbo). Bir kez ~560 MB iner. Yalnız bilgisayar + WebGPU.
    Konuşma sessizlikten bölünür; sürerken ara ara (canlı), bitince bir kez de bütün cümle yazılır. Konuşulanlara katılanların adları + “Özel kelimeler” ipucu verilir.
    Model sessizlikte uydurur (“Altyazı M.K.”) → ses yoksa hiç sorulmaz, bilinen uydurmalar `temiz()` ile atılır.

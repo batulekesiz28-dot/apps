@@ -525,18 +525,24 @@ const Pets=(()=>{
       if(!o.length)for(const [k,sel,top,a] of [['sa','.sb-acts',1,.72],['sb','.sb-bn',1,.5],['sf','.sb-l',0,0]]){const e=$(sel);if(e&&e.offsetParent)o.push({k,el:e,top,a})}}
     else{/* yazma çubuğu; misafirin ad formu ya da kapalı grup şeridi varsa onun üstü */const f=[...document.querySelectorAll('.ch-f,.ch-nm,.ch-zz')].find(e=>e.offsetParent&&e.getBoundingClientRect().width>80);if(f)o.push({k:'cf',el:f,top:1})}
     return o}
-  function line(pc){const r=pc.el.getBoundingClientRect();const y=pc.top?r.top:Math.min(r.bottom,innerHeight)-2,x0=r.left+6+(r.width-12)*(pc.a||0);return{x0,x1:r.right-6,y,ok:r.width>60&&y>40&&y<innerHeight+40}}
+  function line(pc){const r=pc.el.getBoundingClientRect();const y=pc.top?r.top:Math.min(r.bottom,innerHeight)-2,x0=r.left+6+(r.width-12)*(pc.a||0);let x1=r.right-6;
+    /* Telefonda yeni sohbet düğmesi karakterin altında kalmasın. */
+    if(pc.k==='sb'||pc.k==='sf'||pc.k==='sa'){
+      const b=$('.sb-fab')?.getBoundingClientRect();
+      if(b?.width&&y>b.top&&y-104<b.bottom)x1=Math.min(x1,b.left-16)
+    }
+    return{x0,x1,y,ok:x1-x0>48&&y>40&&y<innerHeight+40}}
   function scope(){const f=$('.ch-list');if(f&&f.offsetParent){const c=(typeof Chat!=='undefined'&&Chat.cur)||'';return{sc:'chat',code:c}}if($('.hm-x')?.offsetParent||$('.sb-acts')?.offsetParent||$('.sb-bn')?.offsetParent)return{sc:'home'};return null}
   const showing=(p,s)=>s&&p.sc===s.sc&&(p.sc==='home'||p.code==='*'||p.code===s.code);
   /* ── sahne ── */
   const CW=150,CH=124,AX=75,AY=108;/* tuval birimi; karakter yer noktası (AX,AY) */
   const KS=()=>innerWidth<=640?.86:1.05;
   let layer=null;const LIVE=new Map(),ARR=new Set();
-  function ensure(){if(layer&&layer.isConnected)return layer;layer=document.createElement('div');layer.className='mk-l';layer.setAttribute('aria-label','Mini karakterler');document.body.append(layer);return layer}
+  function ensure(){if(layer&&layer.isConnected)return layer;layer=document.createElement('div');layer.className='mk-l';layer.dataset.nomotion='';layer.setAttribute('aria-label','Mini karakterler');document.body.append(layer);return layer}
   const RIG0={f:1,sit:0,lie:0,crouch:0,lean:0,hx:0,hy:0,tilt:0,eye:1,lx:0,ly:0,mo:0,tg:0,blush:0,hap:0,aF:.12,aN:.12,as:0,st:0,ear:0,tw:.35,sw:0,jy:0,brow:0,sq:0};
   /* yay hızları (1/sn): büyük = çabuk */
   const RT={f:6,sit:4.2,lie:3,crouch:12,lean:6,hx:6,hy:5,tilt:5,eye:13,lx:6.5,ly:6.5,mo:13,tg:10,blush:3,hap:11,aF:7,aN:7,as:7,st:5,ear:6,tw:3,sw:20,jy:24,brow:8};
-  function node(p){let n=LIVE.get(p.id);if(n&&n.el.isConnected)return n;const el=document.createElement('button');el.type='button';el.className='mk';el.dataset.mk=p.id;
+  function node(p){let n=LIVE.get(p.id);if(n&&n.el.isConnected)return n;const el=document.createElement('button');el.type='button';el.className='mk';el.dataset.nopress='';el.dataset.mk=p.id;
     const cv=document.createElement('canvas');cv.className='mk-c';cv.setAttribute('aria-hidden','true');el.append(cv);ensure().append(el);const now=performance.now();
     n={el,cv,ctx:cv.getContext('2d'),k:0,dpr:0,bw:0,bh:0,r:{...RIG0},W:{},face:R()<.5?1:-1,vx:0,ph:0,amp:0,plan:[],cur:null,hist:[],ov:null,P:[],food:null,bf:null,
       bl:{nx:now+1200+R()*3000,t0:-1,dbl:0},et:{nx:now+3000+R()*6000,t0:-1,s:1},tf:{nx:now+5000,t0:-1},drag:null,fall:null,grog:0,pokes:[],x:0,y:0,sw:0,swv:0,zT:0,cT:0,lab:0,doing:''};
@@ -718,12 +724,31 @@ const Pets=(()=>{
     b.x+=b.vx*dt+Math.sin(t*7+b.ph)*12*k*dt;b.y+=b.vy*dt+Math.cos(t*5.3+b.ph)*14*k*dt;
     b.x=clamp(b.x,n.x-66*k,n.x+66*k);b.y=clamp(b.y,n.y-(AY-6)*k,n.y-6*k)}
   /* ── kare döngüsü ── */
+  /* Çizim motorunu yalnızca kayıtlı karakter varsa veya düzenleyici açıldığında indir. */
+  let minis=null,loadingMini=null;
+  const hasMini=p=>Number.isInteger(p.s?.mini)&&p.s.mini>=0&&p.s.mini<16;
+  async function loadMini(){
+    if(minis)return;
+    if(!window.MiniCast&&window.tpMiniUrl){
+      if(!loadingMini)loadingMini=new Promise(resolve=>{
+        const script=document.createElement('script');
+        script.onload=script.onerror=()=>resolve();script.src=window.tpMiniUrl;
+        document.head.append(script)
+      });
+      await loadingMini;loadingMini=null
+    }
+    if(!minis&&window.MiniCast){
+      minis=MiniCast.attach({ensure,save,edit:p=>editor({p}),remove:p=>{L=L.filter(x=>x!==p);save()},RM,perches,line,esc,kick});
+      kick()
+    }
+  }
   let run=0,lastT=0;
   /* hub'da arkadaki sekmeyken (çerçeve gizli) çizme — telefonda boşa işlemci yiyordu; 0,7 sn'de bir bakar */
   const away0=()=>{try{const f=window.frameElement;return !!f&&(f.hidden||!f.getClientRects().length)}catch{return false}},away=()=>sade()||away0();
   /* telefonda Sade görünüm: karakterler gizli → çizme */const sade=()=>!document.documentElement.classList.contains('ph-z')&&matchMedia('(max-width:760px)').matches;
   function frame(now){run=0;if(document.hidden)return;if(away()){run=setTimeout(()=>{run=0;kick()},700);return}const rm=RM(),dt=Math.min(.05,(now-(lastT||now))/1000)||0;lastT=now;const s=scope(),k=KS(),t=now/1000;let any=false;const LN={};
-    for(const p of L){const vis=showing(p,s);let n=LIVE.get(p.id);
+    if(minis)any=minis.loop(L.filter(p=>showing(p,s)),s,t,rm);
+    for(const p of L){const vis=showing(p,s)&&!hasMini(p);let n=LIVE.get(p.id);
       if(!vis){if(n){n.el.hidden=true;n.away=1}continue}
       const pcs=LN[p.sc]||(LN[p.sc]=perches(p.sc).map(pc=>({pc,ln:line(pc)})));
       const o=pcs.find(x=>x.pc.k===p.pk&&x.ln.ok)||pcs.find(x=>x.ln.ok);
@@ -735,6 +760,11 @@ const Pets=(()=>{
     if(dirty&&now-lastSave>4000)save();
     if(any)run=rm?setTimeout(()=>frame(performance.now()),250):requestAnimationFrame(frame)}
   const kick=()=>{if(!run&&L.length&&!document.hidden){lastT=0;run=requestAnimationFrame(frame)}};
+  function moveNode(n,x,y,px){
+    const d=n.dpr||1,g=px&&!n.drag?n.pxs/d:1/d;
+    const tx=Math.round(Math.round(x/g)*g*d)/d-n.bw/2,ty=Math.round(Math.round(y/g)*g*d)/d-n.bh;
+    n.el.style.transform=`translate3d(${tx}px,${ty}px,0)`
+  }
   function live(p,n,ln,now,dt,t,rm){const k=n.k,span=Math.max(1,ln.x1-ln.x0),m=Math.min(span/2,24*k),W=n.W;Object.assign(W,RIG0);n.span=span;n.m=m;
     if(n.fall&&n.fall.y==null)n.fall.y=ln.y-150*k;
     needs(p,n,dt);
@@ -749,10 +779,7 @@ const Pets=(()=>{
     const tg=n.drag?clamp(-n.drag.v*.0016,-.75,.75):0;n.swv+=((tg-n.sw)*70-n.swv*(n.drag?7:11))*dt;n.sw+=n.swv*dt;
     if(!rm){parts(p,n,dt,now,rm);bfStep(n,dt,now,t)}else{n.P.length=0;n.bf=null}
     if(n.food&&n.food.out&&now-n.food.out>500)n.food=null;
-    hit(n);const px=PX(p.s),d=n.dpr||1;let tx=x-n.bw/2,ty=y-n.bh;
-    /* piksel kipte konum sanat pikseli ızgarasına, çizim 24 kare/sn (oyun hissi) */
-    if(px){const g=n.pxs/d;tx=Math.round(Math.round(x/g)*g*d)/d-n.bw/2;ty=Math.round(Math.round(y/g)*g*d)/d-n.bh}
-    n.el.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`;
+    hit(n);const px=PX(p.s);moveNode(n,x,y,px);
     if(!px||rm||now-(n.rt||0)>=40){n.rt=now;render(n,p,t,now,rm,ln)}
     if(now>n.lab){n.lab=now+1500;const tip=`${p.n} · ${doing(p,n)}`;if(n.el.dataset.tip!==tip){n.el.dataset.tip=tip;n.el.setAttribute('aria-label',`${p.n} (${SP[p.s.k][0].toLowerCase()}) — ${doing(p,n)}. Dokun: sev · sürükle: taşı · basılı tut ya da sağ tık: menü`)}}}
   /* bir karenin çizim girdileri (göz kırpma, kulak seğirmesi, yürüyüş, nefes) */
@@ -788,13 +815,13 @@ const Pets=(()=>{
   /* ── etkileşim ── */
   const D={id:null};
   addEventListener('pointermove',e=>{PT.x=e.clientX;PT.y=e.clientY;PT.t=performance.now()},{passive:true});
-  document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('.mk');if(!el||e.button>0)return;const n=LIVE.get(el.dataset.mk);if(!n)return;
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('.mk');if(!el||el.dataset.mini||e.button>0)return;const n=LIVE.get(el.dataset.mk);if(!n)return;
     Object.assign(D,{id:el.dataset.mk,sx:e.clientX,sy:e.clientY,mv:false,lpd:0,lx:e.clientX,lt:performance.now(),lp:setTimeout(()=>{if(!D.mv&&D.id){const id=D.id;D.id=null;D.lpd=1;menu(id,el)}},520)});
     try{el.setPointerCapture(e.pointerId)}catch{}});
   document.addEventListener('pointermove',e=>{if(!D.id)return;const n=LIVE.get(D.id),p=L.find(x=>x.id===D.id);if(!n||!p)return;
     if(!D.mv&&Math.hypot(e.clientX-D.sx,e.clientY-D.sy)<6)return;const now=performance.now();
     if(!D.mv){D.mv=true;clearTimeout(D.lp);const was=p.zz;interrupt(p,n,[],now,'drag');n.fall=null;n.drag={x:n.x,y:n.y,v:0,was};n.el.classList.add('drag');n.vx=0}
-    const g=n.drag,dtt=Math.max(1,now-D.lt)/1000,v=(e.clientX-D.lx)/dtt;g.v=lerp(g.v,v,.35);D.lx=e.clientX;D.lt=now;g.x=clamp(e.clientX,20,innerWidth-20);g.y=clamp(e.clientY+34*n.k,70*n.k,innerHeight+20)});
+    const g=n.drag,dtt=Math.max(1,now-D.lt)/1000,v=(e.clientX-D.lx)/dtt;g.v=lerp(g.v,v,.35);D.lx=e.clientX;D.lt=now;g.x=clamp(e.clientX,20,innerWidth-20);g.y=clamp(e.clientY+34*n.k,70*n.k,innerHeight+20);moveNode(n,g.x,g.y,PX(p.s))});
   const up=e=>{clearTimeout(D.lp);if(D.lpd){D.lpd=0;return}const id=D.id;D.id=null;if(!id)return;const n=LIVE.get(id),p=L.find(x=>x.id===id);if(!n||!p)return;
     if(D.mv){n.el.classList.remove('drag');drop(p,n,e.clientX,n.drag?.y??e.clientY);return}
     if(e.type==='pointercancel')return;pet(p,n)};
@@ -820,7 +847,7 @@ const Pets=(()=>{
     if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){e.preventDefault();menu(el.dataset.mk,el)}});
   /* yazarken yazma alanına bakar; mesaj gidince kulak diker, hafifçe sıçrar */
   document.addEventListener('input',e=>{if(!e.target.closest?.('.ch-f'))return;const ta=e.target.getBoundingClientRect();TY.x=ta.left+Math.min(ta.width-10,12+(e.target.value||'').split('\n').pop().length*7.5);TY.y=ta.top+14;TY.t=performance.now()},true);
-  function hopAll(){const now=performance.now();for(const p of L){const n=LIVE.get(p.id);if(!n||n.el.hidden||n.drag||n.fall)continue;if(p.zz){n.et.nx=now;continue}if(!n.ov)n.ov=R()<.35&&n.r.sit<.5&&n.r.lie<.1?{a:'cheer',t0:now,d:1400}:{a:'perk',t0:now,d:900}}}
+  function hopAll(){minis?.sent();const now=performance.now();for(const p of L){const n=LIVE.get(p.id);if(!n||n.el.hidden||n.drag||n.fall)continue;if(p.zz){n.et.nx=now;continue}if(!n.ov)n.ov=R()<.35&&n.r.sit<.5&&n.r.lie<.1?{a:'cheer',t0:now,d:1400}:{a:'perk',t0:now,d:900}}}
   /* ── menü: sadece durum + düzenle/kaldır (ihtiyaçları karakter kendisi karşılar) ── */
   function menu(id,anchor){const p=L.find(x=>x.id===id);if(!p||typeof Chat==='undefined'||!Chat.pop)return;
     const bar=(v,t)=>`<span class="mk-bar" title="${t}"><i style="--v:${Math.round(clamp(v,0,1)*100)}%"></i></span>`;
@@ -844,29 +871,51 @@ const Pets=(()=>{
       const W=n.W,s=n.cur;Object.assign(W,RIG0);pose(W,s.pose||'stand');if(s.a)act(W,n,p,s,clamp((now-s.t0)/s.d,0,1),now,rm,1);rig(n,W,dt,rm);if(!rm)parts(p,n,dt,now,rm);
       const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||156,h=cv.clientHeight||132;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
       const sc=Math.min(w/100,h/86);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+      if(window.MiniCast?.valid(sp.mini)){MiniCast.preview(c,sp.mini,now/1000,rm);return}
       const X=extras(n,p,now,now/1000,rm,null);X.sh={y:0,s:1,a:1};const draw=cc=>{drawChar(cc,sp,n.r,X);if(n.P.length)drawParts(cc,n.P,now/1000);if(n.emo)drawEmo(cc,n,now)};
       if(PX(sp))pxDraw(c,sc*dpr,w/2*dpr,(h-14)*dpr,Math.max(2,Math.round(2.9*dpr)),sp,draw,X,n.r,{});else{c.setTransform(dpr*sc,0,0,dpr*sc,w/2*dpr,(h-14)*dpr);draw(c)}};
     raf=requestAnimationFrame(step);return()=>{dead=1;cancelAnimationFrame(raf)}}
   const SW={k:['#FFE0C7','#F2C29B','#D9A27A','#B97B52','#8D5A3B','#5C3A28'],h:['#1B1424','#4A2F25','#8B5A2B','#D9A441','#F4E3B5','#E5484D','#7AA2FF','#B794FF','#E9E9EE'],
     s:['#5B8DEF','#E5484D','#3DDC84','#F5C451','#B794FF','#FF7EB6','#2C2433','#F4F1EE','#FF8A3D'],p:['#34405A','#2C2433','#6B4F3A','#5B8DEF','#8E8E99','#F4F1EE'],
     f:['#F2A65A','#F4F1EE','#8E8E99','#2C2433','#C98B55','#8B5A3C','#FFE3C2','#D9A441']};
-  function editor({p,sc,code}={}){document.querySelector('.mk-bg')?.remove();const isNew=!p;
+  async function editor({p,sc,code}={}){
+    if(!minis)await loadMini();
+    if(!minis){toast('Çatı Katı yüklenemedi. Bağlantını kontrol edip tekrar dene.');if(p&&hasMini(p))return}
+    document.querySelector('.mk-bg')?.remove();const isNew=!p;
     let sp=p?JSON.parse(JSON.stringify(p.s)):HERO(),name=p?p.n:NAMES[sp.k][Math.floor(R()*NAMES[sp.k].length)],nameT=!!p;
+    if(isNew&&minis){sp.mini=0;name='Ayaz'}
+    const codeHere=p?.code||code;
+    const shareOK=(p?.sc||sc)==='chat'&&/^[A-Z0-9]{6}$/.test(codeHere||'')&&!Chat.isLocked(codeHere);
     const bg=document.createElement('div');bg.className='sh-bg mk-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',isNew?'Mini karakter ekle':'Karakteri düzenle');
     bg.innerHTML=`<div class="sh mk-ed"><div class="sh-h"><h2>${isNew?'Mini karakter':'Karakteri düzenle'}</h2><button class="sd-x" data-mke="x" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="sh-b"><div class="mk-top"><div class="mk-pv"><canvas aria-hidden="true"></canvas></div><div class="mk-side">
         <label class="mk-lb" for="mkn">Adı</label><input id="mkn" class="in" maxlength="16" autocomplete="off">
         <label class="mk-ph btn sec"><input type="file" accept="image/*" hidden data-mke="photo">Fotoğraftan oluştur</label><p class="mk-pst" role="status" aria-live="polite"></p></div></div>
-        <div class="mk-sec"><p class="mk-lb">Görünüm</p><div class="mk-chips"><button type="button" data-mkv="px">Piksel</button><button type="button" data-mkv="vec">Yumuşak</button></div></div>
+        <div class="mk-sec"><p class="mk-lb">Görünüm</p><div class="mk-chips">${minis?'<button type="button" data-mkv="cast">Çatı Katı</button>':''}<button type="button" data-mkv="px">Piksel</button><button type="button" data-mkv="vec">Yumuşak</button></div></div>
+        <div class="mk-shelf" hidden>
+         <div class="mk-portraits" aria-label="Karakterler"></div>
+         <label class="mk-pref">Hareketsiz kalınca uyu<select class="in" data-mini-delay><option value="15">15 saniye</option><option value="30">30 saniye</option><option value="60">1 dakika</option><option value="180">3 dakika</option><option value="0">Kapalı</option></select></label>
+         ${shareOK?'<label class="mk-pref"><span>Bu grupta paylaş<small>Karakterin diğer oyunculara görünür.</small></span><input type="checkbox" data-mini-share></label>':''}
+         <p class="mk-wh">Sürükleyip bırak. Hareketler için sağ tıkla veya basılı tut.${(p?.sc||sc)==='chat'?' Mesaja bırakınca onunla birlikte kayar.':''}</p>
+        </div>
+        <div class="mk-classic">
         <div class="mk-sec"><p class="mk-lb">Tür</p><div class="mk-chips" data-g="k">${Object.entries(SP).map(([k,[n]])=>`<button type="button" data-mkk="${k}">${n}</button>`).join('')}</div></div>
         <div class="mk-sec mk-hs"><p class="mk-lb">Saç</p><div class="mk-chips" data-g="hs">${Object.entries(HS).map(([k,n])=>`<button type="button" data-mkh="${k}">${n}</button>`).join('')}</div></div>
         <div class="mk-cols"></div>
         <div class="mk-sec"><p class="mk-lb">Aksesuar</p><div class="mk-chips"><button type="button" data-mka="gl">Gözlük</button><button type="button" data-mka="ht">Şapka</button><button type="button" data-mka="sf">Atkı</button></div></div>
-        </div><div class="mk-go">${isNew?`<p class="mk-wh">${sc==='chat'?'Bu sohbetin yazma çubuğuna oturur. Sonra sürükleyip başka yere koyabilirsin.':'Ana ekranda bir kenara oturur. Sonra sürükleyip başka yere koyabilirsin.'}</p>`:''}<button class="btn pri" data-mke="ok">${isNew?'Ekle':'Kaydet'}</button></div></div>`;
+        </div></div><div class="mk-go">${isNew?`<p class="mk-wh">${sc==='chat'?'Bu sohbetin yazma çubuğuna oturur. Sonra sürükleyip başka yere koyabilirsin.':'Ana ekranda bir kenara oturur. Sonra sürükleyip başka yere koyabilirsin.'}</p>`:''}<button class="btn pri" data-mke="ok">${isNew?'Ekle':'Kaydet'}</button></div></div>`;
     document.body.append(bg);const pv=$('.mk-pv canvas',bg),inp=$('#mkn',bg),st=$('.mk-pst',bg);inp.value=name;
     const stopPv=preview(pv,()=>sp);
-    const paint=()=>{bg.querySelectorAll('[data-mkk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkk===sp.k));bg.querySelectorAll('[data-mkh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkh===sp.hs));
-      bg.querySelectorAll('[data-mkv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkv===(PX(sp)?'px':'vec')));$('[data-mka=sf]',bg).setAttribute('aria-pressed',!!sp.sf);
+    const delay=$('[data-mini-delay]',bg),share=$('[data-mini-share]',bg);
+    delay.value=String(sp.delay??60);if(share)share.checked=!!sp.share;
+    let chosen=sp.mini??0;
+    window.MiniCast?.picker($('.mk-portraits',bg),d=>{chosen=sp.mini=d.id;if(!nameT)inp.value=d.n;paint()});
+    const paint=()=>{
+      const mini=!!window.MiniCast?.valid(sp.mini);
+      $('.mk-shelf',bg).hidden=!mini;$('.mk-classic',bg).hidden=mini;
+      bg.querySelectorAll('[data-mini-id]').forEach(b=>b.setAttribute('aria-pressed',mini&&+b.dataset.miniId===sp.mini));
+      bg.querySelectorAll('[data-mkk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkk===sp.k));bg.querySelectorAll('[data-mkh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkh===sp.hs));
+      bg.querySelectorAll('[data-mkv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkv===(mini?'cast':PX(sp)?'px':'vec')));$('[data-mka=sf]',bg).setAttribute('aria-pressed',!!sp.sf);
       $('[data-mka=gl]',bg).setAttribute('aria-pressed',!!sp.gl);$('[data-mka=ht]',bg).setAttribute('aria-pressed',!!sp.ht);$('.mk-hs',bg).hidden=sp.k!=='insan';
       const parts=sp.k==='insan'?[['k','Ten','k'],['h','Saç','h'],['s','Üst','s'],['p','Alt','p']]:[['k','Tüy','f'],['h','Desen','f'],['s','Tasma','s']];if(sp.sf){if(!sp.c.f)sp.c.f='#D63B3B';parts.push(['f','Atkı','s'])}
       $('.mk-cols',bg).innerHTML=parts.map(([k,n,sw])=>`<div class="mk-sec"><p class="mk-lb">${n}</p><div class="mk-sw" role="radiogroup" aria-label="${n}">${SW[sw].map(c=>`<button type="button" role="radio" aria-checked="${c.toLowerCase()===String(sp.c[k]).toLowerCase()}" data-mkc="${k}" data-v="${c}" style="--c:${c}" aria-label="${n} ${c}"></button>`).join('')}<label class="mk-cc" style="--c:${sp.c[k]}" aria-label="${n}: kendi rengin"><input type="color" value="${sp.c[k]}" data-mkc="${k}"></label></div></div>`).join('');
@@ -878,17 +927,19 @@ const Pets=(()=>{
     bg.addEventListener('click',async e=>{const t=e.target;if(t===bg||t.closest('[data-mke=x]')){close();return}
       const k=t.closest('[data-mkk]');if(k){const was=sp.k;sp.k=k.dataset.mkk;if(was!==sp.k){const keep=sp.c.s,kf2=sp.c.f;sp.c={...DEF[sp.k],s:keep};if(kf2)sp.c.f=kf2;if(!nameT){inp.value=NAMES[sp.k][Math.floor(R()*NAMES[sp.k].length)]}}paint();return}
       const h=t.closest('[data-mkh]');if(h){sp.hs=h.dataset.mkh;paint();return}
-      const v=t.closest('[data-mkv]');if(v){sp.st=v.dataset.mkv;paint();return}
+      const v=t.closest('[data-mkv]');if(v){if(v.dataset.mkv==='cast'){$('[data-mini-id="'+chosen+'"]',bg).click();return}
+        delete sp.mini;delete sp.share;sp.st=v.dataset.mkv;paint();return}
       const a=t.closest('[data-mka]');if(a){if(a.dataset.mka==='gl')sp.gl=!sp.gl;else if(a.dataset.mka==='sf')sp.sf=!sp.sf;else sp.ht=sp.ht?'':(sp.c.s===sp.c.k?'#2C2433':mix(sp.c.s,'#000',.15));paint();return}
       const c=t.closest('[role=radio][data-mkc]');if(c){sp.c[c.dataset.mkc]=c.dataset.v;paint();return}
       if(t.closest('[data-mke=ok]')){const nm=(inp.value||'').trim().slice(0,16)||NAMES[sp.k][0];
-        if(p){p.s=sp;p.n=nm;save()}
+        if(window.MiniCast?.valid(sp.mini)){sp.delay=+delay.value;sp.share=!!share?.checked}
+        if(p){p.s=sp;p.n=nm;if(sp.mini==null){delete p.mid;delete p.atRoom}save()}
         else{if(L.length>=MAXN){st.textContent=`En çok ${MAXN} karakter olabilir; önce birini kaldır.`;return}
           const s=scope(),np={id:Math.random().toString(36).slice(2,9),n:nm,s:sp,sc:sc||(s?.sc)||'home',code:sc==='chat'?(code||s?.code||'*'):undefined,pk:'',fx:.25+R()*.5,h:.25,e:.9,m:.8,t:Date.now(),zz:0};
-          if(!RM())ARR.add(np.id);L.push(np);save()}
+          if(!RM()&&sp.mini==null)ARR.add(np.id);L.push(np);save()}
         close();kick();return}});
     bg.addEventListener('change',async e=>{const f=e.target.closest('[data-mke=photo]');if(!f||!f.files?.[0])return;st.textContent='Fotoğraf inceleniyor…';$('.mk-ph',bg).classList.add('busy');
-      try{const r=await fromPhoto(f.files[0],sp.k);sp={...sp,...r.s,c:{...sp.c,...r.s.c}};if(r.n&&!nameT){inp.value=r.n}paint();st.textContent=r.ai?'Fotoğraftaki karakter uyarlandı.':'Fotoğrafın renkleri uyarlandı. Türü ve saçı aşağıdan seçebilirsin.'}
+      try{const r=await fromPhoto(f.files[0],sp.k);delete sp.mini;delete sp.share;sp={...sp,...r.s,c:{...sp.c,...r.s.c}};if(r.n&&!nameT){inp.value=r.n}paint();st.textContent=r.ai?'Fotoğraftaki karakter uyarlandı.':'Fotoğrafın renkleri uyarlandı. Türü ve saçı aşağıdan seçebilirsin.'}
       catch(err){st.textContent='Bu fotoğraf açılamadı. Başka bir fotoğraf dene.'}
       finally{f.value='';$('.mk-ph',bg).classList.remove('busy')}});
     setTimeout(()=>inp.focus({preventScroll:true}),60)}
@@ -931,7 +982,7 @@ const Pets=(()=>{
   /* mesaj gidince kulak diker (recap.js gibi Chat.onSend sarılır) */
   if(typeof Chat!=='undefined'&&!Chat.__mk){const o=Chat.onSend;Chat.onSend=(k,m)=>{try{setTimeout(hopAll,60)}catch{}return o?.(k,m)};Chat.__mk=1}
   /* açılışta: geçen süre işlenir */
-  {const now=Date.now();L.forEach(p=>age(p,now));save();setTimeout(kick,600)}
+  {const now=Date.now();L.forEach(p=>age(p,now));save();if(L.some(hasMini))loadMini();setTimeout(kick,600)}
   /* test kancaları (Denetçi ve başsız Chrome) */
   const T={st:id=>{const n=LIVE.get(id),p=L.find(x=>x.id===id);return n&&p?{doing:n.doing,step:n.cur?(n.cur.a||n.cur.k):'',pose:n.cur?.pose||'',zz:!!p.zz,e:p.e,h:p.h,m:p.m,sit:n.r.sit,lie:n.r.lie,eye:n.r.eye,vx:n.vx,face:n.face,x:n.x,y:n.y,drag:!!n.drag,fall:!!n.fall,plan:n.plan.map(s=>s.a||s.k)}:null},
     set:(id,o)=>{const p=L.find(x=>x.id===id);if(p){Object.assign(p,o);save()}},

@@ -1,4 +1,4 @@
-/* Çok doğru altyazı işçisi (ek 156). Model OpenAI Whisper large-v3-turbo (MIT), ONNX hâli huggingface.co/onnx-community, motor Transformers.js (Apache-2.0).
+/* Çok doğru altyazı işçisi (ek 158). Model OpenAI Whisper large-v3-turbo (MIT), ONNX hâli huggingface.co/onnx-community, motor Transformers.js (Apache-2.0).
    Bu bilgisayarın ekran kartında çalışır: ses internete GİTMEZ, sadece model dosyaları bir kez iner (tarayıcı saklar).
    gelen {t:'yukle',cfg} · {t:'yaz',no,a:Float32Array 16 kHz,dil,ipucu}  → giden {t:'inen',a,b} · {t:'hazir',ms} · {t:'yazi',no,x,ms} · {t:'hata',m} */
 let model,proc,tok,Tensor,busy=Promise.resolve();const ID={};

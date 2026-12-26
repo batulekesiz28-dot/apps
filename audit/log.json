@@ -15564,6 +15564,102 @@
   ]
  },
  {
+  "at": "2026-12-26T16:50:25+03:00",
+  "change": "Toplantı'ya 16 Çatı Katı karakteri geldi. Mesajların üzerine bırak, uyurken nefes alışını izle ve grup sohbetinde karakterleri buluştur.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 98
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Karakter çizimleri ilk açılışta gereksiz yere yükleniyordu.",
+    "fix": "Çizimler kayıtlı karakter olduğunda veya düzenleyici açıldığında yükleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Mesaja oturan karakterin bir kısmı telefon ekranının dışında kalabiliyordu.",
+    "fix": "Mesajın üzerinde ve yazma alanının yanında yer ayrılıyor. Liste sondaysa son mesaj görünür kalıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ana ekrandaki karakter telefonun yeni sohbet düğmesini kapatabiliyordu.",
+    "fix": "Düğmenin bulunduğu bölüm karakterin oturabileceği alandan çıkarıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekranda Katıl düğmesinin boyu yanındakilerden biraz farklı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "İki hesaplı paylaşım, masaüstü ve telefon görünümünde test veritabanı ile denendi. Canlı sunucuda ve Windows uygulamasında henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Yayın öncesi son denetimde bilgisayarda ve telefonda açılış süresi 1,8 saniyeyi geçti. Karakteri olmayan cihazda çizim motoru düzenleyici açılana kadar yüklenmiyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T17:03:59+03:00",
+  "change": "Mini karakteri taşırken konum gecikmesi, küçülme ve arkada kalan basma efekti giderildi.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 98,
+    "after": 98
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Sürüklerken çizimin konumu bir önceki karede kalıyor ve karakter yüzde 93 boyuta küçülüyordu.",
+    "fix": "Konum her işaretçi olayında güncelleniyor. 60 hareketlik Chromium testinde olay sonundaki ortalama konum farkı yaklaşık 52 pikselden sıfıra düştü. Telefon benzetiminde mesaja bırakma ve yeniden açma geçti."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fiziksel monitör ve Windows WebView2 içindeki hareket henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekrandaki Katıl düğmesinin boy farkı sürüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Test makinesinde her iki görünümde açılış süresi yine 1,8 saniyeyi geçti."
+   }
+  ]
+ },
+ {
   "at": "2026-12-26T16:50:00+03:00",
   "change": "Toplantı · Çok daha doğru altyazı ve geç katılana “Kaçırdıklarım” özeti",
   "scores": {

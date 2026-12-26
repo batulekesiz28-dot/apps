@@ -2,7 +2,7 @@
    Biri altyazıyı açınca (durum mesajında cc) herkes KENDİ konuşmasını tarayıcının ses tanımasıyla (Chrome/Edge; Google hizmeti) yazıya döker
    ve veri kanalından gönderir {t:'cap',id,x,f}. Mikrofonu kapalı olanın konuşması yazıya dökülmez. Altyazı kutucukların altında (son 2 konuşmacı).
    Döküm (kesinleşen cümleler) SADECE bu cihazda, bellekte tutulur: yan panel “Döküm” sekmesi + görüşme bitince ekrandan aç; Kopyala / İndir (.txt) /
-   Özetle (Gemini anahtarı ai:gemini → Claude anahtarı netlestir:key → ücretsiz Pollinations). Dil toplanti:cclang. Güçlü motor yazi.js (ek 156). Global const. */
+   Özetle (Gemini anahtarı ai:gemini → Claude anahtarı netlestir:key → ücretsiz Pollinations). Dil toplanti:cclang. Güçlü motor yazi.js (ek 158). Global const. */
 const CC=(()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const LANGS=[['tr-TR','Türkçe'],['en-US','English']];
@@ -15,7 +15,7 @@ const CC=(()=>{
   const sendAll=m=>{const s=JSON.stringify(m);P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(s)}catch{}})};
   const need=()=>ST.want||[...P.values()].some(p=>p.st.cc);
   /* kim yazıya dökülmeli: görüşmedeyim + biri altyazı istiyor + mikrofonum açık */
-  /* 2026-12-26 (ek 156): “Çok doğru altyazı” (yazi.js) hazırsa Google hiç kullanılmaz; hazır olana kadar Google sürer. Konuşmasını kendisi yazamayan cihazı
+  /* 2026-12-26 (ek 158): “Çok doğru altyazı” (yazi.js) hazırsa Google hiç kullanılmaz; hazır olana kadar Google sürer. Konuşmasını kendisi yazamayan cihazı
      (telefon uygulaması, bilgisayar uygulaması: st.ct===0) altyazıyı açan ve modeli hazır olan bilgisayar kendi ekranı için yazar. */
   const can=()=>Yazi.hazir||!!SR&&ST.err<6;
   function sync(){const w=C.in&&need(),k=w&&L.micOn&&!!L.raw&&!Soz.fis /* fısıldarken yazıya dökülmez: altyazı herkese gider */,n=k&&!Yazi.hazir&&!!SR&&ST.err<6;

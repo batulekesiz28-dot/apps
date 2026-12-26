@@ -177,6 +177,7 @@
       if(D.expect(m,'Yenilikler’e basınca pencere açılmıyor','',b)){scan(D,true);await D.closeAll();D.expect(!D.modal(),'Yenilikler penceresi kapanmıyor','',m)}}},
     {ad:'Mini karakter',run:async D=>{await D.go('');await D.closeAll();if(!D.expect(D.win.Pets,'Mini karakterler yüklenmedi','pets.js yok.'))return;D.win.Pets.create('home');
       const ed=await until(()=>D.vis(D.q('.mk-bg'))&&D.q('.mk-bg'),2000);if(!D.expect(ed,'Mini karakter penceresi açılmadı'))return;scan(D,true);
+      D.expect(D.win.document.querySelectorAll('[data-mini-id]').length===16,'Çatı Katı karakterleri eksik');await D.click(D.q('[data-mini-id="2"]'),{wait:120});await D.click(D.q('[data-mkv=px]'),{wait:120});
       for(const k of ['insan','kopek','kedi']){const c=D.q(`[data-mkk=${k}]`);if(c)await D.click(c,{wait:120})}const pv=D.q('.mk-pv canvas');D.expect(pv&&pv.width>0,'Karakter önizlemesi çizilmedi','',pv);
       await D.click(D.q('[data-mke=ok]'),{wait:500});const el=await until(()=>{const e=D.q('.mk');return e&&!e.hidden&&e},3000);if(!D.expect(el,'Eklenen karakter ana ekranda görünmüyor','Oturacak kenar bulunamadı.'))return;
       const r=el.getBoundingClientRect();if(r.right<0||r.left>D.win.innerWidth||r.bottom<0||r.top>D.win.innerHeight)D.add('ekrandisi','e','Mini karakter ekran dışında','',el);scan(D,false);

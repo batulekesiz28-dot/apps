@@ -10,11 +10,19 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.12',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[
+    {v:'2026.12.26.14',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[
       ['🎯','Çok doğru altyazı','Bilgisayarda Ayarlar › Altyazı’dan aç. Bir kez 560 MB iner; sonra sesin bilgisayarından çıkmadan yazıya dökülür.'],
       ['🏷️','Özel kelimeler','Arkadaşlarının adları kendiliğinden tanınır; oyun adı gibi kelimeleri sen eklersin.'],
       ['📝','Kaçırdıklarım','Altyazı açıkken geç katılan, o ana kadar konuşulanların özetini alır.'],
       ['🎙️','Altyazı düzeltmeleri','Artık seçtiğin mikrofonu dinliyor; susup yeniden başlayınca söz kaybolmuyor.']]},
+    {v:'2026.12.26.13',d:'26 Aralık 2026',t:'Mini karakterleri taşıma',items:[
+      'Karakteri tutunca boyu değişmez ve tuttuğun yerde iz kalmaz. Sürüklerken fareyi ya da parmağını doğrudan takip eder.'
+    ]},
+    {v:'2026.12.26.12',d:'26 Aralık 2026',t:'Çatı Katı karakterleri',items:[
+      'Mini karakter menüsünde 16 yeni piksel karakter var. Birini seçip bir mesajın üzerine bırak. Sohbeti kaydırdığında karakter de mesajla ilerler.',
+      'Yüksekten bırakırsan düşüp toparlanır. Hareketsiz kalınca esner, uzanır ve uyur. Dokunarak uyandırabilirsin.',
+      'Bir grup sohbetinde iki kişi de paylaşımı açınca karakterleriniz buluşabilir. Birini diğerinin üzerine bırakarak sarılın. Diğer hareketler için sağ tıkla veya basılı tut.'
+    ]},
     {v:'2026.12.26.11',d:'26 Aralık 2026',t:'Odan görünmesin, kapı kilitlensin',items:[
       ['🖼️','Kameranın arka planı','Arkandaki oda bulanık olur ya da yerine bir resim gelir. İstersen kendi resmini koy. Görüşme öncesi ekranda resim düğmesinden, görüşmedeyken Diğer › Kamera arka planı’ndan, her zaman da Ayarlar › Görüntü’den. Görüntün bu cihazda işlenir.'],
       ['💡','Loş odayı aydınlat','Oda karanlıksa yüzün daha aydınlık görünür. Ayarlar › Görüntü.'],

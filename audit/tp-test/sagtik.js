@@ -1,0 +1,10 @@
+/* Sağ tık menüsü farenin yanında açılıyor mu (boş sohbet, uzun mesaj, ekran kenarları, ana ekran). node sagtik.js */
+const {setup}=require('./h.js'),path=require('path'),os=require('os');let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log(c?'✓':'✗ HATA',t)};
+(async()=>{const{b,p}=await setup({width:1280,height:800});await p.evaluate(()=>{location.hash='sohbet=ABCDEF'});await p.waitForTimeout(1800);
+ const m=async(x,y)=>{await p.keyboard.press('Escape');await p.evaluate(()=>Chat.closePop());await p.mouse.click(x,y,{button:'right'});await p.waitForTimeout(400);return p.evaluate(([x,y])=>{const e=document.querySelector('.ch-pop');if(!e)return null;const r=e.getBoundingClientRect();return{u:Math.round(Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom))),ic:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,n:e.className}},[x,y])};
+ const L=await p.evaluate(()=>{const r=document.querySelector('.ch-list').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]});
+ for(const[ad,x,y]of[['ortada',(L[0]+L[2])/2,300],['üstte',L[0]+60,L[1]+30],['sağ kenar',L[2]-14,350],['altta',(L[0]+L[2])/2,L[3]-20]]){const r=await m(x,y);ok(r&&r.u<=6&&r.ic,'sohbet '+ad+' '+JSON.stringify(r));if(ad==='ortada')await p.screenshot({path:path.join(process.env.SHOT||os.tmpdir(),'p-sagtik.png')})}
+ await p.evaluate(()=>{Chat.send('ABCDEF','kısa');Chat.send('ABCDEF',Array(45).fill('uzun bir satır').join('\n'))});await p.waitForTimeout(900);
+ const k=await p.evaluate(()=>{const r=[...document.querySelectorAll('.ch-list .ch-b')].at(-1).getBoundingClientRect();return[r.left+30,Math.max(r.top,90)+40,r.height]});const u=await m(k[0],k[1]);console.log('  uzun mesaj',k[2],JSON.stringify(u));ok(u&&u.ic&&u.u<=6,'uzun mesajda da farenin yanında');
+ await p.evaluate(()=>{location.hash=''});await p.waitForTimeout(1200);const h=await m(1240,760);ok(h&&h.u<=6&&h.ic,'ana ekran köşesi '+JSON.stringify(h));
+ ok(!p.errs.length,'sayfa hatası yok '+p.errs.join('|'));await b.close();console.log(bad?bad+' HATA':'hepsi tamam');process.exit(bad?1:0)})().catch(e=>{console.log('✗ HATA',e.message);process.exit(1)});

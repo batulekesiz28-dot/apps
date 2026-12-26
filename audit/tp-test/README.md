@@ -11,6 +11,7 @@
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
 - `node atis-uzun.js` — Ekrana at: 40 sn'lik klip iki ekranda da 30 sn oynar, 35 MB dosya gider (~45 sn sürer).
+- `node sagtik.js` — sağ tık menüsü farenin yanında mı.
 - `node altyazi.js [tel]` — altyazı: seçili mikrofon, kaybolmayan söz, geç katılana özet (sahte tanıma).
 - `YZ=<klasör> node altyazi-ses.js` — çok doğru altyazı gerçek ses ve gerçek modelle; klasör yoksa atlanır.
 - `node ozet.js [tel]` — kim ne kadar konuştu: süre hesabı, gerçek seste ölçüm, bitiş ekranı ve pencere.

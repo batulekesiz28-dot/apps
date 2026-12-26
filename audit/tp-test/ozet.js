@@ -1,0 +1,20 @@
+/* Kim ne kadar konuştu: hesap (sahte zaman) + iki gerçek kişiyle ölçüm + bitiş ekranı, pencere. node ozet.js [tel] */
+const {two}=require('./two.js'),path=require('path'),os=require('os');const tel=process.argv.includes('tel'),O=process.env.SHOT||os.tmpdir();let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log(c?'✓':'✗ HATA',t)};
+(async()=>{const{b,pages:[A,B],join,until,st}=await two(tel?{width:390,height:780}:undefined,['Ali','Ayşe']);const cek=(p,n)=>p.screenshot({path:path.join(O,(tel?'t-oz-':'p-oz-')+n+'.png')});
+ /* hesap */
+ const h=await A.evaluate(()=>{Ozet.basla();Ozet.bitir();const S=Ozet._t(),me_=Ozet._k('me','Ali'),x=Ozet._k('n:Ayşe','Ayşe');let n=1000;const ol=(sn,a,b)=>{for(let i=0;i<sn*10;i++){n+=100;Ozet._o(n,[[me_,a],[x,b]])}};
+   ol(20,.5,0);ol(12,0,0);ol(40,0,.5);ol(1,0,0);const r1=[S.sus];ol(10,.5,.5);n+=3e5;ol(5,0,0);Ozet._o(n+100,null);return{me:me_.ms,ay:x.ms,sus:S.sus,sure:S.sure,v:Ozet.var,y:Ozet.yazi(),f:[Ozet._f(4200),Ozet._f(65e3),Ozet._f(12*60e3+5e3),Ozet._f(3700e3)].join('|')}});
+ ok(Math.abs(h.me-30600)<400&&Math.abs(h.ay-50600)<1500,'konuşma süreleri doğru '+JSON.stringify(h));ok(Math.abs(h.sus-11300)<300,'en uzun sessizlik 11 sn (uyuyan sekmenin boşluğu sayılmadı)');ok(h.y==='En çok Ayşe konuştu'&&h.v,'başlık');ok(await A.evaluate(()=>{const x=Ozet._k('n:Ayşe','Ayşe'),a=x.ms,n=Ozet._t().son||9e6;Ozet._o(n+1e6,[[x,0]]);Ozet._o(n+1e6+100,[[x,.5],[x,.5]]);return x.ms-a})===100,'aynı adlı iki kişi iki kat sayılmıyor');ok(h.f==='4 sn|1 dk 5 sn|12 dk|1 sa 1 dk','süre yazımı '+h.f);
+ /* gerçek görüşme: Ali susuyor (mikrofon kapalı), Ayşe'nin sahte mikrofonu bip'liyor */
+ await join(A);await join(B);ok(await until(async()=>(await st(A)).peers.some(p=>p.cs==='connected'&&p.dc==='open')),'bağlandı');ok(await A.evaluate(()=>Ozet._t().sure<9e3&&!Ozet.var),'yeni görüşmede sıfırdan');
+ await A.evaluate(()=>micSet(false));await A.evaluate(()=>{Ozet._t().k.clear();Ozet._t().sure=0});await A.waitForTimeout(6000);
+ const g=await A.evaluate(()=>[...Ozet._t().k.values()].map(x=>[x.id==='me'?'me':x.n,Math.round(x.ms)]));ok(g.find(x=>x[0]==='me')[1]===0&&g.find(x=>x[0]==='Ayşe')[1]>1500,'gerçek seste konuşan Ayşe, susan Ali '+JSON.stringify(g));
+ /* kısa görüşmede özet çıkmaz, uzunda çıkar */
+ await A.evaluate(()=>{const S=Ozet._t();S.sure=15*60e3;S.sus=83e3;for(const x of S.k.values())x.ms=x.id==='me'?212e3:431e3;for(const[n,m]of[['Can',96e3],['Çok uzun isimli birisi burada yazıyor',31e3]])Ozet._k('n:'+n,n,'').ms=m});
+ await B.evaluate(()=>{leave()});ok(await until(()=>A.locator('.end .oz').count(),6000),'karşı taraf çıkınca bitiş ekranında özet');await A.waitForTimeout(900);await cek(A,'bitis');
+ ok(await A.evaluate(()=>{const e=document.querySelector('.end'),r=e.querySelector('div').getBoundingClientRect(),x=e.querySelector('.row').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&x.bottom<=innerHeight&&e.querySelectorAll('.oz li').length===3}),'ekrana sığıyor, üç kişi + “Tümünü gör”');
+ await A.click('[data-oz=ac]');await A.waitForTimeout(400);ok(await A.locator('.ozs li').count()===4&&/1 dk 23 sn/.test(await A.textContent('.ozs .oz-s')),'pencerede herkes ve en uzun sessizlik');await cek(A,'pencere');await A.keyboard.press('Escape');await A.waitForTimeout(500);ok(!await A.locator('.ozs').count(),'Esc kapatıyor');
+ ok(!await B.locator('.oz').count(),'kısa görüşmede özet yok');
+ /* sohbete dönünce: haber + Özet düğmesi */
+ await A.evaluate(()=>{sessionStorage.setItem('toplanti:lastchat','sohbet=ABCDEF');C.in=true;C.t0=Date.now()-9e5;leave()});ok(await until(async()=>/En çok Ayşe konuştu/.test(await A.locator('.toast').textContent().catch(()=>'')),4000),'sohbete dönünce haberde yazıyor');await A.waitForTimeout(900);await cek(A,'haber');await A.click('.toast button');await A.waitForTimeout(300);ok(await A.locator('.ozs').count()===1,'“Özet” pencereyi açıyor');
+ const er=[A,B].flatMap(p=>p.errs).filter(e=>!/Transition was/.test(e));ok(!er.length,'sayfa hatası yok '+er.join(' | '));await b.close();console.log(bad?bad+' HATA':'hepsi tamam');process.exit(bad?1:0)})().catch(e=>{console.log('✗ HATA',e.message);process.exit(1)});

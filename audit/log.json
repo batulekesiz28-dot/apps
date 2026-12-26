@@ -15214,8 +15214,8 @@
   ]
  },
  {
-  "at": "2026-12-25T23:58:58+03:00",
-  "change": "Toplantı'ya 16 Çatı Katı karakteri geldi. Mesajların üzerine bırak, uyurken nefes alışını izle ve grup sohbetinde karakterleri buluştur.",
+  "at": "2026-12-25T23:57:00+03:00",
+  "change": "Toplantı · birlikte izlerken birine YouTube reklamı çıkınca herkes bekliyor; Premium hesabı görülebiliyor",
   "scores": {
    "Toplantı telefon": {
     "before": 100,
@@ -15224,6 +15224,356 @@
    "Toplantı bilgisayar": {
     "before": 100,
     "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Birlikte izlerken reklam çıkan kişi geride kalıyordu.",
+    "fix": "Video herkeste duruyor, reklam bitince birlikte sürüyor; istenirse beklemeden devam ediliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek YouTube reklamıyla ve Premium hesapla denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:02:00+03:00",
+  "change": "Toplantı · Görüşmede kendi görüntün artık ortada kalmıyor, altı yerden birine oturuyor; Windows’taki yüzen adaya küçük bir gizleme düğmesi geldi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "İki kişilik görüşmede kendi görüntün ekranın ortasında, karşıdakinin üstünde kalabiliyordu.",
+    "fix": "Bırakınca üstte ya da altta; solda, ortada ya da sağda duruyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Yüzen adayı görüşme sırasında gizlemek için ayarlara girmek gerekiyordu.",
+    "fix": "Adanın sağına küçük bir göz düğmesi kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gizleme düğmesi gerçek Windows uygulamasında denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:12:00+03:00",
+  "change": "Toplantı · Efektler penceresinde yalnız ses efektleri kaldı; kendiliğinden atanan tuşlar silindi; Ekrana at’ta “GIF seslerini kapat” düğmesi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Efektler penceresi ses değiştirici yüzünden kalabalıktı.",
+    "fix": "Ses değiştirici tamamen kaldırıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "1–0 tuşları kendiliğinden efektlere atanıyordu.",
+    "fix": "Hazır tuşlar silindi; tuşu yalnız sen verirsin."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana atılan GIF ve videoların sesi tek dokunuşla kapatılamıyordu.",
+    "fix": "“Kendi duyduğum” ayarının yerine “GIF seslerini kapat” düğmesi geldi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Tanıtım filminde kaldırılan ses değiştiricinin sahnesi duruyor.",
+    "fix": "Yeni filmde o sahne yok; yerine koi gölü ve gece şehri arka planları geldi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:05:26+03:00",
+  "change": "Toplantı · Ekrana at'taki F tuşları oyundayken de çalışıyor (Windows uygulaması)",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kliplere verilen tuşlar sadece Toplantı öndeyken çalışıyordu.",
+    "fix": "Windows uygulamasında F tuşları oyundayken de klibi atıyor, ekranda küçük bir yazı çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yönetici olarak açılan oyunlarda Windows tuşları engelliyor; orada çalışmaz."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:24:00+03:00",
+  "change": "Toplantı · Ekrana at videoları 30 saniyeye kadar oynuyor, dosya 50 MB olabiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekrana atılan videolar 15 saniyede kesiliyordu.",
+    "fix": "Süre 30 saniyeye, dosya sınırı 25 MB’tan 50 MB’a çıktı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:28:56+03:00",
+  "change": "Toplantı · Stüdyo ses kalktı, yerine kötü mikrofonu onaran “Sesimi düzelt” geldi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Stüdyo ses kötü mikrofonu düzeltmiyor, sadece sesi parlatıyordu.",
+    "fix": "Yerine NVIDIA'nın yapay zekâsıyla çalışan “Sesimi düzelt” geldi: cızırtı, yankı ve patlamayı giderip sesi yeniden kurar."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yavaş bilgisayarda ve telefonda çalışmaz; orada hafif gürültü temizliği devreye girer."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Gerçek kötü bir mikrofonla ve Windows uygulamasında henüz denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-25T19:04:00+03:00",
+  "change": "Toplantı: “Masam” ve “Çalışma” tasarımlarında kutular dar pencerede sohbetin ve gönder düğmesinin üstüne binmiyor.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Pencere daralınca yandaki kutular sohbeti ve gönder düğmesini kapatıyordu.",
+    "fix": "Sohbet yandaki kutunun önünde duruyor; pencere büyüyünce eski enine dönüyor."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T00:20:00+03:00",
+  "change": "Toplantı’nın fragmanı baştan yapıldı: gece vakti karanlık bir masa, bir sürü kamera açısı, yeni müzik. Ekranda açıklama yazısı yok, ekranlarda uygulamanın kendisi var.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fragmanın müziği yorucuydu, ekrandaki yazılar gereksizdi.",
+    "fix": "Müzik değişti, sert tizler yumuşatıldı, yazılar kalktı. Müzik gerçek bir müzisyenin."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Fragman düz ekran kaydı gibiydi.",
+    "fix": "Ekranlar gerçek bir odada duruyor; kamera yaklaşıyor, dönüyor, her vuruşta başka açıdan bakıyor. Araya tam bir sessizlik ve büyük bir final girdi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Yeni fragmanın ilk denemesinde masadaki ışık yansıması titriyordu.",
+    "fix": "Işık artık her karede aynı yerden geliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fragman gerçek bir telefonda ve Safari’de denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T16:13:00+03:00",
+  "change": "Toplantı · Görüşmede fısıldama ve el kaldırma; görüşmeye girince çalan kendi giriş sesin",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kalabalık görüşmede tek kişiye bir şey söylenemiyor, söz istenemiyordu.",
+    "fix": "Fısılda (basılı tut) ve sıra numaralı El kaldır eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fısıldama tuşu oyundayken çalışmıyor, Toplantı penceresi önde olmalı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T16:20:00+03:00",
+  "change": "Toplantı · Görüşme bitince kim ne kadar konuştu özeti",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Görüşme bitince sadece süre yazıyordu.",
+    "fix": "En çok konuşan, kişi başı süre ve en uzun sessizlik eklendi."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T16:38:03+03:00",
+  "change": "Toplantı’da kameranın arka planı bulanık olabiliyor ya da resimle değişiyor. Görüşmeyi başlatan kapıyı kilitleyip birini susturabiliyor. Grupta biriken mesajlar üç cümlede özetleniyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kamerada arkandaki oda herkese görünüyordu.",
+    "fix": "Ayarlar › Görüntü’de bulanık ya da resimli arka plan. Kişi ayrılamazsa görüntünün tamamı bulanık kalır."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Loş odada yüz karanlık kalıyordu.",
+    "fix": "“Loş odayı aydınlat” anahtarı eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bağlantıyı bilen herkes görüşmeye doğrudan giriyordu, kimse susturulamıyordu.",
+    "fix": "Kişiler’de “Kapıyı kilitle”, “Sustur” ve “Herkesi sustur”."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bilgisayarının saati geri olan biri sonradan girince görüşmeyi başlatan o sanılabiliyordu.",
+    "fix": "Sıra artık saate değil, kimin önce içeride olduğuna bakıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Grupta çok mesaj birikince ne konuşulduğu tek tek okunuyordu.",
+    "fix": "Üstte “Özetle” çıkıyor, üç cümlede yazıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Arka plan gerçek bir kamerada, Safari’de ve gerçek telefonda; özet de gerçek yapay zekâ hizmetiyle denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Görüşmede tek başınayken beyaz tahta açılınca “Henüz kimse yok” kutusu bazı kalemlerin üstüne geliyor. Eskiden beri var."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T16:50:25+03:00",
+  "change": "Toplantı'ya 16 Çatı Katı karakteri geldi. Mesajların üzerine bırak, uyurken nefes alışını izle ve grup sohbetinde karakterleri buluştur.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 98
    }
   },
   "items": [
@@ -15259,6 +15609,12 @@
     "sev": "info",
     "status": "open",
     "text": "İki hesaplı paylaşım, masaüstü ve telefon görünümünde test veritabanı ile denendi. Canlı sunucuda ve Windows uygulamasında henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Yayın öncesi son denetimde bilgisayarda ve telefonda açılış süresi 1,8 saniyeyi geçti. Karakteri olmayan cihazda çizim motoru düzenleyici açılana kadar yüklenmiyor."
    }
   ]
  }

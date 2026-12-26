@@ -1,10 +1,12 @@
-/* Filmi kare kare çizer: kurgu.html'i 4 tarayıcıda açar, çekimleri (CEK) gösterir, JPEG kareleri yazar.
-   node film.js [--dik] [--bas ölçü] [--son ölçü] [--her n] <çıktı klasörü>   (CEK=çekim klasörü, YAZI=Geist woff2 klasörü) */
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const a=process.argv.slice(2),al=(n,v)=>{const i=a.indexOf(n);if(i<0)return v;const x=a[i+1];a.splice(i,2);return x},dik=a.includes('--dik');if(dik)a.splice(a.indexOf('--dik'),1);
-const B=2.2505,SON=39*B+3.2,bas=+al('--bas',0),son=+al('--son',99),her=+al('--her',1),isci=+al('--isci',4),out=path.resolve(a[0]||'kareler'),CEK=process.env.CEK,YAZI=process.env.YAZI;
-(async()=>{fs.mkdirSync(out,{recursive:true});const sv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=u.startsWith('/_c/')?path.join(CEK,u.slice(4)):u.startsWith('/_f/')?path.join(YAZI,u.slice(4)):path.join(__dirname,'kurgu.html');fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('html')?'text/html':'application/octet-stream'});r.end(d)})}).listen(0);
-  const url=`http://localhost:${sv.address().port}/${dik?'?dik':''}`,l=[];for(let i=Math.round(bas*B*60);i<Math.min(SON,son*B)*60;i+=her)l.push(i);let n=0,ara=0;const t0=Date.now(),parca=Math.max(1,Math.min(30,Math.ceil(l.length/isci/3)));
-  await Promise.all(Array.from({length:isci},async()=>{const b=await chromium.launch({args:['--font-render-hinting=none','--force-color-profile=srgb']}),p=await b.newPage({viewport:{width:200,height:200}});p.on('pageerror',e=>console.log('HATA',e.message));await p.goto(url);
-    while(n<l.length){const s=n;n+=parca;for(const i of l.slice(s,s+parca)){const f=path.join(out,String(i).padStart(5,'0')+'.jpg');const[k,d]=await p.evaluate(async t=>[await kareCiz(t),await jpg()],i/60);ara+=k;fs.writeFileSync(f,Buffer.from(d,'base64'))}}await b.close()}));
-  console.log(l.length,'kare',((Date.now()-t0)/1000).toFixed(0)+' sn','ortalama ara kare',(ara/l.length).toFixed(1));process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});
+#!/usr/bin/env node
+// W=<çalışma klasörü> node film.js <çıktı klasörü> [--dik] [--olcek .5] [--ornek 10] [--kare 1.2,3.4 | --bas sn --son sn] [--kol i/n]
+// W içinde: cek/ (cekim.js), ph/ (varlik.py), yazi/ (Geist woff2), node_modules/three. Var olan kareyi atlar; --kol ile dört işlem yan yana.
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const A=process.argv.slice(2),op=k=>{const i=A.indexOf('--'+k);return i<0?null:A[i+1]},OUT=A[0],W=process.env.W||path.join(__dirname,'cikti'),YOL={'/three/':W+'/node_modules/three/','/ph/':W+'/ph/','/cek/':W+'/cek/','/yazi/':W+'/yazi/'};
+const TIP={js:'text/javascript',html:'text/html',jpg:'image/jpeg',png:'image/png',json:'application/json',gltf:'application/json'};fs.mkdirSync(OUT,{recursive:true});
+http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/sahne.html';let f=__dirname+u;for(const k in YOL)if(u.startsWith(k))f=YOL[k]+u.slice(k.length);r.setHeader('content-type',TIP[path.extname(f).slice(1)]||'application/octet-stream');fs.createReadStream(f).on('error',()=>{r.statusCode=404;r.end()}).pipe(r)}).listen(0,async function(){
+ const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver/.test(t))console.log(t.slice(0,600))});p.on('pageerror',e=>console.log('HATA',e.message));
+ await p.goto(`http://localhost:${this.address().port}/?${A.includes('--dik')?'dik&':''}olcek=${op('olcek')||1}&ornek=${op('ornek')||12}`);await p.waitForFunction('window.hazir',null,{timeout:60000});
+ let F=[];if(op('kare'))F=op('kare').split(',').map((z,i)=>[+z,'k'+String(i).padStart(3,'0')+'_'+z]);else{const[i,n]=(op('kol')||'0/1').split('/').map(Number),bl=6;for(let k=Math.round(+op('bas')*24);k<Math.round(+op('son')*24);k++)if((k/bl|0)%n==i)F.push([k/24+1e-4,String(k).padStart(5,'0')])}
+ const T0=Date.now();let n=0;for(const[z,a]of F){const f=`${OUT}/${a}.jpg`;if(!op('kare')&&fs.existsSync(f))continue;try{await p.evaluate(z=>kare(z),z)}catch(e){console.log('KARE',z,e.message.slice(0,300));process.exit(1)}fs.writeFileSync(f,Buffer.from(await p.evaluate(()=>al()),'base64'));n++}
+ console.log(n,'kare',((Date.now()-T0)/Math.max(1,n)|0)+' ms/kare');await b.close();process.exit()});

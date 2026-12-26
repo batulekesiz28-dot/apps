@@ -10,11 +10,49 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.01',d:'26 Aralık 2026',t:'Çatı Katı karakterleri',items:[
+    {v:'2026.12.26.12',d:'26 Aralık 2026',t:'Çatı Katı karakterleri',items:[
       'Mini karakter menüsünde 16 yeni piksel karakter var. Birini seçip bir mesajın üzerine bırak. Sohbeti kaydırdığında karakter de mesajla ilerler.',
       'Yüksekten bırakırsan düşüp toparlanır. Hareketsiz kalınca esner, uzanır ve uyur. Dokunarak uyandırabilirsin.',
       'Bir grup sohbetinde iki kişi de paylaşımı açınca karakterleriniz buluşabilir. Birini diğerinin üzerine bırakarak sarılın. Diğer hareketler için sağ tıkla veya basılı tut.'
     ]},
+    {v:'2026.12.26.11',d:'26 Aralık 2026',t:'Odan görünmesin, kapı kilitlensin',items:[
+      ['🖼️','Kameranın arka planı','Arkandaki oda bulanık olur ya da yerine bir resim gelir. İstersen kendi resmini koy. Görüşme öncesi ekranda resim düğmesinden, görüşmedeyken Diğer › Kamera arka planı’ndan, her zaman da Ayarlar › Görüntü’den. Görüntün bu cihazda işlenir.'],
+      ['💡','Loş odayı aydınlat','Oda karanlıksa yüzün daha aydınlık görünür. Ayarlar › Görüntü.'],
+      ['🔒','Kapıyı kilitle','Görüşmeyi başlatansan Kişiler’den kapıyı kilitle. Girmek isteyen bekler, sana sorulur: içeri al ya da reddet.'],
+      ['🔇','Sustur','Başlatan, Kişiler’den birinin ya da herkesin mikrofonunu kapatabilir. Kapatılan kişi isterse yine açar.'],
+      ['✦','Okunmayanları özetle','Bir grupta en az 20 yeni mesaj birikince üstte Özetle çıkar: ne konuşulduğunu üç cümlede okursun.']]},
+    {v:'2026.12.26.10',d:'26 Aralık 2026',t:'🗣️ Kim ne kadar konuştu?',items:[
+      ['🗣️','Görüşme özeti','Görüşme bitince en çok konuşanı, herkesin süresini ve en uzun sessizliği görürsün.'],
+      ['🔒','Kayıt yok','Sadece ses yüksekliğine bakılır; hesap senin cihazında yapılır, hiçbir yere gönderilmez.']]},
+    {v:'2026.12.26.09',d:'26 Aralık 2026',t:'🤫 Fısılda, el kaldır, giriş sesin',items:[
+      ['🤫','Fısılda','Üç kişi ve üstünde: Kişiler’de birinin “Fısılda” düğmesini basılı tut, seni sadece o duyar. İstersen Ayarlar › Ses’ten bir tuş seç.'],
+      ['✋','El kaldır','Söz istediğini herkes görür, sıra numarası kutucuklarda yazar.'],
+      ['👋','Giriş sesin','Ayarlar › Ses’ten seç ya da kendi sesini ekle; görüşmeye girince herkes duyar (en çok 3 saniye).']]},
+    {v:'2026.12.26.08',d:'26 Aralık 2026',t:'🎬 Yeni fragman: bu kez gerçekten film gibi',items:[
+      ['🌃','Karanlık bir oda, bir telefon','Gece yarısı mesaj geliyor, sonra herkes ekranda. Kamera masanın üstünde dolaşıyor, ekranlara yaklaşıyor, her vuruşta başka bir açıdan bakıyor. Ekranlardaki her şey uygulamanın kendisi.'],
+      ['🎼','Müzik ve sesler baştan','Gürültü büyüyor, tek tıkla susuyor, sonra film patlıyor. Ekranda açıklama yazısı yok.'],
+      ['▶️','Nereden izlerim','Ana ekrandaki “Fragman” düğmesinden. Telefonda dik sürüm açılıyor.']]},
+    {v:'2026.12.26.07',d:'26 Aralık 2026',t:'🧩 Kutular sohbetin üstüne binmiyor',items:[
+      ['↔️','Pencere daralınca yer açılıyor','“Masam” ve “Çalışma” gibi tasarımlarda sohbet, yandaki hava, takvim ve yapılacaklar kutularının önünde duruyor. Gönder düğmesi hep açıkta.'],
+    ]},
+    {v:'2026.12.26.06',d:'26 Aralık 2026',t:'✨ Sesimi düzelt',items:[
+      ['🎙️','Kötü mikrofon derdi bitti','Ayarlar › Ses › “Sesimi düzelt”i aç: cızırtı, uğultu, yankı ve patlama gider, sesin net çıkar. Görüşmede alttaki ✨ düğmesiyle de açılır.'],
+      ['🖥️','Bilgisayarında çalışır','Onarımı NVIDIA’nın yapay zekâsı yapar, sesin başka yere gitmez. Yavaş bilgisayarda kendiliğinden hafif temizliğe geçer. “Stüdyo ses”in yerine geldi.']]},
+    {v:'2026.12.26.05',d:'26 Aralık 2026',t:'🎬 Ekrana at: 30 saniye',items:[
+      ['⏱️','Daha uzun klipler','Ekrana attığın videolar artık 30 saniyeye kadar oynuyor (eskiden 15). Dosya da 50 MB olabiliyor.']]},
+    {v:'2026.12.26.04',d:'26 Aralık 2026',t:'🎮 Ekrana at: oyundayken de',items:[
+      ['🎮','F tuşları her yerden','Windows uygulamasında bir klibe F tuşu verirsen oyundayken ya da başka penceredeyken de çalışır. Ekranda küçük bir “atıldı” yazısı çıkar.'],
+      ['⌨️','Harf ve rakamlar','Oyunda sürekli bastığın için onlar sadece Toplantı öndeyken çalışır.']]},
+    {v:'2026.12.26.03',d:'26 Aralık 2026',t:'🧹 Efektler sadeleşti',items:[
+      ['🎵','Yalnız ses efektleri','Efektler penceresinde sadece ses düğmeleri kaldı; ses değiştirici kaldırıldı.'],
+      ['⌨️','Kendiliğinden tuş yok','Hazır gelen 1–0 tuşları silindi. Tuşu artık sadece sen “Tuş ata” ile verirsin.'],
+      ['🔇','GIF seslerini kapat','Ekrana at panelinde tek dokunuşla atılan GIF ve videoların sesi sende kapanır; görüşme sesi etkilenmez.']]},
+    {v:'2026.12.26.02',d:'26 Aralık 2026',t:'📐 Kendi görüntün köşesinde durur',items:[
+      ['🎥','Altı yer','İki kişilik görüşmede kendi görüntün artık ortada kalmıyor. Sürükleyip bırakınca en yakın yere oturuyor: üstte ya da altta; solda, ortada ya da sağda. Çerçeve nereye oturacağını gösteriyor.'],
+      ['🏝️','Adayı gizle','Windows uygulamasında yüzen adanın üstüne gel, sağdaki küçük göz simgesine bas. O görüşme boyunca görünmez, sonraki görüşmede geri gelir.']]},
+    {v:'2026.12.26.01',d:'26 Aralık 2026',t:'🍿 Reklam gelince beklenir',items:[
+      ['⏳','Kimse geride kalmıyor','Birlikte izlerken birine YouTube reklamı çıkarsa video diğerlerinde de durur, reklam bitince hep birlikte sürer. İstersen “Beklemeden devam et”.'],
+      ['⭐','Premium hesabını görebiliyor','YouTube artık normal oynatıcısıyla açılıyor. Tarayıcında Premium hesabın açıksa reklamsız izleyebilirsin.']]},
     {v:'2026.12.25.13',d:'25 Aralık 2026',t:'⌨️ Ekrana at: tuş atama',items:[
       ['⌨️','Kliplerine tuş ver','Ekrana at panelinde “Tuş ata”ya bas, klibi seç, tuşuna bas. Görüşmede o tuşa basınca klip herkesin ekranına gider; panel açık olmasa da olur.'],
       ['❤️','Favori videoların burada','Favori videolar’a eklediğin video dosyaları da panelde çıkıyor, onlara da tuş verebilirsin.']]},

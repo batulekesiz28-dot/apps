@@ -23,7 +23,8 @@
 /* sohbet penceresi: sadece sohbet açıkken; ana sayfa ve ayarlar eskisi gibi boydan boya */
 @media (min-width:761px){
   #app>.shell>.dz-yr{grid-area:6/6/7/7;position:absolute;inset:0;pointer-events:none}
-  html[data-dzn][data-dz-pw] #app>.shell>.pane:has(>.ch-host):not(#a){position:absolute;z-index:3;grid-area:6/6/7/7;margin:0;width:min(var(--dzww),calc(100% - 28px));height:min(var(--dzwh),calc(100% - 28px));left:calc(14px + (100% - 28px)*var(--dzwx));top:calc(14px + (100% - 28px)*var(--dzwy));translate:calc(var(--dzwx)*-100%) calc(var(--dzwy)*-100%);border-radius:max(var(--dzr),8px);overflow:clip;box-shadow:0 26px 60px -24px rgba(0,0,0,.6)}
+  html[data-dzn][data-dz-pw] #app>.shell>.pane:has(>.ch-host):not(#a){position:absolute;z-index:3;grid-area:6/6/7/7;margin:0;width:min(var(--dzww),var(--dzwm,100vw),calc(100% - 28px));height:min(var(--dzwh),calc(100% - 28px));left:calc(14px + (100% - 28px)*var(--dzwx));top:calc(14px + (100% - 28px)*var(--dzwy));translate:calc(var(--dzwx)*-100%) calc(var(--dzwy)*-100%);border-radius:max(var(--dzr),8px);overflow:clip;box-shadow:0 26px 60px -24px rgba(0,0,0,.6)}
+  html[data-dz-dar] .shell>.pane>.ch-host :is(.ch-f>.ch-eb:not(.ch-plus,[data-tb=emoji]),.ch-hd>.ch-hb:is([data-tbh=bg],[data-tbh=media],.ch-cbg,.ch-mdb)){display:none!important} /* widget'tan kalan yer dar: gerisi + ve ⋯ menülerinde */
   html[data-dz-pw] #app>.shell>.pane:has(>.ch-host)::before{content:"";display:block!important;position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:color-mix(in srgb,var(--pk) 86%,transparent);box-shadow:inset 0 0 0 1px var(--line2)}
   html[data-dz-pw][data-dz-sf=cam] #app>.shell>.pane:has(>.ch-host)::before{background:color-mix(in srgb,var(--pk) 52%,transparent)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5)}
   html[data-dz-pw][data-dz-sf=dolu] #app>.shell>.pane:has(>.ch-host)::before{background:var(--pk)!important}

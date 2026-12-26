@@ -15,7 +15,7 @@ Kaynaklar: ürünlerin 2026 sürüm notları, Discord'un yıl sonu özeti ve G2/
 - **Kayıt:** yerel kayıt, bulut yok; gizlilik açısından daha iyi.
 - **Birlikte izleme:** Discord Activities ve Teams Together mode'a benzer.
 - **Oyunlar:** mini oyunlar ve arena (Discord Activities'e benzer).
-- **Ses değiştirici ve efektler:** ses değiştirici, ses efektleri (Discord Soundboard'a benzer).
+- **Ses efektleri:** hazır ve kendi eklediğin sesler (Discord Soundboard'a benzer).
 - **Ekrana çizim:** ekrana çizim yapılabilir (Teams'in 2026'da eklediği "paylaşılan pencerede birlikte not alma" özelliğine benzer).
 - **Uzaktan kontrol:** Zoom ve Teams'te var, Discord ve Meet'te yok.
 - **Oyun algılama:** oynanan oyun otomatik algılanır (Discord Rich Presence'a benzer).
@@ -42,7 +42,7 @@ Her öğede ⭐ sayısı ne kadar sevildiğini / ne kadar istendiğini, **İş**
    - Kimde: Discord, Teams, WhatsApp.
    - Sevilme: ⭐⭐⭐⭐⭐. En sık istenen sohbet özelliği.
    - İş: küçük, ama Firestore kuralı değişmeli. Şu an kural sadece `re` (tepki) alanının güncellenmesine izin veriyor; `t` + `ed` alanına sahibin güncellemesine izin verilmeli.
-3. **El kaldır ✋ (görüşmede)**
+3. **El kaldır ✋ (görüşmede)** — YAPILDI (2026-12-26)
    - Kimde: Teams, Meet, Zoom.
    - Sevilme: ⭐⭐⭐⭐. Kalabalık toplantıda sıra verir.
    - İş: küçük. Veri kanalına `{t:'hand'}` gider, kutucukta rozet görünür, sıra numarası verilir.

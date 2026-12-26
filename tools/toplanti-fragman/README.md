@@ -1,8 +1,8 @@
 # Tanıtım filmi
 
-`apps/toplanti/fragman.mp4` (yatay 1920×1080, 60 kare/sn) ve `fragman-dik.mp4` (telefon, 1080×1350) buradan üretilir. Oynatıcı `apps/toplanti/trailer.js`.
+`apps/toplanti/fragman.mp4` (yatay 1920×1080, siyah bantlı) ve `fragman-dik.mp4` (telefon, 1080×1350) buradan üretilir, 24 kare/sn. Oynatıcı `apps/toplanti/trailer.js`.
 
-**Film (91 sn):** uygulamanın kendi ekranı, baştan sona gerçek kayıt; bu uygulamaya özgü özellikler önde. Mesajların üstünde biriken kar, fareyle süpürme → yağmur → kara delik → görüntülü arama → ekran paylaşımı ve üstüne çizim → ekrana at → birlikte film, canlı altyazı → sohbette oyun → gürültü engelleme (korna duyulur, sonra susar) → ses değiştirici → tahta → sohbetin üstüne çizim → anket, plan → geçici sohbet → yanan mesaj → arka plan seçici → müzik dönünce arka planlar vuruşta değişir → kendi arayüzün → fener (LUMEN). Ekranda aynı anda tek kısa cümle; o an görünen özelliğin adı, slogan değil.
+**Film (96 sn):** sinema fragmanı. Gece, karanlık bir masa; telefon titrer, arama gelir, herkes ekranda. Kar → kara delik → yanan mesaj → yağmur → ekran paylaşımı → hızlanan planlar → gürültü büyür, tek tıkla sessizlik (“Duyuyor musunuz?”) → patlama → kısa nefes → son yükseliş → fener (LUMEN) → ördek → eser sahipleri. Ekranlardaki görüntü uygulamanın gerçek kaydıdır; oda 3B, ışığı ekranlar verir. Açıklama yazısı yoktur.
 
 ## Adımlar
 
@@ -15,16 +15,19 @@
    - `oyun/0001–0540.jpg` (paylaşılan ekrandaki oyun, hub'ın Asfalt'ı): sunucu 8811 açıkken `node asfalt.js W/kam/oyun_t 0 660`, 100. kareden sonrası alınır.
 2. **Uygulama çekimleri** — `cekim.js` gerçek uygulamayı sahte Firestore ile açar ve saati kare kare ilerletir (60 kare/sn, hiç takılma yok). Sahneler `sahneler.js`.
    `python3 -m http.server 8811` (depo kökü) · `KAM=W/kam node cekim.js hepsi W/cek`. Parçalamak için `ZEMIN=koi,retro` / `TASARIM=Neon`. Hızlı bakış: `KABA=30`.
-3. **Kurgu** — `CEK=W/cek YAZI=<Geist woff2 klasörü> node film.js [--dik] [--bas ölçü] [--son ölçü] [--her n] W/kare`. Zaman çizelgesi `kurgu.html` (birim ölçü; kesmeler vuruşta; hızlı kamerada gerçek hareket bulanıklığı). Geist: npm `geist` paketi.
-   Çekimde bir panel bir-iki kare boş boyanırsa: `python onar.py W/cek/vox x0 y0 x1 y1`.
-4. **Ses** — `python konusma.py W/konus` (sokak gürültüsü + konuşma) → `node sesisle.js W/konus` (uygulamanın kendi gürültü engellemesi ve ses değiştiricisi) → `python ses.py W/muzik.wav W/ses W/konus W/cek/dalga.json W/ses.wav`. `dalga.json` (ekrandaki ses çizgisi) burada yazılır: ses, kurgudan ÖNCE yapılır.
-5. **Birleştir** — `ffmpeg -framerate 60 -i W/kare/%05d.jpg -i W/ses.wav -c:v libx264 -crf 21 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -c:a aac -b:a 192k -movflags +faststart fragman.mp4`; sonra `trailer.js` `SUR` ve `?v=` artır. Bölüm saniyeleri değişirse `trailer.js` `CH/T/END` de değişir.
+   `kar` ve `delik` yakın planda olduğu için `IMLECSIZ=1` ile çekilir. Çekimde bir panel bir-iki kare boş boyanırsa: `python onar.py W/cek/<çekim> x0 y0 x1 y1`.
+3. **Oda** — `python varlik.py W/ph` (eşyalar) · `W/yazi/Geist-*.woff2` (npm `geist`) · `W/node_modules/three` (0.170).
+   Kurgu `cekimler.js` (her satır bir plan: süre, kamera, sahne), çizici `sahne.js`.
+   Önizleme: `W=W node film.js /tmp/x --olcek .5 --ornek 6 --kare 12,34.5`. Tamamı (dört işlem yan yana, ~30 dk): `for i in 0 1 2 3; do W=W node film.js W/y --ornek 10 --bas 0 --son 96 --kol $i/4 & done; wait` · telefon için `--dik`.
+4. **Ses** — `python konusma.py W/konus` (sokak gürültüsü + konuşma) → `node sesisle.js W/konus` (uygulamanın kendi gürültü engellemesi) → `python ses.py W/muzik.wav W/ses W/konus W/ses.wav` (`-d` katman dökümü). Saniyeler `cekimler.js` ile aynı.
+5. **Birleştir** — `ffmpeg -framerate 24 -i W/y/%05d.jpg -i W/ses.wav -vf "pad=1920:1080:0:138,scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset medium -crf 23 -maxrate 4200k -bufsize 9M -x264-params aq-mode=3 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart fragman.mp4` (dikte `pad` yok); sonra `trailer.js` `SUR` ve `?v=` artır. Süreler değişirse `trailer.js` `CH/T/END` de değişir.
 
 ## Kaynaklar ve lisanslar
 
-- **Müzik:** Tours, “Enthusiast” — CC BY 3.0 (freemusicarchive.org/music/Tours/Enthusiast). Adı filmin sonunda yazar.
+- **Müzik:** Peter Fancher, “Your Redemption Is Nigh” (2017) — CC BY-NC 3.0 (jamendo.com/track/1427036). Ticari kullanım yok. Adı filmin sonunda yazar.
 - **Karakterler ve birlikte izlenen film:** *Caminandes 2: Gran Dillama*, *Caminandes 3: Llamigos*, *Big Buck Bunny*, *Cosmos Laundromat* — © Blender Foundation, CC BY 3.0 / 4.0. Adları filmin sonunda yazar. Gerçek kişi yok.
-- **Sesler (freesound.org, CC0; FSD50K üzerinden):** 378644 (çakmak), 398448 (kibrit), 410427 (yazma). Bildirim sesleri uygulamanın kendi notaları.
-- **Konuşmalar:** Common Voice 17 Türkçe (Mozilla, CC0), validation 2197, 1897, 2318. **Sokak gürültüsü ve korna:** freesound 212182 (CC0; FSD50K üzerinden).
+- **Eşyalar ve dokular:** Poly Haven (CC0): `varlik.py`. Ekran, telefon, dizüstü, klavye, fare, kupa, kulaklık `sahne.js`'te çizilir.
+- **Sesler (freesound.org, CC0; FSD50K üzerinden):** 369839 (telefon titreşimi), 430977 ve 361592 (vuruş), 425694, 425701, 425704, 395264 (geçiş), 378644, 398448, 386379 (ateş), 398737 (yağmur), 413854 (rüzgâr), 406197 (kapı), 212182 (sokak, korna).
+- **Konuşmalar:** Common Voice 17 Türkçe (Mozilla, CC0), validation 2197, 1897, 2318, 4865, 5969, 1581.
 - **Paylaşılan ekrandaki oyun:** hub'ın kendi oyunu Asfalt (`apps/araba`).
 - **Yazı tipi:** Geist — SIL OFL 1.1.

@@ -15,7 +15,7 @@ const CC=(()=>{
   const sendAll=m=>{const s=JSON.stringify(m);P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(s)}catch{}})};
   const need=()=>ST.want||[...P.values()].some(p=>p.st.cc);
   /* kim yazıya dökülmeli: görüşmedeyim + biri altyazı istiyor + mikrofonum açık */
-  function sync(){const n=C.in&&need()&&L.micOn&&!!L.raw&&!!SR&&ST.err<6;if(n&&!ST.live){ST.live=true;run();
+  function sync(){const n=C.in&&need()&&L.micOn&&!!L.raw&&!Soz.fis&&!!SR&&ST.err<6; /* fısıldarken yazıya dökülmez: altyazı herkese gider */if(n&&!ST.live){ST.live=true;run();
       const who=[...P.values()].filter(p=>p.st.cc).map(p=>p.name);if(!ST.want&&who.length&&!ST.told.has(who[0])){ST.told.add(who[0]);toast(`${who[0]} altyazıyı açtı — konuşman yazıya dökülüyor`)}}
     else if(!n&&ST.live){ST.live=false;try{ST.rec?.abort()}catch{}ST.rec=null;ST.seg=''}}
   function run(){if(!ST.live||ST.rec)return;const r=new SR();r.lang=lang();r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
@@ -131,4 +131,4 @@ const CC=(()=>{
   function end(){if(!ST.chat)try{ST.chat=callDM()||C.code}catch{}ST.want=false;sync();$('#cc')?.remove();
     if(notesOn()&&ST.lines.length>=3&&!ST.posted)(async()=>{await summarize();if(ST.sum&&post(true))toast('📝 Toplantı notların sohbete gönderildi')})()}
   function reset(){ST.lines=[];ST.spk.clear();ST.sum='';ST.far='';ST.posted=false;ST.chat='';ST.t0=0;ST.told.clear();ST.err=0;if(notesOn())setTimeout(()=>{if(C.in&&!ST.want)toggle(true)},1500)}
-  return{ask,sofar,post,setNotes,get notes(){return notesOn()},toggle,menu,sync,recv,paint,trHTML,trPaint,sheet,end,reset,get on(){return ST.want},get has(){return ST.lines.length>0},get live(){return ST.live},__t:ST}})();
+  return{ask,kim:()=>prov().k,sofar,post,setNotes,get notes(){return notesOn()},toggle,menu,sync,recv,paint,trHTML,trPaint,sheet,end,reset,get on(){return ST.want},get has(){return ST.lines.length>0},get live(){return ST.live},__t:ST}})();

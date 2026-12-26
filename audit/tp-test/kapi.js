@@ -23,7 +23,7 @@ const {two}=require('./two.js');let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.l
  if(PNG)await A.screenshot({path:PNG+'/uc.png'});await A.locator('[data-kp=herkes]').click();ok(await until(async()=>!await V.evaluate(()=>L.micOn)&&!await C3.evaluate(()=>L.micOn),4000),'Herkesi sustur');
  /* başlatan çıkar: kilit sürer, sıradaki devralır */
  await A.evaluate(()=>leave());ok(await until(()=>host(V),6000)&&!await host(C3),'Ali çıkınca Veli başlatan');ok(await V.evaluate(()=>C.kilit)&&await V.locator('[data-kp=kilit][aria-checked=true]').count()===1,'kilit sürüyor');
- await join(A);ok(await until(async()=>await n(A)===2,15000)&&!await host(A),'daha önce içeride olan Ali kapıyı çalmadan döner ama başlatan değildir');
+ await join(A);/* kanal açıldığında öbürlerinin giriş saati henüz yolda olabilir → kısa süre beklenir */ok(await until(async()=>await n(A)===2,15000)&&await until(async()=>!await host(A),2000)&&!await host(A),'daha önce içeride olan Ali kapıyı çalmadan döner ama başlatan değildir');
  await join(E);ok(await until(()=>V.locator('#kapi').isVisible(),5000),'soru artık Veli’ye geliyor');await V.locator('[data-kp=kilit]').click();ok(await until(async()=>await n(E)===3,15000),'kilit açılınca bekleyen kendiliğinden girdi');
  /* çıkarma */
  const k=V.locator('[data-a=kick]').first();const kim=await k.getAttribute('data-k');await k.click();await V.locator(`[data-a=kick][data-k="${kim}"]`).click();ok(await until(async()=>await n(V)===2,5000),'çıkarıldı');await V.waitForTimeout(500);ok(/Kapıyı da kilitle/.test(await tst(V)),'çıkarınca kilitleme öneriliyor');

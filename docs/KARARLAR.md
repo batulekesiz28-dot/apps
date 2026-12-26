@@ -177,3 +177,7 @@
 - **Toplantı Okunmayanları özetle (2026-12-26, kullanıcı: “grupta 80 mesaj birikince üç cümlede ne konuşulduğunu görürsün”):** Yalnız gruplarda, 20 ve üstü okunmamışta, sohbetin üstünde tek satır. Kendiliğinden özetlenmez: basmadan hiçbir mesaj yapay zekâya gitmez ve hangi hizmete gideceği yazar.
 
 **Toplantı Çatı Katı (2026-12-25)** Yeni mini karakterlerde piksel kenarları ve gövde bağlantısı korunur. Yüksekten düşüş, nefes alarak uyku ve mesajlara tutunma aynı görünümde çalışır. Eski Piksel ve Yumuşak karakterler yerinde kalır. Grup etkileşimi için oyuncular paylaşımı kendileri açar. Hesap adı, fotoğraf ve mesaj içeriği bu sinyalle gönderilmez.
+
+- **Toplantı Zaman kapsülü (2026-12-26, kullanıcı: “Zaman kapsülü çok iyi”):** Sohbette + › Zaman kapsülü; mesaj, fotoğraf, ses. Günü gelene kadar gömen dahil kimse açamaz, arayüzde erken açma yolu yok. Gömen sohbetten silerse açılış haberi de gitmez. Kasa olarak tanıtılmaz.
+- **Toplantı Ekranının önünde sen (2026-12-26):** Tek düğme, paylaşım çubuğunda “Beni göster”; kapalı gelir. Kişi görüntünün içine işlenir, herkes görür. Kamera kapanınca kaybolur, paylaşım sürer. Yer ve boy sürükleyerek; ayrı ayar paneli yok.
+- **Toplantı Geçen yıl bugün (2026-12-26):** Günde en çok bir an, tek satır. ✕ o günlük, “Hiç gösterme” tamamen. Kendiliğinden kimseye bir şey gitmez; “Sohbete at” basınca gider. Güçlü bir an yoksa hiçbir şey çıkmaz.

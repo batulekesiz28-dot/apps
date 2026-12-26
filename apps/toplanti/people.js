@@ -573,10 +573,10 @@ const People=(()=>{
   /* sağ bölme başlığı: kenar çubuğu düğmesi + başlık + sağ düğme (ayarlar / geri) */
   const paneTop=(title,right)=>`<header class="hm-top"><button class="hm-ib sbt" data-p="sbt" aria-label="Kenar çubuğunu gizle ya da göster" data-tip="Kenar çubuğu (Ctrl+B)">${pi('sbar')}</button><h2 class="hm-tt">${title}</h2>${right}</header>`;
   /* ana ekran (Teams'in Toplantılar sayfası gibi): selam, hızlı işler, katıl satırı, son toplantılar, cihazlar, çevrimiçi arkadaşlar */
-  function upHTML(){const l=Chat.upcoming?.()||[];if(!l.length)return'';const now=Date.now();
+  function upHTML(){const l=Chat.upcoming?.()||[],kz=typeof Kapsul!=='undefined'?Kapsul.evHTML():'';if(!l.length)return kz&&`<h2 class="hm-h">Yaklaşan</h2>`+kz;const now=Date.now();
     return`<h2 class="hm-h">Yaklaşan</h2>`+l.map(x=>{const d=new Date(x.at),live=x.c&&now>x.at-15*60e3&&now<x.at+3*3600e3;
       return`<div class="hm-r hm-up"><span class="hm-cal" aria-hidden="true"><small>${d.toLocaleDateString('tr',{month:'short'}).replace('.','')}</small><b>${d.getDate()}</b></span><span class="hm-rt"><b>${esc(x.ti)}</b><small>${esc(d.toLocaleDateString('tr',{weekday:'long'}))} ${esc(d.toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'}))} · ${esc(x.title||'')}${x.my==='🤔'?' · belki':''}</small></span>
-        ${live?`<button class="btn pri" data-upj="${x.c}" data-upk="${esc(x.k)}">Katıl</button>`:`<button class="btn sec" data-upo="${esc(x.k)}">Sohbet</button>`}</div>`}).join('')}
+        ${live?`<button class="btn pri" data-upj="${x.c}" data-upk="${esc(x.k)}">Katıl</button>`:`<button class="btn sec" data-upo="${esc(x.k)}">Sohbet</button>`}</div>`}).join('')+kz}
   document.addEventListener('click',e=>{const j=e.target.closest('[data-upj]');if(j){goOda(j.dataset.upj,{dm:j.dataset.upk.startsWith('dm:')?j.dataset.upk:''});return}
     const o=e.target.closest('[data-upo]');if(o){goC(o.dataset.upo);return}
     const pl=e.target.closest('[data-plh]');if(!pl)return;const rs=Chat.rooms().slice(0,8);if(!rs.length){toast('Önce bir sohbet aç ya da arkadaş ekle — plan bir sohbete gönderilir.');return}
@@ -592,7 +592,7 @@ const People=(()=>{
       <button class="hm-ib" data-p="voice" data-u="${esc(u)}" aria-label="${esc(n)} kişisini sesli ara" data-tip="Sesli ara">${Chat.ti('phone')}</button><button class="hm-ib" data-p="vcall" data-u="${esc(u)}" aria-label="${esc(n)} kişisini görüntülü ara" data-tip="Görüntülü ara">${ic('video')}</button></div>`}).join('')}
   /* ana ekranın sağ/alt bölümü (onay, özet, yaklaşan, doğum günü, çevrimiçi arkadaşlar). Arkadaşların çevrimiçi bilgisi sayfa açıldıktan
      SONRA gelir → paint() her çağrıda değiştiyse yeniden yazar (önceden sadece açılışta çiziliyordu, arkadaşta bölüm boş kalıyordu — 2026-12-13). */
-  const hmSide=()=>apHTML()+(hmOn('rc')&&typeof Recap!=='undefined'?Recap.homeHTML():'')+upHTML()+bdayHTML()+onlineHTML();
+  const hmSide=()=>apHTML()+(hmOn('rc')&&typeof Recap!=='undefined'?Recap.homeHTML():'')+upHTML()+(typeof Ani!=='undefined'?Ani.html():'')+bdayHTML()+onlineHTML();
   function hmSideSync(){const s=$('#pane .hm-s');if(!s||s.contains(document.activeElement)&&document.activeElement!==document.body)return;let h='';try{h=hmSide()}catch{return}if(s._h===h)return;s._h=h;s.innerHTML=h}
   /* sohbet / sayfa açık mı: telefonda alttaki liste hazır bekler ama ekran okuyucu onu okumaz */
   function acSh(sh,v){sh.classList.toggle('open',!!v);const s=$('#sb');if(!s)return;if(v&&FNAR.matches){if(s.contains(document.activeElement))document.activeElement.blur();s.setAttribute('aria-hidden','true')}else s.removeAttribute('aria-hidden')}
@@ -821,7 +821,7 @@ const m=ST.me,uid=me(),tel=FNAR.matches,tab=tel?SEKAD[ST.tab]?ST.tab:'chats':['f
         <div class="sb-l" id="sbl"></div>
         <footer class="sb-ft"><button class="sb-ib sb-bri" data-p="bri" aria-label="Parlaklık" data-tip="Parlaklık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><span class="sb-ftg"></span><button class="sb-ib" data-p="set" data-t="kis" aria-label="Ayarlar" data-tip="Ayarlar">${ic('gear')}</button></footer>`}
     if(typeof Wid!=='undefined')Wid.side(sb,tab);
-    const l=tel?listeSec(sb,tab):$('#sbl',sb);if(l){const h=ST.q?.trim()&&(!tel||tab==='chats')?listSearch(ST.q.trim()):tab==='groups'?listGroups():tab==='friends'&&!tel?listFriends():tab!=='chats'?sekHTML(tab):(tel?appBar()+(isAdm()&&AP.reqs.length?`<div class="sb-ap">${apHTML().replace(' id="aph"','')}</div>`:''):'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;rowsPut(l,h);if(first&&!RM()&&!window.tpHafif())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}
+    const l=tel?listeSec(sb,tab):$('#sbl',sb);if(l){const h=ST.q?.trim()&&(!tel||tab==='chats')?listSearch(ST.q.trim()):tab==='groups'?listGroups():tab==='friends'&&!tel?listFriends():tab!=='chats'?sekHTML(tab):(tel?appBar()+(isAdm()&&AP.reqs.length?`<div class="sb-ap">${apHTML().replace(' id="aph"','')}</div>`:''):'')+(tel&&typeof Ani!=='undefined'?Ani.tel():'')+listChats();if(l._h!==h){const first=l._t!==tab;l._h=h;l._t=tab;rowsPut(l,h);if(first&&!RM()&&!window.tpHafif())[...l.children].slice(0,14).forEach((e,i)=>e.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380,delay:i*32,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}}
     if(tel&&tab!=='chats'&&ST.okD)ST.okn=unreads().filter(x=>!Chat.muted?.(x.key)).length;ST.okD=0;
     for(const bd of sb.querySelectorAll('.sb-bd')){const n=bd.dataset.b==='un'?ST.okn|0:nreq;if(bd._n!==n){bd._n=n;bd.hidden=!n;bd.textContent=n>99?'99+':n}}}
 

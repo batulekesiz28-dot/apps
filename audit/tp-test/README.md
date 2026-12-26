@@ -66,3 +66,8 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node zemin.js [--kam=kişi.mjpeg] [--yedek] [--tel] [--kart] [--png=klasör]` — bütün seçenekler, loş oda, kamera gerçekten kapanıyor mu, motor inmezse oda sızıyor mu. `--kam` olmadan sahte kamerada insan yoktur; bir kişi fotoğrafından `ffmpeg` ile mjpeg yap (repoya koyma).
 - `node kapi.js [--png=klasör]` — dört gerçek WebRTC kişisi: susturma, kilit, içeri al / reddet, devir, çıkarma, geri kalan saat.
 - `node okunmayan.js [--tel] [--png=klasör]` — okunmayanların özeti (yapay zekâ sahte).
+
+## Zaman kapsülü, ekranının önünde sen, geçen yıl bugün (ek 160)
+- `node kapsul.js [--tel] [--png=klasör]` — gömme, kilit, iki kişide aynı anda açılma, saat ileri alma, silme, eski mesaj yüklenmeden açma.
+- `node onde.js [--kam=kişi.mjpeg] [--png=klasör]` — kişi karşıdaki görüntüde mi, duran ekranda akıyor mu, taşıma/büyütme, kamera ve özellik kapanınca ekran sürüyor mu.
+- `node ani.js [--tel] [--png=klasör]` — en iyi an seçimi, o güne gitme, silinen an, WhatsApp arşivi, gizleme.

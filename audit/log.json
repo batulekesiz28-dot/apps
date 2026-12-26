@@ -15717,5 +15717,61 @@
     "fix": "Menü farenin ucunda açılıyor; uzun mesajlarda da."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T17:44:00+03:00",
+  "change": "Toplantı · Zaman kapsülü, ekranının önünde sen ve geçen yıl bugün",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Sohbete ileri bir güne kadar kilitli duran bir şey bırakılamıyordu.",
+    "fix": "Zaman kapsülü geldi: mesaj, fotoğraf ya da ses seçilen günde herkese açılır."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ekran paylaşırken yüzün ayrı bir kutuda duruyordu.",
+    "fix": "“Beni göster” ile odan silinir, oyunun önünde sen durursun."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Eski güzel anlar sohbetin içinde kayboluyordu.",
+    "fix": "Ana ekranda günde bir eski an çıkar, dokununca o güne gider."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Çok eski telefonlarda yazı kutusundan çıkınca arka planda hata oluşuyordu.",
+    "fix": "Eski tarayıcıların anladığı yazımla değiştirildi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "“Beni göster” gerçek bir oyunla ve gerçek ekran kartıyla henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Kapsül kasa değildir: teknik bilgisi olan biri erken açabilir."
+   }
+  ]
  }
 ]

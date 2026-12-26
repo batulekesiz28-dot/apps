@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-26 (Toplantı: sağ tık menüsü farenin yanında)
-**Son commit:** Toplantı — sağ tık menüsü farenin yanında açılıyor (`place()`, `ptAt`). Harita ek 159, test `sagtik.js`.
+**Son güncelleme:** 2026-12-26 (Toplantı: zaman kapsülü, ekranının önünde sen, geçen yıl bugün)
+**Son commit:** Toplantı — zaman kapsülü (`kapsul.js`), ekranının önünde sen (`onde.js`), geçen yıl bugün (`ani.js`). Harita ek 160, KARARLAR'da üç madde, testler `kapsul.js`, `onde.js`, `ani.js`.
+- **Açık:** “Beni göster” gerçek oyun ve gerçek ekran kartında denenmedi (burada yazılım çizimi). Kapsül mesajını düzenleyebilen teknik biri erken açabilir (anahtar mesajın içinde; bilerek).
+**Önceki commit:** Toplantı — sağ tık menüsü farenin yanında açılıyor (`place()`, `ptAt`). Harita ek 159, test `sagtik.js`.
 **Önceki commit:** Toplantı — çok doğru altyazı (`yazi.js`, bilgisayarda Whisper) + geç katılana özet. Harita ek 158, KARARLAR “altyazı doğruluğu”, testler `altyazi.js`, `altyazi-ses.js`.
 - **Açık:** gerçek ekran kartında (q4f16) denenmedi; kullanıcı açınca “doğru çalışmadı” derse `yazi.js` `cfg.dt` için encoder fp16 / decoder q4 denenebilir (indirme ~1,6 GB).
 **Önceki commit:** Toplantı — Mini karakter her fare ve dokunma hareketinde hemen taşınır. Basma dalgası ve küçülme kaldırıldı. Harita ek 157, test `audit/tp-test/miniler.js`.
@@ -15,7 +17,6 @@
 - **Açık:** İki kullanıcı gerçek arayüz ve test veritabanıyla denendi. Canlı sunucuda ve Windows WebView2 içinde denenmedi. Paylaşım yalnızca şifresiz gruplarda ve isteğe bağlı.
 **Önceki commit:** Toplantı — kamera arka planı + loş oda (`zemin.js`), başlatanın yetkileri: sustur, kapı kilidi (`kapi.js`), grupta okunmayanların özeti (chat.js `oz*`). Harita ek 155, KARARLAR son üç madde, test `zemin.js`, `kapi.js`, `okunmayan.js`.
 - **Açık:** gerçek kamerada, Safari'de ve gerçek telefonda denenmedi; hız yalnız ekran kartsız test makinesinde ölçüldü. Özet gerçek yapay zekâ hizmetiyle denenmedi (ağ kapalıydı).
-**Önceki commit:** Toplantı — görüşme bitince kim ne kadar konuştu özeti (`ozet.js`). Harita ek 154, KARARLAR “görüşme özeti”, test `ozet.js [tel]`.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

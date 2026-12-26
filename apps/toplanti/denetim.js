@@ -246,6 +246,8 @@
       {let w=null;try{w=D.win.eval('WB')}catch{}if(w){w.open();const t=await until(()=>D.vis(D.q('.tile.wbt .wb-c')),3000);D.expect(t,'Beyaz tahta açılmıyor','Paylaş › Beyaz tahta');if(t){await sleep(400);scan(D,true);w.close();await sleep(300)}}}/* beyaz tahta (2026-12-15) */
       const lv=D.qa('[data-a=leave]').find(D.vis);if(D.expect(lv,'Ayrıl düğmesi görünmüyor')){await D.click(lv,{wait:1500});const out=await until(()=>!D.q('.call'),4000);D.expect(out,'Ayrıl’a basınca görüşmeden çıkılmıyor','',lv);scan(D,true)}
       await D.go('')}},
+    {ad:'Zaman kapsülü',run:async D=>{const W=D.win;if(!D.expect(W.eval('typeof Kapsul!=="undefined"&&typeof Ani!=="undefined"&&typeof Onde!=="undefined"'),'Kapsül, anı ya da ekran önü bölümü yüklenmedi',''))return;await D.go('');await D.closeAll();
+      try{W.eval('Kapsul.gom("DENETM")')}catch(e){D.expect(false,'Kapsül penceresi açılmıyor',String(e.message))}const m=await until(()=>D.vis(D.q('.kz-fm')),2500);D.expect(m,'Kapsül penceresi açılmıyor','+ menüsü › Zaman kapsülü');if(m){await sleep(350);scan(D,true);await D.closeAll()}}},
     {ad:'Kaydedilenler',run:async D=>{await D.go('');await D.closeAll();try{D.win.eval('Chat.saved()')}catch{}const m=await until(()=>D.vis(D.q('.ch-svd .mh')),2500);D.expect(m,'Kaydedilenler ekranı açılmıyor','+ menüsü › Kaydedilenler');if(m){await sleep(350);scan(D,true);await D.closeAll()}}},
     {ad:'Her düğmeye bas',opt:'sweep',run:async D=>{const screens=[['Ana ekran','',null],['Ayarlar › Ses','ayarlar/ses',null],['Ayarlar › Kişiselleştir','ayarlar/kis',null]];
       if(D.code)screens.push(['Sohbet','sohbet='+D.code,'.ch-f textarea']);

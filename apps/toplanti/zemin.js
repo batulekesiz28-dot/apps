@@ -46,4 +46,4 @@ const Zemin=(()=>{
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-zem],[data-zy]');if(!b)return;if('zy' in b.dataset)yukle();else sec(b.dataset.zem)});
   document.addEventListener('keydown',e=>{const b=e.target.closest?.('.zm-l [data-zem]');if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();const l=$$('.zm-l [data-zem]:not([hidden])'),n=l[(l.indexOf(b)+(/Right|Down/.test(e.key)?1:-1)+l.length)%l.length];n.focus();n.click()});
   const olc=()=>new Promise(r=>{if(!T)return r(null);T.olc=r;T.w.postMessage({t:'olc'})});
-  const Z={st:'',can,gerek,sar,sec,isik,html,olc,get acik(){return!!T}};return Z})();
+  const Z={st:'',can,gerek,sar,sec,isik,html,olc,get acik(){return!!T},/* işlenmemiş kamera izi (onde.js) */get ham(){return T?.ham}};return Z})();

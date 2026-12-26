@@ -1,0 +1,10 @@
+/* Geçen yıl bugün (ani.js) */
+.an{position:relative;display:flex}.an-h{margin:14px 0 6px}.an-t{margin:2px 10px 8px}
+.an-a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 44px 10px 10px;border-radius:16px;background:var(--sf2);text-align:left;color:var(--ink);transition:background .15s}
+.an-a:hover{background:var(--sf3)}.an-a img{flex:none;width:56px;height:56px;border-radius:11px;object-fit:cover}.an-a span{min-width:0;display:flex;flex-direction:column;gap:1px;padding-left:4px}
+.an-a b{font-size:14.5px;font-weight:650}.an-a small{font-size:12.5px;line-height:1.4;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an-a .an-m{color:var(--ink)}
+.an-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}.an-x:hover{background:var(--sf3);color:var(--ink)}.an-x svg{width:14px;height:14px}
+@media (max-width:760px){.an-x{width:40px;height:40px;top:2px;right:2px}}
+.an-f{display:block;width:100%;max-height:min(48vh,420px);object-fit:cover;border-radius:16px;margin-bottom:14px;background:var(--sf2)}
+.an-l{display:flex;flex-direction:column;gap:8px}.an-s{align-self:flex-start;max-width:88%;margin:0;padding:8px 13px 9px;border-radius:16px;background:var(--sf2);font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}.an-s.me{align-self:flex-end}.an-s small{display:block;font-size:12px;font-weight:600;color:var(--ink2)}
+.an-s:not(.bu){opacity:.72}.an-s.bu{background:var(--sf3)}.an-d{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.an-d .btn{flex:1 1 150px}

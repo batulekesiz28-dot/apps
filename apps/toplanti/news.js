@@ -10,6 +10,10 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.16',d:'26 Aralık 2026',t:'⏳ Zaman kapsülü, ekranının önünde sen, geçen yıl bugün',items:[
+      ['⏳','Zaman kapsülü','Sohbette + › Zaman kapsülü. Mesaj, fotoğraf ya da ses göm; seçtiğin günde herkese aynı anda açılır.'],
+      ['🎮','Ekranının önünde sen','Bilgisayarda ekran paylaşırken “Beni göster”e bas: odan silinir, oyunun köşesinde sen durursun. Sürükle, büyüt.'],
+      ['📸','Geçen yıl bugün','Ana ekranda arada bir eski bir fotoğraf ya da en çok gülünen mesaj çıkar. Dokun, o güne git.']]},
     {v:'2026.12.26.15',d:'26 Aralık 2026',t:'Sağ tık menüsü farenin yanında',items:[
       ['🖱️','Sağ tık menüsü','Sohbetin neresine sağ tıklarsan menü artık orada açılır, uzun mesajlarda da.']]},
     {v:'2026.12.26.14',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[

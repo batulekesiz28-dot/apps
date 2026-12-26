@@ -32,4 +32,4 @@ const Kilit=(()=>{
   async function sealTh(code,id,th){const r=/^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(th||'');if(!r)return['',''];const o='data:image/webp;base64,'+b64(await box(await key(code,id),un64(r[2])));return o.length>61000?['','']:[o,r[1]]}
   async function openTh(code,id,th,ty){try{return'data:image/'+(ty||'jpeg')+';base64,'+b64(await unbox(await key(code,id),un64(th.slice(th.indexOf(',')+1))))}catch{return''}}
   const part=async(code,id,u)=>box(await key(code,id),u),unpart=async(code,id,u)=>unbox(await key(code,id),u);
-  return{make,keep,open,has,is,idOf,got,seal,read,sealTh,openTh,part,unpart,drop:(code)=>{try{localStorage.removeItem('toplanti:kk:'+code)}catch{}KC.delete(code);CK.clear();TX.clear()}}})();
+  return{enc15,dec15,box,unbox,b64,make,keep,open,has,is,idOf,got,seal,read,sealTh,openTh,part,unpart,drop:(code)=>{try{localStorage.removeItem('toplanti:kk:'+code)}catch{}KC.delete(code);CK.clear();TX.clear()}}})();

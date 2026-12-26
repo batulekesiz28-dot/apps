@@ -1,0 +1,7 @@
+/* Ekranının önünde sen (onde.js): kendi ekranının kutusundaki tutamak */
+.tile .on-k{position:absolute;z-index:4;border-radius:14px;cursor:grab;touch-action:none;outline:none;box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+.tile .on-k:hover,.tile .on-k:focus-visible,.tile .on-k.sur{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(0,0,0,.35)}.tile .on-k.sur{cursor:grabbing}
+.on-k i{position:absolute;top:-9px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.5);opacity:0;transition:opacity .15s}.on-k i:first-child{right:-9px;cursor:nesw-resize}.on-k i:last-child{left:-9px;cursor:nwse-resize}
+.on-k i::before{content:'';position:absolute;inset:-6px}.on-k:hover i,.on-k:focus-visible i,.on-k.sur i{opacity:1}
+.tile.mine-scr.onde video{filter:none}
+.schip button[data-a=onde][aria-pressed=true]{background:var(--acc);color:var(--acc-ink,#0B0C10)}

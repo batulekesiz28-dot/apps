@@ -133,14 +133,14 @@ const RC=(()=>{
     bg.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;if(b.dataset.rc==='jv'){getExe();close(false);return}close(b.dataset.rc==='yes')});
     setTimeout(()=>bg.querySelector('[data-rc=no]')?.focus(),60)}
   function give(p,ws){if(!L.scr||!P.has(p.id)){try{ws.close()}catch{}send(p,{t:'rca',ok:0,why:'Ekran paylaşımı bitti'});return}
-    const s=L.scr.v.getSettings();ST.give={pid:p.id,ws};ws.send(JSON.stringify({t:'rc',e:'start',w:s.width|0,h:s.height|0,n:String(p.name||'').slice(0,40)}));
+    const s=Onde.ham().getSettings();ST.give={pid:p.id,ws};ws.send(JSON.stringify({t:'rc',e:'start',w:s.width|0,h:s.height|0,n:String(p.name||'').slice(0,40)}));
     send(p,{t:'rca',ok:1});bar(`<b>${esc(p.name)}</b> ekranını kontrol ediyor · fareni oynatınca kontrol sende`,'Durdur',()=>stopGive(true),true)}
   function stopGive(notify){const g=ST.give;if(!g)return;ST.give=null;try{g.ws.send(JSON.stringify({t:'rc',e:'stop'}))}catch{}setTimeout(()=>{try{g.ws.close()}catch{}},200);
     const p=P.get(g.pid);if(notify&&p)send(p,{t:'rcx'});barOff();toast('Kontrol sende — uzaktan kontrol kapandı')}
   function recv(p,m){
     if(m.t==='rcq'){if(!L.scr){send(p,{t:'rca',ok:0,why:'Şu an ekran paylaşmıyor'});return}
       if(ST.give){send(p,{t:'rca',ok:0,why:'Başka biri kontrol ediyor'});return}
-      const ds=L.scr.v.getSettings().displaySurface;if(ds&&ds!=='monitor'){send(p,{t:'rca',ok:0,why:'Kontrol için ekranın tamamını paylaşması gerekiyor'});
+      const ds=Onde.ham().getSettings().displaySurface;if(ds&&ds!=='monitor'){send(p,{t:'rca',ok:0,why:'Kontrol için ekranın tamamını paylaşması gerekiyor'});
         toast(`${p.name} ekranını kontrol etmek istedi — bunun için paylaşırken “Tüm ekran”ı seçmen gerekiyor`);return}
       consent(p)}
     else if(m.t==='rca'){if(ST.pend!==p.id)return;ST.pend='';clearTimeout(ST.pt);if(m.ok)startTake(p);else toast(`${p.name} kontrol vermedi${m.why?' — '+String(m.why).slice(0,120):''}`)}

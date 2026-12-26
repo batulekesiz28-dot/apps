@@ -64,6 +64,6 @@ window.Kart=(()=>{
     else if(a==='bas'){const z=zd(m),s=zkal(m,z);sv(ZK(m),z.son?{kal:s}:{son:Date.now()+(s||m*60)*1e3});try{Bil.audible?.()}catch{}X?.tazele(1);ztik()}else if(a==='sif'){sv(ZK(m),{});X?.tazele(1)}});
   document.addEventListener('submit',e=>{const f=e.target.closest?.('.kw-ye');if(!f)return;e.preventDefault();const i=f.dataset.kwy,t=f.firstChild.value.trim();if(!t)return;f.firstChild.value='';isYaz(i,[...isler(i),{t,d:0}]);const n=document.querySelector(`.prc-w [data-kwy="${i}"]`);n?.firstChild.focus({preventScroll:true});const L=n?.previousElementSibling;if(L)L.scrollTop=9e9});
   document.addEventListener('input',e=>{const t=e.target;if(t.matches?.('.prc-w [data-kwn]'))sv('not:'+t.dataset.kwn,{t:t.value,at:Date.now()})});
-  document.addEventListener('focusout',e=>{if(e.target.matches?.('.prc-w :is(textarea,input)'))setTimeout(()=>X?.tazele(),0)});
+  document.addEventListener('focusout',e=>{if(e.target.matches?.('.prc-w textarea,.prc-w input'))setTimeout(()=>X?.tazele(),0)});
   return{baglan:x=>{X=x},T,BOY,boy,html,galeri,ayar,ayarla,kopya,soyun,supur,ad,tur,gecer:v=>RX.test(v)}
 })();

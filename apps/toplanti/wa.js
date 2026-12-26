@@ -30,7 +30,7 @@ const WaArsiv=(()=>{
   const day=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
   const COL=['#7AA2FF','#3DDC84','#FBBF24','#FF7378','#C084FC','#22D3EE','#FB923C','#F472B6'];const col=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return COL[h%COL.length]};
   /* arşiv görüntüleyici: son 300 mesaj, yukarı kaydırınca daha eskisi; arama süzer */
-  function open(id){const meta=list().find(x=>x.id===id);if(!meta)return;const all=ld(K(id),[]);let q='',shown=300;document.querySelector('.wa-bg')?.remove();
+  function open(id,at){const meta=list().find(x=>x.id===id);if(!meta)return;const all=ld(K(id),[]);let q='',shown=300;if(at){const i=all.findIndex(m=>m.at>=at);if(i>=0)shown=Math.max(300,all.length-i+20)}document.querySelector('.wa-bg')?.remove();
     const bg=document.createElement('div');bg.className='wa-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');bg.setAttribute('aria-label',meta.t+' — WhatsApp arşivi');
     bg.innerHTML=`<div class="wa"><header class="wa-h"><span class="wa-ic" aria-hidden="true">🟢</span><div class="wa-ht"><b>${esc(meta.t)}</b><small>WhatsApp arşivi · ${meta.n.toLocaleString('tr-TR')} mesaj · ${day(meta.from)} – ${day(meta.to)}</small></div>
       <button type="button" class="wa-x" data-wa="x" aria-label="Kapat">✕</button></header>
@@ -53,7 +53,7 @@ const WaArsiv=(()=>{
     const ta=bg.querySelector('.wa-ta');ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'});
     ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();bg.querySelector('form').requestSubmit()}});
     bg.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const t=ta.value.trim();if(!t){ta.focus();return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');ta.value='';ta.style.height=''});
-    setTimeout(()=>bg.querySelector('.wa-q')?.focus({preventScroll:true}),60)}
+    if(at){const i=all.slice(-shown).findIndex(m=>m.at>=at),e=L.querySelectorAll('.wa-m')[i];if(e)e.scrollIntoView({block:'center'})}setTimeout(()=>bg.querySelector('.wa-q')?.focus({preventScroll:true}),60)}
   /* Ayarlar → Yedekleme içindeki bölüm */
   function section(){const l=list();return`<div class="opt wa-opt"><div><b>WhatsApp sohbetini aktar</b><small>WhatsApp'ta sohbeti aç → ⋮ → Diğer → <b>Sohbeti dışa aktar</b> → “Medya olmadan”. Çıkan dosyayı burada seç.</small></div><button class="btn sm sec" data-waimp>Dosya seç</button><input type="file" accept=".txt,text/plain" hidden id="waF"></div>
       ${l.length?`<div class="wa-ls">${l.map(x=>`<div class="wa-li"><span class="wa-ic" aria-hidden="true">🟢</span><span class="wa-lt"><b>${esc(x.t)}</b><small>${x.n.toLocaleString('tr-TR')} mesaj · ${day(x.to)}</small></span><button class="btn sm sec" data-waop="${x.id}">Aç</button><button class="wa-rm" data-warm="${x.id}" aria-label="${esc(x.t)} arşivini sil" title="Sil">🗑</button></div>`).join('')}</div>`:''}`}

@@ -15973,5 +15973,34 @@
     "text": "İleri tarihli mesaj ve etkinlik pencereleri hâlâ eski tarih kutularını kullanıyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T19:03:00+03:00",
+  "change": "Toplantı · Zaman kapsülünde tarih ve saat çevirerek seçiliyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kapsülün takvim sayfası modern durmuyor, seçmek için ayrı sayfaya gidip dönmek gerekiyordu.",
+    "fix": "Gün, ay, yıl ve saat pencerenin içindeki tek tamburda; çevirip bırakman yeterli."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Tambur gerçek telefonda henüz denenmedi."
+   }
+  ]
  }
 ]

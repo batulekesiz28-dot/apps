@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.18',d:'26 Aralık 2026',t:'Görüldü tikleri düzeldi',items:[
+      ['✅','Görüldü tikleri','İki tik artık birbirine yapışmıyor. Mavisi pembe, sarı, yeşil, her balon renginde belli oluyor.']]},
     {v:'2026.12.26.17',d:'26 Aralık 2026',t:'Her yerden hızlı mesaj',items:[
       ['⚡','Her yerden hızlı mesaj','Windows uygulamasında bir tuşa bas: hangi programda olursan ol küçük bir kutu açılır. “ayşe geliyorum” yaz, Enter. Tuşunu Ayarlar › Ses’ten seç.']]},
     {v:'2026.12.26.16',d:'26 Aralık 2026',t:'Mini karakterler sohbetlere geldi',items:[

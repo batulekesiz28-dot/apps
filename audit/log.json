@@ -15794,5 +15794,28 @@
     "text": "Gerçek tam ekran oyunda kutu açılınca oyun simge durumuna küçülebilir; kenarlıksız pencerede olmaz."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T18:21:00+03:00",
+  "change": "Toplantı · Görüldü tikleri düzeldi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Renkli balonda iki tik birbirine yapışıyordu, görüldü mavisi siyaha yakın görünüyordu.",
+    "fix": "Tikler ayrıldı; mavi balonun renginden türüyor."
+   }
+  ]
  }
 ]

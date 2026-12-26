@@ -220,7 +220,10 @@ html[data-dz-mb=yok] .pane .ch-m:is(.me,.ot):not(.del) .ch-b{background:none!imp
 html[data-dz-mb] .pane .ch-m .ch-meta.ch-meta{color:color-mix(in srgb,var(--ink) 74%,transparent)}
 /* renkli balonda “görüldü” mavisi balonun yazı renginden türer: açık balonda koyu, koyu balonda açık mavi (sabit açık mavi pembede kayboluyordu) */
 html:is([data-lk-bb=acc],[data-lk-bb=grad],[data-lk-bb=own],[data-dz-mc]:not([data-dz-mb])) .ch-m.me:not(.big) .ch-meta .ch-st.rd.rd{color:color-mix(in srgb,currentColor 75%,#0A84FF)}
-@supports (color:oklch(from currentColor l c h)){html:is([data-lk-bb=acc],[data-lk-bb=grad],[data-lk-bb=own],[data-dz-mc]:not([data-dz-mb])) .ch-m.me:not(.big) .ch-meta .ch-st.rd.rd{color:oklch(from currentColor calc(.16 + .78*l) calc(.13 - .08*l) 250/1)}}
+@supports (color:oklch(from currentColor l c h)){html:is([data-lk-bb=acc],[data-lk-bb=grad],[data-lk-bb=own],[data-dz-mc]:not([data-dz-mb])) .ch-m.me:not(.big) .ch-meta .ch-st.rd.rd{color:oklch(from currentColor calc(.16 + .78*l) calc(.13 - .08*l) 250/1)}
+/* düz renkli balonda mavi doğrudan balonun renginden: açık balonda canlı koyu mavi, koyu balonda açık mavi; açıklık farkı hep aynı, o yüzden hem okunur hem “iletildi”den ayrılır (kullanıcı 2026-12-26: pembede lacivert, neredeyse siyah kalıyordu) */
+html[data-lk-bb=acc]{--bub:var(--lk-a0,var(--acc))}html[data-lk-bb=own]{--bub:var(--lk-bc)}html[data-dz-mc]:not([data-dz-mb]){--bub:var(--dzmc)}
+html:is([data-lk-bb=acc],[data-lk-bb=own],[data-dz-mc]:not([data-dz-mb])) .ch-m.me:not(.big) .ch-meta .ch-st.rd.rd{color:oklch(from var(--bub) calc(clamp(0,(l - .58)*999,1)*(l - .33) + (1 - clamp(0,(l - .58)*999,1))*clamp(.8,l + .4,.93)) calc(.08 + .14*clamp(0,(l - .58)*999,1)) 258/1)}}
 /* saat kapalı: tikler ve işaretler balonda durur; saat üstüne gelince balonun YANINDA çıkar (yazının ve “Görüldü”nün üstüne binmez) */
 html[data-dz-mt="0"] .pane .ch-m:not(.big) :is(.ch-zm,.ch-meta.yl){display:none}
 html[data-dz-mt="0"] .pane .ch-m:not(.big) .ch-act{position:relative}html[data-dz-mt="0"] .pane .ch-m:not(.big) .ch-act::after{content:attr(data-h);position:absolute;top:50%;left:100%;translate:0 -50%;padding:0 6px;font-size:12px;line-height:20px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}

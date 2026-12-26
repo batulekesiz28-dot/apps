@@ -5,8 +5,9 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-26 (Toplantı: her yerden hızlı mesaj)
-**Son commit:** Toplantı — her yerden hızlı mesaj (Toplanti.exe 2026.12.26b `hiz.go`, `hizli.html`, masaustu.js › 5). Harita ek 161, KARARLAR, testler `hizli.js`, `pencere.ps1`.
+**Son güncelleme:** 2026-12-26 (Toplantı: görüldü tikleri)
+**Son commit:** Toplantı — görüldü tikleri yapışmıyor, mavisi her balon renginde belli. Harita ek 162, test `tikler.js [tel]`.
+**Önceki commit:** Toplantı — her yerden hızlı mesaj (Toplanti.exe 2026.12.26b `hiz.go`, `hizli.html`, masaustu.js › 5). Harita ek 161, KARARLAR, testler `hizli.js`, `pencere.ps1`.
 - **Açık:** gerçek tam ekran oyunda denenmedi; oyun simge durumuna küçülebilir (rehberde yazıyor).
 **Önceki commit:** Toplantı — ana ekran karakterleri özel mesajlara ve gruplara geliyor. Çatı Katı karakterleri kendi kendine dolaşıp balonlara tırmanıyor. Harita ek 160, testler `mini-gezi.js [tel]`, `miniler.js`.
 - **Açık:** İki kullanıcı ve telefon görünümü Chromium ile test veritabanında denendi. Windows uygulaması ve fiziksel telefon denenmedi.
@@ -15,8 +16,6 @@
 - **Açık:** gerçek ekran kartında (q4f16) denenmedi; kullanıcı açınca “doğru çalışmadı” derse `yazi.js` `cfg.dt` için encoder fp16 / decoder q4 denenebilir (indirme ~1,6 GB).
 **Önceki commit:** Toplantı — Mini karakter her fare ve dokunma hareketinde hemen taşınır. Basma dalgası ve küçülme kaldırıldı. Harita ek 157, test `audit/tp-test/miniler.js`.
 - **Açık:** Chromium ve telefon benzetiminde denendi. Windows WebView2 ve fiziksel monitörde iz kontrolü yapılmadı.
-**Önceki commit:** Toplantı — Mini karakter › Çatı Katı. 16 karakter, 64 hareket, yüksekliğe göre iniş, mesajı izleme, uyku ve grup etkileşimleri. Harita ek 156, test `audit/tp-test/miniler.js`.
-- **Açık:** İki kullanıcı gerçek arayüz ve test veritabanıyla denendi. Canlı sunucuda ve Windows WebView2 içinde denenmedi. Paylaşım yalnızca şifresiz gruplarda ve isteğe bağlı.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

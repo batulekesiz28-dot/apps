@@ -71,3 +71,7 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node kapsul.js [--tel] [--png=klasör]` — gömme, kilit, iki kişide aynı anda açılma, saat ileri alma, silme, eski mesaj yüklenmeden açma.
 - `node onde.js [--kam=kişi.mjpeg] [--png=klasör]` — kişi karşıdaki görüntüde mi, duran ekranda akıyor mu, taşıma/büyütme, kamera ve özellik kapanınca ekran sürüyor mu.
 - `node ani.js [--tel] [--png=klasör]` — en iyi an seçimi, o güne gitme, silinen an, WhatsApp arşivi, gizleme.
+
+## Gecenin filmi (ek 161)
+- `node film.js [--ses=klasör] [--kam=kişi.mjpeg] [--png=klasör]` — üç kişi: onay, kahkaha yakalama, film oynuyor mu (süre, ses, 25 MB). `--ses` klasöründe `ali.wav veli.wav can.wav` (44 sn; gerçek kahkaha + konuşma, repoya koyma). Yavaş makinede ~2,5 dk.
+- `node film.js --kisa` — elle an, fısıltı, filmden çıkma, eski sürüm, ekransız film, sohbete atma, silme (~1 dk).

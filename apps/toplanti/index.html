@@ -465,6 +465,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <link rel="stylesheet" href="kapsul.css?v=20261226q">
 <link rel="stylesheet" href="ani.css?v=20261226q">
 <link rel="stylesheet" href="onde.css?v=20261226q">
+<link rel="stylesheet" href="film.css?v=20261226r">
 <link rel="stylesheet" href="anim.css?v=20261224h">
 <link rel="stylesheet" href="snap.css?v=20261221a">
 <link rel="stylesheet" href="konus.css?v=20261226g">
@@ -478,7 +479,7 @@ window.addEventListener('pagehide',function(){try{var s=getComputedStyle(H),b=s.
 <div id="auds" hidden></div>
 <script>/* 📱 TELEFONDA SONRA İNENLER: ilk ekranda gerekmeyen dosyalar aşağıda S("ad.js") ile çağrılır, sürümü (?v=) D listesindedir. Telefonda liste göründükten sonra (sırayla), bilgisayarda eskisi gibi hemen yüklenir.
    Buraya dosya eklemek için: başka dosyalar onu hep korumalı çağırmalı (window.X?. ya da typeof X) ve açılışta kendi kendine kurulabilmeli. */
-(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261226q","parca.js?v=20261225j","duzen.js?v=20261226a","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261226q","mayin.js?v=20261207z","miniler.js?v=20261226m","pets.js?v=20261226m","yardimci.js?v=20261224n","rehber.js?v=20261226q"];
+(function(){var D=["lookfx.js?v=20261225j","bubfx.js?v=20261225j","kart.js?v=20261226q","parca.js?v=20261225j","duzen.js?v=20261226a","zippo-model.js?v=20261225d","zippo-oyma.js?v=20261225d","zippo.js?v=20261225d","news.js?v=20261226r","mayin.js?v=20261207z","miniler.js?v=20261226m","pets.js?v=20261226m","yardimci.js?v=20261224n","rehber.js?v=20261226r"];
 var L=[],T=0;try{T=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600&&!window.TP_DENETIM}catch(e){}var dz=0;try{dz=localStorage.getItem('toplanti:duzen')||/^#arayuz/.test(location.hash)}catch(e){}/* kendi arayüzü olan: ekran sonradan değişmesin */
 /* yenilik dosyası değiştiyse penceresi çıkabilir → baştan yüklensin, dokunurken araya girmesin */
 function yeni(u){try{if(localStorage.getItem('toplanti:newsv')===u)return 0;localStorage.setItem('toplanti:newsv',u)}catch(e){}return 1}
@@ -489,7 +490,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="android.js?v=20261225m"></script>
 <script src="notify.js?v=20261225m"></script>
 <script src="qr.js?v=20261223b"></script>
-<script src="i18n.js?v=20261226q"></script>
+<script src="i18n.js?v=20261226r"></script>
 <script>S("lookfx.js")</script>
 <script src="telbg.js?v=20261225e"></script>
 <script src="look.js?v=20261225e"></script>
@@ -540,6 +541,7 @@ window.tpHepsi=yukle;if(T)addEventListener('DOMContentLoaded',function(){var t=0
 <script src="onar.js?v=20261226g"></script>
 <script src="zemin.js?v=20261226q"></script>
 <script src="onde.js?v=20261226q"></script>
+<script src="film.js?v=20261226r"></script>
 <script src="kapi.js?v=20261226j"></script>
 <script src="kapsul.js?v=20261226q"></script>
 <script src="ani.js?v=20261226q"></script>
@@ -607,6 +609,7 @@ const IC={fire:'<path d="M12 3c.6 3.4 4.9 5.2 4.9 10.1A4.9 4.9 0 0 1 12 18a4.9 4
   camOff:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3zM3.5 3.5l17 17"/>',
   share:'<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 13.5V8M9.5 10.5L12 8l2.5 2.5"/>',
   chat:'<path d="M4.5 5.5h15v10.5H10L5.5 19.5v-3.5h-1z"/>',
+  film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14M3 12h18M3 8.5h5M3 15.5h5M16 8.5h5M16 15.5h5"/>',
   el:'<path d="M18 11V6a1.5 1.5 0 0 0-3 0v5M15 10.5V4.5a1.5 1.5 0 0 0-3 0v6M12 10.5V5.5a1.5 1.5 0 0 0-3 0v8.5M18 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.6-2.8L3.6 14.6a1.5 1.5 0 0 1 2.3-1.9L9 15.5"/>',
   people:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.2" r="2.5"/><path d="M15.8 14.1c2.4.1 4.2 1.7 4.7 4.4"/>',
   gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -893,10 +896,10 @@ function scrTo(p){if(!p.tr)return;const s=L.scr;
   if(p.sS)p.sS.replaceTrack(s?.v||null).catch(()=>{});else if(s?.v){p.sS=p.pc.addTrack(s.v,L.scrStream);prefCodec(p)}
   if(p.sA)p.sA.replaceTrack(s?.a||null).catch(()=>{});else if(s?.a)p.sA=p.pc.addTrack(s.a,L.scrStream);
   tuneSenders(p)}
-const stateMsg=()=>({t:'st',md:C.mode,name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,on:Onde.on?1:0,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me,cc:CC.on,ct:CC.ct,yz:Yazi.hazir?1:0,dk:CC.dk,df:!!L.deaf,t0:C.sira||C.t0||0,pf:1,gs:1,el:C.el||0,...Kapi.durum()});
+const stateMsg=()=>({t:'st',md:C.mode,name:C.name,uid:typeof People!=='undefined'?People.uid:'',rec:Rec.on,mic:!!(L.micOn&&L.raw),cam:!!L.cam,scr:!!L.scr,on:Onde.on?1:0,camId:L.av?.id,scrId:L.scrStream?.id,net:NET.me,cc:CC.on,ct:CC.ct,yz:Yazi.hazir?1:0,dk:CC.dk,df:!!L.deaf,t0:C.sira||C.t0||0,pf:1,gs:1,el:C.el||0,...Film.durum(),...Kapi.durum()});
 function sendState(p){if(p.dc.readyState==='open')try{p.dc.send(JSON.stringify(stateMsg()))}catch{}}
 function bcast(){if(C.in)P.forEach(sendState)}
-function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){Kapi.sira(p,m);if(m.uid&&C.ban.has(m.uid)&&amHost()){kick(p.id);return}if(m.md&&m.md!==C.mode&&p.st.md&&p.st.md!==m.md){C.mode=m.md;toast(m.md==='end'?`${p.name}: biri çıkınca görüşme bitecek`:`${p.name} görüşmeyi açık odaya çevirdi`)}const eski=p.st,was=eski.scr,wr=eski.rec;p.st=m;Kapi.durumGeldi(p,m);if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);Soz.durum(p,eski);CC.gec(p);paintAll()}
+function onMsg(p,m){if(m.t==='sdp')onSdp(p,m.d);else if(m.t==='st'){Kapi.sira(p,m);if(m.uid&&C.ban.has(m.uid)&&amHost()){kick(p.id);return}if(m.md&&m.md!==C.mode&&p.st.md&&p.st.md!==m.md){C.mode=m.md;toast(m.md==='end'?`${p.name}: biri çıkınca görüşme bitecek`:`${p.name} görüşmeyi açık odaya çevirdi`)}const eski=p.st,was=eski.scr,wr=eski.rec;p.st=m;Kapi.durumGeldi(p,m);Film.geldi(p,eski);if(was&&!m.scr)RC.peerShareEnded(p.id);if(m.name)p.name=m.name;if(m.scr&&!was){C.grid=false;const two=[...P.values()].some(q=>q!==p&&q.st.scr);if(!C.pin)toast(two?`${p.name} de ekranını paylaşıyor — ekranlar yan yana`:`${p.name} ekranını paylaşıyor`)}if(m.rec&&!wr)toast(`${p.name} toplantıyı kaydediyor`);Soz.durum(p,eski);CC.gec(p);paintAll()}
   else if(m.t==='chat')chatIn(p,m);else if(m.t==='fx')Sfx.incoming(p,m);else if(m.t==='wh'||m.t==='gir')Soz.recv(p,m);else if(m.t==='ink')Ink.recv(p,m);else if(m.t==='cap')CC.recv(p,m);else if(m.t==='kac'||m.t==='kacd')CC.kacAl(p,m);else if(m.t==='w')Watch.recv(p,m);else if(m.t==='wb')WB.recv(p,m);else if(/^rc[qaex]$/.test(m.t))RC.recv(p,m);else if(m.t==='kick'||m.t==='kicked')kickIn(p,m);else if(m.t==='sus')Kapi.susGeldi(p);else if(m.t==='bye')byeFrom(p.id)}
 /* ── görüşmeden çıkarma: sadece başlatan (en erken giren, durumdaki t0) yapabilir; herkes başlatanı kendisi doğrular ── */
 const hostId=()=>{let id=me,t=C.sira||C.t0||Infinity;P.forEach(p=>{const x=+p.st.t0||Infinity;if(x<t){t=x;id=p.id}});return id};
@@ -917,7 +920,7 @@ function byeFrom(id){const p0=P.get(id);if(!p0)return;drop(id,C.mode==='end'?'':
 /* arama türü (kullanıcı isteği): özel arama (DM) = biri çıkınca biter; toplantı/grup = açık oda, kimse kalmasa da sürer. Diğer menüsünden değişir */
 function endCheck(p0){if(!C.in||C.mode!=='end'||[...P.values()].some(p=>p.joined))return;leave({ended:p0?.name||'Karşı taraf',u:p0?.st?.uid})}
 function modeSet(m){C.mode=m;P.forEach(sendState);toast(m==='end'?'Arama: biri çıkınca görüşme biter':'Açık oda: herkes çıksa da oda açık kalır');paintAll()}
-function drop(id,why){const p=P.get(id);if(!p)return;PF.rx.forEach((r,k)=>{if(r.p===id)pfFail(k)});if(C.in&&p.joined)Bil.play('leave');RC.drop(id);P.delete(id);Soz.dustu(id);clearTimeout(p.dt);try{p.pc.close()}catch{}
+function drop(id,why){const p=P.get(id);if(!p)return;PF.rx.forEach((r,k)=>{if(r.p===id)pfFail(k)});if(C.in&&p.joined)Bil.play('leave');RC.drop(id);P.delete(id);Soz.dustu(id);Film.dustu(p);clearTimeout(p.dt);try{p.pc.close()}catch{}
   p.streams.forEach(s=>$(`#auds [data-s="${s.id}"]`)?.remove());
   C.flipR=rects();[id,id+':s'].forEach(k=>{const t=TL.get(k);if(t){ghost(t.el);t.el.remove();TL.delete(k);C.flipR.delete(t.el)}});if(C.pin.startsWith(id))C.pin='';
   if(why)toast(`${p.name} ${why}`);paintAll()}
@@ -1209,14 +1212,14 @@ function outCall(d){C.isl={...d,t0:Date.now()};miniBar()}
 function ocClose(){C.isl=null;miniBar()}
 function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   $('#app').innerHTML=`<div class="call"><header class="top"><div class="t1"><button class="hb" data-a="tohome" aria-label="Ana menü (görüşme sürer)" data-tip="Ana menü — görüşme sürer">${ic('back')}</button><b>Toplantı</b><button class="cd" data-a="invite" data-tip="Davet bağlantısını kopyala">${fmtCode(C.code)}${ic('copy')}</button></div>
-    <span class="rc" id="rcChip" hidden></span><span class="tm" id="tm">00:00</span></header>
+    <span class="rc fl" id="flChip" hidden></span><span class="rc" id="rcChip" hidden></span><span class="tm" id="tm">00:00</span></header>
   <div class="body"><section class="stage" id="stage"><div class="main" id="main"></div><div class="sdiv" id="sdiv" role="separator" aria-orientation="vertical" aria-label="Paylaşım ile kişiler arasındaki boyut — oklarla ayarla" tabindex="0" data-tip="Sürükle: boyutu ayarla · çift tık: varsayılan"></div><div class="strip" id="strip"></div><button class="lay-b" id="layB" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Görünüm düzeni" data-tip="Düzeni değiştir">${ic('lay')}<span>Düzen</span></button>
     <div class="alone" id="alone"><span>Henüz kimse yok. Bağlantıyı gönder, katılsınlar.</span><button class="btn pri" data-a="invite">${ic('copy')}Bağlantıyı kopyala</button></div></section>
     <aside class="side" id="side" hidden></aside></div>
   <div class="schip" id="schip" hidden><i class="d"></i><span></span><button class="q" data-a="sq">Kalite</button><button class="q" data-a="onde" aria-pressed="false" data-tip="Odan silinir, ekranının köşesinde sen durursun">Beni göster</button><button class="q pen" data-a="pen" aria-pressed="false" data-tip="Ekrana çiz — paylaştığın ekranın üstüne, herkes görür">Çiz</button><button class="x" data-a="share">Durdur</button></div>
   <nav class="dock" id="dock" aria-label="Görüşme kontrolleri">
     <button class="cb" data-a="mic"><i class="lv"></i></button><button class="cb" data-a="cam"></button><button class="cb" data-a="deaf"></button><button class="cb" data-a="onar"></button>
-    <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="atis" aria-pressed="false" data-tip="Ekrana at — video ya da GIF herkesin ekranında sesiyle oynar">${ic('atis')}<span class="lb">Ekrana at</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><button class="cb" data-a="el" hidden></button><i class="sep"></i>
+    <button class="cb" data-a="share"></button><button class="cb" data-a="rec"></button><button class="cb" data-a="film" hidden></button><button class="cb" data-a="sfx" aria-pressed="false" data-tip="Ses efektleri (tuş atanabilir)">${ic('fx')}<span class="lb">Efektler</span></button><button class="cb" data-a="atis" aria-pressed="false" data-tip="Ekrana at — video ya da GIF herkesin ekranında sesiyle oynar">${ic('atis')}<span class="lb">Ekrana at</span></button><button class="cb" data-a="cc" aria-pressed="false"></button><button class="cb" data-a="el" hidden></button><i class="sep"></i>
     <button class="cb" data-a="chat" data-tip="Sohbet">${ic('chat')}<span class="lb">Sohbet</span></button>
     <button class="cb" data-a="people" data-tip="Kişiler">${ic('people')}<span class="lb">Kişiler</span></button>
     <button class="cb" data-a="set" data-tip="Ayarlar">${ic('gear')}<span class="lb">Ayarlar</span></button>
@@ -1225,14 +1228,14 @@ function callUI(){document.title='Toplantı · '+fmtCode(C.code);TL.clear();
   clearInterval(C.timer);C.timer=setInterval(()=>{if(!C.in)return;const e=$('#tm'),t=callTime();if(e)e.textContent=t;const mt=$('#ciT');if(mt)mt.textContent=t;Rec.tick()},1000);
   miniBar();paintAll();if(!RM())$('.call').animate([{opacity:0},{opacity:1}],{duration:300})}
 /* görüşme çubuğu özelleştirme: Chat.tb 'd' listesi (gizlenenler “Diğer” menüsünde) */
-const DKT=[['cam','Kamera','📷'],['deaf','Kulaklık kapat','🎧'],['onar','Sesimi düzelt','✨'],['share','Ekran paylaş','🖥️'],['rec','Kayıt','⏺️'],['sfx','Efektler','🔊'],['atis','Ekrana at','🎬'],['cc','Altyazı','💬'],['el','El kaldır','✋'],['chat','Sohbet','💭'],['people','Kişiler','👥'],['set','Ayarlar','⚙️']];
+const DKT=[['cam','Kamera','📷'],['deaf','Kulaklık kapat','🎧'],['onar','Sesimi düzelt','✨'],['share','Ekran paylaş','🖥️'],['rec','Kayıt','⏺️'],['film','Gecenin filmi','🎬'],['sfx','Efektler','🔊'],['atis','Ekrana at','🎬'],['cc','Altyazı','💬'],['el','El kaldır','✋'],['chat','Sohbet','💭'],['people','Kişiler','👥'],['set','Ayarlar','⚙️']];
 window.tbDock=function(){const d=$('#dock');if(!d)return;const h=Chat.tb.get().d;DKT.forEach(([k])=>$$(`.cb[data-a="${k}"]`,d).forEach(b=>b.classList.toggle('tb-h',h.includes(k))))};
 function dockMore(b){if(document.querySelector('.ch-pop.dmm')){if(Chat.popOpen)Chat.closePop();return}
-  const hid=DKT.filter(([k])=>{const o=$(`#dock .cb[data-a="${k}"]`);return o&&!o.hidden&&getComputedStyle(o).display==='none'}).map(([k,n,e])=>[k,k==='share'&&L.scr?'Paylaşımı durdur':k==='rec'&&Rec.on?'Kaydı durdur':k==='deaf'&&L.deaf?'Kulaklığı aç':k==='cc'&&CC.on?'Altyazı ayarları':n,e]);
+  const hid=DKT.filter(([k])=>{const o=$(`#dock .cb[data-a="${k}"]`);return o&&!o.hidden&&getComputedStyle(o).display==='none'}).map(([k,n,e])=>[k,k==='share'&&L.scr?'Paylaşımı durdur':k==='rec'&&Rec.on?'Kaydı durdur':k==='film'&&Film.on?'Filmi bitir':k==='deaf'&&L.deaf?'Kulaklığı aç':k==='cc'&&CC.on?'Altyazı ayarları':n,e]);
   const p=Chat.pop(`<div class="ch-qa ch-qa1 ch-mm">${hid.map(([k,n,e])=>`<button data-dm="${k}">${e} ${n}</button>`).join('')}${Zemin.can()?'<button data-a="zem">🖼️ Kamera arka planı</button>':''}<button data-dmode="${C.mode==='end'?'open':'end'}" title="${C.mode==='end'?'Şu an: biri çıkınca biter':'Şu an: açık oda'}">${C.mode==='end'?'🚪 Açık odaya çevir — kimse kalmasa da sürsün':'📞 Biri çıkınca bitsin'}</button><hr><div class="tb-ed tb-in"><b class="ch-lsh">Çubukta görünenler</b>${Chat.tb.rows('d',DKT)}</div></div>`,b,'ch-qr dmm',true);
   Chat.tb.wire(p);p.addEventListener('click',e=>{const md=e.target.closest('[data-dmode]');if(md){Chat.closePop();modeSet(md.dataset.dmode);return}const x=e.target.closest('[data-dm]');if(!x)return;Chat.closePop();const o=$(`#dock .cb[data-a="${x.dataset.dm}"]`);if(o){o.classList.add('tb-tmp');o.click();o.classList.remove('tb-tmp')}})}
 /* sığdırma (2026-12-10): çubuk ekrana sığmıyorsa az kullanılanlar sırayla gizlenir (.fit-h) → dockMore onları “Diğer”de listeler (display:none olanları okur) */
-const FITO=['onar','deaf','atis','sfx','rec','cc','set','share','el','chat','people'];let FITK='';
+const FITO=['film','onar','deaf','atis','sfx','rec','cc','set','share','el','chat','people'];let FITK='';
 function dockFit(){const d=$('#dock');if(!d||!d.offsetParent)return;const k=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length;if(k===FITK)return;
   d.querySelectorAll('.fit-h').forEach(x=>x.classList.remove('fit-h'));for(const a of FITO){if(d.scrollWidth<=d.clientWidth+1)break;const o=d.querySelector(`.cb[data-a="${a}"]`);if(o&&getComputedStyle(o).display!=='none')o.classList.add('fit-h')}
   FITK=innerWidth+'|'+[...d.children].filter(x=>!x.classList.contains('fit-h')&&getComputedStyle(x).display!=='none').length}
@@ -1255,7 +1258,7 @@ function flip(fn,pre){if(RM()||!$('#main')){fn();return}const R=pre||rects();fn(
   R.forEach((a,el)=>{if(!el.isConnected)return;const b=el.getBoundingClientRect();if(!b.width)return;const dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
     if(Math.abs(dx)<2&&Math.abs(dy)<2&&Math.abs(sx-1)<.02&&Math.abs(sy-1)<.02)return;
     el.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:'0 0',transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1)'})})}
-function paintAll(){if(C.in){flip(paintStage,C.flipR);C.flipR=null;paintDock();paintSide();paintChip();Rec.paint();miniBar()}else pvPaint()}
+function paintAll(){if(C.in){flip(paintStage,C.flipR);C.flipR=null;paintDock();paintSide();paintChip();Rec.paint();Film.boya();miniBar()}else pvPaint()}
 const callTime=()=>{const s=Math.floor((Date.now()-C.t0)/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 /* görüşme sürerken uygulamada gezinme: üstte iPhone'daki yeşil arama şeridi gibi ince çubuk (dokun → görüşmeye dön) */
 function islTitle(){const d=C.isl,ps=[...P.values()];if(d?.n)return d.n;if(ps.length===1)return ps[0].name;
@@ -1383,7 +1386,7 @@ const stGr=k=>SHG.find(g=>g[0]&&g[2].includes(k))?.[0]||'';
 /* 2026-12-13 sadeleştirme (kullanıcı: “ayarlar sade, kolay erişilebilir, herkes ne olduğunu anlasın”): her sayfanın başında tek cümle ne işe yaradığı (SHD),
    üstte “Ayar ara” (SHK anahtar kelimeleri → sekme), Ses'te uzman ayarlar kapalı “Gelişmiş ayarlar” altında (SH.adv). */
 const SHD={kis:'Renkler, arka plan, yazı tipi ve açılış animasyonu.',ses:'Mikrofonun, hoparlörün ve karşı tarafın seni nasıl duyduğu.',bil:'Mesaj ve arama gelince nasıl haber verileceği.',gor:'Kameran ve görüntü kalitesi.',ekr:'Ekranını paylaşırken akıcılık ve netlik.',alt:'Konuşulanları yazıya çevirme ve dil.',kay:'Görüşmeyi kendi bilgisayarına kaydetme.',cz:'Paylaşılan ekranın üstüne çizim.',bag:'İnternet bağlantısı ve sunucu ayarları.',hes:'Adın, fotoğrafın, durumun ve giriş/çıkış.',eng:'Engellediğin kişiler.',yed:'Sohbetlerini ve ayarlarını yedekleme.',stm:'Steam hesabını bağlama.',reh:'Uygulamayı adım adım tanı.'};
-const SHK={kis:'mesaj balonu rengi aralık profil fotoğrafı şekli zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'kısayol tuş bas konuş ada kapsül oyun mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo sesimi düzelt cızırtı kötü mikrofon onar test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720 arka plan bulanık bulanıklaştır blur sanal resim loş karanlık ışık aydınlat',ekr:'ekran paylaş paylaşım oyun kare çözünürlük beni göster önünde yayıncı kamera',alt:'çok doğru altyazı özel kelimeler geç katılana özet kaçırdıklarım altyazı yazıya çevir döküm dil konuşma',kay:'kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'geçen yıl bugün anı eski fotoğraf açıklama bağlantı biyografi instagram hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
+const SHK={kis:'mesaj balonu rengi aralık profil fotoğrafı şekli zippo çakmak silme yakma tema renk arka plan yazı tipi görünüm stil karanlık açık koyu animasyon açılış duvar kağıdı',ses:'kısayol tuş bas konuş ada kapsül oyun mikrofon hoparlör gürültü engelleme yankı ses kalitesi stüdyo sesimi düzelt cızırtı kötü mikrofon onar test kulaklık sesi duy',bil:'bildirim zil titreşim sessiz uyarı haber',gor:'kamera görüntü video kalite avatar 1080 720 arka plan bulanık bulanıklaştır blur sanal resim loş karanlık ışık aydınlat',ekr:'ekran paylaş paylaşım oyun kare çözünürlük beni göster önünde yayıncı kamera',alt:'çok doğru altyazı özel kelimeler geç katılana özet kaçırdıklarım altyazı yazıya çevir döküm dil konuşma',kay:'gecenin filmi klip an kahkaha kayıt kaydet video klasör',cz:'çiz kalem çizim',bag:'bağlantı internet sunucu turn ağ',hes:'geçen yıl bugün anı eski fotoğraf açıklama bağlantı biyografi instagram hesap profil ad isim fotoğraf durum çıkış giriş meşgul',eng:'engel engellenen kişi',yed:'yedek yedekle dışa aktar geri yükle',stm:'steam oyun',reh:'rehber yardım tur nasıl'};
 const stFold=t=>String(t||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 function stFind(q){const n=$('.st-n');if(!n)return[];const f=stFold(q).trim(),hits=[];$$('[data-sht]',n).forEach(b=>{const k=b.dataset.sht,t=SHT.find(x=>x[0]===k),ok=!f||stFold(t[1]+' '+(SHK[k]||'')+' '+(SHD[k]||'')).includes(f);b.hidden=!ok;if(ok)hits.push(b)});
   n.classList.toggle('srch',!!f);let e=$('.st-q0',n);if(f&&!hits.length){if(!e){e=document.createElement('p');e.className='st-q0';n.append(e)}e.textContent='Sonuç yok'}else if(e)e.outerHTML='';return hits}
@@ -1476,7 +1479,7 @@ function shPaint(){const b=$('#shb');if(!b)return;queueMicrotask(shAnim);$$('[da
       ${Onde.ayar()}
       <p class="note">Bilgisayarın sesi de gitsin istersen paylaşım penceresinde “Sistem sesini de paylaş”ı işaretle. Akıcı ve Oyun için <b>Tüm ekran</b>'ı seç. Karşı tarafta takılırsa çözünürlüğü düşür.${L.scr?'<br><br>Şu an: <span id="srNow">ölçülüyor…</span>':''}</p>`;
     if(L.scr){const t=async()=>{const e=$('#srNow');if(!e)return;e.innerHTML=$('#schip span')?.innerHTML.replace(/^Ekranını paylaşıyorsun · /,'')||'';SH.t=setTimeout(t,1000)};t()}}
-  else if(SH.tab==='kay'){b.innerHTML='<p class="hint">Yükleniyor…</p>';Rec.settings(b)}
+  else if(SH.tab==='kay'){b.innerHTML='<p class="hint">Yükleniyor…</p>';Promise.resolve(Rec.settings(b)).then(()=>Film.ayar(b))}
   else if(SH.tab==='alt'){const self=lsg('toplanti:ccself','1')!=='0',lg=lsg('toplanti:cclang','tr-TR');
     b.innerHTML=`<span class="lb">Konuşma dili</span><div class="seg" role="radiogroup" aria-label="Konuşma dili">${[['tr-TR','Türkçe'],['en-US','English']].map(([k,n])=>`<button data-cclang="${k}" aria-pressed="${lg===k}">${n}</button>`).join('')}</div>
       <p class="hint">Senin konuştuğun dil.</p>
@@ -1593,7 +1596,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[
   else if(a==='sp3'){S.sp3=!S.sp3;save();applyVol();shPaint();toast(S.sp3?'🎧 360° ses açık — herkesin sesi ekrandaki yerinden gelir (kulaklıkla)':'360° ses kapalı')}
   else if(a==='abt')abTest()
   else if(a==='wstop'){Chat.closePop();Watch.stop()}
-  else if(a==='rec')Rec.toggle();
+  else if(a==='rec')Rec.toggle();else if(a==='film')Film.on?Film.bitir():Film.ac();
   else if(a==='sq')settings('ekr');
   else if(a==='chat'||a==='people')sideOpen(a);
   else if(a==='dmore'){if(Chat.popOpen){Chat.closePop();return}dockMore(b)}
@@ -1653,7 +1656,7 @@ function toast(msg,act,fn,ms){$('.toast')?.remove();const t=document.createEleme
   clearTimeout(TT);TT=setTimeout(()=>{if(RM()||!t.isConnected){t.remove();return}t.animate([{opacity:1,translate:'-50% 0'},{opacity:0,translate:`-50% ${y0*.7}px`,scale:.96}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>t.remove(),()=>t.remove())},ms||(act?7000:3600));return t}
 
 /* ── ayrılma ── */
-function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;calNote(r.c,{x:1});Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Ozet.bitir();Sfx.stopAll();Soz.sifir();Atis.stop();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;Kapi.sifirla();srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
+function leaveQuiet(){C.gen=(C.gen|0)+1;C.isl=null;if(C.outRing){const r=C.outRing;C.outRing=null;calNote(r.c,{x:1});Bil.ping(r.t,{key:'cx',gap:0,title:'Cevapsız arama',body:r.n+' aradı',prio:4,url:location.origin+location.pathname+'#iptal='+r.c})}if(!C.in){miniBar();return}Ozet.bitir();Film.cik();Sfx.stopAll();Soz.sifir();Atis.stop();if(Rec.on)Rec.stop();RC.end();Watch.stop(true);WB.reset();C.in=false;Kapi.sifirla();srReset();clearInterval(C.vcT);CC.end();try{People.callState(false)}catch{}P.forEach(p=>{try{if(p.dc.readyState==='open')p.dc.send(JSON.stringify({t:'bye'}))}catch{}});sig({t:'bye'}).catch(()=>{}); /* sinyalden de: veri kanalı henüz açılmamış ya da bizim hiç görmediğimiz (teklifi yolda olan) kişiler de duysun — yoksa onlarda hayalet kalır */
   if(C.bye)fetch(NT+TOP(C.code),{method:'POST',body:C.bye,keepalive:true}).catch(()=>{});
   [...P.keys()].forEach(id=>drop(id,''));try{C.es?.close()}catch{}C.es=null;sigClean();clearInterval(C.timer);clearTimeout(C.st);
   Onde.bit();if(L.scr){L.scr.s.getTracks().forEach(t=>t.stop());L.scr=null}try{C.lock?.release()}catch{}C.lock=null;TL.clear();$('.sh-bg')?.remove()}

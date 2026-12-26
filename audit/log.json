@@ -15773,5 +15773,40 @@
     "text": "Kapsül kasa değildir: teknik bilgisi olan biri erken açabilir."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T18:09:00+03:00",
+  "change": "Toplantı · Gecenin filmi: güldüğünüz anlar kendiliğinden film olur",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Görüşmedeki komik anlar, kimse kaydetmediyse kayboluyordu.",
+    "fix": "“Film” açıkken kahkahalar yakalanır, sonunda yaklaşık bir dakikalık film hazır olur."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Oyun oynarken bilgisayara ne kadar yük bindirdiği gerçek ekran kartında henüz ölçülmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Çok hafif gülüşler kaçabilir; “Anı ekle” bunun için var."
+   }
+  ]
  }
 ]

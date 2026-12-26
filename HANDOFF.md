@@ -7,8 +7,8 @@
 
 **Son güncelleme:** 2026-12-26 (Toplantı: görüldü mavisi)
 **Son commit:** Toplantı — görüldü mavisi tek kaynaktan (`--gv`), grupta tek mavi de her balonda belli. Harita ek 167, test `tikler-grup.js [tel]`.
-**Önceki commit:** Toplantı — zaman kapsülünde gün ve saat sayfası (takvim + tekerlekler). Harita ek 166, KARARLAR “Zaman kapsülü”, test `kapsul.js [--tel]`.
-- **Açık:** gerçek telefonda denenmedi. İleri tarihli mesaj ve etkinlik pencereleri hâlâ tarayıcının tarih kutusunu kullanıyor.
+**Önceki commit:** Toplantı — zaman kapsülünde gün ve saat iPhone tarzı tamburla seçiliyor (takvim sayfası beğenilmedi, silindi). Harita ek 166, KARARLAR “Zaman kapsülü”, test `kapsul.js [--tel]`.
+- **Açık:** gerçek telefonda denenmedi. İleri tarihli mesaj ve etkinlik pencereleri hâlâ tarayıcının tarih kutusunu kullanıyor; kullanıcı tamburu beğenirse oralara da konacak.
 **Önceki commit:** Toplantı — “Yaklaşan” satırları okunur ve sade (`People.evRow`, `.hm-ev`). Harita ek 165, test `yaklasan.js [tel]`.
 **Önceki commit:** Toplantı — gecenin filmi (`film.js`, `film-isci.js`, `film-kulak.js`). Harita ek 164, KARARLAR “Gecenin filmi”, test `film.js [--kisa]`.
 - **Açık:** gerçek oyun + gerçek ekran kartında yük ölçülmedi; Windows'ta H.264 + AAC çıktısı denenmedi (burada H.264 + Opus).

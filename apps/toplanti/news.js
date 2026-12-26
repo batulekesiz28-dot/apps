@@ -10,11 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.23',d:'26 Aralık 2026',t:'Görüldü mavisi geri geldi',items:[
+    {v:'2026.12.26.24',d:'26 Aralık 2026',t:'Görüldü mavisi geri geldi',items:[
       ['✅','Görüldü mavisi','Herkes gördüyse iki tik, grupta bazıları gördüyse tek tik mavi yanar. Artık her balon renginde ve stilinde belli oluyor.']]},
-    {v:'2026.12.26.22',d:'26 Aralık 2026',t:'⏳ Kapsülün günü artık kolay seçiliyor',items:[
-      ['🗓️','Tek dokunuşla takvim','Tarihe dokun: ay takvimi ve saat aynı sayfada açılır. Ay adına dokununca başka aya ya da yıla atlarsın.'],
-      ['🕰️','Kaydırarak saat','Saati ve dakikayı parmağınla ya da fare tekerleğiyle kaydır. Kapsülün açılmasına ne kadar kaldığı üstte yazar.']]},
+    {v:'2026.12.26.23',d:'26 Aralık 2026',t:'⏳ Kapsülün günü çevirerek seçiliyor',items:[
+      ['⏳','Çevir, bırak','Gün, ay, yıl ve saat tek tamburda. Parmağınla ya da farenle çevir, bıraktığın yerde durur. Ayrı takvim sayfası yok.'],
+      ['✨','Tek dokunuşluk günler','Yılbaşı, 1 ay sonra ya da 1 yıl sonra: dokun, tambur oraya döner. Açılmasına ne kadar kaldığı altında yazar.']]},
     {v:'2026.12.26.21',d:'26 Aralık 2026',t:'Yaklaşanlar sadeleşti',items:[
       ['📅','Yaklaşan','Ana ekrandaki planlar ve kapsüller artık rahat okunuyor, tarih sırasında duruyor. Satıra dokunman yeterli.']]},
     {v:'2026.12.26.20',d:'26 Aralık 2026',t:'🎬 Gecenin filmi',items:[

@@ -217,6 +217,9 @@ html[data-motion=off] .rg-av::before,html[data-motion=off] .rg-av::after{animati
 .st-r:active{background:var(--sf2)}.st-r:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
 .st-ben{gap:16px;min-height:84px;padding:8px 16px}.st-ben .ava{width:60px;height:60px;flex:none;font-size:22px}.st-ben b{font-size:18px;font-weight:600}
 .st-li .st-q0{margin:24px 20px;text-align:center;font-size:14px}
+.zm-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:8px}.zm-l button{display:grid;gap:6px;min-width:0;text-align:center;font-size:12.5px;color:var(--ink2);border-radius:12px}.zm-l button[hidden]{display:none}
+.zm-l i,.zm-l img{display:grid;place-items:center;width:100%;aspect-ratio:16/10;border-radius:12px;object-fit:cover;background:var(--sf2);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);transition:outline-color .15s;outline:2.5px solid transparent;outline-offset:2px}.zm-l svg.i{width:24px;height:24px}.zm-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zm-l button:hover i{background:var(--sf3)}.zm-l [aria-checked=true] i,.zm-l [aria-checked=true] img{outline-color:var(--acc)}.zm-l [aria-checked=true]{color:var(--ink);font-weight:600}
 .st-dene{margin-top:10px}.st-cv .st-dene{position:absolute;inset:0;margin:auto;width:fit-content}
 /* oyun durumu */
 .hm-g .hm-rt small.gm{color:#7CE3A2;font-weight:600}

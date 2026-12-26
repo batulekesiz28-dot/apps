@@ -238,7 +238,10 @@
       for(const [a,ad] of [['mic','Mikrofon'],['cam','Kamera']]){const b=D.qa(`[data-a=${a}]`).find(D.vis);if(!b){D.add('calismadi','w',`${ad} düğmesi görünmüyor`);continue}
         const ch=await D.changed(()=>D.click(b,{wait:600}));D.expect(ch,`${ad} düğmesine basınca bir şey değişmiyor`,'',b);await D.click(b,{wait:500})}
       for(const [a,ad] of [['chat','Sohbet paneli'],['people','Kişiler paneli']]){const b=D.qa(`[data-a=${a}]`).find(D.vis);if(!b)continue;const ch=await D.changed(()=>D.click(b,{wait:800}));
-        D.expect(ch,`${ad} açılmıyor`,'',b);scan(D,true);await D.click(D.qa(`[data-a=${a}]`).find(D.vis)||b,{wait:500})}
+        D.expect(ch,`${ad} açılmıyor`,'',b);scan(D,true);
+        if(a==='people'){const k=D.v('[data-kp=kilit]');if(D.expect(k,'“Kapıyı kilitle” anahtarı görünmüyor','Kişiler paneli, başlatan')){await D.click(k,{wait:500});D.expect(D.v('[data-kp=kilit][aria-checked=true]'),'Kapı kilitlenmiyor','',k);const k2=D.v('[data-kp=kilit]');if(k2)await D.click(k2,{wait:400})}}/* ek 153 */
+        await D.click(D.v('[data-a=sclose]')||D.qa(`[data-a=${a}]`).find(D.vis)||b,{wait:500})}/* telefonda panel çubuğu örter → kendi ✕'i */
+      {let z=null;try{z=D.win.eval('Zemin')}catch{}if(z?.can()){D.win.eval("settings('gor')");const t=await until(()=>D.vis(D.q('.zm-l [data-zem=cok]'))&&D.q('.zm-l [data-zem=cok]'),3000);if(D.expect(t,'Kamera arka planı seçenekleri açılmıyor','Ayarlar › Görüntü')){await D.click(t,{wait:900});D.expect(D.q('.zm-l [data-zem=cok][aria-checked=true]'),'Arka plan seçilmiyor','',t);scan(D,true);await z.sec('');}await D.closeAll()}}/* kamera arka planı (ek 153) */
       {let w=null;try{w=D.win.eval('WB')}catch{}if(w){w.open();const t=await until(()=>D.vis(D.q('.tile.wbt .wb-c')),3000);D.expect(t,'Beyaz tahta açılmıyor','Paylaş › Beyaz tahta');if(t){await sleep(400);scan(D,true);w.close();await sleep(300)}}}/* beyaz tahta (2026-12-15) */
       const lv=D.qa('[data-a=leave]').find(D.vis);if(D.expect(lv,'Ayrıl düğmesi görünmüyor')){await D.click(lv,{wait:1500});const out=await until(()=>!D.q('.call'),4000);D.expect(out,'Ayrıl’a basınca görüşmeden çıkılmıyor','',lv);scan(D,true)}
       await D.go('')}},

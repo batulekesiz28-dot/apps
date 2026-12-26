@@ -15908,5 +15908,41 @@
     "text": "Çok hafif gülüşler kaçabilir; “Anı ekle” bunun için var."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T19:02:00+03:00",
+  "change": "Toplantı · Altyazı artık sen konuşurken yazıyor",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Altyazı cümlenin bitmesini bekliyor, yazı çok geç geliyordu.",
+    "fix": "Bilgisayarda konuşurken yazan yeni motor geldi: ilk kelime yaklaşık yarım saniyede görünür."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Mikrofonu kısık olanın konuşması hiç yazılmıyordu.",
+    "fix": "Kısık ses kendiliğinden yükseltilip dinleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Hızlı ve argolu sohbette ne kadar doğru yazdığı gerçek görüşmede henüz denenmedi."
+   }
+  ]
  }
 ]

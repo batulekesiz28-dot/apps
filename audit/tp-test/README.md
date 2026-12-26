@@ -77,3 +77,6 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 ## Gecenin filmi (ek 164)
 - `node film.js [--ses=klasör] [--kam=kişi.mjpeg] [--png=klasör]` — üç kişi: onay, kahkaha yakalama, film oynuyor mu (süre, ses, 25 MB). `--ses` klasöründe `ali.wav veli.wav can.wav` (44 sn; gerçek kahkaha + konuşma, repoya koyma). Yavaş makinede ~2,5 dk.
 - `node film.js --kisa` — elle an, fısıltı, filmden çıkma, eski sürüm, ekransız film, sohbete atma, silme (~1 dk).
+
+## Akan altyazı (ek 165)
+- `AK=klasör node akar.js` — gerçek ses, gerçek model, iki kişi: gecikme (ilk/son kelime), doğruluk, arkadan düzeltme, dil değişimi, motor durunca Google. `AK`: `mik.wav`, `mik.txt`, `m/` (Hugging Face `mihuai/turkish-stt-66m-v2`), `n/node_modules/onnxruntime-web`. `AK` yoksa yalnız “motor inemezse” bölümü.

@@ -19,7 +19,7 @@ const CC=(()=>{
      (telefon uygulaması, bilgisayar uygulaması: st.ct===0) altyazıyı açan ve modeli hazır olan bilgisayar kendi ekranı için yazar. */
   const can=()=>Yazi.hazir||!!SR&&ST.err<6;
   function sync(){const w=C.in&&need(),k=w&&L.micOn&&!!L.raw&&!Soz.fis /* fısıldarken yazıya dökülmez: altyazı herkese gider */,n=k&&!Yazi.hazir&&!!SR&&ST.err<6;
-    if(w&&Yazi.acik&&!Yazi.st)Yazi.hazirla();
+    if(w&&Yazi.acik&&!Yazi.st)Yazi.hazirla();if(w&&lang()==='tr-TR'&&!Akar.st)Akar.hazirla();
     const c=can()?1:0;if(ST.ct!==c){ST.ct=c;if(C.in)setTimeout(bcast,0)}
     if(w&&!ST.want){const p=[...P.values()].find(p=>p.st.cc);if(p&&!ST.told.has(p.name)&&(k&&c||!c&&p.st.yz)){ST.told.add(p.name);toast(`${p.name} altyazıyı açtı — konuşman yazıya dökülüyor`)}}
     if(k&&Yazi.hazir)Yazi.dinle(me,L.raw);else Yazi.birak(me);
@@ -32,6 +32,10 @@ const CC=(()=>{
   /* kesinleşmeden kapanan söz kaybolmasın */
   function sonla(){if(ST.seg&&ST.ara)yay(ST.seg,ST.ara,true);ST.seg='';ST.ara=''}
   Yazi.cikti=(u,id,x,f)=>{if(!C.in)return;if(u===me)yay(id,x,f);else{const p=P.get(u);if(p)push(u,p.name||'Biri',id,x,f)}};
+  /* cümle arkadan düzeltildi: ekrandaki ve dökümdeki hâli yerinde değişir */
+  function duz(u,id,x){const l=ST.lines.find(l=>l.k===u+':'+id);if(!l||l.t===x)return;const s=ST.spk.get(u),i=s?s.done.lastIndexOf(l.t):-1;if(i>=0)s.done=s.done.slice(0,i)+x+s.done.slice(i+l.t.length);l.t=x;trPaint();paint()}
+  Yazi.duzelt=(u,id,x)=>{if(!C.in)return;duz(u,id,x);if(u===me)sendAll({t:'capd',id,x:x.slice(0,600)})};
+  let akS='';Akar.degisti=()=>{const a=Akar.st;if(akS==='hazir'&&a!=='hazir')Yazi.akBitti();akS=a;if(C.in){sync();paint()}};Akar.ilerle=()=>{if(ST.want)paint()};
   Yazi.degisti=()=>{if(C.in){sync();paint()}};
   function run(){if(!ST.live||ST.rec)return;const r=new SR();r.lang=lang();r.continuous=true;r.interimResults=true;r.maxAlternatives=4;
     /* eşit olasılıklar arasından görüşmedekilerin adı geçeni seç */
@@ -44,7 +48,7 @@ const CC=(()=>{
     r.onend=()=>{if(ST.rec!==r)return;ST.rec=null;sonla();if(ST.err>=6){sync();return}if(ST.live)ST.err?setTimeout(run,1500):run()}; /* Chrome sessizlikte kendini kapatır → hemen yeniden başlat */
     /* 2026-12-26: yeni Chrome'da (available var) SEÇİLİ mikrofonu dinle; yoksa bilgisayarın varsayılan mikrofonunu dinliyordu */
     ST.rec=r;try{typeof SR.available==='function'&&L.raw?r.start(L.raw):r.start()}catch{try{r.start()}catch{ST.rec=null}}}
-  async function yapamadi(){sync();if(!ST.want||Yazi.acik)return;const n=await Yazi.bak();toast('Burada tarayıcının ses tanıması çalışmıyor — başkalarının altyazısını yine görürsün.',n?'':'Çok doğru altyazı',n?null:()=>settings('alt'),n?0:9000)}
+  async function yapamadi(){sync();if(!ST.want||Yazi.acik||/iniyor|kuruluyor|hazir/.test(Akar.st))return;const n=await Yazi.bak();toast('Burada tarayıcının ses tanıması çalışmıyor — başkalarının altyazısını yine görürsün.',n?'':'Çok doğru altyazı',n?null:()=>settings('alt'),n?0:9000)}
   /* satır ekle / güncelle */
   /* konuşmacı başına akan yazı: bitmiş cümleler + o an söylenen; 5 sn sessizlikten sonra yeni konuşma temiz başlar */
   function push(u,n,id,t,fin){const k=u+':'+id,now=Date.now();let s=ST.spk.get(u);
@@ -54,7 +58,7 @@ const CC=(()=>{
     if(s.done.length>420){s.done=s.done.slice(-420);s.done=s.done.slice(s.done.indexOf(' ')+1)}s.done=s.done.trim();s.at=now;
     if(fin){const ex=ST.lines.find(l=>l.k===k);if(ex)ex.t=t;else{ST.lines.push({k,u,n,t,at:Date.now()});if(ST.lines.length>3000)ST.lines.shift()}trPaint()}
     paint()}
-  function recv(p,m){if(typeof m.id!=='string'||typeof m.x!=='string')return;push(p.id,p.name||'Biri',m.id.slice(0,12),m.x.slice(0,600),!!m.f)}
+  function recv(p,m){if(typeof m.id!=='string'||typeof m.x!=='string')return;if(m.t==='capd'){duz(p.id,m.id.slice(0,12),m.x.slice(0,600));return}push(p.id,p.name||'Biri',m.id.slice(0,12),m.x.slice(0,600),!!m.f)}
   /* altyazı: her konuşmacının SABİT satırı — sen hep üstte, diğerleri ilk konuştukları sırayla altta (en çok 2).
      Satır yeniden çizilmez, sadece yazısı değişir; en fazla 2 satır görünür, yeni kelimeler eskileri yukarı iter (alttan sabit). 7 sn susunca solup kapanır. */
   const HUE=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))%360;return h};
@@ -71,7 +75,7 @@ const CC=(()=>{
       if(prev.nextElementSibling!==r)prev.after(r);prev=r;
       const nm=u===me?'Sen':s.n;if(r.firstChild.textContent!==nm)r.firstChild.textContent=nm;
       const x=(s.done+(s.live?' '+s.live:'')).trim(),sp=r.querySelector('span');if(sp.textContent!==x)sp.textContent=x;r.classList.toggle('typing',!!s.live)});
-    const hint=!rows.length&&!ST.live&&!P.size;$('.cc-h',el).hidden=!hint;el.hidden=!rows.length&&!hint;
+    const iner=!ST.live&&(Akar.st==='iniyor'||Akar.st==='kuruluyor'),hint=!rows.length&&(iner||!ST.live&&!P.size),ht=iner?`Altyazı ilk kez hazırlanıyor · %${Akar.yuzde}`:'Altyazı açık — konuşmalar burada yazıya dökülür',hh=$('.cc-h',el);hh.hidden=!hint;if(hh.textContent!==ht)hh.textContent=ht;el.hidden=!rows.length&&!hint;
     clearTimeout(ST.ft);if(rows.length)ST.ft=setTimeout(paint,1000)})}
   /* altyazı açıkken düğme: küçük menü (kendi altyazım, dil, kapat) */
   const CK='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -83,7 +87,7 @@ const CC=(()=>{
   function setSelf(on){lss('toplanti:ccself',on?'1':'0');paint();toast(on?'Kendi altyazın gösteriliyor':'Kendi altyazın gizlendi — başkaları seninkini yine görür')}
   function toggle(on=!ST.want){ST.want=on;if(on){Yazi.bak().then(n=>{if(ST.want)haber(!n)});ST.code=C.code;try{ST.chat=callDM()||C.code}catch{ST.chat=C.code}if(!ST.t0)ST.t0=Date.now()}
     bcast();sync();paint();paintDock()}
-  function haber(olur){const s=kac()?' Geç katılan, konuşulanların özetini isteyebilir.':'';if(Yazi.acik){toast((Yazi.hazir?'Altyazı açık — sesin bu bilgisayardan çıkmadan yazıya dökülür.':'Altyazı açık — çok doğru altyazı hazırlanıyor.')+s);return}
+  function haber(olur){const s=kac()?' Geç katılan, konuşulanların özetini isteyebilir.':'';if(/iniyor|kuruluyor|hazir/.test(Akar.st)){toast((Akar.hazir?'Altyazı açık. Sesin bu bilgisayardan çıkmadan yazıya dökülür.':ST.live?'Altyazı açık. Hızlı altyazı bir kez iniyor (75 MB); o gelene kadar tarayıcınınki (Google) yazar.':'Altyazı bir kez iniyor (75 MB), birazdan yazmaya başlar.')+s);return}if(Yazi.acik){toast((Yazi.hazir?'Altyazı açık — sesin bu bilgisayardan çıkmadan yazıya dökülür.':'Altyazı açık — çok doğru altyazı hazırlanıyor.')+s);return}
     toast((SR&&ST.err<6?'Altyazı açık — konuşmalar tarayıcının ses tanımasıyla (Google) yazıya dökülür.':'Altyazı açık. Bu cihaz senin konuşmanı yazıya dökemiyor; başkalarınınkini görürsün.')+s,olur?'Daha doğru yap':'',olur?()=>settings('alt'):null,olur?9000:0)}
   /* ── kaçırdıklarım (2026-12-26, kullanıcı): geç katılana o ana kadarki konuşmanın özeti. Altyazıyı açan `dk` (satır sayısı) duyurur;
      geç gelen isterse {t:'kac'} → döküm parçaları {t:'kacd',i,n,x} yalnız ona gider, özet onun cihazında çıkar. Ayar toplanti:cckac. ── */
@@ -155,7 +159,7 @@ const CC=(()=>{
     document.body.append(bg);if(!RM())$('.sh',bg).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
     const key=e=>{if(e.key==='Escape'){outAnim(bg);removeEventListener('keydown',key)}};addEventListener('keydown',key);bg.addEventListener('click',e=>{if(e.target===bg){outAnim(bg);removeEventListener('keydown',key)}})}
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-cc],[data-cclang]');if(!b)return;
-    if(b.dataset.cclang){lss('toplanti:cclang',b.dataset.cclang);try{ST.rec?.abort()}catch{}repaint();if(b.closest('.pmp'))Chat.closePop();return}
+    if(b.dataset.cclang){lss('toplanti:cclang',b.dataset.cclang);try{ST.rec?.abort()}catch{}if(C.in)sync();repaint();if(b.closest('.pmp'))Chat.closePop();return}
     const a=b.dataset.cc;if(a==='on')toggle(true);else if(a==='off'){Chat.closePop();toggle(false)}else if(a==='self'){Chat.closePop();setSelf(!self())}else if(a==='tr'){Chat.closePop();if(C.side!=='tr')sideOpen('tr')}else if(a==='sum')summarize();else if(a==='sofar'){if(b.closest('.pmp'))Chat.closePop();sofar()}else if(a==='post')post();else if(a==='kac'){const v=!kac();lss('toplanti:cckac',v?1:0);b.setAttribute('aria-checked',String(v));if(C.in)bcast()}else if(a==='notes'){if(b.closest('.pmp'))Chat.closePop();setNotes(b.type==='checkbox'?b.checked:!notesOn())}
     else if(a==='copy'){try{await navigator.clipboard.writeText(txt());toast('Döküm kopyalandı')}catch{toast('Kopyalanamadı')}}
     else if(a==='dl'){const u=URL.createObjectURL(new Blob([txt()],{type:'text/plain;charset=utf-8'})),x=document.createElement('a');x.href=u;x.download=`toplanti-${new Date(ST.t0||Date.now()).toISOString().slice(0,16).replace(/[T:]/g,'-')}.txt`;x.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}

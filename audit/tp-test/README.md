@@ -12,6 +12,7 @@
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
 - `node atis-uzun.js` — Ekrana at: 40 sn'lik klip iki ekranda da 30 sn oynar, 35 MB dosya gider (~45 sn sürer).
 - `node yaklasan.js [tel]` — ana ekran / Aramalar “Yaklaşan”: 4 temada okunuyor mu, tarih sırası, satıra dokunma.
+- `node tikler-grup.js [tel]` — üç kişilik grupta tek mavi / iki mavi, 70 arayüz × balon × tema görünümünde.
 - `node tikler.js [tel]` — görüldü tikleri: iki tik ayrı mı, mavisi 14 balon renginde okunuyor mu.
 - `node hizli.js` — her yerden hızlı mesaj kutusu (hizli.html + sahte Toplanti.exe köprüsü).
 - `node sagtik.js` — sağ tık menüsü farenin yanında mı.

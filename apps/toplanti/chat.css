@@ -38,7 +38,7 @@
 .ch-meta{float:right;display:inline-flex;align-items:center;gap:3px;margin:8px 0 -3px 10px;font-size:12px;line-height:1;color:color-mix(in srgb,currentColor 62%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ch-m.me .ch-meta{color:color-mix(in srgb,currentColor 70%,transparent)}
 .ch-st{display:inline-grid;place-items:center}.ch-st svg.i{width:16px;height:16px;stroke-width:2}.ch-st svg.i.t2{width:20px;stroke-width:1.7}
-.ch-st.rd{color:#8EC5FF}.ch-st.err{color:var(--err);width:22px;height:22px;margin:-4px -4px -4px 0}
+.ch-st.err{color:var(--err);width:22px;height:22px;margin:-4px -4px -4px 0}
 .ch-m.hl .ch-b{animation:chHl 1.4s ease}
 @keyframes chHl{0%,40%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 3px transparent}}
 
@@ -637,7 +637,7 @@ html.kb-i body{height:calc(100% - var(--kb,0px))}html.kb-i .sh-bg{bottom:var(--k
 
 /* görüldü (WhatsApp sistemi): gri ✓✓ ulaştı, mavi ✓✓ gördü; tike dokun → mesaj bilgisi; grupta okuyanların fotoğrafları */
 button.ch-st{padding:0;margin:-6px -5px;width:26px;height:26px;border-radius:6px;color:inherit;cursor:pointer}button.ch-st:is(.dl,.rd){width:30px}button.ch-st:hover{background:rgb(255 255 255/.12)}
-.ch-st.dl{opacity:.9}.ch-st.rd{color:#53BDEB}html.lk-light .ch-m.me .ch-st.rd{color:#027EB5}
+.ch-st{--gv:#53BDEB}html.lk-light .ch-st{--gv:#027EB5}.ch-st.dl:not(.pr){opacity:.9}.ch-st.ch-st.rd{color:var(--gv)}
 .ch-sn{display:block;margin:2px 14px 6px auto;font-size:12px;color:var(--ink3);text-align:right;border-radius:6px;padding:1px 4px}.ch-sn:hover{color:var(--ink2);background:var(--sf)}
 .ch-ra{display:flex;justify-content:flex-start;gap:0;margin:2px 0 6px 44px;padding:2px;border-radius:99px;width:max-content;max-width:100%}.ch-ra.me{margin-left:auto;margin-right:12px}
 .ch-ra .ava{width:16px!important;height:16px!important;font-size:8px!important;box-shadow:0 0 0 1.5px var(--bg);margin-left:-4px}.ch-ra .ava:first-child{margin-left:0}
@@ -965,7 +965,7 @@ html[data-motion=off] :is(.cc-sp,.s-calisiyor .cc-ic){animation:none!important}
 }
 
 /* grupta bazıları gördü: iki tikin ilki mavi */
-.ch-st.pr svg path:first-child{stroke:#53BDEB}html.lk-light .ch-st.pr svg path:first-child{stroke:#027EB5}
+.ch-st.pr svg path:first-child{stroke:var(--gv)}.ch-st.pr svg path:last-child{opacity:.6}
 /* tek başına büyük emoji: balon rengi ayarları (Kişiselleştir › balon) üstüne boyamasın, boşluk olmasın */
 :root:root .ch-m.big.big .ch-meta,:root:root .ch-m.big.big .ch-meta .ch-st:not(.rd){color:#d6d9e4!important;opacity:1}:root.uk .ch-m.big.big.big .ch-meta,:root.uk .ch-m.big.big.big .ch-meta .ch-st:not(.rd),:root.lk-light .ch-m.big.big.big .ch-meta,:root.lk-light .ch-m.big.big.big .ch-meta .ch-st:not(.rd){color:var(--ink2)!important}/* saat hapının kendi zemini var: balonun koyu yazı rengi orada okunmuyordu (2026-12-25) */
 :root:root .ch-m.big.big .ch-b{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;padding:0 2px!important;min-height:0!important}

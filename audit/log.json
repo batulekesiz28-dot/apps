@@ -15938,5 +15938,28 @@
     "fix": "Hepsi tek tarih sırasında."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T18:57:00+03:00",
+  "change": "Toplantı · Görüldü mavisi geri geldi",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Renkli balonda “bir kişi gördü” mavisi seçilmiyordu; cam, çizgi ve balonsuz stilde görüldü mavisi griye dönüyordu.",
+    "fix": "Mavi tek yerden, balonun rengine göre geliyor; 70 görünümde ölçüldü."
+   }
+  ]
  }
 ]

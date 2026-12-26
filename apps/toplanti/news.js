@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.23',d:'26 Aralık 2026',t:'Görüldü mavisi geri geldi',items:[
+      ['✅','Görüldü mavisi','Herkes gördüyse iki tik, grupta bazıları gördüyse tek tik mavi yanar. Artık her balon renginde ve stilinde belli oluyor.']]},
     {v:'2026.12.26.21',d:'26 Aralık 2026',t:'Yaklaşanlar sadeleşti',items:[
       ['📅','Yaklaşan','Ana ekrandaki planlar ve kapsüller artık rahat okunuyor, tarih sırasında duruyor. Satıra dokunman yeterli.']]},
     {v:'2026.12.26.20',d:'26 Aralık 2026',t:'🎬 Gecenin filmi',items:[

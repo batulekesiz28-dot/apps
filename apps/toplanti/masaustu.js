@@ -4,6 +4,8 @@
    2) Yüzen ada: görüntüyü burada tuvale çizer, uygulama ekranın üstüne koyar ({t:'isl'}, layer.go).
    3) Fotoğraflı bildirim: yüzü PNG yapar, bildirimdeki düğmeleri işler ({t:'toast'}, toast.go).
    4) Her yerden tuşlar: mikrofon, kulaklık, bas-konuş ({t:'keys'}/{t:'key'}, keys.go). Kayıt toplanti:tus.
+   5) Her yerden hızlı mesaj ({t:'hiz'}, hiz.go, uygulama ≥ 2026.12.26b): kutu ayrı pencerede hizli.html; kişileri ve temayı buradan alır,
+      mesajı bu sayfa gönderir (BroadcastChannel). Tuş toplanti:tus › hiz, kullanıcı seçene kadar boş.
       Ekrana at kliplerinin F tuşları da buradan geçer (kimlik 'at:'+klip, uygulama ≥ 2026.12.26a; atis.js `oyun`). */
 const Masa=(()=>{
   const OK=typeof window.tpNative==='function'&&String(window.__tpNativeVer||'')>='2026.12.24a';
@@ -87,7 +89,7 @@ const Masa=(()=>{
     /* minik gizle: zeminsiz, soluk; üstüne gelince uygulama parlatır */g2.globalAlpha=.72;g2.drawImage(icn[4],x+42,14,16,16);g2.globalAlpha=1;rc.push({x:Math.round((x+38+P0)*s),y:Math.round((10+P0-4)*s),w:Math.round(24*s),h:Math.round(24*s),e:'gizle'});
     return{img:b64(c1),big:b64(c2),rc}}
   function paint(){if(!A.vis||!wantA())return;let d=null;try{d=draw()}catch(e){console.warn('ada',e)}if(d)post({t:'isl',...d})}
-  function bak(){if(A.giz&&!C.in&&!C.isl)A.giz=false;const w=wantA();if(w!==A.on){A.on=w;A.k='';if(!w)A.vis=false;post({t:'isl',on:w})}if(A.vis)paint();keys()}
+  function bak(){if(A.giz&&!C.in&&!C.isl)A.giz=false;const w=wantA();if(w!==A.on){A.on=w;A.k='';if(!w)A.vis=false;post({t:'isl',on:w})}if(A.vis)paint();keys();hizK()}
   setInterval(()=>{if(window.__tpHazir||(window.__tpHazir=typeof C!=='undefined'))bak()},300);
   function islEv(m){if('vis' in m){A.vis=!!m.vis;A.k='';if(m.s)A.s=Math.min(4,Math.max(.75,m.s));if(A.vis)paint();return}
     if(m.e==='mic')micT();else if(m.e==='hang'){if(C.in||C.isl)leave()}else if(m.e==='gizle'){A.giz=true;bak();hud(GIZ,'Ada bu görüşmede gizli',1600,A.s);if($('[data-ms-a]'))shPaint()}else if(m.e==='open'&&C.in)goCall()}
@@ -116,28 +118,50 @@ const Masa=(()=>{
     if(!m.front){const on=!!(L.micOn&&L.raw);if(m.id==='mic')hud(on?'mic':'micOff',on?'Mikrofon açık':'Mikrofon kapalı',1100,m.s);else hud(L.deaf?'micOff':'mic',L.deaf?'Sesler kapalı':'Sesler açık',1100,m.s)}}
   /* ayar: Ayarlar › Ses */
   const ROW=[['mic','Mikrofonu aç / kapat',''],['deaf','Sesleri aç / kapat','Kimseyi duymazsın, mikrofonun da kapanır.'],['ptt','Bas-konuş','Mikrofonun kapalıyken bu tuşa basılı tut, konuş, bırak.']];
-  const ayar=()=>{const c=cfg();return`<span class="lb">Başka programdayken</span><p class="hint" style="margin:0 0 6px">Oyundayken ya da başka penceredeyken görüşmeni yönet. Tuşlar sadece görüşmede çalışır.</p>${ROW.map(([k,n,d])=>`<div class="opt"><div><b>${n}</b>${d?`<small>${d}</small>`:''}</div><span class="ms-k"><button type="button" class="btn sm sec${REC?.k===k?' rec':''}" data-ms-k="${k}" aria-label="${n}: ${esc(c[k]?.n||'tuş yok')}. Değiştir">${REC?.k===k?'Tuşa bas…':esc(c[k]?.n||'Tuş seç')}</button>${c[k]&&REC?.k!==k?`<button type="button" data-ms-x="${k}" aria-label="${n} tuşunu kaldır" data-tip="Kaldır">${ic('x')}</button>`:''}</span></div>`).join('')}
+  const HROW=['hiz','Hızlı mesaj tuşu'];
+  const tus=(k,n)=>{const c=cfg();return`<span class="ms-k"><button type="button" class="btn sm sec${REC?.k===k?' rec':''}" data-ms-k="${k}" aria-label="${n}: ${esc(c[k]?.n||'tuş yok')}. Değiştir">${REC?.k===k?'Tuşa bas…':esc(c[k]?.n||'Tuş seç')}</button>${c[k]&&REC?.k!==k?`<button type="button" data-ms-x="${k}" aria-label="${n} tuşunu kaldır" data-tip="Kaldır">${ic('x')}</button>`:''}</span>`};
+  const ayar=()=>{const c=cfg();return`<span class="lb">Her yerden hızlı mesaj</span><div class="opt"><div><b>${HROW[1]}</b><small>${!HZ.ok?'Uygulama kendini yenileyince burada tuş seçebilirsin.':HZ.no?'Bu tuşu başka bir program kullanıyor. Başka bir tuş seç.':'Hangi programda olursan ol bu tuşa bas: küçük bir kutu açılır. Kişiyi seç, yaz, Enter.'}</small></div>${HZ.ok?tus(...HROW):''}</div><span class="lb">Başka programdayken</span><p class="hint" style="margin:0 0 6px">Oyundayken ya da başka penceredeyken görüşmeni yönet. Tuşlar sadece görüşmede çalışır.</p>${ROW.map(([k,n,d])=>`<div class="opt"><div><b>${n}</b>${d?`<small>${d}</small>`:''}</div>${tus(k,n)}</div>`).join('')}
       <div class="opt"><div><b>Yüzen görüşme adası</b><small>${A.giz?'Bu görüşmede gizledin. Dokun, geri gelsin.':'Başka programa geçince görüşmen ekranın üstünde küçük bir kapsül olur.'}</small></div><button class="sw" role="switch" data-ms-a aria-checked="${c.ada!==false&&!A.giz}" aria-label="Yüzen görüşme adası"></button></div>`};
   const KN={8:'Geri',9:'Tab',13:'Enter',16:'Shift',17:'Ctrl',18:'Alt',19:'Pause',20:'Caps Lock',32:'Boşluk',33:'Page Up',34:'Page Down',35:'End',36:'Home',37:'←',38:'↑',39:'→',40:'↓',45:'Insert',46:'Delete',106:'Num *',107:'Num +',109:'Num −',110:'Num ,',111:'Num /',144:'Num Lock',145:'Scroll Lock',4:'Orta tuş',5:'Fare yan 1',6:'Fare yan 2'};
   const kn=(vk,e)=>KN[vk]||(vk>=65&&vk<=90||vk>=48&&vk<=57?String.fromCharCode(vk):vk>=112&&vk<=135?'F'+(vk-111):vk>=96&&vk<=105?'Num '+(vk-96):e?.key?.length===1?e.key.toLocaleUpperCase('tr'):'Tuş '+vk);
-  function recEnd(o){const k=REC?.k;REC=null;if(o&&k){const c=cfg(),same=['mic','deaf','ptt'].find(x=>x!==k&&c[x]&&c[x].vk===o.vk&&!!c[x].c===!!o.c&&!!c[x].a===!!o.a&&!!c[x].s===!!o.s);const kl=!o.c&&!o.a&&typeof Atis!=='undefined'&&Atis.adOf(o.vk);if(same||kl)toast('Bu tuşu “'+(kl||ROW.find(r=>r[0]===same)[1])+'” için seçmişsin');else setC({[k]:o})}shPaint();keys(1);setTimeout(()=>document.querySelector(`[data-ms-k=${k}]`)?.focus(),30)}
+  function recEnd(o){const k=REC?.k;REC=null;if(o&&k){const c=cfg(),same=['mic','deaf','ptt','hiz'].find(x=>x!==k&&c[x]&&c[x].vk===o.vk&&!!c[x].c===!!o.c&&!!c[x].a===!!o.a&&!!c[x].s===!!o.s);const kl=!o.c&&!o.a&&typeof Atis!=='undefined'&&Atis.adOf(o.vk);if(same||kl)toast('Bu tuşu “'+(kl||(same==='hiz'?HROW:ROW.find(r=>r[0]===same))[1])+'” için seçmişsin');else{setC({[k]:o});if(k==='hiz')HZ.yeni=1}}shPaint();keys(1);hizK();setTimeout(()=>document.querySelector(`[data-ms-k=${k}]`)?.focus(),30)}
   const mk=(vk,e)=>({vk,c:e.ctrlKey&&vk!==17?1:0,a:e.altKey&&vk!==18?1:0,s:e.shiftKey&&vk!==16?1:0,n:[e.ctrlKey&&vk!==17&&'Ctrl',e.altKey&&vk!==18&&'Alt',e.shiftKey&&vk!==16&&'Shift',kn(vk,e)].filter(Boolean).join(' + ')});
   addEventListener('keydown',e=>{if(!REC)return;e.preventDefault();e.stopImmediatePropagation();const v=e.keyCode;if(e.repeat)return;if(v===27){recEnd();return}if(v===91||v===92||!v||v===229)return;
     if(v>=16&&v<=18){REC.m=v;return}REC.m=0;
-    if(REC.k!=='ptt'&&!e.ctrlKey&&!e.altKey&&!(v>=112&&v<=135)&&v!==19&&v!==145){toast('Yazı yazarken karışmasın: Ctrl ya da Alt ile birlikte bas, ya da F tuşu seç');return}recEnd(mk(v,e))},true);
+    if(REC.k!=='ptt'&&!e.ctrlKey&&!e.altKey&&!(v>=112&&v<=135)&&v!==19&&v!==145){toast('Yazı yazarken karışmasın: Ctrl ya da Alt ile birlikte bas, ya da F tuşu seç');return}
+    if(REC.k==='hiz'){if(e.ctrlKey&&!e.altKey&&!e.shiftKey){toast('Ctrl + C gibi tuşlar her programda işe yarıyor. Ctrl’yi Alt ya da Shift ile birlikte kullan');return}if(e.altKey&&(v===115||v===9)){toast('Bu tuş Windows’un. Başka bir tuş seç');return}
+      if(e.ctrlKey&&e.altKey&&e.key?.length===1&&!/[a-zçğıöşü0-9 ]/i.test(e.key)){toast(`Bu tuş “${e.key}” yazmaya yarıyor. Başka bir tuş seç`);return}}recEnd(mk(v,e))},true);
   addEventListener('keyup',e=>{if(!REC)return;e.preventDefault();e.stopImmediatePropagation();if(REC.m&&REC.m===e.keyCode){if(REC.k==='ptt')recEnd({vk:REC.m,c:0,a:0,s:0,n:kn(REC.m)});REC.m=0}},true);
-  addEventListener('mousedown',e=>{if(REC){if(e.button===0){if(!e.target.closest?.(`[data-ms-k=${REC.k}]`))recEnd();return}if(e.button===2)return;e.preventDefault();e.stopImmediatePropagation();recEnd(mk({1:4,3:5,4:6}[e.button],e))}},true);
+  addEventListener('mousedown',e=>{if(REC){if(e.button===0){if(!e.target.closest?.(`[data-ms-k=${REC.k}]`))recEnd();return}if(e.button===2)return;e.preventDefault();e.stopImmediatePropagation();if(REC.k==='hiz'){toast('Hızlı mesaj için klavyeden bir tuş seç');return}recEnd(mk({1:4,3:5,4:6}[e.button],e))}},true);
   addEventListener('mouseup',e=>{if(e.button>2&&(REC||['mic','deaf','ptt'].some(k=>cfg()[k]?.vk===e.button+2)))e.preventDefault()},true); /* yan tuş “geri” gitmesin */
   document.addEventListener('click',e=>{const t=e.target.closest?.('[data-ms-k],[data-ms-x],[data-ms-a]');if(!t)return;
-    if(t.dataset.msK){REC=REC?.k===t.dataset.msK?null:{k:t.dataset.msK};keys(1);shPaint();document.querySelector(`[data-ms-k=${t.dataset.msK}]`)?.focus()}
-    else if(t.dataset.msX){setC({[t.dataset.msX]:null});keys(1);shPaint()}
+    if(t.dataset.msK){REC=REC?.k===t.dataset.msK?null:{k:t.dataset.msK};keys(1);hizK();shPaint();document.querySelector(`[data-ms-k=${t.dataset.msK}]`)?.focus()}
+    else if(t.dataset.msX){setC({[t.dataset.msX]:null});keys(1);hizK();shPaint()}
     else{if(A.giz){A.giz=false;setC({ada:true})}else setC({ada:cfg().ada===false});bak();shPaint()}});
 
+  /* ── 5) her yerden hızlı mesaj ── */
+  const HZ={ok:String(window.__tpNativeVer||'')>='2026.12.26b'&&'BroadcastChannel'in window,k:'[]',no:false,liste:hizL,yolla:(k,t)=>Chat.send(k,t)};
+  function hizK(){if(!HZ.ok)return;const h=cfg().hiz,l=h?.vk&&!REC?[{id:'hiz',vk:h.vk,c:!!h.c,a:!!h.a,s:!!h.s}]:[],j=JSON.stringify(l);if(j===HZ.k)return;HZ.k=j;post({t:'hiz',list:l})}
+  function hizEv(m){const no=!m.ok;if(no&&HZ.yeni)toast('Bu tuşu başka bir program kullanıyor. Başka bir tuş seç');HZ.yeni=0;if(no!==HZ.no&&HZ.k!=='[]'){HZ.no=no;if($('[data-ms-k=hiz]'))shPaint()}}
+  /* yazılabilecek kişiler ve gruplar, son konuşulan üstte. Şifresi girilmemiş, henüz yüklenmemiş ve sistem grupları yok */
+  function hizL(){if(!People.signed)return null;const L=[],G=new Set(),im=h=>/<img[^>]+src="([^"]+)"/.exec(h||'')?.[1]?.replace(/&amp;/g,'&')||'';
+    const R=new Map(Chat.rooms().map(r=>[r.c,Math.max(r.at||0,Chat.peek(r.c)?.at||0)]));
+    for(const u of People.okFriends()){const k=People.dmKey(u),n=People.nameOf(u);if(!n||People.isBlk(u))continue;const h=People.handle(u)||'';L.push({k,n,s:h?'@'+h:'',h,at:R.get(k)||0,ph:phOf(u).split('#')[0],c:hue(u||n),i:initials(n)});G.add(k)}
+    for(const[k,at]of R){if(G.has(k)||k.startsWith('dm:')||k===Chat.CL||k===Chat.SIK||Chat.locked(k)||!Chat.peek(k)?.loaded)continue;const n=Chat.titleOf(k);if(n)L.push({k,n,s:'Grup',h:'',at,ph:im(Chat.gpAv(k,'')),c:hue(k),i:initials(n)})}
+    return L.sort((a,b)=>b.at-a.at)}
+  const HV=['bg','bg2','sf','sf2','line','line2','ink','ink2','ink3','acc','acc-ink','ok','err'];
+  if(HZ.ok){const bc=new BroadcastChannel('toplanti-hizli'),don=new Map();
+    bc.onmessage=async e=>{const m=e.data||{};if(!window.__tpHazir)return;
+      if(m.e==='liste'){const cs=getComputedStyle(H),tr=t=>window.I18N?.on?I18N.t(t)||t:t;let l=null;try{l=HZ.liste()}catch(x){console.warn('hızlı mesaj',x)}
+        bc.postMessage({e:'liste',l,v:News.v,tema:Object.fromEntries(HV.map(k=>[k,cs.getPropertyValue('--'+k).trim()])),acik:cs.colorScheme.includes('light')&&!cs.colorScheme.includes('dark'),tr:Object.fromEntries((m.tr||[]).map(t=>[t,tr(t)]))})}
+      else if(m.e==='yolla'&&m.id&&m.k&&String(m.t||'').trim()){let ok=don.get(m.id);if(!ok){try{ok=!!HZ.yolla(m.k,String(m.t).slice(0,4000))}catch(x){console.warn('hızlı mesaj',x);ok=false}if(ok){don.set(m.id,ok);if(don.size>50)don.delete(don.keys().next().value)}}
+        bc.postMessage({e:'yolda',id:m.id,ok,net:navigator.onLine})}}}
+
   /* ── uygulamadan gelenler ── */
-  function ev(m){if(!m)return;if(m.t==='win')winEv(m);else if(!window.__tpHazir)return;else if(m.t==='isl')islEv(m);else if(m.t==='toast')toastEv(m);else if(m.t==='key')keyEv(m).catch(e=>console.warn('tuş',e))}
-  const EV=new Set(['win','isl','toast','key']),old=window.__tpNativeEv;window.__tpNativeEv=m=>{if(EV.has(m?.t))ev(m);else old?.(m)};
-  addEventListener('pagehide',()=>{post({t:'isl',on:false});post({t:'keys',on:false});post({t:'hud',ms:0})});
+  function ev(m){if(!m)return;if(m.t==='win')winEv(m);else if(!window.__tpHazir)return;else if(m.t==='isl')islEv(m);else if(m.t==='toast')toastEv(m);else if(m.t==='hiz')hizEv(m);else if(m.t==='key')keyEv(m).catch(e=>console.warn('tuş',e))}
+  const EV=new Set(['win','isl','toast','key','hiz']),old=window.__tpNativeEv;window.__tpNativeEv=m=>{if(EV.has(m?.t))ev(m);else old?.(m)};
+  addEventListener('pagehide',()=>{post({t:'isl',on:false});post({t:'keys',on:false});post({t:'hiz',list:[]});post({t:'hud',ms:0})});
   foc();window.__tpWin();
   /* Ekrana at tuş seçerken sorar: bu tuş (tek başına) görüşme tuşu mu? */
   const tusAd=vk=>ROW.find(([k])=>{const c=cfg()[k];return c&&c.vk===vk&&!c.c&&!c.a})?.[1]||'';
-  return{ok:true,face,ayar,fit,tusAd,at:AT,rec:()=>!!REC,_A:A}})();
+  return{ok:true,face,ayar,fit,tusAd,at:AT,rec:()=>!!REC,_A:A,_hz:HZ}})();

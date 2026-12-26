@@ -10,7 +10,7 @@ import (
 	"unsafe"
 )
 
-const appVer = "2026.12.26a"
+const appVer = "2026.12.26b"
 
 var emitFn func(m map[string]any)
 
@@ -120,6 +120,8 @@ func handle(src, s string) []map[string]any {
 		hudMsg(m)
 	case "keys": // her yerden tuşlar (keys.go)
 		keysSet(m.On != nil && *m.On, m.List)
+	case "hiz": // her yerden hızlı mesaj tuşu (hiz.go)
+		out = append(out, hizKey(m.List, src))
 	case "badge": // okunmamış sayısı → görev çubuğu simgesi
 		if n, ok := m.Q.(float64); ok {
 			badgeSet(int(n))

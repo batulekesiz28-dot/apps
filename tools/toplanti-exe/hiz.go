@@ -32,6 +32,7 @@ var hiz struct {
 	url           string
 	key           hotKey
 	keyOn, warmed bool
+	bg            uint32
 }
 
 // hizKey: tuşu kaydet / bırak. Windows tuşu vermezse (başka program almış) ok:false döner
@@ -129,9 +130,13 @@ func hizMake() {
 		_ = st.PutIsZoomControlEnabled(false)
 		_ = st.PutIsBuiltInErrorPageEnabled(false)
 	}
+	hiz.bg = rgb(bgR, bgG, bgB)
 	c.Background(bgR, bgG, bgB)
 	c.Resize()
 	c.Navigate(url)
+	if !hiz.want {
+		_ = c.Hide() // gizli pencerede kurulan sayfa, Show denmeden hiç çizilmiyor ve klavyeyi almıyor (hizShow)
+	}
 }
 
 func hizDrop() {
@@ -196,6 +201,9 @@ func hizShow() {
 	hiz.want, hiz.vis, hiz.opening = false, true, true
 	hizSay(map[string]any{"e": "ac"})
 	hizPlace(true)
+	_ = hiz.c.Hide()
+	_ = hiz.c.Show()
+	hiz.c.Resize()
 	toFront(hiz.h)
 	hiz.c.Focus()
 	hiz.opening = false
@@ -212,6 +220,13 @@ func hizHide(back bool) {
 	}
 	pShowWindow.Call(hiz.h, swHide)
 	hizSay(map[string]any{"e": "gizli"})
+	time.AfterFunc(200*time.Millisecond, func() { // kutu temizlendikten sonra uyut: bir dahaki açılışta eski yazı görünmesin
+		mainW.Dispatch(func() {
+			if !hiz.vis && hiz.c != nil {
+				_ = hiz.c.Hide()
+			}
+		})
+	})
 }
 
 // hizMsg: kutunun sayfasından gelenler — yalnız boy, kapat, uygulamayı aç
@@ -243,6 +258,7 @@ func hizMsg(s string) {
 			hizPlace(false)
 		}
 	case "zemin":
+		hiz.bg = rgb(m.Bg[0], m.Bg[1], m.Bg[2])
 		hiz.c.Background(m.Bg[0], m.Bg[1], m.Bg[2])
 	case "kapat":
 		hizHide(true)
@@ -276,6 +292,11 @@ func hizProc(h, msg, wp, lp uintptr) uintptr {
 			hizHide(true)
 			return 0
 		case wmEraseBkgnd:
+			var r rect
+			pGetClientRectU(h, &r)
+			br, _, _ := pCreateSolidBrush.Call(uintptr(hiz.bg))
+			pFillRect.Call(wp, uintptr(unsafe.Pointer(&r)), br)
+			pDeleteObject.Call(br)
 			return 1
 		}
 	}

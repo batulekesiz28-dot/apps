@@ -15717,5 +15717,34 @@
     "fix": "Menü farenin ucunda açılıyor; uzun mesajlarda da."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T17:55:00+03:00",
+  "change": "Toplantı · Her yerden hızlı mesaj: Windows uygulamasında bir tuşa bas, kişiyi yaz, mesajını yaz, Enter",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Bir cümle yazmak için uygulamaya geçmek gerekiyordu.",
+    "fix": "Ayarlar › Ses’ten bir tuş seç; küçük kutu her programın üstünde açılır."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek tam ekran oyunda kutu açılınca oyun simge durumuna küçülebilir; kenarlıksız pencerede olmaz."
+   }
+  ]
  }
 ]

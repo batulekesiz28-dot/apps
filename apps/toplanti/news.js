@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.16',d:'26 Aralık 2026',t:'Her yerden hızlı mesaj',items:[
+      ['⚡','Her yerden hızlı mesaj','Windows uygulamasında bir tuşa bas: hangi programda olursan ol küçük bir kutu açılır. “ayşe geliyorum” yaz, Enter. Tuşunu Ayarlar › Ses’ten seç.']]},
     {v:'2026.12.26.15',d:'26 Aralık 2026',t:'Sağ tık menüsü farenin yanında',items:[
       ['🖱️','Sağ tık menüsü','Sohbetin neresine sağ tıklarsan menü artık orada açılır, uzun mesajlarda da.']]},
     {v:'2026.12.26.14',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[

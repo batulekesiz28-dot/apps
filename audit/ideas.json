@@ -2280,7 +2280,7 @@
    "kind": "gap"
   },
   {
-   "id": "exQuick",
+   "id": "exQuick", "status": "done",
    "app": "Toplantı",
    "area": "Windows uygulaması",
    "title": "Her yerden hızlı mesaj",

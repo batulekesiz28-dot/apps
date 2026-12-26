@@ -1,4 +1,4 @@
-/* Kamera arka planı (ek 153): işlenmiş iz akıyor mu, her seçenek değişiyor mu, ham görüntü sızıyor mu, kamera kapanınca ham iz de duruyor mu.
+/* Kamera arka planı (ek 155): işlenmiş iz akıyor mu, her seçenek değişiyor mu, ham görüntü sızıyor mu, kamera kapanınca ham iz de duruyor mu.
    Önce repo kökünde python3 -m http.server 8811. node zemin.js [--kam=kişi.mjpeg] [--png=klasör] [--yedek] (akış API'si olmayan tarayıcı) [--tel] [--kart] (gerçek ekran kartı varsa 20 kare iste; bu test makinesi WebGL'i işlemciyle çiziyor) */
 const {chromium}=require('playwright'),A=k=>(process.argv.find(a=>a.startsWith('--'+k+'='))||'').split('=')[1]||'',V=k=>process.argv.includes('--'+k);let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)};
 (async()=>{const kam=A('kam'),b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream',...(kam?['--use-file-for-fake-video-capture='+kam]:[])]});

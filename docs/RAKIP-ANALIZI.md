@@ -42,7 +42,7 @@ Her öğede ⭐ sayısı ne kadar sevildiğini / ne kadar istendiğini, **İş**
    - Kimde: Discord, Teams, WhatsApp.
    - Sevilme: ⭐⭐⭐⭐⭐. En sık istenen sohbet özelliği.
    - İş: küçük, ama Firestore kuralı değişmeli. Şu an kural sadece `re` (tepki) alanının güncellenmesine izin veriyor; `t` + `ed` alanına sahibin güncellemesine izin verilmeli.
-3. **El kaldır ✋ (görüşmede)**
+3. **El kaldır ✋ (görüşmede)** — YAPILDI (2026-12-26)
    - Kimde: Teams, Meet, Zoom.
    - Sevilme: ⭐⭐⭐⭐. Kalabalık toplantıda sıra verir.
    - İş: küçük. Veri kanalına `{t:'hand'}` gider, kutucukta rozet görünür, sıra numarası verilir.

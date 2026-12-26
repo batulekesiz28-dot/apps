@@ -1,4 +1,4 @@
-/* 🖼️ Kamera arka planı (2026-12-26, ek 153; kullanıcı: “arkandaki oda bulanık olur ya da yerine resim koyarsın… loş odada görüntüyü aydınlatma… görüntü bilgisayarından çıkmadan”).
+/* 🖼️ Kamera arka planı (2026-12-26, ek 155; kullanıcı: “arkandaki oda bulanık olur ya da yerine resim koyarsın… loş odada görüntüyü aydınlatma… görüntü bilgisayarından çıkmadan”).
    S.zem '' | az | cok | <hazır resim> | ben (kendi resmin, IndexedDB 'toplanti-zemin') · S.isik loş odayı aydınlat. İkisi de cihaza özel (eşitlenmez).
    buildCam (index.html) ham kamera izini Zemin.sar(iz)'den geçirir; dönen iz durunca ham iz ve işçi de kapanır. İşin kendisi zemin-isci.js'te.
    Zemin.can() · gerek() · sar(iz) · sec(k) · isik(b) · html() ayar sayfası. */

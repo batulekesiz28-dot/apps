@@ -18,6 +18,8 @@ const R=[
   ['Kapıyı kilitle, sustur, çıkar','Görüşmeyi başlatan Kişiler’den yapar. “Kapıyı kilitle” açıkken girmek isteyen bekler ve sana sorulur. “Sustur” o kişinin mikrofonunu kapatır, isterse yine açar. “Çıkar” görüşmeden atar. Başlatan ayrılırsa yetki sıradaki kişiye geçer.'],
   ['Ekran paylaşma ve birlikte izleme','Paylaş düğmesi: ekranını, bir pencereyi ya da sekmeyi paylaşırsın. “Birlikte izle” ile YouTube vb. videoyu herkes aynı anda izler.'],
   ['Efektler, altyazı, kayıt, ekrana çiz','Efektler: ses efektleri çalar (tuş atanabilir). Altyazı: konuşulanları yazıya döker. Kayıt: görüşmeyi kaydeder. Çiz: paylaşılan ekranın üstüne herkes çizebilir.'],
+  ['El kaldır, fısılda, giriş sesin','Üç kişi ve üstünde çubukta ✋ El kaldır çıkar; kutucuklarda sıra numarası görünür. Kişiler’de bir kişinin 🤫 Fısılda düğmesini basılı tut: seni sadece o duyar. Ayarlar → Ses’te fısıldama tuşu ve görüşmeye girince çalan sesini seçersin.'],
+  ['Kim ne kadar konuştu','Bir dakikadan uzun görüşme bitince en çok konuşanı, herkesin konuşma süresini ve en uzun sessizliği görürsün. Sohbete dönüldüyse gelen bildirimdeki Özet’e dokun. Sadece ses yüksekliğine bakılır; hiçbir şey kaydedilmez.'],
   ['Cevap vermezse not bırak','Arkadaşın 45 sn içinde açmazsa ya da aramayı kapatırsan “Not bırak” ekranı çıkar: 🎙️ sesli (en fazla 2 dk) ya da 📹 görüntülü (en fazla 1 dk) not kaydet, dinle/izle, gönder. Not sohbetinize düşer.'],
   ['Konuşan avatar','Kamera kapalıyken kutucukta çizgi film gibi bir avatar durur; konuştukça ağzı oynar, göz kırpar. Kapatmak için Ayarlar → Görüntü → “Konuşan avatar”.'],
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],

@@ -1,4 +1,4 @@
-/* Kamera arka planı — işçi (ek 153). Kare gelir → küçültülür → motor (vendor/zemin, tools/toplanti-zemin) kişiyi ayırır → WebGL2 arkayı bulanıklaştırır ya da resimle değiştirir.
+/* Kamera arka planı — işçi (ek 155). Kare gelir → küçültülür → motor (vendor/zemin, tools/toplanti-zemin) kişiyi ayırır → WebGL2 arkayı bulanıklaştırır ya da resimle değiştirir.
    İki yol: {t:'akis',r,w} Chrome/Edge: kare akışı işçide okunur (sekme arkadayken de durmaz) · {t:'kare',b} diğerleri: resim gelir, {t:'cik',b} döner.
    KURAL: kişi maskesi hazır değilken ya da motor açılmazsa bütün kare arka plan sayılır — odanın net hâli hiçbir zaman dışarı çıkmaz. */
 let A={zem:'',isik:false},V='1',g=null,cv=null,PR={},TX={},w=0,h=0,E=null,MS=null,mW=0,mH=0,mask=null,eski=null,varM=false,resim=null,rW=1,rH=1,gam=1,n=0,sur=0,adim=1,kur0=null,F16=false,son='';

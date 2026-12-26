@@ -15449,6 +15449,58 @@
   ]
  },
  {
+  "at": "2026-12-26T16:13:00+03:00",
+  "change": "Toplantı · Görüşmede fısıldama ve el kaldırma; görüşmeye girince çalan kendi giriş sesin",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kalabalık görüşmede tek kişiye bir şey söylenemiyor, söz istenemiyordu.",
+    "fix": "Fısılda (basılı tut) ve sıra numaralı El kaldır eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fısıldama tuşu oyundayken çalışmıyor, Toplantı penceresi önde olmalı."
+   }
+  ]
+ },
+ {
+  "at": "2026-12-26T16:20:00+03:00",
+  "change": "Toplantı · Görüşme bitince kim ne kadar konuştu özeti",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Görüşme bitince sadece süre yazıyordu.",
+    "fix": "En çok konuşan, kişi başı süre ve en uzun sessizlik eklendi."
+   }
+  ]
+ },
+ {
   "at": "2026-12-26T16:38:03+03:00",
   "change": "Toplantı’da kameranın arka planı bulanık olabiliyor ya da resimle değişiyor. Görüşmeyi başlatan kapıyı kilitleyip birini susturabiliyor. Grupta biriken mesajlar üç cümlede özetleniyor.",
   "scores": {

@@ -1,4 +1,4 @@
-/* Başlatanın yetkileri (ek 153): sustur, herkesi sustur, kapı kilidi (bekle → al / reddet), çıkarılınca giremez, kilit başlatan çıkınca sürer, saati geri olan başlatan sanılmaz.
+/* Başlatanın yetkileri (ek 155): sustur, herkesi sustur, kapı kilidi (bekle → al / reddet), çıkarılınca giremez, kilit başlatan çıkınca sürer, saati geri olan başlatan sanılmaz.
    Üç–dört gerçek WebRTC kişisi. Önce repo kökünde python3 -m http.server 8811. node kapi.js [--png=klasör] */
 const {two}=require('./two.js');let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)},PNG=(process.argv.find(a=>a.startsWith('--png='))||'').slice(6);
 (async()=>{const {b,pages,join,until}=await two({width:1100,height:720},['Ali','Veli','Can','Eda']),[A,V,C3,E]=pages,n=p=>p.evaluate(()=>[...P.values()].filter(x=>x.dc.readyState==='open').length),tst=p=>p.evaluate(()=>document.querySelector('.toast')?.innerText||''),host=p=>p.evaluate(()=>amHost());
@@ -20,7 +20,7 @@ const {two}=require('./two.js');let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.l
  await A.locator('[data-kp=al]').click();ok(await until(async()=>await n(C3)===2&&await n(V)===2),'içeri alınınca Can herkese bağlandı');ok(!await host(C3)&&await C3.evaluate(()=>C.kilit),'Can kilidi biliyor');
  await join(E);await until(()=>A.locator('#kapi').isVisible(),5000);await A.locator('[data-kp=ret]').click();ok(await until(()=>E.evaluate(()=>!C.in),5000),'reddedilen Eda çıktı');await E.waitForTimeout(500);ok(/seni görüşmeye almadı/.test(await tst(E)),'Eda sebebini görüyor');ok(await until(async()=>!await A.locator('#kapi').count(),3000),'soru kapandı');
  /* herkesi sustur */
- await A.locator('[data-kp=herkes]').click();ok(await until(async()=>!await V.evaluate(()=>L.micOn)&&!await C3.evaluate(()=>L.micOn),4000),'Herkesi sustur');
+ if(PNG)await A.screenshot({path:PNG+'/uc.png'});await A.locator('[data-kp=herkes]').click();ok(await until(async()=>!await V.evaluate(()=>L.micOn)&&!await C3.evaluate(()=>L.micOn),4000),'Herkesi sustur');
  /* başlatan çıkar: kilit sürer, sıradaki devralır */
  await A.evaluate(()=>leave());ok(await until(()=>host(V),6000)&&!await host(C3),'Ali çıkınca Veli başlatan');ok(await V.evaluate(()=>C.kilit)&&await V.locator('[data-kp=kilit][aria-checked=true]').count()===1,'kilit sürüyor');
  await join(A);ok(await until(async()=>await n(A)===2,15000)&&!await host(A),'daha önce içeride olan Ali kapıyı çalmadan döner ama başlatan değildir');

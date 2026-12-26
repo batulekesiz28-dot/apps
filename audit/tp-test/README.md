@@ -11,6 +11,8 @@
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
 - `node atis-uzun.js` — Ekrana at: 40 sn'lik klip iki ekranda da 30 sn oynar, 35 MB dosya gider (~45 sn sürer).
+- `node ozet.js [tel]` — kim ne kadar konuştu: süre hesabı, gerçek seste ölçüm, bitiş ekranı ve pencere.
+- `node konus.js [tel]` — üç gerçek kişi: el kaldır sırası, fısıltının başkasına tek ses bile sızdırmaması (WebRTC ses enerjisi ölçülür), giriş sesi.
 - `node efekt.js` — Efektler: yalnız ses düğmeleri, kendiliğinden tuş yok, eski hazır tuşlar temizleniyor, elle verilen kalıyor, mikrofon sesi geçiyor.
 - `node izle.js` — birlikte izle: YouTube reklam beklemesi, beklemeden devam, durdur/sar, müzik (sahte YT oynatıcısı, iki kişi).
 - `node calma.js` — aynı kişinin iki cihazı: birinde aç/reddet → öbürü susar, arayan vazgeçer, sonradan açılan sayfa çalmaz; görüşme yanındaki dar sohbette yazma kutusu.
@@ -57,7 +59,7 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 ## Sesimi düzelt (ek 151)
 - `node onar.js [--hafif] [--ses=kötü.wav] [--kayit=çıktı.wav] [--sinir=ms] [--png=klasör]` — açma/kapama, gecikme, kesinti, mikrofonu kapat/aç, boşlukla konuşma, Karşılaştır, müzik modu, dosya inmezse, telefon. Yavaş makinede `--hafif` ver (iki katman atlanır). Tek başına çalıştır.
 
-## Kamera arka planı, kapı, okunmayanlar (ek 153)
+## Kamera arka planı, kapı, okunmayanlar (ek 155)
 - `node zemin.js [--kam=kişi.mjpeg] [--yedek] [--tel] [--kart] [--png=klasör]` — bütün seçenekler, loş oda, kamera gerçekten kapanıyor mu, motor inmezse oda sızıyor mu. `--kam` olmadan sahte kamerada insan yoktur; bir kişi fotoğrafından `ffmpeg` ile mjpeg yap (repoya koyma).
 - `node kapi.js [--png=klasör]` — dört gerçek WebRTC kişisi: susturma, kilit, içeri al / reddet, devir, çıkarma, geri kalan saat.
-- `node ozet.js [--tel] [--png=klasör]` — okunmayanların özeti (yapay zekâ sahte).
+- `node okunmayan.js [--tel] [--png=klasör]` — okunmayanların özeti (yapay zekâ sahte).

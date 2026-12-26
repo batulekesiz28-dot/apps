@@ -1,0 +1,14 @@
+/* Toplantı — el kaldır, fısılda, giriş sesi (konus.js) */
+.cb[hidden]{display:none!important}
+.cb.on-el{background:rgba(255,200,61,.16);color:#FFD66B}
+.sz-b{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 7px;border-radius:16px;background:rgba(18,19,25,.92);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+.sz-b i{font-style:normal;font-size:17px;line-height:1}.sz-b i:last-child{margin-right:-3px}.sz-b b{font-variant-numeric:tabular-nums}
+.strip .sz-b,.stage.duo .main .tile.me .sz-b{left:6px;top:6px;height:26px;font-size:12px;padding:0 8px 0 6px}
+.tile.sz-w{outline:2px solid var(--acc);outline-offset:-2px}
+.sz-f{position:fixed;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 60px));translate:-50% 0;z-index:60;width:max-content;max-width:calc(100% - 24px);padding:9px 16px;border-radius:20px;background:var(--acc);color:#0B0C10;font-size:14px;font-weight:600;text-align:center;pointer-events:none}
+.sz-d{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;background:var(--sf2);font-size:13px;font-weight:600;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sz-d:hover{background:var(--sf3)}.sz-d.on{background:var(--acc);color:#0B0C10}
+.sz-d kbd{min-width:18px;padding:0 5px;border-radius:5px;background:rgba(0,0,0,.3);font:600 12px/18px var(--mono);text-align:center}
+.sz-g>span{display:flex;align-items:center;gap:8px;flex:none}.sz-g select{width:190px}
+@media (pointer:coarse){.sz-d{height:42px}}
+@media (max-width:640px){.sz-g{flex-wrap:wrap}.sz-g>span{width:100%}.sz-g select{flex:1;width:auto;min-width:0}}

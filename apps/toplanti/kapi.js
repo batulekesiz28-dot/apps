@@ -1,4 +1,4 @@
-/* 🔒 Başlatanın yetkileri (2026-12-26, ek 153; kullanıcı: “Birini susturma, görüşmeden çıkarma ve kapıyı kilitleme. Şu an bağlantıyı bilen herkes doğrudan giriyor.”)
+/* 🔒 Başlatanın yetkileri (2026-12-26, ek 155; kullanıcı: “Birini susturma, görüşmeden çıkarma ve kapıyı kilitleme. Şu an bağlantıyı bilen herkes doğrudan giriyor.”)
    Çıkarma index.html'de (kick). Burada: susturma ({t:'sus'}, alan kişi gönderenin başlatan olduğunu kendi doğrular; isterse mikrofonunu yine açar) ve kapı kilidi.
    Kilit görüşme durumuyla (st: lk + iz) yalnız başlatandan yayılır. Kilitliyken HERKES, izin listesinde olmayanın 'hello'/'sdp' mesajını yok sayar → tanımadığı kişiyle bağlantı hiç kurulmaz.
    Gelen kişi 'kapi' {s:'bekle'|'ret'} cevabı alır, beklerken 20 sn'de bir yeniden çalar. Başlatan çıkarsa kilit kalır, sıradaki kişi başlatan olur.

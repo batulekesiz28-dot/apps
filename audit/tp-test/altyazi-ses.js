@@ -6,7 +6,7 @@ const yol=async ctx=>{const ver=(r,f)=>fs.existsSync(f)?r.fulfill({path:f,header
  await ctx.route(/cdn\.jsdelivr\.net\/npm\//,r=>{const m=r.request().url().match(/npm\/((?:@[^/]+\/)?[^@/]+)@[^/]+\/(.*?)(\?|$)/);console.log('  cdn',m[1],m[2]);ver(r,`${Y}/n/node_modules/${m[1]}/${m[2]}`)});
  await ctx.route(/huggingface\.co\//,r=>{const m=r.request().url().match(/resolve\/[^/]+\/(.*?)(\?|$)/);ver(r,`${Y}/models/x/b/${m?.[1]}`)})};
 (async()=>{const{b,pages:[A,B],join,until,st}=await two(undefined,['Ali','Ayşe'],['--use-file-for-fake-audio-capture='+Y+'/mik.wav'],yol);
- await A.evaluate(()=>{Object.assign(Yazi._c,{dev:'wasm',dt:'q8',yavas:6e4});Yazi.ac(true)});
+ await A.evaluate(()=>{Object.assign(Yazi._c,{dev:'wasm',dt:'q8',yavas:6e4,takil:6e4});Yazi.ac(true)});
  ok(await until(()=>A.evaluate(()=>Yazi.hazir||Yazi.st==='hata'),60000)&&await A.evaluate(()=>Yazi.hazir),'model indi ve hazır '+await A.evaluate(()=>JSON.stringify({s:Yazi.st,ms:Math.round(Yazi._o.ms)})));
  await B.evaluate(()=>{window.__cap=[];const e=CC.recv;CC.recv=(p,m)=>{__cap.push([m.f,m.x]);e(p,m)}});
  await join(A);await join(B);ok(await until(async()=>(await st(A)).peers.some(p=>p.dc==='open')),'bağlandı');await A.evaluate(()=>CC.toggle(true));
@@ -16,4 +16,5 @@ const yol=async ctx=>{const ver=(r,f)=>fs.existsSync(f)?r.fulfill({path:f,header
  ok(await A.evaluate(()=>{const x=Yazi._temiz,p={v:8};return!x('Altyazı M.K.',p)&&!x('İzlediğiniz için teşekkür ederim.',{v:40})&&!x('Abone olmayı unutmayın.',p)&&x('Teşekkürler.',p)==='Teşekkürler.'&&x('Altyazıyı açar mısın?',{v:15})!==''&&x('Altyazı aç.',p)!==''&&!x('Teşekkürler.',{v:3})&&!x('evet evet evet evet evet evet evet',{v:20})}),'uydurma süzgeci');
  await A.screenshot({path:path.join(O,'p-yz-canli.png')});
  await A.evaluate(()=>micSet(false));await A.waitForTimeout(300);ok(await A.evaluate(()=>!Yazi._s.has(me)),'mikrofon kapanınca dinlemiyor');
+ await A.evaluate(()=>{Yazi._c.takil=300;micSet(true)});ok(await until(()=>A.evaluate(()=>Yazi.st==='yavas'),40000)&&await A.evaluate(()=>!Yazi._s.size&&CC.__t.live),'takılınca normal altyazıya dönüyor');
  const er=[A,B].flatMap(p=>p.errs);ok(!er.length,'sayfa hatası yok '+er.join('|'));await b.close();console.log(bad?bad+' HATA':'hepsi tamam');process.exit(bad?1:0)})().catch(e=>{console.log('✗ HATA',e.message);process.exit(1)});

@@ -1356,7 +1356,8 @@
      "t": "Slack — huddle yardım sayfası",
      "u": "https://slack.com/help/articles/4402059015315"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpLight",
@@ -1384,7 +1385,8 @@
      "t": "G2 — Google Meet ile Zoom",
      "u": "https://learn.g2.com/google-meet-vs-zoom"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpWhiteboard",
@@ -1713,7 +1715,8 @@
      "t": "Product Hunt — görüntülü sohbette neler bozuk",
      "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
     }
-   ]
+   ],
+   "status": "done"
   },
   {
    "id": "tpNet",

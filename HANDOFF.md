@@ -6,8 +6,10 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-26 (Toplantı: çok doğru altyazı, Kaçırdıklarım)
-**Son commit:** Toplantı — çok doğru altyazı (`yazi.js`, bilgisayarda Whisper) + geç katılana özet. Harita ek 155, KARARLAR “altyazı doğruluğu”, testler `altyazi.js`, `altyazi-ses.js`.
+**Son commit:** Toplantı — çok doğru altyazı (`yazi.js`, bilgisayarda Whisper) + geç katılana özet. Harita ek 156, KARARLAR “altyazı doğruluğu”, testler `altyazi.js`, `altyazi-ses.js`.
 - **Açık:** gerçek ekran kartında (q4f16) denenmedi; kullanıcı açınca “doğru çalışmadı” derse `yazi.js` `cfg.dt` için encoder fp16 / decoder q4 denenebilir (indirme ~1,6 GB).
+**Önceki commit:** Toplantı — kamera arka planı + loş oda (`zemin.js`), başlatanın yetkileri: sustur, kapı kilidi (`kapi.js`), grupta okunmayanların özeti (chat.js `oz*`). Harita ek 155, KARARLAR son üç madde, test `zemin.js`, `kapi.js`, `okunmayan.js`.
+- **Açık:** gerçek kamerada, Safari'de ve gerçek telefonda denenmedi; hız yalnız ekran kartsız test makinesinde ölçüldü. Özet gerçek yapay zekâ hizmetiyle denenmedi (ağ kapalıydı).
 **Önceki commit:** Toplantı — görüşme bitince kim ne kadar konuştu özeti (`ozet.js`). Harita ek 154, KARARLAR “görüşme özeti”, test `ozet.js [tel]`.
 **Önceki commit:** Toplantı — Fısılda, El kaldır, Giriş sesin (`konus.js`). Harita ek 153, KARARLAR “fısılda, el kaldır, giriş sesi”, test `konus.js [tel]`.
 - **Açık:** fısıldama tuşu yalnız Toplantı penceresi öndeyken çalışır (oyundayken için keys.go'da `ptt` gibi “up” gönderen yeni kimlik gerekir). Öneri listesinde kalanlar: son 30 sn klip, konuşunca kısılma, herkesi eşit duy, uyku modu.
@@ -16,8 +18,6 @@
 - **Bu dalda ayrıca:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
 **Önceki commit:** Toplantı — Stüdyo ses kalktı, yerine “Sesimi düzelt” (NVIDIA RE-USE, cihazda). Harita ek 151, KARARLAR “Sesimi düzelt”, test `onar.js`.
 - **Açık:** gerçek kötü mikrofonla ve Windows uygulamasında denenmedi; hız sınırı (`SINIR`) gerçek bilgisayarlarda ayarlanabilir. `apps/toplanti/vendor/ns/studio-worklet.js` artık kullanılmıyor, silinmesi kullanıcıya bırakıldı.
-**Önceki commit:** Toplantı — Ekrana at videoları 30 sn’ye, dosya 50 MB’a çıktı. Harita ek 150, KARARLAR “Ekrana at süresi”, test `atis-uzun.js`.
-- **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

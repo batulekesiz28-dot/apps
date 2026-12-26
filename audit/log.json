@@ -15501,6 +15501,69 @@
   ]
  },
  {
+  "at": "2026-12-26T16:38:03+03:00",
+  "change": "Toplantı’da kameranın arka planı bulanık olabiliyor ya da resimle değişiyor. Görüşmeyi başlatan kapıyı kilitleyip birini susturabiliyor. Grupta biriken mesajlar üç cümlede özetleniyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kamerada arkandaki oda herkese görünüyordu.",
+    "fix": "Ayarlar › Görüntü’de bulanık ya da resimli arka plan. Kişi ayrılamazsa görüntünün tamamı bulanık kalır."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Loş odada yüz karanlık kalıyordu.",
+    "fix": "“Loş odayı aydınlat” anahtarı eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bağlantıyı bilen herkes görüşmeye doğrudan giriyordu, kimse susturulamıyordu.",
+    "fix": "Kişiler’de “Kapıyı kilitle”, “Sustur” ve “Herkesi sustur”."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Bilgisayarının saati geri olan biri sonradan girince görüşmeyi başlatan o sanılabiliyordu.",
+    "fix": "Sıra artık saate değil, kimin önce içeride olduğuna bakıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Grupta çok mesaj birikince ne konuşulduğu tek tek okunuyordu.",
+    "fix": "Üstte “Özetle” çıkıyor, üç cümlede yazıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Arka plan gerçek bir kamerada, Safari’de ve gerçek telefonda; özet de gerçek yapay zekâ hizmetiyle denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Görüşmede tek başınayken beyaz tahta açılınca “Henüz kimse yok” kutusu bazı kalemlerin üstüne geliyor. Eskiden beri var."
+   }
+  ]
+ },
+ {
   "at": "2026-12-26T16:50:00+03:00",
   "change": "Toplantı · Çok daha doğru altyazı ve geç katılana “Kaçırdıklarım” özeti",
   "scores": {

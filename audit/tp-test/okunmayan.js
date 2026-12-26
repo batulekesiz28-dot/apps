@@ -1,0 +1,20 @@
+/* Okunmayanları özetle (ek 155): grupta 25 mesaj birikince üstte satır, Özetle → yapay zekâ (sahte), hata → tekrar dene; az mesajda, özel sohbette, kapatınca yok.
+   Önce repo kökünde python3 -m http.server 8811. node okunmayan.js [--tel] [--png=klasör] */
+const {chromium}=require('playwright'),FF=require('./fakefs.js');let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)},PNG=(process.argv.find(a=>a.startsWith('--png='))||'').slice(6),TEL=process.argv.includes('--tel');
+(async()=>{const S=FF.store(),A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B='userbbbbbbbbbbbb2';for(const[u,n]of[[A.uid,'Ali Test'],[B,'Veli Test']]){S.set('toplanti_ok/'+u,{at:{__fv:'ts'}});S.set('toplanti_users/'+u,{n,h:n.split(' ')[0].toLowerCase(),on:Date.now()})}
+ S.set(`toplanti_users/${A.uid}/friends/${B}`,{s:'ok'});S.set(`toplanti_users/${B}/friends/${A.uid}`,{s:'ok'});await S.flush?.();
+ const b=await chromium.launch(),x=await b.newContext(TEL?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:800}}),p=await x.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await x.route(/workers\.dev|gstatic\.com|googleapis|ntfy\.sh|pollinations/,r=>r.abort());
+ await p.addInitScript(()=>{for(const[k,v]of[['toplanti:onb','1'],['toplanti:tour','1'],['toplanti:trailer','1'],['toplanti:news','"2099"'],['toplanti:clk','"x"'],['toplanti:name','"Ali"']])localStorage.setItem(k,v)});
+ await S.attach(p,A);await p.goto('http://localhost:8811/apps/toplanti/');await p.waitForTimeout(2200);
+ const yaz=async(yol,n,on)=>{for(let i=0;i<n;i++){await S.set(`${yol}/msgs/${on}${String(i).padStart(3,'0')}`,{u:B,n:'Veli Test',t:i===3?'Cumartesi saat 8’de halı sahada buluşalım mı?':`${on} mesaj ${i}`,at:{__fv:'ts'}});await new Promise(r=>setTimeout(r,4))}await p.waitForTimeout(700)},git=async h=>{await p.evaluate(h=>People.go(h),h);await p.waitForTimeout(1300)},bar=()=>p.locator('.ch-ozb:visible').count();
+ const G='GRPOZ1',gy='toplanti/'+G,dm='toplanti_dm/'+[A.uid,B].sort().join('_');
+ await git('sohbet='+G);await yaz(gy,2,'ilk');ok(!await bar(),'ilk açılışta satır yok');
+ await git('');await yaz(gy,6,'az');await git('sohbet='+G);ok(!await bar(),'6 mesajda satır yok');
+ await git('');await yaz(gy,25,'cok');await p.evaluate(()=>{window.SOR=[];CC.ask=async(s,t)=>{SOR.push([s,t]);await new Promise(r=>setTimeout(r,500));if(SOR.length===1)throw Error('Failed to fetch');return'**Veli** cumartesi 8’de halı saha öneriyor. Çoğunluk uygun. Senden cevap bekliyor.'}});await git('sohbet='+G);
+ ok(await bar()===1&&/25 yeni mesaj/.test(await p.locator('.ch-ozb').innerText()),'25 mesajda satır çıktı');ok(/hizmetine gider/.test(await p.locator('.ch-ozb').innerText()),'nereye gittiği yazıyor');ok(!await p.evaluate(()=>SOR.length),'basmadan hiçbir şey gönderilmiyor');if(PNG)await p.screenshot({path:PNG+'/oz1.png'});
+ await p.locator('[data-ch=oz]').click();await p.waitForTimeout(120);ok(/Özetleniyor/.test(await p.locator('.ch-ozb').innerText()),'bekleme durumu');await p.waitForTimeout(800);ok(/Özetlenemedi[\s\S]*İnternet/.test(await p.locator('.ch-ozb').innerText()),'hata durumu');
+ await p.locator('[data-ch=oz]').click();await p.waitForTimeout(900);const t=await p.locator('.ch-ozb').innerText();ok(/halı saha öneriyor/.test(t)&&!/\*/.test(t),'özet yerinde');if(PNG)await p.screenshot({path:PNG+'/oz2.png'});
+ const q=await p.evaluate(()=>SOR[1][1]);ok(/Veli Test: Cumartesi/.test(q)&&(q.match(/cok mesaj/g)||[]).length===24&&!/az mesaj/.test(q),'yalnız okunmayanlar gitti');
+ await yaz(gy,1,'yeni');ok(/halı saha/.test(await p.locator('.ch-ozb').innerText()),'yeni mesaj gelince özet duruyor');await p.locator('[data-ch=ozx]').click();await p.waitForTimeout(300);ok(!await bar(),'kapanıyor');
+ await git('dm='+B);await yaz(dm,2,'dma');await git('');await yaz(dm,25,'dmb');await git('dm='+B);ok(!await bar(),'özel sohbette yok');
+ ok(!er.length,'sayfa hatası yok '+er.join(' | '));await b.close();console.log(BAD?BAD+' HATA':'hepsi tamam');process.exit(BAD?1:0)})();

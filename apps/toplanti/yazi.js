@@ -1,12 +1,12 @@
-/* Toplantı — ÇOK DOĞRU ALTYAZI (2026-12-26, ek 155; kullanıcı: “altyazıyı mükemmel hale getir, her dediğimi 0 hata anlasın”).
+/* Toplantı — ÇOK DOĞRU ALTYAZI (2026-12-26, ek 156; kullanıcı: “altyazıyı mükemmel hale getir, her dediğimi 0 hata anlasın”).
    Açıkken konuşma Google yerine bu bilgisayarın ekran kartında yazıya dökülür (yazi-isci.js, Whisper large-v3-turbo). Bir kez ~560 MB iner. Yalnız bilgisayar + WebGPU.
    Konuşma sessizlikten bölünür; sürerken ara ara (canlı), bitince bir kez de bütün cümle yazılır. Konuşulanlara katılanların adları + “Özel kelimeler” ipucu verilir.
    Model sessizlikte uydurur (“Altyazı M.K.”) → ses yoksa hiç sorulmaz, bilinen uydurmalar `temiz()` ile atılır.
    Yazi.acik · hazir · st · bak() bu cihaz uygun mu · ac(b) · hazirla() · dinle(u,iz) / birak(u) · ayar() ayar satırları · yaz geri çağrısı: Yazi.cikti(u,id,metin,bitti). */
 const Yazi=(()=>{
   const $=(s,r=document)=>r.querySelector(s),K='toplanti:yz',KS='toplanti:ccsoz',MB=560;
-  const cfg={lib:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',model:'onnx-community/whisper-large-v3-turbo',rev:'360ebcde2559d60bb474678be3c1de9ef347d01a',dev:'webgpu',dt:{encoder_model:'q4f16',decoder_model_merged:'q4f16'},yavas:3500};
-  const O={st:'',yuzde:0,neden:'',ms:0,cikti:null,degisti:null};let W=null,ctx=null,no=0,is=null,uygun=null,bos=0,bosT=0,mod=null;const S=new Map(),Q=[];
+  const cfg={lib:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',model:'onnx-community/whisper-large-v3-turbo',rev:'360ebcde2559d60bb474678be3c1de9ef347d01a',dev:'webgpu',dt:{encoder_model:'q4f16',decoder_model_merged:'q4f16'},yavas:3500,kur:12e4,takil:15e3};
+  const O={st:'',yuzde:0,neden:'',ms:0,cikti:null,degisti:null};let W=null,bek=0,ctx=null,no=0,is=null,uygun=null,bos=0,bosT=0,mod=null;const S=new Map(),Q=[];
   const acik=()=>lsg(K,0)===1,tel=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=900;
   const de=(st,neden)=>{O.st=st;O.neden=neden||'';ciz();try{O.degisti?.()}catch(e){console.warn('yazi',e)}};
   /* bu cihaz çalıştırabilir mi: gerçek ekran kartı + 16 bit hesap */
@@ -16,12 +16,14 @@ const Yazi=(()=>{
   async function hazirla(){if(W||O.st==='yavas'||!acik())return;clearTimeout(bosT);de('iniyor');O.yuzde=0;const n=await bak();if(n){de('yok',n);return}if(W||!acik())return;
     try{navigator.storage?.persist?.()}catch{}
     W=new Worker('yazi-isci.js?v=1',{type:'module'});const w=W;w.onerror=e=>{if(W===w)coz(e.message||'işçi açılamadı')};
-    w.onmessage=e=>{const m=e.data;if(W!==w)return;if(m.t==='inen'){if(O.st==='iniyor'&&m.b>5e7){O.yuzde=Math.min(99,Math.floor(m.a/m.b*100));ciz()}}else if(m.t==='kur')de('kuruluyor');
-      else if(m.t==='hazir'){O.ms=m.ms;lss('toplanti:yzin',1);if(m.ms>cfg.yavas){kapat();de('yavas','Bu bilgisayarda konuşmaya yetişemiyor; normal altyazı sürüyor.')}else de('hazir')}
+    w.onmessage=e=>{const m=e.data;if(W!==w)return;if(m.t==='inen'){if(O.st==='iniyor'&&m.b>5e7){O.yuzde=Math.min(99,Math.floor(m.a/m.b*100));ciz()}}else if(m.t==='kur'){de('kuruluyor');bekci(cfg.kur)}
+      else if(m.t==='hazir'){clearTimeout(bek);O.ms=m.ms;lss('toplanti:yzin',1);if(m.ms>cfg.yavas){kapat();de('yavas','Bu bilgisayarda konuşmaya yetişemiyor; normal altyazı sürüyor.')}else de('hazir')}
       else if(m.t==='bozuk'){console.warn('yazi sınama',m.x);kapat();de('yavas','Bu bilgisayarın ekran kartında doğru çalışmadı; normal altyazı sürüyor.')}else if(m.t==='yazi')bitti(m);else if(m.t==='hata'){if(m.no&&is?.no===m.no){console.warn('yazi',m.m);if(++bos>=3)coz(m.m);else{is=null;sira()}}else coz(m.m)}};
     w.postMessage({t:'yukle',cfg})}
   function coz(m){console.warn('yazi',m);kapat();de('hata','İndirme ya da kurulum yarıda kaldı.')}
-  function kapat(){[...S.keys()].forEach(u=>birak(u,1));Q.length=0;is=null;bos=0;W?.terminate();W=null}
+  /* ekran kartı takılırsa sonsuza dek bekleme → normal altyazıya dön */
+  function bekci(ms){clearTimeout(bek);bek=setTimeout(()=>{kapat();de('yavas','Bu bilgisayarda konuşmaya yetişemiyor; normal altyazı sürüyor.')},ms)}
+  function kapat(){clearTimeout(bek);[...S.keys()].forEach(u=>birak(u,1));Q.length=0;is=null;bos=0;W?.terminate();W=null}
   /* görüşme bitince belleği boşalt */
   function dinlen(){[...S.keys()].forEach(u=>birak(u));clearTimeout(bosT);bosT=setTimeout(()=>{if(!C.in&&O.st==='hazir'){kapat();de('')}},6e4)}
   function ac(b){lss(K,b?1:0);if(b){if(O.st!=='iniyor'&&O.st!=='hazir'){de('');hazirla()}}else{kapat();de('')}ciz()}
@@ -45,8 +47,8 @@ const Yazi=(()=>{
   /* ── sıra: önce biten cümleler, boşta kalınca süren konuşmanın canlı hâli ── */
   function sira(){if(is||O.st!=='hazir'||!W)return;let g=Q.shift();
     if(!g){const n=performance.now(),s=[...S.values()].filter(s=>s.p&&s.p.v>=5&&n-s.p.at>Math.max(700,O.ms)).sort((a,b)=>a.p.at-b.p.at)[0];if(!s)return;g={u:s.u,p:s.p,a:birles(s.p.b)}}
-    g.no=++no;is=g;W.postMessage({t:'yaz',no:g.no,a:g.a,dil:lsg('toplanti:cclang','tr-TR')==='en-US'?'en':'tr',ipucu:ipucu()},[g.a.buffer])}
-  function bitti(m){const g=is;if(!g||g.no!==m.no)return;is=null;bos=0;O.ms=O.ms*.7+m.ms*.3;g.p.at=performance.now();const x=temiz(m.x,g.p);
+    g.no=++no;is=g;bekci(cfg.takil);W.postMessage({t:'yaz',no:g.no,a:g.a,dil:lsg('toplanti:cclang','tr-TR')==='en-US'?'en':'tr',ipucu:ipucu()},[g.a.buffer])}
+  function bitti(m){const g=is;if(!g||g.no!==m.no)return;is=null;clearTimeout(bek);bos=0;O.ms=O.ms*.7+m.ms*.3;g.p.at=performance.now();const x=temiz(m.x,g.p);
     if(g.son){const y=x||g.p.son;if(y)O.cikti?.(g.u,g.p.id,y,true)}else if(x&&x!==g.p.son){g.p.son=x;O.cikti?.(g.u,g.p.id,x,false)}
     /* bilgisayar başka işe (oyun) gömüldü, yetişemiyor → normal altyazıya dön */
     if(Q.length>8){kapat();de('yavas','Bilgisayar şu an yetişemiyor; normal altyazı sürüyor.');return}sira()}

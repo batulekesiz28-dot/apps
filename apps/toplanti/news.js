@@ -10,11 +10,17 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.11',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[
+    {v:'2026.12.26.12',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[
       ['🎯','Çok doğru altyazı','Bilgisayarda Ayarlar › Altyazı’dan aç. Bir kez 560 MB iner; sonra sesin bilgisayarından çıkmadan yazıya dökülür.'],
       ['🏷️','Özel kelimeler','Arkadaşlarının adları kendiliğinden tanınır; oyun adı gibi kelimeleri sen eklersin.'],
       ['📝','Kaçırdıklarım','Altyazı açıkken geç katılan, o ana kadar konuşulanların özetini alır.'],
       ['🎙️','Altyazı düzeltmeleri','Artık seçtiğin mikrofonu dinliyor; susup yeniden başlayınca söz kaybolmuyor.']]},
+    {v:'2026.12.26.11',d:'26 Aralık 2026',t:'Odan görünmesin, kapı kilitlensin',items:[
+      ['🖼️','Kameranın arka planı','Arkandaki oda bulanık olur ya da yerine bir resim gelir. İstersen kendi resmini koy. Görüşme öncesi ekranda resim düğmesinden, görüşmedeyken Diğer › Kamera arka planı’ndan, her zaman da Ayarlar › Görüntü’den. Görüntün bu cihazda işlenir.'],
+      ['💡','Loş odayı aydınlat','Oda karanlıksa yüzün daha aydınlık görünür. Ayarlar › Görüntü.'],
+      ['🔒','Kapıyı kilitle','Görüşmeyi başlatansan Kişiler’den kapıyı kilitle. Girmek isteyen bekler, sana sorulur: içeri al ya da reddet.'],
+      ['🔇','Sustur','Başlatan, Kişiler’den birinin ya da herkesin mikrofonunu kapatabilir. Kapatılan kişi isterse yine açar.'],
+      ['✦','Okunmayanları özetle','Bir grupta en az 20 yeni mesaj birikince üstte Özetle çıkar: ne konuşulduğunu üç cümlede okursun.']]},
     {v:'2026.12.26.10',d:'26 Aralık 2026',t:'🗣️ Kim ne kadar konuştu?',items:[
       ['🗣️','Görüşme özeti','Görüşme bitince en çok konuşanı, herkesin süresini ve en uzun sessizliği görürsün.'],
       ['🔒','Kayıt yok','Sadece ses yüksekliğine bakılır; hesap senin cihazında yapılır, hiçbir yere gönderilmez.']]},

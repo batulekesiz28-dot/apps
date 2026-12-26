@@ -13,7 +13,9 @@ const R=[
   ['Arkadaşını arama','Sohbet başlığındaki 📞 (sesli) ya da 📹 (görüntülü) düğmesi. Karşı taraf açana kadar “dııt… dııt” bekleme sesi çalar (en fazla 45 sn); açınca ya da aramayı kapatınca susar.'],
   ['Görüşmeden çıkmadan gezinme','Sol üstteki ← ile ana menüye dön; görüşme sürer. Üstte/altta çıkan “Görüşmeye dön” çubuğuna basınca geri girersin. Görüşmede başka kimse kalmazsa çubuk kendiliğinden kalkar.'],
   ['Mikrofon, kamera, kulaklık','Ctrl+D mikrofon, Ctrl+E kamera, Ctrl+Shift+D kulaklık (kimseyi duymazsın). Konuştukça avatarın ve düğmeler sesinle nefes alır — mikrofonun çalıştığını buradan görürsün.'],
-  ['Stüdyo ses','Görüşme çubuğunda ✨ Stüdyo ses. Sesini yakın, net ve temiz yapar: uğultu ve klavye sesi azalır, ses seviyesi dengelenir. Müzik çalıyorsan Ayarlar → Ses → “Müzik” kalitesini seç.'],
+  ['Sesimi düzelt','Görüşme çubuğunda ya da Ayarlar → Ses’te “Sesimi düzelt”. Cızırtıyı, uğultuyu ve yankıyı temizler, kötü mikrofonu da toparlar.'],
+  ['Kamera arka planı','Ayarlar → Görüntü → “Arka plan”: oda bulanık olur ya da yerine resim gelir, “Resim seç” ile kendi resmini koyarsın. Görüşmede ⋯ Diğer → Kamera arka planı. Oda karanlıksa aynı yerde “Loş odayı aydınlat” var. Görüntün bu cihazda işlenir.'],
+  ['Kapıyı kilitle, sustur, çıkar','Görüşmeyi başlatan Kişiler’den yapar. “Kapıyı kilitle” açıkken girmek isteyen bekler ve sana sorulur. “Sustur” o kişinin mikrofonunu kapatır, isterse yine açar. “Çıkar” görüşmeden atar. Başlatan ayrılırsa yetki sıradaki kişiye geçer.'],
   ['Ekran paylaşma ve birlikte izleme','Paylaş düğmesi: ekranını, bir pencereyi ya da sekmeyi paylaşırsın. “Birlikte izle” ile YouTube vb. videoyu herkes aynı anda izler.'],
   ['Efektler, altyazı, kayıt, ekrana çiz','Efektler: ses efektleri çalar (tuş atanabilir). Altyazı: konuşulanları yazıya döker. Kayıt: görüşmeyi kaydeder. Çiz: paylaşılan ekranın üstüne herkes çizebilir.'],
   ['El kaldır, fısılda, giriş sesin','Üç kişi ve üstünde çubukta ✋ El kaldır çıkar; kutucuklarda sıra numarası görünür. Kişiler’de bir kişinin 🤫 Fısılda düğmesini basılı tut: seni sadece o duyar. Ayarlar → Ses’te fısıldama tuşu ve görüşmeye girince çalan sesini seçersin.'],
@@ -23,6 +25,7 @@ const R=[
   ['Konuşan avatar','Kamera kapalıyken kutucukta çizgi film gibi bir avatar durur; konuştukça ağzı oynar, göz kırpar. Kapatmak için Ayarlar → Görüntü → “Konuşan avatar”.'],
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],
  ['💬','Sohbet',[
+  ['Okunmayanları özetle','Bir grupta 20 ya da daha çok yeni mesaj birikince sohbetin üstünde “Özetle” çıkar; ne konuşulduğunu üç cümlede yazar. Basmadan hiçbir mesaj gönderilmez, hangi hizmete gideceği düğmenin yanında yazar. Şifreli grupta ve geçici sohbette yoktur.'],
   ['Şifreli grup','Yeni grup penceresinde “Şifre koy” ya da Grup bilgisi → Şifre. Şifreyi bilmeyen mesajları göremez ve yazamaz; şifreyi sen söylersin. Grup adı, fotoğrafı, tepkiler ve aramalar şifrelenmez. Şifre unutulursa eski mesajlar geri gelmez.'],
   ['Geçici sohbet','+ → Geçici (ya da /gecici). Boş bir ekran açılır; kapatınca orada yazılanların hepsi iki tarafta da silinir, eski sohbetin geri gelir. Telefonda en alttayken yukarı çekerek de açıp kapatırsın. Ekran görüntüsünü engellemez.'],
   ['Çizim','+ → Çiz: sohbetin üstüne çiz, renk ve kalınlık seç, gönder. Gelen çizime dokununca yeniden çizilir.'],

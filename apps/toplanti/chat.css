@@ -319,7 +319,9 @@
 .ch-m.ment .ch-b{box-shadow:inset 3px 0 0 #F2B33D}
 /* sabitlenen çubuğu + sesli oda çubuğu */
 .ch-pinb,.ch-vcb{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);background:var(--bg2)}
-.ch-pinb[hidden],.ch-vcb[hidden]{display:none}
+.ch-pinb[hidden],.ch-vcb[hidden],.ch-ozb[hidden]{display:none}
+.ch-ozb{flex:none;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}.ch-ozb>div{flex:1;min-width:0}.ch-ozb b{display:block;font-size:14px;font-weight:600}.ch-ozb small{display:block;font-size:12.5px;color:var(--ink2)}.ch-ozb.acik{align-items:flex-start}.ch-ozb p{margin:2px 0 4px;font-size:14.5px;line-height:1.5;max-width:72ch;max-height:32vh;overflow:auto;overflow-wrap:anywhere}
+.ch-ozx{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--ink2)}.ch-ozx:hover{background:var(--sf2)}.ch-ozx svg{width:18px;height:18px}@media(max-width:760px){.ch-ozx{width:44px;height:44px}}
 .ch-pinj{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:4px 6px;border-radius:10px}.ch-pinj:hover{background:var(--sf)}
 .ch-pinj i{font-style:normal}.ch-pinj span{display:flex;flex-direction:column;min-width:0}.ch-pinj b{font-size:12px;color:var(--acc);font-weight:600}
 .ch-pinj small{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -698,8 +700,8 @@ button.gi-av:hover .gi-cam{scale:1.08}
 .ch-s{transition:background .15s,transform .2s var(--spring),scale .28s var(--spring),opacity .18s,rotate .28s var(--spring)}
 @starting-style{.ch-f.has .ch-s{scale:.4;opacity:0;rotate:-30deg}}
 .ch-lw>.ch-gh{position:absolute;margin:0;box-sizing:border-box;pointer-events:none;z-index:1}/* kapanan yanıt/düzenleme/spoiler/tepsi çubuğunun inen resmi (chat.js cubuk) */
-.ch-pinb,.ch-sr{transition:opacity .2s ease,translate .24s var(--spring),display .24s allow-discrete}
-@starting-style{.ch-pinb:not([hidden]),.ch-sr:not([hidden]){opacity:0;translate:0 -8px}}
+.ch-pinb,.ch-ozb,.ch-sr{transition:opacity .2s ease,translate .24s var(--spring),display .24s allow-discrete}
+@starting-style{.ch-pinb:not([hidden]),.ch-ozb:not([hidden]),.ch-sr:not([hidden]){opacity:0;translate:0 -8px}}
 /* balona basınca hafif çökme — dokunduğunu hissettirir */
 .ch-b{transition:scale .18s var(--spring),box-shadow .2s}
 .ch-m:not(.big) .ch-b:active{scale:.985}
@@ -1123,7 +1125,7 @@ html[data-motion=off] .ch-gsk i{animation:none}
 .on>.gi-tg{background:var(--acc)}.on>.gi-tg::after{translate:17px 0}
 /* kilit ekranı: listenin ve yazma alanının yerine */
 .ch-host.kl-on,.kl-on{position:relative}
-.kl-on>:is(.ch-lw,.ch-f,.ch-pinb,.ch-vcb,.ch-zz,.vn-b,.ch-tray,.ch-selb,.ch-nm){visibility:hidden}
+.kl-on>:is(.ch-lw,.ch-f,.ch-ozb,.ch-pinb,.ch-vcb,.ch-zz,.vn-b,.ch-tray,.ch-selb,.ch-nm){visibility:hidden}
 .kl-on .ch-hd>.ch-hb:not(.sbt,.ch-hm,.ch-mo){display:none}
 .kl{position:absolute;inset:60px 0 0;display:grid;place-items:center;padding:20px;overflow:auto;z-index:4}
 .kl-f{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}

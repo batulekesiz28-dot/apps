@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.25',d:'26 Aralık 2026',t:'Gün ve saat her yerde çevirerek',items:[
+      ['📅','Etkinlik ve ileri tarihli mesaj','Kapsüldeki dönen seçici artık burada da var: Bugün, Yarın ya da istediğin gün, yanında saat. Etkinliğe bitiş saati de ekleyebilirsin.'],
+      ['⏳','Kapsül bir tane','Günü gelen kapsül sohbette iki kez görünüyordu, birini açınca ikisi de açılıyordu. Artık tek kapsül var; eski yerindeki satır seni ona götürür.']]},
     {v:'2026.12.26.24',d:'26 Aralık 2026',t:'Görüldü mavisi geri geldi',items:[
       ['✅','Görüldü mavisi','Herkes gördüyse iki tik, grupta bazıları gördüyse tek tik mavi yanar. Artık her balon renginde ve stilinde belli oluyor.']]},
     {v:'2026.12.26.23',d:'26 Aralık 2026',t:'⏳ Kapsülün günü çevirerek seçiliyor',items:[

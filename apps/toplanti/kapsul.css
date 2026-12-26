@@ -7,6 +7,7 @@
 .kz-b:hover{background:color-mix(in srgb,currentColor 20%,transparent)}.kz-b:active{scale:.98}
 .kz.hz .kz-kp{animation:kzs 2.6s ease-in-out infinite}@keyframes kzs{0%,72%,100%{transform:none}77%{transform:translateY(-3px) rotate(-5deg)}82%{transform:none}87%{transform:translateY(-3px) rotate(5deg)}92%{transform:none}}
 .kz.gd .kz-kp{animation:none;transform:translateY(-15px) rotate(14deg);opacity:0}.kz.gd .kz-b{opacity:.55;pointer-events:none}
+.kz-es{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 2px;color:inherit;font-size:14px;font-weight:550}.kz-es .kz-k{width:18px;height:20px}
 .kz.ac{flex-direction:column;align-items:stretch;gap:10px}
 .kz-g{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:color-mix(in srgb,currentColor 78%,transparent)}.kz-g .kz-k{width:18px;height:20px}
 .kz-m{font-size:15.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.kz-bk{opacity:.7}
@@ -30,11 +31,14 @@ html.lk-light .kz-h>i{background:#fff;box-shadow:0 1px 4px rgba(20,24,40,.16)}
 .kz-h button{position:relative;border-radius:10px;font-size:14px;font-weight:550;color:var(--ink2);white-space:nowrap;transition:color .2s}.kz-h button.on{color:var(--ink);font-weight:650}
 .kz-tb{position:relative;display:grid;grid-template-columns:1fr 1.95fr 1.45fr 1fr 1fr;height:190px;margin-top:4px;padding:0 8px;overflow:hidden;cursor:grab;-webkit-mask:linear-gradient(transparent 4%,#000 30%,#000 70%,transparent 96%);mask:linear-gradient(transparent 4%,#000 30%,#000 70%,transparent 96%)}.kz-tb.tut{cursor:grabbing}
 .kz-tb::before{content:'';position:absolute;left:0;right:0;top:50%;height:38px;margin-top:-19px;border-radius:11px;background:var(--sf2)}
+.kz-tb.gs{grid-template-columns:2.3fr 1fr 1fr}.kz-tb.sa{grid-template-columns:1fr 1fr}.kz-tb.sa .kz-w[data-w=s] b{padding-right:12px;place-items:center end}.kz-tb.sa .kz-w[data-w=d] b{padding-left:12px;place-items:center start}
+/* küçük pencerelerdeki yeri (Sonra, etkinlik): yükseklik baştan belli → pencere doğru yerleşir; iki tambur üst üste durur, biri görünür */
+.kz-yr{position:relative;height:190px}.kz-yr .kz-tb{position:absolute;inset:0;margin:0;transition:opacity .18s}.kz-yr .kz-tb.gz{visibility:hidden;opacity:0}
 .kz-w{position:relative;height:190px;padding:77px 0;box-sizing:border-box;overflow-x:hidden;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}.kz-w::-webkit-scrollbar{display:none}
 .kz-w span{display:block;height:36px;scroll-snap-align:center}.kz-w b{display:grid;place-items:center;height:36px;opacity:0;font-size:20px;font-weight:450;letter-spacing:-.01em;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;backface-visibility:hidden}.kz-w .on b{color:var(--ink);font-weight:600}.kz-w .yk b{color:var(--ink3);text-decoration:line-through}
 .kz-w.kz-w.kz-w.kz-w:focus-visible{outline:none}.kz-w:focus-visible .on b{color:var(--acc)}
 .kz-n{margin:0;text-align:center;text-wrap:balance;font-size:14px;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums}html .kz-fm>.btn.btn.btn{height:50px;border-radius:15px;font-size:16.5px;font-weight:650}
 @media (max-width:400px){.kz-tb{padding:0 2px}.kz-w b{font-size:19px}}
-@media (max-height:700px){.kzf{padding-block:6px}.kzf .sh{max-height:calc(100vh - 12px)}.kz-fm{gap:9px}.kz-fm textarea{min-height:66px;padding-top:12px}.kz-tb{height:154px}.kz-w{height:154px;padding:59px 0}}
+@media (max-height:700px){.kzf{padding-block:6px}.kzf .sh{max-height:calc(100vh - 12px)}.kz-fm{gap:9px}.kz-fm textarea{min-height:66px;padding-top:12px}.kz-tb,.kz-yr{height:154px}.kz-w{height:154px;padding:59px 0}}
 @media (prefers-reduced-motion:reduce){.kz-zm *{transition:none!important}}html[data-motion=off] .kz-zm *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.kz *{animation:none!important;transition:none!important}}html[data-motion=off] .kz *{animation:none!important;transition:none!important}

@@ -16025,5 +16025,41 @@
     "fix": "Mavi tek yerden, balonun rengine göre geliyor; 70 görünümde ölçüldü."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T19:45:00+03:00",
+  "change": "Toplantı · Etkinlik ve ileri tarihli mesajda da gün ve saat çevirerek seçiliyor; günü gelen kapsül artık tek",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Etkinlik ve ileri tarihli mesaj tarayıcının tarih kutularını kullanıyordu.",
+    "fix": "Kapsüldeki dönen seçici ikisine de kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Günü gelen kapsül sohbette iki kez duruyor, birini açınca öbürü de açılıyordu.",
+    "fix": "Tek kapsül kaldı; eski yeri ona götüren küçük bir satır oldu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Dönen seçici gerçek telefonda henüz denenmedi."
+   }
+  ]
  }
 ]

@@ -581,8 +581,13 @@ html.kb-i body{height:calc(100% - var(--kb,0px))}html.kb-i .sh-bg{bottom:var(--k
 .pl-who{font-size:12.5px;color:var(--ink2)}.ch-m.me .pl-who{color:color-mix(in srgb,currentColor 75%,transparent)}
 .pl-ics{align-self:flex-start;font-size:12.5px;height:auto;padding:0}
 .ch-plan.past{opacity:.6}
-.ch-plf .pl-ch{display:flex;gap:6px;flex-wrap:wrap}.ch-plf .pl-ch button{height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink2);background:var(--sf)}.ch-plf .pl-ch button:hover{background:var(--sf2);color:var(--ink)}.ch-plf .pl-ch button.on{background:var(--ink);color:var(--bg)}
-.ch-plf .pl-dt{display:flex;gap:8px}.ch-plf .pl-dt .in{flex:1;min-width:0;color-scheme:dark}
+/* etkinlik ve “ne zaman gitsin”: çerçevesiz yumuşak yüzeyler (kapsül penceresiyle aynı dil) */
+html .ch-pop .ch-plf.ch-plf>.in{border:0;box-shadow:none;background:var(--sf);border-radius:16px;padding:0 16px}html .ch-pop .ch-plf.ch-plf>.in:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.ch-plf .ch-lsh{font-size:16px;padding:6px 6px 4px}
+html .ch-plf .pl-rm{flex:none;flex-direction:row;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px;border-radius:16px;background:var(--sf)}.ch-plf .pl-rm>span{flex:1;font-size:14.5px;color:var(--ink)}html .ch-pop .ch-plf .pl-rm .in.in{width:auto;height:46px;min-height:0;border:0;box-shadow:none;background-color:transparent;color:var(--ink2);font-size:14.5px;text-align:right;text-align-last:right;padding:0 10px}
+.ch-plf .pl-sw{padding:6px 6px 6px 16px}html .ch-pop .ch-plf.ch-plf>.btn.btn{height:48px;border-radius:15px;font-size:16px;font-weight:650}
+.pl-z{position:relative;display:grid;grid-template-columns:1fr 1fr;height:54px;padding:3px;border-radius:14px;background:var(--sf);margin-bottom:4px}.pl-z>i{position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:11px;background:var(--sf3);transition:transform .34s cubic-bezier(.3,1.15,.4,1)}.pl-z[data-i="1"]>i{transform:translateX(100%)}html.lk-light .pl-z>i{background:#fff;box-shadow:0 1px 4px rgba(20,24,40,.16)}
+.pl-z button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;border-radius:11px;color:var(--ink2)}.pl-z small{font-size:12px}.pl-z b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.pl-z [aria-pressed=true] b{color:var(--ink)}
+.pl-zn{display:flex;justify-content:center;align-items:center;gap:12px;min-height:24px}.ch-plf .pl-zn .lnk{align-self:center;height:24px;min-height:0;padding:0;font-size:14px}.pl-zn [hidden]{display:none}@media (max-width:760px){.pl-zn{min-height:40px}.ch-plf .pl-zn .lnk{height:40px}}@media (prefers-reduced-motion:reduce){.pl-z>i{transition:none}}html[data-motion=off] .pl-z>i{transition:none}
 .ch-plf .pl-sw{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}.ch-plf .pl-sw input{margin-top:3px;width:18px;height:18px;accent-color:var(--acc)}.ch-plf .pl-sw small{display:block;font-size:12px;color:var(--ink3)}
 .ch-pop.ch-plp{width:min(360px,calc(100vw - 16px))}
 @media (max-width:640px){.ch-f .ch-pln{display:none}}
@@ -1212,8 +1217,8 @@ html[data-motion=off] .ch-gsk i{animation:none}
 .fv-b{display:flex;align-items:center;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.fv-b[hidden]{display:none}.fv-b b{flex:1;font-size:13px;font-weight:550;white-space:nowrap}.fv-b .btn{height:40px;padding:0 12px;font-size:13.5px}.fv-b .btn svg{width:17px;height:17px}
 .fv-v .so-w{width:min(400px,92vw);max-height:84vh}.fv-if{width:min(960px,92vw);aspect-ratio:16/9;border:0}
 /* etkinlik */
-.pl-l{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}.pl-l>span{font-size:12.5px;color:var(--ink2);font-weight:550}.pl-l>span i{font-style:normal;font-weight:400;color:var(--ink3)}.pl-l .in{width:100%;height:42px;min-height:42px;box-sizing:border-box}.ch-plf .pl-dt{align-items:stretch}
-.pl-hr button{font-variant-numeric:tabular-nums}.pl-ft{display:flex;gap:14px;flex-wrap:wrap}.pl-tx em.on{color:var(--ok);font-style:normal;font-weight:600}
+.pl-l{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}.pl-l>span{font-size:12.5px;color:var(--ink2);font-weight:550}.pl-l>span i{font-style:normal;font-weight:400;color:var(--ink3)}.pl-l .in{width:100%;height:42px;min-height:42px;box-sizing:border-box}
+.pl-ft{display:flex;gap:14px;flex-wrap:wrap}.pl-tx em.on{color:var(--ok);font-style:normal;font-weight:600}
 @media (max-width:430px){.fv-b .btn[data-fv=del]{font-size:0;gap:0;width:42px;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.so-ld{animation-duration:2s}}
 /* + menüsü: WhatsApp gibi simge ızgarası */

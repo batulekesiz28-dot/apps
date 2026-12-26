@@ -15908,5 +15908,40 @@
     "text": "Çok hafif gülüşler kaçabilir; “Anı ekle” bunun için var."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T18:54:00+03:00",
+  "change": "Toplantı · Zaman kapsülünde gün ve saat seçmek kolaylaştı",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Kapsülün günü ve saati tarayıcının küçük kutularıyla seçiliyordu; karışıktı ve uygulamaya benzemiyordu.",
+    "fix": "Tarihe dokununca takvim ve kaydırılan saat aynı sayfada açılıyor, kaç gün kaldığı üstte yazıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yeni seçici gerçek telefonda henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "İleri tarihli mesaj ve etkinlik pencereleri hâlâ eski tarih kutularını kullanıyor."
+   }
+  ]
  }
 ]

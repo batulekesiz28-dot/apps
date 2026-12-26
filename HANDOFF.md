@@ -7,7 +7,7 @@
 
 **Son güncelleme:** 2026-12-26 akşam (Toplantı: kamera arka planı, kapı kilidi, okunmayanların özeti)
 **Son commit:** Toplantı — kamera arka planı + loş oda (`zemin.js`), başlatanın yetkileri: sustur, kapı kilidi (`kapi.js`), grupta okunmayanların özeti (chat.js `oz*`). Harita ek 155, KARARLAR son üç madde, test `zemin.js`, `kapi.js`, `okunmayan.js`.
-- **Açık:** gerçek kamerada, Safari'de ve gerçek telefonda denenmedi; hız yalnız ekran kartsız test makinesinde ölçüldü. Özet gerçek yapay zekâ hizmetiyle denenmedi (ağ kapalıydı). `claude/gifted-cray-spnqew` dalında; `main`e alınmadan canlıya çıkmaz.
+- **Açık:** gerçek kamerada, Safari'de ve gerçek telefonda denenmedi; hız yalnız ekran kartsız test makinesinde ölçüldü. Özet gerçek yapay zekâ hizmetiyle denenmedi (ağ kapalıydı).
 **Önceki commit:** Toplantı — görüşme bitince kim ne kadar konuştu özeti (`ozet.js`). Harita ek 154, KARARLAR “görüşme özeti”, test `ozet.js [tel]`.
 **Önceki commit:** Toplantı — Fısılda, El kaldır, Giriş sesin (`konus.js`). Harita ek 153, KARARLAR “fısılda, el kaldır, giriş sesi”, test `konus.js [tel]`.
 - **Açık:** fısıldama tuşu yalnız Toplantı penceresi öndeyken çalışır (oyundayken için keys.go'da `ptt` gibi “up” gönderen yeni kimlik gerekir). Öneri listesinde kalanlar: son 30 sn klip, konuşunca kısılma, herkesi eşit duy, uyku modu.

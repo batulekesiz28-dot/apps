@@ -538,11 +538,11 @@ const Pets=(()=>{
   const CW=150,CH=124,AX=75,AY=108;/* tuval birimi; karakter yer noktası (AX,AY) */
   const KS=()=>innerWidth<=640?.86:1.05;
   let layer=null;const LIVE=new Map(),ARR=new Set();
-  function ensure(){if(layer&&layer.isConnected)return layer;layer=document.createElement('div');layer.className='mk-l';layer.setAttribute('aria-label','Mini karakterler');document.body.append(layer);return layer}
+  function ensure(){if(layer&&layer.isConnected)return layer;layer=document.createElement('div');layer.className='mk-l';layer.dataset.nomotion='';layer.setAttribute('aria-label','Mini karakterler');document.body.append(layer);return layer}
   const RIG0={f:1,sit:0,lie:0,crouch:0,lean:0,hx:0,hy:0,tilt:0,eye:1,lx:0,ly:0,mo:0,tg:0,blush:0,hap:0,aF:.12,aN:.12,as:0,st:0,ear:0,tw:.35,sw:0,jy:0,brow:0,sq:0};
   /* yay hızları (1/sn): büyük = çabuk */
   const RT={f:6,sit:4.2,lie:3,crouch:12,lean:6,hx:6,hy:5,tilt:5,eye:13,lx:6.5,ly:6.5,mo:13,tg:10,blush:3,hap:11,aF:7,aN:7,as:7,st:5,ear:6,tw:3,sw:20,jy:24,brow:8};
-  function node(p){let n=LIVE.get(p.id);if(n&&n.el.isConnected)return n;const el=document.createElement('button');el.type='button';el.className='mk';el.dataset.mk=p.id;
+  function node(p){let n=LIVE.get(p.id);if(n&&n.el.isConnected)return n;const el=document.createElement('button');el.type='button';el.className='mk';el.dataset.nopress='';el.dataset.mk=p.id;
     const cv=document.createElement('canvas');cv.className='mk-c';cv.setAttribute('aria-hidden','true');el.append(cv);ensure().append(el);const now=performance.now();
     n={el,cv,ctx:cv.getContext('2d'),k:0,dpr:0,bw:0,bh:0,r:{...RIG0},W:{},face:R()<.5?1:-1,vx:0,ph:0,amp:0,plan:[],cur:null,hist:[],ov:null,P:[],food:null,bf:null,
       bl:{nx:now+1200+R()*3000,t0:-1,dbl:0},et:{nx:now+3000+R()*6000,t0:-1,s:1},tf:{nx:now+5000,t0:-1},drag:null,fall:null,grog:0,pokes:[],x:0,y:0,sw:0,swv:0,zT:0,cT:0,lab:0,doing:''};
@@ -760,6 +760,11 @@ const Pets=(()=>{
     if(dirty&&now-lastSave>4000)save();
     if(any)run=rm?setTimeout(()=>frame(performance.now()),250):requestAnimationFrame(frame)}
   const kick=()=>{if(!run&&L.length&&!document.hidden){lastT=0;run=requestAnimationFrame(frame)}};
+  function moveNode(n,x,y,px){
+    const d=n.dpr||1,g=px&&!n.drag?n.pxs/d:1/d;
+    const tx=Math.round(Math.round(x/g)*g*d)/d-n.bw/2,ty=Math.round(Math.round(y/g)*g*d)/d-n.bh;
+    n.el.style.transform=`translate3d(${tx}px,${ty}px,0)`
+  }
   function live(p,n,ln,now,dt,t,rm){const k=n.k,span=Math.max(1,ln.x1-ln.x0),m=Math.min(span/2,24*k),W=n.W;Object.assign(W,RIG0);n.span=span;n.m=m;
     if(n.fall&&n.fall.y==null)n.fall.y=ln.y-150*k;
     needs(p,n,dt);
@@ -774,10 +779,7 @@ const Pets=(()=>{
     const tg=n.drag?clamp(-n.drag.v*.0016,-.75,.75):0;n.swv+=((tg-n.sw)*70-n.swv*(n.drag?7:11))*dt;n.sw+=n.swv*dt;
     if(!rm){parts(p,n,dt,now,rm);bfStep(n,dt,now,t)}else{n.P.length=0;n.bf=null}
     if(n.food&&n.food.out&&now-n.food.out>500)n.food=null;
-    hit(n);const px=PX(p.s),d=n.dpr||1;let tx=x-n.bw/2,ty=y-n.bh;
-    /* piksel kipte konum sanat pikseli ızgarasına, çizim 24 kare/sn (oyun hissi) */
-    if(px){const g=n.pxs/d;tx=Math.round(Math.round(x/g)*g*d)/d-n.bw/2;ty=Math.round(Math.round(y/g)*g*d)/d-n.bh}
-    n.el.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`;
+    hit(n);const px=PX(p.s);moveNode(n,x,y,px);
     if(!px||rm||now-(n.rt||0)>=40){n.rt=now;render(n,p,t,now,rm,ln)}
     if(now>n.lab){n.lab=now+1500;const tip=`${p.n} · ${doing(p,n)}`;if(n.el.dataset.tip!==tip){n.el.dataset.tip=tip;n.el.setAttribute('aria-label',`${p.n} (${SP[p.s.k][0].toLowerCase()}) — ${doing(p,n)}. Dokun: sev · sürükle: taşı · basılı tut ya da sağ tık: menü`)}}}
   /* bir karenin çizim girdileri (göz kırpma, kulak seğirmesi, yürüyüş, nefes) */
@@ -819,7 +821,7 @@ const Pets=(()=>{
   document.addEventListener('pointermove',e=>{if(!D.id)return;const n=LIVE.get(D.id),p=L.find(x=>x.id===D.id);if(!n||!p)return;
     if(!D.mv&&Math.hypot(e.clientX-D.sx,e.clientY-D.sy)<6)return;const now=performance.now();
     if(!D.mv){D.mv=true;clearTimeout(D.lp);const was=p.zz;interrupt(p,n,[],now,'drag');n.fall=null;n.drag={x:n.x,y:n.y,v:0,was};n.el.classList.add('drag');n.vx=0}
-    const g=n.drag,dtt=Math.max(1,now-D.lt)/1000,v=(e.clientX-D.lx)/dtt;g.v=lerp(g.v,v,.35);D.lx=e.clientX;D.lt=now;g.x=clamp(e.clientX,20,innerWidth-20);g.y=clamp(e.clientY+34*n.k,70*n.k,innerHeight+20)});
+    const g=n.drag,dtt=Math.max(1,now-D.lt)/1000,v=(e.clientX-D.lx)/dtt;g.v=lerp(g.v,v,.35);D.lx=e.clientX;D.lt=now;g.x=clamp(e.clientX,20,innerWidth-20);g.y=clamp(e.clientY+34*n.k,70*n.k,innerHeight+20);moveNode(n,g.x,g.y,PX(p.s))});
   const up=e=>{clearTimeout(D.lp);if(D.lpd){D.lpd=0;return}const id=D.id;D.id=null;if(!id)return;const n=LIVE.get(id),p=L.find(x=>x.id===id);if(!n||!p)return;
     if(D.mv){n.el.classList.remove('drag');drop(p,n,e.clientX,n.drag?.y??e.clientY);return}
     if(e.type==='pointercancel')return;pet(p,n)};

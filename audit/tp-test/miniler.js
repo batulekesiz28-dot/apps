@@ -37,6 +37,34 @@ async function drag(p,to){
  await p.mouse.move(x,y);await p.mouse.down()
  await p.mouse.move(to.x,to.y,{steps:10});await p.mouse.up()
 }
+/* İmleci hızlı çevirirken tek karede birden fazla giriş gelebilir.
+   Her olay bittiğinde piksel zemini işaretçinin tuttuğu noktada olmalı. */
+async function follow(p){
+ const box=await p.locator(self).boundingBox()
+ const x=box.x+box.width/2,y=box.y+box.height/2
+ await p.mouse.move(x,y)
+ await p.evaluate(()=>document.addEventListener('pointerdown',e=>window.__dragId=e.pointerId,{once:true}))
+ await p.mouse.down()
+ const result=await p.evaluate(async({self,x,y})=>{
+  const el=document.querySelector(self),cv=el.querySelector('canvas')
+  const start=cv.getBoundingClientRect()
+  let maxError=0,stale=0
+  for(let i=0;i<60;i++){
+   if(i%3===0)await new Promise(resolve=>requestAnimationFrame(resolve))
+   const cx=600+Math.round(340*Math.cos(i*.23)),cy=310+Math.round(160*Math.sin(i*.3))
+   el.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerId:window.__dragId,pointerType:'mouse',isPrimary:true,buttons:1,clientX:cx,clientY:cy}))
+   const r=cv.getBoundingClientRect()
+   maxError=Math.max(maxError,Math.hypot(r.x-start.x-cx+x,r.y-start.y-cy+y))
+   if(r.width!==start.width||r.height!==start.height||document.querySelector('.an-rp'))stale++
+  }
+  return {maxError,stale}
+ },{self,x,y})
+ await p.mouse.move(500,180)
+ await p.mouse.up()
+ assert(result.maxError<=1,JSON.stringify(result))
+ assert.equal(result.stale,0)
+ console.log('60 harekette anlık konum ve ölçek kontrolü geçti.',result)
+}
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox']})
  let p,q
@@ -45,10 +73,18 @@ async function drag(p,to){
  await Promise.all([add(p,0),add(q,2)])
  await Promise.all([p,q].map(x=>x.waitForSelector(other)))
  console.log('İki karakter paylaşıldı.')
+ const floor=(await p.locator(self).boundingBox()).y
+ await follow(p)
+ await p.waitForFunction(({self,floor})=>document.querySelector(self).getBoundingClientRect().y>=floor-3,{self,floor})
  const r=await p.locator(self).boundingBox()
  await drag(p,{x:Math.round(p.viewportSize().width/2),y:105})
- await p.waitForTimeout(180);assert((await p.locator(self).boundingBox()).y<r.y-100);await shot(p,'havada')
+ await p.waitForFunction(({self,y})=>{
+  const el=document.querySelector(self)
+  return el.dataset.tip.includes('Düşüyor')&&el.getBoundingClientRect().y<y-100
+ },{self,y:r.y})
+ await p.waitForTimeout(180);await shot(p,'havada')
  await p.waitForTimeout(800);await shot(p,'dusme')
+ assert((await p.locator(self).boundingBox()).y>=floor-3)
  const msg=p.locator('.ch-list .ch-m .ch-b').last()
  const m=await msg.boundingBox()
  await drag(p,{x:m.x+m.width/2,y:m.y+m.height/2})

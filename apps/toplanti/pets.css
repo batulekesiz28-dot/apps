@@ -3,6 +3,8 @@
 .mk{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;
   -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:14px;overflow:visible}
 .mk[hidden]{display:none}
+/* Konumu doğrudan işaretçi ve fizik yönetir. Genel düğme efektleri pikselleri yeniden örneklemesin. */
+.mk-l .mk{transition:none!important;scale:none!important;translate:none!important}
 .mk.drag{cursor:grabbing;z-index:2}
 .mk-c{position:absolute;display:block;pointer-events:none}
 .mk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}

@@ -72,7 +72,7 @@ const Anim=(()=>{
 
   /* ── 6) bas + dalga ── */
   const PRESS='button,.btn,[role=button],[role=tab],[role=menuitem],a.lnk,label.btn,.sb-r';
-  const NOPRESS='input,textarea,select,.ch-list .ch-m,.stage,canvas';
+  const NOPRESS='.mk,input,textarea,select,.ch-list .ch-m,.stage,canvas';
   let PR=null;
   D.addEventListener('pointerdown',e=>{if(RM()||LT()||e.button>0)return;const el=e.target.closest?.(PRESS);if(!el||el.disabled||el.closest(NOPRESS)||el.matches(NOPRESS))return;
     const r=el.getBoundingClientRect();if(r.width>900||r.height>260)return;

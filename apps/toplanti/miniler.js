@@ -1022,11 +1022,14 @@ function hanging(a,t){
  p.lean=.09*sin(t*5);p.legs[0][1]=-2-2*sin(t*7);p.legs[1][1]=-2+2*sin(t*7)
  return p
 }
-function landing(a,b,t,age){
- let {duration,hard,from}=a.fall,d=age-duration,f=cl(age/duration)
- let p=frameFor(a,hard?27:30,hard?.98+max(-.52,d*1.3):1.36+max(-.43,d*1.12),t)
+function flight(a,b,age){
+ const {duration,from}=a.fall,f=cl(age/duration)
  const arc=max(0,25-(b.y-from.y)*.38)
  b.x=lerp(from.x,b.x,ease(f));b.y=lerp(from.y,b.y,f*f)-4*arc*f*(1-f)
+}
+function landing(a,t,age){
+ const {duration,hard}=a.fall,d=age-duration,f=cl(age/duration)
+ let p=frameFor(a,hard?27:30,hard?.98+max(-.52,d*1.3):1.36+max(-.43,d*1.12),t)
  if(d<0){
   let h=hanging(a,t),w=ease((f-.3)/.7)
   for(let k of tracked)p[k]=lerp(h[k]||0,p[k]||0,w)
@@ -1152,7 +1155,7 @@ function attach(env){
   const key=(remote||session)+':'+pet.id
   const a={pet,key,id:pet.s.mini,hit,cv,remote,delay:pet.s.delay??60,lastDraw:0}
   setMove(a,0);cast.set(key,a)
-  hit.type='button';hit.className='mk mk-mini';hit.dataset.mini=key
+  hit.type='button';hit.className='mk mk-mini';hit.dataset.nopress='';hit.dataset.mini=key
   cv.canvas.className='mk-c px';hit.append(cv.canvas);ensure().append(hit)
   if(remote)hit.classList.add('mk-guest')
   hit.onpointerdown=e=>startDrag(a,e)
@@ -1233,15 +1236,23 @@ function attach(env){
   setMove(a,-1,age)
   a.fall={h,from:from||{x:b.x,y:b.y-h*2},duration:bound(Math.sqrt(2*h/490),.24,.8),hard:h>22&&!b.on}
  }
+ /* Konumu değiştirmek için piksel çizimi ya da yerleşim ölçümü gerekmez. */
+ function place(a,x,y){
+  x=R(x);y=R(y)
+  a.hit.style.transform='translate3d('+(x+a.ox)+'px,'+(y+a.oy)+'px,0)'
+  a.pos={x,y}
+ }
  function draw(a,t,rm){
-  const held=drag?.a===a&&drag.moved,b=base(a)
+  const held=drag?.a===a&&drag.moved
+  const b=held?{x:drag.x,y:drag.y,mirror:drag.mirror,on:false}:base(a)
   if(a.duo&&t-a.duo.start>a.duo.d+1.36)stopPair(a)
   if(!held&&!a.duo)progress(a,t)
   const age=max(0,t-a.start)
+  if(a.fall&&!held&&!a.duo)flight(a,b,age)
   let p
-  if(held){b.x=drag.x;b.y=drag.y;b.on=false;p=hanging(a,t)}
+  if(held)p=hanging(a,t)
   else if(a.duo)p=together(a,b,t)
-  else if(a.fall)p=landing(a,b,t,age)
+  else if(a.fall)p=landing(a,t,age)
   else{
    let m=a.m===-2?2:a.m,s=m===0?age%8:m===4?(a.reverse!=null?max(0,2*a.reverse-age):min(age,16)):age
    if(!m&&age>8&&!rm){
@@ -1260,7 +1271,7 @@ function attach(env){
   hit.hidden=!!(r&&(top>=r.bottom||y<r.top))
   if(hit.hidden)return
   hit.style.clipPath=r?'inset('+max(-60,r.top-top)+'px -110px '+max(-32,top+h-r.bottom)+'px -110px)':''
-  hit.style.transform='translate3d('+left+'px,'+top+'px,0)'
+  a.ox=left-x;a.oy=top-y;a.mirror=b.mirror;place(a,x,y)
   hit.style.width=w+'px';hit.style.height=h+'px'
   cv.canvas.style.left=x-left-160+'px';cv.canvas.style.top=y-top-152+'px'
   cv.clearRect(0,0,320,192)
@@ -1268,13 +1279,13 @@ function attach(env){
   drawFigure(cv,p,80,76,b.mirror)
   const label=a.pet.n+(a.remote?' · Arkadaşının karakteri':'')+' · '+(held?'Taşınıyor':a.fall?'Düşüyor':actions[p.m])
   if(hit.dataset.tip!==label){hit.dataset.tip=label;hit.setAttribute('aria-label',label)}
-  a.pos={x,y}
+  a.lastDraw=t
  }
  function startDrag(a,e){
   if(e.button!==0||drag||!a.pos)return
   if(a.remote)return
   e.preventDefault()
-  drag={a,pointer:e.pointerId,ox:e.clientX,oy:e.clientY,dx:a.pos.x-e.clientX,dy:a.pos.y-e.clientY}
+  drag={a,mirror:a.mirror,pointer:e.pointerId,ox:e.clientX,oy:e.clientY,dx:a.pos.x-e.clientX,dy:a.pos.y-e.clientY}
   a.hit.setPointerCapture(e.pointerId)
   drag.timer=setTimeout(()=>{if(drag&&!drag.moved){drag.held=true;menu(a)}},520)
  }
@@ -1298,19 +1309,33 @@ function attach(env){
   }
   return null
  }
+ function track(d,e){
+  d.cx=e.clientX;d.cy=e.clientY
+  d.x=bound(d.cx+d.dx,24,innerWidth-24);d.y=bound(d.cy+d.dy,60,innerHeight)
+  place(d.a,d.x,d.y)
+ }
+ function highlight(){
+  const d=drag
+  if(!d?.moved||!d.changed)return
+  d.changed=false
+  const next=goal(d.a,d.cx,d.cy)
+  if(mark!==next){mark?.classList.remove('mk-aim');mark=next;mark?.classList.add('mk-aim')}
+ }
  document.addEventListener('pointermove',e=>{
   const d=drag
   if(!d||d.held||e.pointerId!==d.pointer)return
   if(!d.moved&&Math.hypot(e.clientX-d.ox,e.clientY-d.oy)<5)return
-  d.moved=true;clearTimeout(d.timer);stopPair(d.a);d.a.hit.classList.add('drag')
-  d.x=bound(e.clientX+d.dx,24,innerWidth-24);d.y=bound(e.clientY+d.dy,60,innerHeight)
-  const next=goal(d.a,e.clientX,e.clientY)
-  if(mark!==next){mark?.classList.remove('mk-aim');mark=next;mark?.classList.add('mk-aim')}
- })
+  if(!d.moved){
+   d.moved=true;clearTimeout(d.timer);stopPair(d.a)
+   d.a.hit.classList.add('drag');d.a.hit.style.clipPath=''
+  }
+  d.changed=true;track(d,e)
+ },{passive:true})
  function up(e){
   const d=drag
   if(!d||d.pointer!==e.pointerId)return
-  endDrag()
+  if(d.moved&&e.type==='pointerup')track(d,e)
+  endDrag();lastTime=-1
   if(d.held||e.type==='pointercancel')return
   const a=d.a,p=a.pet
   if(!d.moved)return tap(a)
@@ -1386,7 +1411,17 @@ function attach(env){
  function loop(list,s,t,rm){
   const current=list.filter(isMini)
   if(!current.length&&!cast.size&&!room&&!padded.size&&!floorList)return false
-  if(current.length&&t-lastTime<(drag?.014:rm?.18:.029))return true
+  /* Sürüklenen katman her girdide taşınır. Çizim, hedef tarama ve diğer
+     karakterlerin animasyonları işaretçinin hızından bağımsızdır. */
+  const interval=drag?.moved ? .03 : rm ? .18 : .029
+  if(current.length&&t-lastTime<interval){
+   if(!rm)for(const a of cast.values()){
+    if(a.fall&&!a.duo&&a!==drag?.a&&a.pos&&zone&&s?.code===scene?.code&&s?.sc===scene?.sc){
+     const b=base(a);flight(a,b,max(0,t-a.start));place(a,b.x,b.y)
+    }
+   }
+   return true
+  }
   lastTime=t;scene=s;clips=s?.sc==='chat'?document.querySelector('.ch-list'):null
   edges=current.length?perches(s.sc).map(pc=>({...line(pc),k:pc.k})).filter(l=>l.ok):[]
   /* Kartın üstünde başa yer yoksa bir alt kenara in. */
@@ -1408,7 +1443,11 @@ function attach(env){
   }
   pad()
   if(!zone){for(const a of cast.values())a.hit.hidden=true;return !!current.length}
-  for(const a of cast.values())draw(a,t,rm)
+  highlight()
+  for(const a of cast.values()){
+   if(drag?.moved&&a!==drag.a&&!a.duo&&!a.fall&&a.pos&&!a.pet.mid&&t-a.lastDraw<.06)continue
+   draw(a,t,rm)
+  }
   return !!current.length
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()})

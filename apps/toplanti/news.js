@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.13',d:'26 Aralık 2026',t:'Mini karakterleri taşıma',items:[
+      'Karakteri tutunca boyu değişmez ve tuttuğun yerde iz kalmaz. Sürüklerken fareyi ya da parmağını doğrudan takip eder.'
+    ]},
     {v:'2026.12.26.12',d:'26 Aralık 2026',t:'Çatı Katı karakterleri',items:[
       'Mini karakter menüsünde 16 yeni piksel karakter var. Birini seçip bir mesajın üzerine bırak. Sohbeti kaydırdığında karakter de mesajla ilerler.',
       'Yüksekten bırakırsan düşüp toparlanır. Hareketsiz kalınca esner, uzanır ve uyur. Dokunarak uyandırabilirsin.',

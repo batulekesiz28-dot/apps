@@ -15617,5 +15617,46 @@
     "text": "Yayın öncesi son denetimde bilgisayarda ve telefonda açılış süresi 1,8 saniyeyi geçti. Karakteri olmayan cihazda çizim motoru düzenleyici açılana kadar yüklenmiyor."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T17:03:59+03:00",
+  "change": "Mini karakteri taşırken konum gecikmesi, küçülme ve arkada kalan basma efekti giderildi.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 98,
+    "after": 98
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Sürüklerken çizimin konumu bir önceki karede kalıyor ve karakter yüzde 93 boyuta küçülüyordu.",
+    "fix": "Konum her işaretçi olayında güncelleniyor. 60 hareketlik Chromium testinde olay sonundaki ortalama konum farkı yaklaşık 52 pikselden sıfıra düştü. Telefon benzetiminde mesaja bırakma ve yeniden açma geçti."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fiziksel monitör ve Windows WebView2 içindeki hareket henüz denenmedi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ana ekrandaki Katıl düğmesinin boy farkı sürüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Test makinesinde her iki görünümde açılış süresi yine 1,8 saniyeyi geçti."
+   }
+  ]
  }
 ]

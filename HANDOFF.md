@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-26 akşam (Toplantı, Çatı Katı karakterleri)
-**Son commit:** Toplantı — Mini karakter › Çatı Katı. 16 karakter, 64 hareket, yüksekliğe göre iniş, mesajı izleme, uyku ve grup etkileşimleri. Harita ek 156, test `audit/tp-test/miniler.js`.
+**Son güncelleme:** 2026-12-26 (Toplantı, sürükleme)
+**Son commit:** Toplantı — Mini karakter her fare ve dokunma hareketinde hemen taşınır. Basma dalgası ve küçülme kaldırıldı. Harita ek 157, test `audit/tp-test/miniler.js`.
+- **Açık:** Chromium ve telefon benzetiminde denendi. Windows WebView2 ve fiziksel monitörde iz kontrolü yapılmadı.
+**Önceki commit:** Toplantı — Mini karakter › Çatı Katı. 16 karakter, 64 hareket, yüksekliğe göre iniş, mesajı izleme, uyku ve grup etkileşimleri. Harita ek 156, test `audit/tp-test/miniler.js`.
 - **Açık:** İki kullanıcı gerçek arayüz ve test veritabanıyla denendi. Canlı sunucuda ve Windows WebView2 içinde denenmedi. Paylaşım yalnızca şifresiz gruplarda ve isteğe bağlı.
 **Önceki commit:** Toplantı — kamera arka planı + loş oda (`zemin.js`), başlatanın yetkileri: sustur, kapı kilidi (`kapi.js`), grupta okunmayanların özeti (chat.js `oz*`). Harita ek 155, KARARLAR son üç madde, test `zemin.js`, `kapi.js`, `okunmayan.js`.
 - **Açık:** gerçek kamerada, Safari'de ve gerçek telefonda denenmedi; hız yalnız ekran kartsız test makinesinde ölçüldü. Özet gerçek yapay zekâ hizmetiyle denenmedi (ağ kapalıydı).

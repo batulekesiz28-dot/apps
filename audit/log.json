@@ -15499,5 +15499,41 @@
     "fix": "En çok konuşan, kişi başı süre ve en uzun sessizlik eklendi."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T16:50:00+03:00",
+  "change": "Toplantı · Çok daha doğru altyazı ve geç katılana “Kaçırdıklarım” özeti",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Altyazı, seçtiğin mikrofonu değil bilgisayarın varsayılan mikrofonunu dinliyordu.",
+    "fix": "Seçili mikrofon dinleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Susup yeniden konuşunca ilk kelimeler, tanıma kapanınca son kelimeler kaybolabiliyordu.",
+    "fix": "Tanıma boşluksuz yeniden başlıyor, yarım kalan söz kaydediliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Çok doğru altyazı gerçek ekran kartında henüz denenmedi; çalışmazsa normal altyazı sürer."
+   }
+  ]
  }
 ]

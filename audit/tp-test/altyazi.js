@@ -1,0 +1,26 @@
+/* Altyazı: seçili mikrofon, boşluksuz yeniden başlama, kaybolmayan söz, yetişemeyen bilgisayar, geç katılana özet. Tanıma ve yapay zekâ sahte. node altyazi.js [tel] */
+const {two}=require('./two.js'),path=require('path'),os=require('os');const tel=process.argv.includes('tel'),O=process.env.SHOT||os.tmpdir();let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log(c?'✓':'✗ HATA',t)};
+const yol=async ctx=>{await ctx.addInitScript(()=>{window.__sr=[];class SR{start(t){this.t=t;this.at=performance.now();__sr.push(this);setTimeout(()=>this.onstart?.(),0)}stop(){this.onend?.()}abort(){this.ab=1;setTimeout(()=>this.onend?.(),0)}
+   soyle(x,f){const r=(Array.isArray(x)?x:[x]).map(transcript=>({transcript}));r.isFinal=f;this.onresult({resultIndex:0,results:[r]})}}SR.available=async()=>'available';window.SpeechRecognition=window.webkitSpeechRecognition=SR});
+  await ctx.route(/pollinations\.ai/,async r=>{const j=r.request().postDataJSON();await new Promise(z=>setTimeout(z,300));if(yol.boz)return r.fulfill({status:500,headers:{'access-control-allow-origin':'*'}});yol.son=j;r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({choices:[{message:{content:'- Cumartesi **maça** gidiliyor\n- Biletleri Ayşe alacak'}}]})})})};
+(async()=>{const{b,pages:[A,B,D],join,until,st}=await two(tel?{width:390,height:780}:undefined,['Ali','Ayşe','Can'],[],yol);const cek=(p,n)=>p.screenshot({path:path.join(O,(tel?'t-cc-':'p-cc-')+n+'.png')}),L=p=>p.evaluate(()=>CC.__t.lines.map(l=>(l.u===me?'ben':l.n)+': '+l.t));
+ await join(A);await join(B);ok(await until(async()=>(await st(A)).peers.some(p=>p.dc==='open')),'bağlandı');await A.evaluate(()=>CC.toggle(true));ok(await until(()=>B.evaluate(()=>__sr.length>0)),'arkadaşın da yazıya dökülüyor');
+ ok(await A.evaluate(()=>__sr.at(-1).t===L.raw),'seçili mikrofon dinleniyor');await A.waitForTimeout(400);await cek(A,'ac');
+ const g=await A.evaluate(()=>{const r=__sr.at(-1);r.soyle('yarın maça',false);const n=__sr.length,t=performance.now();r.onend();return{n:__sr.length-n,ms:performance.now()-t}});ok(g.n===1&&g.ms<50,'kapanınca boşluksuz yeniden başlıyor '+JSON.stringify(g));
+ ok((await L(A)).join()==='ben: yarın maça','kesinleşmeden kapanan söz kaybolmadı '+await L(A));
+ await A.evaluate(()=>__sr.at(-1).soyle(['ayça gelecek mi','ayşe gelecek mi'],true));ok((await L(A)).at(-1)==='ben: ayşe gelecek mi','görüşmedekinin adını seçiyor');
+ for(const x of['biletleri kim alıyor','cumartesi buluşalım','saat üç olsun'])await A.evaluate(x=>__sr.at(-1).soyle(x,true),x);await B.evaluate(()=>__sr.at(-1).soyle('tamam ben alırım',true));ok(await until(async()=>(await L(A)).length===6&&(await L(B)).length===6),'döküm iki tarafta da tam');
+ /* geç katılan */
+ await join(D);ok(await until(()=>D.locator('.toast button',{hasText:'Kaçırdıklarım'}).count(),15000),'geç katılana soruluyor');await D.waitForTimeout(900);await cek(D,'teklif');await D.click('.toast button');
+ ok(await until(async()=>/Cumartesi maça gidiliyor/.test(await D.textContent('.tr-far').catch(()=>''))),'özet geldi');await cek(D,'ozet');ok(/ayşe gelecek mi/.test(yol.son.messages[1].content)&&/Ayşe: tamam ben alırım/.test(yol.son.messages[1].content),'özet gelmeden önceki konuşmadan çıktı');
+ ok(await until(()=>A.locator('.toast',{hasText:'Can kaçırdıklarının özetini aldı'}).count(),3000),'altyazıyı açana haber gidiyor');ok(!(await L(D)).length,'dökümün kendisi geç gelenin dökümüne yazılmıyor');
+ ok(await A.evaluate(async()=>{const p=[...P.values()].find(p=>p.name==='Can');let n=0;const s=p.dc.send;p.dc.send=function(x){if(/kacd/.test(x))n++;return s.call(this,x)};CC.kacAl(p,{t:'kac'});delete p.dc.send;return n===0}),'art arda istek geri çevriliyor');
+ /* yapay zekâ cevap vermezse son konuşulanlar */
+ yol.boz=1;await D.evaluate(()=>CC.sofar());ok(await until(async()=>/Özet şu an çıkarılamadı.*tamam ben alırım/s.test(await D.textContent('.tr-far').catch(()=>''))),'yapay zekâ yoksa son konuşulanlar');yol.boz=0;
+ /* ayar kapalıyken */
+ ok(await A.evaluate(()=>{lss('toplanti:cckac',0);const a=CC.dk;lss('toplanti:cckac',1);return a===0&&CC.dk===6}),'ayar kapalıysa özet verilmiyor');
+ /* ayar ekranı */
+ await A.evaluate(()=>settings('alt'));await A.waitForTimeout(700);await cek(A,'ayar');ok(await A.evaluate(()=>/ekran kartı|tarayıcıda|Bilgisayarda|560 MB/.test(document.querySelector('#yzA').textContent)),'ayarda durum yazıyor: '+await A.textContent('#yzA'));
+ await A.evaluate(()=>{Yazi._c.dev='wasm';lss('toplanti:yz',1);Yazi._o.st='iniyor';Yazi._o.yuzde=42;shPaint()});await A.waitForTimeout(300);await cek(A,'iniyor');ok(await A.locator('#yzS').count()===1&&/%42/.test(await A.textContent('#yzA')),'inerken yüzde ve özel kelimeler');
+ await A.fill('#yzS','Mokoko, Elazığ');await A.press('#yzS','Tab');ok(/Ayşe, Can, Mokoko, Elazığ\.$/.test(await A.evaluate(()=>Yazi.ipucu())),'özel kelimeler ipucuna giriyor');await A.evaluate(()=>{lss('toplanti:yz',0);Yazi._o.st=''});
+ const er=[A,B,D].flatMap(p=>p.errs).filter(e=>!/Transition was/.test(e));ok(!er.length,'sayfa hatası yok '+er.join('|'));await b.close();console.log(bad?bad+' HATA':'hepsi tamam');process.exit(bad?1:0)})().catch(e=>{console.log('✗ HATA',e.message);process.exit(1)});

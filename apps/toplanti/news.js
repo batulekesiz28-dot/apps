@@ -10,6 +10,11 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.11',d:'26 Aralık 2026',t:'💬 Çok daha doğru altyazı + Kaçırdıklarım',items:[
+      ['🎯','Çok doğru altyazı','Bilgisayarda Ayarlar › Altyazı’dan aç. Bir kez 560 MB iner; sonra sesin bilgisayarından çıkmadan yazıya dökülür.'],
+      ['🏷️','Özel kelimeler','Arkadaşlarının adları kendiliğinden tanınır; oyun adı gibi kelimeleri sen eklersin.'],
+      ['📝','Kaçırdıklarım','Altyazı açıkken geç katılan, o ana kadar konuşulanların özetini alır.'],
+      ['🎙️','Altyazı düzeltmeleri','Artık seçtiğin mikrofonu dinliyor; susup yeniden başlayınca söz kaybolmuyor.']]},
     {v:'2026.12.26.10',d:'26 Aralık 2026',t:'🗣️ Kim ne kadar konuştu?',items:[
       ['🗣️','Görüşme özeti','Görüşme bitince en çok konuşanı, herkesin süresini ve en uzun sessizliği görürsün.'],
       ['🔒','Kayıt yok','Sadece ses yüksekliğine bakılır; hesap senin cihazında yapılır, hiçbir yere gönderilmez.']]},

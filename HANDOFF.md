@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-26 (Toplantı: kim ne kadar konuştu)
-**Son commit:** Toplantı — görüşme bitince kim ne kadar konuştu özeti (`ozet.js`). Harita ek 154, KARARLAR “görüşme özeti”, test `ozet.js [tel]`.
+**Son güncelleme:** 2026-12-26 (Toplantı: çok doğru altyazı, Kaçırdıklarım)
+**Son commit:** Toplantı — çok doğru altyazı (`yazi.js`, bilgisayarda Whisper) + geç katılana özet. Harita ek 155, KARARLAR “altyazı doğruluğu”, testler `altyazi.js`, `altyazi-ses.js`.
+- **Açık:** gerçek ekran kartında (q4f16) denenmedi; kullanıcı açınca “doğru çalışmadı” derse `yazi.js` `cfg.dt` için encoder fp16 / decoder q4 denenebilir (indirme ~1,6 GB).
+**Önceki commit:** Toplantı — görüşme bitince kim ne kadar konuştu özeti (`ozet.js`). Harita ek 154, KARARLAR “görüşme özeti”, test `ozet.js [tel]`.
 **Önceki commit:** Toplantı — Fısılda, El kaldır, Giriş sesin (`konus.js`). Harita ek 153, KARARLAR “fısılda, el kaldır, giriş sesi”, test `konus.js [tel]`.
 - **Açık:** fısıldama tuşu yalnız Toplantı penceresi öndeyken çalışır (oyundayken için keys.go'da `ptt` gibi “up” gönderen yeni kimlik gerekir). Öneri listesinde kalanlar: son 30 sn klip, konuşunca kısılma, herkesi eşit duy, uyku modu.
 **Önceki commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 152, KARARLAR “Tanıtım filmi”, test `film.js`.
@@ -15,8 +17,6 @@
 **Önceki commit:** Toplantı — Stüdyo ses kalktı, yerine “Sesimi düzelt” (NVIDIA RE-USE, cihazda). Harita ek 151, KARARLAR “Sesimi düzelt”, test `onar.js`.
 - **Açık:** gerçek kötü mikrofonla ve Windows uygulamasında denenmedi; hız sınırı (`SINIR`) gerçek bilgisayarlarda ayarlanabilir. `apps/toplanti/vendor/ns/studio-worklet.js` artık kullanılmıyor, silinmesi kullanıcıya bırakıldı.
 **Önceki commit:** Toplantı — Ekrana at videoları 30 sn’ye, dosya 50 MB’a çıktı. Harita ek 150, KARARLAR “Ekrana at süresi”, test `atis-uzun.js`.
-**Önceki commit:** Toplantı — Ekrana at F tuşları oyundayken de çalışıyor; Toplanti.exe 2026.12.26a. Harita ek 149, KARARLAR “Ekrana at oyundayken”, test `ek129.js klip` + `pencere.ps1` (GitHub Windows makinesinde geçti).
-- **Açık:** gerçek bir oyunla denenmedi; yönetici olarak açılan oyunda Windows tuşu engeller.
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 

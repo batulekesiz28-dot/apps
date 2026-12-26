@@ -15476,5 +15476,28 @@
     "text": "Fısıldama tuşu oyundayken çalışmıyor, Toplantı penceresi önde olmalı."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T16:20:00+03:00",
+  "change": "Toplantı · Görüşme bitince kim ne kadar konuştu özeti",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Görüşme bitince sadece süre yazıyordu.",
+    "fix": "En çok konuşan, kişi başı süre ve en uzun sessizlik eklendi."
+   }
+  ]
  }
 ]

@@ -10,6 +10,9 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.10',d:'26 Aralık 2026',t:'🗣️ Kim ne kadar konuştu?',items:[
+      ['🗣️','Görüşme özeti','Görüşme bitince en çok konuşanı, herkesin süresini ve en uzun sessizliği görürsün.'],
+      ['🔒','Kayıt yok','Sadece ses yüksekliğine bakılır; hesap senin cihazında yapılır, hiçbir yere gönderilmez.']]},
     {v:'2026.12.26.09',d:'26 Aralık 2026',t:'🤫 Fısılda, el kaldır, giriş sesin',items:[
       ['🤫','Fısılda','Üç kişi ve üstünde: Kişiler’de birinin “Fısılda” düğmesini basılı tut, seni sadece o duyar. İstersen Ayarlar › Ses’ten bir tuş seç.'],
       ['✋','El kaldır','Söz istediğini herkes görür, sıra numarası kutucuklarda yazar.'],

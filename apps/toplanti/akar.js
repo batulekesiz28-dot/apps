@@ -1,4 +1,4 @@
-/* Toplantı — AKAN ALTYAZI (2026-12-26, ek 165; kullanıcı: “altyazılar aşırı kötü, çok geç anlıyor, çok geç çeviriyor”).
+/* Toplantı — AKAN ALTYAZI (2026-12-26, ek 167; kullanıcı: “altyazılar aşırı kötü, çok geç anlıyor, çok geç çeviriyor”).
    Neden geçti: Google ve Whisper cümleyi bekliyordu. Bu motor konuşurken yazar: her 320 ms'de yalnız yeni sesi işler (akar-isci.js, 70 MB, işlemciyle).
    Biri altyazıyı açınca bilgisayarda kendiliğinden bir kez iner; inene kadar tarayıcınınki (Google) sürer. Telefonda, İngilizcede, yetişemeyen bilgisayarda da Google.
    Sesi ve cümle bölmeyi yazi.js yapar (Yazi.dinle); burası yalnız motoru yönetir. Whisper açıksa cümle bitince arkadan düzeltir.

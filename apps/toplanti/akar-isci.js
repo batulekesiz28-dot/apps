@@ -1,4 +1,4 @@
-/* Akan altyazı işçisi (ek 165). Konuşurken yazan Türkçe model: mihuai/turkish-stt-66m-v2 (akan Zipformer, 70 MB, “Powered by mihu”, bkz. vendor/yazi/OKU.md), motor onnxruntime-web (MIT, WASM).
+/* Akan altyazı işçisi (ek 167). Konuşurken yazan Türkçe model: mihuai/turkish-stt-66m-v2 (akan Zipformer, 70 MB, “Powered by mihu”, bkz. vendor/yazi/OKU.md), motor onnxruntime-web (MIT, WASM).
    Yalnız işlemciyle çalışır (oyunun ekran kartına dokunmaz), ses bu bilgisayardan çıkmaz. Model Hugging Face'ten bir kez iner, Cache API'de durur.
    Whisper'dan farkı: 30 sn'lik pencereyi baştan dinlemez; her 320 ms'de yalnız yeni sesi işler, eskisini belleğinde (st) taşır.
    gelen {t:'yukle',cfg} · {t:'ses',s,u,a:Float32Array 16 kHz} · {t:'bak',s} (kısa es) · {t:'bit',s} · {t:'at',s} · {t:'soz',l:[kelime]} → giden {t:'inen',a,b} · {t:'kur'} · {t:'hazir',oran} · {t:'yazi',s,x,son} · {t:'geri',sn} · {t:'hata',m} */

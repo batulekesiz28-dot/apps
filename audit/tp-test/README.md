@@ -11,6 +11,7 @@
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
 - `node atis-uzun.js` — Ekrana at: 40 sn'lik klip iki ekranda da 30 sn oynar, 35 MB dosya gider (~45 sn sürer).
+- `node yaklasan.js [tel]` — ana ekran / Aramalar “Yaklaşan”: 4 temada okunuyor mu, tarih sırası, satıra dokunma.
 - `node tikler.js [tel]` — görüldü tikleri: iki tik ayrı mı, mavisi 14 balon renginde okunuyor mu.
 - `node hizli.js` — her yerden hızlı mesaj kutusu (hizli.html + sahte Toplanti.exe köprüsü).
 - `node sagtik.js` — sağ tık menüsü farenin yanında mı.
@@ -78,5 +79,5 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node film.js [--ses=klasör] [--kam=kişi.mjpeg] [--png=klasör]` — üç kişi: onay, kahkaha yakalama, film oynuyor mu (süre, ses, 25 MB). `--ses` klasöründe `ali.wav veli.wav can.wav` (44 sn; gerçek kahkaha + konuşma, repoya koyma). Yavaş makinede ~2,5 dk.
 - `node film.js --kisa` — elle an, fısıltı, filmden çıkma, eski sürüm, ekransız film, sohbete atma, silme (~1 dk).
 
-## Akan altyazı (ek 165)
+## Akan altyazı (ek 167)
 - `AK=klasör node akar.js` — gerçek ses, gerçek model, iki kişi: gecikme (ilk/son kelime), doğruluk, arkadan düzeltme, dil değişimi, motor durunca Google. `AK`: `mik.wav`, `mik.txt`, `m/` (Hugging Face `mihuai/turkish-stt-66m-v2`), `n/node_modules/onnxruntime-web`. `AK` yoksa yalnız “motor inemezse” bölümü.

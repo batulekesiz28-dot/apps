@@ -1,4 +1,4 @@
-/* Akan altyazı (ek 165): gerçek ses + gerçek model, gerçek görüşme. Gecikme ölçülür. node akar.js
+/* Akan altyazı (ek 167): gerçek ses + gerçek model, gerçek görüşme. Gecikme ölçülür. node akar.js
    AK = hazırlık klasörü: mik.wav + mik.txt (satır satır beklenen; cümleler arası ~2 sn boş), m/ (mihuai/turkish-stt-66m-v2 dosyaları), n/node_modules/onnxruntime-web. Yoksa yalnız modelsiz bölüm çalışır. */
 const {two}=require('./two.js'),fs=require('fs'),path=require('path'),os=require('os');const Y=process.env.AK,VAR=Y&&fs.existsSync(Y+'/mik.wav'),O=process.env.SHOT||os.tmpdir();let bad=0;const ok=(c,t)=>{if(!c)bad++;console.log(c?'✓':'✗ HATA',t)};
 const H={'access-control-allow-origin':'*'},yol=async x=>{await x.addInitScript(()=>{class SR{start(){window.__sr=(window.__sr||0)+1}abort(){setTimeout(()=>this.onend?.(),0)}stop(){}}SR.available=async()=>'available';if(!/nosr/.test(name))window.SpeechRecognition=window.webkitSpeechRecognition=SR});

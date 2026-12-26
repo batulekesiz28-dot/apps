@@ -2,7 +2,7 @@
    Açıkken konuşma Google yerine bu bilgisayarın ekran kartında yazıya dökülür (yazi-isci.js, Whisper large-v3-turbo). Bir kez ~560 MB iner. Yalnız bilgisayar + WebGPU.
    Konuşma sessizlikten bölünür; sürerken ara ara (canlı), bitince bir kez de bütün cümle yazılır. Konuşulanlara katılanların adları + “Özel kelimeler” ipucu verilir.
    Model sessizlikte uydurur (“Altyazı M.K.”) → ses yoksa hiç sorulmaz, bilinen uydurmalar `temiz()` ile atılır.
-   2026-12-26 (ek 165): Akar (konuşurken yazan motor) hazırsa canlı yazıyı O yazar; Whisper yalnız biten cümleyi arkadan düzeltir (`Yazi.duzelt`). Ses toplama ve cümle bölme ikisi için de burada.
+   2026-12-26 (ek 167): Akar (konuşurken yazan motor) hazırsa canlı yazıyı O yazar; Whisper yalnız biten cümleyi arkadan düzeltir (`Yazi.duzelt`). Ses toplama ve cümle bölme ikisi için de burada.
    Yazi.acik · hazir · st · bak() bu cihaz uygun mu · ac(b) · hazirla() · dinle(u,iz) / birak(u) · ayar() ayar satırları · yaz geri çağrısı: Yazi.cikti(u,id,metin,bitti). */
 const Yazi=(()=>{
   const $=(s,r=document)=>r.querySelector(s),K='toplanti:yz',KS='toplanti:ccsoz',MB=560;

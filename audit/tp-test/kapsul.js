@@ -1,4 +1,4 @@
-/* Zaman kapsülü (ek 160): iki kişi, mesaj + fotoğraf + ses göm → öbüründe kilitli kutu, içerik okunmuyor → saat ileri alınmışsa açılmıyor → günü gelince düğme, iki taraf da açıyor;
+/* Zaman kapsülü (ek 162): iki kişi, mesaj + fotoğraf + ses göm → öbüründe kilitli kutu, içerik okunmuyor → saat ileri alınmışsa açılmıyor → günü gelince düğme, iki taraf da açıyor;
    açılış mesajı bir kez gidiyor; silinen kapsülün açılış mesajı da iptal. Önce repo kökünde python3 -m http.server 8811. node kapsul.js [--tel] [--png=klasör] */
 const {chromium}=require('playwright'),FF=require('./fakefs.js');let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)},PNG=(process.argv.find(a=>a.startsWith('--png='))||'').slice(6),TEL=process.argv.includes('--tel');
 (async()=>{const S=FF.store(),A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B={uid:'userbbbbbbbbbbbb2',name:'Veli Test'};for(const u of[A,B]){S.set('toplanti_ok/'+u.uid,{at:{__fv:'ts'}});S.set('toplanti_users/'+u.uid,{n:u.name,h:u.name.split(' ')[0].toLowerCase(),on:Date.now()})}

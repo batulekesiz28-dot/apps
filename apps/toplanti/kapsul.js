@@ -1,4 +1,4 @@
-/* ⏳ Zaman kapsülü (2026-12-26, ek 160; kullanıcı: “Gruba mesaj, fotoğraf ya da ses gömersiniz: 31 Aralık 2027'de açılsın. O güne kadar yalnız kilitli bir kutu görünür, günü gelince herkese aynı anda açılır”).
+/* ⏳ Zaman kapsülü (2026-12-26, ek 162; kullanıcı: “Gruba mesaj, fotoğraf ya da ses gömersiniz: 31 Aralık 2027'de açılsın. O güne kadar yalnız kilitli bir kutu görünür, günü gelince herkese aynı anda açılır”).
    Sohbete giden düz bir mesaj: \u2067⏳ Zaman kapsülü \n Açılış: … \n ⏱<açılış ms>|<içindekiler m f s>|<gömülme ms>|<anahtar>|<şifreli içerik>. Sunucu kuralı değişmedi.
    İçerik {t metin, l:[{nm,ty,sz,w,h,d,id,np}]} AES-GCM ile kapalı; fotoğraf ve ses parçaları da aynı anahtarla şifrelenip files/<id>_<i> içine yazılır.
    Anahtar mesajın içinde: gününden önce uygulama açmaz, ama bu kasa değildir (kodla uğraşan biri açabilir) — karşılığında kapsül kimseye bağlı kalmadan kesin açılır.

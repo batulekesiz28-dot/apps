@@ -284,6 +284,10 @@ func hook(h, msg, wp, lp uintptr) (uintptr, bool) {
 		}
 		return 0, true
 	case wmHotkey:
+		if wp == hizHot {
+			hizToggle()
+			return 0, true
+		}
 		inkShow(!ink.on)
 		return 0, true
 	case wmSize: // simge durumu → sayfa gizli sayılır; geri gelince görünür

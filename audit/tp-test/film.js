@@ -1,4 +1,4 @@
-/* Gecenin filmi (ek 161): üç gerçek WebRTC kişisi. Ali çeker, Veli “olsun”, Can “ben olmayayım”. Kahkaha yakalanıyor mu, Can filme girmiyor mu, film oynuyor mu (süre, ses, 25 MB), çıkınca anlar siliniyor mu.
+/* Gecenin filmi (ek 163): üç gerçek WebRTC kişisi. Ali çeker, Veli “olsun”, Can “ben olmayayım”. Kahkaha yakalanıyor mu, Can filme girmiyor mu, film oynuyor mu (süre, ses, 25 MB), çıkınca anlar siliniyor mu.
    Önce repo kökünde python3 -m http.server 8811. node film.js [--kisa] [--ses=klasör] [--kam=kişi.mjpeg] [--png=klasör] · klasör: ali.wav veli.wav can.wav (44 sn, 48 kHz; konuşma + gerçek kahkaha, repoya koyma).
    --ses yoksa kulağın verdiği sayılar elle verilir (ağın kendisi denenmez). */
 const {two}=require('./two.js'),fs=require('fs'),A=k=>(process.argv.find(a=>a.startsWith('--'+k+'='))||'').split('=')[1]||'';let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)};
@@ -9,10 +9,11 @@ const {two}=require('./two.js'),fs=require('fs'),A=k=>(process.argv.find(a=>a.st
  for(const p of[a,v,c])p.setDefaultTimeout(8000);const er=[];a.on('console',m=>/film/i.test(m.text())&&er.push(m.text()));const png=async(p,n)=>PNG&&await p.screenshot({path:`${PNG}/film-${n}.png`}),T=f=>a.evaluate(f);
  await Promise.all([join(a),join(v),join(c)]);ok(await until(()=>T(()=>[...P.values()].filter(p=>p.joined&&p.pc.connectionState==='connected').length===2)),'üç kişi bağlandı');for(const p of[a,v,c])await p.evaluate(()=>L.cam||camSet(true));
  await T(()=>Film.ac());ok(await T(()=>Film.on),'film başladı');ok(await until(()=>v.locator('.fl-s').isVisible(),6000)&&await c.locator('.fl-s').isVisible(),'herkese soruldu');await a.waitForTimeout(900);await png(v,'sor');
- ok(await T(()=>Film._t().kd.join()==='me'&&[...Film._t().kap.keys()].join()==='me'),'cevap gelmeden kimse dinlenmiyor ve görünmüyor');
+ ok(await T(()=>Film._t().kd.join()==='me'&&[...Film._t().kap.keys()].every(k=>k==='me'||k==='ham')),'cevap gelmeden kimse dinlenmiyor ve görünmüyor');
  await v.locator('[data-fl="1"]').click();await c.locator('[data-fl="0"]').click();ok(await until(()=>T(()=>Film._t().kd.length===2),4000),'yalnız Veli girdi');ok(await v.locator('#flChip').isVisible()&&!await c.locator('#flChip').isVisible(),'Veli “Filmdesin” görüyor, Can görmüyor');
  /* kısa deneme: ekransız film, elle an, fısıltı, eski sürüm, filmden çıkma, sohbete atma */
  if(process.argv.includes('--kisa')){await a.waitForTimeout(6500);await a.locator('[data-fl=ekle]').click();ok(await until(()=>T(()=>Film._t().an[0]?.hz===1),4000),'Anı ekle');
+  await T(()=>micSet(false));ok(await until(()=>T(()=>!Film._t().kap.has('ham')),3000),'mikrofon kapalıyken ham ses dinlenmiyor');await T(()=>micSet(true));
   await v.evaluate(()=>{const p=[...P.values()].find(x=>x.name==='Ali');p.dc.send('{"t":"wh","on":1}')});ok(await until(()=>T(()=>{const m=[...Film._t().mik].find(([i])=>i.startsWith('n:'));return m&&m[1].g.gain.value===0}),3000),'fısıltı filme girmiyor');await v.evaluate(()=>[...P.values()].find(x=>x.name==='Ali').dc.send('{"t":"wh","on":0}'));
   await v.locator('[data-fl=cik]').click();ok(await until(()=>T(()=>!Film._t().an.length&&Film._t().kd.length===1),4000),'Veli çıkınca olduğu an silindi');await v.waitForTimeout(400);ok(!await v.locator('#flChip').isVisible(),'Veli’de işaret kalktı');
   await c.evaluate(()=>{const f=Film.durum;Film.durum=()=>({});bcast();setTimeout(()=>{Film.durum=f},900)});ok(await until(()=>T(()=>/eski sürümde/.test($('.toast')?.innerText||'')),4000),'eski sürümlü kişi için uyarı');

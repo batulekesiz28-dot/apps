@@ -1,4 +1,4 @@
-/* 🎬 Gecenin filmi (2026-12-26, ek 161; kullanıcının seçtiği öneri: “Siz oynarken uygulama kahkahaları ve bağırışları yakalar. Gece bitince en iyi anlardan bir dakikalık film hazır olur… Kimse kaydete basmaz. Baştan herkesin onayı alınır”).
+/* 🎬 Gecenin filmi (2026-12-26, ek 163; kullanıcının seçtiği öneri: “Siz oynarken uygulama kahkahaları ve bağırışları yakalar. Gece bitince en iyi anlardan bir dakikalık film hazır olur… Kimse kaydete basmaz. Baştan herkesin onayı alınır”).
    Film BAŞLATANIN bilgisayarında çekilir ve kurgulanır (film-isci.js), dışarı çıkmaz; ancak “Sohbete at” derse gider. Kulak film-kulak.js (kahkaha/bağırış), sesi film-worklet.js verir.
    ONAY: durum mesajında `fl` {b: çektiğim film, e: sorulan film, v: 1 olsun / 0 istemiyorum}. “Olsun” diyene kadar kimsenin yüzü, sesi, ekranı filme girmez ve dinlenmez. Sonradan çıkarsa içinde olduğu anlar da silinir.
      `fl` yollamayan eski sürüme sorulamaz → o kişi filmde yoktur. Fısıltı filme girmez. Aynı anda tek film (iki kişi birden başlatırsa küçük kimlik kalır).
@@ -35,6 +35,7 @@ const Film=(()=>{
       if(q.ben){if(L.proc)mik.set('me',[L.proc,fis]);if(L.scr?.a)ses.set('e:me',[L.scr.a,false])}
       else q.p.streams.forEach(s=>s.getAudioTracks().forEach(a=>{if(a.readyState==='live')(s.id===q.p.st.scrId?ses:mik).set((s.id===q.p.st.scrId?'e:':'')+q.id,[a,fis])}))}
     mik.forEach((v,i)=>ses.set(i,v));
+    /* gürültü engelleme bazen gülüşü de siliyor (ölçüldü: ham 0,60 → temiz 0) → kendi mikrofonum açıkken kulak ham sesi de duyar; filme yine temiz ses girer */if(L.micOn&&canli(L.raw)&&L.proc?.enabled)mik.set('ham',[L.raw,false]);
     for(const[i,z]of t.iz)if(is.get(i)!==z){t.iz.delete(i);t.w.postMessage({t:'kapat',k:i})}
     for(const[i,z]of is)if(!t.iz.has(i))try{const r=new MediaStreamTrackProcessor({track:z}).readable;t.iz.set(i,z);t.w.postMessage({t:'kaynak',k:i,r},[r])}catch(e){console.warn('film kaynağı',e)}
     for(const[i,m]of t.mik)if(ses.get(i)?.[0]!==m.iz){try{m.src.disconnect();m.g.disconnect()}catch{}t.mik.delete(i)}
@@ -48,7 +49,7 @@ const Film=(()=>{
     const yolla=s=>createImageBitmap(s).then(b=>t.w.postMessage({t:'av',id:q.id,b},[b])).catch(()=>{});yolla(c);const u=q.uid&&People.ph(q.uid);if(u){const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.onload=()=>{x.drawImage(i,0,0,256,256);yolla(c)};i.src=u}}
 
   /* ── an yakalama ── */
-  function duy(t,d){let h=t.h.get(d.id);if(!h)t.h.set(d.id,h={l:[],o:.03});const n=saat(),fis=d.id==='me'?!!Soz.fis:false;h.l.push({t:n-500,k:fis?0:d.k,b:fis?0:d.b,s:d.s,d:d.d});if(h.l.length>70)h.l.splice(0,20);if(d.s>.3&&d.k<.15)h.o+=(d.d-h.o)*.05}
+  function duy(t,d){const q=d.id;if(q==='ham'){if(!L.micOn)return;d.id='me'}let h=t.h.get(d.id);if(!h)t.h.set(d.id,h={l:[],o:.03});const n=saat(),fis=d.id==='me'?!!Soz.fis:false;const x={t:n-500,k:fis?0:d.k,b:fis?0:d.b,s:d.s,d:d.d,q},o=h.l[h.l.length-1];if(o&&o.q!==q&&x.t-o.t<300)o.k=Math.max(o.k,x.k),o.b=Math.max(o.b,x.b),o.s=Math.max(o.s,x.s),o.d=Math.max(o.d,x.d);else h.l.push(x);if(h.l.length>110)h.l.splice(0,30);if(d.s>.3&&d.k<.15)h.o+=(d.d-h.o)*.05}
   /* bağırış ancak kişinin kendi olağan sesinden belirgin yüksekse */
   const deger=(h,x)=>Math.max(x.k>=.2?x.k:0,x.b>=.35&&x.d>h.o*1.6?x.b*.8:0);
   function tartis(t){const n=saat();let top=0,kac=0;const v={};for(const[id,h]of t.h){const x=h.l[h.l.length-1];if(!x||n-x.t>1500||!t.kd?.includes(id))continue;const e=deger(h,x);v[id]=e;top+=e;if(e>.2)kac++}

@@ -87,6 +87,21 @@ if ($nw -ne [IntPtr]::Zero) { [void][U]::SetForegroundWindow($nw) }; $m0 = JS 'r
 $n = JS "const b=await new Promise(r=>{const c=document.createElement('canvas');c.width=c.height=80;c.toBlob(r)});await new Promise((o,n)=>{const q=indexedDB.open('toplanti-atis');q.onsuccess=()=>{const t=q.result.transaction('f','readwrite');t.objectStore('f').put({id:'t1',n:'Deneme',ty:'image/png',sz:b.size,at:1,b});t.oncomplete=o;t.onerror=n}});Atis._t.own.push({id:'t1',n:'Deneme',ty:'image/png',sz:b.size,at:1});lss('toplanti:atis',{keys:{t1:'f9'}});return Atis.oyun().length"; Start-Sleep 1
 $at = 'return (Atis._t.cur?1:0)+Atis._t.q.length'
 [U]::Bas(18, 120); [U]::Birak(18, 120); Start-Sleep 1; $k0 = JS $at; [U]::Bas(16, 120); [U]::Birak(16, 120); Start-Sleep -Milliseconds 500; Shot 'klip'; Start-Sleep 1; $k1 = JS $at; Ok 'oyundayken F9 klip atar' ("$n/$k0/$k1" -eq '1/0/1') "tus=$n alt=$k0 shift=$k1"; Start-Sleep 6
+# ── her yerden hızlı mesaj: başka program öndeyken Ctrl+Shift+Boşluk → kutu; yaz, Enter → gider, önceki program geri gelir ──
+$hj = JS "window._yz=[];Masa._hz.liste=()=>[['a','Ayşe Yılmaz'],['b','Ali Kaya'],['c','Zeynep']].map((x,i)=>({k:'dm:'+x[0],n:x[1],s:'',h:'',at:9-i,ph:'',c:hue(x[0]),i:initials(x[1])}));Masa._hz.yolla=(k,t)=>{window._yz.push([k,t]);return 'x'};lss('toplanti:tus',{...lsg('toplanti:tus',{}),hiz:{vk:32,c:1,a:0,s:1,n:'x'}});await new Promise(r=>setTimeout(r,9000));return _ev.filter(m=>m.t==='hiz')"
+function Kutu { [U]::FindWindowW('ToplantiHizli', [NullString]::Value) }
+$ku = Kutu; Ok 'hizli mesaj kutusu arkada hazir' ($ku -ne [IntPtr]::Zero -and -not [U]::IsWindowVisible($ku)) ($hj | ConvertTo-Json -Compress)
+function KutuAc { [U]::Bas(17, 16, 32); [U]::Birak(17, 16, 32) }
+if ($nw -ne [IntPtr]::Zero) { [void][U]::SetForegroundWindow($nw) }; Start-Sleep 1; $fg = [U]::GetForegroundWindow(); $sw = [Diagnostics.Stopwatch]::StartNew(); KutuAc
+while ($sw.ElapsedMilliseconds -lt 6000 -and -not [U]::IsWindowVisible((Kutu))) { Start-Sleep -Milliseconds 20 }; $ms = $sw.ElapsedMilliseconds; Start-Sleep -Milliseconds 700
+$ku = Kutu; $r = [U]::Rc($ku); Ok 'kutu acildi ve onde' ([U]::IsWindowVisible($ku) -and [U]::GetForegroundWindow() -eq $ku -and $fg -ne $ku) "$ms ms · $($r.L),$($r.T) $($r.Rt-$r.L)x$($r.B-$r.T)"; Shot 'hizli'
+[U]::Bas(90); [U]::Birak(90); [U]::Bas(69); [U]::Birak(69); [U]::Bas(13); [U]::Birak(13); Start-Sleep -Milliseconds 400; Shot 'hizli-kisi'; [U]::Bas(83); [U]::Birak(83); [U]::Bas(65); [U]::Birak(65); [U]::Bas(13); [U]::Birak(13); Start-Sleep 2
+$y = JS 'return window._yz'; Ok 'kutudan mesaj gitti' ("$($y | ConvertTo-Json -Compress)" -eq '["dm:c","sa"]' -or "$($y | ConvertTo-Json -Compress)" -eq '[["dm:c","sa"]]') ($y | ConvertTo-Json -Compress)
+Ok 'kutu kapandi, onceki program geri geldi' (-not [U]::IsWindowVisible($ku) -and [U]::GetForegroundWindow() -eq $fg)
+KutuAc; Start-Sleep 1; $a1 = [U]::IsWindowVisible($ku); [U]::Bas(27); [U]::Birak(27); Start-Sleep -Milliseconds 600; Ok 'Esc kapatir' ($a1 -and -not [U]::IsWindowVisible($ku) -and [U]::GetForegroundWindow() -eq $fg)
+KutuAc; Start-Sleep 1; $a1 = [U]::IsWindowVisible($ku); KutuAc; Start-Sleep -Milliseconds 600; Ok 'ayni tus kapatir' ($a1 -and -not [U]::IsWindowVisible($ku))
+KutuAc; Start-Sleep 1; $a1 = [U]::IsWindowVisible($ku); $sb = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; [U]::Tik(300, $sb.Height - 140); Start-Sleep 1; Ok 'disari tiklayinca kapanir' ($a1 -and -not [U]::IsWindowVisible($ku))
+[void](JS "lss('toplanti:tus',{...lsg('toplanti:tus',{}),hiz:null});return 1"); Start-Sleep 1; KutuAc; Start-Sleep 1; Ok 'tus kaldirilinca acilmaz' (-not [U]::IsWindowVisible($ku))
 # adadan kapat
 $b = [U]::Rc($ada); [void][U]::SetCursorPos(($b.L + $b.Rt) / 2, $b.T + 30); Start-Sleep 1; $g = [U]::Rc($ada); [U]::Tik($g.Rt - 12 - 36 - 17, $g.T + 30); Start-Sleep 2; Ok 'adadan kapat' (-not (JS 'return C.in')); Ok 'ada kayboldu' (-not [U]::IsWindowVisible($ada))
 # ── bildirim ──

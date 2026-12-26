@@ -11,6 +11,7 @@
 - `node ek110.js [kilit|gecici|medya|plan|bildirim|yardimci] [tel]` — şifreli grup, geçici sohbet, çizim, favori/sosyal video, etkinlik saati, bildirimden yanıt, yardımcı.
 - `node sw-bildirim.js` — kök `sw.js` bildirim mantığı (tarayıcısız): mesaj, yanıt, aramayı çalma/susturma.
 - `node atis-uzun.js` — Ekrana at: 40 sn'lik klip iki ekranda da 30 sn oynar, 35 MB dosya gider (~45 sn sürer).
+- `node hizli.js` — her yerden hızlı mesaj kutusu (hizli.html + sahte Toplanti.exe köprüsü).
 - `node sagtik.js` — sağ tık menüsü farenin yanında mı.
 - `node altyazi.js [tel]` — altyazı: seçili mikrofon, kaybolmayan söz, geç katılana özet (sahte tanıma).
 - `YZ=<klasör> node altyazi-ses.js` — çok doğru altyazı gerçek ses ve gerçek modelle; klasör yoksa atlanır.
@@ -67,11 +68,11 @@ Eski Chromium: `https://storage.googleapis.com/chromium-browser-snapshots/Linux_
 - `node kapi.js [--png=klasör]` — dört gerçek WebRTC kişisi: susturma, kilit, içeri al / reddet, devir, çıkarma, geri kalan saat.
 - `node okunmayan.js [--tel] [--png=klasör]` — okunmayanların özeti (yapay zekâ sahte).
 
-## Zaman kapsülü, ekranının önünde sen, geçen yıl bugün (ek 160)
+## Zaman kapsülü, ekranının önünde sen, geçen yıl bugün (ek 162)
 - `node kapsul.js [--tel] [--png=klasör]` — gömme, kilit, iki kişide aynı anda açılma, saat ileri alma, silme, eski mesaj yüklenmeden açma.
 - `node onde.js [--kam=kişi.mjpeg] [--png=klasör]` — kişi karşıdaki görüntüde mi, duran ekranda akıyor mu, taşıma/büyütme, kamera ve özellik kapanınca ekran sürüyor mu.
 - `node ani.js [--tel] [--png=klasör]` — en iyi an seçimi, o güne gitme, silinen an, WhatsApp arşivi, gizleme.
 
-## Gecenin filmi (ek 161)
+## Gecenin filmi (ek 163)
 - `node film.js [--ses=klasör] [--kam=kişi.mjpeg] [--png=klasör]` — üç kişi: onay, kahkaha yakalama, film oynuyor mu (süre, ses, 25 MB). `--ses` klasöründe `ali.wav veli.wav can.wav` (44 sn; gerçek kahkaha + konuşma, repoya koyma). Yavaş makinede ~2,5 dk.
 - `node film.js --kisa` — elle an, fısıltı, filmden çıkma, eski sürüm, ekransız film, sohbete atma, silme (~1 dk).

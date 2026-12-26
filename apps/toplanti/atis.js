@@ -99,7 +99,7 @@ const Atis=(()=>{
       if(k==='backspace'||k==='delete'){setKey(id,'');ST.cap='';paint();return}
       if(!Sfx.okKey(k)){say('Bu tuş atanamaz — harf, rakam ya da F tuşu seç');return}
       const gt=vkOf(k)&&typeof Masa!=='undefined'&&Masa.ok&&Masa.tusAd(vkOf(k));if(gt){say(`Bu tuşu “${gt}” için seçmişsin`);return}
-      const o=Sfx.freeKey(k);setKey(id,k);ST.cap='';paint();say(`“${find(id)?.n||''}” → ${Sfx.kbd(k)}${o?` (“${o}” efektinden alındı)`:''}`);return}
+      const o=Sfx.freeKey(k);Soz.freeKey(k);setKey(id,k);ST.cap='';paint();say(`“${find(id)?.n||''}” → ${Sfx.kbd(k)}${o?` (“${o}” efektinden alındı)`:''}`);return}
     if(e.repeat||e.target.closest?.('input:not([type=range]),textarea,select,[contenteditable]'))return;
     const c=CF().keys;for(const id in c)if(c[id]===k&&find(id)){e.preventDefault();fire(id);return}},true);
 

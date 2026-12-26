@@ -16,6 +16,7 @@ const R=[
   ['Stüdyo ses','Görüşme çubuğunda ✨ Stüdyo ses. Sesini yakın, net ve temiz yapar: uğultu ve klavye sesi azalır, ses seviyesi dengelenir. Müzik çalıyorsan Ayarlar → Ses → “Müzik” kalitesini seç.'],
   ['Ekran paylaşma ve birlikte izleme','Paylaş düğmesi: ekranını, bir pencereyi ya da sekmeyi paylaşırsın. “Birlikte izle” ile YouTube vb. videoyu herkes aynı anda izler.'],
   ['Efektler, altyazı, kayıt, ekrana çiz','Efektler: ses efektleri çalar (tuş atanabilir). Altyazı: konuşulanları yazıya döker. Kayıt: görüşmeyi kaydeder. Çiz: paylaşılan ekranın üstüne herkes çizebilir.'],
+  ['El kaldır, fısılda, giriş sesin','Üç kişi ve üstünde çubukta ✋ El kaldır çıkar; kutucuklarda sıra numarası görünür. Kişiler’de bir kişinin 🤫 Fısılda düğmesini basılı tut: seni sadece o duyar. Ayarlar → Ses’te fısıldama tuşu ve görüşmeye girince çalan sesini seçersin.'],
   ['Cevap vermezse not bırak','Arkadaşın 45 sn içinde açmazsa ya da aramayı kapatırsan “Not bırak” ekranı çıkar: 🎙️ sesli (en fazla 2 dk) ya da 📹 görüntülü (en fazla 1 dk) not kaydet, dinle/izle, gönder. Not sohbetinize düşer.'],
   ['Konuşan avatar','Kamera kapalıyken kutucukta çizgi film gibi bir avatar durur; konuştukça ağzı oynar, göz kırpar. Kapatmak için Ayarlar → Görüntü → “Konuşan avatar”.'],
   ['Çubuğu düzenleme','Görüşme çubuğundaki ⋯ “Diğer” menüsünden hangi düğmelerin görüneceğini seç; gizlediklerin bu menüde durur.']]],

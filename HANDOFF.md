@@ -5,8 +5,10 @@
 > `docs/KARARLAR.md` ve `audit/log.json`'da. Bu dosya sadece **“şu an nerede kaldık”** içindir: kısa tut,
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
-**Son güncelleme:** 2026-12-26 gece (Toplantı: yeni fragman + Masam düzeltmesi)
-**Son commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 152, KARARLAR “Tanıtım filmi”, test `film.js`.
+**Son güncelleme:** 2026-12-26 (Toplantı: fısılda, el kaldır, giriş sesi)
+**Son commit:** Toplantı — Fısılda, El kaldır, Giriş sesin (`konus.js`). Harita ek 153, KARARLAR “fısılda, el kaldır, giriş sesi”, test `konus.js [tel]`.
+- **Açık:** fısıldama tuşu yalnız Toplantı penceresi öndeyken çalışır (oyundayken için keys.go'da `ptt` gibi “up” gönderen yeni kimlik gerekir). Öneri listesinde kalanlar: son 30 sn klip, konuşunca kısılma, herkesi eşit duy, uyku modu.
+**Önceki commit:** Toplantı — tanıtım filmi 5: sinema fragmanı (karanlık oda, 45 kadar ayrı kamera açısı, yazısız, yeni müzik), 96 sn, yatay + telefon. Üretim `tools/toplanti-fragman/README.md`, harita ek 152, KARARLAR “Tanıtım filmi”, test `film.js`.
 - **Açık:** gerçek telefonda ve Safari'de denenmedi. Müzik CC BY-NC: uygulama para kazanırsa değişmeli.
 - **Bu dalda ayrıca:** “Masam”/“Çalışma”da widget'lar dar pencerede sohbetin üstüne binmiyor (duzen.js `yer()`, test `ek124.js masam`).
 **Önceki commit:** Toplantı — Stüdyo ses kalktı, yerine “Sesimi düzelt” (NVIDIA RE-USE, cihazda). Harita ek 151, KARARLAR “Sesimi düzelt”, test `onar.js`.
@@ -15,8 +17,6 @@
 **Önceki commit:** Toplantı — Ekrana at F tuşları oyundayken de çalışıyor; Toplanti.exe 2026.12.26a. Harita ek 149, KARARLAR “Ekrana at oyundayken”, test `ek129.js klip` + `pencere.ps1` (GitHub Windows makinesinde geçti).
 - **Açık:** gerçek bir oyunla denenmedi; yönetici olarak açılan oyunda Windows tuşu engeller.
 **Önceki commit:** Toplantı — Efektler penceresinden ses değiştirici ve kendiliğinden gelen tuşlar kaldırıldı; Ekrana at’ta “Kendi duyduğum” yerine “GIF seslerini kapat” düğmesi. Harita ek 148, KARARLAR “Toplantı efektleri”, test `efekt.js`.
-**Önceki commit:** Toplantı — iki kişilik görüşmede kendi görüntün altı yerden birine oturur; yüzen adada minik gizle düğmesi. Harita ek 147, test `kendim.js [tel]`, `ek129.js ada`.
-- **Açık:** gizle düğmesi gerçek Windows uygulamasında denenmedi (sahte köprüyle denendi).
 - **⚠️ Kural:** bilgisayar ana ekranına/kenar çubuğuna yeni düğme eklersen telefonda da yeri olsun (index.html `STEL` satırı).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 

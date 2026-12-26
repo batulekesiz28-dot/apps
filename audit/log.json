@@ -15447,5 +15447,34 @@
     "text": "Fragman gerçek bir telefonda ve Safari’de denenmedi."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T16:13:00+03:00",
+  "change": "Toplantı · Görüşmede fısıldama ve el kaldırma; görüşmeye girince çalan kendi giriş sesin",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Kalabalık görüşmede tek kişiye bir şey söylenemiyor, söz istenemiyordu.",
+    "fix": "Fısılda (basılı tut) ve sıra numaralı El kaldır eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Fısıldama tuşu oyundayken çalışmıyor, Toplantı penceresi önde olmalı."
+   }
+  ]
  }
 ]

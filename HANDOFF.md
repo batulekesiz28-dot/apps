@@ -7,14 +7,14 @@
 
 **Son güncelleme:** 2026-12-26 (Toplantı: görüldü mavisi)
 **Son commit:** Toplantı — görüldü mavisi tek kaynaktan (`--gv`), grupta tek mavi de her balonda belli. Harita ek 167, test `tikler-grup.js [tel]`.
+**Önceki commit:** Toplantı — zaman kapsülünde gün ve saat sayfası (takvim + tekerlekler). Harita ek 166, KARARLAR “Zaman kapsülü”, test `kapsul.js [--tel]`.
+- **Açık:** gerçek telefonda denenmedi. İleri tarihli mesaj ve etkinlik pencereleri hâlâ tarayıcının tarih kutusunu kullanıyor.
 **Önceki commit:** Toplantı — “Yaklaşan” satırları okunur ve sade (`People.evRow`, `.hm-ev`). Harita ek 165, test `yaklasan.js [tel]`.
 **Önceki commit:** Toplantı — gecenin filmi (`film.js`, `film-isci.js`, `film-kulak.js`). Harita ek 164, KARARLAR “Gecenin filmi”, test `film.js [--kisa]`.
 - **Açık:** gerçek oyun + gerçek ekran kartında yük ölçülmedi; Windows'ta H.264 + AAC çıktısı denenmedi (burada H.264 + Opus).
 **Önceki commit:** Toplantı — zaman kapsülü (`kapsul.js`), ekranının önünde sen (`onde.js`), geçen yıl bugün (`ani.js`). Harita ek 163, KARARLAR'da üç madde, testler `kapsul.js`, `onde.js`, `ani.js`.
 - **Açık:** “Beni göster” gerçek oyun ve gerçek ekran kartında denenmedi (burada yazılım çizimi). Kapsül mesajını düzenleyebilen teknik biri erken açabilir (anahtar mesajın içinde; bilerek).
 **Önceki commit:** Toplantı — görüldü tikleri yapışmıyor, mavisi her balon renginde belli. Harita ek 162, test `tikler.js [tel]`.
-**Önceki commit:** Toplantı — her yerden hızlı mesaj (Toplanti.exe 2026.12.26b `hiz.go`, `hizli.html`, masaustu.js › 5). Harita ek 161, KARARLAR, testler `hizli.js`, `pencere.ps1`.
-- **Açık:** gerçek tam ekran oyunda denenmedi; oyun simge durumuna küçülebilir (rehberde yazıyor).
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

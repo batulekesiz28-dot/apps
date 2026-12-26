@@ -1,4 +1,4 @@
-/* 📸 Geçen yıl bugün (2026-12-26, ek 162; kullanıcı: “ana ekranda arada bir eski bir an çıkar: o gün attığınız fotoğraf, en çok güldüğünüz mesaj; dokununca o güne gidersin”).
+/* 📸 Geçen yıl bugün (2026-12-26, ek 163; kullanıcı: “ana ekranda arada bir eski bir an çıkar: o gün attığınız fotoğraf, en çok güldüğünüz mesaj; dokununca o güne gidersin”).
    Sunucu eski bir güne doğrudan gidemiyor (en çok son 2000 mesaj) → her gün, her sohbetin en iyi üç anı bu cihazda saklanır:
    IndexedDB 'toplanti-ani' g['<uid>|<sohbet>|<yyyy-aa-gg>'] = [{id,u,n,t,at,sc,th?,f?,o:[önceki],s:[sonraki]}]. WhatsApp arşivleri (wa.js) o gün için doğrudan okunur.
    Puan: fotoğraf 3 · tepki veren kişi 1,5 (gülen +1) · hemen ardından gelen kahkaha 1,5 · yanıt 1. Şifreli, geçici, spoiler, tek gösterimlik ve silinen hiçbir şey girmez.

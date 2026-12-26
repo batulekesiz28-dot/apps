@@ -10,14 +10,16 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
-    {v:'2026.12.26.19',d:'26 Aralık 2026',t:'🎬 Gecenin filmi',items:[
+    {v:'2026.12.26.20',d:'26 Aralık 2026',t:'🎬 Gecenin filmi',items:[
       ['🎬','Gecenin filmi','Görüşmede “Film”e bas, gerisini düşünme. Güldüğünüz anlar yakalanır, bitince yaklaşık bir dakikalık film hazır olur.'],
       ['🙋','Önce herkese sorulur','“Olsun” demeyenin yüzü ve sesi filme girmez. İstediğin an çıkarsın, olduğun anlar da silinir.'],
       ['🔒','Sende kalır','Film bilgisayarında hazırlanır. Sen “Sohbete at” demeden kimse görmez.']]},
-    {v:'2026.12.26.18',d:'26 Aralık 2026',t:'⏳ Zaman kapsülü, ekranının önünde sen, geçen yıl bugün',items:[
+    {v:'2026.12.26.19',d:'26 Aralık 2026',t:'⏳ Zaman kapsülü, ekranının önünde sen, geçen yıl bugün',items:[
       ['⏳','Zaman kapsülü','Sohbette + › Zaman kapsülü. Mesaj, fotoğraf ya da ses göm; seçtiğin günde herkese aynı anda açılır.'],
       ['🎮','Ekranının önünde sen','Bilgisayarda ekran paylaşırken “Beni göster”e bas: odan silinir, oyunun köşesinde sen durursun. Sürükle, büyüt.'],
       ['📸','Geçen yıl bugün','Ana ekranda arada bir eski bir fotoğraf ya da en çok gülünen mesaj çıkar. Dokun, o güne git.']]},
+    {v:'2026.12.26.18',d:'26 Aralık 2026',t:'Görüldü tikleri düzeldi',items:[
+      ['✅','Görüldü tikleri','İki tik artık birbirine yapışmıyor. Mavisi pembe, sarı, yeşil, her balon renginde belli oluyor.']]},
     {v:'2026.12.26.17',d:'26 Aralık 2026',t:'Her yerden hızlı mesaj',items:[
       ['⚡','Her yerden hızlı mesaj','Windows uygulamasında bir tuşa bas: hangi programda olursan ol küçük bir kutu açılır. “ayşe geliyorum” yaz, Enter. Tuşunu Ayarlar › Ses’ten seç.']]},
     {v:'2026.12.26.16',d:'26 Aralık 2026',t:'Mini karakterler sohbetlere geldi',items:[

@@ -1,4 +1,4 @@
-/* 🎮 Ekranının önünde sen (2026-12-26, ek 162; kullanıcı: “Oyun ya da ekran paylaşırken köşede kutu yerine arka planı kesilmiş hâlin durur, yayıncılar gibi. Sürükler, büyütürsün”).
+/* 🎮 Ekranının önünde sen (2026-12-26, ek 163; kullanıcı: “Oyun ya da ekran paylaşırken köşede kutu yerine arka planı kesilmiş hâlin durur, yayıncılar gibi. Sürükler, büyütürsün”).
    Kişi, paylaşılan görüntünün İÇİNE işlenir → karşıda hangi sürüm, hangi cihaz olursa olsun görünür. L.scr = {v: giden iz, ham: ekranın kendisi, a, s}; ham iz ölçü/ayar için (Onde.ham()).
    S.onde açık mı, S.ondeY {x orta, y alt kenar, b boy} — hepsi ekranın oranı; ikisi de cihaza özel. Kamera kapanınca kişi kaybolur, paylaşım sürer. İş onde-isci.js'te.
    Karşıya {on:1} gider → onlar odaktayken senin ayrı kamera kutunu göstermez (index.html tiles). Yer: “Senin ekranın” kutusunda sürükle / köşeden ya da tekerlekle büyüt / oklar, + −.

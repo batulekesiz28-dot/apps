@@ -1,4 +1,4 @@
-/* Gecenin filmi (ek 163): üç gerçek WebRTC kişisi. Ali çeker, Veli “olsun”, Can “ben olmayayım”. Kahkaha yakalanıyor mu, Can filme girmiyor mu, film oynuyor mu (süre, ses, 25 MB), çıkınca anlar siliniyor mu.
+/* Gecenin filmi (ek 164): üç gerçek WebRTC kişisi. Ali çeker, Veli “olsun”, Can “ben olmayayım”. Kahkaha yakalanıyor mu, Can filme girmiyor mu, film oynuyor mu (süre, ses, 25 MB), çıkınca anlar siliniyor mu.
    Önce repo kökünde python3 -m http.server 8811. node film.js [--kisa] [--ses=klasör] [--kam=kişi.mjpeg] [--png=klasör] · klasör: ali.wav veli.wav can.wav (44 sn, 48 kHz; konuşma + gerçek kahkaha, repoya koyma).
    --ses yoksa kulağın verdiği sayılar elle verilir (ağın kendisi denenmez). */
 const {two}=require('./two.js'),fs=require('fs'),A=k=>(process.argv.find(a=>a.startsWith('--'+k+'='))||'').split('=')[1]||'';let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)};

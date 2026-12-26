@@ -1,4 +1,4 @@
-/* Ekranının önünde sen — işçi (ek 162). Ekran karesi + kameradan kesilmiş kişi → tek görüntü. Çizim araçları ve ağ zemin-isci.js'ten gelir (aynı motor, vendor/zemin).
+/* Ekranının önünde sen — işçi (ek 163). Ekran karesi + kameradan kesilmiş kişi → tek görüntü. Çizim araçları ve ağ zemin-isci.js'ten gelir (aynı motor, vendor/zemin).
    İki iş parçası: bu işçi her ekran karesini hemen çizer; kişi maskesini alt işçi (#maske) hesaplar → oyun 60 karede akarken hesap onu bekletmez.
    {t:'akis',r,w} ekran · {t:'kam',r|null} kamera · {t:'yer',x,y,b} orta, alt kenar, boy (ekranın oranı). Kamera kapalıyken kare hiç işlenmeden geçer. */
 const V0='1';importScripts('zemin-isci.js?v='+V0);

@@ -1,4 +1,4 @@
-/* 🎬 Gecenin filmi — çekim ve kurgu işçisi (ek 163). Hepsi bu cihazda; hiçbir kare ve ses dışarı çıkmaz.
+/* 🎬 Gecenin filmi — çekim ve kurgu işçisi (ek 164). Hepsi bu cihazda; hiçbir kare ve ses dışarı çıkmaz.
    ÇEKİM: ekran ve yüzler sabit yerli tek “kontak” karesine (1600×1080) çizilir, sürekli kodlanır ama yalnız son HAL saniye bellekte durur. Ses aynı süre ham PCM.
      Ana sayfa “an” deyince o aralık halkadan kopyalanır. Kutular ayrı ayrı durduğu için kurgu sonradan özgürce yeniden dizer.
    KURGU ({t:'film'}): anlar çözülür, 1280×720 yeniden çizilir (gülenin kartı büyür), sona ağır çekim ve ödüller gelir, kendi MP4 yazıcımızla tek dosya olur.

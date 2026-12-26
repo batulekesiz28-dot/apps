@@ -360,11 +360,13 @@ const useEmo=e=>{const r=get('toplanti:emo',[]);put('toplanti:emo',[e,...(Array.
   const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}; /* toLocaleTimeString her çağrıda yavaştı (50 mesaj × her çizim) */
   const when=t=>Date.now()-t<864e5&&new Date(t).getDate()===new Date().getDate()?hm(t):dayName(t);
   const nameCol=u=>{const c=P()?.colOf?.(u);if(c)return c;const[r,g,b]=hue(u);return`rgb(${r} ${g} ${b})`};
+  /* balondaki çift tik: 1 birim = 1 piksel, iki tik birbirine değmez (24'lük simge 16 px'e inince yapışıyordu; kullanıcı 2026-12-26) */
+  const TWO='<svg class="i t2" data-i="two" viewBox="0 0 20 16" aria-hidden="true"><path d="M1.4 8.7L4.7 12l7-8"/><path d="M9.8 10.4L11.4 12l7-8"/></svg>';
   function stat(s,m){if(s.fail.has(m.id)){const w=esc(failWhy(String(s.fail.get(m.id)),m,s.code));return`<button class="ch-st err" data-ch="retry" data-id="${m.id}" aria-label="Gönderilemedi: ${w} Tekrar dene" title="${w} — dokun: tekrar dene">${ti('err')}</button>`}
     if(m.pend)return`<span class="ch-st" title="Gönderiliyor">${ti('clock')}</span>`;
     const r=rcpt(s,m),k=r.all?'rd':r.read.length?'dl pr':r.dlv.length?'dl':''; /* pr: grupta bazıları gördü → iki tikin biri mavi */
     const tt=r.all?(isDM(s.code)?'Görüldü '+when(r.read[0][2]):'Herkes gördü'):r.read.length?`${r.read.length}/${r.n} kişi gördü`:r.dlv.length?'İletildi':'Gönderildi';
-    return`<button type="button" class="ch-st ${k}" data-ch="minfo" data-id="${m.id}" aria-label="${tt} — mesaj bilgisi" title="${tt} · dokun: mesaj bilgisi">${ti(k?'two':'one')}</button>`}
+    return`<button type="button" class="ch-st ${k}" data-ch="minfo" data-id="${m.id}" aria-label="${tt} — mesaj bilgisi" title="${tt} · dokun: mesaj bilgisi">${k?TWO:ti('one')}</button>`}
   /* WhatsApp gibi görüldü sistemi: her okuyanın okuma kayıtları cihazda tutulur (toplanti:sh:<kod>) → bir mesajı NE ZAMAN gördüğü bulunur
      (seen/<uid>.at sadece SON okuma; eskiden bütün mesajlar son okuma saatini gösteriyordu). İletildi = o kişi mesajdan sonra çevrimiçi oldu. */
   const SH=new Map();

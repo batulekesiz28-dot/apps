@@ -1,4 +1,4 @@
-/* Gecenin filmi — kulak (ek 163). Mikrofon sesinden “kahkaha mı, bağırış mı” der. Ses bu cihazdan çıkmaz, saklanmaz.
+/* Gecenin filmi — kulak (ek 164). Mikrofon sesinden “kahkaha mı, bağırış mı” der. Ses bu cihazdan çıkmaz, saklanmaz.
    Ağ: Google YAMNet'in 16 sınıfı (vendor/film/kulak.bin, tools/toplanti-film/model.py), motor kamera arka planınınki (vendor/zemin).
    {t:'kapi',id,p} kişinin ses kapısı (film-worklet.js: 16 kHz, 0,48 sn'lik parçalar) · {t:'sil',id} · dışarı {t:'an',id,k,b,s,d} kahkaha, bağırış, konuşma olasılığı 0..1, d = ses düzeyi (rms) */
 const V='1',FN=512,PEN=400,ADIM=160,MEL=64,KARE=96;

@@ -1,4 +1,4 @@
-/* Ekranının önünde sen (ek 162): iki kişi, sahte ekran (duran ya da akan tuval). Kişi karşıdaki görüntünün içinde mi, ayrı kamera kutusu gizleniyor mu, taşıma/büyütme, kamera kapanınca ve özellik
+/* Ekranının önünde sen (ek 163): iki kişi, sahte ekran (duran ya da akan tuval). Kişi karşıdaki görüntünün içinde mi, ayrı kamera kutusu gizleniyor mu, taşıma/büyütme, kamera kapanınca ve özellik
    kapanınca ekran aynen sürüyor mu, durdurunca her şey kapanıyor mu. Önce repo kökünde python3 -m http.server 8811. node onde.js [--kam=kişi.mjpeg] (kişi pikselleri yalnız bununla denetlenir) [--png=klasör] */
 const {two}=require('./two.js'),A=k=>(process.argv.find(a=>a.startsWith('--'+k+'='))||'').split('=')[1]||'';let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)};
 (async()=>{const kam=A('kam'),PNG=A('png'),{b,pages:[a,v],join,until}=await two({width:1280,height:760},['Ali','Veli'],kam?['--use-file-for-fake-video-capture='+kam]:[],async x=>x.addInitScript(()=>{

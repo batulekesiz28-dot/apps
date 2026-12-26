@@ -1,4 +1,4 @@
-/* Geçen yıl bugün (ek 162): eski günler sunucuda (30 gün önce, bir yıl önce) → en iyi an ana ekranda; pencere, sohbete at, sohbette göster, bugün gizle, silinen an çıkmaz, WhatsApp arşivi, hiç gösterme.
+/* Geçen yıl bugün (ek 163): eski günler sunucuda (30 gün önce, bir yıl önce) → en iyi an ana ekranda; pencere, sohbete at, sohbette göster, bugün gizle, silinen an çıkmaz, WhatsApp arşivi, hiç gösterme.
    Önce repo kökünde python3 -m http.server 8811. node ani.js [--tel] [--png=klasör] */
 const {chromium}=require('playwright'),FF=require('./fakefs.js');let BAD=0;const ok=(c,m)=>{if(!c)BAD++;console.log(c?'✓':'✗ HATA',m)},PNG=(process.argv.find(a=>a.startsWith('--png='))||'').slice(6),TEL=process.argv.includes('--tel');
 (async()=>{const S=FF.store(),A={uid:'useraaaaaaaaaaaa1',name:'Ali Test'},B='userbbbbbbbbbbbb2';for(const[u,n]of[[A.uid,'Ali Test'],[B,'Veli Test']]){S.set('toplanti_ok/'+u,{at:{__fv:'ts'}});S.set('toplanti_users/'+u,{n,h:n.split(' ')[0].toLowerCase(),on:Date.now()})}

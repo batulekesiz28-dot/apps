@@ -1,4 +1,4 @@
-/* 🎬 Gecenin filmi (2026-12-26, ek 163; kullanıcının seçtiği öneri: “Siz oynarken uygulama kahkahaları ve bağırışları yakalar. Gece bitince en iyi anlardan bir dakikalık film hazır olur… Kimse kaydete basmaz. Baştan herkesin onayı alınır”).
+/* 🎬 Gecenin filmi (2026-12-26, ek 164; kullanıcının seçtiği öneri: “Siz oynarken uygulama kahkahaları ve bağırışları yakalar. Gece bitince en iyi anlardan bir dakikalık film hazır olur… Kimse kaydete basmaz. Baştan herkesin onayı alınır”).
    Film BAŞLATANIN bilgisayarında çekilir ve kurgulanır (film-isci.js), dışarı çıkmaz; ancak “Sohbete at” derse gider. Kulak film-kulak.js (kahkaha/bağırış), sesi film-worklet.js verir.
    ONAY: durum mesajında `fl` {b: çektiğim film, e: sorulan film, v: 1 olsun / 0 istemiyorum}. “Olsun” diyene kadar kimsenin yüzü, sesi, ekranı filme girmez ve dinlenmez. Sonradan çıkarsa içinde olduğu anlar da silinir.
      `fl` yollamayan eski sürüme sorulamaz → o kişi filmde yoktur. Fısıltı filme girmez. Aynı anda tek film (iki kişi birden başlatırsa küçük kimlik kalır).

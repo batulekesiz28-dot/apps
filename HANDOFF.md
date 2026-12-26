@@ -6,8 +6,9 @@
 > her anlamlı adımdan sonra güncelle (eskiyi sil, üstüne yazma — geçmiş zaten git'te).
 
 **Son güncelleme:** 2026-12-26 (Toplantı: kapsülde gün ve saat)
-**Son commit:** Toplantı — zaman kapsülünde gün ve saat sayfası (takvim + tekerlekler). Harita ek 165, KARARLAR “Zaman kapsülü”, test `kapsul.js [--tel]`.
+**Son commit:** Toplantı — zaman kapsülünde gün ve saat sayfası (takvim + tekerlekler). Harita ek 166, KARARLAR “Zaman kapsülü”, test `kapsul.js [--tel]`.
 - **Açık:** gerçek telefonda denenmedi. İleri tarihli mesaj ve etkinlik pencereleri hâlâ tarayıcının tarih kutusunu kullanıyor.
+**Önceki commit:** Toplantı — “Yaklaşan” satırları okunur ve sade (`People.evRow`, `.hm-ev`). Harita ek 165, test `yaklasan.js [tel]`.
 **Önceki commit:** Toplantı — gecenin filmi (`film.js`, `film-isci.js`, `film-kulak.js`). Harita ek 164, KARARLAR “Gecenin filmi”, test `film.js [--kisa]`.
 - **Açık:** gerçek oyun + gerçek ekran kartında yük ölçülmedi; Windows'ta H.264 + AAC çıktısı denenmedi (burada H.264 + Opus).
 **Önceki commit:** Toplantı — zaman kapsülü (`kapsul.js`), ekranının önünde sen (`onde.js`), geçen yıl bugün (`ani.js`). Harita ek 163, KARARLAR'da üç madde, testler `kapsul.js`, `onde.js`, `ani.js`.
@@ -15,8 +16,6 @@
 **Önceki commit:** Toplantı — görüldü tikleri yapışmıyor, mavisi her balon renginde belli. Harita ek 162, test `tikler.js [tel]`.
 **Önceki commit:** Toplantı — her yerden hızlı mesaj (Toplanti.exe 2026.12.26b `hiz.go`, `hizli.html`, masaustu.js › 5). Harita ek 161, KARARLAR, testler `hizli.js`, `pencere.ps1`.
 - **Açık:** gerçek tam ekran oyunda denenmedi; oyun simge durumuna küçülebilir (rehberde yazıyor).
-**Önceki commit:** Toplantı — ana ekran karakterleri özel mesajlara ve gruplara geliyor. Çatı Katı karakterleri kendi kendine dolaşıp balonlara tırmanıyor. Harita ek 160, testler `mini-gezi.js [tel]`, `miniler.js`.
-- **Açık:** İki kullanıcı ve telefon görünümü Chromium ile test veritabanında denendi. Windows uygulaması ve fiziksel telefon denenmedi.
 **Bekleyen fikirler:** Toplanti.exe için kalan 6 öneri `audit/ideas.json`’da (`ex*`).
 
 - **Bekleyen (kullanıcıda):** aktarıcıyı yayınla: `tools/push-relay` içinde `npx wrangler deploy` (Steam için yeni `/steamx` yolu, ücretsiz CORS aracıları çöktü; her şey kapalıyken giden ileri tarihli mesaj da buna bağlı). Toplanti.exe 2026.12.24a kullanıcının kendi bilgisayarında denenmedi.

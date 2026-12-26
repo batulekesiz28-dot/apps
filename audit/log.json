@@ -15908,5 +15908,35 @@
     "text": "Çok hafif gülüşler kaçabilir; “Anı ekle” bunun için var."
    }
   ]
+ },
+ {
+  "at": "2026-12-26T18:46:00+03:00",
+  "change": "Toplantı · Yaklaşan listesi sadeleşti",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Toplantı bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ana ekrandaki Yaklaşan satırlarında yazılar zeminle aynı renkte kalıyor, okunmuyordu.",
+    "fix": "Satırın kendi sade görünümü var; dört temada ölçüldü."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Zaman kapsülleri planlardan sonra, tarih sırası bozuk diziliyordu.",
+    "fix": "Hepsi tek tarih sırasında."
+   }
+  ]
  }
 ]

@@ -10,6 +10,8 @@ const News=(()=>{
   let PEND=false; /* açılmayı bekliyor → başlangıç rehberi sonra gelir */
   const OLD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('toplanti:')&&!AUTO.test(k))}catch{return false}})();
   const LOG=[
+    {v:'2026.12.26.21',d:'26 Aralık 2026',t:'Yaklaşanlar sadeleşti',items:[
+      ['📅','Yaklaşan','Ana ekrandaki planlar ve kapsüller artık rahat okunuyor, tarih sırasında duruyor. Satıra dokunman yeterli.']]},
     {v:'2026.12.26.20',d:'26 Aralık 2026',t:'🎬 Gecenin filmi',items:[
       ['🎬','Gecenin filmi','Görüşmede “Film”e bas, gerisini düşünme. Güldüğünüz anlar yakalanır, bitince yaklaşık bir dakikalık film hazır olur.'],
       ['🙋','Önce herkese sorulur','“Olsun” demeyenin yüzü ve sesi filme girmez. İstediğin an çıkarsın, olduğun anlar da silinir.'],

@@ -288,11 +288,11 @@ html[data-motion=off] :is(.idl,.idl *){animation:none!important;transition:none!
 html[data-motion=off] .tt-h{transition:none}
 
 /* yaklaşan planlar (ana ekran) */
-.hm-up .btn{margin-left:auto;height:36px;padding:0 14px}
-.hm-cal{flex:none;width:40px;height:44px;border-radius:10px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.hm-cal small{width:100%;text-align:center;background:#E5484D;color:#fff;font:700 9px/14px system-ui;text-transform:uppercase}.hm-cal b{font-size:18px;line-height:30px}
+button.hm-ev{width:calc(100% + 12px);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}button.hm-ev:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.hm-dt{flex:none;width:34px;display:grid;justify-items:center;line-height:1.1}.hm-dt b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.hm-dt small{font-size:12px;color:var(--ink2)}
+.hm-ev>svg{flex:none;width:18px;height:18px;margin-right:4px;color:var(--ink3);transition:translate .2s}.hm-ev:hover>svg{translate:2px 0}.hm-ev .btn{flex:none;height:36px;padding:0 16px}
 .pm-h{display:block;padding:8px 12px 6px;font-size:12.5px;font-weight:600;color:var(--ink3)}
-.hm-up+.hm-h,.hm-up+#hmr{margin-top:28px}
+.hm-ev+.hm-h,.hm-ev+#hmr{margin-top:28px}
 .tt .tt-n{font-size:12px}
 /* kenar çubuğu alt şeridi (Discord gibi): ben + ayarlar (2026-12-10) */
 .sb-ft{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2,var(--bg))}
@@ -479,7 +479,7 @@ html.ray .sb:not(.ryw) .sb-h>.sb-ib+.sb-ib{margin-left:0}
   .sb-l .sb-add{padding:6px 16px 0}.sb-add .btn{width:46px;height:46px;border-radius:50%}
   .sb-l.sb-l>.st-q.in,.sb-l.sb-l .sb-add>.in{height:46px;padding:0 18px;border-radius:23px;background:var(--md-sch,var(--sf));box-shadow:none;font-size:16px}.sb-l.sb-l :is(.st-q,.sb-add>.in):focus{box-shadow:inset 0 0 0 2px var(--acc)}
   .sb-l>.sb-share{margin:4px 8px 0;min-height:40px;font-size:14.5px}.sb-l>.msg{margin-inline:18px}
-  .sb-l>.hm-h,.ar-y .hm-h{margin:16px 18px 4px;font-size:14px}.sb-l>.hm-r,.ar-y .hm-r{margin:0;padding:8px 16px;gap:14px;border-radius:0}
+  .sb-l>.hm-h,.ar-y .hm-h{margin:16px 18px 4px;font-size:14px}.ar-y button.hm-ev{width:100%}.sb-l>.hm-r,.ar-y .hm-r{margin:0;padding:8px 16px;gap:14px;border-radius:0}
   .sb-l .hm-rt b{font-size:16.5px}.sb-l .hm-rt small{font-size:14px}.sb-l>.hm-r .sb-av .ava{width:52px}.ar-y .hm-gap{display:none}
   .sb-ra{gap:0}.sb-r:is(.ar,[data-fs=ok]) .sb-ra .sb-ib{color:var(--acc)}.sb-ra .sb-ib svg.i{width:23px;height:23px}.sb-ra .sb-ok{margin-right:4px}
   /* Aramalar: dört yuvarlak kısayol (WhatsApp'ın “aramalar merkezi” gibi) + son aramalar */

@@ -17638,9 +17638,16 @@
    {
     "app": "toplanti",
     "sev": "uyari",
-    "status": "open",
-    "text": "Özel mesajların uçtan uca şifrelemesi sunucunun yeni sürümü yayınlanınca başlayacak"
+    "status": "fixed",
+    "text": "Özel mesajların uçtan uca şifrelemesi sunucunun yeni sürümü yayınlanınca başlayacak",
+    "fix": "Yeni sunucu yayınlandı"
    }
   ]
+ },
+ {
+  "at": "2027-01-01T01:24:30+03:00",
+  "change": "Toplantı: yeni sunucu yayında, özel mesajlar uçtan uca şifreleniyor",
+  "scores": {},
+  "items": []
  }
 ]

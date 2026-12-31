@@ -17690,5 +17690,41 @@
     "text": "İkinci Claude bağlandı ama haftalık limiti dolu; üç gerçek hesap birlikte henüz bir işi bitirmedi."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T02:10:00+03:00",
+  "change": "Toplantı'da Çiz ve tahmin et baştan: herkes yazar, sıradaki çizer, sonraki anlatır, sonunda albümler birlikte açılır. Yanında Taklit, Çizgi film ve eski puanlı oyun var",
+  "scores": {
+   "toplanti telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "toplanti masaüstü": {
+    "before": 99,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Düzen” düğmesi oyunda yapılacak işin yazısını örtüyordu.",
+    "fix": "Oyun açıkken gizleniyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Oyun açıkken × tek dokunuşla herkesin oyununu kapatabiliyordu.",
+    "fix": "İki dokunuş istiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "bilgi",
+    "status": "open",
+    "text": "Gerçek telefonda ve gerçek arkadaşlarla denenmedi; üç kişilik deneme aynı bilgisayarda yapıldı."
+   }
+  ]
  }
 ]

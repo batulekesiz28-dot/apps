@@ -17649,5 +17649,27 @@
   "change": "Toplantı: yeni sunucu yayında, özel mesajlar uçtan uca şifreleniyor",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2027-01-01T01:25:00+03:00",
+  "change": "Üçlü artık AppShell'de: simgesine basınca bilgisayarındaki program kendi penceresinde açılıyor",
+  "scores": {
+   "Üçlü telefon": {
+    "before": 100,
+    "after": 100
+   },
+   "Üçlü bilgisayar": {
+    "before": 100,
+    "after": 100
+   }
+  },
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Yalnız bilgisayarda açılır; telefonda bunu söyleyen bir sayfa çıkar."
+   }
+  ]
  }
 ]

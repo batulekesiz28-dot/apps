@@ -120,6 +120,14 @@
    "desc": "Telefondan bilgisayara (ve tersi) fotoğraf, yazı, bağlantı ve dosya gönder: bir cihazda gönder, öbüründe anında belirir · kopyala, indir, yapıştır, sürükle bırak · telefonda Paylaş → Taşı · 7 gün sonra kendiliğinden silinir · aktar, transfer, kendine gönder"
   },
   {
+   "slug": "uclu",
+   "name": "Üçlü",
+   "icon": "uclu",
+   "color": "ink",
+   "desc": "ChatGPT ve iki Claude hesabın bir isteği konuşup paylaşır, aynı anda çalışır, birbirinin işini kontrol eder · yapay zekâ ekibi, kod, bilgisayar programı",
+   "ai": true
+  },
+  {
    "slug": "ultron",
    "name": "Ultron",
    "icon": "ultron",

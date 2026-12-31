@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Üçlü</title>
+<link rel="icon" href="icon-192.png">
+
+<style>@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../dudak/Geist-Variable.woff2) format("woff2")}:root{--bg:#FAFAFA;--ink:#18181B;--ink2:#52525B;--acc:#2563EB;--font:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:light}[data-theme=dark]{--bg:#0E0E10;--ink:#EDEDEF;--ink2:#B4B4BC;--acc:#7DB2FF;color-scheme:dark}*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}body{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;padding:32px 24px;text-align:center;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.4}h1{font-size:clamp(26px,4vw,36px);font-weight:650;letter-spacing:-.03em;line-height:1.15}p{max-width:440px;color:var(--ink2)}button{margin-top:8px;min-height:50px;padding:0 28px;border:0;border-radius:14px;font:550 16px var(--font);background:var(--ink);color:var(--bg);cursor:pointer}button:hover{opacity:.88}#not{font-size:14px}</style>
+<script>try{var f=JSON.parse(localStorage.getItem("notlar:theme"));f&&(document.documentElement.dataset.theme=f)}catch{}</script>
+<script src="../../shared/skin.js?v=20261225a"></script>
+</head>
+<body>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3.2"/><circle cx="5.9" cy="16.8" r="3.2"/><circle cx="18.1" cy="16.8" r="3.2"/></svg>
+<h1>Üçlü</h1>
+<p>ChatGPT ve iki Claude hesabın bir isteği aralarında paylaşıp birlikte yapar.</p>
+<button id="ac">Üçlü’yü aç</button>
+<p id="not">Kendi penceresinde açılır. Tarayıcı sorarsa izin ver. Açılmazsa masaüstündeki Üçlü kısayolundan bir kez aç, sonra buradan da açılır.</p>
+<script>(()=>{const i=a=>document.getElementById(a);if(!/Windows/i.test(navigator.userAgent)){i("ac").hidden=!0,i("not").textContent="Bilgisayarındaki programlarla çalıştığı için telefondan açılmaz. Bilgisayarında AppShell’den aç.";return}let t=window;try{top.location.origin===location.origin&&(t=top)}catch{}const n=()=>{t.location.href="uclu:ac"};i("ac").onclick=n,t!==window&&t.navigator.userActivation?.isActive&&n()})();</script>
+</body>
+</html>

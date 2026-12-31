@@ -1,0 +1,29 @@
+{
+  "name": "Ultron",
+  "short_name": "Ultron",
+  "description": "Sesle çalışan kişisel asistan: “Ultron” de, sonra ne istiyorsan söyle. Uygulama ve site açar, bilgisayarını yönetir, WhatsApp ve e-posta yazar, hatırlatır, sorularını sesli cevaplar",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E0E10",
+  "theme_color": "#0D0D0E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

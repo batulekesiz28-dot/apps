@@ -1,0 +1,1 @@
+self.window=self,self.document={createElement:()=>new OffscreenCanvas(1,1)},self.onmessage=a=>{const e=a.data;try{if(e.dosya){importScripts(...e.dosya),Object.assign(ZipModel.ART,e.art);return}const s=["b","l"].map(t=>ZipModel.yap(t,e.Z,e.res,e.ink).transferToImageBitmap());postMessage({r:s},s)}catch(s){postMessage({hata:String(s)})}};

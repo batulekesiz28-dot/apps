@@ -1,0 +1,2384 @@
+{
+ "updated": "2026-12-24",
+ "method": "İki tür öneri var. “Eksik” olanlar: her uygulamamızın özelliklerini tek tek çıkarıp o alanda en iyi yapan uygulamalarla (Notion, Obsidian, Bear, Pomofocus, Session, Toggl, Bluebook, World Time Buddy, Todoist) karşılaştırdım; neyi atladığımızı, kimin en iyi yaptığını ve bizde nasıl olacağını yazdım. Diğerleri: Reddit / forum tartışmalarından çıkan genel fikirler. Hepsi kaynaklı ve kendi cümlelerimle.",
+ "ideas": [
+  {
+   "id": "freeze",
+   "app": "Study Log",
+   "area": "Seri",
+   "title": "Seri dondurma hakkı",
+   "why": "Duolingo kaçırılan günleri anlayışla karşılayan “esnek seri” yaklaşımını benimsiyor. Oyunlaştırma uzmanları da dondurma ve onarım hakkını kullanıcıyı kaybetmemek için “merhamet altyapısı” olarak görüyor. Kanıtlar da tek bir kaçırılan günü affeden serinin sıfırlanan seriden daha iyi tuttuğunu söylüyor.",
+   "what": "Ayda 2 dondurma hakkı. Bir gün çalışılmazsa otomatik kullanılır, alev buz mavisine döner ve seri kopmaz. Kalan hak widget'ta görünür.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Duolingo — streak nasıl alışkanlık kurar",
+     "u": "https://blog.duolingo.com/how-duolingo-streak-builds-habit"
+    },
+    {
+     "t": "Yu-kai Chou — Streak tasarımı",
+     "u": "https://yukaichou.com/gamification-study/master-the-art-of-streak-design-for-short-term/"
+    },
+    {
+     "t": "Newly — kaçırılan günü affeden alışkanlık takibi",
+     "u": "https://newly.app/build/habit-tracker-app"
+    },
+    {
+     "t": "Speak — Streak freeze otomatik uygulanır",
+     "u": "https://help.speak.com/en/articles/11645358-streak-101-how-streaks-work-how-to-keep-them"
+    }
+   ]
+  },
+  {
+   "id": "milestone",
+   "app": "Study Log",
+   "area": "Seri",
+   "title": "Kilometre taşı kutlamaları",
+   "why": "Duolingo 7, 30, 100 ve 365. günlerde akışı durdurup kutlama yapıyor; bu anlar seriyi korumayı anlamlı kılıyor.",
+   "what": "7/30/100. günde tam ekran kısa bir alev animasyonu ve rozet; rozetler Takip sekmesinde birikir.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Duolingo streak kilometre taşları (7/30/100/365)",
+     "u": "https://duolingo.deconstructoroffun.com/mechanics/streaks"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "activetask",
+   "app": "Study Log",
+   "area": "Sayaç",
+   "title": "Sayaçta aktif görev",
+   "why": "Pomofocus ve Tomatillo gibi sevilen sayaçlar görev listesini sayaca bağlıyor ve tek bir aktif görevi ana ekranda gösteriyor; böylece bütün liste insanı bunaltmıyor.",
+   "what": "Konu alanının altında küçük bir görev listesi; bir görev seçilince sayaçta görünür, oturum bitince “bitti mi?” diye sorar.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "En iyi Pomodoro / çalışma sayacı uygulamaları 2026",
+     "u": "https://www.alphonsolabs.com/best-pomodoro-timer-apps-study-2026/amp/"
+    },
+    {
+     "t": "Tomatillo Timer — aktif görevi ana ekranda gösterme",
+     "u": "https://itnext.io/i-built-a-study-timer-to-improve-my-focus-2aeda64606bf"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "insights",
+   "app": "Study Log",
+   "area": "Takip",
+   "title": "Çalışma örüntüsü içgörüleri",
+   "why": "Kullanıcılar çalışma sayaçlarında daha fazla içgörü ve görselleştirme istiyor. Toggl gibi araçların en güçlü yanı “nereye zaman gitti” sorusuna dürüst cevap vermesi.",
+   "what": "Takip sekmesine: günün saatine göre ısı haritası (en verimli saatlerin), ders başına haftalık eğilim ve “bu hafta en çok ihmal edilen ders” kartı.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Product Hunt yorumu — çalışma örüntüsü görselleri istendi",
+     "u": "https://www.producthunt.com/@northatlas/reviews"
+    },
+    {
+     "t": "En iyi Pomodoro / çalışma sayacı uygulamaları 2026",
+     "u": "https://www.alphonsolabs.com/best-pomodoro-timer-apps-study-2026/amp/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "breakmusic",
+   "app": "Widget'lar",
+   "area": "Odak",
+   "title": "Odak sesi + sayaç birlikte çalışsın",
+   "why": "Toplulukta istenen bir özellik: 25 dk çalışma, 5 dk mola ve molada müziğin otomatik durması.",
+   "what": "Odak sayacı başlayınca Odak sesi kendiliğinden açılır, mola başlayınca kısılır, bitince alarm çalar.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Elfsight topluluğu — molada müziği durduran Pomodoro isteği",
+     "u": "https://community.elfsight.com/t/study-timer-widget/55162"
+    }
+   ]
+  },
+  {
+   "id": "negative",
+   "app": "Widget'lar",
+   "area": "Alışkanlıklar",
+   "title": "Bırakılacak alışkanlıklar ve esnek sıklık",
+   "why": "Kullanıcılar kötü alışkanlıktan uzak durmayı da iyi alışkanlık kadar takip etmek istiyor. İyi takipçiler “haftada 3 kez” gibi esnek sıklıklar da sunuyor.",
+   "what": "Alışkanlığa “bırak” türü (örn. gece telefona bakma) ve “haftada N kez” hedefi; seri buna göre sayılır.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Hacker News — alışkanlık takipçisinde ne eksik?",
+     "u": "https://ask.live.com.de/33842599"
+    },
+    {
+     "t": "Newly — kaçırılan günü affeden alışkanlık takibi",
+     "u": "https://newly.app/build/habit-tracker-app"
+    }
+   ]
+  },
+  {
+   "id": "paletteSearch",
+   "app": "Hub",
+   "area": "Komut paleti",
+   "title": "⌘K içeriği de arasın",
+   "why": "İyi bir komut paletinin özelliklerinden biri sadece komutları değil içeriği (belgeler, dosyalar) de araması. Bir de kullanıcıların paletin varlığından haberdar olması gerekiyor.",
+   "what": "⌘K'ye Notlar sayfaları, yer imleri ve Study Log konuları eklenir; boş arama kutusunda “Şunu deneyin” ipuçları görünür.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Command palette: geçmiş, bugün, gelecek",
+     "u": "https://command.ai/blog/command-palette-past-present-and-future"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "spaces",
+   "app": "Hub",
+   "area": "Düzen",
+   "title": "Alanlar (Spaces): İş / Kişisel / Ders",
+   "why": "Arc sekmeleri ayrı temalı “alanlar” içinde topluyor; tasarımcılar 2-3 alanla başlamayı öneriyor.",
+   "what": "Kamera konumu + tema + görünen yıldızlardan oluşan kayıtlı alanlar; ⌥1/⌥2/⌥3 ile anında geçiş.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Arc Browser — Spaces ve Command Bar",
+     "u": "https://en.wikipedia.org/wiki/Arc_(web_browser)"
+    },
+    {
+     "t": "Hack Design — Arc: 2-3 alanla başla",
+     "u": "https://www.hackdesign.org/toolkit/arc-browser/"
+    }
+   ]
+  },
+  {
+   "id": "activeglow",
+   "app": "Hub",
+   "area": "Galaksi",
+   "title": "Açık uygulama galakside parlasın",
+   "why": "Obsidian kullanıcıları yıllardır grafik görünümünün o an açık olan dosyayı vurgulamasını istiyor.",
+   "what": "Tam ekran açtığın uygulama küçültüldüğünde galakside nabız gibi atan bir halka ile işaretlenir; son açılanlar hafif iz bırakır.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Obsidian forum — grafik açık dosyayı vurgulasın",
+     "u": "https://forum.obsidian.md/t/make-graph-view-react-to-obsidian-activity-open-files-are-highlighted/3424/23"
+    }
+   ]
+  },
+  {
+   "id": "areas",
+   "app": "Hub",
+   "area": "Galaksi",
+   "title": "Kümeleri yumuşak alanlar olarak göster",
+   "why": "Obsidian forumunda klasörlerin grafikte su birikintisi gibi alanlar olarak gösterilmesi isteniyor; ilişkileri bir bakışta okumayı kolaylaştırıyor.",
+   "what": "Her yıldız sisteminin arkasına renginde çok soluk bir bulutsu; uzaklaşınca yıldız adları büyür, uygulamalar noktaya döner.",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Obsidian forum — klasörler grafikte alan olarak",
+     "u": "https://forum.obsidian.md/t/graph-view-show-folders-like-puddles-of-water/72463/2"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "export",
+   "app": "Notlar",
+   "area": "Veri",
+   "title": "Tüm notları Markdown olarak yedekle",
+   "why": "Notion'dan kaçanlar notlarını yıllar sonra da açabilecekleri düz metin/Markdown olarak saklamak istiyor; Reddit analizlerinde güvenilmez çevrimdışı mod ve şişkinlik en çok şikâyet edilen konular.",
+   "what": "Notlar'a “Hepsini indir (.zip)” — her sayfa ayrı .md dosyası; ayrıca haftalık otomatik yedek hatırlatması.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Latenode topluluğu — Notion çok şişti, düz metin isteyenler",
+     "u": "https://community.latenode.com/t/looking-for-simple-note-taking-alternatives-fed-up-with-notions-complexity-and-want-better-privacy/21422"
+    },
+    {
+     "t": "Reddit analizi — not uygulamaları",
+     "u": "https://discury.io/reddit-research/note-taking-apps"
+    }
+   ]
+  },
+  {
+   "id": "tags",
+   "app": "Notlar",
+   "area": "Düzen",
+   "title": "Etiketler, ama sade",
+   "why": "r/Notion'da birçok kişi AI özelliklerini hiç kullanmadığını, sadece not alıp etiketle düzenlediğini söylüyor; istenen şey sakin, dağınık olmayan bir uygulama.",
+   "what": "Başlığın altına #etiket; kenar çubuğunda etiket filtresi. Başka ek kalabalık yok.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "r/Notion — Apple Notes ile Notion arası",
+     "u": "https://reddit.birdcat.cafe/r/Notion/comments/1k1jujl/somewhere_between_apple_notes_and_notion_what"
+    }
+   ]
+  },
+  {
+   "id": "srs",
+   "app": "Yeni uygulama",
+   "area": "SAT",
+   "title": "Kelime kartları (FSRS ile)",
+   "why": "Anki'nin FSRS algoritması aynı hatırlama oranına daha az tekrarla ulaşıyor ve hedef hatırlama oranını kullanıcının seçmesine izin veriyor.",
+   "what": "SAT Bank kelimelerinden kartlar; “Tekrar / Zor / İyi / Kolay”; hedef hatırlama %90; günün kartları sayısı Bugün widget'ında.",
+   "effort": "L",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Anki — FSRS algoritması",
+     "u": "https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm"
+    }
+   ]
+  },
+  {
+   "id": "focusline",
+   "app": "Widget'lar",
+   "area": "Odak",
+   "title": "“Günün odağı” widget'ı",
+   "why": "2 milyon kullanıcılı Momentum'un çekirdeği: her yeni sekmede günün tek odağını, bir yapılacaklar listesini ve odak modunu göstermek.",
+   "what": "Sabah tek cümlelik hedef yaz; gün boyu hub'ın en üstünde durur, akşam “oldu mu?” diye sorar.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Web Highlights — En iyi yeni sekme eklentileri",
+     "u": "https://web-highlights.com/blog/the-best-new-tab-chrome-extensions-for-2024/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "integr",
+   "app": "Widget'lar",
+   "area": "Entegrasyon",
+   "title": "Takvim ve RSS widget'ları",
+   "why": "PresentBoard gibi panolar Google Takvim etkinlikleri, e-postalar, borsa ve RSS akışlarını aynı ekranda toplayarak öne çıkıyor.",
+   "what": "Önce RSS/haber widget'ı (anahtar gerektirmez); sonra Google Takvim (giriş izni gerekir).",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Fast Company — Chrome panosu eklentileri",
+     "u": "https://www.fastcompany.com/91467399/chrome-dashboard-extensions-new-tab-start-page"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tour",
+   "app": "Hub",
+   "area": "Keşif",
+   "title": "30 saniyelik ilk tur",
+   "why": "Çok widget'lı panolar ilk açılışta bunaltıcı olabiliyor; karşılaştırmalarda öğretici olmadan her ayarın anlaşılmadığı not ediliyor.",
+   "what": "İlk açılışta 4 adımlık kısa tur: galaksi, yıldız sürükleme, ⌘K ve widget ekleme.",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Tooltivity — PresentBoard/Momentum karşılaştırması",
+     "u": "https://www.tooltivity.com/extensions/compare/new-tab-calendar-with-chatgpt-vs-presentboard-vs-momentum"
+    }
+   ]
+  },
+  {
+   "id": "notesTable",
+   "app": "Notlar",
+   "area": "Bloklar",
+   "title": "Tablo bloğu",
+   "gap": "Notlar’da tablo yok. Karşılaştırma, ders programı ya da fiyat listesi gibi şeyleri madde madde yazmak zorunda kalıyorsun.",
+   "best": [
+    {
+     "n": "Notion",
+     "how": "/table ile basit tablo açılıyor, Tab ile hücreden hücreye geçiliyor, başlık satırı ve sütunu açılabiliyor, satır-sütun sürüklenerek taşınıyor; ihtiyaç büyürse tek tıkla veritabanına çevriliyor."
+    },
+    {
+     "n": "Apple Notes",
+     "how": "Tablo var ama kullanıcılar sütun genişliğini ayarlayamamaktan ve hücre içi biçimin kısıtlı olmasından şikâyetçi — yani sade olsun ama genişlik ayarlanabilsin."
+    }
+   ],
+   "why": "Forumlarda GoodNotes, Samsung Notes ve Day One kullanıcıları tabloyu yıllardır en temel eksik olarak istiyor; Notion bile basit tabloyu sonradan eklemek zorunda kaldı.",
+   "what": "/tablo bloğu: Tab / Shift+Tab ile gezinme, son hücrede Tab yeni satır, başlık satırı aç-kapa, satır/sütun ekle-sil menüsü, sütun genişliği sürüklenebilir. Formül yok, sade kalsın.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Notion — basit tablo mu veritabanı mı",
+     "u": "https://www.notion.com/guides/simple-tables-vs-databases"
+    },
+    {
+     "t": "Thomas Frank — Notion simple tables",
+     "u": "https://thomasjfrank.com/notion-simple-tables/"
+    },
+    {
+     "t": "GoodNotes önerileri — tablo isteği",
+     "u": "https://feedback.goodnotes.com/forums/191274-customer-suggestions-for-goodnotes-apple/suggestions/44822932-tables-in-notebooks-whiteboard"
+    },
+    {
+     "t": "Apple Community — Notes tablosunda eksikler",
+     "u": "https://discussions.apple.com/thread/255653083"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "notesToggle",
+   "app": "Notlar",
+   "area": "Bloklar",
+   "title": "Katlanır başlıklar",
+   "gap": "Uzun bir sayfada (ör. SAT konu özeti) bölümleri katlayamıyorsun; her şey hep açık duruyor.",
+   "best": [
+    {
+     "n": "Notion",
+     "how": "H1/H2/H3 başlıkları katlanabilir yapılabiliyor; katlanınca altındaki her şey gizleniyor ama başlık içindekiler listesinde kalıyor. “>” + boşluk ile hızlıca açılıyor."
+    },
+    {
+     "n": "Anytype",
+     "how": "Kullanıcılar bu özelliği yıllarca istedi; ekip her bloğa katlama yerine yalnızca başlıklara ekledi ve bunun pratikte yettiğini söyledi."
+    }
+   ],
+   "why": "Uzun ders notlarında kaybolmayı önlüyor; Notion’dan gelenlerin en çok aradığı özelliklerden biri.",
+   "what": "Başlıkların soluna küçük ok; tıklayınca bir sonraki aynı/üst seviye başlığa kadar olan bloklar katlanır. Katlı/açık durumu sayfayla kaydedilir, telefonda da çalışır.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Notion sürüm notu — başlık toggle’ları",
+     "u": "https://www.notion.com/releases/2021-12-23"
+    },
+    {
+     "t": "Anytype topluluğu — toggle başlık isteği",
+     "u": "https://community.anytype.io/t/make-toggle-a-feature-of-every-block/1001?page=5"
+    },
+    {
+     "t": "Thomas Frank — toggle blokları",
+     "u": "https://thomasjfrank.com/?p=11331"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "notesBacklinks",
+   "app": "Notlar",
+   "area": "Bağlantılar",
+   "title": "Bu sayfaya bağlananlar",
+   "gap": "Alt sayfa oluşturabiliyorsun ama bir sayfaya hangi sayfaların işaret ettiğini göremiyorsun.",
+   "best": [
+    {
+     "n": "Obsidian",
+     "how": "Her notun altında iki liste var: ona bağlanan notlar ve adı geçtiği halde bağlanmamış notlar. İkincisinde tek tıkla bağlantıya çevirme düğmesi var."
+    }
+   ],
+   "why": "Bilgi yönetimi yazarları bağlanmamış anmaları, not ağını en az emekle zenginleştirmenin yolu olarak öneriyor; notlar arası ilişkiler kendiliğinden görünür oluyor.",
+   "what": "Sayfa sonunda “Bu sayfaya bağlananlar” ve “Adı geçen ama bağlı olmayan” bölümü; her satırda bağlam cümlesi ve “Bağla” düğmesi. Hub’daki küme önerilerini de besleyebilir.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Obsidian yardım — Backlinks",
+     "u": "https://help.obsidian.md/Plugins/Backlinks"
+    },
+    {
+     "t": "dsebastien — Unlinked mentions",
+     "u": "https://notes.dsebastien.net/30+Areas/33+Permanent+notes/33.02+Content/Obsidian+Unlinked+Mentions"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "notesHistory",
+   "app": "Notlar",
+   "area": "Güvenlik",
+   "title": "Sayfa geçmişi ve geri yükleme",
+   "gap": "Yanlışlıkla bir bölümü silersen ya da üstüne yazarsan geri dönüş yolu yok.",
+   "best": [
+    {
+     "n": "Notion",
+     "how": "Düzenleme sürerken belli aralıklarla ve bitirdikten kısa süre sonra otomatik sürüm alıyor; eski sürümü önizleyip tamamen geri yükleyebiliyor ya da sadece işine yarayan blokları kopyalayabiliyorsun."
+    }
+   ],
+   "why": "Telefon ve bilgisayar aynı anda açıkken çakışmalarda ya da yanlış silmede tek güvence bu.",
+   "what": "Her sayfa için düzenlerken 10 dakikada bir anlık görüntü (son 20 tanesi tutulur). “Geçmiş” panelinde zaman çizelgesi, önizleme ve “Bu sürümü geri yükle”.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Notion yardım — sil ve geri yükle",
+     "u": "https://www.notion.com/help/duplicate-delete-and-restore-content"
+    },
+    {
+     "t": "Thomas Frank — Edit history & trash",
+     "u": "https://thomasjfrank.com/learn-notion/edit-history-trash/"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "notesImages",
+   "app": "Notlar",
+   "area": "Bloklar",
+   "title": "Görsel yapıştırma",
+   "gap": "Notlar’a ekran görüntüsü ya da fotoğraf koyamıyorsun.",
+   "best": [
+    {
+     "n": "Bear",
+     "how": "Bir cihazda kopyala, öbüründe yapıştır; sürükle-bırak; görseller notun içinde, metinle akıyor."
+    },
+    {
+     "n": "Apple Notes",
+     "how": "Görseller satır içinde önizleniyor; tüm notlardaki ekleri tek pencerede görebiliyorsun."
+    }
+   ],
+   "why": "SAT çalışırken soru ekran görüntüsünü nota koymak en sık ihtiyaç.",
+   "what": "Yapıştır / sürükle → görsel otomatik küçültülür (ör. 1600 px WebP) ve bloğa gömülür. Dikkat: Firestore’da belge başına 1 MB sınırı var; büyük görseller için Firebase Storage gerekir.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Bear blog — görsellerle çalışmak",
+     "u": "https://blog.bear.app/2026/04/bear-beyond-text-working-with-images-pdfs-and-more/"
+    },
+    {
+     "t": "Apple — Notes’a ek eklemek",
+     "u": "https://support.apple.com/guide/notes/attach-photos-links-and-more-not95edd2813/4.7/mac"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "slPomodoro",
+   "app": "Study Log",
+   "area": "Sayaç",
+   "title": "Pomodoro döngüsü",
+   "gap": "Sayaçta kronometre ve tek seferlik süreli mod var; odak–mola döngüsü yok, her molada elle yeniden başlatıyorsun.",
+   "best": [
+    {
+     "n": "Pomofocus",
+     "how": "Göreve tahmini pomodoro sayısı veriliyor; kısa mola, uzun mola ve kaç pomodoroda bir uzun mola ayarlanıyor; bir sonraki aşama kendiliğinden başlayabiliyor."
+    },
+    {
+     "n": "Reclaim",
+     "how": "Tamamlanan / başlanan pomodoro oranını ve gün içindeki mola sayısını gösteriyor."
+    }
+   ],
+   "why": "App Store yorumlarında kullanıcıların en sık şikâyeti, bir sonraki turu elle başlatmayı unutmak; otomatik geçiş istiyorlar.",
+   "what": "Süreli moda “Pomodoro” seçeneği: 25/5, dört turda bir 15 dk uzun mola, otomatik geçiş, görev başına pomodoro sayacı. Molalar kayda girmez, sadece odak dakikaları yazılır.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Pomofocus",
+     "u": "https://pomofocus.io/"
+    },
+    {
+     "t": "Reclaim — Pomodoro ayarları",
+     "u": "https://help.reclaim.ai/en/articles/12611123"
+    },
+    {
+     "t": "FocusPomo App Store yorumları",
+     "u": "https://apps.apple.com/ca/app/id1528322796"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "slReflect",
+   "app": "Study Log",
+   "area": "Sayaç",
+   "title": "Oturum sonu tek satırlık değerlendirme",
+   "gap": "Oturum bittiğinde süre kaydediliyor ama ne öğrendiğin ya da ne kadar odaklı olduğun kaydedilmiyor.",
+   "best": [
+    {
+     "n": "Session",
+     "how": "Başlarken niyet yazdırıyor, bitince “ne öğrendin, dağıldın mı?” diye soruyor; kullanıcılar en çok bu küçük ritüeli övüyor."
+    }
+   ],
+   "why": "Süre tek başına kaliteyi göstermiyor; odak puanı saat ısı haritasıyla birleşince “en verimli saatler” gerçekten verimli saatler olur.",
+   "what": "Bitir’e basınca tek satır “Ne öğrendin?” ve 3 seçenekli odak (dağınık / normal / akış). Takip’te odak ortalaması ve ısı haritasında odak katmanı.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Product Hunt — Session yorumları",
+     "u": "https://www.producthunt.com/products/session-1?page=1"
+    },
+    {
+     "t": "My Productive Mac — Session",
+     "u": "https://myproductivemac.com/blog/tag/Session"
+    },
+    {
+     "t": "Session kullanıcı yorumları",
+     "u": "https://appshunter.io/ios/app/1521432881/reviews/11"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "slExport",
+   "app": "Study Log",
+   "area": "Veri",
+   "title": "CSV olarak dışa aktar",
+   "gap": "Çalışma kayıtlarını Excel’e ya da başka bir yere alamıyorsun.",
+   "best": [
+    {
+     "n": "Toggl Track",
+     "how": "Detaylı rapordan tarih filtresiyle CSV indiriliyor; kullanıcılar bunu Excel / Google Sheets’te pivot tabloyla istedikleri rapora çeviriyor."
+    }
+   ],
+   "why": "Verinin sende olduğunu bilmek güven veriyor; koç/öğretmenle paylaşmak da kolaylaşıyor.",
+   "what": "Takip sekmesine “CSV indir”: tarih, ders, konu, görev, dakika, başlangıç–bitiş. Aralık seçilebilir (hafta / ay / tümü).",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Toggl — veri dışa aktarma",
+     "u": "https://support.toggl.com/en/articles/2564936-exporting-data"
+    },
+    {
+     "t": "Toggl topluluğu — pivot ile özel rapor",
+     "u": "https://community.toggl.com/t/create-custom-reports-with-excel-and-google-sheets/53"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "satMock",
+   "app": "SAT Bank",
+   "area": "Deneme",
+   "title": "Gerçek sınav gibi adaptif deneme",
+   "gap": "Bankada soru çözme, eleme, süre ve tekrar var ama gerçek sınavın iki modüllü adaptif yapısını taklit eden bir deneme modu yok.",
+   "best": [
+    {
+     "n": "Bluebook (College Board)",
+     "how": "Her bölüm iki modül: ilki karışık zorlukta, performansına göre ikinci modül zor ya da kolay geliyor. R&W modülü 27 soru / 32 dk, Math modülü 22 soru / 35 dk; sadece içinde bulunduğun modülde geri dönebiliyorsun."
+    },
+    {
+     "n": "Acely",
+     "how": "Deneme sonunda hangi ikinci modüle düştüğünü ve soru soru hız analizini gösteriyor."
+    }
+   ],
+   "why": "Hazırlık yazıları, sınavı zor hissettiren şeyin bilgi değil, süreli ve adaptif koşulda yeterince deneme yapmamak olduğunu söylüyor.",
+   "what": "“Deneme modu”: bankadan karışık zorlukta 1. modül → doğru sayısına göre zor/kolay 2. modül; modül süresi, modül bitince geri dönememe, sonunda modül rotası + soru başına süre raporu.",
+   "effort": "L",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "College Board — Bluebook pratik testleri",
+     "u": "https://satsuite.collegeboard.org/practice/bluebook"
+    },
+    {
+     "t": "Applerouth — adaptif SAT rehberi",
+     "u": "https://www.applerouth.com/blog/the-complete-guide-to-the-digital-adaptive-sat"
+    },
+    {
+     "t": "Acely — Bluebook ve gerçek sınav",
+     "u": "https://acely.com/blog/bluebook-sat-practice-tests-vs-actual-exam-easier-or-harder"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "saatPlanner",
+   "app": "Saat",
+   "area": "Planlama",
+   "title": "Saat şeridi ile toplantı saati bul",
+   "gap": "Saat uygulaması dört şehrin sadece şimdiki saatini gösteriyor; “Milano’da 10:00 olunca LA’de kaç?” sorusuna cevap vermiyor.",
+   "best": [
+    {
+     "n": "World Time Buddy",
+     "how": "Her şehir için saat cetveli var; kaydırıcıyı bir saate çekince tüm şehirlerde aynı anı görüyorsun. İş saatleri renkle ayrılıyor, seçilen saati link olarak paylaşabiliyorsun."
+    }
+   ],
+   "why": "İtalya ve ABD ile yazışırken en sık sorulan şey bu; kafadan hesap yaz/kış saati geçişlerinde yanılıyor.",
+   "what": "Saat’e 24 saatlik şerit: kaydırınca İstanbul / Milano / Londra / LA aynı anda değişir; iş saatleri yeşil, gece gri; tarih seçilebilir; “bu saati kopyala”.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "EarthSims — saat dilimi araçları",
+     "u": "https://www.earthsims.com/digital-nomad-tools/remote-work-time-zone-tools/"
+    },
+    {
+     "t": "Linux Magazine — WorldTimeBuddy",
+     "u": "https://www.linux-magazine.com/Online/Blogs/Productivity-Sauce/Handle-Multiple-Time-Zones-with-WorldTimeBuddy-for-Chrome-and-Chromium"
+    },
+    {
+     "t": "OnceHub — toplantı planlayıcılar",
+     "u": "https://www.oncehub.com/blog/9-meeting-planner-world-clock-tools-for-global-teams"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "hubQuickAdd",
+   "app": "Hub",
+   "area": "Komut paleti",
+   "title": "Doğal dille hızlı ekleme",
+   "gap": "⌘K uygulama açıyor ve komut çalıştırıyor ama “yarın 9’da SAT denemesi” yazınca bir şey oluşturmuyor.",
+   "best": [
+    {
+     "n": "Todoist Quick Add",
+     "how": "Tek satırdan tarih, saat, proje, etiket ve önceliği ayrıştırıyor; form doldurmuyorsun."
+    },
+    {
+     "n": "Raycast eklentileri",
+     "how": "Aynı hızlı eklemeyi her yerden bir kısayolla yapıyor."
+    }
+   ],
+   "why": "Yakalanmayan fikir kayboluyor; hub her zaman açık olduğu için doğal giriş kapısı.",
+   "what": "⌘K’da “yarın 9’da SAT deneme #SAT” → Notlar’da o güne görev ya da Study Log’da plan. Türkçe tarih ayrıştırma: yarın, cuma, 3 kasım, 14:30.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Todoist — Task Quick Add",
+     "u": "https://www.todoist.com/help/articles/use-task-quick-add-in-todoist-va4Lhpzz"
+    },
+    {
+     "t": "Todoist doğal dil rehberi",
+     "u": "https://www.usecarly.com/blog/how-to-use-natural-language-in-todoist/"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "notesDigest",
+   "kind": "gap",
+   "app": "Notlar",
+   "area": "Takvim",
+   "title": "Sabah özeti",
+   "gap": "Takvim artık var ama günün planını görmek için uygulamayı açman gerekiyor.",
+   "best": [
+    {
+     "n": "Workflowy",
+     "how": "Today Digest: takvimde o gün ne varsa sabah 8’de e-postayla özet olarak gönderiyor."
+    }
+   ],
+   "why": "Gün başlamadan planı görmek, hiç açmadan bile işleri hatırlatıyor.",
+   "what": "Sabah hub ilk açıldığında Canlı ada genişleyip bugünün işlerini ve tarihli satırları 5 saniye gösterir; istersen telefon bildirimi.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Workflowy 2026.05 — Today Digest",
+     "u": "https://blog.workflowy.com/2026-05-timeline-today-digest-ios-quick-add-and-more/amp/"
+    }
+   ]
+  },
+  {
+   "id": "notesGcal",
+   "kind": "gap",
+   "app": "Notlar",
+   "area": "Takvim",
+   "title": "Google Takvim etkinlikleri gün notunda",
+   "gap": "Google Takvim sadece hub widget’ında görünüyor; Notlar’ın gün sayfasında etkinlikler yok.",
+   "best": [
+    {
+     "n": "Workflowy",
+     "how": "Google Calendar senkronu ile etkinlikler Calendar düğümünde kendiliğinden beliriyor, Meet bağlantısına oradan katılınıyor."
+    }
+   ],
+   "why": "Toplantı notunu doğrudan o etkinliğin altına yazmak en doğal akış.",
+   "what": "Gün sayfasının üstünde o günün etkinlikleri; tıklayınca “Toplantı notu” şablonuyla not açılır ve etkinliğe bağlanır.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Workflowy 2026.04 — Google Calendar Sync",
+     "u": "https://blog.workflowy.com/2026-04/"
+    }
+   ]
+  },
+  {
+   "id": "netExamples",
+   "kind": "gap",
+   "app": "Netleştir",
+   "area": "Kalite",
+   "title": "Örnekli istek ve kayıtlı şablonlar",
+   "gap": "Netleştir isteği yapılandırıyor ama örnek eklemiyor ve sık yaptığın istek türlerini şablon olarak saklamıyor.",
+   "best": [
+    {
+     "n": "Anthropic’in prompt rehberi",
+     "how": "İyi sonuç için ilgili ve çeşitli 3–5 örneği <example> etiketleri içinde vermeyi öneriyor."
+    }
+   ],
+   "why": "Örnek, “nasıl bir sonuç istiyorum”u tarif etmenin en kısa yolu.",
+   "what": "“Örnek ekle” düğmesi (beğendiğin eski bir çıktıyı örnek olarak ekler) ve “Şablon olarak kaydet”; sonra tek tıkla aynı yapıda yeni istek.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Claude — Prompting best practices",
+     "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"
+    }
+   ]
+  },
+  {
+   "id": "mWhere",
+   "kind": "gap",
+   "app": "Medya",
+   "area": "Keşif",
+   "title": "Nerede izlenir? (Türkiye)",
+   "gap": "Bir filmi ya da diziyi açınca hangi platformda (Netflix, Prime, Disney+, BluTV…) olduğunu göstermiyoruz; ayrıca aramak gerekiyor.",
+   "best": [
+    {
+     "n": "JustWatch",
+     "how": "Her yapımın ülkeye göre hangi platformda, abonelikle mi kiralık mı olduğunu tek satırda gösteriyor."
+    },
+    {
+     "n": "Watchmode",
+     "how": "54 ülke ve 400'den fazla platform için ülkeye göre süzülen bir veri servisi sunuyor."
+    }
+   ],
+   "why": "“Ne izlesem” kararının yarısı “nerede var”. Listende duran film bir platforma geldiğinde haberin olur.",
+   "what": "Ayrıntı sayfasında küçük platform simgeleri (TR). Zaten girilebilen TMDB anahtarıyla TMDB'nin izleme sağlayıcıları bilgisi çekilir; anahtar yoksa satır görünmez. İsteğe bağlı: izleme listendeki bir yapım bir platforma gelince bildirim.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "JustWatch — Streaming API",
+     "u": "https://www.justwatch.com/al/JustWatch-Streaming-API"
+    },
+    {
+     "t": "Watchmode API",
+     "u": "https://api.watchmode.com/"
+    }
+   ]
+  },
+  {
+   "id": "mWrapped",
+   "kind": "gap",
+   "app": "Medya",
+   "area": "Özet",
+   "title": "Yıllık medya özeti (“Wrapped”)",
+   "gap": "Bu yıl kaç film/dizi/anime/oyun bitirdiğini, kaç saat harcadığını, en sevdiğin türü tek bakışta gösteren bir özet yok.",
+   "best": [
+    {
+     "n": "Letterboxd Year in Review",
+     "how": "Yıl sonunda izlenen film sayısı, saat, en çok izlenen yönetmen/oyuncu ve en çok tekrar izlenen filmi tek sayfada sunuyor."
+    }
+   ],
+   "why": "Kendi zevkini görmek keyifli ve listeyi düzenli tutmak için en iyi motivasyon.",
+   "what": "Medya'da tek, sinematik bir sayfa: bu yıl bitirilenler (türe göre), toplam saat, en yüksek puanların, en sevdiğin tür, yılın ilk ve son yapımı. Yıl boyunca açılabilir, aralıkta kendiliğinden öne çıkar.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Letterboxd — Wrapped nasıl görülür",
+     "u": "https://letterboxd.zendesk.com/hc/en-us/articles/14756734879759-How-can-I-view-my-Letterboxd-Wrapped"
+    },
+    {
+     "t": "Uproxx — Letterboxd Wrapped",
+     "u": "https://uproxx.com/tv/how-to-see-your-letterboxd-wrapped-2024"
+    }
+   ]
+  },
+  {
+   "id": "mNextEp",
+   "kind": "gap",
+   "app": "Medya",
+   "area": "Takip",
+   "title": "Kaldığın yer: “+1 bölüm”",
+   "gap": "İzlediğin dizi/animede sezon ve bölüm alanı var ama ana sayfada “sıradaki bölüm” rafı ve tek dokunuşla bölüm ilerletme yok.",
+   "best": [
+    {
+     "n": "Trakt",
+     "how": "“Devam et” ve “Başla” adlı iki akıllı liste: yarım kalanlar ve hiç başlamadıkların ayrı rafta."
+    }
+   ],
+   "why": "Dizi takibinin en sık hareketi “bir bölüm daha izledim”; bu iki dokunuştan fazla sürmemeli.",
+   "what": "Medya ana sayfasında “Kaldığın yer” rafı: kartta S2·B5, üstünde +1 düğmesi. Son bölüme gelince “Bitirdin mi?” sorusu. Anime yayın takvimiyle bağlı: yeni bölüm çıkınca kart öne gelir.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Trakt — Continue/Start Watching akıllı listeler",
+     "u": "https://alternativeto.net/news/2025/12/trakt-rolls-out-continue-watching-and-start-watching-smart-lists-in-new-lite-design/"
+    }
+   ]
+  },
+  {
+   "id": "mDiary",
+   "kind": "gap",
+   "app": "Medya",
+   "area": "Takip",
+   "title": "İzleme günlüğü ve tekrar izleme",
+   "gap": "Bir yapımı ne zaman izlediğini ve kaç kez izlediğini tutmuyoruz; sadece durum (izlendi/izlenecek) var.",
+   "best": [
+    {
+     "n": "Letterboxd",
+     "how": "Her izleme tarihli bir günlük kaydı; tekrar izlemeler ayrı işaretlenir, yıllık özet de bu günlükten çıkar."
+    }
+   ],
+   "why": "“Geçen ay ne izlemiştim?” sorusunun cevabı ve yıllık özetin temeli.",
+   "what": "İzlendi işaretlerken tarih (varsayılan bugün); tekrar izlersen sayaç artar. Takvim'de o güne küçük bir film çipi düşer.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Popular Science — Letterboxd ipuçları",
+     "u": "https://www.popsci.com/diy/how-to-use-letterboxd/"
+    }
+   ]
+  },
+  {
+   "id": "mPick",
+   "kind": "gap",
+   "app": "Medya",
+   "area": "Keşif",
+   "title": "“Bu akşam ne izlesem?” tek düğme",
+   "gap": "İzleme listesi uzadıkça seçmek zorlaşıyor; süreye ve ruh haline göre tek öneri veren bir şey yok.",
+   "best": [
+    {
+     "n": "Trakt",
+     "how": "Henüz başlamadıklarını ayrı akıllı listede topluyor; seçimi daraltıyor."
+    }
+   ],
+   "why": "Karar yorgunluğu: 200 seçenek yerine 1 öneri + “başka” düğmesi.",
+   "what": "Medya'da zar düğmesi: “Kaç dakikan var?” (≤100 dk / dizi bölümü / fark etmez) ve tür seçimi → listenden tek kart, “Başka” ile değişir. Rastgele arayüz düğmesiyle aynı zar simgesi.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Trakt — akıllı listeler",
+     "u": "https://alternativeto.net/news/2025/12/trakt-rolls-out-continue-watching-and-start-watching-smart-lists-in-new-lite-design/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "mShare",
+   "kind": "gap",
+   "app": "Medya",
+   "area": "Paylaşım",
+   "title": "İzleme listesini arkadaşınla karşılaştır",
+   "gap": "Listeni bir arkadaşına göstermenin ya da ortak izlenecekleri bulmanın yolu yok.",
+   "best": [
+    {
+     "n": "Letterboxd",
+     "how": "İki kişinin izleme listesini karşılaştırıp ortak olanları gösteriyor; kullanıcıların en sevdiği özelliklerden."
+    }
+   ],
+   "why": "Birlikte film seçmek en çok zaman alan iş; kesişim tek bakışta çözer.",
+   "what": "“Listemi paylaş” → salt okunur bağlantı (giriş istemez). Arkadaşının listesini yapıştırınca ortak olanlar üstte.",
+   "effort": "M",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Popular Science — Letterboxd",
+     "u": "https://www.popsci.com/diy/how-to-use-letterboxd/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "nResurface",
+   "kind": "gap",
+   "app": "Notlar",
+   "area": "Hatırlama",
+   "title": "Günün hatırlatması: eski notlar geri gelsin",
+   "gap": "Yazdığın notlar ve kitap/PDF alıntıları bir kez yazılıp unutuluyor; eskileri kendiliğinden önüne getiren bir şey yok.",
+   "best": [
+    {
+     "n": "Readwise Daily Review",
+     "how": "Her gün birkaç eski alıntıyı geri getiriyor; bir alıntı gösterildikçe tekrar gelme olasılığı düşüyor, kitap başına sıklık ayarlanabiliyor."
+    }
+   ],
+   "why": "Not almak kolay, hatırlamak zor; günde 1 dakikalık tekrar bilgiyi kalıcı yapar.",
+   "what": "Hub'da küçük bir “Bugün hatırla” kartı (ya da Bugün sayfasında): 3 eski not parçası. Tut / Atla / Bir daha gösterme. Gösterilen daha seyrek gelir.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Readwise — Reviewing Highlights",
+     "u": "https://docs.readwise.io/readwise/docs/faqs/reviewing-highlights"
+    }
+   ]
+  },
+  {
+   "id": "tRitual",
+   "kind": "gap",
+   "app": "Notlar",
+   "area": "Görevler",
+   "title": "Sabah planı + akşam kapanışı",
+   "gap": "Görevler var ama günü gerçekçi planlatan ve günün sonunda yarım kalanları tek dokunuşla yarına taşıyan bir akış yok; fazla iş yüklendiğinde uyarmıyoruz.",
+   "best": [
+    {
+     "n": "Sunsama",
+     "how": "Sabah adım adım plan: görevleri çeker, süre tahmini ister, gün dolarsa uyarır. Akşam “kapanış”: biteni gözden geçirir, kalanı taşır, kısa bir değerlendirme ister."
+    }
+   ],
+   "why": "Plan yapan gün, yapmayana göre daha az strese girer; kapanış da işin “bitmeyen” hissini keser.",
+   "what": "Sabah tek ekran: bugünün görevleri + tahmini süre → “6 saatlik iş, 4 saatin var” uyarısı. Akşam belirlediğin saatte: tamamlananlar, kalanları “yarına taşı”, tek satır not (Study Log'a da yazılır).",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Sunsama — Daily planning and shutdown",
+     "u": "https://www.sunsama.com/features/daily-planning-and-shutdown"
+    },
+    {
+     "t": "Sunsama — Daily Planning yardım",
+     "u": "https://help.sunsama.com/docs/usage-guides/daily-planning"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "hSnip",
+   "kind": "gap",
+   "app": "Hub",
+   "area": "Hız",
+   "title": "Kayıtlı metin parçaları (⌘K'den kopyala)",
+   "gap": "Sık yazdığın şeyleri (adres, e-posta şablonu, okul numarası, kod parçası) saklayıp tek tuşla kopyalayamıyoruz.",
+   "best": [
+    {
+     "n": "Raycast Snippets",
+     "how": "Anahtar kelimeyle saklanan metinler; içine tarih ya da panodaki metin otomatik eklenebiliyor. Aynı şeyi sık kopyalıyorsan parça olarak kaydetmeyi öneriyor."
+    }
+   ],
+   "why": "Günde birkaç kez aynı şeyi yazmak küçük ama sürekli bir zaman kaybı.",
+   "what": "⌘K'de “Parçalar”: ;adres yaz → Enter → panoya kopyalandı. İçinde {tarih} gibi yer tutucular. Şifreler buraya KONMAZ (uyarı gösterilir).",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Raycast manual",
+     "u": "https://manual.raycast.com/llms.txt"
+    },
+    {
+     "t": "Raycast recipes",
+     "u": "https://manual.raycast.com/raycast-recipes"
+    }
+   ]
+  },
+  {
+   "id": "hQuick",
+   "kind": "gap",
+   "app": "Hub",
+   "area": "Hız",
+   "title": "Hızlı bağlantılar: “yt kedi”, “mal frieren”",
+   "gap": "⌘K uygulamaları ve notları arıyor ama dış sitelerde arama kısayolu yok.",
+   "best": [
+    {
+     "n": "Raycast Quicklinks",
+     "how": "Herhangi bir adresi klavye kısayoluna çeviriyor; adresin içine yazdığın sorgu yerleşiyor."
+    }
+   ],
+   "why": "YouTube, MyAnimeList, Google, College Board… her gün açılan sitelere iki tuşla gitmek.",
+   "what": "⌘K'ye “yt …”, “g …”, “mal …”, “sat …” gibi önekler; kendi önekini ekleyebilirsin (ad + adres + {sorgu}). YouTube öneki hub içindeki YouTube sekmesinde açılır.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Raycast changelog — Quicklinks",
+     "u": "https://www.raycast.com/changelog/windows/6"
+    }
+   ]
+  },
+  {
+   "id": "satMistake",
+   "kind": "gap",
+   "app": "SAT Bank",
+   "area": "Tekrar",
+   "title": "Hata defteri: yanlışlar aralıklı geri gelsin",
+   "gap": "Yanlış yaptığın sorular bir kez görülüp kayboluyor; doğru zamanda tekrar önüne gelmiyor.",
+   "best": [
+    {
+     "n": "Anki (FSRS)",
+     "how": "Her kartın ne zaman unutulacağını tahmin edip tekrarı tam o zamana koyuyor; aynı hatırlama için daha az tekrar."
+    }
+   ],
+   "why": "SAT'te puanı en hızlı yükselten şey, aynı tip hatayı ikinci kez yapmamak.",
+   "what": "Yanlış ya da “emin değilim” işaretli soru otomatik hata defterine; 1–3–7 gün sonra (sonra FSRS) tekrar. Her gün “Bugünün tekrarları” sayısı Study Log'da görünür.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Anki — hangi tekrar algoritması",
+     "u": "https://faqs.ankiweb.net/what-spaced-repetition-algorithm"
+    },
+    {
+     "t": "Spaced repetition recap (FSRS)",
+     "u": "https://domenic.me/fsrs/"
+    }
+   ]
+  },
+  {
+   "id": "slQuota",
+   "kind": "gap",
+   "app": "Study Log",
+   "area": "Hedef",
+   "title": "Sınav geri sayımı + günlük kota",
+   "gap": "Sınav tarihini ve kalan soru sayısını girip “bugün kaç soru çözmeliyim?” sorusunu otomatik hesaplayan bir yer yok (bunu sohbette elle hesaplamıştık).",
+   "best": [
+    {
+     "n": "Sunsama",
+     "how": "Günü gerçekçi tutmak için toplam yükü kalan zamana göre ölçüp fazla yüklenince uyarıyor."
+    }
+   ],
+   "why": "Hedef büyükken bile günlük küçük bir sayı motivasyonu korur; geride kalınca kota kendiliğinden güncellenir.",
+   "what": "Study Log'da hedef: sınav tarihi + kalan (ör. R&W 76, Math 87 zor soru). Halkada “bugün 7 soru · 23 gün kaldı”. Bir gün atlarsan kota yeniden dağıtılır; hub widget'ında da görünür.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Sunsama — Daily planning",
+     "u": "https://www.sunsama.com/features/daily-planning-and-shutdown"
+    }
+   ]
+  },
+  {
+   "id": "tpCaptions",
+   "app": "Toplantı",
+   "area": "Konuşma",
+   "kind": "gap",
+   "title": "Canlı altyazı",
+   "gap": "Görüşmede konuşulanlar yazı olarak görünmüyor. Gürültülü ortamda, sesi kısıkken ya da biri hızlı konuşunca kaçırıyorsun.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Altyazı konuşurken ekranda akıyor; yazı tipi, boyut ve renk ayarlanıp hatırlanıyor, geriye kaydırıp önceki cümleler okunabiliyor."
+    },
+    {
+     "n": "Webex",
+     "how": "Altyazı hiçbir asistan açmadan düğmelerin hemen üstünde çıkıyor."
+    },
+    {
+     "n": "Slack",
+     "how": "Huddle’da altyazı var ama sadece İngilizce ve görüşme bitince siliniyor — kullanıcılar bunu eksik buluyor."
+    }
+   ],
+   "why": "Meet, Teams, Zoom, Webex ve Slack’in hepsinde var; BGR yazısı sessizde bile toplantıyı takip etmeyi en çok işe yarayan özellik olarak öne çıkarıyor.",
+   "what": "Herkes kendi sesini tarayıcının konuşma tanımasıyla (Türkçe) yazıya çevirip veri kanalıyla gönderir; kutucuğun altında ad + cümle görünür, CC düğmesiyle açılır, son 50 satır yan panelde kaydırılabilir. Sunucu yok, ses dışarı gitmez.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Google — çevirili altyazı",
+     "u": "https://support.google.com/meet/answer/10964115"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "Webex — gelişmiş iş birliği özellikleri",
+     "u": "https://blog.webex.com/collaboration/hybrid-work/webex-advanced-collaboration-features/"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpTranslate",
+   "app": "Toplantı",
+   "area": "Konuşma",
+   "kind": "gap",
+   "title": "Çevirili altyazı",
+   "gap": "Yabancı bir arkadaşla konuşurken dil engeli için başka bir uygulamaya geçmen gerekiyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Altyazıda “şu dilden şu dile” seçiliyor, herkes kendi dilinde okuyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Konuşanın sesi çevrilip herkese kendi dilinde duyuruluyor (2026 sonu)."
+    },
+    {
+     "n": "Teams",
+     "how": "Sırayla çeviri modu: biri konuşur, çeviri gelir, sonra öbürü."
+    }
+   ],
+   "why": "Üç büyük uygulama da 2026’da çeviriye yatırım yaptı; arkadaşlar arasında da yurt dışındaki biriyle konuşmak sık.",
+   "what": "Canlı altyazının üstüne: altyazı menüsünde “Çevir: İngilizce → Türkçe”. Gelen cümleler ücretsiz çeviri servisiyle ya da Gemini anahtarı varsa onunla çevrilip altına küçük yazılır.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Google — çevirili altyazı",
+     "u": "https://support.google.com/meet/answer/10964115"
+    },
+    {
+     "t": "Zoom — 2026 toplantı özellikleri",
+     "u": "https://www.zoom.com/en/blog/zoom-meetings-features-2026/"
+    },
+    {
+     "t": "Zoom — Enterprise Connect 2026 duyuruları",
+     "u": "https://news.zoom.com/ec26-zoom-workplace/"
+    },
+    {
+     "t": "Teams — Nisan 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/whats-new-in-microsoft-teams--april-2026/4515907"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    }
+   ]
+  },
+  {
+   "id": "tpNotes",
+   "app": "Toplantı",
+   "area": "Toplantı sonrası",
+   "kind": "gap",
+   "title": "Toplantı dökümü ve özet",
+   "gap": "Görüşme bitince ne konuşulduğu, kim neyi üstlendi kayboluyor.",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Toplantı özetleri ayrı bir yerde toplanıyor; özetin biçimi (kısa, konuşmacıya göre, kendi istemin) seçilebiliyor, paylaşılan ekranın görüntüleri de özete giriyor."
+    },
+    {
+     "n": "Google Meet",
+     "how": "Döküm başlat/durdur düğmesi herkes açıkken görünüyor; bitince “sonraki adımlar” öneriliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Notlar etiketlenip paylaşılıyor; “ne kaçırdım” diye soru sorulabiliyor."
+    }
+   ],
+   "why": "Android Authority okur anketinde en çok istenen Meet özelliği yapay zekâ notları (%43); ama hepsi ücretli plana kilitli — bizde ücretsiz olabilir.",
+   "what": "Altyazılar açıkken döküm kendiliğinden birikir; görüşme bitince sohbete “Toplantı notu” kartı düşer (süre, katılanlar, döküm). Gemini anahtarı varsa 5 maddelik özet + yapılacaklar eklenir. Herkes döküm açıkken başlıkta bir işaret görür.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Teams — Temmuz 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/MicrosoftTeamsBlog/what%E2%80%99s-new-in-microsoft-teams--july-2026/4542510"
+    },
+    {
+     "t": "Teams — Şubat 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams%E2%80%93february-2026/4497206"
+    },
+    {
+     "t": "Google — toplantı dökümü",
+     "u": "https://support.google.com/meet/answer/12849897"
+    },
+    {
+     "t": "Google Meet — Ekim 2026 güncellemeleri",
+     "u": "https://workspaceupdates.googleblog.com/2026/10/weekly-recap-10-16-2026.html"
+    },
+    {
+     "t": "Zoom — yenilikler",
+     "u": "https://www.zoom.com/en/products/whats-new/"
+    },
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpMissed",
+   "app": "Toplantı",
+   "area": "Toplantı sonrası",
+   "kind": "gap",
+   "title": "“Ne kaçırdım?”",
+   "gap": "Geç katılan ya da bir dakika kalkan kişi konuyu yakalamak için soruyor, herkes tekrar anlatıyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Geç katılana “şu ana kadarki özet” gösteriliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Dökümü baştan okumak yerine notlara soru sorulabiliyor."
+    }
+   ],
+   "why": "Küçük ama sık yaşanan bir sorun; döküm varsa maliyeti çok düşük.",
+   "what": "Döküm açıksa katılınca küçük bir “Ne kaçırdım?” düğmesi: son 10 dakikanın 3 cümlelik özeti (Gemini) ya da anahtar yoksa son 15 altyazı satırı.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "Zoom — yenilikler",
+     "u": "https://www.zoom.com/en/products/whats-new/"
+    }
+   ]
+  },
+  {
+   "id": "tpHand",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "El kaldır",
+   "gap": "Kalabalık görüşmede söz almak için araya girmek zorunda kalıyorsun.",
+   "best": [
+    {
+     "n": "Webex",
+     "how": "El kaldırma, beğeni ve alkış kamera hareketinden bile algılanıp ekranda simge oluyor."
+    },
+    {
+     "n": "Slack",
+     "how": "“El kaldırdım” sticker’ı indirene kadar kutucukta kalıyor."
+    },
+    {
+     "n": "Whereby",
+     "how": "El kaldıranlar sırayla listeleniyor."
+    }
+   ],
+   "why": "Bütün uygulamalarda temel bir düğme; bizde yok.",
+   "what": "Dock’a ✋ (kısayol H): kutucuğun köşesinde el kalır, kaldıranlara sıra numarası verilir, konuşmaya başlayınca kendiliğinden iner. Herkese kısa bir ses efekti.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Webex — gelişmiş iş birliği özellikleri",
+     "u": "https://blog.webex.com/collaboration/hybrid-work/webex-advanced-collaboration-features/"
+    },
+    {
+     "t": "Webex — yapay zekâ özellikleri",
+     "u": "https://blog.webex.com/hybrid-work/the-latest-webex-ai-features-empowering-the-future-of-work/"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    }
+   ]
+  },
+  {
+   "id": "tpReact",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "Sessiz anlık tepkiler",
+   "gap": "Sadece ses efektli tepkiler var; sessizce 👍 ya da 😂 atmanın yolu yok.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Tepkiler, efektler ve GIF’ler kısa süre ekranda uçuyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Telefonda tepkiler “Diğer” menüsünün en üstüne taşındı, hep elde."
+    },
+    {
+     "n": "Whereby",
+     "how": "Tepkiler hem görüntüde hem sohbette."
+    }
+   ],
+   "why": "Kamerası kapalı biri bile katıldığını gösterebiliyor; ses efekti panelinden çok daha hafif.",
+   "what": "Dock’ta tek düğme → 6 emoji şeridi; emoji gönderenin kutucuğundan yükselir (ses efektlerinin uçan emojisi gibi, ama sessiz).",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Zoom — sadeleştirilmiş arayüz",
+     "u": "https://www.zoom.com/en/blog/zoom-workplace-simplicity-ui-updates/"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    }
+   ]
+  },
+  {
+   "id": "tpBlur",
+   "app": "Toplantı",
+   "area": "Görüntü",
+   "kind": "gap",
+   "title": "Arka planı bulanıklaştır / değiştir",
+   "gap": "Arkadaki dağınık oda ya da odadan geçen biri herkese görünüyor.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Tarayıcıda, kurulum olmadan arka plan bulanık."
+    },
+    {
+     "n": "Teams",
+     "how": "Bulanık, kendi arka planın ve görüntü netleştirme (süper çözünürlük)."
+    },
+    {
+     "n": "Webex",
+     "how": "Kişiyi arka plandan yüz ve hareketle ayırıyor."
+    }
+   ],
+   "why": "Bütün rakiplerde temel özellik sayılıyor; telefonda ve odada en çok kullanılan görüntü ayarı.",
+   "what": "Cihazda çalışan kişi ayırma modeli (MediaPipe) ile kameradan önce tuvalde bulanıklaştır; Ayarlar › Görüntü: Kapalı · Hafif · Güçlü · Fotoğraf. Yavaş bilgisayarda kendiliğinden hafife düşer.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    },
+    {
+     "t": "Webex — yapay zekâ ile ses ve görüntü",
+     "u": "https://blog.webex.com/hybrid-work/ai-audio-and-video/"
+    },
+    {
+     "t": "Webex — yapay zekâ özellikleri",
+     "u": "https://blog.webex.com/hybrid-work/the-latest-webex-ai-features-empowering-the-future-of-work/"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpLight",
+   "app": "Toplantı",
+   "area": "Görüntü",
+   "kind": "gap",
+   "title": "Düşük ışık düzeltme",
+   "gap": "Akşam loş odada kamera karanlık ve kumlu görünüyor.",
+   "best": [
+    {
+     "n": "Zoom",
+     "how": "Görüntü ve efektler bölümünde düşük ışık ayarı, ayrıca yüz rötuşu."
+    }
+   ],
+   "why": "Küçük iş, akşam görüşmelerinde fark yaratır.",
+   "what": "Kamera görüntüsü ortalama parlaklığa göre tuvalde/WebGL’de hafifçe aydınlatılır (otomatik/kapalı).",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Zoom — sadeleştirilmiş arayüz",
+     "u": "https://www.zoom.com/en/blog/zoom-workplace-simplicity-ui-updates/"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpWhiteboard",
+   "app": "Toplantı",
+   "area": "Birlikte çalış",
+   "kind": "gap",
+   "title": "Ortak beyaz tahta",
+   "gap": "Bir şeyi çizerek anlatmanın yolu yok; kâğıda çizip kameraya tutuyorsun.",
+   "best": [
+    {
+     "n": "Jitsi",
+     "how": "Excalidraw tabanlı tahta; herkes çizebiliyor, PNG/SVG olarak kaydediliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Tahtada otomatik düzen ve el yazısını yazıya çevirme."
+    },
+    {
+     "n": "Google Meet",
+     "how": "Tahta sadece eklentiyle; G2 incelemesi bunu Meet’in eksiği olarak sayıyor."
+    }
+   ],
+   "why": "Ders çalışırken ya da plan yaparken arkadaşlar arasında en çok işe yarayan ortak araç.",
+   "what": "Dock’ta “Tahta”: sahnede büyük kutucuk olur, kalem/silgi/metin/şekil, çizgiler veri kanalıyla herkese gider, sonradan gelene tamamı yollanır, “PNG kaydet” sohbete de eklenebilir.",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Jitsi — beyaz tahta",
+     "u": "https://jitsi.org/blog/introducing-whiteboards-in-jitsi-meet/"
+    },
+    {
+     "t": "Zoom — yenilikler",
+     "u": "https://www.zoom.com/en/products/whats-new/"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpAnnotate",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "Paylaşılan ekranın üstüne çizim",
+   "gap": "Paylaşılan ekranda bir yeri göstermek için “şu sağ üstteki…” diye tarif etmek zorundasın.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Kalemle herkes paylaşılan ekranın üstüne çiziyor, çizimler kısa sürede soluyor."
+    },
+    {
+     "n": "Teams",
+     "how": "Tüm masaüstünü değil tek pencereyi paylaşırken de çizim yapılabiliyor."
+    }
+   ],
+   "why": "Product Hunt ve Reddit’te ekran paylaşımındaki en büyük şikâyetlerden biri, işaret etmenin zorluğu.",
+   "what": "Gelen ekran paylaşımında ✏︎ düğmesi: üstüne şeffaf çizim katmanı, çizgiler orana göre (0–1) gönderilir ve 3 sn’de solar; paylaşan kendi ekranında küçük bir önizlemede görür. Ayrıca “işaretçi”: tıklanan yerde halka.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    },
+    {
+     "t": "Teams — Mart 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams--march-2026/4506985"
+    },
+    {
+     "t": "Product Hunt — görüntülü sohbette neler bozuk",
+     "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpTwoShare",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "İki kişi aynı anda ekran paylaşsın",
+   "gap": "Biri paylaşırken öbürü paylaşamıyor; karşılaştırma yapmak için sırayla açıp kapatıyorsunuz.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Aynı anda iki kişi paylaşabiliyor, tıklanan paylaşım büyüyor, herkesin imleci canlı görünüyor."
+    }
+   ],
+   "why": "Birlikte oyun, kod ya da ödev karşılaştırırken işe yarar.",
+   "what": "Paylaşımlar ayrı kutucuk olsun (ikisi yan yana, tıklayınca odak); imleç konumu veri kanalıyla küçük adlı ok olarak gösterilir.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpResize",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "Paylaşım ile kişiler arasındaki ayırıcı sürüklensin",
+   "gap": "Ekran paylaşılırken kişilerin şeridi sabit; ya paylaşım küçük kalıyor ya yüzler.",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Paylaşılan içerik ile kişi galerisi arasındaki çizgi sürüklenip ayarlanıyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Galeri daha az boşluk bırakıp ekranı dolduruyor."
+    }
+   ],
+   "why": "Teams bunu 2026’da üç ayrı duyuruda öne çıkardı.",
+   "what": "Odak görünümünde şerit ile sahne arasında tutamak; oran hatırlanır, çift tık sıfırlar.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — Teams’te yenilikler",
+     "u": "https://support.microsoft.com/en-us/office/d7092a6d-c896-424c-b362-a472d5f105de"
+    },
+    {
+     "t": "Teams — Nisan 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/whats-new-in-microsoft-teams--april-2026/4515907"
+    },
+    {
+     "t": "Zoom — Enterprise Connect 2026 duyuruları",
+     "u": "https://news.zoom.com/ec26-zoom-workplace/"
+    }
+   ]
+  },
+  {
+   "id": "tpPopout",
+   "app": "Toplantı",
+   "area": "Ekran paylaşımı",
+   "kind": "gap",
+   "title": "Görüşmeyi ayrı küçük pencerede tut",
+   "gap": "Başka sekmeye geçince görüşme görünmez oluyor; kimin konuştuğunu, paylaşımı kaçırıyorsun.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Paylaşılan ekran ayrı pencerede açılıyor; görüşme diğer sekmelerde de üstte kalıyor."
+    },
+    {
+     "n": "Whereby",
+     "how": "Resim içinde resim ile görüşme her sekmede görünüyor."
+    },
+    {
+     "n": "Gather",
+     "how": "Mini mod: diğer uygulamaları kullanırken küçük pencere."
+    }
+   ],
+   "why": "Ekran paylaşırken kendi uygulamana geçmek zorundasın; tam o anda görüşme kayboluyor.",
+   "what": "Dock’ta “Ayrı pencere”: Document Picture-in-Picture ile küçük, her zaman üstte pencere — konuşan kişi ya da paylaşım + mikrofon/kamera/ayrıl düğmeleri. Desteklemeyen tarayıcıda video PiP.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Google Meet — paylaşımı ayrı pencerede aç",
+     "u": "https://workspaceupdates.googleblog.com/2026/02/weekly-recap-02-13-2026.html"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "Gather — sanal ofis",
+     "u": "https://www.gather.town/"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpPoll",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "Hızlı anket",
+   "gap": "“Hangi film?”, “saat kaçta?” gibi kararlar sohbette dağılıp gidiyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Anket görüşmede açılıyor; BGR telefondan anket açılamamasını eksik olarak yazıyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Anket ve soru-cevap bütün planlarda."
+    }
+   ],
+   "why": "Arkadaş grubunda karar vermek sık; anket kartı sohbet geçmişinde de kalır.",
+   "what": "Sohbette “+ Anket”: soru + 2–6 seçenek → kart, dokununca oy, sonuç çubukları canlı (Firestore’daki mesaja `v{uid:seçenek}`). Telefondan da açılabilir.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    },
+    {
+     "t": "BGR — Meet’i Zoom gibi kullanmayı bırak",
+     "u": "https://www.bgr.com/2305664/stop-using-google-meet-like-zoom-upgrade-video-calls/"
+    },
+    {
+     "t": "ClickUp — Google Meet ile Zoom",
+     "u": "https://clickup.com/blog/google-meet-vs-zoom/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpBreakout",
+   "app": "Toplantı",
+   "area": "Oda yönetimi",
+   "kind": "gap",
+   "title": "Yan odalar",
+   "gap": "Kalabalık görüşmede ikiye ayrılıp sonra buluşmanın yolu yok; yeni oda kurup bağlantı atmak gerekiyor.",
+   "best": [
+    {
+     "n": "Zoom",
+     "how": "Otomatik ya da elle dağıtım, kişiler odayı kendisi seçebiliyor, geri sayımla kapanış, “yardım iste”, bütün odalara duyuru."
+    },
+    {
+     "n": "Whereby",
+     "how": "Odalara ad veriliyor (“mutfak”, “salon”); ev partisi gibi."
+    },
+    {
+     "n": "Teams",
+     "how": "Hangi yan odaya gireceğini kendin seçiyorsun."
+    }
+   ],
+   "why": "Zapier karşılaştırmasında Zoom’un ücretsiz plandaki en belirgin üstünlüklerinden biri.",
+   "what": "Ana oda kodundan türeyen alt kodlar (KOD-1, KOD-2): “Yan odalar” → sayı + otomatik/seç, isteğe bağlı sayaç; bitince herkes ana odaya döner. Ana odaya “herkese duyuru” mesajı.",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Zoom — yan odalar yardım sayfası",
+     "u": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540"
+    },
+    {
+     "t": "Whereby — yan gruplar",
+     "u": "https://whereby.com/blog/introducing-breakout-groups/"
+    },
+    {
+     "t": "Teams — önizlemedeki özellikler",
+     "u": "https://support.microsoft.com/en-US/teams/platform/what-s-new-in-microsoft-teams-public-preview-targeted-release"
+    },
+    {
+     "t": "Zapier — Google Meet ile Zoom karşılaştırması",
+     "u": "https://zapier.com/blog/google-meet-vs-zoom/"
+    },
+    {
+     "t": "ClickUp — Google Meet ile Zoom",
+     "u": "https://clickup.com/blog/google-meet-vs-zoom/"
+    }
+   ]
+  },
+  {
+   "id": "tpHost",
+   "app": "Toplantı",
+   "area": "Oda yönetimi",
+   "kind": "gap",
+   "title": "Oda sahibi kontrolleri ve kapı çalma",
+   "gap": "Bağlantıyı bilen herkes doğrudan giriyor; biri gürültü yapınca susturamıyor, istenmeyeni çıkaramıyorsun.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Bekleme odası, kilitli oda, kapıyı çalınca tarayıcı bildirimi; sahip herkesin sesini/kamerasını kapatabiliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Tek tuşla bütün katılımcı etkinliğini askıya alma."
+    },
+    {
+     "n": "Google Meet",
+     "how": "Kimin sunabileceğini ve sohbeti kısıtlama, yardımcı sahip."
+    }
+   ],
+   "why": "Bağlantı yanlış yere giderse tek koruma bu; Product Hunt’ta “herkesi sustur” isteği de var.",
+   "what": "Odayı açan kişi sahip: kişi menüsünde “sesini kapat”, “çıkar”; başlıkta “Odayı kilitle” → yeni gelen “kapıyı çalar”, sahibe bildirim (Kabul/Reddet). Kararlar veri kanalıyla, çıkarılan aynı odaya otomatik dönemez.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    },
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    },
+    {
+     "t": "Product Hunt — görüntülü sohbette neler bozuk",
+     "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpNet",
+   "app": "Toplantı",
+   "area": "Bağlantı",
+   "kind": "gap",
+   "title": "Zayıf bağlantı uyarısı",
+   "gap": "Ses takılınca neden takıldığını bilmiyorsun — senin internetin mi, karşınınki mi?",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Zayıf bağlantıda hem sana hem bağlantısı zayıf kişinin yanında uyarı, “görüntüyü kapat” önerisi."
+    },
+    {
+     "n": "Whereby",
+     "how": "Gelen görüntüyü kapatıp bant genişliği kazanma."
+    }
+   ],
+   "why": "Ses kesilmesi bu uygulamada en çok yaşanan sorundu; sebebini göstermek kullanıcının işine yarar.",
+   "what": "getStats’tan kayıp/gidiş-dönüş süresi: kötü olan kişinin kutucuğunda küçük çubuk simgesi; senin bağlantın kötüyse tek seferlik ipucu “Görüntünü kapat” (dokununca kapatır) ve “Gelen görüntüleri kapat” modu.",
+   "effort": "S",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Teams — Şubat 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams%E2%80%93february-2026/4497206"
+    },
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpTurn",
+   "app": "Toplantı",
+   "area": "Bağlantı",
+   "kind": "gap",
+   "title": "Sıkı ağlarda da bağlan (TURN)",
+   "gap": "Okul, iş yeri ya da bazı mobil operatörlerde iki kişi birbirine hiç bağlanamıyor.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Düşük bant genişliğinde ve zor ağlarda güvenilir görüşme özellik olarak öne çıkıyor."
+    },
+    {
+     "n": "Jitsi Meet",
+     "how": "Kendi aktarım sunucusu sayesinde bağlantı kurulamayan durum çok az."
+    }
+   ],
+   "why": "Şu an sadece STUN var; doğrudan bağlantı kurulamayan ağlarda görüşme hiç başlamıyor.",
+   "what": "Ücretsiz bir TURN hizmeti (ör. kota sınırlı) ya da kullanıcının kendi TURN bilgisi Ayarlar’a; sadece doğrudan bağlantı başarısız olunca kullanılır (ICE politikası). Bağlanamayınca “Aktarım sunucusuyla dene” düğmesi.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Jitsi Meet — özellikler",
+     "u": "https://jitsi.org/jitsi-meet/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpCompanion",
+   "app": "Toplantı",
+   "area": "Katılma",
+   "kind": "gap",
+   "title": "İkinci cihazdan katıl",
+   "gap": "Bilgisayarda ekran paylaşırken telefondan da girersen yankı yapıyor.",
+   "best": [
+    {
+     "n": "Google Meet",
+     "how": "Refakatçi mod: ses ve görüntü kapalı girip sadece sohbet, tepki ve el kaldırma."
+    }
+   ],
+   "why": "Telefonu “kumanda” gibi kullanmak (tepki, sohbet, sessize al) pratik.",
+   "what": "Aynı hesap ikinci kez katılınca “Refakatçi olarak mı?” sorusu: mikrofon/kamera/hoparlör kapalı, kutucuk açılmaz, sohbet + tepki çalışır.",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Android Authority — en iyi Meet özellikleri",
+     "u": "https://www.androidauthority.com/best-google-meet-features-3669284/"
+    }
+   ]
+  },
+  {
+   "id": "tpFiles",
+   "app": "Toplantı",
+   "area": "Sohbet",
+   "kind": "gap",
+   "title": "Sohbette dosya ve fotoğraf gönderme",
+   "gap": "Görüşmede bir fotoğrafı ya da PDF’i göstermek için başka uygulamaya geçiyorsun.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Sohbete sürükle-bırak dosya."
+    },
+    {
+     "n": "Teams",
+     "how": "Paylaşılan fotoğraftan konum ve cihaz bilgisi (EXIF) kendiliğinden siliniyor; dosya yüklenirken yazmaya devam edilebiliyor."
+    },
+    {
+     "n": "Zoom",
+     "how": "Görüşme sohbetinde dosya yükleme; G2 incelemesi Meet’te bunun olmamasını eksik sayıyor."
+    }
+   ],
+   "why": "WhatsApp tarzı sohbetin eksik kalan en temel parçası.",
+   "what": "Sohbete sürükle-bırak/yapıştır/ataç: görseller küçültülüp (Taşı’daki gibi) parçalara bölünerek Firestore’a, EXIF silinir; görüşmedeyken küçük dosyalar doğrudan veri kanalıyla. Fotoğraf balonu dokununca büyür.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Teams — Mart 2026 yenilikleri",
+     "u": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-in-microsoft-teams--march-2026/4506985"
+    },
+    {
+     "t": "Microsoft — Teams’te yenilikler",
+     "u": "https://support.microsoft.com/en-us/office/d7092a6d-c896-424c-b362-a472d5f105de"
+    },
+    {
+     "t": "G2 — Google Meet ile Zoom",
+     "u": "https://learn.g2.com/google-meet-vs-zoom"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpSearch",
+   "app": "Toplantı",
+   "area": "Sohbet",
+   "kind": "gap",
+   "title": "Sohbette arama",
+   "gap": "Eski bir bağlantıyı ya da adresi bulmak için yukarı kaydırıp duruyorsun.",
+   "best": [
+    {
+     "n": "Teams",
+     "how": "Tarih, kişi, bahsedilme ve ek dosyaya göre süzgeçli arama."
+    },
+    {
+     "n": "Slack",
+     "how": "Huddle sohbeti kanala kaydedilip sonradan aranabiliyor."
+    }
+   ],
+   "why": "Sohbet kalıcı olduğundan zamanla aranması gerekiyor.",
+   "what": "Sohbet başlığında 🔍: yazdıkça eşleşen mesajlar vurgulanır, ↑↓ ile gezilir; çipler “Bağlantılar”, “Fotoğraflar”, kişi.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — Teams’te yenilikler",
+     "u": "https://support.microsoft.com/en-us/office/d7092a6d-c896-424c-b362-a472d5f105de"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpPresence",
+   "app": "Toplantı",
+   "area": "Arkadaşlar",
+   "kind": "gap",
+   "title": "Durum: müsait / meşgul / görüşmede",
+   "gap": "Arkadaşını aramadan önce müsait mi bilmiyorsun.",
+   "best": [
+    {
+     "n": "Gather",
+     "how": "Müsait, odaklanmış, toplantıda durumları."
+    },
+    {
+     "n": "Discord",
+     "how": "Arkadaşının şu an ne yaptığı görünüyor ve tek tıkla katılınabiliyor."
+    }
+   ],
+   "why": "Çevrimiçi noktası zaten var; durum seçmek bunun doğal devamı.",
+   "what": "Profil menüsünde durum (Müsait · Meşgul · Rahatsız etme); görüşmedeyken kendiliğinden “Görüşmede” + “Katıl” düğmesi (oda açıksa). Rahatsız etmede gelen arama zil çalmaz, bildirim olur.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Gather — sanal ofis",
+     "u": "https://www.gather.town/"
+    },
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpHangout",
+   "app": "Toplantı",
+   "area": "Arkadaşlar",
+   "kind": "gap",
+   "title": "Hep açık takılma odası",
+   "gap": "Arkadaşlarla “boşta takılmak” için her seferinde biri arama başlatmak zorunda.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Sesli kanallar hep açık; giren herkese görünüyor, istediğin zaman girip çıkıyorsun."
+    },
+    {
+     "n": "Slack",
+     "how": "Huddle’a planlamadan anında katılınıyor, son kişi çıkınca bitiyor."
+    },
+    {
+     "n": "Gather",
+     "how": "Yakına yürüyünce konuşma başlıyor."
+    }
+   ],
+   "why": "Toplantıdan çok arkadaş uygulaması olarak kullanıldığında en çok fark yaratacak özellik.",
+   "what": "Gruplara “Ses odası” anahtarı: grubun sabit oda kodu, listede kimin içeride olduğu küçük avatarlarla görünür, dokununca hazırlık ekranı olmadan girersin (mikrofon açık, kamera kapalı).",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    },
+    {
+     "t": "Slack — huddle yardım sayfası",
+     "u": "https://slack.com/help/articles/4402059015315"
+    },
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    },
+    {
+     "t": "Gather — sanal ofis",
+     "u": "https://www.gather.town/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpVoiceCall",
+   "app": "Toplantı",
+   "area": "Arkadaşlar",
+   "kind": "gap",
+   "title": "Sesli arama (kamerasız başla)",
+   "gap": "Arkadaşını arayınca kamera da açılıyor; sadece konuşmak istediğinde önce kamerayı kapatman gerekiyor.",
+   "best": [
+    {
+     "n": "Slack",
+     "how": "Huddle sesle başlıyor, görüntü isteğe bağlı."
+    },
+    {
+     "n": "Product Hunt yorumları",
+     "how": "“Sadece mikrofonum ve ekranım” modunu bulmanın zor olması şikâyet konusu."
+    }
+   ],
+   "why": "Arkadaş aramalarının çoğu sesli.",
+   "what": "Sohbet başlığında 📞 Sesli ara (kamera kapalı) ve 🎥 Görüntülü ara ayrı; gelen aramada da hangisi olduğu yazar.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Slack — huddle’larda yeni özellikler",
+     "u": "https://slack.com/intl/en-sg/blog/productivity/introducing-new-ways-to-work-in-slack-huddles"
+    },
+    {
+     "t": "Product Hunt — görüntülü sohbette neler bozuk",
+     "u": "https://www.producthunt.com/p/blimp-like-chatgpt-found-n8n/video-chat-pain-points-what-s-broken-in-google-meet-teams-jitsi-and-others"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpWatch",
+   "app": "Toplantı",
+   "area": "Eğlence",
+   "kind": "gap",
+   "title": "Birlikte izle",
+   "gap": "Görüşmede video izlemek için ekran paylaşınca ses ve görüntü bozuluyor.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Birlikte YouTube izleme etkinliği."
+    },
+    {
+     "n": "Whereby",
+     "how": "Yan odalarda bile YouTube ve Miro gibi eklentiler."
+    }
+   ],
+   "why": "Ekran paylaşımı videoyu sıkıştırır; herkesin kendi oynatıcısını senkron oynatmak çok daha net ve hafif.",
+   "what": "“Birlikte izle” + YouTube bağlantısı: herkes kendi oynatıcısını açar, oynat/duraklat/sarma veri kanalıyla eşitlenir (en fazla 0,5 sn fark).",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    },
+    {
+     "t": "Whereby — yan gruplar",
+     "u": "https://whereby.com/blog/introducing-breakout-groups/"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "tpTimer",
+   "app": "Toplantı",
+   "area": "Etkileşim",
+   "kind": "gap",
+   "title": "Oda sayacı",
+   "gap": "Ders çalışma ya da sunum görüşmesinde süreyi herkes ayrı tutuyor.",
+   "best": [
+    {
+     "n": "Whereby",
+     "how": "Odada herkesin gördüğü sayaç."
+    },
+    {
+     "n": "Zoom",
+     "how": "Yan odalar geri sayımla kapanıyor, bitmeden uyarıyor."
+    }
+   ],
+   "why": "Arkadaşlarla pomodoro çalışmak için ideal; hub’da zaten odak sayacı var.",
+   "what": "Başlıkta ⏱: 25/50 dk ya da serbest; herkes aynı sayacı görür, bitince ses efekti + mola sayacı.",
+   "effort": "S",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Whereby — özellikler",
+     "u": "https://whereby.com/information/features"
+    },
+    {
+     "t": "Zoom — yan odalar yardım sayfası",
+     "u": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062540"
+    }
+   ]
+  },
+  {
+   "id": "tpFun",
+   "app": "Toplantı",
+   "area": "Eğlence",
+   "kind": "gap",
+   "title": "Buz kırıcı oyunlar",
+   "gap": "Sessizlik olunca ne konuşacağınızı bilemiyorsunuz.",
+   "best": [
+    {
+     "n": "Zoom",
+     "how": "Görüşmede yapay zekâ ile kelime bulutu ve mini bilgi yarışması (2026 sonu)."
+    },
+    {
+     "n": "Discord",
+     "how": "Botlarla mini oyunlar."
+    }
+   ],
+   "why": "Arkadaş görüşmelerine eğlence katar; ses efektleri gibi bu uygulamanın kişiliğine uyar.",
+   "what": "Dock › Eğlence: “Rastgele soru” (herkese aynı soru kartı), “Kim daha hızlı” bilgi sorusu (ilk doğru cevap puan alır), çark (kim başlasın).",
+   "effort": "M",
+   "impact": 1,
+   "sources": [
+    {
+     "t": "Zoom — 2026 toplantı özellikleri",
+     "u": "https://www.zoom.com/en/blog/zoom-meetings-features-2026/"
+    },
+    {
+     "t": "Vikipedi — Discord",
+     "u": "https://en.wikipedia.org/wiki/Discord"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "exFrame",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Tek parça pencere",
+   "gap": "Uygulamanın üstünde hâlâ Windows’un kendi başlık şeridi var; seçtiğin temadan kopuk duruyor.",
+   "best": [
+    {
+     "n": "Microsoft’un tasarım rehberi",
+     "how": "Başlık çubuğunun pencerenin geri kalanıyla kaynaşmasını, boş yerinden sürüklenebilmesini istiyor."
+    }
+   ],
+   "why": "Uygulamayı açınca ilk görülen yer burası. “Gerçek uygulama” hissini en çok bu değişiklik verir.",
+   "what": "Önce şeridin rengi seçtiğin temaya uyar (Windows 11). Sonra şerit tamamen kalkar; küçült, büyüt ve kapat düğmeleri Toplantı’nın kendi üst çubuğuna yerleşir. Kenara yaslama menüsü korunur.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Microsoft — başlık çubuğu tasarımı",
+     "u": "https://learn.microsoft.com/windows/apps/design/basics/titlebar-design"
+    },
+    {
+     "t": "Microsoft — Mica",
+     "u": "https://learn.microsoft.com/windows/apps/design/style/mica"
+    }
+   ],
+   "kind": "gap",
+   "status": "done"
+  },
+  {
+   "id": "exIsland",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Masaüstünde yüzen görüşme adası",
+   "gap": "Görüşme adası sadece Toplantı penceresinin içinde, küçük video penceresi de tek kişiyi gösteriyor. Oyuna ya da başka programa geçince kimin konuştuğu görünmüyor.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Oyunun üstünde kanaldakileri gösteriyor, konuşanın adı parlıyor; istersen sadece konuşan görünüyor. Parçalar ayrı ayrı yerleştiriliyor."
+    }
+   ],
+   "why": "Oyun oynarken ya da ekran paylaşırken sürekli pencere değiştirmek gerekmiyor.",
+   "what": "Görüşmedeyken başka programa geçince ekranın üstünde küçük siyah bir kapsül belirir: fotoğraflar, konuşanın halkası, süre. Üstüne gelince mikrofon ve bitir düğmeleri açılır. Sürüklenir, kapatılabilir. Oyuna kod sokmaz; bu yüzden oyunun “çerçevesiz pencere” kipinde çalışır, özel tam ekranda görünmeyebilir.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Discord — yeni oyun içi bindirme",
+     "u": "https://discord.com/blog/redesigning-the-discord-overlay"
+    },
+    {
+     "t": "Discord — Game Overlay 101",
+     "u": "https://support.discord.com/hc/en-us/articles/217659737-Game-Overlay-101"
+    }
+   ],
+   "kind": "gap",
+   "status": "done"
+  },
+  {
+   "id": "exToast",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Fotoğraflı bildirim: içinden yanıtla, aramayı aç",
+   "gap": "Windows uygulamasının bildirimi düz yazı. Yanıtlamak ya da aramayı açmak için pencereye dönmek gerekiyor; Android uygulamasında ise bildirimden yanıt var.",
+   "best": [
+    {
+     "n": "Windows 11",
+     "how": "Bildirimin içinde yazı kutusu ve düğme destekliyor. Arama bildirimi açık gelir ve sen kapatana kadar ekranda kalır."
+    }
+   ],
+   "why": "Yaptığın işi bölmeden cevap verirsin. Telefondaki rahatlığın bilgisayardaki karşılığı.",
+   "what": "Mesajda kişinin fotoğrafı, yazı kutusu ve “Okundu”; aramada büyük fotoğraf, yeşil Cevapla ve kırmızı Reddet.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Microsoft — bildirim içeriği",
+     "u": "https://learn.microsoft.com/en-us/windows/apps/develop/notifications/app-notifications/app-notifications-content"
+    }
+   ],
+   "kind": "gap",
+   "status": "done"
+  },
+  {
+   "id": "exKeys",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Her yerden mikrofon kısayolu ve bas-konuş",
+   "gap": "Mikrofon kısayolu ve boşlukla konuşma sadece Toplantı öndeyken çalışıyor. Her yerden çalışan tek kısayol Ekrana çiz.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Sustur, sağırlaştır ve bas-konuş için istediğin tuşu atıyorsun."
+    }
+   ],
+   "why": "Oyundayken mikrofonu kapatmak için oyundan çıkmak gerekmesin.",
+   "what": "Ayarlar’da üç satır: mikrofon, sesleri kapat, bas-konuş. Tuşa basınca ekranda bir an küçük mikrofon simgesi belirir.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Discord — tuş atama",
+     "u": "https://support.discord.com/hc/en-us/articles/217083547-How-do-I-add-different-Keybinds"
+    }
+   ],
+   "kind": "gap",
+   "status": "done"
+  },
+  {
+   "id": "exTask",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Görev çubuğunda görüşme düğmeleri",
+   "gap": "Görev çubuğu simgesinde sadece okunmamış sayısı var.",
+   "best": [
+    {
+     "n": "Windows",
+     "how": "Simgenin üstüne gelince çıkan küçük önizlemeye düğme, simgenin kendisine ilerleme çizgisi, sağ tık menüsüne kısayol konabiliyor."
+    }
+   ],
+   "why": "Pencereyi hiç açmadan iş görülür, uygulama Windows’un parçası gibi durur.",
+   "what": "Önizlemede mikrofon, kamera ve bitir; büyük dosya giderken simgede dolan yeşil çizgi; sağ tıkta son konuştuğun kişiler ve Yeni toplantı.",
+   "effort": "S",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — görev çubuğu",
+     "u": "https://learn.microsoft.com/en-us/windows/win32/uxguide/winenv-taskbar"
+    },
+    {
+     "t": "Microsoft — ITaskbarList3",
+     "u": "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nn-shobjidl_core-itaskbarlist3"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exClip",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Klip: az önceki anı kaydet",
+   "gap": "Kayıt var ama önceden başlatmak gerekiyor; komik an geçtikten sonra yakalanamıyor.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "Kısayola basınca az önce olanı klip olarak kaydediyor."
+    }
+   ],
+   "why": "Oyun ve sohbet anları planlanmıyor; geriye dönük kayıt bu yüzden seviliyor.",
+   "what": "Görüşmede “Klip”e bas, son 30 saniye kaydedilsin; başını sonunu kırp, sohbete gönder. Bilgisayarında kalır. Klip açıkken görüşmedeki herkes bunu görür. Sen açmadıkça kapalıdır.",
+   "effort": "M",
+   "impact": 3,
+   "sources": [
+    {
+     "t": "Discord — Clips ve Auto Clips",
+     "u": "https://support.discord.com/hc/en-us/articles/16861982215703-Clips-and-Auto-Clips-FAQ"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exPop",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Sohbeti ya da kişiyi ayrı pencereye al",
+   "gap": "Görüşmenin küçük penceresi var, ama bir sohbeti ya da tek bir kişinin görüntüsünü ayrı pencereye alamıyorsun.",
+   "best": [
+    {
+     "n": "Discord",
+     "how": "2026’da kişi ve yayın kutucuklarına ayrı pencere getirdi."
+    }
+   ],
+   "why": "İkinci ekranı olan için büyük rahatlık: oyun bir yanda, sohbet öbür yanda.",
+   "what": "Sohbete çift tıkla, sade bir pencerede açılsın: sadece mesajlar ve yazma kutusu. Hep üstte tutma iğnesi var, yeri hatırlanır.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Discord güncellemeleri, Nisan 2026 (kullanıcı özeti)",
+     "u": "https://note.com/yuuuyugbp/n/n15a97be324e6?hl=en"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exQuick", "status": "done",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Her yerden hızlı mesaj",
+   "gap": "Bir cümle yazmak için pencereyi açıp kişiyi bulmak gerekiyor. Yardımcı (Ctrl+J) sadece uygulama içinde.",
+   "best": [
+    {
+     "n": "Raycast",
+     "how": "Her programın üstünde tek kısayolla küçük bir kutu açılıyor; istediğin komuta kendi tuşunu veriyorsun."
+    }
+   ],
+   "why": "Tek kutu, sıfır menü: istediğin sadeliğe en uygun olanı.",
+   "what": "Kısayola bas, ortada kutu açılsın: “ayşe geliyorum” yaz, Enter. Gider ve kutu kaybolur. Aynı kutu Yardımcı’nın komutlarını da anlar.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Raycast — Windows kısayolları",
+     "u": "https://manual.raycast.com/command-aliases-and-hotkeys"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exWall",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Canlı arka planın masaüstünde",
+   "gap": "Galaksi, kara delik, kar gibi sahneler sadece Toplantı’nın içinde görünüyor.",
+   "best": [
+    {
+     "n": "Wallpaper Engine",
+     "how": "Canlı sahneyi masaüstü simgelerinin arkasında oynatıyor."
+    }
+   ],
+   "why": "Rakip sohbet uygulamalarında görmediğim, en gösterişli fikir. Sahneler hazır, eksik olan masaüstüne taşımak.",
+   "what": "Kişiselleştir › Arka plan’da “Masaüstümde de göster”. Tam ekran oyun açılınca ve pilde durur. Windows güncellemeleri bu yöntemi bozabildiği için önce küçük bir deneme gerekir.",
+   "effort": "L",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "The Register — Windows 11 24H2 ve duvar kâğıdı uygulamaları",
+     "u": "https://www.theregister.com/2025/04/14/windows_11_24h2_hold/"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "exMica",
+   "app": "Toplantı",
+   "area": "Windows uygulaması",
+   "title": "Duvar kâğıdından renk alan cam zemin",
+   "gap": "Sade arka planda pencere düz renk.",
+   "best": [
+    {
+     "n": "Windows 11 uygulamaları",
+     "how": "Mica denen zemin, temanı ve duvar kâğıdını alıp pencereye hafifçe yansıtıyor."
+    }
+   ],
+   "why": "Bulanıklığı Windows çizdiği için sayfayı yavaşlatması beklenmez.",
+   "what": "Kişiselleştir’de tek seçenek: “Windows camı”. Sadece kenar çubuğu ve üst çubukta, sadece Windows 11’de. Uygulamamızın sayfa motorunda zor çıkabilir, önce denenmeli.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Microsoft — Mica",
+     "u": "https://learn.microsoft.com/windows/apps/design/style/mica"
+    },
+    {
+     "t": "WebView2 — saydam zemin",
+     "u": "https://github.com/MicrosoftEdge/WebView2Feedback/blob/main/specs/BackgroundColor.md"
+    }
+   ],
+   "kind": "gap"
+  },
+  {
+   "id": "tpLater",
+   "app": "Toplantı",
+   "area": "Sohbet",
+   "title": "İleri tarihli mesaj",
+   "gap": "Mesaj sadece hemen gönderilebiliyor.",
+   "best": [
+    {
+     "n": "Telegram",
+     "how": "Gönder’e basılı tutunca saat seçtiriyor; 2026’da bunu sessiz gönderme de geldi."
+    }
+   ],
+   "why": "Gece aklına geleni sabah gönderirsin, tam 00.00 kutlaması kaçmaz.",
+   "what": "Gönder düğmesine sağ tıkla ya da basılı tut: “Bu akşam”, “Yarın sabah”, “Saat seç” ve “Sessiz gönder”. Bekleyen mesaj sohbette soluk durur. Bilgisayarın kapalıyken de gitmesi için sunucuda küçük bir iş ister.",
+   "effort": "M",
+   "impact": 2,
+   "sources": [
+    {
+     "t": "Telegram — sessiz zamanlanmış mesaj",
+     "u": "https://telegram.org/blog/ai-bot-revolution-11-new-features"
+    }
+   ],
+   "kind": "gap",
+   "status": "done"
+  }
+ ]
+}

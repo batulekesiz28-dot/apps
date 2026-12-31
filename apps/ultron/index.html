@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' blob: https: wss://generativelanguage.googleapis.com ws://localhost:* http://localhost:*; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Ultron</title>
+<meta name="description" content="Sesle çalışan kişisel asistan">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="yazi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ultron.css">
+<script src="tema.js"></script>
+</head>
+<body data-durum="kapali">
+<header class="ust">
+  <h1 class="marka">Ultron</h1>
+  <button class="sayac" id="sayac" hidden></button>
+  <button class="dug" id="ayarDug" aria-label="Ayarlar" title="Ayarlar (Ctrl+,)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg></button>
+</header>
+<p class="uyari" id="uyari" role="alert" hidden><span></span> <button></button></p>
+<main class="akis" id="akis" tabindex="-1"></main>
+<section class="ayar" id="ayar" aria-label="Ayarlar" hidden></section>
+<div class="havuz" id="havuz">
+  <canvas id="yuz" aria-hidden="true"></canvas>
+  <p class="cub" id="cub" aria-hidden="true"><span></span></p>
+  <form class="giris" id="giris" autocomplete="off">
+    <input id="yazi" type="text" aria-label="Ultron'a yaz" placeholder="Yaz ya da söyle" enterkeyhint="send" maxlength="4000" spellcheck="false">
+    <button class="dug" id="mik" type="button" aria-label="Mikrofonu aç" title="Mikrofonu aç"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="m-mik"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.8"/></g><path class="m-kapali" d="M4.5 4.5l15 15"/><rect class="m-dur" x="6.5" y="6.5" width="11" height="11" rx="2.4"/><path class="m-git" d="M12 19V5.5M6 11l6-6 6 6"/></svg></button>
+  </form>
+</div>
+<p class="gizli" id="canliBolge" aria-live="polite"></p>
+<script type="module" src="ana.js"></script>
+</body>
+</html>

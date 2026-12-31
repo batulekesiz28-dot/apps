@@ -1,0 +1,47 @@
+{
+  "name": "Taşı",
+  "short_name": "Taşı",
+  "description": "Telefondan bilgisayara (ve tersi) fotoğraf, yazı, bağlantı ve dosya gönder: bir cihazda gönder, öbüründe anında belirir · kopyala, indir, yapıştır, sürükle bırak · telefonda Paylaş → Taşı · 7 gün sonra kendiliğinden silinir · aktar, transfer, kendine gönder",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#EAF1FF",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./?share=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "*/*"
+          ]
+        }
+      ]
+    }
+  }
+}

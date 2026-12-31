@@ -1,0 +1,1878 @@
+{
+"source": "Notion · List / eğlence (İzlenenler veritabanı, izlenmeyenler, yeni sezon geldi/beklemede)",
+"updated": "2026-11-14b",
+"cols": {
+"done": {
+"name": "İzlenenler",
+"emoji": "🎬",
+"color": "#30A46C",
+"desc": "Bitirdiğim film, dizi, oyun ve animeler"
+},
+"todo": {
+"name": "İzlenecekler",
+"emoji": "🍿",
+"color": "#E5484D",
+"desc": "Sırada bekleyen film, dizi, oyun ve animeler"
+},
+"wait": {
+"name": "Yeni sezon / beklemede",
+"emoji": "⏳",
+"color": "#B45309",
+"desc": "Yeni sezonu ya da bölümü beklenenler"
+}
+},
+"items": [
+{
+"type": "movie",
+"title": "11 Oceans",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.7",
+"en": "Ocean's Eleven",
+"y": 2001
+},
+{
+"type": "movie",
+"title": "12 Angry Men",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.0",
+"en": "12 Angry Men",
+"y": 1957
+},
+{
+"type": "movie",
+"title": "500 Days of Summer",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.7",
+"en": "500 Days of Summer",
+"y": 2009
+},
+{
+"type": "movie",
+"title": "A Bronx Tale",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.8",
+"en": "A Bronx Tale",
+"y": 1993
+},
+{
+"type": "movie",
+"title": "Airport",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.6",
+"en": "Airport",
+"y": 1970
+},
+{
+"type": "movie",
+"title": "Back to the Future",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Back to the Future",
+"y": 1985
+},
+{
+"type": "movie",
+"title": "Backrooms",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Backrooms",
+"y": 2026,
+"flag": "match",
+"why": "“Backrooms” filmi mi yoksa aynı adlı web dizisi/oyun mu belli değil.",
+"to": ""
+},
+{
+"type": "movie",
+"title": "Batman v Superman",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.4",
+"en": "Batman v Superman: Dawn of Justice",
+"y": 2016
+},
+{
+"type": "movie",
+"title": "Ben Efsaneyim",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.2",
+"en": "I Am Legend",
+"y": 2007
+},
+{
+"type": "movie",
+"title": "Bullet Train",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.3",
+"en": "Bullet Train",
+"y": 2022
+},
+{
+"type": "movie",
+"title": "Coraline",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.8",
+"en": "Coraline",
+"y": 2009
+},
+{
+"type": "movie",
+"title": "Demolition",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.0",
+"en": "Demolition",
+"y": 2015
+},
+{
+"type": "movie",
+"title": "Diktatör",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.4",
+"en": "The Great Dictator",
+"y": 1940
+},
+{
+"type": "movie",
+"title": "Dune",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.0",
+"en": "Dune",
+"y": 2021
+},
+{
+"type": "movie",
+"title": "Edge of Tomorrow",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.9",
+"en": "Edge of Tomorrow",
+"y": 2014
+},
+{
+"type": "movie",
+"title": "Esaretin Bedeli",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.3",
+"en": "The Shawshank Redemption",
+"y": 1994
+},
+{
+"type": "movie",
+"title": "Fight Club",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.8",
+"en": "Fight Club",
+"y": 1999
+},
+{
+"type": "movie",
+"title": "Forrest Gump",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.8",
+"en": "Forrest Gump",
+"y": 1994
+},
+{
+"type": "movie",
+"title": "Free Guy",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.1",
+"en": "Free Guy",
+"y": 2021
+},
+{
+"type": "movie",
+"title": "Gladyatör",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Gladiator",
+"y": 2000
+},
+{
+"type": "movie",
+"title": "I Mother",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.8",
+"en": "I Mother",
+"y": 2019,
+"flag": "match",
+"why": "Tam adı muhtemelen “I Am Mother” (2019) — doğrula.",
+"to": ""
+},
+{
+"type": "movie",
+"title": "I Swear",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "I Swear",
+"y": 2025
+},
+{
+"type": "movie",
+"title": "Inception",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.8",
+"en": "Inception",
+"y": 2010
+},
+{
+"type": "movie",
+"title": "Interstellar",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.7",
+"en": "Interstellar",
+"y": 2014
+},
+{
+"type": "movie",
+"title": "IT",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.3",
+"en": "It",
+"y": 2017
+},
+{
+"type": "movie",
+"title": "Joker",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.3",
+"en": "Joker",
+"y": 2019
+},
+{
+"type": "movie",
+"title": "Kan Sporu",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.8",
+"en": "Bloodsport",
+"y": 1988
+},
+{
+"type": "movie",
+"title": "Kara Şövalye",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.0",
+"en": "The Dark Knight",
+"y": 2008
+},
+{
+"type": "movie",
+"title": "Karate Kid",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.3",
+"en": "The Karate Kid",
+"y": 1984
+},
+{
+"type": "movie",
+"title": "Kolpaçino",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.5",
+"en": "Kolpaçino",
+"y": 2009
+},
+{
+"type": "movie",
+"title": "Kötü Kedi Şerafettin",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.6",
+"en": "Kötü Kedi Şerafettin",
+"y": 2016
+},
+{
+"type": "movie",
+"title": "LEGO Batman",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.3",
+"en": "The Lego Batman Movie",
+"y": 2017
+},
+{
+"type": "movie",
+"title": "Mars",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.0",
+"en": "The Martian",
+"y": 2015
+},
+{
+"type": "movie",
+"title": "Nefesini Tut",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.1",
+"en": "Don't Breathe",
+"y": 2016
+},
+{
+"type": "movie",
+"title": "Next",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.2",
+"en": "Next",
+"y": 2007
+},
+{
+"type": "movie",
+"title": "No Country for Old Men",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "No Country for Old Men",
+"y": 2007
+},
+{
+"type": "movie",
+"title": "Nuremberg",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Nuremberg",
+"y": 2025
+},
+{
+"type": "movie",
+"title": "Oppenheimer",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.3",
+"en": "Oppenheimer",
+"y": 2023
+},
+{
+"type": "movie",
+"title": "Smile",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.5",
+"en": "Smile",
+"y": 2022
+},
+{
+"type": "movie",
+"title": "Soysuzlar Çetesi",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.4",
+"en": "Inglourious Basterds",
+"y": 2009
+},
+{
+"type": "movie",
+"title": "Split",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.3",
+"en": "Split",
+"y": 2016
+},
+{
+"type": "movie",
+"title": "Sıkıysa Yakala",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.1",
+"en": "Catch Me If You Can",
+"y": 2002
+},
+{
+"type": "movie",
+"title": "Taxi Driver",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "Taxi Driver",
+"y": 1976
+},
+{
+"type": "movie",
+"title": "Terminator",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.1",
+"en": "The Terminator",
+"y": 1984
+},
+{
+"type": "movie",
+"title": "The Godfather",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.2",
+"en": "The Godfather",
+"y": 1972
+},
+{
+"type": "movie",
+"title": "The Mask",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.0",
+"en": "The Mask",
+"y": 1994
+},
+{
+"type": "movie",
+"title": "Truman Show",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "The Truman Show",
+"y": 1998
+},
+{
+"type": "movie",
+"title": "Uncharted",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 6.3",
+"en": "Uncharted",
+"y": 2022
+},
+{
+"type": "movie",
+"title": "V for Vendetta",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.1",
+"en": "V for Vendetta",
+"y": 2005
+},
+{
+"type": "movie",
+"title": "Whiplash",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Whiplash",
+"y": 2014
+},
+{
+"type": "movie",
+"title": "Yaşam Şifresi",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.5",
+"en": "Source Code",
+"y": 2011
+},
+{
+"type": "movie",
+"title": "Zindan Adası",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "Shutter Island",
+"y": 2010
+},
+{
+"type": "movie",
+"title": "Çelik Yumruklar",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.1",
+"en": "Real Steel",
+"y": 2011
+},
+{
+"type": "movie",
+"title": "Ölü Ozanlar Derneği",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.1",
+"en": "Dead Poets Society",
+"y": 1989
+},
+{
+"type": "movie",
+"title": "Şeker Henry",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.8",
+"en": "The Wonderful Story of Henry Sugar",
+"y": 2023,
+"flag": "match",
+"why": "Muhtemelen “The Wonderful Story of Henry Sugar” (2023) — puan (7.8) tam uyuşmuyor, doğrula.",
+"to": ""
+},
+{
+"type": "series",
+"title": "Black Mirror",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.7",
+"en": "Black Mirror",
+"y": 2011
+},
+{
+"type": "series",
+"title": "Breaking Bad",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.5",
+"en": "Breaking Bad",
+"y": 2008
+},
+{
+"type": "series",
+"title": "Dexter",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.6",
+"en": "Dexter",
+"y": 2006
+},
+{
+"type": "series",
+"title": "Dispatch",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Dispatch",
+"flag": "type",
+"why": "Notion’da dizi olarak duruyor ama AdHoc Studio’nun 2025 bölümlü oyunu “Dispatch” olabilir.",
+"to": "game"
+},
+{
+"type": "series",
+"title": "From",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.8",
+"en": "From",
+"y": 2022
+},
+{
+"type": "series",
+"title": "Gibi",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.8",
+"en": "Gibi",
+"y": 2021
+},
+{
+"type": "series",
+"title": "HIMYM",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.3",
+"en": "How I Met Your Mother",
+"y": 2005
+},
+{
+"type": "series",
+"title": "Invincible",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.7",
+"en": "Invincible",
+"y": 2021
+},
+{
+"type": "series",
+"title": "Kurtlar Vadisi",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.0",
+"en": "Kurtlar Vadisi",
+"y": 2003
+},
+{
+"type": "series",
+"title": "La Casa de Papel",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "Money Heist",
+"y": 2017
+},
+{
+"type": "series",
+"title": "Lost",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.3",
+"en": "Lost",
+"y": 2004
+},
+{
+"type": "series",
+"title": "Mr. Robot",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Mr. Robot",
+"y": 2015
+},
+{
+"type": "series",
+"title": "Prison Break",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.3",
+"en": "Prison Break",
+"y": 2005
+},
+{
+"type": "series",
+"title": "Regular Show",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Regular Show",
+"y": 2010
+},
+{
+"type": "series",
+"title": "Rick and Morty",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.0",
+"en": "Rick and Morty",
+"y": 2013
+},
+{
+"type": "series",
+"title": "Severance",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.7",
+"en": "Severance",
+"y": 2022
+},
+{
+"type": "series",
+"title": "Sherlock",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.1",
+"en": "Sherlock",
+"y": 2010
+},
+{
+"type": "series",
+"title": "Squid Game",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.0",
+"en": "Squid Game",
+"y": 2021
+},
+{
+"type": "series",
+"title": "Supernatural",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.4",
+"en": "Supernatural",
+"y": 2005
+},
+{
+"type": "series",
+"title": "The Blacklist",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.9",
+"en": "The Blacklist",
+"y": 2013
+},
+{
+"type": "series",
+"title": "The Boys",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.6",
+"en": "The Boys",
+"y": 2019
+},
+{
+"type": "series",
+"title": "The Mandalorian",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.6",
+"en": "The Mandalorian",
+"y": 2019
+},
+{
+"type": "series",
+"title": "True Detective",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.9",
+"en": "True Detective",
+"y": 2014
+},
+{
+"type": "series",
+"title": "Tulsa King",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.9",
+"en": "Tulsa King",
+"y": 2022
+},
+{
+"type": "series",
+"title": "You",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.7",
+"en": "You",
+"y": 2018
+},
+{
+"type": "game",
+"title": "60 Seconds",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "60 Seconds!",
+"y": 2015
+},
+{
+"type": "game",
+"title": "A Way Out",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 78",
+"en": "A Way Out",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Age of History",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Age of History"
+},
+{
+"type": "game",
+"title": "Bad Parenting",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Bad Parenting"
+},
+{
+"type": "game",
+"title": "Bodycam",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Bodycam"
+},
+{
+"type": "game",
+"title": "Cyberpunk 2077",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 86",
+"en": "Cyberpunk 2077",
+"y": 2020
+},
+{
+"type": "game",
+"title": "Dead Cells",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 89",
+"en": "Dead Cells",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Deltarune",
+"status": "done",
+"cols": [
+"done",
+"wait"
+],
+"note": "yeni bölümler bekleniyor",
+"en": "Deltarune",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Detroit: Become Human",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 78",
+"en": "Detroit: Become Human",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Dishonored",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 91",
+"en": "Dishonored",
+"y": 2012
+},
+{
+"type": "game",
+"title": "Fever",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Fever",
+"flag": "match",
+"why": "“Fever” adında birden çok oyun var; hangisi olduğu belli değil.",
+"to": ""
+},
+{
+"type": "game",
+"title": "Garten of Banban",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Garten of Banban",
+"y": 2023
+},
+{
+"type": "game",
+"title": "God of War",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 94",
+"en": "God of War",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Half-Life",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 96",
+"en": "Half-Life",
+"y": 1998
+},
+{
+"type": "game",
+"title": "Hello Neighbor",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 38",
+"en": "Hello Neighbor",
+"y": 2017
+},
+{
+"type": "game",
+"title": "Hollow Knight",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 90",
+"en": "Hollow Knight",
+"y": 2017
+},
+{
+"type": "game",
+"title": "Hotline Miami",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 85",
+"en": "Hotline Miami",
+"y": 2012
+},
+{
+"type": "game",
+"title": "Inn Sanity",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Inn Sanity"
+},
+{
+"type": "game",
+"title": "Karma: The Dark World",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Karma: The Dark World"
+},
+{
+"type": "game",
+"title": "Katana ZERO",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 83",
+"en": "Katana Zero",
+"y": 2019
+},
+{
+"type": "game",
+"title": "Life Is Strange",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 85",
+"en": "Life Is Strange",
+"y": 2015
+},
+{
+"type": "game",
+"title": "Little Nightmares",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 78",
+"en": "Little Nightmares",
+"y": 2017
+},
+{
+"type": "game",
+"title": "No, I'm Not a Human",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "No, I'm Not a Human"
+},
+{
+"type": "game",
+"title": "NSH",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "NSH",
+"flag": "match",
+"why": "“NSH” kısaltmasının hangi oyun olduğu belli değil.",
+"to": ""
+},
+{
+"type": "game",
+"title": "Poppy Playtime",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Poppy Playtime",
+"y": 2021
+},
+{
+"type": "game",
+"title": "Ready or Not",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 79",
+"en": "Ready or Not",
+"y": 2023
+},
+{
+"type": "game",
+"title": "Red Dead Redemption 2",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 97",
+"en": "Red Dead Redemption 2",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Resident Evil 2",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 91",
+"en": "Resident Evil 2",
+"y": 2019
+},
+{
+"type": "game",
+"title": "Resident Evil 4",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 96",
+"en": "Resident Evil 4",
+"y": 2005
+},
+{
+"type": "game",
+"title": "Resident Evil Village",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 84",
+"en": "Resident Evil Village",
+"y": 2021
+},
+{
+"type": "game",
+"title": "Sea of Thieves",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 69",
+"en": "Sea of Thieves",
+"y": 2018
+},
+{
+"type": "game",
+"title": "Sifu",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 80",
+"en": "Sifu",
+"y": 2022
+},
+{
+"type": "game",
+"title": "Hollow Knight: Silksong",
+"status": "done",
+"cols": [
+"done",
+"wait"
+],
+"note": "beklemede",
+"en": "Hollow Knight: Silksong",
+"y": 2025
+},
+{
+"type": "game",
+"title": "SUPERHOT",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 82",
+"en": "Superhot",
+"y": 2016
+},
+{
+"type": "game",
+"title": "The Last of Us",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 95",
+"en": "The Last of Us",
+"y": 2013
+},
+{
+"type": "game",
+"title": "The Witcher 3",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 92",
+"en": "The Witcher 3: Wild Hunt",
+"y": 2015
+},
+{
+"type": "game",
+"title": "The Walking Dead",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "The Walking Dead",
+"y": 2012,
+"flag": "match",
+"why": "Notion’da “TWD” yazıyor — Telltale’in The Walking Dead oyunu tahmin edildi.",
+"to": ""
+},
+{
+"type": "game",
+"title": "ULTRAKILL",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "Ultrakill",
+"y": 2020
+},
+{
+"type": "game",
+"title": "Undertale",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 92",
+"en": "Undertale",
+"y": 2015
+},
+{
+"type": "game",
+"title": "Watch Dogs 2",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 82",
+"en": "Watch Dogs 2",
+"y": 2016
+},
+{
+"type": "game",
+"title": "Wolfenstein",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "MC 79",
+"en": "Wolfenstein: The New Order",
+"y": 2014,
+"flag": "match",
+"why": "Seride çok oyun var; MC 79 puanına göre “The New Order” (2014) tahmin edildi.",
+"to": ""
+},
+{
+"type": "anime",
+"title": "ASV",
+"status": "done",
+"cols": [
+"done"
+],
+"en": "ASV",
+"flag": "match",
+"why": "“ASV” kısaltmasının hangi anime olduğu belli değil — adını düzeltirsen kapak bulunur.",
+"to": ""
+},
+{
+"type": "anime",
+"title": "Attack on Titan",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 9.1",
+"en": "Attack on Titan",
+"y": 2013
+},
+{
+"type": "anime",
+"title": "Chainsaw Man",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.4",
+"en": "Chainsaw Man",
+"y": 2022
+},
+{
+"type": "anime",
+"title": "Cyberpunk: Edgerunners",
+"status": "done",
+"cols": [
+"done",
+"wait"
+],
+"score": "IMDb 8.3",
+"note": "yeni sezon bekleniyor",
+"en": "Cyberpunk: Edgerunners",
+"y": 2022
+},
+{
+"type": "anime",
+"title": "Death Note",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.9",
+"en": "Death Note",
+"y": 2006
+},
+{
+"type": "anime",
+"title": "Demon Slayer",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.6",
+"en": "Demon Slayer",
+"y": 2019
+},
+{
+"type": "anime",
+"title": "Dr. Stone",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.1",
+"en": "Dr. Stone",
+"y": 2019
+},
+{
+"type": "anime",
+"title": "Erased",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Erased",
+"y": 2016
+},
+{
+"type": "anime",
+"title": "Frieren",
+"status": "doing",
+"cols": [
+"done"
+],
+"score": "IMDb 8.9",
+"en": "Frieren",
+"y": 2023
+},
+{
+"type": "anime",
+"title": "I Want to Eat Your Pancreas",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.1",
+"en": "I Want to Eat Your Pancreas",
+"y": 2018
+},
+{
+"type": "anime",
+"title": "Jujutsu Kaisen",
+"status": "done",
+"cols": [
+"done",
+"wait"
+],
+"score": "IMDb 8.5",
+"note": "son bölüm bekleniyor",
+"en": "Jujutsu Kaisen",
+"y": 2020
+},
+{
+"type": "anime",
+"title": "Monster",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.7",
+"en": "Monster",
+"y": 2004
+},
+{
+"type": "anime",
+"title": "Naruto",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.4",
+"en": "Naruto",
+"y": 2002
+},
+{
+"type": "anime",
+"title": "Neon Genesis Evangelion",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.5",
+"en": "Neon Genesis Evangelion",
+"y": 1995
+},
+{
+"type": "anime",
+"title": "One Piece",
+"status": "done",
+"cols": [
+"done",
+"wait"
+],
+"score": "IMDb 8.4",
+"note": "yeni bölümler bekleniyor",
+"en": "One Piece",
+"y": 1999
+},
+{
+"type": "anime",
+"title": "Re:Zero",
+"status": "done",
+"cols": [
+"done",
+"wait"
+],
+"score": "IMDb 8.1",
+"note": "6. sezon bekleniyor",
+"en": "Re:Zero",
+"y": 2016
+},
+{
+"type": "anime",
+"title": "Solo Leveling",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.3",
+"en": "Solo Leveling",
+"y": 2024
+},
+{
+"type": "anime",
+"title": "Steins;Gate",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.8",
+"en": "Steins;Gate",
+"y": 2011
+},
+{
+"type": "anime",
+"title": "Suzume",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 7.6",
+"en": "Suzume",
+"y": 2022
+},
+{
+"type": "anime",
+"title": "The Disastrous Life of Saiki K.",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.2",
+"en": "The Disastrous Life of Saiki K.",
+"y": 2016
+},
+{
+"type": "anime",
+"title": "Vinland Saga",
+"status": "done",
+"cols": [
+"done"
+],
+"score": "IMDb 8.8",
+"en": "Vinland Saga",
+"y": 2019
+},
+{
+"type": "movie",
+"title": "Yeşil Yol",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "The Green Mile",
+"y": 1999
+},
+{
+"type": "movie",
+"title": "Project Hail Mary",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Project Hail Mary",
+"y": 2026
+},
+{
+"type": "movie",
+"title": "Matrix",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "The Matrix",
+"y": 1999
+},
+{
+"type": "movie",
+"title": "Er Ryan'ı Kurtarmak",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Saving Private Ryan",
+"y": 1998
+},
+{
+"type": "movie",
+"title": "The Wolf of Wall Street",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "The Wolf of Wall Street",
+"y": 2013
+},
+{
+"type": "movie",
+"title": "Rocky",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Rocky",
+"y": 1976
+},
+{
+"type": "series",
+"title": "Game of Thrones",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Game of Thrones",
+"y": 2011
+},
+{
+"type": "series",
+"title": "The Mentalist",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "The Mentalist",
+"y": 2008
+},
+{
+"type": "game",
+"title": "Modern Warfare 4",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Call of Duty 4: Modern Warfare",
+"flag": "match",
+"why": "Hangi Call of Duty olduğu belli değil (“Modern Warfare 4” henüz çıkmamış olabilir).",
+"to": ""
+},
+{
+"type": "game",
+"title": "Onimusha",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Onimusha: Way of the Sword",
+"flag": "match",
+"why": "Seride çok oyun var; yeni “Way of the Sword” tahmin edildi.",
+"to": ""
+},
+{
+"type": "game",
+"title": "The Blood of Dawnwalker",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "The Blood of Dawnwalker"
+},
+{
+"type": "game",
+"title": "Resident Evil Requiem",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Resident Evil Requiem",
+"y": 2026
+},
+{
+"type": "game",
+"title": "007 First Light",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "007 First Light",
+"y": 2026
+},
+{
+"type": "game",
+"title": "Uncharted",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Uncharted 4: A Thief's End",
+"y": 2016,
+"flag": "match",
+"why": "Seride çok oyun var (Uncharted 4 tahmin edildi).",
+"to": ""
+},
+{
+"type": "game",
+"title": "Zelda: Breath of the Wild",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "The Legend of Zelda: Breath of the Wild",
+"y": 2017
+},
+{
+"type": "game",
+"title": "Baldur's Gate 3",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Baldur's Gate 3",
+"y": 2023
+},
+{
+"type": "game",
+"title": "Elden Ring",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Elden Ring",
+"y": 2022
+},
+{
+"type": "game",
+"title": "Hades II",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Hades II",
+"y": 2025
+},
+{
+"type": "game",
+"title": "Clair Obscur: Expedition 33",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Clair Obscur: Expedition 33",
+"y": 2025
+},
+{
+"type": "game",
+"title": "Bloodborne",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Bloodborne",
+"y": 2015
+},
+{
+"type": "game",
+"title": "Sekiro",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Sekiro: Shadows Die Twice",
+"y": 2019
+},
+{
+"type": "game",
+"title": "Ghost of Tsushima",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Ghost of Tsushima",
+"y": 2020
+},
+{
+"type": "game",
+"title": "Fallout",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Fallout 4",
+"flag": "match",
+"why": "Seride çok oyun var; hangisini oynamak istediğin belli değil (Fallout 4 tahmin edildi).",
+"to": ""
+},
+{
+"type": "game",
+"title": "Omori",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Omori",
+"y": 2020
+},
+{
+"type": "game",
+"title": "Diablo",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Diablo IV",
+"flag": "match",
+"why": "Seride çok oyun var (Diablo IV tahmin edildi).",
+"to": ""
+},
+{
+"type": "anime",
+"title": "Ruhların Kaçışı",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Spirited Away",
+"y": 2001
+},
+{
+"type": "anime",
+"title": "Cowboy Bebop",
+"status": "todo",
+"cols": [
+"todo"
+],
+"en": "Cowboy Bebop",
+"y": 1998
+}
+]
+}

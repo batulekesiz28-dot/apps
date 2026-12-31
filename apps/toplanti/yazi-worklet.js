@@ -1,0 +1,1 @@
+class Yazi extends AudioWorkletProcessor{constructor(){super(),this.b=new Float32Array(1600),this.n=0}process(r){const s=r[0]?.[0];if(s)for(let t=0;t<s.length;t++)this.b[this.n++]=s[t],this.n===1600&&(this.port.postMessage(this.b,[this.b.buffer]),this.b=new Float32Array(1600),this.n=0);return!0}}registerProcessor("toplanti-yazi",Yazi);

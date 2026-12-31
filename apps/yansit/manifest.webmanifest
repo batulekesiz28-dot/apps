@@ -1,0 +1,29 @@
+{
+  "name": "Yansıt",
+  "short_name": "Yansıt",
+  "description": "Ekran yansıtma: bilgisayar ekranını televizyona ya da başka cihaza, telefon kamerasını bilgisayara kodla yansıt · telefon ekranı için Smart View / AirPlay rehberi",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#EAF1FF",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

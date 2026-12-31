@@ -1,0 +1,13 @@
+Ultron'un içindeki hazır parçalar
+
+model/kodlayici.onnx, cozucu.onnx, birlestirici.onnx, sozluk.tsv
+  zipformer-asr-turkish-v2 (320 ms akış, int8), oayk (Hugging Face). Apache License 2.0
+  https://huggingface.co/oayk/zipformer-asr-turkish-v2
+model/vad.onnx
+  Silero VAD. MIT
+  https://github.com/snakers4/silero-vad
+ort/
+  ONNX Runtime Web, Microsoft Corporation. MIT
+  https://github.com/microsoft/onnxruntime
+yazi.woff2
+  Geist. SIL Open Font License 1.1 (yazi-OFL.txt)

@@ -1,0 +1,190 @@
+{
+ "title": "AppShell",
+ "apps": [
+  {
+   "slug": "notlar",
+   "name": "Notlar",
+   "icon": "note",
+   "color": "amber",
+   "desc": "Notlar, şablonlar ve takvim · Library (PDF, kitap, video kütüphanesi) · Second Brain bilgi grafiği"
+  },
+  {
+   "slug": "saat",
+   "name": "Saat",
+   "icon": "clock",
+   "color": "ink",
+   "desc": "Minimal dünya saati"
+  },
+  {
+   "slug": "studylog",
+   "name": "Study Log",
+   "icon": "chart",
+   "color": "green",
+   "desc": "Çalışma sayacı, günlük saatler, hedefler ve takip",
+   "group": "SAT"
+  },
+  {
+   "slug": "denetci",
+   "name": "Denetçi",
+   "icon": "spark",
+   "color": "violet",
+   "desc": "Her değişikliği senin gözünden denetler: erişim, kullanım, estetik, hız",
+   "ai": true
+  },
+  {
+   "slug": "sat-bank",
+   "name": "SAT Bank",
+   "icon": "book",
+   "color": "blue",
+   "desc": "SAT Reading & Writing soru bankası",
+   "url": "../sat-bank/",
+   "group": "SAT",
+   "groupColor": "violet"
+  },
+  {
+   "slug": "sat-math",
+   "name": "SAT Math",
+   "icon": "calc",
+   "color": "violet",
+   "desc": "SAT Math · Desmos",
+   "url": "../sat-bank/math.html",
+   "group": "SAT",
+   "groupColor": "violet"
+  },
+  {
+   "slug": "oneriler",
+   "name": "Öneriler",
+   "icon": "spark",
+   "color": "amber",
+   "desc": "Ünlü uygulamalar ve Reddit/forumlar araştırılarak hub için öneriler",
+   "ai": true
+  },
+  {
+   "slug": "netlestir",
+   "name": "Netleştir",
+   "icon": "pen",
+   "color": "blue",
+   "desc": "Yarım yamalak yazdığın isteği yapay zekâ yardımıyla Claude'un en iyi anlayacağı net bir isteğe çevirir",
+   "ai": true
+  },
+  {
+   "slug": "munazara",
+   "name": "Münazara Arenası",
+   "icon": "chat",
+   "color": "violet",
+   "desc": "Bir konu seç; iki yapay zekâyı tartıştır ya da bir tarafı sen savun. Açılış, çürütme, kapanış; sonunda hakem puanı ve kişisel geri bildirim (mantık hataları, daha güçlü cümle). Türkçe ya da İngilizce münazara pratiği.",
+   "ai": true
+  },
+  {
+   "slug": "istatistik",
+   "name": "İstatistik",
+   "icon": "chart",
+   "color": "blue",
+   "desc": "Notlar, Study Log çalışma süreleri ve Kütüphane'den gerçek verilerle istatistik merkezi: aktivite grafikleri, ısı haritası, dağılımlar"
+  },
+  {
+   "slug": "whatsapp",
+   "name": "WhatsApp",
+   "icon": "chat",
+   "color": "green",
+   "desc": "WhatsApp Web · mesajlar, sohbetler · telefonundaki WhatsApp ile bir kez QR kodla bağlanır",
+   "url": "https://web.whatsapp.com/",
+   "win": true
+  },
+  {
+   "slug": "haberler",
+   "name": "Haberler",
+   "icon": "globe",
+   "color": "blue",
+   "desc": "Bugünkü haberler: Türkiye gündemi, oyun, ABD siyaseti, teknoloji, anime · kendi konuların"
+  },
+  {
+   "slug": "izle",
+   "name": "Nerede İzlenir",
+   "icon": "play",
+   "color": "teal",
+   "desc": "Film ya da dizi adını yaz; Türkiye'de yasal olarak nerede izlenir — önce bedava seçenekler (reklamlı platformlar, Internet Archive klasikleri), sonra abonelik ve kiralama. Medya, sinema, dizi"
+  },
+  {
+   "slug": "oynat",
+   "name": "Oynat",
+   "icon": "play",
+   "color": "rose",
+   "desc": "Söyle ya da yaz, bulup hemen oynatsın: dizi bölümü, film, YouTube videosu · resmî kanallar ve eski klasikler, kaldığın yerden devam · Medya, sinema, dizi, video"
+  },
+  {
+   "slug": "tasi",
+   "name": "Taşı",
+   "icon": "send",
+   "color": "blue",
+   "desc": "Telefondan bilgisayara (ve tersi) fotoğraf, yazı, bağlantı ve dosya gönder: bir cihazda gönder, öbüründe anında belirir · kopyala, indir, yapıştır, sürükle bırak · telefonda Paylaş → Taşı · 7 gün sonra kendiliğinden silinir · aktar, transfer, kendine gönder"
+  },
+  {
+   "slug": "ultron",
+   "name": "Ultron",
+   "icon": "ultron",
+   "color": "ink",
+   "desc": "Sesle çalışan kişisel asistan: “Ultron” de, sonra ne istiyorsan söyle. Uygulama ve site açar, bilgisayarını yönetir, WhatsApp ve e-posta yazar, hatırlatır, sorularını sesli cevaplar",
+   "ai": true
+  },
+  {
+   "slug": "yansit",
+   "name": "Yansıt",
+   "icon": "cast",
+   "color": "blue",
+   "desc": "Ekran yansıtma: bilgisayar ekranını televizyona ya da başka cihaza, telefon kamerasını bilgisayara kodla yansıt · telefon ekranı için Smart View / AirPlay rehberi"
+  },
+  {
+   "slug": "dudak",
+   "name": "Dudak",
+   "icon": "lips",
+   "color": "rose",
+   "desc": "Sessiz İngilizce cümleleri cihazda çöz, kişisel Türkçe ve İngilizce ifadeler öğret veya mikrofon desteğiyle konuşmayı canlı yazıya dök.",
+   "ai": true
+  },
+  {
+   "slug": "claude-klavye",
+   "name": "Claude Klavye",
+   "icon": "keys",
+   "color": "amber",
+   "desc": "Sanal klavye: boş masaya parmaklarınla vur, kamera görüp yazıya çevirir · Türkçe Q, kelime düzeltme",
+   "ai": true
+  },
+  {
+   "slug": "claude-goz",
+   "name": "Claude Göz",
+   "icon": "gaze",
+   "color": "blue",
+   "desc": "Göz takibi: kamera gözlerini izler, ekranda nereye baktığını gösterir · kalibrasyon, Windows'ta bütün ekranda nokta",
+   "ai": true
+  },
+  {
+   "slug": "toplanti",
+   "name": "Toplantı",
+   "icon": "video",
+   "color": "teal",
+   "desc": "Görüntülü toplantı ve görüşme (Teams, Zoom, Meet gibi): bağlantıyla katıl, hesap gerekmez · yapay zekâ gürültü engelleme · yüksek kalite ve stereo müzik ses modları · 60 kare/sn ekran paylaşımı · WhatsApp gibi kalıcı sohbet, mesajlaşma, emoji, tepki, yanıtla, okundu · arkadaş ekle, profil fotoğrafı, kullanıcı adı, özel mesaj, grup sohbeti, gelen arama · toplantı kaydı (sadece bilgisayara, buluta gitmez) · kamera, mikrofon, görüntülü arama"
+  },
+  {
+   "slug": "araba",
+   "name": "Asfalt",
+   "icon": "car",
+   "color": "amber",
+   "desc": "Oyun: üçüncü şahıs şehir sürüşü — geniş, canlı şehir, trafik, drift, rampalar · Kaçış modu: bütün arabalar sana çarpmaya çalışır, sen kaç · para topla, garajda yeni arabalar al · gün batımı, gündüz, gece"
+  },
+  {
+   "slug": "kurulum",
+   "name": "Kurulum",
+   "icon": "download",
+   "color": "blue",
+   "desc": "Format sonrası uygulamalarını geri yükle: listene eklediğin programların altında İndir düğmesi (resmi kurulum dosyası), tek komutla hepsini kur (winget), kuruldu işaretleri · bulutta saklanır"
+  },
+  {
+   "slug": "klavye",
+   "name": "Masa Klavyesi",
+   "icon": "grid",
+   "color": "violet",
+   "desc": "Kamerayla parmaklarını takip et, masaya dokunarak Türkçe Q klavyede yaz."
+  }
+ ]
+}

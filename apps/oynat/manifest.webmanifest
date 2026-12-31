@@ -1,0 +1,29 @@
+{
+  "name": "Oynat",
+  "short_name": "Oynat",
+  "description": "Söyle ya da yaz, bulup hemen oynatsın: dizi bölümü, film, YouTube videosu · resmî kanallar ve eski klasikler, kaldığın yerden devam · Medya, sinema, dizi, video",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FDEEF1",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

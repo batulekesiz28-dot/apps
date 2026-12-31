@@ -1,0 +1,1 @@
+import{Model as i,Kirpma as m,ayikla as l,gurultu as f}from"./cekirdek.mjs?v=1";onmessage=o=>{try{const{ornek:s,oran:r}=o.data,e=l(s);if(e.length<60)throw new Error("az");const t=new i,n=t.fit(e,r),a=new m;a.fit(e.filter(g=>!g.bas)),postMessage({m:JSON.parse(t.json()),k:a.json(),s:f(t,e),n:e.length,r:n})}catch(s){postMessage({hata:String(s?.message||s)})}};

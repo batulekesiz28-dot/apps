@@ -17671,5 +17671,24 @@
     "text": "Yalnız bilgisayarda açılır; telefonda bunu söyleyen bir sayfa çıkar."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T01:55:00+03:00",
+  "change": "Üçlü'de sohbetler artık kaldığı yerden devam ediyor. Görünümü Claude ve Codex gibi oldu: solda sohbetler, ortada konuşma, değişen dosyalar ve tek tuşla geri alma",
+  "scores": {},
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Başka siteler programa komut gönderemiyor, okuyamıyor; kötü niyetli bir sayfayla denendi."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "open",
+    "text": "İkinci Claude bağlandı ama haftalık limiti dolu; üç gerçek hesap birlikte henüz bir işi bitirmedi."
+   }
+  ]
  }
 ]

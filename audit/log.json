@@ -17609,5 +17609,38 @@
   "change": "Sitenin kodları artık sıkıştırılmış yayınlanıyor, iç notlar herkese açık değil",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2027-01-01T00:51:00+03:00",
+  "change": "Yeni bilgisayar programı Üçlü: ChatGPT ve iki Claude hesabın bir isteği konuşup paylaşıyor, aynı anda çalışıyor, birbirinin işini kontrol ediyor",
+  "scores": {},
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "open",
+    "text": "İkinci Claude hesabı henüz bağlanmadı; üçü bir arada yalnız sahte ajanlarla denendi. ChatGPT ve Claude 1 gerçek işte denendi."
+   }
+  ]
+ },
+ {
+  "at": "2027-01-01T01:14:30+03:00",
+  "change": "Toplantı: grubu artık yalnız onaylı üyeler görebiliyor; kod ya da bağlantı tek başına yetmiyor, atılan kişiye o an kapanıyor",
+  "scores": {},
+  "items": [
+   {
+    "app": "toplanti",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Grubun kodunu bilen biri onay almadan mesajları okuyabiliyordu",
+    "fix": "Üyelik sunucuda denetleniyor"
+   },
+   {
+    "app": "toplanti",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Özel mesajların uçtan uca şifrelemesi sunucunun yeni sürümü yayınlanınca başlayacak"
+   }
+  ]
  }
 ]

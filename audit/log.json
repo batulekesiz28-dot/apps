@@ -17932,5 +17932,11 @@
     "fix": "Maddeler alt alta."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T17:59:00+03:00",
+  "change": "Üçlü: her hesaba token sınırı konabiliyor; hesabın kullanımı o yüzdeye gelince yeni iş almıyor, kalan işi öbürleri yapıyor",
+  "scores": {},
+  "items": []
  }
 ]

@@ -18125,5 +18125,34 @@
     "text": "Ufuk gerçek telefonda ve gerçek hesapla henüz denenmedi."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T21:58:13+03:00",
+  "change": "Toplantı’da Arka plan › Uİ TABANLI sekmesinden Ufuk manzarasına geri dönebilirsin.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Arka planı değiştirince Ufuk manzarasına nasıl dönüleceği belli değildi.",
+    "fix": "Uİ TABANLI sekmesindeki Ufuk önizlemesine dokununca özgün sahne geri geliyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
+   }
+  ]
  }
 ]

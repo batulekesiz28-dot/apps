@@ -18226,5 +18226,48 @@
     "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-02T00:03:40+03:00",
+  "change": "Ufuk’ta gezinme ve toplantıya katılma seçenekleri daha belirgin. Ayarlar › Arayüz önizlemeleri büyüdü.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Bazı simgelerin nereye götürdüğü anlaşılmıyordu.",
+    "fix": "Ara, Arkadaşlar, Yeni ve Ana ekran düğmelerine adları eklendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Aydınlık saatlerde sohbet tarihi zor okunuyordu.",
+    "fix": "Tarih zemini opak oldu. Dört farklı saatte kontrast denendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Dar pencerede ayar menüsü üzerine gelince taşıyordu.",
+    "fix": "Yana kayma kaldırıldı. 761 piksel genişlikte taşma yok."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
+   }
+  ]
  }
 ]

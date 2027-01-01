@@ -17944,5 +17944,48 @@
   "change": "Üçlü: ajanlar artık görev paylaşırken tartışmıyor; herkes plana bir kez bakıyor, kimin ne yapacağını program belirliyor. Yarım bıraktığı işe aynı ajan devam ediyor",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2027-01-01T18:50:00+03:00",
+  "change": "Toplantı: yeni arayüz Duru. Ayarlar › UI'dan seçilir; kelimelerle gezinme, kutusuz mesajlar, tek şeritli görüşme",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 99,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Duru'da görüşme düğmelerinin simgeleri görünmüyordu.",
+    "fix": "Düğmeler güncel çubuğa göre yeniden ayarlandı; telefon ve bilgisayarda simgeler ortada."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Telefonda biri görüşmeyi kaydederken uyarısı ekranın dışında kalıyordu.",
+    "fix": "Uyarı sağ üstte, ekranın içinde."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kendi arayüzünü tasarlamış kullanıcıda dar şerit Duru'nun üstüne geliyordu.",
+    "fix": "Özel tasarım Duru'da beklemede kalır, öbür stile dönünce geri gelir."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek telefonda henüz denenmedi."
+   }
+  ]
  }
 ]

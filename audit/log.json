@@ -18298,5 +18298,32 @@
     "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-02T00:22:44+03:00",
+  "change": "Toplantı’da Ufuk’un altına 16 hareketli doğa manzarası eklendi: kuzey ışıkları, sisli göl, tropik kıyı, çöl kervanı, bambu ormanı, şelale, lavanta, karlı zirve, yıldızlı kanyon, yağmurlu vadi, kiraz çiçeği, sonbahar, deniz feneri, ateş böcekleri, buzullar, Kapadokya.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ufuk’un tek manzarası vardı.",
+    "fix": "Ayarlar › Kişiselleştir › Arka plan › Uİ TABANLI bölümünde Ufuk’un altından 16 yeni manzara seçilebiliyor. Hepsi hareketli, seçim kalıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Açık temada koyu manzaranın üstünde başlık ve liste yazıları okunmuyordu.",
+    "fix": "Yeni manzaralarda bu yazıların arkasına sade bir zemin kondu."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yeni manzaralar gerçek telefonda henüz denenmedi."
+   }
+  ]
  }
 ]

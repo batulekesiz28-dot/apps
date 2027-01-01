@@ -17858,12 +17858,79 @@
  {
   "at": "2027-01-01T15:09:39+03:00",
   "change": "Toplantı’da uzun basınca istemeden işlem yapılmasını önledik. Katıl adasında uzun isimlere ve dar ekranlara yer açtık.",
-  "scores": {"Toplantı telefon": {"before": 99, "after": 99}, "Toplantı masaüstü": {"before": 99, "after": 99}},
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı masaüstü": {
+    "before": 99,
+    "after": 99
+   }
+  },
   "items": [
-   {"app":"Toplantı","sev":"warn","status":"fixed","text":"Katıl adasında isimler düğmeleri sıkıştırıyordu.","fix":"İsimleri kısalttık, dar alanda avatar sayısını azalttık ve dokununca fare zamanlayıcısının çalışmasını önledik."},
-   {"app":"Toplantı","sev":"warn","status":"fixed","text":"Konuşma ışığı kesiliyor ve dar bilgisayar penceresinde kontroller açılmıyordu.","fix":"Yalnız düğme alanını kaydırılabilir yaptık ve fareyle açılma için genişlik sınırını kaldırdık. Eski telefon sürümünü yeniden derledik."},
-   {"app":"Toplantı","sev":"info","status":"fixed","text":"Telefonda mavi dokunma vurgusu çıkıyordu.","fix":"Düğmeler hafifçe tonlanıyor. Profilde Mesaj ve Medya doğrudan ilgili sohbete gidiyor."},
-   {"app":"Toplantı","sev":"info","status":"open","text":"Gerçek telefonda denenmedi; basılı tutma, geçişler ve Katıl adası bilgisayardaki telefon görünümünde denendi."}
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Katıl adasında isimler düğmeleri sıkıştırıyordu.",
+    "fix": "İsimleri kısalttık, dar alanda avatar sayısını azalttık ve dokununca fare zamanlayıcısının çalışmasını önledik."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Konuşma ışığı kesiliyor ve dar bilgisayar penceresinde kontroller açılmıyordu.",
+    "fix": "Yalnız düğme alanını kaydırılabilir yaptık ve fareyle açılma için genişlik sınırını kaldırdık. Eski telefon sürümünü yeniden derledik."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Telefonda mavi dokunma vurgusu çıkıyordu.",
+    "fix": "Düğmeler hafifçe tonlanıyor. Profilde Mesaj ve Medya doğrudan ilgili sohbete gidiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Gerçek telefonda denenmedi; basılı tutma, geçişler ve Katıl adası bilgisayardaki telefon görünümünde denendi."
+   }
+  ]
+ },
+ {
+  "at": "2027-01-01T15:19:00+03:00",
+  "change": "Üçlü yenilendi: sohbet daha okunur, ajanların konuşması yan panelde balonlarla; kalan limit kutuda halkalarla, harcanan token Ekip penceresinde; ajanlar yaptıklarının ekran görüntüsünü gösterebiliyor",
+  "scores": {},
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Kimin ne dediği zor ayırt ediliyordu, ajanların konuşması küçük kaydırmalı bir kutuya sıkışıyordu.",
+    "fix": "Her ajanın simgesi ve kendi bölümü var; konuşmaları sağda mesajlaşma gibi açılıyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Kalan limit ayarların arasında küçük yazılarla duruyordu.",
+    "fix": "Yazma kutusunda halka olarak hep görünüyor, basınca büyük rakamlar çıkıyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Dosya ekleyip hemen Enter'a basınca ek kaybolabiliyordu.",
+    "fix": "Gönderme, dosyanın okunmasını bekliyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Alıntı içindeki maddeler tek satıra yapışıyordu.",
+    "fix": "Maddeler alt alta."
+   }
   ]
  }
 ]

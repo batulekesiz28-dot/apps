@@ -18325,5 +18325,34 @@
     "text": "Yeni manzaralar gerçek telefonda henüz denenmedi."
    }
   ]
+ },
+ {
+  "at": "2027-01-02T00:40:47+03:00",
+  "change": "Toplantı’da Ana menü düğmesi, doğrudan ayar arama sonuçları ve arama temizleme eklendi.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ayarlardan doğrudan ana menüye dönüş kolay bulunmuyordu.",
+    "fix": "Sabit başlıkta ayrı Ana menü düğmesi var. Ufuk sohbetinde saat yanında ev simgesi var. Beş masaüstü temasında denendi."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
+   }
+  ]
  }
 ]

@@ -18190,5 +18190,41 @@
     "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T22:47:49+03:00",
+  "change": "Ufuk’ta Ayarlar düğmesi artık yazılı. Soldaki kişilerin üzerine gelince altlarında adları görünüyor.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Ufuk’ta ayarlar zor bulunuyordu.",
+    "fix": "Dişli simgesine Ayarlar yazısı eklendi. Kısa pencerelerde düğmelere yer ayrıldı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Soldaki kişilerin adı resmin altında görünmüyordu.",
+    "fix": "Fareyle üzerine gelince ve klavyeyle odaklanınca adı çıkıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
+   }
+  ]
  }
 ]

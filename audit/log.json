@@ -17745,5 +17745,100 @@
     "text": "ChatGPT yayınlayamıyor: Windows'taki koruması GitHub'a girişi kapatıyor. Yayın görevi Claude'lara gidiyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T13:00:00+03:00",
+  "change": "Yeni Windows uygulaması Yakamoz: ekranın üstünde açılan ada, masaüstünde Spotify ile oynayan halka ve şarkı sözleri",
+  "scores": {},
+  "items": [
+   {
+    "app": "Yakamoz",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Halka açık pencerelerin önünde kalıyordu.",
+    "fix": "Hep en arkada duruyor."
+   },
+   {
+    "app": "Yakamoz",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Halka masaüstü simgelerinin üstüne geliyordu.",
+    "fix": "İlk açılışta simgesiz yeri kendisi buluyor."
+   },
+   {
+    "app": "Yakamoz",
+    "sev": "uyari",
+    "status": "open",
+    "text": "Birden çok ekranda, farklı ekran ölçeğinde ve kulaklık değişiminde denenmedi."
+   }
+  ]
+ },
+ {
+  "at": "2027-01-01T14:56:00+03:00",
+  "change": "Üçlü: iş artık gerçekten iyi olana gidiyor; takılma, limit ve kayıt hataları düzeltildi",
+  "scores": {},
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ajanların “ben alayım” oyu puandan ağır basıyordu: hesap kodu ChatGPT'ye, ekran Claude'a gidebiliyordu.",
+    "fix": "Oy yalnız puanlar başa başken sayılıyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Tek bir kötü kontrol, sonraki bütün işlerin yönünü değiştiriyordu.",
+    "fix": "Az sayıda sonuç az etkiliyor, iki taraf birbirine göre karşılaştırılıyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Ajan arkada bir program açık bırakırsa iş bir saate kadar takılı kalıyordu.",
+    "fix": "Ajan bitince hemen devam ediliyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "İki hesabın limiti dolunca üçüncüye sıra gelmiyordu; dolu hesap her işte yeniden deneniyordu.",
+    "fix": "Üçüncüye geçiyor, dolu hesap açılış saatine kadar bekletiliyor ve Ekip'te yazıyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Kayıt dosyası o an başka program tarafından tutulursa süren iş çökebiliyordu.",
+    "fix": "Kayıt arkada yeniden deneniyor, iş sürüyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "“Yeniden dene” eklenen dosyaları göndermiyordu.",
+    "fix": "Aynı eklerle gidiyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Yayın yetkisi olmayan görevde komutu başka türlü yazarak gönderme yapılabiliyordu.",
+    "fix": "Denenen bütün yazılışları kapalı; adres de göreve göre kapanıyor."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "open",
+    "text": "İkinci Claude'un limiti 2 Ocak 04:00'te açılıyor; üçü birden gerçek bir iş bitirmedi."
+   }
+  ]
+ },
+ {
+  "at": "2027-01-01T14:58:00+03:00",
+  "change": "Yakamoz (Windows adası) kaldırıldı",
+  "scores": {},
+  "items": []
  }
 ]

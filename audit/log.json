@@ -18154,5 +18154,41 @@
     "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T22:40:10+03:00",
+  "change": "Ufuk’ta geyik kıyıda yürüyor. Mesajlar kişi sütununa ve yazı kutusuna yaklaştı.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Geyik sabit duruyordu.",
+    "fix": "Masaüstünde kıyıyı izliyor, duruyor ve geri dönüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Geniş ekranda kişi sütunuyla sohbet arasında geniş boşluk vardı.",
+    "fix": "Kenar payı 16 piksel oldu. Kısa sohbetler aşağı yaslandı."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
+   }
+  ]
  }
 ]

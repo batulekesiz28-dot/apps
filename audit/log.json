@@ -18269,5 +18269,34 @@
     "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-02T00:18:12+03:00",
+  "change": "Bilgisayarda ayarlar ortada açılıyor. Hızlı erişim ve alt bölüm araması eklendi.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Sohbetin yanındaki ayarlarda çok fazla seçenek aynı anda görünüyordu.",
+    "fix": "Ortalanmış panel, kategori seçimi ve katlanabilir gelişmiş ayarlar. Kapatınca önceki sohbete dönülüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
+   }
+  ]
  }
 ]

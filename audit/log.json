@@ -17987,5 +17987,93 @@
     "text": "Gerçek telefonda henüz denenmedi."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T20:45:00+03:00",
+  "change": "Yeni bilgisayar programı Uygulamalarım: istediğin uygulamayı kaldır, açılışta neyin başlayacağını seç. Windows’un parçaları ve sürücüler kilitli; imzasız ya da tuhaf başlangıçlar işaretli. Üçlü de Edge yoksa Chrome’da açılıyor",
+  "scores": {},
+  "items": [
+   {
+    "app": "Uygulamalarım",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Kapatılan başlangıç girdisi yeniden açık görünüyordu; düzeltildi."
+   },
+   {
+    "app": "Uygulamalarım",
+    "sev": "note",
+    "status": "open",
+    "text": "Microsoft, Türkiye’de Edge’i kaldırmaya izin vermiyor. Program onun yerine Edge’in açılışta başlamasını ve arka planda çalışmasını kapatıyor."
+   }
+  ]
+ },
+ {
+  "at": "2027-01-01T21:30:00+03:00",
+  "change": "Toplantı: sıfırdan dört yeni arayüz. Ufuk, Derin, Şehir ve Sabah; her birinin ekran düzeni, mesajları ve çizilmiş manzarası ayrı. Ayarlar › UI'dan seçilir. Duru kaldırıldı",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 99,
+    "after": 99
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Geçen yıldan kalan tarihler “2026 Çarşamba” gibi uzun yazılıp satırdan taşıyordu.",
+    "fix": "Yakın günlerde yalnız gün adı, eskilerde kısa tarih yazıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Yeni arayüzlerde ana ekrana eklenen widget'lar görünmüyordu.",
+    "fix": "Widget artık saatin ve kişilerin yanında boş yer buluyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ufuk'ta gündüz ve şafakta açık gökyüzünde beyaz yazı zor okunuyordu.",
+    "fix": "Yazının arkasındaki gökyüzü koyulaştı, güneş kenara alındı."
+   },
+   {
+    "app": "Denetçi",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Düğmelere basan gezi Windows'ta uygulamayı açamıyordu.",
+    "fix": "Klasör adresi düzeltildi; gezi artık istenen arayüzle de çalışıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Windows'ta kaydırma çubukları yeni arayüzlerde kalın ve renk dışı duruyordu; ayarlarda çubuk panelin ortasındaydı.",
+    "fix": "Çubuk ince, arayüzün renginde ve panelin kenarında."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Derin'de küçük saat için Denetçi kontrast uyarısı veriyor. Saat koyu, arkasındaki deniz açık; okunuyor. Denetçi çizilmiş manzaranın rengini göremiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "“Kendi arayüzün” sayfasının iki eski otomatik testi bu değişiklikten önce de geçmiyordu; testler güncellenecek."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Dört yeni arayüz gerçek telefonda henüz denenmedi."
+   }
+  ]
  }
 ]

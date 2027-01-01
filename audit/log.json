@@ -17938,5 +17938,11 @@
   "change": "Üçlü: her hesaba token sınırı konabiliyor; hesabın kullanımı o yüzdeye gelince yeni iş almıyor, kalan işi öbürleri yapıyor",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2027-01-01T18:36:00+03:00",
+  "change": "Üçlü: ajanlar artık görev paylaşırken tartışmıyor; herkes plana bir kez bakıyor, kimin ne yapacağını program belirliyor. Yarım bıraktığı işe aynı ajan devam ediyor",
+  "scores": {},
+  "items": []
  }
 ]

@@ -18075,5 +18075,55 @@
     "text": "Dört yeni arayüz gerçek telefonda henüz denenmedi."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T21:56:00+03:00",
+  "change": "Toplantı Ufuk: arkadaşına dokununca sohbet hemen açılıyor, sohbette manzara tam ekran arkada kalıyor. Derin, Şehir ve Sabah kaldırıldı",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 99,
+    "after": 99
+   },
+   "Toplantı bilgisayar": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Ufuk'ta arkadaşının resmine dokununca sohbet yerine profil kartı açılıyordu.",
+    "fix": "Kıyıda, soldaki sütunda ve listede resim de ad da sohbeti açıyor. Profil, sohbetin başındaki resimden ya da sağ tıkla açılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Sohbet açılınca manzara büyük bir kartın arkasında kalıyordu.",
+    "fix": "Kart kalktı; manzara bilgisayarda ve telefonda tam ekran, mesajlar üstünde."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Sohbette dört büyük manzara katmanı bilgisayarı yoruyordu, kare hızı düşüyordu.",
+    "fix": "Sohbette katmanlar tek resimde birleşiyor; ölçümde saniyede 60 kare."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Büyük emoji üstteki mesaja biniyordu.",
+    "fix": "Emoji kendi satır yüksekliğini alıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Ufuk gerçek telefonda ve gerçek hesapla henüz denenmedi."
+   }
+  ]
  }
 ]

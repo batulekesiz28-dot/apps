@@ -17840,5 +17840,19 @@
   "change": "Yakamoz (Windows adası) kaldırıldı",
   "scores": {},
   "items": []
+ },
+ {
+  "at": "2027-01-01T15:01:00+03:00",
+  "change": "Üçlü: kimin ne kadar limiti kaldığı Ekip'te görünüyor (5 saatlik ve haftalık, yenilenme saatiyle)",
+  "scores": {},
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "fixed",
+    "text": "Limiti biten hesap ancak bir iş deneyince anlaşılıyordu.",
+    "fix": "Program açılınca kalan limite bakıyor, dolu hesaba iş vermiyor."
+   }
+  ]
  }
 ]

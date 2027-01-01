@@ -17726,5 +17726,24 @@
     "text": "Gerçek telefonda ve gerçek arkadaşlarla denenmedi; üç kişilik deneme aynı bilgisayarda yapıldı."
    }
   ]
+ },
+ {
+  "at": "2027-01-01T15:55:00+03:00",
+  "change": "Üçlü'de “yayınla” deyince iş artık gerçekten yayınlanıyor; yetki sorunu olunca görev ajanlar arasında dolaşmıyor. Model seçiminde sürümler ayrı ayrı: Opus 5.6, 5.5, Sonnet, Haiku",
+  "scores": {},
+  "items": [
+   {
+    "app": "Üçlü",
+    "sev": "hata",
+    "status": "fixed",
+    "text": "Programın içindeki bir kural, sen istesen bile yayınlamayı yasaklıyordu."
+   },
+   {
+    "app": "Üçlü",
+    "sev": "uyari",
+    "status": "open",
+    "text": "ChatGPT yayınlayamıyor: Windows'taki koruması GitHub'a girişi kapatıyor. Yayın görevi Claude'lara gidiyor."
+   }
+  ]
  }
 ]

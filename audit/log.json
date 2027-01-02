@@ -18390,5 +18390,39 @@
     "text": "Ufuk’ta telefonda gündüz saat ve tarih açık gökyüzünde zor okunuyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-02T12:48:57+03:00",
+  "change": "Toplantı’ya 12 yeni widget eklendi; ana ekranda 23 widget var. Kendi arayüzünde sağa kaçan ayarlar ortalandı.",
+  "scores": {},
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Ana ekranda yalnız 6 widget vardı.",
+    "fix": "Toplantı, hızlı ara, dünya saatleri, güneş, ay, döviz, kronometre, yıl, su, alışkanlık, hesap makinesi ve son 7 gün eklendi. Köşedeki kalemle boyu ve ayarı değişiyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "fixed",
+    "text": "Takvim widget’ında gün kısaltmaları karışıyordu: Pazartesi “Pz”, Pazar “Pa” yazıyordu.",
+    "fix": "Artık Pt, Sa, Ça, Pe, Cu, Ct, Pz."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Kendi arayüzünü kullananlarda ayarlar sağ kenara sıkışıyordu.",
+    "fix": "Ayarlar her düzende ekranın ortasında açılıyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "info",
+    "status": "open",
+    "text": "Yeni widget’lar gerçek telefonda henüz denenmedi."
+   }
+  ]
  }
 ]

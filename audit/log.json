@@ -18354,5 +18354,41 @@
     "text": "Geç açılış ve büyük dosya uyarıları sürüyor."
    }
   ]
+ },
+ {
+  "at": "2027-01-02T12:55:00+03:00",
+  "change": "Toplantı’da Android uygulamasında Google ile giriş düzeltildi; Kullanıcıları yönet sayfası telefona ve Ufuk arayüzüne eklendi.",
+  "scores": {
+   "Toplantı telefon": {
+    "before": 97,
+    "after": 97
+   },
+   "Toplantı masaüstü": {
+    "before": 97,
+    "after": 97
+   }
+  },
+  "items": [
+   {
+    "app": "Toplantı",
+    "sev": "error",
+    "status": "fixed",
+    "text": "Android uygulamasında Google ile giriş yapan kişi misafir kalıyordu.",
+    "fix": "Tarayıcıdaki misafir ekranı, oturumu uygulamaya geçiren pencereyi örtüyordu. Pencere artık üstte. Giriş, yavaş telefonda ve uygulama arkada kapansa da sürüyor."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "fixed",
+    "text": "Kullanıcıları yönet telefonda yoktu, Ufuk’ta Toplantı penceresinin içinde kalıyordu.",
+    "fix": "Ayarlar’da kendi sayfası var. Ufuk’ta profil menüsünden ve bekleyen istek olunca üst çubuktan açılır."
+   },
+   {
+    "app": "Toplantı",
+    "sev": "warn",
+    "status": "open",
+    "text": "Ufuk’ta telefonda gündüz saat ve tarih açık gökyüzünde zor okunuyor."
+   }
+  ]
  }
 ]

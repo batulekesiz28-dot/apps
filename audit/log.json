@@ -18424,5 +18424,6 @@
     "text": "Yeni widget’lar gerçek telefonda henüz denenmedi."
    }
   ]
- }
+ },
+ {"at": "2027-01-02T13:20:00+03:00", "change": "Toplantı’da telefonda emoji paneli klavyenin yerinden kayarak açılıyor, kamera daha çabuk geliyor.", "scores": {"Toplantı telefon": {"before": 97, "after": 97}}, "items": [{"app": "Toplantı", "sev": "error", "status": "fixed", "text": "Telefonda emoji paneli son mesajları örtüyor, kayarak gelmiyor ve açılırken takılıyordu.", "fix": "Panel ekranın altına oturuyor, yazma satırı üstünde kalıyor. İlk ekran hazır geliyor, gerisi yaklaşınca doluyor."}, {"app": "Toplantı", "sev": "warn", "status": "fixed", "text": "Kamera beklenirken siyah ekran görünüyordu.", "fix": "Kamera önce isteniyor, daha küçük görüntüyle açılıyor; beklerken dönen halka var."}, {"app": "Toplantı", "sev": "warn", "status": "open", "text": "Android uygulamasında fotoğraf seçerken Google Fotoğraflar açılabiliyor. Düzeltme yazıldı, uygulamanın yeni sürümü imzalanınca gelecek."}]}
 ]
